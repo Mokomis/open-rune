@@ -67,17 +67,18 @@ public:
         }
         std::string action=commandline->GetArg("", "--probe-weapon", "");
         if(action.empty()) return;
+        bool touch=commandline->HasArg("", "--probe-weapon-touch");
         if(frame==100)
         {
             weapon=UObject::TryCast<UActor>(player->GetUObject("Weapon"));
             if(!weapon) Exception::Throw("Weapon probe requires an equipped weapon");
             start=weapon->Location();
-            if(action=="throw") game.OnWindowKeyDown(EInputKey::IK_Q);
+            if(action=="throw") { if(!touch) game.OnWindowKeyDown(EInputKey::IK_Q); }
             else if(action=="drop") CallEvent(player,"DropWeapon");
             else Exception::Throw("Unknown weapon probe action");
             LogMessage("RUNE_WEAPON_BEGIN action="+action+" class="+weapon->Class->Name.ToString());
         }
-        if(frame==108 && action=="throw") game.OnWindowKeyUp(EInputKey::IK_Q);
+        if(frame==108 && action=="throw" && !touch) game.OnWindowKeyUp(EInputKey::IK_Q);
         if(weapon && frame%60==0)
         {
             LogMessage("RUNE_WEAPON_STATE frame="+std::to_string(frame)+" state="+weapon->GetStateName().ToString()+
@@ -86,7 +87,7 @@ public:
                 " equipped="+std::to_string(player->GetUObject("Weapon")!=nullptr));
             moved=std::max(moved,length(weapon->Location()-start));
         }
-        if(frame==420)
+        if(frame==(touch?900:420))
         {
             if(!weapon || weapon->bDeleteMe() || weapon->bCarriedItem() || weapon->GetUObject("AttachParent") || moved<10)
                 Exception::Throw("Weapon did not detach and move through world physics");
@@ -95,14 +96,34 @@ public:
             player->SetLocation(weapon->Location()+vec3(0,0,45));
             player->Velocity()=vec3(0);
         }
-        if(frame==600) game.OnWindowKeyDown(EInputKey::IK_Ctrl);
-        if(frame==608) game.OnWindowKeyUp(EInputKey::IK_Ctrl);
-        if(frame==900)
+        if(frame==(touch?1100:600)) {
+            if(touch) LogMessage("RUNE_WEAPON_TOUCH_READY");
+            else game.OnWindowKeyDown(EInputKey::IK_LControl);
+        }
+        if(frame==608 && !touch) game.OnWindowKeyUp(EInputKey::IK_LControl);
+        if(frame==(touch?2200:900))
         {
             auto* equipped=UObject::TryCast<UActor>(player->GetUObject("Weapon"));
             if(!equipped || !equipped->bCarriedItem() || equipped->GetUObject("AttachParent")!=player)
                 Exception::Throw("Use did not reacquire and attach the dropped/thrown weapon");
-            LogMessage("RUNE_WEAPON_OK action="+action+" moved="+std::to_string(moved)+" picked_up=1 attached=1");
+            LogMessage("RUNE_WEAPON_OK action="+action+" moved="+std::to_string(moved)+" picked_up=1 attached=1 touch="+std::to_string(touch));
+        }
+        if(touch && frame==2400)
+        {
+            player->Health()=50;
+            auto* food=player->Spawn(game.packages->FindClass("RuneI.HealthFruit1"),{},{},player->Location()+vec3(20,0,-35),Rotator(0,0,0));
+            if(!food) Exception::Throw("Could not spawn food touch fixture");
+            LogMessage("RUNE_FOOD_TOUCH_BEGIN health=50 class=HealthFruit1");
+        }
+        if(touch && frame==2600)
+        {
+            if(player->Health()!=50) Exception::Throw("Food fixture must wait for touch Use");
+            LogMessage("RUNE_FOOD_TOUCH_READY");
+        }
+        if(touch && frame==3400)
+        {
+            if(player->Health()<=50) Exception::Throw("Touch Use did not consume food");
+            LogMessage("RUNE_FOOD_TOUCH_OK health_before=50 health_after="+std::to_string(player->Health()));
         }
     }
 private:

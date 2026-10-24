@@ -26,6 +26,10 @@ Verified:
 - Stool control survives and attack destroys it with the new renderer. On-screen attack, movement and drag-look were checked again with screenshots.
 - Latest desktop build and headless SailingShip regression pass.
 
+## Touch pickup correction
+
+The user found that Use could not pick up weapons/items. SDL emits LControl, but Rune binds Ctrl=Use and leaves LControl empty. Rune now falls back to Ctrl only for an unbound LControl; Right Control/Block and explicit assignments are preserved. Earlier weapon fixtures injected Ctrl directly and missed the Android mismatch. Read `Docs/RunePort/TOUCH-PICKUP.md`; Android interaction checks must tap actual UI buttons.
+
 ## Latest user decision and next work
 
 The user requested subtle bloom/color tuning, then a quality upscaler and proper 120 FPS pacing with live comparison. Both are implemented. The first top-right button switches Original/Enhanced; the second switches Native/75% Snapdragon GSR v1. Both persist. The overlay shows engine FPS, target FPS and battery temperature. Read `Docs/RunePort/UPSCALING.md` for the current implementation, measured presentation/thermal results, and validation. `VISUAL-COMPARISON.md` is the previous uncapped release and remains historical evidence. The game HUD is still part of the lower-resolution scene; Android controls are native. The user then asked to continue enemy combat autonomously; the first goblin encounter is now validated. Camera crowding, wider combat, save/load and transitions are now implemented and tested; read `Docs/RunePort/CAMPAIGN.md` and `DYNAMIC-JOINTS.md`. The latest user direction is to prioritize correct displayed FPS at every tested stage using native resolution only; extended heat and dual-resolution testing are not needed.

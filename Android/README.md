@@ -240,3 +240,7 @@ process resume. `--es weaponProbe throw/drop`, `--ei limbJoint 9/15/20`, and
 `--ez endurance true` are opt-in fixtures. Do not enable fixtures during normal play.
 
 Read `../Docs/RunePort/CAMPAIGN.md` for tested coverage and remaining limits.
+
+### Use button pickup
+
+Stand near the item, stop moving and tap **Use** after the current animation finishes. The Android Left Control event now falls back to Rune's legacy Ctrl binding when Left Control is unassigned; Block's separate Right Control binding is preserved. Food follows the original health rules. The end-to-end regression is `Tools/RuneValidation/android_touch_pickup.py`; it taps real Android buttons and checks both axe recovery and food consumption.

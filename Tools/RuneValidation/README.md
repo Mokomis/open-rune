@@ -40,3 +40,7 @@ On this OPPO, the hardware FPS lines and presentation timestamps exposed 60 Hz e
 `android_campaign.py --device DEVICE --output /absolute/path/campaign` runs severed head/arms, throw/drop/recovery, isolated save round trips and fresh-process resume, DarkViking damage, and a replenished combat workload. Select cases with `--cases`; run `save-flow` before `save-resume`. It records explicit assertion markers and requires bounded completion. The save flow also checks quick-save/checkpoint overlap and rejection of overlapping session actions. Keep one device test running at a time.
 
 `android_stage_fps.py --device DEVICE --stage combat --output /absolute/path/fps-combat-native` measures actual displayed frames during combat, village, underwater or transitions. Native is the default and the user's current requested test mode. It runs Original visuals at 4x MSAA and leaves the app visible. Combat is sustained with replenished health; transitions use isolated save slots and invoke real exit scripts. These are bounded fixtures, not a full playthrough. See `Docs/RunePort/CAMPAIGN.md` for results and limits.
+
+## Actual touch pickup
+
+`android_touch_pickup.py --device DEVICE --output /absolute/path/touch-pickup` locates and taps real Throw/Use buttons. The isolated fixture positions the player near the thrown axe and supplies a food item, but never injects the Use command. It checks weapon attachment and food healing. This covers the Android → SDL → engine mapping that direct engine-key tests bypassed. See `Docs/RunePort/TOUCH-PICKUP.md`.

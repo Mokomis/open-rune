@@ -2149,7 +2149,14 @@ void Engine::InputEvent(EInputKey key, EInputType type, int delta)
 			else
 				delta *= 16;
 
-			for (const std::string& command : GetSubcommands(keybindings[keynames[key]]))
+			// SDL reports left Control separately; Rune's default Use binding is
+			// the legacy Ctrl key. Preserve explicit left/right bindings (Block).
+			std::string binding = keybindings[keynames[key]];
+			if (LaunchInfo.IsRune() && key == IK_LControl && binding.empty())
+				binding = keybindings["Ctrl"];
+			if (LaunchInfo.IsRune() && commandline->HasArg("", "--trace-rune-combat") && type == IST_Press)
+				LogMessage("RUNE_INPUT key="+std::string(keynames[key])+" binding="+binding);
+			for (const std::string& command : GetSubcommands(binding))
 			{
 				auto it = inputAliases.find(command);
 				if (it != inputAliases.end())

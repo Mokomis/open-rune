@@ -2,6 +2,8 @@
 
 October 24, 2026. This ledger records the current implementation and bounded runtime checks on the OPPO Android build. It does not establish complete campaign compatibility or original-engine parity. Dynamic-joint recovery and desktop/ARM numerical coverage are documented separately in [DYNAMIC-JOINTS.md](DYNAMIC-JOINTS.md).
 
+The subsequent [touch-pickup correction](TOUCH-PICKUP.md) fixes an Android Ctrl/LControl mismatch missed by these direct engine-key weapon fixtures. Use-button pickup is only established by that follow-up real-screen-tap test.
+
 ## Current changes
 
 ### Close-camera visibility and capture
