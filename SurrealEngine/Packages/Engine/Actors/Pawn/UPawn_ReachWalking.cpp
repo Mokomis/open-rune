@@ -51,6 +51,15 @@ bool UPawn::ReachableWalking(UActor* anActor)
 		vec3 actuallyMoved = moveDelta * hit.Fraction;
 		Location() += actuallyMoved;
 
+		// A blocking goal is reached by contact, not by entering its center.
+		// Otherwise a pawn can chase another pawn all the way into melee range
+		// while ActorReachable keeps rejecting it, trapping Rune AI in Hunting.
+		if (hit.Actor == anActor)
+		{
+			reached = true;
+			break;
+		}
+
 		if (hit.Fraction < 1.0f)
 		{
 			vec3 remaining = moveDelta * (1.0f - hit.Fraction);

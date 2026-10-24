@@ -177,3 +177,25 @@ On Linux the executable is `build/SurrealEngine`. The same diagnostic flags (`--
 ### Upscaler and pacing diagnostics
 
 `--ez upscale true` selects GSR at 75% dimensions; `false` selects Native. `--ei pacing 0` restores the old uncapped presentation path for comparisons. Pacing defaults to 1. Both flags are Activity launch extras. Do not combine pacing with the legacy `fps` sleep-cap extra. The UI reports battery temperature and engine FPS; use `Tools/RuneValidation/android_present.py` for actual presentation intervals.
+
+
+### Enemy combat arena
+
+Tap **New fight** at the top left to start or retry one goblin encounter. This reloads DM-Hildir with a fresh Ragnar and grants a Viking shield before the goblin spawns. Attack uses the hand axe; hold Block to raise the shield. Protection ends when the shield breaks. New fight discards the current arena encounter, not a saved campaign. The screen stays awake while the game is visible.
+
+The same package/signing key and OPPO refresh entry are retained. No new refresh exception is required for this update.
+
+Bounded diagnostic examples (with the app installed and game assets already imported):
+
+```sh
+python3 Tools/RuneValidation/android_combat.py --device "$RUNE_DEVICE" \
+  --case attack --output /absolute/path/to/analysis/combat-attack
+python3 Tools/RuneValidation/android_combat.py --device "$RUNE_DEVICE" \
+  --case block --output /absolute/path/to/analysis/combat-block
+```
+
+Run one device test at a time. Other cases: `unblocked`, `reach`, `stool-control`, `stool-attack`. Logs, JSON results and a screenshot when fighting begins are saved beside the output prefix. These are frame-based gameplay fixtures, not fixed-time performance benchmarks. Real-time timing can change the outcome of the repeated-attack case.
+
+Activity extras: `--es enemy GoblinWarrior`, `--ei enemyFrame 240`, `--es shield VikingShield`, `--ei fire 60`, `--ei fireHold 8`, `--ei fireRepeat 60`, `--ei block 200`, `--ei blockHold 1600`, `--ez checkReach true`. Shield grant occurs at frame 120; default enemy spawn is frame 30. Reachability assertions need an unobstructed seed-1 arena fixture. Corresponding native flags are `--probe-enemy`, `--probe-enemy-frame`, `--probe-shield`, `--probe-fire-frame`, `--probe-fire-hold`, `--probe-fire-repeat`, `--probe-block-frame`, `--probe-block-hold`, `--probe-check-reach`.
+
+See `../Docs/RunePort/COMBAT.md` for exact results and remaining gaps.

@@ -2,6 +2,7 @@
 #include "GameApp.h"
 #include "Utils/File.h"
 #include "RenderDevice/VisualComparison.h"
+#include "RuneCombat.h"
 #include <jni.h>
 #include <SDL2/SDL_system.h>
 #include <unistd.h>
@@ -13,6 +14,16 @@
 extern "C" JNIEXPORT void JNICALL Java_org_runeclassic_port_MainActivity_nativeSetEnhanced(JNIEnv*, jclass, jboolean enabled)
 {
 	VisualComparison::RequestedMode.store(enabled ? 1 : 0);
+}
+
+extern "C" JNIEXPORT void JNICALL Java_org_runeclassic_port_MainActivity_nativeNewFight(JNIEnv*, jclass)
+{
+	if (RuneCombat::Ready.exchange(false)) RuneCombat::RequestedNewFight.store(true);
+}
+
+extern "C" JNIEXPORT jboolean JNICALL Java_org_runeclassic_port_MainActivity_nativeCombatReady(JNIEnv*, jclass)
+{
+	return RuneCombat::Ready.load();
 }
 
 extern "C" JNIEXPORT jint JNICALL Java_org_runeclassic_port_MainActivity_nativeGetVisualMode(JNIEnv*, jclass)

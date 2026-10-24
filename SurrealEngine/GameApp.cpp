@@ -59,6 +59,18 @@ int GameApp::main(Array<std::string> args)
 				if(!NRune::ClipJointBox(cube,{-3,1.2f,0},{3,1.2f,0},0.25f,hitTime,hitNormal)) throw std::runtime_error("Joint box sweep extent ignored");
 				if(!NRune::ClipJointBox(cube,{0,0,0},{3,0,0},0,hitTime,hitNormal) || hitTime!=0) throw std::runtime_error("Joint box start-inside case failed");
 				std::cout << "RUNE_JOINT_COLLISION_GEOMETRY_OK\n";
+				for (vec3 destination : {vec3(200,0,0),vec3(120,-160,30),vec3(-100,50,-40)})
+				{
+					vec3 velocity=NRune::ArcVelocity(8000,vec3(0),destination,950.0f);
+					float time=length(vec3(destination.x,destination.y,0))/length(vec3(velocity.x,velocity.y,0));
+					vec3 landed=velocity*time+vec3(0,0,-475.0f*time*time);
+					if (!std::isfinite(time) || length(landed-destination)>0.01f) throw std::runtime_error("Arc velocity misses ballistic destination");
+				}
+				if (NRune::ArcVelocity(8000,vec3(0),vec3(0),950)!=vec3(0) ||
+					NRune::ArcVelocity(8000,vec3(0),vec3(10,0,100),950)!=vec3(0) ||
+					NRune::ArcVelocity(16384,vec3(0),vec3(100,0,0),950)!=vec3(0))
+					throw std::runtime_error("Invalid ballistic arc must return zero");
+				std::cout << "RUNE_BALLISTIC_ARC_OK\n";
 				// Regression: structure temporaries must retain the storage allocated by Init,
 				// including when named return value optimization elides their move constructor.
 				auto* actorClass=probe.packages->GetPackage("Engine")->GetClass("Actor");
@@ -122,6 +134,17 @@ int GameApp::main(Array<std::string> args)
 					return Frame::Call(func,actor,{args.data(),args.size()});
 				};
 				if (invoke("NumJoints").ToInt()!=38) throw std::runtime_error("NumJoints VM binding failed");
+				invoke("ModifyIntStat",{ExpressionValue::ByteValue(38),ExpressionValue::IntValue(2)});
+				invoke("ModifyIntStat",{ExpressionValue::ByteValue(38),ExpressionValue::IntValue(-1)});
+				invoke("ModifyFloatStat",{ExpressionValue::ByteValue(41),ExpressionValue::FloatValue(1.25f)});
+				invoke("UnlockAchievement",{ExpressionValue::ByteValue(0)});
+				if (invoke("GetIntStat",{ExpressionValue::ByteValue(38)}).ToInt()!=1 ||
+					invoke("GetIntStat",{ExpressionValue::ByteValue(255)}).ToInt()!=0 ||
+					invoke("GetFloatStat",{ExpressionValue::ByteValue(41)}).ToFloat()!=1.25f ||
+					!invoke("GetAchievement",{ExpressionValue::ByteValue(0)}).ToBool() ||
+					invoke("GetAchievement",{ExpressionValue::ByteValue(255)}).ToBool())
+					throw std::runtime_error("Offline Rune statistics VM callbacks failed");
+				std::cout << "RUNE_OFFLINE_SESSION_STATS_OK\n";
 				int head=invoke("JointNamed",{ExpressionValue::NameValue("Head")}).ToInt();
 				if (head<0 || invoke("GetJointName",{ExpressionValue::IntValue(head)}).ToString()!="Head") throw std::runtime_error("Joint name VM bindings failed");
 				invoke("SetDefaultPolygroups");

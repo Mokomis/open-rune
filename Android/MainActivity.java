@@ -25,6 +25,9 @@ public class MainActivity extends SDLActivity {
     private static native float nativeGetEngineFps();
     private static native void nativeSetUpscaled(boolean enabled);
     private static native int nativeGetUpscaleMode();
+    private static native void nativeNewFight();
+    private static native boolean nativeCombatReady();
+    private Button fightButton;
     private Button upscaleButton;
     private boolean requestedUpscale;
     private boolean initialUpscale() {
@@ -45,6 +48,7 @@ public class MainActivity extends SDLActivity {
         public void run() {
             if(!controlsVisible || visualButton==null) return;
             int mode=nativeGetVisualMode();
+            fightButton.setEnabled(nativeCombatReady());
             visualButton.setEnabled(mode>=0);
             visualButton.setText(mode<0 ? "Loading…" : mode==1 ? "Enhanced · tap to compare" : "Original · tap to compare");
             int upscale=nativeGetUpscaleMode();
@@ -123,6 +127,23 @@ public class MainActivity extends SDLActivity {
         button(overlay,"Jump",KeyEvent.KEYCODE_SPACE,80,20,true);
         button(overlay,"Block",KeyEvent.KEYCODE_CTRL_RIGHT,12,132,true);
         button(overlay,"Menu",KeyEvent.KEYCODE_ESCAPE,12,20,false);
+        fightButton=new Button(this);
+        fightButton.setText("New fight");
+        fightButton.setAllCaps(false);
+        fightButton.setTextSize(13);
+        fightButton.setAlpha(0.8f);
+        fightButton.setEnabled(false);
+        RelativeLayout.LayoutParams fightPos=new RelativeLayout.LayoutParams(dp(116),dp(48));
+        fightPos.addRule(RelativeLayout.ALIGN_PARENT_TOP);
+        fightPos.addRule(RelativeLayout.ALIGN_PARENT_LEFT);
+        fightPos.topMargin=dp(12);
+        fightPos.leftMargin=dp(12);
+        overlay.addView(fightButton,fightPos);
+        fightButton.setOnClickListener(view-> {
+            for(int code:new HashSet<>(heldKeys)) key(code,false);
+            fightButton.setEnabled(false);
+            nativeNewFight();
+        });
         requestedEnhanced=initialEnhanced();
         visualButton=new Button(this);
         visualButton.setAllCaps(false);
@@ -195,6 +216,7 @@ public class MainActivity extends SDLActivity {
             while((count=input.read(bytes))!=-1) output.write(bytes,0,count);
         } catch(Exception e) { throw new RuntimeException("Could not prepare game resources",e); }
         super.onCreate(state);
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         if(getIntent().getBooleanExtra("reverseLandscape",false))
             setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_REVERSE_LANDSCAPE);
         int refresh=getIntent().getIntExtra("refresh",120);
@@ -267,6 +289,16 @@ public class MainActivity extends SDLActivity {
         if(fire>0) args.add("--probe-fire-frame="+fire);
         String target=getIntent().getStringExtra("target");
         if(target!=null) args.add("--probe-target="+target);
+        String enemy=getIntent().getStringExtra("enemy");
+        if(enemy!=null) args.add("--probe-enemy="+enemy);
+        if(getIntent().getBooleanExtra("checkReach",false)) args.add("--probe-check-reach");
+        String shield=getIntent().getStringExtra("shield");
+        if(shield!=null) args.add("--probe-shield="+shield);
+        if(getIntent().hasExtra("enemyFrame")) args.add("--probe-enemy-frame="+getIntent().getIntExtra("enemyFrame",30));
+        if(getIntent().hasExtra("fireHold")) args.add("--probe-fire-hold="+getIntent().getIntExtra("fireHold",60));
+        if(getIntent().hasExtra("fireRepeat")) args.add("--probe-fire-repeat="+getIntent().getIntExtra("fireRepeat",0));
+        if(getIntent().hasExtra("block")) args.add("--probe-block-frame="+getIntent().getIntExtra("block",0));
+        if(getIntent().hasExtra("blockHold")) args.add("--probe-block-hold="+getIntent().getIntExtra("blockHold",600));
         if(getIntent().getBooleanExtra("traceCombat",false)) args.add("--trace-rune-combat");
         args.add(new File(getFilesDir(),"game").getAbsolutePath());
         return args.toArray(new String[0]);

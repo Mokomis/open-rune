@@ -11,6 +11,7 @@
 #include "Packages/Engine/Resources/Level/ULevel.h"
 #include "Packages/Engine/Resources/Level/UModel.h"
 #include "Packages/Engine/Actors/Info/ULevelInfo.h"
+#include "Packages/Engine/Actors/Info/UZoneInfo.h"
 #include "Packages/Engine/Resources/Textures/UTexture.h"
 #include "Collision/TopLevel/CollisionHit.h"
 #include "VM/ScriptCall.h"
@@ -19,6 +20,23 @@
 #include "Packages/Engine/Actors/Pawn/UPawn.h"
 #include "Utils/CommandLine.h"
 #include "Utils/Logger.h"
+#include <limits>
+
+vec3 NRune::ArcVelocity(int trajectory, const vec3& source, const vec3& destination, float gravity)
+{
+	// execCalcArcVelocity: fixed launch pitch, destination yaw, zone gravity
+	// magnitude. Solve z = r*tan(pitch) - g*r*r/(2*v*v*cos(pitch)^2).
+	vec3 delta = destination - source;
+	double distance = std::hypot(delta.x, delta.y);
+	double pitch = (trajectory & 65535) * (3.14159265358979323846 / 32768.0);
+	double c = std::cos(pitch), s = std::sin(pitch);
+	double denominator = 2.0 * c * (distance * s - delta.z * c);
+	if (distance <= 0.0 || denominator <= 0.0 || std::abs(c) < 1e-8 || !std::isfinite(gravity) || gravity <= 0.0f)
+		return vec3(0.0f);
+	double speed = std::sqrt(distance * distance * gravity / denominator);
+	vec3 velocity((float)(delta.x / distance * speed * c), (float)(delta.y / distance * speed * c), (float)(speed * s));
+	return std::isfinite(velocity.x) && std::isfinite(velocity.y) && std::isfinite(velocity.z) ? velocity : vec3(0.0f);
+}
 
 bool NRune::ClipJointBox(const vec4* planes,const vec3& start,const vec3& end,float radius,float& fraction,vec3& normal)
 {
@@ -49,6 +67,41 @@ bool NRune::ClipJointBox(const vec4* planes,const vec3& start,const vec3& end,fl
 
 namespace
 {
+void CalcArcVelocity(UObject* self, int trajectory, const vec3& source, const vec3& destination, vec3& result)
+{
+	auto* actor=UObject::Cast<UActor>(self);
+	auto* zone=actor->Region().Zone;
+	result=NRune::ArcVelocity(trajectory,source,destination,zone ? length(zone->ZoneGravity()) : 0.0f);
+}
+
+void AnnounceOfflineStats()
+{
+	if (!engine->RuneStatsAnnounced)
+	{
+		engine->RuneStatsAnnounced=true;
+		LogMessage("RUNE_STATS backend=offline-session persistence=none steam_sync=0");
+	}
+}
+void ModifyIntStat(UObject*, uint8_t stat, int delta)
+{
+	AnnounceOfflineStats();
+	if (stat>0 && stat<44)
+		engine->RuneIntStats[stat]=(int)std::clamp<int64_t>((int64_t)engine->RuneIntStats[stat]+delta,std::numeric_limits<int>::min(),std::numeric_limits<int>::max());
+}
+void ModifyFloatStat(UObject*, uint8_t stat, float delta)
+{
+	AnnounceOfflineStats();
+	if (stat>0 && stat<44 && std::isfinite(delta) && std::isfinite(engine->RuneFloatStats[stat]+delta)) engine->RuneFloatStats[stat]+=delta;
+}
+void GetIntStat(UObject*, uint8_t stat, int& result) { result=stat>0 && stat<44 ? engine->RuneIntStats[stat] : 0; }
+void GetFloatStat(UObject*, uint8_t stat, float& result) { result=stat>0 && stat<44 ? engine->RuneFloatStats[stat] : 0.0f; }
+void UnlockAchievement(UObject*, uint8_t achievement)
+{
+	AnnounceOfflineStats();
+	if (achievement<29) engine->RuneAchievements[achievement]=true;
+}
+void GetAchievement(UObject*, uint8_t achievement, BitfieldBool& result) { result=achievement<29 && engine->RuneAchievements[achievement]; }
+
 struct RuneSweepHit
 {
 	UActor* Actor;
@@ -78,7 +131,7 @@ public:
 		auto eligible=[&](UActor* actor)
 		{
 			return actor && actor!=caller && actor!=caller->Instigator() && actor!=caller->Owner() && !actor->bDeleteMe() &&
-				!actor->bCarriedItem() && actor->GetBool("bSweepable") && (!baseClass || actor->IsA(baseClass->Name));
+				actor->GetBool("bSweepable") && (!baseClass || actor->IsA(baseClass->Name));
 		};
 		Array<RuneSweepTarget> targets;
 		for(auto* actor:level->Actors)
@@ -402,6 +455,13 @@ void FrameSweep(UObject* self, int frame, const vec3& weaponVector, vec3& lastBe
 
 void NRune::RegisterFunctions()
 {
+	RegisterVMNativeFunc_4("Actor", "CalcArcVelocity", &CalcArcVelocity, 663);
+	RegisterVMNativeFunc_2("PlayerPawn", "ModifyIntStat", &ModifyIntStat, 0);
+	RegisterVMNativeFunc_2("PlayerPawn", "ModifyFloatStat", &ModifyFloatStat, 0);
+	RegisterVMNativeFunc_2("PlayerPawn", "GetIntStat", &GetIntStat, 0);
+	RegisterVMNativeFunc_2("PlayerPawn", "GetFloatStat", &GetFloatStat, 0);
+	RegisterVMNativeFunc_1("PlayerPawn", "UnlockAchievement", &UnlockAchievement, 0);
+	RegisterVMNativeFunc_2("PlayerPawn", "GetAchievement", &GetAchievement, 0);
 	RegisterVMNativeFunc_2("Actor", "GetJointName", &GetJointName, 605);
 	RegisterVMNativeFunc_1("Actor", "NumJoints", &NumJoints, 609);
 	RegisterVMNativeFunc_0("Actor", "SetDefaultPolygroups", &SetDefaultPolygroups, 610);

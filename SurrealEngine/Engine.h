@@ -148,6 +148,13 @@ public:
 
 	double TotalTime = 0.0;
 
+	// Rune Classic's platform callbacks are also used by death/item scripts.
+	// Offline session counters preserve those scripts without claiming Steam sync.
+	int RuneIntStats[44] = {};
+	float RuneFloatStats[44] = {};
+	bool RuneAchievements[29] = {};
+	bool RuneStatsAnnounced = false;
+
 	Package* EntryLevelPackage = nullptr;
 	ULevel* EntryLevel = nullptr;
 	ULevelInfo* EntryLevelInfo = nullptr;

@@ -56,6 +56,7 @@
 #include "GameWindow.h"
 #include "RenderDevice/RenderDevice.h"
 #include "RenderDevice/VisualComparison.h"
+#include "RuneCombat.h"
 #include "VM/Frame.h"
 #include "VM/ScriptCall.h"
 #include "Video/VideoPlayer.h"
@@ -179,6 +180,15 @@ void Engine::Run()
 	auto nextFrame = std::chrono::steady_clock::now();
 	std::string targetClass=commandline->GetArg("", "--probe-target", "");
 	UActor* combatProbeTarget=nullptr;
+	std::string enemyClass=commandline->GetArg("", "--probe-enemy", "");
+	std::string shieldClass=commandline->GetArg("", "--probe-shield", "");
+	int enemySpawnFrame=commandline->GetArgInt("", "--probe-enemy-frame", 30);
+	UPawn* combatEnemy=nullptr;
+	int combatStartFrame=0;
+	int fireHoldFrames=commandline->GetArgInt("", "--probe-fire-hold", 60);
+	int fireRepeat=commandline->GetArgInt("", "--probe-fire-repeat", 0);
+	int blockFrame=commandline->GetArgInt("", "--probe-block-frame", 0);
+	int blockHold=commandline->GetArgInt("", "--probe-block-hold", 600);
 	bool enhanced = commandline->GetArgInt("", "--visual-enhanced", 0) != 0;
 	int appliedVisualMode = -1;
 	bool upscaled = commandline->GetArgInt("", "--upscale", 0) != 0;
@@ -191,6 +201,27 @@ void Engine::Run()
 
 	while (!quit)
 	{
+		if (RuneCombat::RequestedNewFight.exchange(false) && LaunchInfo.IsRune())
+		{
+			// A fresh arena is deliberately separate from campaign saves. Drop
+			// references and held inputs before unloading the previous encounter.
+			combatEnemy=nullptr;
+			combatProbeTarget=nullptr;
+			activeInputButtons.clear();
+			activeInputAxes.clear();
+			targetClass.clear();
+			fireProbeFrame=blockFrame=forwardProbeFrames=0;
+			ClientTravelInfo.TravelType=ETravelType::TRAVEL_Absolute;
+			LoadMap(GetDefaultURL("DM-Hildir.run"));
+			LoginPlayer();
+			CallEvent(console,"CloseUWindow");
+			combatStartFrame=probeFrame;
+			enemyClass="GoblinWarrior";
+			shieldClass="VikingShield";
+			enemySpawnFrame=240;
+			CalcTimeElapsed(); // Do not advance the fight by the map loading time.
+			LogMessage("RUNE_NEW_FIGHT arena=DM-Hildir enemy=GoblinWarrior");
+		}
 		int requestedUpscale = VisualComparison::RequestedUpscale.exchange(-1);
 		if (requestedUpscale >= 0) upscaled = requestedUpscale != 0;
 		window->GetRenderDevice()->UpscaleSGSR = upscaled;
@@ -306,6 +337,7 @@ void Engine::Run()
 		auto profileDrawEnd=std::chrono::steady_clock::now();
 		VisualComparison::AppliedMode.store(appliedVisualMode);
 		VisualComparison::AppliedUpscale.store(appliedUpscale);
+		RuneCombat::Ready.store(LaunchInfo.IsRune());
 		++visualFpsFrames;
 		double visualSeconds = std::chrono::duration<double>(profileDrawEnd - visualFpsStart).count();
 		if (visualSeconds >= 1.0)
@@ -337,14 +369,73 @@ void Engine::Run()
 			combatProbeTarget->SetBool("bDestroyable",true);
 			LogMessage("RUNE_COMBAT_TARGET_SPAWN class="+targetClass);
 		}
+		if (probeFrame-combatStartFrame==120 && !shieldClass.empty() && LaunchInfo.IsRune() && viewport->Actor())
+		{
+			auto* player=viewport->Actor();
+			auto* shield=player->Spawn(packages->GetPackage("RuneI")->GetClass(shieldClass),{}, {},player->Location(),player->Rotation());
+			if (!shield) Exception::Throw("Could not spawn combat probe shield");
+			// Equip through the game's pickup routines; DM can disable auto-touch
+			// pickup, so this fixture grants equipment without changing that setting.
+			auto* copy=CallEvent(shield,"SpawnCopy",{ExpressionValue::ObjectValue(player)}).ToObject();
+			if (!copy) Exception::Throw("Could not grant combat probe shield");
+			CallEvent(player,"AcquireInventory",{ExpressionValue::ObjectValue(copy)});
+			copy->GotoState("Idle", "Begin");
+			LogMessage("RUNE_SHIELD_PICKUP state="+shield->GetStateName().ToString()+" equipped="+std::to_string(player->GetUObject("Shield")!=nullptr));
+		}
+		if (probeFrame-combatStartFrame==enemySpawnFrame && !enemyClass.empty() && LaunchInfo.IsRune() && viewport->Actor())
+		{
+			auto* player=viewport->Actor();
+			vec3 forward=(Coords::Rotation(player->Rotation()).ToMatrix()*vec4(1,0,0,0)).xyz();
+			combatEnemy=UObject::TryCast<UPawn>(player->Spawn(packages->GetPackage("RuneI")->GetClass(enemyClass),{}, {},
+				player->Location()+forward*140.0f+vec3(0,0,10),Rotator(0,player->Rotation().Yaw+32768,0)));
+			if(!combatEnemy) Exception::Throw("Could not spawn combat probe enemy");
+			LogMessage("RUNE_ENEMY_SPAWN class="+enemyClass+" health="+std::to_string(combatEnemy->Health()));
+			if (commandline->HasArg("", "--probe-check-reach"))
+			{
+				vec3 before=combatEnemy->Location();
+				if (!combatEnemy->ReachableWalking(player) || combatEnemy->Location()!=before)
+					Exception::Throw("Walking reachability must accept pawn contact without moving the pawn");
+				auto* actorClass=packages->GetPackage("Engine")->GetClass("Actor");
+				auto* elevated=UObject::Cast<UActor>(packages->GetTransientPackage()->NewObject("RuneElevatedGoal",actorClass,ObjectFlags::Transient));
+				elevated->Location()=player->Location()+vec3(0,0,512);
+				if (combatEnemy->ReachableWalking(elevated) || combatEnemy->Location()!=before)
+					Exception::Throw("Walking reachability accepted an elevated unreachable goal");
+				auto* blocker=player->Spawn(packages->GetPackage("RuneI")->GetClass("Stool"),{}, {},(player->Location()+before)*0.5f,Rotator(0,0,0));
+				if (!blocker) Exception::Throw("Could not spawn reachability obstacle");
+				blocker->SetCollisionSize(40,256);
+				blocker->SetCollision(true,true,true);
+				bool blocked=combatEnemy->ReachableWalking(player);
+				blocker->Destroy();
+				if (blocked || combatEnemy->Location()!=before) Exception::Throw("Walking reachability ignored an intervening obstacle");
+				LogMessage("RUNE_REACHABILITY_OK pawn_contact=1 elevated=0 obstructed=0 location_preserved=1");
+			}
+		}
+		if (combatEnemy && probeFrame%60==0 && viewport->Actor())
+		{
+			auto* player=viewport->Actor();
+			auto* weapon=combatEnemy->GetUObject("Weapon");
+			auto* shield=player->GetUObject("Shield");
+			auto* proxy=player->GetUObject("AnimProxy");
+			LogMessage("RUNE_ENCOUNTER frame="+std::to_string(probeFrame)+" enemy_health="+std::to_string(combatEnemy->Health())+
+				" enemy_state="+combatEnemy->GetStateName().ToString()+" enemy_anim="+combatEnemy->AnimSequence().ToString()+
+				" enemy_weapon="+(weapon?weapon->Class->Name.ToString():"None")+" enemy_destroyed="+std::to_string((bool)combatEnemy->bDeleteMe())+
+				" player_health="+std::to_string(player->Health())+" player_state="+player->GetStateName().ToString()+
+				" player_proxy="+(proxy?proxy->GetStateName().ToString():"None")+" player_shield="+(shield?shield->Class->Name.ToString():"None")+
+				" shield_health="+std::to_string(shield?shield->GetInt("Health"):0)+
+				" distance="+std::to_string(length(combatEnemy->Location()-player->Location())));
+		}
+		if (blockFrame>0 && probeFrame==blockFrame) OnWindowKeyDown(EInputKey::IK_RControl);
+		if (blockFrame>0 && probeFrame==blockFrame+blockHold) OnWindowKeyUp(EInputKey::IK_RControl);
 		if (fireProbeFrame>0 && viewport->Actor())
 		{
+			int attackFrame=probeFrame-fireProbeFrame;
+			bool repeatAttack=fireRepeat>fireHoldFrames && viewport->Actor()->Health()>0;
 			auto logProxy=[&]()
 			{
 				auto* proxy=UObject::TryCast<UActor>(viewport->Actor()->GetUObject("AnimProxy"));
 				LogMessage("RUNE_FIRE_PROXY state="+(proxy?proxy->GetStateName().ToString():"None")+" animation="+(proxy?proxy->AnimSequence().ToString():"None")+" rate="+std::to_string(proxy?proxy->AnimRate():0)+" frame="+std::to_string(proxy?proxy->AnimFrame():0));
 			};
-			if (probeFrame==fireProbeFrame)
+			if (probeFrame==fireProbeFrame || (repeatAttack && attackFrame>0 && attackFrame%fireRepeat==0))
 			{
 				auto* weapon=viewport->Actor()->GetUObject("Weapon");
 				LogMessage("RUNE_FIRE_BEGIN weapon="+(weapon?weapon->Class->Name.ToString():"None")+" state="+viewport->Actor()->GetStateName().ToString());
@@ -353,7 +444,7 @@ void Engine::Run()
 				logProxy();
 			}
 			if (probeFrame==fireProbeFrame+20) logProxy();
-			if (probeFrame==fireProbeFrame+60)
+			if (probeFrame==fireProbeFrame+fireHoldFrames || (fireRepeat>fireHoldFrames && attackFrame>0 && attackFrame%fireRepeat==fireHoldFrames))
 			{
 				OnWindowKeyUp(EInputKey::IK_LeftMouse);
 				auto* weapon=viewport->Actor()->GetUObject("Weapon");

@@ -30,3 +30,7 @@ python3 Tools/RuneValidation/android_present.py --device 192.168.68.51:37547 \
 Use `--adb /path/to/adb` if needed. It reads the game's BLAST SurfaceView, deduplicates actual-present timestamps, discards history before the first poll, and writes JSON plus raw timestamps. No fresh timestamps means failure, not a zero or inferred FPS. `--samples 60` takes roughly 30–40 seconds including wireless command overhead. Keep the same app instance alive throughout.
 
 On this OPPO, the hardware FPS lines and presentation timestamps exposed 60 Hz even while `dumpsys display` claimed a 120 Hz mode. See `Docs/RunePort/PERFORMANCE.md` before making device-policy changes. This helper does not alter any policy.
+
+## Enemy encounter checks
+
+`android_combat.py` runs one bounded installed-app encounter at a time and asserts the expected damage/death/shield outcome. Use the commands in `Android/README.md`. It force-stops only the prototype and does not change device policy or original assets. Final results and source evidence are in `Docs/RunePort/COMBAT.md`.
