@@ -46,10 +46,12 @@ available GPU clocks changed. This does not establish sustained120FPS or a
 controlled speedup. In-pass resolve and store-discard experiments default off.
 Continue campaign progression, enemy mechanics and blockers with native4x checks.
 
-No new game assets or saves belong in Git. The v0.7.0-playability candidate APK preserves the existing package and local
-signing key. Its hash and installed-device verification are recorded in
-`Docs/RunePort/evidence/playability/installed-build.json`. Check the GitHub release
-for publication status; v0.6.1-pickup was the preceding published release.
+No new game assets or saves belong in Git. [v0.7.0-playability](https://github.com/Mokomis/rune-classic-android/releases/tag/v0.7.0-playability)
+is published as a private prerelease, with the installed APK and checksum. Its
+source target is `9ae1180b96f0363c0f542eb8533e5b7c2fa9860f`; the package and local
+signing key are preserved. GitHub's uploaded-asset digest matches the installed
+APK. See `Docs/RunePort/evidence/playability/installed-build.json`.
+The tablet is left in a normal icon-launch session, outside isolated test saves.
 Latest playability logs are under `Docs/RunePort/evidence/playability/`.
 
 ## Current outcome

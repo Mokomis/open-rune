@@ -6,5 +6,9 @@
   "refresh_rule": "persist.opdrr.42800e61=3",
   "rendering": "2520x1680 Native Original 4x MSAA",
   "normal_saves": "four saved-slot hashes match checkpoint before playability tests",
-  "release_tag": "v0.7.0-playability"
+  "release_tag": "v0.7.0-playability",
+  "release_url": "https://github.com/Mokomis/rune-classic-android/releases/tag/v0.7.0-playability",
+  "release_source_commit": "9ae1180b96f0363c0f542eb8533e5b7c2fa9860f",
+  "github_asset_sha256": "e486d8db8ff94b7bf6114422077e8c52c31bb1ccc01fa4db387e4a0340050a19",
+  "final_session": "normal icon launch, no diagnostic save directory"
 }
