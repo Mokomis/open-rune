@@ -10,7 +10,7 @@ Native ARM64 Android adaptation of SurrealEngine for Rune Classic 1.11. This is 
 - [Recovery tools and recovered UnrealScript](Tools/RuneRecovery/README.md)
 - [Upstream project README](Docs/Upstream-README.md)
 
-The installed prototype renders Rune on OPPO Pad Mini OPD2515 with Vulkan, accepts basic touch movement/look/attack input, and passes controlled walking and stool-destruction tests. Enemy encounters, campaign progression and save/load are not validated. Display sizing/orientation remains a known issue. Short walking tests measured about 60 FPS before a per-app 120 Hz request and about 69 FPS after it; this is not a sustained-performance guarantee.
+The installed prototype runs natively on OPPO Pad Mini OPD2515 with Vulkan at 2520×1680. Goblin combat, shields, camera fading, direct-script limb severing, thrown/dropped weapon recovery, campaign entry, isolated save/load and two original level exits have passed bounded checks. Native displayed FPS measures 118.98–119.68 in combat, the village opening and underwater; save/load and level transitions still pause briefly. Full campaign compatibility is not established. See [current coverage and FPS](Docs/RunePort/CAMPAIGN.md) and [dynamic-joint implementation](Docs/RunePort/DYNAMIC-JOINTS.md).
 
 ## Source and assets
 
