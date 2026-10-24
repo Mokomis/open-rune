@@ -11,24 +11,28 @@
 #include "Packages/Engine/Actors/Info/ULevelInfo.h"
 #include "Packages/Engine/Actors/NavigationPoint/UNavigationPoint.h"
 #include "Packages/Engine/Resources/Mesh/USkeletalMesh.h"
+#include "Packages/Engine/Resources/Mesh/USkelModel.h"
 #include "Packages/Engine/Resources/Level/UModel.h"
 
 bool VisibleMesh::DrawMesh(VisibleFrame* frame, UActor* actor, bool wireframe, bool translucentPass)
 {
-	UMesh* mesh = actor->Mesh();
+	UMesh* mesh = GetRuneDisplayMesh(actor);
 	if (!mesh)
 		return false;
+	if (auto* rune=UObject::TryCast<USkelModel>(mesh))
+		rune->PrepareMesh(actor->GetByte("SkelMesh"),actor->AnimSequence().IsNone() ? actor->RuneResetSequence : actor->AnimSequence(),actor->AnimFrame(),actor);
 
 	engine->render->Stats.Actors++;
 	engine->Level->Light.UpdateLightList(actor);
 
 	// DrawDebugInfo(frame, actor);
 
-	mat4 objectToWorld = mat4::translate(actor->Location() + actor->PrePivot()) * Coords::Rotation(actor->Rotation()).ToMatrix() * mat4::scale(actor->DrawScale());
+	mat4 objectToWorld = GetRuneActorToWorld(actor);
 	mat4 meshToWorld = objectToWorld * mesh->meshToObject;
 
 	// Note: using transpose seems to be wrong here
 	mat3 meshNormalToWorld = mat3(Coords::Rotation(actor->Rotation()).ToMatrix() * Coords::Rotation(mesh->RotOrigin).ToMatrix());
+	if (engine->LaunchInfo.IsRune() && actor->bCarriedItem()) meshNormalToWorld=mat3(objectToWorld*mesh->meshToObject);
 
 	bool needsTranslucentPass = DrawMeshAtLocation(frame, actor, actor, mesh, meshToWorld, meshNormalToWorld, translucentPass);
 
@@ -101,7 +105,13 @@ bool VisibleMesh::DrawMesh(VisibleFrame* frame, UActor* actor, UActor* lightLoca
 	int vertexOffsets[3];
 	float t0, t1;
 
-	if (animFrame >= 0.0f)
+	if (UObject::TryCast<USkelModel>(mesh))
+	{
+		// The Rune adapter skins the current pose on demand, not a vertex-frame array.
+		vertexOffsets[0]=vertexOffsets[1]=vertexOffsets[2]=0;
+		t0=t1=0.0f;
+	}
+	else if (animFrame >= 0.0f)
 	{
 		int frame0 = (int)animFrame;
 		int frame1 = frame0 + 1;
@@ -155,6 +165,12 @@ bool VisibleMesh::DrawMesh(VisibleFrame* frame, UActor* actor, UActor* lightLoca
 			continue;
 
 		uint32_t renderflags = tri.PolyFlags | polyflags;
+		if (UObject::TryCast<USkelModel>(mesh))
+		{
+			auto* groupFlags=static_cast<int*>(actor->GetProperty("SkelGroupFlags"));
+			renderflags=(uint32_t)groupFlags[tri.TextureIndex]|polyflags;
+			if (renderflags&PF_Invisible) continue;
+		}
 		UTexture* tex = (renderflags & PF_Environment) ? engine->render->Mesh.envmap : engine->render->Mesh.textures[tri.TextureIndex];
 		if (!tex)
 			continue;
@@ -286,7 +302,14 @@ void VisibleMesh::SetupMeshTextures(UActor* actor, UMesh* mesh)
 	for (int i = 0; i < (int)mesh->Textures.size(); i++)
 	{
 		// Multiskins always take precedent
-		UTexture* tex = actor->GetMultiskin(i);
+		UTexture* tex = nullptr;
+		if (UObject::TryCast<USkelModel>(mesh))
+		{
+			auto* skins=static_cast<UTexture**>(actor->GetProperty("SkelGroupSkins"));
+			engine->render->Mesh.textures[i]=skins[i] ? skins[i] : mesh->Textures[i];
+			continue;
+		}
+		tex = actor->GetMultiskin(i);
 		if (!tex)
 		{
 			// Skin acts as MultiSkin[0], unless the mesh group has no texture

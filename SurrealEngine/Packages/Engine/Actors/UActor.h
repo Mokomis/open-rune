@@ -502,6 +502,9 @@ public:
 	float AIVisibility(std::optional<bool> bIncludeVelocity);
 
 	void UpdateBspInfo();
+	// Rune cache initialization is per actor, not per shared model resource.
+	NameString RuneResetSequence;
+	Rotator RuneJointOffsets[50] = {};
 	void AddToBspNode(BspNode* node);
 	void RemoveFromBspNode();
 	static int NodeAABBOverlap(const vec3& center, const vec3& extents, BspNode* node);

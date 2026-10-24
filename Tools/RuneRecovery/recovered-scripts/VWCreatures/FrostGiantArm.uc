@@ -1,0 +1,2 @@
+class FrostGiantArm expands LimbWeapon;
+

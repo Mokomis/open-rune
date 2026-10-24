@@ -1,0 +1,2 @@
+class RBrowserFavoriteServers expands UBrowserFavoriteServers;
+

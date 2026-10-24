@@ -50,7 +50,8 @@ void UStructProperty::LoadStructMemberValue(void* data, ObjectStream* stream)
 	for (UProperty* fieldprop : Struct->Properties)
 	{
 		void* fielddata = (uint8_t*)data + fieldprop->DataOffset.DataOffset;
-		fieldprop->LoadStructMemberValue(fielddata, stream);
+		for (int i=0;i<fieldprop->ArrayDimension;i++)
+			fieldprop->LoadStructMemberValue((uint8_t*)fielddata+i*fieldprop->ElementPitch(), stream);
 	}
 }
 
@@ -73,7 +74,8 @@ void UStructProperty::SaveStructMemberValue(void* data, PackageStreamWriter* str
 	for (UProperty* fieldprop : Struct->Properties)
 	{
 		void* fielddata = (uint8_t*)data + fieldprop->DataOffset.DataOffset;
-		fieldprop->SaveStructMemberValue(fielddata, stream);
+		for (int i=0;i<fieldprop->ArrayDimension;i++)
+			fieldprop->SaveStructMemberValue((uint8_t*)fielddata+i*fieldprop->ElementPitch(), stream);
 	}
 }
 

@@ -2,11 +2,32 @@ cmake_minimum_required(VERSION 3.15)
 
 project(SurrealEngine)
 
+if(ANDROID)
+	set(SURREAL_ANDROID_SDL_SOURCE "" CACHE PATH "SDL2 source directory for Android")
+	if(NOT EXISTS "${SURREAL_ANDROID_SDL_SOURCE}/CMakeLists.txt")
+		message(FATAL_ERROR "Set SURREAL_ANDROID_SDL_SOURCE to an SDL2 source checkout")
+	endif()
+	set(SDL_TEST OFF CACHE BOOL "" FORCE)
+	set(SDL_SHARED ON CACHE BOOL "" FORCE)
+	set(SDL_STATIC OFF CACHE BOOL "" FORCE)
+	add_subdirectory("${SURREAL_ANDROID_SDL_SOURCE}" "${CMAKE_BINARY_DIR}/SDL2")
+	file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/android-includes")
+	file(CREATE_LINK "${SURREAL_ANDROID_SDL_SOURCE}/include" "${CMAKE_BINARY_DIR}/android-includes/SDL2" SYMBOLIC)
+	set(SDL2_INCLUDE_DIRS "${CMAKE_BINARY_DIR}/android-includes")
+	set(SDL2_FOUND TRUE)
+	set(ENABLE_SDL2 ON CACHE BOOL "" FORCE)
+	set(ENABLE_SDL3 OFF CACHE BOOL "" FORCE)
+	set(ENABLE_OPENGL OFF CACHE BOOL "" FORCE)
+	set(ENABLE_METAL OFF CACHE BOOL "" FORCE)
+	set(ALSOFT_EXAMPLES OFF CACHE BOOL "" FORCE)
+	set(ALSOFT_UTILS OFF CACHE BOOL "" FORCE)
+endif()
+
 add_subdirectory(Thirdparty/openmpt)
 add_subdirectory(SurrealGPU)
 add_subdirectory(SurrealWidgets)
 
-if (WIN32 OR APPLE)
+if (WIN32 OR APPLE OR ANDROID)
 	add_subdirectory(Thirdparty/openal-soft)
 endif()
 
@@ -34,6 +55,10 @@ set(SURREALCOMMON_SOURCES
 	SurrealEngine/Precomp.h
 	SurrealEngine/GameApp.cpp
 	SurrealEngine/GameApp.h
+	SurrealEngine/Packages/Engine/Resources/Mesh/USkelModel.cpp
+	SurrealEngine/Packages/Engine/Resources/Mesh/USkelModel.h
+	SurrealEngine/Native/NRune.cpp
+	SurrealEngine/Native/NRune.h
 	SurrealEngine/EditorApp.cpp
 	SurrealEngine/EditorApp.h
 	SurrealEngine/DebuggerApp.cpp
@@ -1116,6 +1141,9 @@ elseif(APPLE)
 	set(SURREALCOMMON_LIBS ${SURREALCOMMON_LIBS} ${CMAKE_DL_LIBS} OpenAL::OpenAL)
 	add_definitions(-DUNIX -D_UNIX)
 	add_link_options(-pthread)
+elseif(ANDROID)
+	set(SURREALCOMMON_LIBS ${SURREALCOMMON_LIBS} ${CMAKE_DL_LIBS} OpenAL::OpenAL SDL2::SDL2 log android)
+	add_definitions(-DUNIX -D_UNIX)
 elseif(HAIKU)
 	set(SURREALCOMMON_SOURCES ${SURREALCOMMON_SOURCES})
 	set(SURREALCOMMON_LIBS ${SURREALCOMMON_LIBS} ${SURREALCOMMON_UNIX_LIBS} ${CMAKE_DL_LIBS} -lbe -lnetwork)
@@ -1151,6 +1179,11 @@ target_precompile_headers(SurrealCommon PRIVATE $<$<COMPILE_LANGUAGE:CXX>:${CMAK
 add_executable(SurrealEngine WIN32 MACOSX_BUNDLE ${SURREALENGINE_SOURCES})
 target_link_libraries(SurrealEngine SurrealCommon ${SURREALCOMMON_LIBS})
 set_target_properties(SurrealEngine PROPERTIES CXX_STANDARD 20)
+if(ANDROID)
+	add_library(runeclassic SHARED Android/MainAndroid.cpp)
+	target_link_libraries(runeclassic SurrealCommon ${SURREALCOMMON_LIBS})
+	set_target_properties(runeclassic PROPERTIES CXX_STANDARD 20)
+endif()
 
 add_executable(SurrealEditor WIN32 MACOSX_BUNDLE ${SURREALEDITOR_SOURCES})
 target_link_libraries(SurrealEditor SurrealCommon ${SURREALCOMMON_LIBS})
@@ -1173,6 +1206,17 @@ function( create_zip_source_groups FOLDER_NAME ZIP_DIR )
 endfunction()
 
 function( add_zip ZIP_NAME ZIP_DIR )
+	if(ANDROID)
+		set(SURREAL_HOST_ZIPDIR "" CACHE FILEPATH "Host zipdir executable for cross compilation")
+		if(NOT EXISTS "${SURREAL_HOST_ZIPDIR}")
+			message(FATAL_ERROR "Set SURREAL_HOST_ZIPDIR to a zipdir executable built for the build host")
+		endif()
+		add_custom_command(OUTPUT ${CMAKE_BINARY_DIR}/${ZIP_NAME}
+			COMMAND "${SURREAL_HOST_ZIPDIR}" ${CMAKE_BINARY_DIR}/${ZIP_NAME} ${ZIP_DIR}
+			DEPENDS "${SURREAL_HOST_ZIPDIR}")
+		add_custom_target(Resources ALL DEPENDS ${CMAKE_BINARY_DIR}/${ZIP_NAME})
+		return()
+	endif()
 
 	# Add command for building the zip file
 	add_custom_command( OUTPUT ${CMAKE_BINARY_DIR}/${ZIP_NAME}
@@ -1227,6 +1271,9 @@ endif()
 add_zip(SurrealEngine.pk3 ${CMAKE_CURRENT_SOURCE_DIR}/Resources)
 
 add_dependencies(SurrealEngine Resources)
+if(ANDROID)
+	add_dependencies(runeclassic Resources)
+endif()
 add_dependencies(SurrealEditor Resources)
 
 if(WIN32)

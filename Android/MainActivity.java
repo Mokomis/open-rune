@@ -1,0 +1,140 @@
+package org.runeclassic.port;
+
+import org.libsdl.app.SDLActivity;
+import android.os.Bundle;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.HashSet;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.WindowManager;
+import android.view.SurfaceView;
+import android.view.SurfaceHolder;
+import android.view.Surface;
+import android.widget.Button;
+import android.widget.RelativeLayout;
+
+public class MainActivity extends SDLActivity {
+    private final HashSet<Integer> heldKeys=new HashSet<>();
+    private int dp(int value) { return Math.round(value*getResources().getDisplayMetrics().density); }
+    private void key(int code,boolean down) {
+        if(down) { if(heldKeys.add(code)) onNativeKeyDown(code); }
+        else if(heldKeys.remove(code)) onNativeKeyUp(code);
+    }
+    private void button(RelativeLayout overlay,String label,int code,int x,int y,boolean right) {
+        Button button=new Button(this);
+        button.setText(label);
+        button.setTextSize(13);
+        button.setAllCaps(false);
+        button.setPadding(0,0,0,0);
+        button.setAlpha(0.65f);
+        RelativeLayout.LayoutParams pos=new RelativeLayout.LayoutParams(dp(64),dp(56));
+        pos.addRule(RelativeLayout.ALIGN_PARENT_BOTTOM);
+        pos.addRule(right?RelativeLayout.ALIGN_PARENT_RIGHT:RelativeLayout.ALIGN_PARENT_LEFT);
+        pos.bottomMargin=dp(y);
+        if(right) pos.rightMargin=dp(x); else pos.leftMargin=dp(x);
+        overlay.addView(button,pos);
+        button.setOnTouchListener((view,event)-> {
+            int action=event.getActionMasked();
+            if(action==MotionEvent.ACTION_DOWN) key(code,true);
+            if(action==MotionEvent.ACTION_UP || action==MotionEvent.ACTION_CANCEL) key(code,false);
+            return true;
+        });
+    }
+    private void addTouchControls() {
+        RelativeLayout overlay=new RelativeLayout(this);
+        overlay.setMotionEventSplittingEnabled(true);
+        View look=new View(this);
+        RelativeLayout.LayoutParams area=new RelativeLayout.LayoutParams(getResources().getDisplayMetrics().widthPixels/2,-1);
+        area.addRule(RelativeLayout.ALIGN_PARENT_RIGHT);
+        overlay.addView(look,area);
+        look.setOnTouchListener(new View.OnTouchListener() {
+            int pointer=-1; float x,y;
+            public boolean onTouch(View view,MotionEvent event) {
+                int action=event.getActionMasked();
+                if(action==MotionEvent.ACTION_DOWN) { pointer=event.getPointerId(0); x=event.getX(); y=event.getY(); }
+                else if(action==MotionEvent.ACTION_MOVE) {
+                    int i=event.findPointerIndex(pointer);
+                    if(i>=0) { float nx=event.getX(i),ny=event.getY(i); onNativeMouse(0,MotionEvent.ACTION_MOVE,(nx-x)*0.5f,(ny-y)*0.5f,true); x=nx; y=ny; }
+                } else if(action==MotionEvent.ACTION_UP || action==MotionEvent.ACTION_CANCEL) pointer=-1;
+                return true;
+            }
+        });
+        button(overlay,"↑",KeyEvent.KEYCODE_W,76,132,false);
+        button(overlay,"←",KeyEvent.KEYCODE_A,12,76,false);
+        button(overlay,"↓",KeyEvent.KEYCODE_S,76,76,false);
+        button(overlay,"→",KeyEvent.KEYCODE_D,140,76,false);
+        button(overlay,"Attack",KeyEvent.KEYCODE_ENTER,12,76,true);
+        button(overlay,"Jump",KeyEvent.KEYCODE_SPACE,80,20,true);
+        button(overlay,"Block",KeyEvent.KEYCODE_CTRL_RIGHT,12,132,true);
+        button(overlay,"Menu",KeyEvent.KEYCODE_ESCAPE,12,20,false);
+        mLayout.addView(overlay,new RelativeLayout.LayoutParams(-1,-1));
+    }
+    @Override protected String[] getLibraries() {
+        return new String[]{"SDL2", "openal", "SurrealVideo", "runeclassic"};
+    }
+    @Override public void setOrientationBis(int width,int height,boolean resizable,String hint) {
+        super.setOrientationBis(width,height,resizable,"LandscapeLeft LandscapeRight");
+    }
+    @Override protected void onCreate(Bundle state) {
+        try (InputStream input=getAssets().open("SurrealEngine.pk3");
+             FileOutputStream output=new FileOutputStream(new File(getFilesDir(),"SurrealEngine.pk3"))) {
+            byte[] bytes=new byte[65536];
+            int count;
+            while((count=input.read(bytes))!=-1) output.write(bytes,0,count);
+        } catch(Exception e) { throw new RuntimeException("Could not prepare game resources",e); }
+        super.onCreate(state);
+        int refresh=getIntent().getIntExtra("refresh",120);
+        if(refresh>0) {
+            WindowManager.LayoutParams params=getWindow().getAttributes();
+            params.preferredRefreshRate=refresh;
+            getWindow().setAttributes(params);
+            if(android.os.Build.VERSION.SDK_INT>=30) {
+                ((SurfaceView)mSurface).getHolder().addCallback(new SurfaceHolder.Callback() {
+                    public void surfaceCreated(SurfaceHolder holder) { holder.getSurface().setFrameRate(refresh,Surface.FRAME_RATE_COMPATIBILITY_DEFAULT); }
+                    public void surfaceChanged(SurfaceHolder holder,int format,int width,int height) { holder.getSurface().setFrameRate(refresh,Surface.FRAME_RATE_COMPATIBILITY_DEFAULT); }
+                    public void surfaceDestroyed(SurfaceHolder holder) {}
+                });
+            }
+        }
+        addTouchControls();
+    }
+    @Override protected void onPause() {
+        for(int code:new HashSet<>(heldKeys)) key(code,false);
+        super.onPause();
+    }
+    @Override protected void onDestroy() {
+        super.onDestroy();
+        // SDL has joined the engine thread. The engine's process-wide native
+        // registries require a fresh process for the next game session.
+        android.os.Process.killProcess(android.os.Process.myPid());
+    }
+    @Override protected String[] getArguments() {
+        ArrayList<String> args=new ArrayList<>();
+        args.add("--direct");
+        args.add("--close-menu");
+        args.add("--url="+getIntent().getStringExtra("map"));
+        if(getIntent().getStringExtra("map")==null) args.set(2,"--url=DM-Hildir.run");
+        int frames=getIntent().getIntExtra("frames",0);
+        if(frames>0) {
+            args.add("--maxframes="+frames);
+            args.add("--capture-frame="+new File(getFilesDir(),"frame.ppm").getAbsolutePath());
+        }
+        int profile=getIntent().getIntExtra("profile",0);
+        if(profile>0) args.add("--profile-frames="+profile);
+        if(getIntent().hasExtra("msaa")) args.add("--render-msaa="+getIntent().getIntExtra("msaa",2));
+        if(getIntent().hasExtra("vsync")) args.add("--render-vsync="+getIntent().getIntExtra("vsync",1));
+        int forward=getIntent().getIntExtra("forward",0);
+        if(forward>0) args.add("--probe-forward-frames="+forward);
+        int fire=getIntent().getIntExtra("fire",0);
+        if(fire>0) args.add("--probe-fire-frame="+fire);
+        String target=getIntent().getStringExtra("target");
+        if(target!=null) args.add("--probe-target="+target);
+        if(getIntent().getBooleanExtra("traceCombat",false)) args.add("--trace-rune-combat");
+        args.add(new File(getFilesDir(),"game").getAbsolutePath());
+        return args.toArray(new String[0]);
+    }
+}

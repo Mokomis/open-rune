@@ -1,0 +1,12 @@
+libc++abi: terminating due to uncaught exception of type std::runtime_error: Could not create /Users/rwillmore/.config/SurrealEngine/SE-Log-LastRun.txt
+at Exception::CaptureStackFrames(std::__1::basic_ostringstream<char, std::__1::char_traits<char>, std::__1::allocator<char>>&, int) + 88
+at Exception::Throw(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&) + 200
+at File::create_always(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&) + 168
+at File::write_all_text(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&) + 28
+at Logger::SaveLogAsPlaintext(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&) const + 736
+at Engine::~Engine() + 192
+at GameApp::main(Array<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>) + 1656
+at main + 316
+at start + 6992
+
+RUNE_MODEL_OK meshes=25 joints=38 sequences=612 frames=15594 vertices=659 triangles=1319

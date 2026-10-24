@@ -1,0 +1,5955 @@
+{
+  "file": "VWCreatures.u",
+  "sha256": "8f819805a8b8c98a89831e6097e5542585b9427d94403d179c09dab64e266d61",
+  "version": 69,
+  "licensee": 0,
+  "names": [
+    "None",
+    "InternalTime",
+    "Color",
+    "VWCreatures",
+    "System",
+    "Engine",
+    "Core",
+    "MipZero",
+    "VSize",
+    "UBits",
+    "VBits",
+    "VClamp",
+    "UClamp",
+    "bMasked",
+    "Palette",
+    "USize",
+    "MaxColor",
+    "RuneI",
+    "wav",
+    "Begin",
+    "JointDamaged",
+    "Skeletonarmlegspine",
+    "Giantfg_armleg",
+    "Skeletal",
+    "SkelGroupSkins",
+    "HitWall",
+    "chest",
+    "BeginState",
+    "DrawScale",
+    "HelHoundlegs",
+    "DrawType",
+    "AmbientWaitSounds",
+    "BodyPartHealth",
+    "AmbientFightSounds",
+    "Drop",
+    "baseframe",
+    "EndState",
+    "Head",
+    "CollisionHeight",
+    "MatterForJoint",
+    "Base",
+    "WeaponDeactivate",
+    "EnemyAcquired",
+    "lshoulda",
+    "rshouldb",
+    "SkelMesh",
+    "rshoulda",
+    "special",
+    "lshouldb",
+    "StartStowWeapon",
+    "lankle",
+    "Skeletonhead",
+    "lknee",
+    "LongFall",
+    "rclav",
+    "rankle",
+    "PostBeginPlay",
+    "lelbow",
+    "rwrist",
+    "Health",
+    "lwrist",
+    "Tick",
+    "Die",
+    "rhip",
+    "Bump",
+    "AmbientFightSoundDelay",
+    "lhip",
+    "Landed",
+    "SLog",
+    "Timer",
+    "CollisionRadius",
+    "rknee",
+    "relbow",
+    "AcquireSound",
+    "Active",
+    "pileA",
+    "SeveredLimbClass",
+    "lclav",
+    "pileB",
+    "base_torso",
+    "pelvis",
+    "CanPickup",
+    "WarnTarget",
+    "torso",
+    "base_head",
+    "ClearSwipeArray",
+    "SubstituteMesh",
+    "FindWanderDestination",
+    "Jaw",
+    "offset",
+    "ltoe",
+    "rtoe",
+    "headb",
+    "HitSound1",
+    "Style",
+    "HitSound2",
+    "Settling",
+    "hairb",
+    "haira",
+    "HitSound3",
+    "Die2",
+    "LightEffect",
+    "Die3",
+    "PainSkin",
+    "attach_hand",
+    "spineb",
+    "neck",
+    "attach_shielda",
+    "L_Eye",
+    "R_Eye",
+    "base_chest",
+    "lhand",
+    "rhand",
+    "WeaponActivate",
+    "DisableSwipeTrail",
+    "AnimSequence",
+    "Inactive",
+    "bHidden",
+    "ApplyGoreCap",
+    "bCollideActors",
+    "Died",
+    "BodyPartForPolyGroup",
+    "EnableSwipeTrail",
+    "LightSaturation",
+    "LightRadius",
+    "AmbientWaitSoundDelay",
+    "bBurnable",
+    "CheckForEnemies",
+    "LightCone",
+    "LightHue",
+    "StartShield",
+    "SpawnBloodSpray",
+    "HelHoundPaw",
+    "SkeletonEffect",
+    "Giantfg_head",
+    "bStartsInPile",
+    "attatch_sword",
+    "attach_hammer",
+    "attach_axe",
+    "GroundSpeed",
+    "SkelActor",
+    "BirthAnimation",
+    "PileAnimation",
+    "ZoneChange",
+    "birthA",
+    "birthB",
+    "PlayPiledUp",
+    "PlayBirth",
+    "SkeletonSmash",
+    "SkeletonPile",
+    "Startup",
+    "SkeletonBirth",
+    "SpawnEffects",
+    "Headless",
+    "AttachBloodEffect",
+    "WaitAround",
+    "CombatRange",
+    "DetachBloodEffect",
+    "Dropping",
+    "FadeOut",
+    "SwipeClass",
+    "SwingAt",
+    "MoveAround",
+    "LightBrightness",
+    "BrightnessFade",
+    "Vector",
+    "Destroyed",
+    "bSystemOneShot",
+    "ParticleTexture",
+    "Trigger",
+    "ScaleMin",
+    "ScaleMax",
+    "ScaleDeltaX",
+    "ScaleDeltaY",
+    "LifeSpanMin",
+    "LifeSpanMax",
+    "Skeletonribspelvis",
+    "bAlphaFade",
+    "bOneShot",
+    "Touch",
+    "DeathFX",
+    "LandSoundLava",
+    "LandSoundMud",
+    "LandSoundWater",
+    "LandSoundEarth",
+    "LandSoundSnow",
+    "LandSoundIce",
+    "LandSoundFlesh",
+    "LandSoundStone",
+    "BirthEffect",
+    "LandSoundMetal",
+    "BirthSound",
+    "LandSoundWood",
+    "HeadZoneChange",
+    "Texture",
+    "Giantfg_neckgore",
+    "Giantfg_torso",
+    "SkeletonRibs",
+    "SkeletonRaisedB",
+    "SkeletonRaisedA",
+    "SkeletonLight",
+    "SkeletonFlash",
+    "SkeletonDecoration",
+    "SkeletonBone",
+    "SkeletonArm",
+    "HelHoundLight",
+    "LandGrunt",
+    "HelHoundEyes",
+    "HelHoundEyeFlame",
+    "Giant2",
+    "FrostGiantHead",
+    "FrostGiantArm",
+    "HelHound",
+    "Giant",
+    "SnowbeastJaws",
+    "bBloodyHead",
+    "SpawnBloodSplot",
+    "EyeFlame",
+    "ChainOnWeapon",
+    "SpawnStartInventory",
+    "LevelInfo",
+    "sword",
+    "Hammer",
+    "axe",
+    "GlowEyes",
+    "InCombatRange",
+    "AfterSpawningInventory",
+    "Fight",
+    "Weapon",
+    "BackFromSubState",
+    "InMeleeRange",
+    "GetEnemyProximity",
+    "ValidEnemy",
+    "StartWeapon",
+    "KilledBy",
+    "Fighting",
+    "Velocity",
+    "PreBeginPlay",
+    "Sounds",
+    "Fire",
+    "Skeleton",
+    "bStatic",
+    "Dying",
+    "DamageType",
+    "PlayWaiting",
+    "Shield",
+    "WalkingSpeed",
+    "Amplitude",
+    "IDL_ALL_xstow1_AA0S",
+    "IDL_ALL_sstow1_AA0S",
+    "IDL_ALL_hstow1_AA0S",
+    "bCollideWorld",
+    "MatterTrace",
+    "bStasis",
+    "Torch",
+    "bNetTemporary",
+    "Throw",
+    "ApplyPainToJoint",
+    "PlayMoving",
+    "rhorn",
+    "lhorn",
+    "horns",
+    "ulip",
+    "llip",
+    "LifeSpan",
+    "CanBeUsed",
+    "SpawnHitEffect",
+    "neutral_idle",
+    "SpawnBodyGibs",
+    "ReplaceWithCarcass",
+    "ShrinkCollisionHeight",
+    "spinea",
+    "CanStabActor",
+    "ExpandCollisionRadius",
+    "ParticleCount",
+    "LimbSevered",
+    "BodyPartCritical",
+    "FadeRate",
+    "ExtendedLength",
+    "ExpireTime",
+    "Breath",
+    "AlphaStart",
+    "HelHoundtorso",
+    "berzerkambient03",
+    "berzerkhit02",
+    "berzerkhit03",
+    "berzerkdeath02",
+    "berzerksee01",
+    "Zombie",
+    "zombiehit01",
+    "zombiehit02",
+    "zombiehit03",
+    "Sark",
+    "sarkland02",
+    "berzerkattack03",
+    "SwipeSpeed",
+    "WeaponSwipe",
+    "berzerkattack02",
+    "Vikings",
+    "Z",
+    "WeaponSweepExtent",
+    "SnowBeast",
+    "PitchDeviation",
+    "Ragnar",
+    "matter",
+    "Loc",
+    "bRotateToDesired",
+    "DesiredRotation",
+    "bBounce",
+    "CreaturesSnd",
+    "SkelGroupFlags",
+    "Location",
+    "bSimFall",
+    "Other",
+    "bLookFocusPlayer",
+    "BodyPart",
+    "RotationRate",
+    "EventInstigator",
+    "HitLocation",
+    "Momentum",
+    "HitLoc",
+    "DeltaTime",
+    "Mass",
+    "HitNormal",
+    "HitActor",
+    "NewZone",
+    "Wall",
+    "HitNorm",
+    "pos",
+    "bFixedRotationDir",
+    "Owner",
+    "bCanFly",
+    "Palette8",
+    "Palette17",
+    "Palette15",
+    "Palette23",
+    "Palette12",
+    "Palette10",
+    "Palette16",
+    "Palette2",
+    "Palette21",
+    "Palette14",
+    "Palette18",
+    "Palette0",
+    "objects",
+    "bAvoidLedges",
+    "Effects",
+    "part",
+    "Ribs",
+    "Skull",
+    "Players",
+    "bWaterZone",
+    "Destination",
+    "Damage",
+    "MeleeRange",
+    "partclass",
+    "bStopMoveIfCombatRange",
+    "weapons",
+    "VikingAxe",
+    "sigurdaxe",
+    "VikingShield",
+    "InvisibleShort",
+    "RuneFX",
+    "BloodLustEyes",
+    "Flame",
+    "gore_bone",
+    "Palette1",
+    "Palette19",
+    "MovementSpeed",
+    "Enemy",
+    "joint",
+    "bOne",
+    "Rotation",
+    "wepRot",
+    "Time",
+    "RandRange",
+    "polygroup",
+    "A_AttackStandBReturn",
+    "A_AttackStandB",
+    "A_AttackStandAReturn",
+    "A_AttackStandA",
+    "A_AttackCReturn",
+    "A_AttackC",
+    "Light",
+    "A_AttackBReturn",
+    "ScriptPawn",
+    "A_AttackB",
+    "A_AttackAReturn",
+    "A_AttackA",
+    "item",
+    "NumEarthSounds",
+    "NumMetalSounds",
+    "NumStoneSounds",
+    "NumWoodSounds",
+    "Viking",
+    "ZoneInfo",
+    "bFallAtStartup",
+    "StowWeapon",
+    "NumFleshSounds",
+    "shooter",
+    "HitBreakableStone",
+    "InvisibleWeapon",
+    "LimbWeapon",
+    "TimeBetweenAttacks",
+    "HitBreakableWood",
+    "HitWeapon",
+    "HitShield",
+    "WeaponSwipeGray",
+    "WeaponSwipeFire",
+    "VikingShortSword",
+    "SarkEyeFlame",
+    "SpawnableLight",
+    "BloodMist",
+    "HitDirt",
+    "HitMetal",
+    "EnemyDist",
+    "VecToEnemy",
+    "EnemyMovement",
+    "debugstates",
+    "eyes",
+    "Jaws",
+    "glow",
+    "xRate",
+    "yRate",
+    "Decoration",
+    "HitStone",
+    "HitWood",
+    "HitFlesh",
+    "projSpeed",
+    "newHeadZone",
+    "MeleeType",
+    "Inventory",
+    "HighMask",
+    "LowMask",
+    "W",
+    "Pawn",
+    "Pitch",
+    "Actor",
+    "EMatterType",
+    "ReturnValue",
+    "t",
+    "i",
+    "SkelModel",
+    "j",
+    "Sound",
+    "Giantfg_armlegpain",
+    "Giantfg_torsopain",
+    "Giantfg_headpain",
+    "ScriptText",
+    "Roll",
+    "TouchTimer",
+    "HeadlessTimer",
+    "Class",
+    "Package",
+    "Yaw",
+    "X",
+    "Y",
+    "OffsetJointIndex",
+    "BaseJointIndex",
+    "speed",
+    "SystemLifeSpan",
+    "FireDir",
+    "ParticleSystem",
+    "TextBuffer",
+    "skeletonbirth01",
+    "skeletonsee01",
+    "skeletondeath01",
+    "skeletondecap01",
+    "skeletonfoot01",
+    "Object",
+    "Enum",
+    "bReturnVal",
+    "Function",
+    "aRot",
+    "State",
+    "Rotator",
+    "aLight",
+    "Killer",
+    "aWeapon",
+    "Struct",
+    "Name",
+    "curDestination",
+    "StructProperty",
+    "berzerkambient02",
+    "HelHoundlegspain",
+    "HelHoundtorsopain",
+    "houndamb01",
+    "houndamb02",
+    "houndarm01",
+    "houndattack01",
+    "houndattack02",
+    "hounddeath01",
+    "houndhit01",
+    "houndhit02",
+    "SkelFlash",
+    "VWHeads",
+    "ClassProperty",
+    "NameProperty",
+    "ObjectProperty",
+    "Distance",
+    "HueFade",
+    "SaturationFade",
+    "FloatProperty",
+    "HoundEyes",
+    "FadeChange",
+    "BoolProperty",
+    "IntProperty",
+    "ByteProperty",
+    "swipe"
+  ],
+  "imports": [
+    {
+      "class_package": "Core",
+      "type": "Package",
+      "outer": 0,
+      "name": "Core"
+    },
+    {
+      "class_package": "Core",
+      "type": "Package",
+      "outer": 0,
+      "name": "Engine"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -2,
+      "name": "Actor"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -1,
+      "name": "Object"
+    },
+    {
+      "class_package": "Core",
+      "type": "Package",
+      "outer": 0,
+      "name": "RuneI"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -1,
+      "name": "Function"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -2,
+      "name": "Pawn"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -2,
+      "name": "Weapon"
+    },
+    {
+      "class_package": "Core",
+      "type": "Struct",
+      "outer": -4,
+      "name": "Vector"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -1,
+      "name": "StructProperty"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -1,
+      "name": "ObjectProperty"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -1,
+      "name": "IntProperty"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -5,
+      "name": "ScriptPawn"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -1,
+      "name": "Class"
+    },
+    {
+      "class_package": "Core",
+      "type": "Package",
+      "outer": 0,
+      "name": "CreaturesSnd"
+    },
+    {
+      "class_package": "Core",
+      "type": "ObjectProperty",
+      "outer": -7,
+      "name": "Weapon"
+    },
+    {
+      "class_package": "Core",
+      "type": "Struct",
+      "outer": -4,
+      "name": "Rotator"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -5,
+      "name": "Viking"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -1,
+      "name": "TextBuffer"
+    },
+    {
+      "class_package": "Core",
+      "type": "ObjectProperty",
+      "outer": -3,
+      "name": "SkelGroupSkins"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -1,
+      "name": "FloatProperty"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -2,
+      "name": "Texture"
+    },
+    {
+      "class_package": "Core",
+      "type": "StructProperty",
+      "outer": -3,
+      "name": "Velocity"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -1,
+      "name": "BoolProperty"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -2,
+      "name": "Sound"
+    },
+    {
+      "class_package": "Core",
+      "type": "StructProperty",
+      "outer": -3,
+      "name": "Location"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -2,
+      "name": "Palette"
+    },
+    {
+      "class_package": "Core",
+      "type": "Package",
+      "outer": -15,
+      "name": "Vikings"
+    },
+    {
+      "class_package": "Core",
+      "type": "IntProperty",
+      "outer": -3,
+      "name": "SkelGroupFlags"
+    },
+    {
+      "class_package": "Core",
+      "type": "StructProperty",
+      "outer": -3,
+      "name": "Rotation"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -2,
+      "name": "ParticleSystem"
+    },
+    {
+      "class_package": "Core",
+      "type": "FloatProperty",
+      "outer": -9,
+      "name": "Z"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -1,
+      "name": "State"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -2,
+      "name": "Inventory"
+    },
+    {
+      "class_package": "Core",
+      "type": "IntProperty",
+      "outer": -17,
+      "name": "Yaw"
+    },
+    {
+      "class_package": "Engine",
+      "type": "Sound",
+      "outer": -38,
+      "name": "sarkland02"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -5,
+      "name": "SnowBeast"
+    },
+    {
+      "class_package": "Core",
+      "type": "Package",
+      "outer": -15,
+      "name": "Sark"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -2,
+      "name": "WeaponSwipe"
+    },
+    {
+      "class_package": "Core",
+      "type": "StructProperty",
+      "outer": -3,
+      "name": "DesiredRotation"
+    },
+    {
+      "class_package": "Core",
+      "type": "IntProperty",
+      "outer": -17,
+      "name": "Pitch"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -1,
+      "name": "NameProperty"
+    },
+    {
+      "class_package": "Core",
+      "type": "BoolProperty",
+      "outer": -3,
+      "name": "bBounce"
+    },
+    {
+      "class_package": "Core",
+      "type": "FloatProperty",
+      "outer": -8,
+      "name": "PitchDeviation"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -5,
+      "name": "LimbWeapon"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -1,
+      "name": "ClassProperty"
+    },
+    {
+      "class_package": "Core",
+      "type": "IntProperty",
+      "outer": -7,
+      "name": "BodyPartHealth"
+    },
+    {
+      "class_package": "Core",
+      "type": "BoolProperty",
+      "outer": -3,
+      "name": "bFixedRotationDir"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -5,
+      "name": "InvisibleWeapon"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -2,
+      "name": "Decoration"
+    },
+    {
+      "class_package": "Core",
+      "type": "BoolProperty",
+      "outer": -3,
+      "name": "bCollideWorld"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -4,
+      "name": "BeginState"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -2,
+      "name": "ZoneInfo"
+    },
+    {
+      "class_package": "Core",
+      "type": "Enum",
+      "outer": -4,
+      "name": "EMatterType"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -1,
+      "name": "ByteProperty"
+    },
+    {
+      "class_package": "Core",
+      "type": "FloatProperty",
+      "outer": -9,
+      "name": "X"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -13,
+      "name": "EnemyAcquired"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -2,
+      "name": "Effects"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -4,
+      "name": "EndState"
+    },
+    {
+      "class_package": "Core",
+      "type": "State",
+      "outer": -7,
+      "name": "Dying"
+    },
+    {
+      "class_package": "Core",
+      "type": "StructProperty",
+      "outer": -3,
+      "name": "RotationRate"
+    },
+    {
+      "class_package": "Core",
+      "type": "IntProperty",
+      "outer": -17,
+      "name": "Roll"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -2,
+      "name": "SkelModel"
+    },
+    {
+      "class_package": "Core",
+      "type": "FloatProperty",
+      "outer": -3,
+      "name": "Mass"
+    },
+    {
+      "class_package": "Core",
+      "type": "Package",
+      "outer": 0,
+      "name": "RuneFX"
+    },
+    {
+      "class_package": "Core",
+      "type": "ObjectProperty",
+      "outer": -37,
+      "name": "Jaws"
+    },
+    {
+      "class_package": "Core",
+      "type": "Package",
+      "outer": 0,
+      "name": "objects"
+    },
+    {
+      "class_package": "Core",
+      "type": "FloatProperty",
+      "outer": -13,
+      "name": "TimeBetweenAttacks"
+    },
+    {
+      "class_package": "Core",
+      "type": "ByteProperty",
+      "outer": -31,
+      "name": "AlphaStart"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -5,
+      "name": "SpawnableLight"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -5,
+      "name": "Head"
+    },
+    {
+      "class_package": "Core",
+      "type": "ObjectProperty",
+      "outer": -3,
+      "name": "Owner"
+    },
+    {
+      "class_package": "Core",
+      "type": "Package",
+      "outer": -15,
+      "name": "Zombie"
+    },
+    {
+      "class_package": "Engine",
+      "type": "Texture",
+      "outer": -65,
+      "name": "gore_bone"
+    },
+    {
+      "class_package": "Core",
+      "type": "FloatProperty",
+      "outer": -3,
+      "name": "CollisionHeight"
+    },
+    {
+      "class_package": "Engine",
+      "type": "Sound",
+      "outer": -28,
+      "name": "berzerkdeath02"
+    },
+    {
+      "class_package": "Core",
+      "type": "BoolProperty",
+      "outer": -3,
+      "name": "bHidden"
+    },
+    {
+      "class_package": "Core",
+      "type": "IntProperty",
+      "outer": -7,
+      "name": "Health"
+    },
+    {
+      "class_package": "Core",
+      "type": "BoolProperty",
+      "outer": -13,
+      "name": "debugstates"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -7,
+      "name": "Died"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -7,
+      "name": "WarnTarget"
+    },
+    {
+      "class_package": "Core",
+      "type": "ByteProperty",
+      "outer": -3,
+      "name": "LightBrightness"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -13,
+      "name": "LongFall"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -5,
+      "name": "SnowbeastJaws"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -3,
+      "name": "HitWall"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -50,
+      "name": "Landed"
+    },
+    {
+      "class_package": "Core",
+      "type": "State",
+      "outer": -18,
+      "name": "Dying"
+    },
+    {
+      "class_package": "Core",
+      "type": "NameProperty",
+      "outer": -4,
+      "name": "Name"
+    },
+    {
+      "class_package": "Core",
+      "type": "State",
+      "outer": -18,
+      "name": "Fighting"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -3,
+      "name": "Tick"
+    },
+    {
+      "class_package": "Engine",
+      "type": "SkelModel",
+      "outer": -67,
+      "name": "bOne"
+    },
+    {
+      "class_package": "Core",
+      "type": "ObjectProperty",
+      "outer": -3,
+      "name": "Skeletal"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -87,
+      "name": "BeginState"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -3,
+      "name": "PreBeginPlay"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -8,
+      "name": "PostBeginPlay"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -13,
+      "name": "Trigger"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -45,
+      "name": "SpawnBloodSpray"
+    },
+    {
+      "class_package": "Core",
+      "type": "FloatProperty",
+      "outer": -9,
+      "name": "Y"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -18,
+      "name": "CanPickup"
+    },
+    {
+      "class_package": "Core",
+      "type": "BoolProperty",
+      "outer": -3,
+      "name": "bLookFocusPlayer"
+    },
+    {
+      "class_package": "Core",
+      "type": "State",
+      "outer": -13,
+      "name": "Dying"
+    },
+    {
+      "class_package": "Core",
+      "type": "FloatProperty",
+      "outer": -3,
+      "name": "DrawScale"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -45,
+      "name": "MatterForJoint"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -5,
+      "name": "SarkEyeFlame"
+    },
+    {
+      "class_package": "Engine",
+      "type": "Sound",
+      "outer": -28,
+      "name": "berzerkattack02"
+    },
+    {
+      "class_package": "Core",
+      "type": "StructProperty",
+      "outer": -13,
+      "name": "VecToEnemy"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -13,
+      "name": "CheckForEnemies"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -18,
+      "name": "BodyPartForPolyGroup"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -18,
+      "name": "ApplyGoreCap"
+    },
+    {
+      "class_package": "Core",
+      "type": "BoolProperty",
+      "outer": -13,
+      "name": "bFallAtStartup"
+    },
+    {
+      "class_package": "Core",
+      "type": "ObjectProperty",
+      "outer": -18,
+      "name": "StowWeapon"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -3,
+      "name": "PostBeginPlay"
+    },
+    {
+      "class_package": "Core",
+      "type": "Package",
+      "outer": 0,
+      "name": "weapons"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -13,
+      "name": "JointDamaged"
+    },
+    {
+      "class_package": "Core",
+      "type": "BoolProperty",
+      "outer": -53,
+      "name": "bWaterZone"
+    },
+    {
+      "class_package": "Engine",
+      "type": "Sound",
+      "outer": -28,
+      "name": "berzerkambient03"
+    },
+    {
+      "class_package": "Engine",
+      "type": "Sound",
+      "outer": -28,
+      "name": "berzerkhit02"
+    },
+    {
+      "class_package": "Engine",
+      "type": "Sound",
+      "outer": -28,
+      "name": "berzerkhit03"
+    },
+    {
+      "class_package": "Engine",
+      "type": "SkelModel",
+      "outer": -113,
+      "name": "InvisibleShort"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -18,
+      "name": "BodyPartCritical"
+    },
+    {
+      "class_package": "Core",
+      "type": "ObjectProperty",
+      "outer": -7,
+      "name": "Enemy"
+    },
+    {
+      "class_package": "Core",
+      "type": "NameProperty",
+      "outer": -8,
+      "name": "A_AttackStandBReturn"
+    },
+    {
+      "class_package": "Core",
+      "type": "NameProperty",
+      "outer": -8,
+      "name": "A_AttackStandB"
+    },
+    {
+      "class_package": "Core",
+      "type": "NameProperty",
+      "outer": -8,
+      "name": "A_AttackStandAReturn"
+    },
+    {
+      "class_package": "Core",
+      "type": "NameProperty",
+      "outer": -8,
+      "name": "A_AttackCReturn"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -7,
+      "name": "PostBeginPlay"
+    },
+    {
+      "class_package": "Core",
+      "type": "NameProperty",
+      "outer": -8,
+      "name": "A_AttackC"
+    },
+    {
+      "class_package": "Core",
+      "type": "NameProperty",
+      "outer": -8,
+      "name": "A_AttackBReturn"
+    },
+    {
+      "class_package": "Core",
+      "type": "NameProperty",
+      "outer": -8,
+      "name": "A_AttackB"
+    },
+    {
+      "class_package": "Core",
+      "type": "NameProperty",
+      "outer": -8,
+      "name": "A_AttackAReturn"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -49,
+      "name": "Destroyed"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -7,
+      "name": "SeveredLimbClass"
+    },
+    {
+      "class_package": "Core",
+      "type": "ObjectProperty",
+      "outer": -8,
+      "name": "HitFlesh"
+    },
+    {
+      "class_package": "Core",
+      "type": "FloatProperty",
+      "outer": -8,
+      "name": "WeaponSweepExtent"
+    },
+    {
+      "class_package": "Core",
+      "type": "ObjectProperty",
+      "outer": -8,
+      "name": "HitShield"
+    },
+    {
+      "class_package": "Core",
+      "type": "ObjectProperty",
+      "outer": -8,
+      "name": "HitWeapon"
+    },
+    {
+      "class_package": "Core",
+      "type": "ObjectProperty",
+      "outer": -8,
+      "name": "HitBreakableWood"
+    },
+    {
+      "class_package": "Core",
+      "type": "ObjectProperty",
+      "outer": -8,
+      "name": "HitBreakableStone"
+    },
+    {
+      "class_package": "Core",
+      "type": "BoolProperty",
+      "outer": -7,
+      "name": "bCanFly"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -60,
+      "name": "ExpandCollisionRadius"
+    },
+    {
+      "class_package": "Core",
+      "type": "ByteProperty",
+      "outer": -8,
+      "name": "MeleeType"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -7,
+      "name": "CanStabActor"
+    },
+    {
+      "class_package": "Core",
+      "type": "ObjectProperty",
+      "outer": -8,
+      "name": "HitWood"
+    },
+    {
+      "class_package": "Core",
+      "type": "ObjectProperty",
+      "outer": -8,
+      "name": "HitStone"
+    },
+    {
+      "class_package": "Core",
+      "type": "NameProperty",
+      "outer": -8,
+      "name": "A_AttackA"
+    },
+    {
+      "class_package": "Core",
+      "type": "ObjectProperty",
+      "outer": -8,
+      "name": "HitMetal"
+    },
+    {
+      "class_package": "Core",
+      "type": "ObjectProperty",
+      "outer": -8,
+      "name": "HitDirt"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -60,
+      "name": "ApplyPainToJoint"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -60,
+      "name": "JointDamaged"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -3,
+      "name": "KilledBy"
+    },
+    {
+      "class_package": "Core",
+      "type": "NameProperty",
+      "outer": -8,
+      "name": "A_AttackStandA"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -60,
+      "name": "ShrinkCollisionHeight"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -3,
+      "name": "CanBeUsed"
+    },
+    {
+      "class_package": "Core",
+      "type": "IntProperty",
+      "outer": -8,
+      "name": "NumFleshSounds"
+    },
+    {
+      "class_package": "Core",
+      "type": "BoolProperty",
+      "outer": -7,
+      "name": "bStopMoveIfCombatRange"
+    },
+    {
+      "class_package": "Core",
+      "type": "FloatProperty",
+      "outer": -7,
+      "name": "MeleeRange"
+    },
+    {
+      "class_package": "Core",
+      "type": "BoolProperty",
+      "outer": -7,
+      "name": "bAvoidLedges"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -3,
+      "name": "PainSkin"
+    },
+    {
+      "class_package": "Core",
+      "type": "IntProperty",
+      "outer": -8,
+      "name": "NumWoodSounds"
+    },
+    {
+      "class_package": "Core",
+      "type": "IntProperty",
+      "outer": -8,
+      "name": "NumStoneSounds"
+    },
+    {
+      "class_package": "Engine",
+      "type": "Sound",
+      "outer": -28,
+      "name": "berzerksee01"
+    },
+    {
+      "class_package": "Core",
+      "type": "IntProperty",
+      "outer": -8,
+      "name": "NumMetalSounds"
+    },
+    {
+      "class_package": "Core",
+      "type": "IntProperty",
+      "outer": -8,
+      "name": "NumEarthSounds"
+    },
+    {
+      "class_package": "Core",
+      "type": "ByteProperty",
+      "outer": -31,
+      "name": "BaseJointIndex"
+    },
+    {
+      "class_package": "Core",
+      "type": "ByteProperty",
+      "outer": -31,
+      "name": "OffsetJointIndex"
+    },
+    {
+      "class_package": "Core",
+      "type": "ByteProperty",
+      "outer": -13,
+      "name": "EnemyMovement"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -13,
+      "name": "LimbSevered"
+    },
+    {
+      "class_package": "Core",
+      "type": "FloatProperty",
+      "outer": -31,
+      "name": "SwipeSpeed"
+    },
+    {
+      "class_package": "Engine",
+      "type": "Sound",
+      "outer": -28,
+      "name": "berzerkambient02"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -60,
+      "name": "ReplaceWithCarcass"
+    },
+    {
+      "class_package": "Core",
+      "type": "FloatProperty",
+      "outer": -31,
+      "name": "SystemLifeSpan"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -18,
+      "name": "LimbSevered"
+    },
+    {
+      "class_package": "Engine",
+      "type": "Sound",
+      "outer": -28,
+      "name": "berzerkattack03"
+    },
+    {
+      "class_package": "Core",
+      "type": "FloatProperty",
+      "outer": -7,
+      "name": "MovementSpeed"
+    },
+    {
+      "class_package": "Engine",
+      "type": "Sound",
+      "outer": -73,
+      "name": "zombiehit01"
+    },
+    {
+      "class_package": "Core",
+      "type": "FloatProperty",
+      "outer": -13,
+      "name": "EnemyDist"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -5,
+      "name": "BloodMist"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -5,
+      "name": "VikingAxe"
+    },
+    {
+      "class_package": "Core",
+      "type": "StructProperty",
+      "outer": -7,
+      "name": "Destination"
+    },
+    {
+      "class_package": "Core",
+      "type": "BoolProperty",
+      "outer": -3,
+      "name": "bSimFall"
+    },
+    {
+      "class_package": "Engine",
+      "type": "Sound",
+      "outer": -73,
+      "name": "zombiehit02"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -2,
+      "name": "Light"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -5,
+      "name": "HitStone"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -13,
+      "name": "HitWall"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -49,
+      "name": "SpawnHitEffect"
+    },
+    {
+      "class_package": "Engine",
+      "type": "Sound",
+      "outer": -73,
+      "name": "zombiehit03"
+    },
+    {
+      "class_package": "Core",
+      "type": "BoolProperty",
+      "outer": -3,
+      "name": "bRotateToDesired"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -5,
+      "name": "VikingShortSword"
+    },
+    {
+      "class_package": "Core",
+      "type": "ClassProperty",
+      "outer": -13,
+      "name": "StartWeapon"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -50,
+      "name": "ZoneChange"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -4,
+      "name": "RandRange"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -18,
+      "name": "Bump"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -5,
+      "name": "VikingShield"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -37,
+      "name": "AfterSpawningInventory"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -5,
+      "name": "sigurdaxe"
+    },
+    {
+      "class_package": "Core",
+      "type": "FloatProperty",
+      "outer": -3,
+      "name": "LifeSpan"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -7,
+      "name": "SpawnBodyGibs"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -101,
+      "name": "SpawnBloodSplot"
+    },
+    {
+      "class_package": "Engine",
+      "type": "SkelModel",
+      "outer": -67,
+      "name": "Ribs"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -5,
+      "name": "WeaponSwipeGray"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -37,
+      "name": "Breath"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -3,
+      "name": "Timer"
+    },
+    {
+      "class_package": "Engine",
+      "type": "SkelModel",
+      "outer": -67,
+      "name": "Skull"
+    },
+    {
+      "class_package": "Core",
+      "type": "Package",
+      "outer": 0,
+      "name": "Players"
+    },
+    {
+      "class_package": "Core",
+      "type": "ObjectProperty",
+      "outer": -7,
+      "name": "Shield"
+    },
+    {
+      "class_package": "Engine",
+      "type": "SkelModel",
+      "outer": -204,
+      "name": "Ragnar"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -37,
+      "name": "PainSkin"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -37,
+      "name": "CanPickup"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -1,
+      "name": "Package"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -5,
+      "name": "WeaponSwipeFire"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -13,
+      "name": "HeadZoneChange"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -101,
+      "name": "Timer"
+    },
+    {
+      "class_package": "Engine",
+      "type": "Texture",
+      "outer": -65,
+      "name": "BloodLustEyes"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -89,
+      "name": "Timer"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -7,
+      "name": "MatterForJoint"
+    }
+  ],
+  "exports": [
+    {
+      "class_ref": -11,
+      "base_ref": 0,
+      "outer": 130,
+      "name": "part",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 8108,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": -11,
+      "base_ref": 0,
+      "outer": 132,
+      "name": "part",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 8122,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": -12,
+      "base_ref": 0,
+      "outer": 305,
+      "name": "i",
+      "flags": "0x70004",
+      "size": 12,
+      "offset": 8135,
+      "type": "IntProperty",
+      "base": null
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 130,
+      "name": "pos",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 8147,
+      "type": "StructProperty",
+      "base": null
+    },
+    {
+      "class_ref": -11,
+      "base_ref": 0,
+      "outer": 75,
+      "name": "swipe",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 8161,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": -12,
+      "base_ref": 0,
+      "outer": 305,
+      "name": "j",
+      "flags": "0x70004",
+      "size": 12,
+      "offset": 8174,
+      "type": "IntProperty",
+      "base": null
+    },
+    {
+      "class_ref": -21,
+      "base_ref": 0,
+      "outer": 25,
+      "name": "TouchTimer",
+      "flags": "0x70004",
+      "size": 12,
+      "offset": 8186,
+      "type": "FloatProperty",
+      "base": null
+    },
+    {
+      "class_ref": -12,
+      "base_ref": 0,
+      "outer": 132,
+      "name": "joint",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 8198,
+      "type": "IntProperty",
+      "base": null
+    },
+    {
+      "class_ref": -11,
+      "base_ref": 0,
+      "outer": 259,
+      "name": "eyes",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 8211,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": -22,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "Giantfg_armlegpain",
+      "flags": "0xf0004",
+      "size": 87590,
+      "offset": 8224,
+      "type": "Texture",
+      "base": null
+    },
+    {
+      "class_ref": -11,
+      "base_ref": 0,
+      "outer": 257,
+      "name": "item",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 95814,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 178,
+      "name": "pos",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 95828,
+      "type": "StructProperty",
+      "base": null
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 132,
+      "name": "pos",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 95842,
+      "type": "StructProperty",
+      "base": null
+    },
+    {
+      "class_ref": -11,
+      "base_ref": 0,
+      "outer": 305,
+      "name": "HitActor",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 95855,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 130,
+      "name": "Momentum",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 95868,
+      "type": "StructProperty",
+      "base": null
+    },
+    {
+      "class_ref": -11,
+      "base_ref": 0,
+      "outer": 277,
+      "name": "W",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 95882,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": -22,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "Giantfg_headpain",
+      "flags": "0xf0004",
+      "size": 87590,
+      "offset": 95895,
+      "type": "Texture",
+      "base": null
+    },
+    {
+      "class_ref": 0,
+      "base_ref": -58,
+      "outer": 0,
+      "name": "HelHoundEyes",
+      "flags": "0xf0004",
+      "size": 104,
+      "offset": 183485,
+      "type": "Class",
+      "base": "Effects"
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 242,
+      "name": "curDestination",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 183589,
+      "type": "StructProperty",
+      "base": null
+    },
+    {
+      "class_ref": -55,
+      "base_ref": 0,
+      "outer": 305,
+      "name": "matter",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 183603,
+      "type": "ByteProperty",
+      "base": null
+    },
+    {
+      "class_ref": -12,
+      "base_ref": 0,
+      "outer": 182,
+      "name": "i",
+      "flags": "0x70004",
+      "size": 12,
+      "offset": 183616,
+      "type": "IntProperty",
+      "base": null
+    },
+    {
+      "class_ref": -11,
+      "base_ref": 0,
+      "outer": 362,
+      "name": "Flame",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 183628,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": 0,
+      "base_ref": -50,
+      "outer": 0,
+      "name": "SkeletonDecoration",
+      "flags": "0xf0004",
+      "size": 125,
+      "offset": 183641,
+      "type": "Class",
+      "base": "Decoration"
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 182,
+      "name": "Loc",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 183766,
+      "type": "StructProperty",
+      "base": null
+    },
+    {
+      "class_ref": 0,
+      "base_ref": -18,
+      "outer": 0,
+      "name": "Skeleton",
+      "flags": "0xf0004",
+      "size": 498,
+      "offset": 183779,
+      "type": "Class",
+      "base": "Viking"
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 238,
+      "name": "Loc",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 184277,
+      "type": "StructProperty",
+      "base": null
+    },
+    {
+      "class_ref": -21,
+      "base_ref": 0,
+      "outer": 75,
+      "name": "Time",
+      "flags": "0x70004",
+      "size": 12,
+      "offset": 184290,
+      "type": "FloatProperty",
+      "base": null
+    },
+    {
+      "class_ref": -46,
+      "base_ref": 0,
+      "outer": 132,
+      "name": "partclass",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 184302,
+      "type": "ClassProperty",
+      "base": null
+    },
+    {
+      "class_ref": -12,
+      "base_ref": 0,
+      "outer": 130,
+      "name": "i",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 184316,
+      "type": "IntProperty",
+      "base": null
+    },
+    {
+      "class_ref": -22,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "HelHoundlegspain",
+      "flags": "0xf0004",
+      "size": 87590,
+      "offset": 184329,
+      "type": "Texture",
+      "base": null
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 346,
+      "name": "HitNormal",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 271919,
+      "type": "StructProperty",
+      "base": null
+    },
+    {
+      "class_ref": -21,
+      "base_ref": 0,
+      "outer": 238,
+      "name": "FadeChange",
+      "flags": "0x70004",
+      "size": 12,
+      "offset": 271933,
+      "type": "FloatProperty",
+      "base": null
+    },
+    {
+      "class_ref": -24,
+      "base_ref": 0,
+      "outer": 227,
+      "name": "bReturnVal",
+      "flags": "0x70004",
+      "size": 12,
+      "offset": 271945,
+      "type": "BoolProperty",
+      "base": null
+    },
+    {
+      "class_ref": -11,
+      "base_ref": 0,
+      "outer": 303,
+      "name": "Fire",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 271957,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": 0,
+      "base_ref": -45,
+      "outer": 0,
+      "name": "SkeletonArm",
+      "flags": "0xf0004",
+      "size": 93,
+      "offset": 271970,
+      "type": "Class",
+      "base": "LimbWeapon"
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 305,
+      "name": "HitLoc",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 272063,
+      "type": "StructProperty",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -114,
+      "outer": 25,
+      "name": "JointDamaged",
+      "flags": "0x70004",
+      "size": 75,
+      "offset": 272076,
+      "type": "Function",
+      "base": "JointDamaged"
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 316,
+      "name": "wepRot",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 272151,
+      "type": "StructProperty",
+      "base": null
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 132,
+      "name": "Momentum",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 272164,
+      "type": "StructProperty",
+      "base": null
+    },
+    {
+      "class_ref": -21,
+      "base_ref": 0,
+      "outer": 238,
+      "name": "DeltaTime",
+      "flags": "0x70004",
+      "size": 12,
+      "offset": 272177,
+      "type": "FloatProperty",
+      "base": null
+    },
+    {
+      "class_ref": -12,
+      "base_ref": 0,
+      "outer": 132,
+      "name": "BodyPart",
+      "flags": "0x70004",
+      "size": 12,
+      "offset": 272189,
+      "type": "IntProperty",
+      "base": null
+    },
+    {
+      "class_ref": -21,
+      "base_ref": 0,
+      "outer": 25,
+      "name": "HeadlessTimer",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 272201,
+      "type": "FloatProperty",
+      "base": null
+    },
+    {
+      "class_ref": -21,
+      "base_ref": 0,
+      "outer": 23,
+      "name": "ExpireTime",
+      "flags": "0x70004",
+      "size": 12,
+      "offset": 272214,
+      "type": "FloatProperty",
+      "base": null
+    },
+    {
+      "class_ref": -21,
+      "base_ref": 0,
+      "outer": 238,
+      "name": "yRate",
+      "flags": "0x70004",
+      "size": 12,
+      "offset": 272226,
+      "type": "FloatProperty",
+      "base": null
+    },
+    {
+      "class_ref": -12,
+      "base_ref": 0,
+      "outer": 305,
+      "name": "HighMask",
+      "flags": "0x70004",
+      "size": 12,
+      "offset": 272238,
+      "type": "IntProperty",
+      "base": null
+    },
+    {
+      "class_ref": -12,
+      "base_ref": 0,
+      "outer": 305,
+      "name": "LowMask",
+      "flags": "0x70004",
+      "size": 12,
+      "offset": 272250,
+      "type": "IntProperty",
+      "base": null
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 305,
+      "name": "HitNorm",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 272262,
+      "type": "StructProperty",
+      "base": null
+    },
+    {
+      "class_ref": -11,
+      "base_ref": 0,
+      "outer": 319,
+      "name": "NewZone",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 272275,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": -21,
+      "base_ref": 0,
+      "outer": 238,
+      "name": "xRate",
+      "flags": "0x70004",
+      "size": 12,
+      "offset": 272288,
+      "type": "FloatProperty",
+      "base": null
+    },
+    {
+      "class_ref": 0,
+      "base_ref": -18,
+      "outer": 0,
+      "name": "Giant",
+      "flags": "0xf0004",
+      "size": 464,
+      "offset": 272300,
+      "type": "Class",
+      "base": "Viking"
+    },
+    {
+      "class_ref": -21,
+      "base_ref": 0,
+      "outer": 75,
+      "name": "Amplitude",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 272764,
+      "type": "FloatProperty",
+      "base": null
+    },
+    {
+      "class_ref": -11,
+      "base_ref": 0,
+      "outer": 301,
+      "name": "Fire",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 272777,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 132,
+      "name": "Y",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 272790,
+      "type": "StructProperty",
+      "base": null
+    },
+    {
+      "class_ref": -24,
+      "base_ref": 0,
+      "outer": 37,
+      "name": "bReturnVal",
+      "flags": "0x70004",
+      "size": 12,
+      "offset": 272804,
+      "type": "BoolProperty",
+      "base": null
+    },
+    {
+      "class_ref": -11,
+      "base_ref": 0,
+      "outer": 274,
+      "name": "item",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 272816,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 37,
+      "name": "Momentum",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 272830,
+      "type": "StructProperty",
+      "base": null
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 37,
+      "name": "HitLoc",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 272844,
+      "type": "StructProperty",
+      "base": null
+    },
+    {
+      "class_ref": 0,
+      "base_ref": -49,
+      "outer": 0,
+      "name": "HelHoundPaw",
+      "flags": "0xf0004",
+      "size": 185,
+      "offset": 272857,
+      "type": "Class",
+      "base": "InvisibleWeapon"
+    },
+    {
+      "class_ref": -11,
+      "base_ref": 0,
+      "outer": 178,
+      "name": "aLight",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 273042,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": -46,
+      "base_ref": 0,
+      "outer": 18,
+      "name": "EyeFlame",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 273055,
+      "type": "ClassProperty",
+      "base": null
+    },
+    {
+      "class_ref": -12,
+      "base_ref": 0,
+      "outer": 183,
+      "name": "BodyPart",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 273069,
+      "type": "IntProperty",
+      "base": null
+    },
+    {
+      "class_ref": -11,
+      "base_ref": 0,
+      "outer": 182,
+      "name": "t",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 273082,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": -11,
+      "base_ref": 0,
+      "outer": 186,
+      "name": "aWeapon",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 273095,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": -25,
+      "base_ref": 0,
+      "outer": 372,
+      "name": "skeletondeath01",
+      "flags": "0xf0004",
+      "size": 22783,
+      "offset": 273108,
+      "type": "Sound",
+      "base": null
+    },
+    {
+      "class_ref": -25,
+      "base_ref": 0,
+      "outer": 372,
+      "name": "hounddeath01",
+      "flags": "0xf0004",
+      "size": 20671,
+      "offset": 295891,
+      "type": "Sound",
+      "base": null
+    },
+    {
+      "class_ref": -25,
+      "base_ref": 0,
+      "outer": 372,
+      "name": "houndattack01",
+      "flags": "0xf0004",
+      "size": 31541,
+      "offset": 316562,
+      "type": "Sound",
+      "base": null
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 242,
+      "name": "HitLocation",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 348103,
+      "type": "StructProperty",
+      "base": null
+    },
+    {
+      "class_ref": 0,
+      "base_ref": -71,
+      "outer": 0,
+      "name": "Skeletonhead",
+      "flags": "0xf0004",
+      "size": 99,
+      "offset": 348116,
+      "type": "Class",
+      "base": "Head"
+    },
+    {
+      "class_ref": -22,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "HelHoundtorsopain",
+      "flags": "0xf0004",
+      "size": 87590,
+      "offset": 348215,
+      "type": "Texture",
+      "base": null
+    },
+    {
+      "class_ref": -21,
+      "base_ref": 0,
+      "outer": 346,
+      "name": "speed",
+      "flags": "0x70004",
+      "size": 12,
+      "offset": 435805,
+      "type": "FloatProperty",
+      "base": null
+    },
+    {
+      "class_ref": -46,
+      "base_ref": 0,
+      "outer": 25,
+      "name": "LightEffect",
+      "flags": "0x70004",
+      "size": 15,
+      "offset": 435817,
+      "type": "ClassProperty",
+      "base": null
+    },
+    {
+      "class_ref": 0,
+      "base_ref": -31,
+      "outer": 0,
+      "name": "SkeletonFlash",
+      "flags": "0xf0004",
+      "size": 163,
+      "offset": 435832,
+      "type": "Class",
+      "base": "ParticleSystem"
+    },
+    {
+      "class_ref": -24,
+      "base_ref": 0,
+      "outer": 25,
+      "name": "bStartsInPile",
+      "flags": "0x70004",
+      "size": 12,
+      "offset": 435995,
+      "type": "BoolProperty",
+      "base": null
+    },
+    {
+      "class_ref": -11,
+      "base_ref": 0,
+      "outer": 343,
+      "name": "HitActor",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 436007,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": 0,
+      "base_ref": -58,
+      "outer": 0,
+      "name": "SkeletonEffect",
+      "flags": "0xf0004",
+      "size": 226,
+      "offset": 436020,
+      "type": "Class",
+      "base": "Effects"
+    },
+    {
+      "class_ref": -42,
+      "base_ref": 0,
+      "outer": 25,
+      "name": "BirthAnimation",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 436246,
+      "type": "NameProperty",
+      "base": null
+    },
+    {
+      "class_ref": -42,
+      "base_ref": 0,
+      "outer": 25,
+      "name": "PileAnimation",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 436260,
+      "type": "NameProperty",
+      "base": null
+    },
+    {
+      "class_ref": -11,
+      "base_ref": 0,
+      "outer": 25,
+      "name": "BirthSound",
+      "flags": "0x70004",
+      "size": 15,
+      "offset": 436274,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": -46,
+      "base_ref": 0,
+      "outer": 25,
+      "name": "BirthEffect",
+      "flags": "0x70004",
+      "size": 15,
+      "offset": 436289,
+      "type": "ClassProperty",
+      "base": null
+    },
+    {
+      "class_ref": -46,
+      "base_ref": 0,
+      "outer": 25,
+      "name": "DeathFX",
+      "flags": "0x70004",
+      "size": 15,
+      "offset": 436304,
+      "type": "ClassProperty",
+      "base": null
+    },
+    {
+      "class_ref": -27,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "Palette18",
+      "flags": "0x70004",
+      "size": 1027,
+      "offset": 436319,
+      "type": "Palette",
+      "base": null
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 242,
+      "name": "HitNormal",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 437346,
+      "type": "StructProperty",
+      "base": null
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 343,
+      "name": "HitNormal",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 437359,
+      "type": "StructProperty",
+      "base": null
+    },
+    {
+      "class_ref": -25,
+      "base_ref": 0,
+      "outer": 372,
+      "name": "houndamb01",
+      "flags": "0xf0004",
+      "size": 40557,
+      "offset": 437373,
+      "type": "Sound",
+      "base": null
+    },
+    {
+      "class_ref": -12,
+      "base_ref": 0,
+      "outer": 262,
+      "name": "BodyPart",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 477930,
+      "type": "IntProperty",
+      "base": null
+    },
+    {
+      "class_ref": 0,
+      "base_ref": 23,
+      "outer": 0,
+      "name": "SkeletonBone",
+      "flags": "0xf0004",
+      "size": 95,
+      "offset": 477943,
+      "type": "Class",
+      "base": "SkeletonDecoration"
+    },
+    {
+      "class_ref": -12,
+      "base_ref": 0,
+      "outer": 227,
+      "name": "joint",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 478038,
+      "type": "IntProperty",
+      "base": null
+    },
+    {
+      "class_ref": -42,
+      "base_ref": 0,
+      "outer": 227,
+      "name": "DamageType",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 478051,
+      "type": "NameProperty",
+      "base": null
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 227,
+      "name": "Momentum",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 478064,
+      "type": "StructProperty",
+      "base": null
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 227,
+      "name": "HitLoc",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 478078,
+      "type": "StructProperty",
+      "base": null
+    },
+    {
+      "class_ref": -11,
+      "base_ref": 0,
+      "outer": 227,
+      "name": "EventInstigator",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 478092,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": -12,
+      "base_ref": 0,
+      "outer": 227,
+      "name": "Damage",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 478106,
+      "type": "IntProperty",
+      "base": null
+    },
+    {
+      "class_ref": -11,
+      "base_ref": 0,
+      "outer": 334,
+      "name": "HitActor",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 478119,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": 0,
+      "base_ref": -45,
+      "outer": 0,
+      "name": "FrostGiantArm",
+      "flags": "0xf0004",
+      "size": 107,
+      "offset": 478132,
+      "type": "Class",
+      "base": "LimbWeapon"
+    },
+    {
+      "class_ref": -12,
+      "base_ref": 0,
+      "outer": 263,
+      "name": "BodyPart",
+      "flags": "0x70004",
+      "size": 12,
+      "offset": 478239,
+      "type": "IntProperty",
+      "base": null
+    },
+    {
+      "class_ref": -25,
+      "base_ref": 0,
+      "outer": 372,
+      "name": "houndhit01",
+      "flags": "0xf0004",
+      "size": 17005,
+      "offset": 478251,
+      "type": "Sound",
+      "base": null
+    },
+    {
+      "class_ref": -21,
+      "base_ref": 0,
+      "outer": 114,
+      "name": "BrightnessFade",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 495256,
+      "type": "FloatProperty",
+      "base": null
+    },
+    {
+      "class_ref": -11,
+      "base_ref": 0,
+      "outer": 184,
+      "name": "Other",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 495269,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": -11,
+      "base_ref": 0,
+      "outer": 184,
+      "name": "EventInstigator",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 495283,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": -21,
+      "base_ref": 0,
+      "outer": 358,
+      "name": "DeltaTime",
+      "flags": "0x70004",
+      "size": 12,
+      "offset": 495296,
+      "type": "FloatProperty",
+      "base": null
+    },
+    {
+      "class_ref": -11,
+      "base_ref": 0,
+      "outer": 265,
+      "name": "Killer",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 495308,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": -12,
+      "base_ref": 0,
+      "outer": 267,
+      "name": "polygroup",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 495322,
+      "type": "IntProperty",
+      "base": null
+    },
+    {
+      "class_ref": -42,
+      "base_ref": 0,
+      "outer": 265,
+      "name": "DamageType",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 495335,
+      "type": "NameProperty",
+      "base": null
+    },
+    {
+      "class_ref": -12,
+      "base_ref": 0,
+      "outer": 145,
+      "name": "BodyPart",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 495348,
+      "type": "IntProperty",
+      "base": null
+    },
+    {
+      "class_ref": -12,
+      "base_ref": 0,
+      "outer": 142,
+      "name": "polygroup",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 495361,
+      "type": "IntProperty",
+      "base": null
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 265,
+      "name": "HitLocation",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 495374,
+      "type": "StructProperty",
+      "base": null
+    },
+    {
+      "class_ref": -12,
+      "base_ref": 0,
+      "outer": 37,
+      "name": "Damage",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 495387,
+      "type": "IntProperty",
+      "base": null
+    },
+    {
+      "class_ref": -11,
+      "base_ref": 0,
+      "outer": 37,
+      "name": "EventInstigator",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 495400,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": -24,
+      "base_ref": 0,
+      "outer": 269,
+      "name": "glow",
+      "flags": "0x70004",
+      "size": 12,
+      "offset": 495413,
+      "type": "BoolProperty",
+      "base": null
+    },
+    {
+      "class_ref": -12,
+      "base_ref": 0,
+      "outer": 271,
+      "name": "BodyPart",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 495425,
+      "type": "IntProperty",
+      "base": null
+    },
+    {
+      "class_ref": -42,
+      "base_ref": 0,
+      "outer": 37,
+      "name": "DamageType",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 495438,
+      "type": "NameProperty",
+      "base": null
+    },
+    {
+      "class_ref": -12,
+      "base_ref": 0,
+      "outer": 37,
+      "name": "joint",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 495451,
+      "type": "IntProperty",
+      "base": null
+    },
+    {
+      "class_ref": 0,
+      "base_ref": -70,
+      "outer": 0,
+      "name": "HelHoundLight",
+      "flags": "0xf0004",
+      "size": 132,
+      "offset": 495464,
+      "type": "Class",
+      "base": "SpawnableLight"
+    },
+    {
+      "class_ref": 0,
+      "base_ref": -70,
+      "outer": 0,
+      "name": "SkeletonLight",
+      "flags": "0xf0004",
+      "size": 140,
+      "offset": 495596,
+      "type": "Class",
+      "base": "SpawnableLight"
+    },
+    {
+      "class_ref": -46,
+      "base_ref": 0,
+      "outer": 75,
+      "name": "SwipeClass",
+      "flags": "0x70004",
+      "size": 15,
+      "offset": 495736,
+      "type": "ClassProperty",
+      "base": null
+    },
+    {
+      "class_ref": -12,
+      "base_ref": 0,
+      "outer": 140,
+      "name": "BodyPart",
+      "flags": "0x70004",
+      "size": 12,
+      "offset": 495751,
+      "type": "IntProperty",
+      "base": null
+    },
+    {
+      "class_ref": 0,
+      "base_ref": -104,
+      "outer": 0,
+      "name": "HelHoundEyeFlame",
+      "flags": "0xf0004",
+      "size": 102,
+      "offset": 495763,
+      "type": "Class",
+      "base": "SarkEyeFlame"
+    },
+    {
+      "class_ref": -12,
+      "base_ref": 0,
+      "outer": 302,
+      "name": "BodyPart",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 495865,
+      "type": "IntProperty",
+      "base": null
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 334,
+      "name": "HitNormal",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 495878,
+      "type": "StructProperty",
+      "base": null
+    },
+    {
+      "class_ref": -11,
+      "base_ref": 0,
+      "outer": 135,
+      "name": "newHeadZone",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 495892,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": -21,
+      "base_ref": 0,
+      "outer": 75,
+      "name": "FadeRate",
+      "flags": "0x70004",
+      "size": 12,
+      "offset": 495905,
+      "type": "FloatProperty",
+      "base": null
+    },
+    {
+      "class_ref": -11,
+      "base_ref": 0,
+      "outer": 325,
+      "name": "HitActor",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 495917,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 325,
+      "name": "HitNormal",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 495930,
+      "type": "StructProperty",
+      "base": null
+    },
+    {
+      "class_ref": 0,
+      "base_ref": -71,
+      "outer": 0,
+      "name": "FrostGiantHead",
+      "flags": "0xf0004",
+      "size": 125,
+      "offset": 495944,
+      "type": "Class",
+      "base": "Head"
+    },
+    {
+      "class_ref": 0,
+      "base_ref": 23,
+      "outer": 0,
+      "name": "SkeletonRibs",
+      "flags": "0xf0004",
+      "size": 108,
+      "offset": 496069,
+      "type": "Class",
+      "base": "SkeletonDecoration"
+    },
+    {
+      "class_ref": -11,
+      "base_ref": 0,
+      "outer": 237,
+      "name": "Other",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 496177,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": -12,
+      "base_ref": 0,
+      "outer": 130,
+      "name": "joint",
+      "flags": "0x70004",
+      "size": 12,
+      "offset": 496190,
+      "type": "IntProperty",
+      "base": null
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 130,
+      "name": "HitLoc",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 496202,
+      "type": "StructProperty",
+      "base": null
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 130,
+      "name": "aRot",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 496215,
+      "type": "StructProperty",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": 0,
+      "outer": 25,
+      "name": "SkeletonSmash",
+      "flags": "0x70004",
+      "size": 473,
+      "offset": 496228,
+      "type": "Function",
+      "base": null
+    },
+    {
+      "class_ref": -12,
+      "base_ref": 0,
+      "outer": 130,
+      "name": "Distance",
+      "flags": "0x70004",
+      "size": 12,
+      "offset": 496701,
+      "type": "IntProperty",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -172,
+      "outer": 25,
+      "name": "LimbSevered",
+      "flags": "0x70004",
+      "size": 407,
+      "offset": 496713,
+      "type": "Function",
+      "base": "LimbSevered"
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 134,
+      "name": "Momentum",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 497120,
+      "type": "StructProperty",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -197,
+      "outer": 25,
+      "name": "SpawnBodyGibs",
+      "flags": "0x70004",
+      "size": 31,
+      "offset": 497133,
+      "type": "Function",
+      "base": "SpawnBodyGibs"
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -211,
+      "outer": 25,
+      "name": "HeadZoneChange",
+      "flags": "0x70004",
+      "size": 84,
+      "offset": 497164,
+      "type": "Function",
+      "base": "HeadZoneChange"
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 132,
+      "name": "X",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 497248,
+      "type": "StructProperty",
+      "base": null
+    },
+    {
+      "class_ref": -24,
+      "base_ref": 0,
+      "outer": 139,
+      "name": "ReturnValue",
+      "flags": "0x70004",
+      "size": 12,
+      "offset": 497261,
+      "type": "BoolProperty",
+      "base": null
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 132,
+      "name": "Z",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 497273,
+      "type": "StructProperty",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -142,
+      "outer": 25,
+      "name": "CanStabActor",
+      "flags": "0x70004",
+      "size": 33,
+      "offset": 497286,
+      "type": "Function",
+      "base": "CanStabActor"
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -109,
+      "outer": 25,
+      "name": "ApplyGoreCap",
+      "flags": "0x70004",
+      "size": 143,
+      "offset": 497319,
+      "type": "Function",
+      "base": "ApplyGoreCap"
+    },
+    {
+      "class_ref": -24,
+      "base_ref": 0,
+      "outer": 37,
+      "name": "ReturnValue",
+      "flags": "0x70004",
+      "size": 12,
+      "offset": 497462,
+      "type": "BoolProperty",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -108,
+      "outer": 25,
+      "name": "BodyPartForPolyGroup",
+      "flags": "0x70004",
+      "size": 117,
+      "offset": 497474,
+      "type": "Function",
+      "base": "BodyPartForPolyGroup"
+    },
+    {
+      "class_ref": -55,
+      "base_ref": 0,
+      "outer": 179,
+      "name": "ReturnValue",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 497591,
+      "type": "ByteProperty",
+      "base": null
+    },
+    {
+      "class_ref": -12,
+      "base_ref": 0,
+      "outer": 142,
+      "name": "ReturnValue",
+      "flags": "0x70004",
+      "size": 12,
+      "offset": 497604,
+      "type": "IntProperty",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -132,
+      "outer": 25,
+      "name": "SeveredLimbClass",
+      "flags": "0x70004",
+      "size": 65,
+      "offset": 497616,
+      "type": "Function",
+      "base": "SeveredLimbClass"
+    },
+    {
+      "class_ref": -12,
+      "base_ref": 0,
+      "outer": 179,
+      "name": "joint",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 497681,
+      "type": "IntProperty",
+      "base": null
+    },
+    {
+      "class_ref": -46,
+      "base_ref": 0,
+      "outer": 145,
+      "name": "ReturnValue",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 497694,
+      "type": "ClassProperty",
+      "base": null
+    },
+    {
+      "class_ref": -33,
+      "base_ref": 0,
+      "outer": 25,
+      "name": "SkeletonPile",
+      "flags": "0x70004",
+      "size": 153,
+      "offset": 497708,
+      "type": "State",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -81,
+      "outer": 148,
+      "name": "WarnTarget",
+      "flags": "0x70004",
+      "size": 30,
+      "offset": 497861,
+      "type": "Function",
+      "base": "WarnTarget"
+    },
+    {
+      "class_ref": -11,
+      "base_ref": 0,
+      "outer": 149,
+      "name": "shooter",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 497891,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": -21,
+      "base_ref": 0,
+      "outer": 149,
+      "name": "projSpeed",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 497905,
+      "type": "FloatProperty",
+      "base": null
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 149,
+      "name": "FireDir",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 497918,
+      "type": "StructProperty",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -83,
+      "outer": 148,
+      "name": "LongFall",
+      "flags": "0x70004",
+      "size": 29,
+      "offset": 497931,
+      "type": "Function",
+      "base": "LongFall"
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -57,
+      "outer": 148,
+      "name": "EnemyAcquired",
+      "flags": "0x70004",
+      "size": 28,
+      "offset": 497960,
+      "type": "Function",
+      "base": "EnemyAcquired"
+    },
+    {
+      "class_ref": -6,
+      "base_ref": 37,
+      "outer": 148,
+      "name": "JointDamaged",
+      "flags": "0x70004",
+      "size": 29,
+      "offset": 497988,
+      "type": "Function",
+      "base": "JointDamaged"
+    },
+    {
+      "class_ref": -12,
+      "base_ref": 0,
+      "outer": 155,
+      "name": "Damage",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 498017,
+      "type": "IntProperty",
+      "base": null
+    },
+    {
+      "class_ref": -11,
+      "base_ref": 0,
+      "outer": 155,
+      "name": "EventInstigator",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 498030,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 155,
+      "name": "HitLoc",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 498044,
+      "type": "StructProperty",
+      "base": null
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 155,
+      "name": "Momentum",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 498058,
+      "type": "StructProperty",
+      "base": null
+    },
+    {
+      "class_ref": -42,
+      "base_ref": 0,
+      "outer": 155,
+      "name": "DamageType",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 498072,
+      "type": "NameProperty",
+      "base": null
+    },
+    {
+      "class_ref": -12,
+      "base_ref": 0,
+      "outer": 155,
+      "name": "joint",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 498085,
+      "type": "IntProperty",
+      "base": null
+    },
+    {
+      "class_ref": -24,
+      "base_ref": 0,
+      "outer": 155,
+      "name": "ReturnValue",
+      "flags": "0x70004",
+      "size": 12,
+      "offset": 498098,
+      "type": "BoolProperty",
+      "base": null
+    },
+    {
+      "class_ref": -33,
+      "base_ref": 0,
+      "outer": 25,
+      "name": "SkeletonBirth",
+      "flags": "0x70004",
+      "size": 135,
+      "offset": 498110,
+      "type": "State",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -81,
+      "outer": 163,
+      "name": "WarnTarget",
+      "flags": "0x70004",
+      "size": 30,
+      "offset": 498245,
+      "type": "Function",
+      "base": "WarnTarget"
+    },
+    {
+      "class_ref": -11,
+      "base_ref": 0,
+      "outer": 164,
+      "name": "shooter",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 498275,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": -21,
+      "base_ref": 0,
+      "outer": 164,
+      "name": "projSpeed",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 498289,
+      "type": "FloatProperty",
+      "base": null
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 164,
+      "name": "FireDir",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 498302,
+      "type": "StructProperty",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -83,
+      "outer": 163,
+      "name": "LongFall",
+      "flags": "0x70004",
+      "size": 29,
+      "offset": 498315,
+      "type": "Function",
+      "base": "LongFall"
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -57,
+      "outer": 163,
+      "name": "EnemyAcquired",
+      "flags": "0x70004",
+      "size": 28,
+      "offset": 498344,
+      "type": "Function",
+      "base": "EnemyAcquired"
+    },
+    {
+      "class_ref": -6,
+      "base_ref": 37,
+      "outer": 163,
+      "name": "JointDamaged",
+      "flags": "0x70004",
+      "size": 29,
+      "offset": 498372,
+      "type": "Function",
+      "base": "JointDamaged"
+    },
+    {
+      "class_ref": -12,
+      "base_ref": 0,
+      "outer": 170,
+      "name": "Damage",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 498401,
+      "type": "IntProperty",
+      "base": null
+    },
+    {
+      "class_ref": -11,
+      "base_ref": 0,
+      "outer": 170,
+      "name": "EventInstigator",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 498414,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 170,
+      "name": "HitLoc",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 498428,
+      "type": "StructProperty",
+      "base": null
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 170,
+      "name": "Momentum",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 498442,
+      "type": "StructProperty",
+      "base": null
+    },
+    {
+      "class_ref": -42,
+      "base_ref": 0,
+      "outer": 170,
+      "name": "DamageType",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 498456,
+      "type": "NameProperty",
+      "base": null
+    },
+    {
+      "class_ref": -12,
+      "base_ref": 0,
+      "outer": 170,
+      "name": "joint",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 498469,
+      "type": "IntProperty",
+      "base": null
+    },
+    {
+      "class_ref": -24,
+      "base_ref": 0,
+      "outer": 170,
+      "name": "ReturnValue",
+      "flags": "0x70004",
+      "size": 12,
+      "offset": 498482,
+      "type": "BoolProperty",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -52,
+      "outer": 163,
+      "name": "BeginState",
+      "flags": "0x70004",
+      "size": 99,
+      "offset": 498494,
+      "type": "Function",
+      "base": "BeginState"
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -215,
+      "outer": 25,
+      "name": "MatterForJoint",
+      "flags": "0x70004",
+      "size": 33,
+      "offset": 498593,
+      "type": "Function",
+      "base": "MatterForJoint"
+    },
+    {
+      "class_ref": -24,
+      "base_ref": 0,
+      "outer": 183,
+      "name": "ReturnValue",
+      "flags": "0x70004",
+      "size": 12,
+      "offset": 498626,
+      "type": "BoolProperty",
+      "base": null
+    },
+    {
+      "class_ref": -12,
+      "base_ref": 0,
+      "outer": 178,
+      "name": "joint",
+      "flags": "0x70004",
+      "size": 12,
+      "offset": 498638,
+      "type": "IntProperty",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": 0,
+      "outer": 163,
+      "name": "SpawnEffects",
+      "flags": "0x70004",
+      "size": 107,
+      "offset": 498650,
+      "type": "Function",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -120,
+      "outer": 25,
+      "name": "BodyPartCritical",
+      "flags": "0x70004",
+      "size": 51,
+      "offset": 498757,
+      "type": "Function",
+      "base": "BodyPartCritical"
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -96,
+      "outer": 25,
+      "name": "Trigger",
+      "flags": "0x70004",
+      "size": 60,
+      "offset": 498808,
+      "type": "Function",
+      "base": "Trigger"
+    },
+    {
+      "class_ref": -6,
+      "base_ref": 0,
+      "outer": 25,
+      "name": "PlayBirth",
+      "flags": "0x70004",
+      "size": 40,
+      "offset": 498868,
+      "type": "Function",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": 0,
+      "outer": 163,
+      "name": "SpawnStartInventory",
+      "flags": "0x70004",
+      "size": 49,
+      "offset": 498908,
+      "type": "Function",
+      "base": null
+    },
+    {
+      "class_ref": -19,
+      "base_ref": 0,
+      "outer": 94,
+      "name": "ScriptText",
+      "flags": "0x340000",
+      "size": 54,
+      "offset": 498957,
+      "type": "TextBuffer",
+      "base": null
+    },
+    {
+      "class_ref": -19,
+      "base_ref": 0,
+      "outer": 124,
+      "name": "ScriptText",
+      "flags": "0x340000",
+      "size": 192,
+      "offset": 499011,
+      "type": "TextBuffer",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -150,
+      "outer": 251,
+      "name": "KilledBy",
+      "flags": "0x70004",
+      "size": 30,
+      "offset": 499203,
+      "type": "Function",
+      "base": "KilledBy"
+    },
+    {
+      "class_ref": -11,
+      "base_ref": 0,
+      "outer": 189,
+      "name": "EventInstigator",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 499233,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -81,
+      "outer": 251,
+      "name": "WarnTarget",
+      "flags": "0x70004",
+      "size": 31,
+      "offset": 499246,
+      "type": "Function",
+      "base": "WarnTarget"
+    },
+    {
+      "class_ref": -11,
+      "base_ref": 0,
+      "outer": 191,
+      "name": "shooter",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 499277,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": -21,
+      "base_ref": 0,
+      "outer": 191,
+      "name": "projSpeed",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 499291,
+      "type": "FloatProperty",
+      "base": null
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 191,
+      "name": "FireDir",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 499304,
+      "type": "StructProperty",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -80,
+      "outer": 251,
+      "name": "Died",
+      "flags": "0x70004",
+      "size": 31,
+      "offset": 499317,
+      "type": "Function",
+      "base": "Died"
+    },
+    {
+      "class_ref": -11,
+      "base_ref": 0,
+      "outer": 195,
+      "name": "Killer",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 499348,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": -42,
+      "base_ref": 0,
+      "outer": 195,
+      "name": "DamageType",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 499362,
+      "type": "NameProperty",
+      "base": null
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 195,
+      "name": "HitLocation",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 499375,
+      "type": "StructProperty",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -83,
+      "outer": 251,
+      "name": "LongFall",
+      "flags": "0x70004",
+      "size": 29,
+      "offset": 499388,
+      "type": "Function",
+      "base": "LongFall"
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -57,
+      "outer": 251,
+      "name": "EnemyAcquired",
+      "flags": "0x70004",
+      "size": 28,
+      "offset": 499417,
+      "type": "Function",
+      "base": "EnemyAcquired"
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -107,
+      "outer": 251,
+      "name": "CheckForEnemies",
+      "flags": "0x70004",
+      "size": 30,
+      "offset": 499445,
+      "type": "Function",
+      "base": "CheckForEnemies"
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -93,
+      "outer": 251,
+      "name": "BeginState",
+      "flags": "0x70004",
+      "size": 33,
+      "offset": 499475,
+      "type": "Function",
+      "base": "BeginState"
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -198,
+      "outer": 251,
+      "name": "SpawnBloodSplot",
+      "flags": "0x70004",
+      "size": 30,
+      "offset": 499508,
+      "type": "Function",
+      "base": "SpawnBloodSplot"
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -212,
+      "outer": 251,
+      "name": "Timer",
+      "flags": "0x70004",
+      "size": 30,
+      "offset": 499538,
+      "type": "Function",
+      "base": "Timer"
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -170,
+      "outer": 251,
+      "name": "ReplaceWithCarcass",
+      "flags": "0x70004",
+      "size": 30,
+      "offset": 499568,
+      "type": "Function",
+      "base": "ReplaceWithCarcass"
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -140,
+      "outer": 251,
+      "name": "ExpandCollisionRadius",
+      "flags": "0x70004",
+      "size": 30,
+      "offset": 499598,
+      "type": "Function",
+      "base": "ExpandCollisionRadius"
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -152,
+      "outer": 251,
+      "name": "ShrinkCollisionHeight",
+      "flags": "0x70004",
+      "size": 30,
+      "offset": 499628,
+      "type": "Function",
+      "base": "ShrinkCollisionHeight"
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -148,
+      "outer": 251,
+      "name": "ApplyPainToJoint",
+      "flags": "0x70004",
+      "size": 31,
+      "offset": 499658,
+      "type": "Function",
+      "base": "ApplyPainToJoint"
+    },
+    {
+      "class_ref": -12,
+      "base_ref": 0,
+      "outer": 208,
+      "name": "joint",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 499689,
+      "type": "IntProperty",
+      "base": null
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 208,
+      "name": "Momentum",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 499702,
+      "type": "StructProperty",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -149,
+      "outer": 251,
+      "name": "JointDamaged",
+      "flags": "0x70004",
+      "size": 30,
+      "offset": 499715,
+      "type": "Function",
+      "base": "JointDamaged"
+    },
+    {
+      "class_ref": -12,
+      "base_ref": 0,
+      "outer": 211,
+      "name": "Damage",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 499745,
+      "type": "IntProperty",
+      "base": null
+    },
+    {
+      "class_ref": -11,
+      "base_ref": 0,
+      "outer": 211,
+      "name": "EventInstigator",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 499758,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 211,
+      "name": "HitLoc",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 499772,
+      "type": "StructProperty",
+      "base": null
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 211,
+      "name": "Momentum",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 499786,
+      "type": "StructProperty",
+      "base": null
+    },
+    {
+      "class_ref": -42,
+      "base_ref": 0,
+      "outer": 211,
+      "name": "DamageType",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 499800,
+      "type": "NameProperty",
+      "base": null
+    },
+    {
+      "class_ref": -12,
+      "base_ref": 0,
+      "outer": 211,
+      "name": "joint",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 499813,
+      "type": "IntProperty",
+      "base": null
+    },
+    {
+      "class_ref": -24,
+      "base_ref": 0,
+      "outer": 211,
+      "name": "ReturnValue",
+      "flags": "0x70004",
+      "size": 12,
+      "offset": 499826,
+      "type": "BoolProperty",
+      "base": null
+    },
+    {
+      "class_ref": -33,
+      "base_ref": 0,
+      "outer": 25,
+      "name": "Headless",
+      "flags": "0x70004",
+      "size": 620,
+      "offset": 499838,
+      "type": "State",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -57,
+      "outer": 219,
+      "name": "EnemyAcquired",
+      "flags": "0x70004",
+      "size": 27,
+      "offset": 500458,
+      "type": "Function",
+      "base": "EnemyAcquired"
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -107,
+      "outer": 219,
+      "name": "CheckForEnemies",
+      "flags": "0x70004",
+      "size": 30,
+      "offset": 500485,
+      "type": "Function",
+      "base": "CheckForEnemies"
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -52,
+      "outer": 219,
+      "name": "BeginState",
+      "flags": "0x70004",
+      "size": 57,
+      "offset": 500515,
+      "type": "Function",
+      "base": "BeginState"
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -59,
+      "outer": 219,
+      "name": "EndState",
+      "flags": "0x70004",
+      "size": 37,
+      "offset": 500572,
+      "type": "Function",
+      "base": "EndState"
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -99,
+      "outer": 219,
+      "name": "CanPickup",
+      "flags": "0x70004",
+      "size": 33,
+      "offset": 500609,
+      "type": "Function",
+      "base": "CanPickup"
+    },
+    {
+      "class_ref": -11,
+      "base_ref": 0,
+      "outer": 224,
+      "name": "item",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 500642,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": -24,
+      "base_ref": 0,
+      "outer": 224,
+      "name": "ReturnValue",
+      "flags": "0x70004",
+      "size": 12,
+      "offset": 500656,
+      "type": "BoolProperty",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": 37,
+      "outer": 219,
+      "name": "JointDamaged",
+      "flags": "0x70004",
+      "size": 110,
+      "offset": 500668,
+      "type": "Function",
+      "base": "JointDamaged"
+    },
+    {
+      "class_ref": -25,
+      "base_ref": 0,
+      "outer": 372,
+      "name": "skeletonsee01",
+      "flags": "0xf0004",
+      "size": 17071,
+      "offset": 500778,
+      "type": "Sound",
+      "base": null
+    },
+    {
+      "class_ref": -25,
+      "base_ref": 0,
+      "outer": 372,
+      "name": "skeletonbirth01",
+      "flags": "0xf0004",
+      "size": 19629,
+      "offset": 517849,
+      "type": "Sound",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": 0,
+      "outer": 25,
+      "name": "PlayPiledUp",
+      "flags": "0x70004",
+      "size": 40,
+      "offset": 537478,
+      "type": "Function",
+      "base": null
+    },
+    {
+      "class_ref": -19,
+      "base_ref": 0,
+      "outer": 50,
+      "name": "ScriptText",
+      "flags": "0x340000",
+      "size": 5458,
+      "offset": 537518,
+      "type": "TextBuffer",
+      "base": null
+    },
+    {
+      "class_ref": -27,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "Palette17",
+      "flags": "0x70004",
+      "size": 1027,
+      "offset": 542976,
+      "type": "Palette",
+      "base": null
+    },
+    {
+      "class_ref": 0,
+      "base_ref": 50,
+      "outer": 0,
+      "name": "Giant2",
+      "flags": "0xf0004",
+      "size": 93,
+      "offset": 544003,
+      "type": "Class",
+      "base": "Giant"
+    },
+    {
+      "class_ref": -24,
+      "base_ref": 0,
+      "outer": 227,
+      "name": "ReturnValue",
+      "flags": "0x70004",
+      "size": 12,
+      "offset": 544096,
+      "type": "BoolProperty",
+      "base": null
+    },
+    {
+      "class_ref": -27,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "Palette16",
+      "flags": "0x70004",
+      "size": 1027,
+      "offset": 544108,
+      "type": "Palette",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -202,
+      "outer": 219,
+      "name": "Timer",
+      "flags": "0x70004",
+      "size": 131,
+      "offset": 545135,
+      "type": "Function",
+      "base": "Timer"
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -192,
+      "outer": 219,
+      "name": "Bump",
+      "flags": "0x70004",
+      "size": 59,
+      "offset": 545266,
+      "type": "Function",
+      "base": "Bump"
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -90,
+      "outer": 75,
+      "name": "Tick",
+      "flags": "0x70004",
+      "size": 202,
+      "offset": 545325,
+      "type": "Function",
+      "base": "Tick"
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -184,
+      "outer": 219,
+      "name": "HitWall",
+      "flags": "0x70004",
+      "size": 38,
+      "offset": 545527,
+      "type": "Function",
+      "base": "HitWall"
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 239,
+      "name": "HitNormal",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 545565,
+      "type": "StructProperty",
+      "base": null
+    },
+    {
+      "class_ref": -11,
+      "base_ref": 0,
+      "outer": 239,
+      "name": "Wall",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 545579,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": 0,
+      "outer": 219,
+      "name": "FindWanderDestination",
+      "flags": "0x70004",
+      "size": 94,
+      "offset": 545592,
+      "type": "Function",
+      "base": null
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 242,
+      "name": "ReturnValue",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 545686,
+      "type": "StructProperty",
+      "base": null
+    },
+    {
+      "class_ref": -27,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "Palette15",
+      "flags": "0x70004",
+      "size": 1027,
+      "offset": 545700,
+      "type": "Palette",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -94,
+      "outer": 75,
+      "name": "PreBeginPlay",
+      "flags": "0x70004",
+      "size": 124,
+      "offset": 546727,
+      "type": "Function",
+      "base": "PreBeginPlay"
+    },
+    {
+      "class_ref": -63,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "Skeleton",
+      "flags": "0xf0004",
+      "size": 86130,
+      "offset": 546851,
+      "type": "SkelModel",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -214,
+      "outer": 253,
+      "name": "Timer",
+      "flags": "0x70004",
+      "size": 30,
+      "offset": 632981,
+      "type": "Function",
+      "base": "Timer"
+    },
+    {
+      "class_ref": -63,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "HelHound",
+      "flags": "0xf0004",
+      "size": 59770,
+      "offset": 633011,
+      "type": "SkelModel",
+      "base": null
+    },
+    {
+      "class_ref": -19,
+      "base_ref": 0,
+      "outer": 233,
+      "name": "ScriptText",
+      "flags": "0x340000",
+      "size": 252,
+      "offset": 692781,
+      "type": "TextBuffer",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -57,
+      "outer": 253,
+      "name": "EnemyAcquired",
+      "flags": "0x70004",
+      "size": 27,
+      "offset": 693033,
+      "type": "Function",
+      "base": "EnemyAcquired"
+    },
+    {
+      "class_ref": -33,
+      "base_ref": -87,
+      "outer": 25,
+      "name": "Dying",
+      "flags": "0x70004",
+      "size": 62,
+      "offset": 693060,
+      "type": "State",
+      "base": "Dying"
+    },
+    {
+      "class_ref": -27,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "Palette19",
+      "flags": "0x70004",
+      "size": 1027,
+      "offset": 693122,
+      "type": "Palette",
+      "base": null
+    },
+    {
+      "class_ref": -33,
+      "base_ref": -89,
+      "outer": 50,
+      "name": "Fighting",
+      "flags": "0x70004",
+      "size": 460,
+      "offset": 694149,
+      "type": "State",
+      "base": "Fighting"
+    },
+    {
+      "class_ref": -24,
+      "base_ref": 0,
+      "outer": 257,
+      "name": "ReturnValue",
+      "flags": "0x70004",
+      "size": 12,
+      "offset": 694609,
+      "type": "BoolProperty",
+      "base": null
+    },
+    {
+      "class_ref": -27,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "Palette21",
+      "flags": "0x70004",
+      "size": 1027,
+      "offset": 694621,
+      "type": "Palette",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -126,
+      "outer": 259,
+      "name": "PostBeginPlay",
+      "flags": "0x70004",
+      "size": 51,
+      "offset": 695648,
+      "type": "Function",
+      "base": "PostBeginPlay"
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -99,
+      "outer": 50,
+      "name": "CanPickup",
+      "flags": "0x70004",
+      "size": 188,
+      "offset": 695699,
+      "type": "Function",
+      "base": "CanPickup"
+    },
+    {
+      "class_ref": -25,
+      "base_ref": 0,
+      "outer": 372,
+      "name": "houndamb02",
+      "flags": "0xf0004",
+      "size": 36277,
+      "offset": 695887,
+      "type": "Sound",
+      "base": null
+    },
+    {
+      "class_ref": 0,
+      "base_ref": -37,
+      "outer": 0,
+      "name": "HelHound",
+      "flags": "0xf0004",
+      "size": 289,
+      "offset": 732164,
+      "type": "Class",
+      "base": "SnowBeast"
+    },
+    {
+      "class_ref": -46,
+      "base_ref": 0,
+      "outer": 262,
+      "name": "ReturnValue",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 732453,
+      "type": "ClassProperty",
+      "base": null
+    },
+    {
+      "class_ref": -25,
+      "base_ref": 0,
+      "outer": 372,
+      "name": "houndattack02",
+      "flags": "0xf0004",
+      "size": 36389,
+      "offset": 732467,
+      "type": "Sound",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -132,
+      "outer": 50,
+      "name": "SeveredLimbClass",
+      "flags": "0x70004",
+      "size": 63,
+      "offset": 768856,
+      "type": "Function",
+      "base": "SeveredLimbClass"
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -109,
+      "outer": 50,
+      "name": "ApplyGoreCap",
+      "flags": "0x70004",
+      "size": 81,
+      "offset": 768919,
+      "type": "Function",
+      "base": "ApplyGoreCap"
+    },
+    {
+      "class_ref": -25,
+      "base_ref": 0,
+      "outer": 372,
+      "name": "houndhit02",
+      "flags": "0xf0004",
+      "size": 23659,
+      "offset": 769000,
+      "type": "Sound",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -80,
+      "outer": 259,
+      "name": "Died",
+      "flags": "0x70004",
+      "size": 70,
+      "offset": 792659,
+      "type": "Function",
+      "base": "Died"
+    },
+    {
+      "class_ref": -12,
+      "base_ref": 0,
+      "outer": 267,
+      "name": "ReturnValue",
+      "flags": "0x70004",
+      "size": 12,
+      "offset": 792729,
+      "type": "IntProperty",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -108,
+      "outer": 50,
+      "name": "BodyPartForPolyGroup",
+      "flags": "0x70004",
+      "size": 112,
+      "offset": 792741,
+      "type": "Function",
+      "base": "BodyPartForPolyGroup"
+    },
+    {
+      "class_ref": -11,
+      "base_ref": 0,
+      "outer": 302,
+      "name": "ReturnValue",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 792853,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": 0,
+      "outer": 259,
+      "name": "GlowEyes",
+      "flags": "0x70004",
+      "size": 72,
+      "offset": 792866,
+      "type": "Function",
+      "base": null
+    },
+    {
+      "class_ref": -27,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "Palette14",
+      "flags": "0x70004",
+      "size": 1027,
+      "offset": 792938,
+      "type": "Palette",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -207,
+      "outer": 259,
+      "name": "PainSkin",
+      "flags": "0x70004",
+      "size": 146,
+      "offset": 793965,
+      "type": "Function",
+      "base": "PainSkin"
+    },
+    {
+      "class_ref": -27,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "Palette12",
+      "flags": "0x70004",
+      "size": 1027,
+      "offset": 794111,
+      "type": "Palette",
+      "base": null
+    },
+    {
+      "class_ref": -11,
+      "base_ref": 0,
+      "outer": 271,
+      "name": "ReturnValue",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 795138,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -208,
+      "outer": 259,
+      "name": "CanPickup",
+      "flags": "0x70004",
+      "size": 60,
+      "offset": 795151,
+      "type": "Function",
+      "base": "CanPickup"
+    },
+    {
+      "class_ref": -27,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "Palette10",
+      "flags": "0x70004",
+      "size": 1027,
+      "offset": 795211,
+      "type": "Palette",
+      "base": null
+    },
+    {
+      "class_ref": -24,
+      "base_ref": 0,
+      "outer": 274,
+      "name": "ReturnValue",
+      "flags": "0x70004",
+      "size": 12,
+      "offset": 796238,
+      "type": "BoolProperty",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -194,
+      "outer": 259,
+      "name": "AfterSpawningInventory",
+      "flags": "0x70004",
+      "size": 121,
+      "offset": 796250,
+      "type": "Function",
+      "base": "AfterSpawningInventory"
+    },
+    {
+      "class_ref": -27,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "Palette8",
+      "flags": "0x70004",
+      "size": 1027,
+      "offset": 796371,
+      "type": "Palette",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -201,
+      "outer": 259,
+      "name": "Breath",
+      "flags": "0x70004",
+      "size": 30,
+      "offset": 797398,
+      "type": "Function",
+      "base": "Breath"
+    },
+    {
+      "class_ref": -63,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "VWHeads",
+      "flags": "0xf0004",
+      "size": 361621,
+      "offset": 797428,
+      "type": "SkelModel",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -103,
+      "outer": 68,
+      "name": "MatterForJoint",
+      "flags": "0x70004",
+      "size": 32,
+      "offset": 1159049,
+      "type": "Function",
+      "base": "MatterForJoint"
+    },
+    {
+      "class_ref": -22,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "SkelFlash",
+      "flags": "0xf0004",
+      "size": 5629,
+      "offset": 1159081,
+      "type": "Texture",
+      "base": null
+    },
+    {
+      "class_ref": -27,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "Palette23",
+      "flags": "0x70004",
+      "size": 1027,
+      "offset": 1164710,
+      "type": "Palette",
+      "base": null
+    },
+    {
+      "class_ref": -12,
+      "base_ref": 0,
+      "outer": 281,
+      "name": "joint",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 1165737,
+      "type": "IntProperty",
+      "base": null
+    },
+    {
+      "class_ref": -55,
+      "base_ref": 0,
+      "outer": 281,
+      "name": "ReturnValue",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 1165750,
+      "type": "ByteProperty",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -97,
+      "outer": 68,
+      "name": "SpawnBloodSpray",
+      "flags": "0x70004",
+      "size": 31,
+      "offset": 1165763,
+      "type": "Function",
+      "base": "SpawnBloodSpray"
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 286,
+      "name": "HitLoc",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 1165794,
+      "type": "StructProperty",
+      "base": null
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 286,
+      "name": "HitNorm",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 1165808,
+      "type": "StructProperty",
+      "base": null
+    },
+    {
+      "class_ref": -55,
+      "base_ref": 0,
+      "outer": 286,
+      "name": "matter",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 1165822,
+      "type": "ByteProperty",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": 0,
+      "outer": 68,
+      "name": "AttachBloodEffect",
+      "flags": "0x70004",
+      "size": 29,
+      "offset": 1165835,
+      "type": "Function",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": 0,
+      "outer": 68,
+      "name": "DetachBloodEffect",
+      "flags": "0x70004",
+      "size": 29,
+      "offset": 1165864,
+      "type": "Function",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -103,
+      "outer": 35,
+      "name": "MatterForJoint",
+      "flags": "0x70004",
+      "size": 32,
+      "offset": 1165893,
+      "type": "Function",
+      "base": "MatterForJoint"
+    },
+    {
+      "class_ref": -12,
+      "base_ref": 0,
+      "outer": 292,
+      "name": "joint",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 1165925,
+      "type": "IntProperty",
+      "base": null
+    },
+    {
+      "class_ref": -55,
+      "base_ref": 0,
+      "outer": 292,
+      "name": "ReturnValue",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 1165938,
+      "type": "ByteProperty",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -97,
+      "outer": 35,
+      "name": "SpawnBloodSpray",
+      "flags": "0x70004",
+      "size": 31,
+      "offset": 1165951,
+      "type": "Function",
+      "base": "SpawnBloodSpray"
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 295,
+      "name": "HitLoc",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 1165982,
+      "type": "StructProperty",
+      "base": null
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 295,
+      "name": "HitNorm",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 1165996,
+      "type": "StructProperty",
+      "base": null
+    },
+    {
+      "class_ref": -55,
+      "base_ref": 0,
+      "outer": 295,
+      "name": "matter",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 1166010,
+      "type": "ByteProperty",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": 0,
+      "outer": 35,
+      "name": "AttachBloodEffect",
+      "flags": "0x70004",
+      "size": 29,
+      "offset": 1166023,
+      "type": "Function",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": 0,
+      "outer": 35,
+      "name": "DetachBloodEffect",
+      "flags": "0x70004",
+      "size": 29,
+      "offset": 1166052,
+      "type": "Function",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -95,
+      "outer": 58,
+      "name": "PostBeginPlay",
+      "flags": "0x70004",
+      "size": 52,
+      "offset": 1166081,
+      "type": "Function",
+      "base": "PostBeginPlay"
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -158,
+      "outer": 50,
+      "name": "PainSkin",
+      "flags": "0x70004",
+      "size": 176,
+      "offset": 1166133,
+      "type": "Function",
+      "base": "PainSkin"
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -131,
+      "outer": 58,
+      "name": "Destroyed",
+      "flags": "0x70004",
+      "size": 63,
+      "offset": 1166309,
+      "type": "Function",
+      "base": "Destroyed"
+    },
+    {
+      "class_ref": -22,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "Giantfg_neckgore",
+      "flags": "0xf0004",
+      "size": 11114,
+      "offset": 1166372,
+      "type": "Texture",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -185,
+      "outer": 58,
+      "name": "SpawnHitEffect",
+      "flags": "0x70004",
+      "size": 757,
+      "offset": 1177486,
+      "type": "Function",
+      "base": "SpawnHitEffect"
+    },
+    {
+      "class_ref": -22,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "Giantfg_torsopain",
+      "flags": "0xf0004",
+      "size": 87590,
+      "offset": 1178243,
+      "type": "Texture",
+      "base": null
+    },
+    {
+      "class_ref": -27,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "Palette2",
+      "flags": "0x70004",
+      "size": 1027,
+      "offset": 1265833,
+      "type": "Palette",
+      "base": null
+    },
+    {
+      "class_ref": -19,
+      "base_ref": 0,
+      "outer": 259,
+      "name": "ScriptText",
+      "flags": "0x340000",
+      "size": 4017,
+      "offset": 1266860,
+      "type": "TextBuffer",
+      "base": null
+    },
+    {
+      "class_ref": -27,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "Palette1",
+      "flags": "0x70004",
+      "size": 1027,
+      "offset": 1270877,
+      "type": "Palette",
+      "base": null
+    },
+    {
+      "class_ref": -19,
+      "base_ref": 0,
+      "outer": 117,
+      "name": "ScriptText",
+      "flags": "0x340000",
+      "size": 244,
+      "offset": 1271904,
+      "type": "TextBuffer",
+      "base": null
+    },
+    {
+      "class_ref": -27,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "Palette0",
+      "flags": "0x70004",
+      "size": 1027,
+      "offset": 1272148,
+      "type": "Palette",
+      "base": null
+    },
+    {
+      "class_ref": -19,
+      "base_ref": 0,
+      "outer": 18,
+      "name": "ScriptText",
+      "flags": "0x340000",
+      "size": 702,
+      "offset": 1273175,
+      "type": "TextBuffer",
+      "base": null
+    },
+    {
+      "class_ref": -63,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "Giant",
+      "flags": "0xf0004",
+      "size": 59872,
+      "offset": 1273877,
+      "type": "SkelModel",
+      "base": null
+    },
+    {
+      "class_ref": -19,
+      "base_ref": 0,
+      "outer": 125,
+      "name": "ScriptText",
+      "flags": "0x340000",
+      "size": 242,
+      "offset": 1333749,
+      "type": "TextBuffer",
+      "base": null
+    },
+    {
+      "class_ref": -33,
+      "base_ref": 0,
+      "outer": 23,
+      "name": "Throw",
+      "flags": "0x70004",
+      "size": 56,
+      "offset": 1333991,
+      "type": "State",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -52,
+      "outer": 315,
+      "name": "BeginState",
+      "flags": "0x70004",
+      "size": 81,
+      "offset": 1334047,
+      "type": "Function",
+      "base": "BeginState"
+    },
+    {
+      "class_ref": -12,
+      "base_ref": 0,
+      "outer": 316,
+      "name": "i",
+      "flags": "0x70004",
+      "size": 12,
+      "offset": 1334128,
+      "type": "IntProperty",
+      "base": null
+    },
+    {
+      "class_ref": -19,
+      "base_ref": 0,
+      "outer": 320,
+      "name": "ScriptText",
+      "flags": "0x340000",
+      "size": 238,
+      "offset": 1334140,
+      "type": "TextBuffer",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -190,
+      "outer": 315,
+      "name": "ZoneChange",
+      "flags": "0x70004",
+      "size": 54,
+      "offset": 1334378,
+      "type": "Function",
+      "base": "ZoneChange"
+    },
+    {
+      "class_ref": 0,
+      "base_ref": 25,
+      "outer": 0,
+      "name": "SkeletonRaisedB",
+      "flags": "0xf0004",
+      "size": 112,
+      "offset": 1334432,
+      "type": "Class",
+      "base": "Skeleton"
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -59,
+      "outer": 315,
+      "name": "EndState",
+      "flags": "0x70004",
+      "size": 58,
+      "offset": 1334544,
+      "type": "Function",
+      "base": "EndState"
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -153,
+      "outer": 315,
+      "name": "CanBeUsed",
+      "flags": "0x70004",
+      "size": 33,
+      "offset": 1334602,
+      "type": "Function",
+      "base": "CanBeUsed"
+    },
+    {
+      "class_ref": -11,
+      "base_ref": 0,
+      "outer": 322,
+      "name": "Other",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 1334635,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": -24,
+      "base_ref": 0,
+      "outer": 322,
+      "name": "ReturnValue",
+      "flags": "0x70004",
+      "size": 12,
+      "offset": 1334649,
+      "type": "BoolProperty",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -86,
+      "outer": 315,
+      "name": "Landed",
+      "flags": "0x70004",
+      "size": 40,
+      "offset": 1334661,
+      "type": "Function",
+      "base": "Landed"
+    },
+    {
+      "class_ref": -19,
+      "base_ref": 0,
+      "outer": 327,
+      "name": "ScriptText",
+      "flags": "0x340000",
+      "size": 238,
+      "offset": 1334701,
+      "type": "TextBuffer",
+      "base": null
+    },
+    {
+      "class_ref": 0,
+      "base_ref": 25,
+      "outer": 0,
+      "name": "SkeletonRaisedA",
+      "flags": "0xf0004",
+      "size": 102,
+      "offset": 1334939,
+      "type": "Class",
+      "base": "Skeleton"
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -85,
+      "outer": 315,
+      "name": "HitWall",
+      "flags": "0x70004",
+      "size": 37,
+      "offset": 1335041,
+      "type": "Function",
+      "base": "HitWall"
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 328,
+      "name": "HitNormal",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 1335078,
+      "type": "StructProperty",
+      "base": null
+    },
+    {
+      "class_ref": -11,
+      "base_ref": 0,
+      "outer": 328,
+      "name": "HitWall",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 1335092,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": -33,
+      "base_ref": 0,
+      "outer": 23,
+      "name": "Dropping",
+      "flags": "0x70004",
+      "size": 57,
+      "offset": 1335105,
+      "type": "State",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -52,
+      "outer": 331,
+      "name": "BeginState",
+      "flags": "0x70004",
+      "size": 141,
+      "offset": 1335162,
+      "type": "Function",
+      "base": "BeginState"
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -59,
+      "outer": 331,
+      "name": "EndState",
+      "flags": "0x70004",
+      "size": 54,
+      "offset": 1335303,
+      "type": "Function",
+      "base": "EndState"
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -86,
+      "outer": 331,
+      "name": "Landed",
+      "flags": "0x70004",
+      "size": 40,
+      "offset": 1335357,
+      "type": "Function",
+      "base": "Landed"
+    },
+    {
+      "class_ref": -19,
+      "base_ref": 0,
+      "outer": 114,
+      "name": "ScriptText",
+      "flags": "0x340000",
+      "size": 565,
+      "offset": 1335397,
+      "type": "TextBuffer",
+      "base": null
+    },
+    {
+      "class_ref": -19,
+      "base_ref": 0,
+      "outer": 68,
+      "name": "ScriptText",
+      "flags": "0x340000",
+      "size": 703,
+      "offset": 1335962,
+      "type": "TextBuffer",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -85,
+      "outer": 331,
+      "name": "HitWall",
+      "flags": "0x70004",
+      "size": 37,
+      "offset": 1336665,
+      "type": "Function",
+      "base": "HitWall"
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 337,
+      "name": "HitNormal",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 1336702,
+      "type": "StructProperty",
+      "base": null
+    },
+    {
+      "class_ref": -11,
+      "base_ref": 0,
+      "outer": 337,
+      "name": "HitWall",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 1336716,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": -33,
+      "base_ref": 0,
+      "outer": 23,
+      "name": "Settling",
+      "flags": "0x70004",
+      "size": 44,
+      "offset": 1336729,
+      "type": "State",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -52,
+      "outer": 340,
+      "name": "BeginState",
+      "flags": "0x70004",
+      "size": 157,
+      "offset": 1336773,
+      "type": "Function",
+      "base": "BeginState"
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -59,
+      "outer": 340,
+      "name": "EndState",
+      "flags": "0x70004",
+      "size": 49,
+      "offset": 1336930,
+      "type": "Function",
+      "base": "EndState"
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -86,
+      "outer": 340,
+      "name": "Landed",
+      "flags": "0x70004",
+      "size": 40,
+      "offset": 1336979,
+      "type": "Function",
+      "base": "Landed"
+    },
+    {
+      "class_ref": -19,
+      "base_ref": 0,
+      "outer": 72,
+      "name": "ScriptText",
+      "flags": "0x340000",
+      "size": 315,
+      "offset": 1337019,
+      "type": "TextBuffer",
+      "base": null
+    },
+    {
+      "class_ref": -19,
+      "base_ref": 0,
+      "outer": 75,
+      "name": "ScriptText",
+      "flags": "0x340000",
+      "size": 1220,
+      "offset": 1337334,
+      "type": "TextBuffer",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -85,
+      "outer": 340,
+      "name": "HitWall",
+      "flags": "0x70004",
+      "size": 171,
+      "offset": 1338554,
+      "type": "Function",
+      "base": "HitWall"
+    },
+    {
+      "class_ref": -19,
+      "base_ref": 0,
+      "outer": 23,
+      "name": "ScriptText",
+      "flags": "0x340000",
+      "size": 4430,
+      "offset": 1338725,
+      "type": "TextBuffer",
+      "base": null
+    },
+    {
+      "class_ref": -11,
+      "base_ref": 0,
+      "outer": 346,
+      "name": "HitWall",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 1343155,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": -19,
+      "base_ref": 0,
+      "outer": 86,
+      "name": "ScriptText",
+      "flags": "0x340000",
+      "size": 242,
+      "offset": 1343169,
+      "type": "TextBuffer",
+      "base": null
+    },
+    {
+      "class_ref": -33,
+      "base_ref": 0,
+      "outer": 23,
+      "name": "Inactive",
+      "flags": "0x70004",
+      "size": 44,
+      "offset": 1343411,
+      "type": "State",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -52,
+      "outer": 350,
+      "name": "BeginState",
+      "flags": "0x70004",
+      "size": 46,
+      "offset": 1343455,
+      "type": "Function",
+      "base": "BeginState"
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -59,
+      "outer": 350,
+      "name": "EndState",
+      "flags": "0x70004",
+      "size": 28,
+      "offset": 1343501,
+      "type": "Function",
+      "base": "EndState"
+    },
+    {
+      "class_ref": -19,
+      "base_ref": 0,
+      "outer": 35,
+      "name": "ScriptText",
+      "flags": "0x340000",
+      "size": 703,
+      "offset": 1343529,
+      "type": "TextBuffer",
+      "base": null
+    },
+    {
+      "class_ref": -21,
+      "base_ref": 0,
+      "outer": 114,
+      "name": "HueFade",
+      "flags": "0x70004",
+      "size": 13,
+      "offset": 1344232,
+      "type": "FloatProperty",
+      "base": null
+    },
+    {
+      "class_ref": -21,
+      "base_ref": 0,
+      "outer": 114,
+      "name": "SaturationFade",
+      "flags": "0x70004",
+      "size": 12,
+      "offset": 1344245,
+      "type": "FloatProperty",
+      "base": null
+    },
+    {
+      "class_ref": -33,
+      "base_ref": 0,
+      "outer": 114,
+      "name": "Active",
+      "flags": "0x70004",
+      "size": 70,
+      "offset": 1344257,
+      "type": "State",
+      "base": null
+    },
+    {
+      "class_ref": -33,
+      "base_ref": 0,
+      "outer": 114,
+      "name": "FadeOut",
+      "flags": "0x70004",
+      "size": 44,
+      "offset": 1344327,
+      "type": "State",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -90,
+      "outer": 357,
+      "name": "Tick",
+      "flags": "0x70004",
+      "size": 62,
+      "offset": 1344371,
+      "type": "Function",
+      "base": "Tick"
+    },
+    {
+      "class_ref": -19,
+      "base_ref": 0,
+      "outer": 25,
+      "name": "ScriptText",
+      "flags": "0x340000",
+      "size": 15291,
+      "offset": 1344433,
+      "type": "TextBuffer",
+      "base": null
+    },
+    {
+      "class_ref": -63,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "HoundEyes",
+      "flags": "0xf0004",
+      "size": 4272,
+      "offset": 1359724,
+      "type": "SkelModel",
+      "base": null
+    },
+    {
+      "class_ref": -19,
+      "base_ref": 0,
+      "outer": 58,
+      "name": "ScriptText",
+      "flags": "0x340000",
+      "size": 3313,
+      "offset": 1363996,
+      "type": "TextBuffer",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": -112,
+      "outer": 18,
+      "name": "PostBeginPlay",
+      "flags": "0x70004",
+      "size": 72,
+      "offset": 1367309,
+      "type": "Function",
+      "base": "PostBeginPlay"
+    },
+    {
+      "class_ref": -19,
+      "base_ref": 0,
+      "outer": 113,
+      "name": "ScriptText",
+      "flags": "0x340000",
+      "size": 240,
+      "offset": 1367381,
+      "type": "TextBuffer",
+      "base": null
+    },
+    {
+      "class_ref": -22,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "Giantfg_armleg",
+      "flags": "0xf0004",
+      "size": 87590,
+      "offset": 1367621,
+      "type": "Texture",
+      "base": null
+    },
+    {
+      "class_ref": -22,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "Giantfg_torso",
+      "flags": "0xf0004",
+      "size": 87590,
+      "offset": 1455211,
+      "type": "Texture",
+      "base": null
+    },
+    {
+      "class_ref": -22,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "Giantfg_head",
+      "flags": "0xf0004",
+      "size": 87590,
+      "offset": 1542801,
+      "type": "Texture",
+      "base": null
+    },
+    {
+      "class_ref": -25,
+      "base_ref": 0,
+      "outer": 372,
+      "name": "houndarm01",
+      "flags": "0xf0004",
+      "size": 18611,
+      "offset": 1630391,
+      "type": "Sound",
+      "base": null
+    },
+    {
+      "class_ref": -22,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "HelHoundlegs",
+      "flags": "0xf0004",
+      "size": 87590,
+      "offset": 1649002,
+      "type": "Texture",
+      "base": null
+    },
+    {
+      "class_ref": -22,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "Skeletonarmlegspine",
+      "flags": "0xf0004",
+      "size": 87590,
+      "offset": 1736592,
+      "type": "Texture",
+      "base": null
+    },
+    {
+      "class_ref": -22,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "Skeletonribspelvis",
+      "flags": "0xf0004",
+      "size": 87590,
+      "offset": 1824182,
+      "type": "Texture",
+      "base": null
+    },
+    {
+      "class_ref": -22,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "Skeletonhead",
+      "flags": "0xf0004",
+      "size": 87590,
+      "offset": 1911772,
+      "type": "Texture",
+      "base": null
+    },
+    {
+      "class_ref": -209,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "VWCreatures",
+      "flags": "0x70004",
+      "size": 1,
+      "offset": 1999362,
+      "type": "Package",
+      "base": null
+    },
+    {
+      "class_ref": -25,
+      "base_ref": 0,
+      "outer": 372,
+      "name": "skeletondecap01",
+      "flags": "0xf0004",
+      "size": 9709,
+      "offset": 1999363,
+      "type": "Sound",
+      "base": null
+    },
+    {
+      "class_ref": -25,
+      "base_ref": 0,
+      "outer": 372,
+      "name": "skeletonfoot01",
+      "flags": "0xf0004",
+      "size": 6220,
+      "offset": 2009072,
+      "type": "Sound",
+      "base": null
+    },
+    {
+      "class_ref": -22,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "HelHoundtorso",
+      "flags": "0xf0004",
+      "size": 87590,
+      "offset": 2015292,
+      "type": "Texture",
+      "base": null
+    }
+  ],
+  "types": {
+    "ObjectProperty": 42,
+    "IntProperty": 37,
+    "StructProperty": 47,
+    "FloatProperty": 18,
+    "Texture": 15,
+    "Class": 20,
+    "ByteProperty": 6,
+    "ClassProperty": 8,
+    "BoolProperty": 15,
+    "Function": 94,
+    "Sound": 13,
+    "NameProperty": 9,
+    "Palette": 14,
+    "State": 11,
+    "TextBuffer": 20,
+    "SkelModel": 5,
+    "Package": 1
+  }
+}

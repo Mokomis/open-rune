@@ -14,6 +14,7 @@
 #include "Engine.h"
 #include "VM/ScriptCall.h"
 #include "VM/Frame.h"
+#include "Packages/Engine/Resources/Mesh/USkelModel.h"
 
 UActor* UActor::Spawn(UClass* SpawnClass, std::optional<UActor*> SpawnOwner, std::optional<NameString> SpawnTag, std::optional<vec3> SpawnLocation, std::optional<Rotator> SpawnRotation)
 {
@@ -204,6 +205,7 @@ void UActor::Tick(float elapsed)
 	}
 
 	TickPhysics(elapsed);
+	UpdateRuneAttachments(this);
 
 	if (TimerRate() > 0.0f) // Role() == ROLE_Authority && RemoteRole() == ROLE_AutonomousProxy
 	{

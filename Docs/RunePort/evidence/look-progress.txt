@@ -1,0 +1,15 @@
+Rune.exe exports: 0 dependencies: steam_api.dll, KERNEL32.dll, USER32.dll, MSVCR90.dll
+Core.dll exports: 1986 dependencies: steam_api.dll, KERNEL32.dll, USER32.dll, ADVAPI32.dll, SHELL32.dll, ole32.dll, MSVCR90.dll
+Engine.dll exports: 2635 dependencies: Core.dll, steam_api.dll, Window.dll, KERNEL32.dll, USER32.dll, GDI32.dll, ADVAPI32.dll, SHELL32.dll, Theora.dll, MSVCR90.dll, MSVCP90.dll
+RuneI.dll exports: 78 dependencies: Core.dll, Engine.dll, KERNEL32.dll
+Render.dll exports: 134 dependencies: Core.dll, Engine.dll, MSVCR90.dll, KERNEL32.dll
+Core.u version: 69 licensee: 0 {'Struct': 9, 'Class': 6, 'StrProperty': 56, 'IntProperty': 101, 'FloatProperty': 107, 'ClassProperty': 4, 'BoolProperty': 57, 'ObjectProperty': 7, 'NameProperty': 14, 'Enum': 2, 'ByteProperty': 26, 'StructProperty': 105, 'Function': 162, 'Const': 8, 'TextBuffer': 6}
+Engine.u version: 69 licensee: 0 {'Class': 107, 'ObjectProperty': 1298, 'StructProperty': 676, 'FloatProperty': 853, 'ByteProperty': 279, 'BoolProperty': 837, 'IntProperty': 813, 'NameProperty': 264, 'StrProperty': 415, 'Function': 1824, 'Enum': 43, 'ClassProperty': 102, 'Palette': 22, 'State': 127, 'Struct': 7, 'Texture': 73, 'Font': 9, 'Const': 78, 'ArrayProperty': 4, 'TextBuffer': 107}
+RuneI.u version: 69 licensee: 0 {'Class': 736, 'ObjectProperty': 1542, 'ByteProperty': 201, 'StructProperty': 1072, 'NameProperty': 292, 'Function': 2908, 'StrProperty': 133, 'IntProperty': 1267, 'BoolProperty': 474, 'FloatProperty': 1072, 'ClassProperty': 111, 'State': 224, 'Enum': 12, 'Palette': 36, 'Struct': 2, 'Texture': 46, 'TextBuffer': 725, 'Const': 19, 'Sound': 1}
+ModelRotToJoint_model 0x1030232e ev_85e2a133e4bdfdd2b41dd66c6f59c598de7903e0c3ac9e0caed6900b6a06adbc pseudocode chars 3985
+TurnJointTo_model 0x1030282e ev_472d37383b573fa3e5e713ae8307eea6c1bf9535318c546701ca260401bdecb3 pseudocode chars 977
+WorldRotToJoint_model 0x10304593 ev_2f6eaea5eeed80ca2034d01d8457704bc432adf4c814389b433e0598e5dee70c pseudocode chars 3118
+execGetJointRot 0x103019bf ev_990cbcd25a069220947102834ce920b10320efbcb9f3d3b39b641042beb74fa3 pseudocode chars 2615
+execSetJointRot 0x103030f8 ev_b0ffaa8e42ccef20642fde55d7574858d9740639a08d7d70e8c26c1b7a40e353 pseudocode chars 1664
+execSkeletonLook 0x10301aeb ev_e180a88032f3c88e42852a64538e0dae4b7c84ffef050ddab19efd21bf618453 pseudocode chars 8424
+execTurnJointTo 0x10302ec3 ev_0bef5d5bf210eaa229671646a7f8fefa2cb5e5b67978441cfd720d9e1b7f99bd pseudocode chars 1282

@@ -1,0 +1,4931 @@
+{
+  "evidence_id": "ev_9e9a59c756a5653b26c64a3b1726d359d358d6bccfd8e36dc8d3e57720d95e0b",
+  "subject": {
+    "name": "Engine.dll",
+    "digest": {
+      "sha256": "41458bac7e717a57effbe45d9351664ab79d72d7b821c3103018d057b7c585d0"
+    },
+    "format": "pe",
+    "architecture": "x86",
+    "local_path": "/Users/rwillmore/Documents/Codex/2026-10-23/rune/work/rune-classic/System/Engine.dll"
+  },
+  "provider": {
+    "id": "ghidra",
+    "name": "Ghidra",
+    "version": "12.1.4"
+  },
+  "analysis_profile": {
+    "provider": {
+      "id": "ghidra",
+      "name": "Ghidra",
+      "version": "12.1.4"
+    },
+    "parameters": {
+      "target_kind": "executable",
+      "target_format": "pe",
+      "architecture": "x86",
+      "available_architectures": [
+        "x86"
+      ],
+      "import_mode": "ephemeral-source-immutable",
+      "annotation_policy": "atomic-function-entry-metadata-v1",
+      "load_image_observations": "source-mappings-entry-context-v2",
+      "function_body_evidence": "complete-inclusive-ranges-v1",
+      "function_references": "complete-body-and-entry-reference-manager-v2",
+      "location_resolution": "explicit-address-exact-entry-symbol-first-v3",
+      "instruction_flow_evidence": "decoded-return-pcode-v1",
+      "process_launch": "inspected-jvm-launch-support-v1",
+      "jump_table_evidence": "typed-case-default-blocks-v1",
+      "decompiler_jump_loads": true,
+      "loader": "auto-from-header",
+      "language_id": "auto-from-header",
+      "compiler_spec_id": "auto-default",
+      "analyzer_preset": "ghidra-default"
+    },
+    "digest": "4513115bab7888881fb0de2520dcb07ca78c153f12a628d194cdb67f70d67075"
+  },
+  "predicate_type": "rea.analysis",
+  "operation": "analyze_function",
+  "parameters": {
+    "procedure": "0x103011a9"
+  },
+  "raw_result": {
+    "procedure": {
+      "address": "0x103011a9",
+      "name": "AActor::execResetAnimationCache",
+      "classification": {
+        "external": false,
+        "thunk": false,
+        "thunk_target": null,
+        "provenance": "ghidra-function-manager"
+      },
+      "body": {
+        "available": true,
+        "provenance": "ghidra-function-body-address-set",
+        "ranges": [
+          {
+            "start": "0x103011a9",
+            "end": "0x103011ad"
+          }
+        ],
+        "total_bytes": 5,
+        "span_bytes": 5,
+        "non_contiguous": false,
+        "contains_entry": true
+      },
+      "signature": "void __thiscall execResetAnimationCache(AActor * this, FFrame * param_1, void * param_2)",
+      "locals": []
+    },
+    "pseudocode": "\n/* public: void __thiscall AActor::execResetAnimationCache(struct FFrame &,void * const) */\n\nvoid __thiscall AActor::execResetAnimationCache(AActor *this,FFrame *param_1,void *param_2)\n\n{\n  uint uStack_30;\n  undefined4 uStack_18;\n  undefined1 *puStack_14;\n  void *pvStack_10;\n  undefined1 *puStack_c;\n  undefined4 uStack_8;\n  \n                    /* 0x11a9  2239  ?execResetAnimationCache@AActor@@QAEXAAUFFrame@@QAX@Z */\n  puStack_c = &LAB_1041db40;\n  pvStack_10 = ExceptionList;\n  uStack_30 = DAT_1049fd00 ^ (uint)&stack0xfffffffc;\n  puStack_14 = (undefined1 *)&uStack_30;\n  ExceptionList = &pvStack_10;\n  uStack_8 = 0;\n  uStack_18 = 0;\n  FFrame::Step(param_1,*(UObject **)(param_1 + 8),&uStack_18);\n  *(int *)(param_1 + 0xc) = *(int *)(param_1 + 0xc) + 1;\n  if (*(USkelModel **)(this + 0x268) == (USkelModel *)0x0) {\n    FOutputDevice::Logf((FOutputDevice *)0x0,(wchar_t *)param_1);\n    ExceptionList = pvStack_10;\n    return;\n  }\n  USkelModel::UpdateSkeletonToAbsoluteFrame(*(USkelModel **)(this + 0x268),uStack_18,0,this);\n  ExceptionList = pvStack_10;\n  return;\n}\n\n",
+    "assembly": [
+      "0x103011a9: JMP 0x103d9b90"
+    ],
+    "comments": [
+      {
+        "address": "0x103011a9",
+        "kind": "comment",
+        "text": "public: void __thiscall AActor::execResetAnimationCache(struct FFrame &,void * const)"
+      },
+      {
+        "address": "0x103011a9",
+        "kind": "comment",
+        "text": "0x11a9  2239  ?execResetAnimationCache@AActor@@QAEXAAUFFrame@@QAX@Z"
+      }
+    ],
+    "callers": [],
+    "callees": [],
+    "incoming_references": [
+      {
+        "source_address": "0x1047ae00",
+        "target_address": "0x103011a9",
+        "source_procedure": null,
+        "target_procedure": {
+          "address": "0x103011a9",
+          "name": "AActor::execResetAnimationCache",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x103011a9",
+                "end": "0x103011ad"
+              }
+            ],
+            "total_bytes": 5,
+            "span_bytes": 5,
+            "non_contiguous": false,
+            "contains_entry": true
+          }
+        },
+        "kind": {
+          "available": true,
+          "provenance": "ghidra-reference-manager",
+          "type": "DATA",
+          "flow": false,
+          "call": false,
+          "jump": false,
+          "data": true,
+          "read": false,
+          "write": false,
+          "indirect": false,
+          "computed": false,
+          "conditional": false,
+          "terminal": false,
+          "primary": false,
+          "operand_index": 0,
+          "external": false
+        }
+      },
+      {
+        "source_address": "0x1049ee6c",
+        "target_address": "0x103011a9",
+        "source_procedure": null,
+        "target_procedure": {
+          "address": "0x103011a9",
+          "name": "AActor::execResetAnimationCache",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x103011a9",
+                "end": "0x103011ad"
+              }
+            ],
+            "total_bytes": 5,
+            "span_bytes": 5,
+            "non_contiguous": false,
+            "contains_entry": true
+          }
+        },
+        "kind": {
+          "available": true,
+          "provenance": "ghidra-reference-manager",
+          "type": "DATA",
+          "flow": false,
+          "call": false,
+          "jump": false,
+          "data": true,
+          "read": false,
+          "write": false,
+          "indirect": false,
+          "computed": false,
+          "conditional": false,
+          "terminal": false,
+          "primary": true,
+          "operand_index": 0,
+          "external": false
+        }
+      }
+    ],
+    "outgoing_references": [
+      {
+        "source_address": "0x103011a9",
+        "target_address": "0x103d9b90",
+        "source_procedure": {
+          "address": "0x103011a9",
+          "name": "AActor::execResetAnimationCache",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x103011a9",
+                "end": "0x103011ad"
+              }
+            ],
+            "total_bytes": 5,
+            "span_bytes": 5,
+            "non_contiguous": false,
+            "contains_entry": true
+          }
+        },
+        "target_procedure": {
+          "address": "0x103d9b90",
+          "name": "FUN_103d9b90",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x103d9b90",
+                "end": "0x103d9c2d"
+              }
+            ],
+            "total_bytes": 158,
+            "span_bytes": 158,
+            "non_contiguous": false,
+            "contains_entry": true
+          }
+        },
+        "kind": {
+          "available": true,
+          "provenance": "ghidra-reference-manager",
+          "type": "UNCONDITIONAL_JUMP",
+          "flow": true,
+          "call": false,
+          "jump": true,
+          "data": false,
+          "read": false,
+          "write": false,
+          "indirect": false,
+          "computed": false,
+          "conditional": false,
+          "terminal": false,
+          "primary": true,
+          "operand_index": 0,
+          "external": false
+        }
+      }
+    ],
+    "referenced_strings": [],
+    "referenced_names": [
+      {
+        "address": "0x103d9b90",
+        "value": "FUN_103d9b90",
+        "source_address": "0x103011a9"
+      }
+    ],
+    "basic_blocks": [
+      {
+        "start": "0x103011a9",
+        "end": "0x103011ae",
+        "successors": []
+      }
+    ],
+    "native_api": {
+      "available": true,
+      "provenance": "ghidra-high-function",
+      "signature_source": "imported",
+      "calling_convention": "__thiscall",
+      "return_type": {
+        "role": "return",
+        "ordinal": null,
+        "name": null,
+        "data_type": "void",
+        "size_bytes": 0,
+        "storage": "<VOID>",
+        "confidence": "high",
+        "evidence": [
+          {
+            "kind": "signature-source",
+            "source": "ghidra-function-manager",
+            "detail": "Function signature source is imported."
+          },
+          {
+            "kind": "decompiler-type",
+            "source": "ghidra-high-function",
+            "detail": "HighFunction recovered data type void."
+          }
+        ],
+        "decompiler_artifacts": [
+          "recovered-signature",
+          "register-or-stack-storage"
+        ]
+      },
+      "parameters": [
+        {
+          "role": "parameter",
+          "ordinal": 0,
+          "name": "this",
+          "data_type": "AActor *",
+          "size_bytes": 4,
+          "storage": "ECX:4 (auto)",
+          "confidence": "high",
+          "evidence": [
+            {
+              "kind": "signature-source",
+              "source": "ghidra-function-manager",
+              "detail": "Function signature source is imported."
+            },
+            {
+              "kind": "decompiler-type",
+              "source": "ghidra-high-function",
+              "detail": "HighFunction recovered data type AActor *."
+            },
+            {
+              "kind": "type-lock",
+              "source": "ghidra-high-symbol",
+              "detail": "The decompiler marks this parameter type as locked."
+            }
+          ],
+          "decompiler_artifacts": [
+            "recovered-signature",
+            "register-or-stack-storage"
+          ]
+        },
+        {
+          "role": "parameter",
+          "ordinal": 1,
+          "name": "param_1",
+          "data_type": "FFrame *",
+          "size_bytes": 4,
+          "storage": "Stack[0x4]:4",
+          "confidence": "high",
+          "evidence": [
+            {
+              "kind": "signature-source",
+              "source": "ghidra-function-manager",
+              "detail": "Function signature source is imported."
+            },
+            {
+              "kind": "decompiler-type",
+              "source": "ghidra-high-function",
+              "detail": "HighFunction recovered data type FFrame *."
+            },
+            {
+              "kind": "type-lock",
+              "source": "ghidra-high-symbol",
+              "detail": "The decompiler marks this parameter type as locked."
+            }
+          ],
+          "decompiler_artifacts": [
+            "recovered-signature",
+            "register-or-stack-storage",
+            "compiler-generated-variable"
+          ]
+        },
+        {
+          "role": "parameter",
+          "ordinal": 2,
+          "name": "param_2",
+          "data_type": "void *",
+          "size_bytes": 4,
+          "storage": "Stack[0x8]:4",
+          "confidence": "high",
+          "evidence": [
+            {
+              "kind": "signature-source",
+              "source": "ghidra-function-manager",
+              "detail": "Function signature source is imported."
+            },
+            {
+              "kind": "decompiler-type",
+              "source": "ghidra-high-function",
+              "detail": "HighFunction recovered data type void *."
+            },
+            {
+              "kind": "type-lock",
+              "source": "ghidra-high-symbol",
+              "detail": "The decompiler marks this parameter type as locked."
+            }
+          ],
+          "decompiler_artifacts": [
+            "recovered-signature",
+            "register-or-stack-storage",
+            "compiler-generated-variable"
+          ]
+        }
+      ],
+      "jump_tables": [],
+      "pseudocode": {
+        "classification": "decompiler-generated-non-source",
+        "compilable": false
+      },
+      "decompiler_artifacts": [
+        "recovered-signature",
+        "register-and-stack-variables",
+        "compiler-generated-control-flow",
+        "pointer-arithmetic",
+        "pseudocode"
+      ],
+      "limitations": [
+        "Types and calling conventions are Ghidra decompiler observations, not source declarations.",
+        "Register variables, compiler-generated blocks, and pointer arithmetic remain decompiler artifacts.",
+        "Pseudocode is neither original source nor guaranteed to compile."
+      ]
+    },
+    "native_value_flow": {
+      "available": true,
+      "provenance": "ghidra-high-pcode",
+      "operations": [
+        {
+          "id": "0x103d9b90#345",
+          "address": "0x103d9b90",
+          "sequence": 345,
+          "opcode": "PTRSUB",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "register",
+              "size_bytes": 4,
+              "location": "register:0x10",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "fffffffc"
+            }
+          ],
+          "output": {
+            "kind": "register",
+            "size_bytes": 4,
+            "location": "register:0x10",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9b95#10",
+          "address": "0x103d9b95",
+          "sequence": 10,
+          "opcode": "PTRSUB",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "0"
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "1041db40"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xfffffffffffffff4",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9ba0#16",
+          "address": "0x103d9ba0",
+          "sequence": 16,
+          "opcode": "COPY",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 4,
+              "location": "0xffdff000",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xfffffffffffffff0",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bac#38",
+          "address": "0x103d9bac",
+          "sequence": 38,
+          "opcode": "INT_XOR",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 4,
+              "location": "0x1049fd00",
+              "constant_hex": null
+            },
+            {
+              "kind": "unique",
+              "size_bytes": 4,
+              "location": "unique:0x1000007f",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "register",
+            "size_bytes": 4,
+            "location": "register:0x0",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bac#349",
+          "address": "0x103d9bac",
+          "sequence": 349,
+          "opcode": "CAST",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "register",
+              "size_bytes": 4,
+              "location": "register:0x10",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "unique",
+            "size_bytes": 4,
+            "location": "unique:0x1000007f",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bae#346",
+          "address": "0x103d9bae",
+          "sequence": 346,
+          "opcode": "PTRSUB",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "register",
+              "size_bytes": 4,
+              "location": "register:0x10",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "ffffffd0"
+            }
+          ],
+          "output": {
+            "kind": "unique",
+            "size_bytes": 4,
+            "location": "unique:0x10000083",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bae#350",
+          "address": "0x103d9bae",
+          "sequence": 350,
+          "opcode": "CAST",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "unique",
+              "size_bytes": 4,
+              "location": "unique:0x10000083",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "register",
+            "size_bytes": 4,
+            "location": "register:0x10",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9baf#347",
+          "address": "0x103d9baf",
+          "sequence": 347,
+          "opcode": "PTRSUB",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "register",
+              "size_bytes": 4,
+              "location": "register:0x10",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "fffffff0"
+            }
+          ],
+          "output": {
+            "kind": "unique",
+            "size_bytes": 4,
+            "location": "unique:0x6600",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bc0#60",
+          "address": "0x103d9bc0",
+          "sequence": 60,
+          "opcode": "PTRADD",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0x4",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "8"
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "1"
+            }
+          ],
+          "output": {
+            "kind": "unique",
+            "size_bytes": 4,
+            "location": "unique:0x6600",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bc0#61",
+          "address": "0x103d9bc0",
+          "sequence": 61,
+          "opcode": "LOAD",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "1a1"
+            },
+            {
+              "kind": "unique",
+              "size_bytes": 4,
+              "location": "unique:0x10000087",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "unique",
+            "size_bytes": 4,
+            "location": "unique:0x17200",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bc0#351",
+          "address": "0x103d9bc0",
+          "sequence": 351,
+          "opcode": "CAST",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "unique",
+              "size_bytes": 4,
+              "location": "unique:0x6600",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "unique",
+            "size_bytes": 4,
+            "location": "unique:0x10000087",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bc3#348",
+          "address": "0x103d9bc3",
+          "sequence": 348,
+          "opcode": "PTRSUB",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "register",
+              "size_bytes": 4,
+              "location": "register:0x10",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "ffffffe8"
+            }
+          ],
+          "output": {
+            "kind": "unique",
+            "size_bytes": 4,
+            "location": "unique:0x6600",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bca#74",
+          "address": "0x103d9bca",
+          "sequence": 74,
+          "opcode": "COPY",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "0"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xfffffffffffffff8",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bd1#77",
+          "address": "0x103d9bd1",
+          "sequence": 77,
+          "opcode": "COPY",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "0"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xffffffffffffffe8",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bd8#81",
+          "address": "0x103d9bd8",
+          "sequence": 81,
+          "opcode": "CALL",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 8,
+              "location": "0x105e6524",
+              "constant_hex": null
+            },
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0x4",
+              "constant_hex": null
+            },
+            {
+              "kind": "unique",
+              "size_bytes": 4,
+              "location": "unique:0x17200",
+              "constant_hex": null
+            },
+            {
+              "kind": "unique",
+              "size_bytes": 4,
+              "location": "unique:0x6600",
+              "constant_hex": null
+            }
+          ],
+          "output": null
+        },
+        {
+          "id": "0x103d9bd8#268",
+          "address": "0x103d9bd8",
+          "sequence": 268,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 4,
+              "location": "0x1049fd00",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "51"
+            }
+          ],
+          "output": {
+            "kind": "address",
+            "size_bytes": 4,
+            "location": "0x1049fd00",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bd8#274",
+          "address": "0x103d9bd8",
+          "sequence": 274,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "unique",
+              "size_bytes": 4,
+              "location": "unique:0x6600",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "51"
+            }
+          ],
+          "output": {
+            "kind": "address",
+            "size_bytes": 4,
+            "location": "0xffdff000",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bd8#304",
+          "address": "0x103d9bd8",
+          "sequence": 304,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "register",
+              "size_bytes": 4,
+              "location": "register:0x0",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "51"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xffffffffffffffd0",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bd8#320",
+          "address": "0x103d9bd8",
+          "sequence": 320,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xffffffffffffffe8",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "51"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xffffffffffffffe8",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bd8#324",
+          "address": "0x103d9bd8",
+          "sequence": 324,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "register",
+              "size_bytes": 4,
+              "location": "register:0x10",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "51"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xffffffffffffffec",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bd8#328",
+          "address": "0x103d9bd8",
+          "sequence": 328,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xfffffffffffffff0",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "51"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xfffffffffffffff0",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bd8#332",
+          "address": "0x103d9bd8",
+          "sequence": 332,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xfffffffffffffff4",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "51"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xfffffffffffffff4",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bd8#336",
+          "address": "0x103d9bd8",
+          "sequence": 336,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xfffffffffffffff8",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "51"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xfffffffffffffff8",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bde#82",
+          "address": "0x103d9bde",
+          "sequence": 82,
+          "opcode": "PTRADD",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0x4",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "c"
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "1"
+            }
+          ],
+          "output": {
+            "kind": "unique",
+            "size_bytes": 4,
+            "location": "unique:0x6600",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bde#85",
+          "address": "0x103d9bde",
+          "sequence": 85,
+          "opcode": "LOAD",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "1a1"
+            },
+            {
+              "kind": "unique",
+              "size_bytes": 4,
+              "location": "unique:0x1000008b",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "unique",
+            "size_bytes": 4,
+            "location": "unique:0xa300",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bde#86",
+          "address": "0x103d9bde",
+          "sequence": 86,
+          "opcode": "INT_ADD",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "unique",
+              "size_bytes": 4,
+              "location": "unique:0xa300",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "1"
+            }
+          ],
+          "output": {
+            "kind": "unique",
+            "size_bytes": 4,
+            "location": "unique:0xa300",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bde#87",
+          "address": "0x103d9bde",
+          "sequence": 87,
+          "opcode": "STORE",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "1a1"
+            },
+            {
+              "kind": "unique",
+              "size_bytes": 4,
+              "location": "unique:0x1000008f",
+              "constant_hex": null
+            },
+            {
+              "kind": "unique",
+              "size_bytes": 4,
+              "location": "unique:0xa300",
+              "constant_hex": null
+            }
+          ],
+          "output": null
+        },
+        {
+          "id": "0x103d9bde#273",
+          "address": "0x103d9bde",
+          "sequence": 273,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 4,
+              "location": "0x1049fd00",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "57"
+            }
+          ],
+          "output": {
+            "kind": "address",
+            "size_bytes": 4,
+            "location": "0x1049fd00",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bde#279",
+          "address": "0x103d9bde",
+          "sequence": 279,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 4,
+              "location": "0xffdff000",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "57"
+            }
+          ],
+          "output": {
+            "kind": "address",
+            "size_bytes": 4,
+            "location": "0xffdff000",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bde#352",
+          "address": "0x103d9bde",
+          "sequence": 352,
+          "opcode": "CAST",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "unique",
+              "size_bytes": 4,
+              "location": "unique:0x6600",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "unique",
+            "size_bytes": 4,
+            "location": "unique:0x1000008b",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bde#353",
+          "address": "0x103d9bde",
+          "sequence": 353,
+          "opcode": "CAST",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "unique",
+              "size_bytes": 4,
+              "location": "unique:0x6600",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "unique",
+            "size_bytes": 4,
+            "location": "unique:0x1000008f",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9be1#97",
+          "address": "0x103d9be1",
+          "sequence": 97,
+          "opcode": "PTRADD",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "register",
+              "size_bytes": 4,
+              "location": "register:0x4",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "268"
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "1"
+            }
+          ],
+          "output": {
+            "kind": "unique",
+            "size_bytes": 4,
+            "location": "unique:0x6800",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9be1#98",
+          "address": "0x103d9be1",
+          "sequence": 98,
+          "opcode": "LOAD",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "1a1"
+            },
+            {
+              "kind": "unique",
+              "size_bytes": 4,
+              "location": "unique:0x10000093",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "unique",
+            "size_bytes": 4,
+            "location": "unique:0x17200",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9be1#354",
+          "address": "0x103d9be1",
+          "sequence": 354,
+          "opcode": "CAST",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "unique",
+              "size_bytes": 4,
+              "location": "unique:0x6800",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "unique",
+            "size_bytes": 4,
+            "location": "unique:0x10000093",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9be7#104",
+          "address": "0x103d9be7",
+          "sequence": 104,
+          "opcode": "INT_EQUAL",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "unique",
+              "size_bytes": 4,
+              "location": "unique:0x17200",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "0"
+            }
+          ],
+          "output": {
+            "kind": "register",
+            "size_bytes": 1,
+            "location": "register:0x206",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9be9#110",
+          "address": "0x103d9be9",
+          "sequence": 110,
+          "opcode": "CBRANCH",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 1,
+              "location": "0x103d9c0e",
+              "constant_hex": null
+            },
+            {
+              "kind": "register",
+              "size_bytes": 1,
+              "location": "register:0x206",
+              "constant_hex": null
+            }
+          ],
+          "output": null
+        },
+        {
+          "id": "0x103d9bf1#120",
+          "address": "0x103d9bf1",
+          "sequence": 120,
+          "opcode": "CALL",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 8,
+              "location": "0x105e64f0",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "0"
+            },
+            {
+              "kind": "unique",
+              "size_bytes": 4,
+              "location": "unique:0x10000097",
+              "constant_hex": null
+            }
+          ],
+          "output": null
+        },
+        {
+          "id": "0x103d9bf1#270",
+          "address": "0x103d9bf1",
+          "sequence": 270,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 4,
+              "location": "0x1049fd00",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "78"
+            }
+          ],
+          "output": {
+            "kind": "address",
+            "size_bytes": 4,
+            "location": "0x1049fd00",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bf1#276",
+          "address": "0x103d9bf1",
+          "sequence": 276,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 4,
+              "location": "0xffdff000",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "78"
+            }
+          ],
+          "output": {
+            "kind": "address",
+            "size_bytes": 4,
+            "location": "0xffdff000",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bf1#306",
+          "address": "0x103d9bf1",
+          "sequence": 306,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xffffffffffffffd0",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "78"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xffffffffffffffd0",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bf1#322",
+          "address": "0x103d9bf1",
+          "sequence": 322,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xffffffffffffffe8",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "78"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xffffffffffffffe8",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bf1#326",
+          "address": "0x103d9bf1",
+          "sequence": 326,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xffffffffffffffec",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "78"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xffffffffffffffec",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bf1#330",
+          "address": "0x103d9bf1",
+          "sequence": 330,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xfffffffffffffff0",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "78"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xfffffffffffffff0",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bf1#334",
+          "address": "0x103d9bf1",
+          "sequence": 334,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xfffffffffffffff4",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "78"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xfffffffffffffff4",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bf1#338",
+          "address": "0x103d9bf1",
+          "sequence": 338,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xfffffffffffffff8",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "78"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xfffffffffffffff8",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bf1#355",
+          "address": "0x103d9bf1",
+          "sequence": 355,
+          "opcode": "CAST",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0x4",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "unique",
+            "size_bytes": 4,
+            "location": "unique:0x10000097",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bfd#135",
+          "address": "0x103d9bfd",
+          "sequence": 135,
+          "opcode": "COPY",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xfffffffffffffff0",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "address",
+            "size_bytes": 4,
+            "location": "0xffdff000",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9c0b#160",
+          "address": "0x103d9c0b",
+          "sequence": 160,
+          "opcode": "RETURN",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "0"
+            }
+          ],
+          "output": null
+        },
+        {
+          "id": "0x103d9c0b#271",
+          "address": "0x103d9c0b",
+          "sequence": 271,
+          "opcode": "COPY",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 4,
+              "location": "0x1049fd00",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "address",
+            "size_bytes": 4,
+            "location": "0x1049fd00",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9c0b#277",
+          "address": "0x103d9c0b",
+          "sequence": 277,
+          "opcode": "COPY",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 4,
+              "location": "0xffdff000",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "address",
+            "size_bytes": 4,
+            "location": "0xffdff000",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9c15#175",
+          "address": "0x103d9c15",
+          "sequence": 175,
+          "opcode": "CALL",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 8,
+              "location": "0x103013ed",
+              "constant_hex": null
+            },
+            {
+              "kind": "unique",
+              "size_bytes": 4,
+              "location": "unique:0x17200",
+              "constant_hex": null
+            },
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xffffffffffffffe8",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "0"
+            },
+            {
+              "kind": "register",
+              "size_bytes": 4,
+              "location": "register:0x4",
+              "constant_hex": null
+            }
+          ],
+          "output": null
+        },
+        {
+          "id": "0x103d9c15#269",
+          "address": "0x103d9c15",
+          "sequence": 269,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 4,
+              "location": "0x1049fd00",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "af"
+            }
+          ],
+          "output": {
+            "kind": "address",
+            "size_bytes": 4,
+            "location": "0x1049fd00",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9c15#275",
+          "address": "0x103d9c15",
+          "sequence": 275,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 4,
+              "location": "0xffdff000",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "af"
+            }
+          ],
+          "output": {
+            "kind": "address",
+            "size_bytes": 4,
+            "location": "0xffdff000",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9c15#305",
+          "address": "0x103d9c15",
+          "sequence": 305,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xffffffffffffffd0",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "af"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xffffffffffffffd0",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9c15#321",
+          "address": "0x103d9c15",
+          "sequence": 321,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xffffffffffffffe8",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "af"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xffffffffffffffe8",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9c15#325",
+          "address": "0x103d9c15",
+          "sequence": 325,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xffffffffffffffec",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "af"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xffffffffffffffec",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9c15#329",
+          "address": "0x103d9c15",
+          "sequence": 329,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xfffffffffffffff0",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "af"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xfffffffffffffff0",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9c15#333",
+          "address": "0x103d9c15",
+          "sequence": 333,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xfffffffffffffff4",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "af"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xfffffffffffffff4",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9c15#337",
+          "address": "0x103d9c15",
+          "sequence": 337,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xfffffffffffffff8",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "af"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xfffffffffffffff8",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9c1d#181",
+          "address": "0x103d9c1d",
+          "sequence": 181,
+          "opcode": "COPY",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xfffffffffffffff0",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "address",
+            "size_bytes": 4,
+            "location": "0xffdff000",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9c2b#206",
+          "address": "0x103d9c2b",
+          "sequence": 206,
+          "opcode": "RETURN",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "0"
+            }
+          ],
+          "output": null
+        },
+        {
+          "id": "0x103d9c2b#272",
+          "address": "0x103d9c2b",
+          "sequence": 272,
+          "opcode": "COPY",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 4,
+              "location": "0x1049fd00",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "address",
+            "size_bytes": 4,
+            "location": "0x1049fd00",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9c2b#278",
+          "address": "0x103d9c2b",
+          "sequence": 278,
+          "opcode": "COPY",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 4,
+              "location": "0xffdff000",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "address",
+            "size_bytes": 4,
+            "location": "0xffdff000",
+            "constant_hex": null
+          }
+        }
+      ],
+      "def_use": [
+        {
+          "definition": "0x103d9bac#349",
+          "use": "0x103d9bac#38",
+          "input_index": 1
+        },
+        {
+          "definition": "0x103d9b90#345",
+          "use": "0x103d9bac#349",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bae#346",
+          "use": "0x103d9bae#350",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bc0#351",
+          "use": "0x103d9bc0#61",
+          "input_index": 1
+        },
+        {
+          "definition": "0x103d9bc0#60",
+          "use": "0x103d9bc0#351",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bc0#61",
+          "use": "0x103d9bd8#81",
+          "input_index": 2
+        },
+        {
+          "definition": "0x103d9bc3#348",
+          "use": "0x103d9bd8#81",
+          "input_index": 3
+        },
+        {
+          "definition": "0x103d9baf#347",
+          "use": "0x103d9bd8#274",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bac#38",
+          "use": "0x103d9bd8#304",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bd1#77",
+          "use": "0x103d9bd8#320",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bae#350",
+          "use": "0x103d9bd8#324",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9ba0#16",
+          "use": "0x103d9bd8#328",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9b95#10",
+          "use": "0x103d9bd8#332",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bca#74",
+          "use": "0x103d9bd8#336",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bde#352",
+          "use": "0x103d9bde#85",
+          "input_index": 1
+        },
+        {
+          "definition": "0x103d9bde#85",
+          "use": "0x103d9bde#86",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bde#353",
+          "use": "0x103d9bde#87",
+          "input_index": 1
+        },
+        {
+          "definition": "0x103d9bde#86",
+          "use": "0x103d9bde#87",
+          "input_index": 2
+        },
+        {
+          "definition": "0x103d9bd8#268",
+          "use": "0x103d9bde#273",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bd8#274",
+          "use": "0x103d9bde#279",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bde#82",
+          "use": "0x103d9bde#352",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bde#82",
+          "use": "0x103d9bde#353",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9be1#354",
+          "use": "0x103d9be1#98",
+          "input_index": 1
+        },
+        {
+          "definition": "0x103d9be1#97",
+          "use": "0x103d9be1#354",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9be1#98",
+          "use": "0x103d9be7#104",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9be7#104",
+          "use": "0x103d9be9#110",
+          "input_index": 1
+        },
+        {
+          "definition": "0x103d9bf1#355",
+          "use": "0x103d9bf1#120",
+          "input_index": 2
+        },
+        {
+          "definition": "0x103d9bde#273",
+          "use": "0x103d9bf1#270",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bde#279",
+          "use": "0x103d9bf1#276",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bd8#304",
+          "use": "0x103d9bf1#306",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bd8#320",
+          "use": "0x103d9bf1#322",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bd8#324",
+          "use": "0x103d9bf1#326",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bd8#328",
+          "use": "0x103d9bf1#330",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bd8#332",
+          "use": "0x103d9bf1#334",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bd8#336",
+          "use": "0x103d9bf1#338",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bf1#330",
+          "use": "0x103d9bfd#135",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bf1#270",
+          "use": "0x103d9c0b#271",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bfd#135",
+          "use": "0x103d9c0b#277",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9be1#98",
+          "use": "0x103d9c15#175",
+          "input_index": 1
+        },
+        {
+          "definition": "0x103d9bd8#320",
+          "use": "0x103d9c15#175",
+          "input_index": 2
+        },
+        {
+          "definition": "0x103d9bde#273",
+          "use": "0x103d9c15#269",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bde#279",
+          "use": "0x103d9c15#275",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bd8#304",
+          "use": "0x103d9c15#305",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bd8#320",
+          "use": "0x103d9c15#321",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bd8#324",
+          "use": "0x103d9c15#325",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bd8#328",
+          "use": "0x103d9c15#329",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bd8#332",
+          "use": "0x103d9c15#333",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bd8#336",
+          "use": "0x103d9c15#337",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9c15#329",
+          "use": "0x103d9c1d#181",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9c15#269",
+          "use": "0x103d9c2b#272",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9c1d#181",
+          "use": "0x103d9c2b#278",
+          "input_index": 0
+        }
+      ],
+      "parameters": [
+        {
+          "ordinal": 0,
+          "name": "this",
+          "data_type": "/AActor *"
+        },
+        {
+          "ordinal": 1,
+          "name": "param_1",
+          "data_type": "/Demangler/FFrame *"
+        },
+        {
+          "ordinal": 2,
+          "name": "param_2",
+          "data_type": "/void *"
+        }
+      ],
+      "parameter_uses": [
+        {
+          "ordinal": 1,
+          "use": "0x103d9bc0#60",
+          "input_index": 0
+        },
+        {
+          "ordinal": 1,
+          "use": "0x103d9bd8#81",
+          "input_index": 1
+        },
+        {
+          "ordinal": 1,
+          "use": "0x103d9bde#82",
+          "input_index": 0
+        },
+        {
+          "ordinal": 0,
+          "use": "0x103d9be1#97",
+          "input_index": 0
+        },
+        {
+          "ordinal": 1,
+          "use": "0x103d9bf1#355",
+          "input_index": 0
+        },
+        {
+          "ordinal": 0,
+          "use": "0x103d9c15#175",
+          "input_index": 4
+        }
+      ],
+      "effects": [
+        {
+          "operation": "0x103d9bc0#61",
+          "kind": "memory_read",
+          "operand_input": 1,
+          "value_input": null
+        },
+        {
+          "operation": "0x103d9bd8#81",
+          "kind": "direct_call",
+          "operand_input": 0,
+          "value_input": null
+        },
+        {
+          "operation": "0x103d9bde#85",
+          "kind": "memory_read",
+          "operand_input": 1,
+          "value_input": null
+        },
+        {
+          "operation": "0x103d9bde#87",
+          "kind": "memory_write",
+          "operand_input": 1,
+          "value_input": 2
+        },
+        {
+          "operation": "0x103d9be1#98",
+          "kind": "memory_read",
+          "operand_input": 1,
+          "value_input": null
+        },
+        {
+          "operation": "0x103d9be9#110",
+          "kind": "conditional_branch",
+          "operand_input": null,
+          "value_input": 1
+        },
+        {
+          "operation": "0x103d9bf1#120",
+          "kind": "direct_call",
+          "operand_input": 0,
+          "value_input": null
+        },
+        {
+          "operation": "0x103d9c15#175",
+          "kind": "direct_call",
+          "operand_input": 0,
+          "value_input": null
+        }
+      ],
+      "truncated": false,
+      "omitted_operations_lower_bound": 0,
+      "known_omitted_inputs": 0,
+      "known_omitted_edges": 0,
+      "limitations": [
+        "High p-code is decompiler-derived, not original source or runtime behavior. is_dead preserves the Java AST flag; decoded block members can retain that flag, so block_membership separately reports actual syntax-tree membership.",
+        "Def-use links do not cross function boundaries and may omit memory aliasing, call side effects, or unresolved indirect flow.",
+        "Memory read/write effects include stack and temporary memory operations; they do not identify persistent state or business meaning.",
+        "Operation, input, and def-use limits can truncate large functions; inspect truncation, omitted lower bounds, and known omitted counts before drawing conclusions.",
+        "Known omitted-edge counts cover links omitted from retained operations; omitted operations may contain additional uncounted links."
+      ]
+    },
+    "limitations": [
+      "Unresolved computed or indirect flows without target addresses are not represented as reference edges.",
+      "Thunk and external classifications are Ghidra FunctionManager observations; they do not resolve targetless calls.",
+      "Pseudocode and assembly are Ghidra-specific representations, not original source or Hopper-equivalent text.",
+      "Synthetic Ghidra entry-point references without actionable memory sources are omitted."
+    ]
+  },
+  "normalized_result": {
+    "procedure": {
+      "address": "0x103011a9",
+      "name": "AActor::execResetAnimationCache",
+      "classification": {
+        "external": false,
+        "thunk": false,
+        "thunk_target": null,
+        "provenance": "ghidra-function-manager"
+      },
+      "body": {
+        "available": true,
+        "provenance": "ghidra-function-body-address-set",
+        "ranges": [
+          {
+            "start": "0x103011a9",
+            "end": "0x103011ad"
+          }
+        ],
+        "total_bytes": 5,
+        "span_bytes": 5,
+        "non_contiguous": false,
+        "contains_entry": true
+      },
+      "signature": "void __thiscall execResetAnimationCache(AActor * this, FFrame * param_1, void * param_2)",
+      "locals": []
+    },
+    "pseudocode": "\n/* public: void __thiscall AActor::execResetAnimationCache(struct FFrame &,void * const) */\n\nvoid __thiscall AActor::execResetAnimationCache(AActor *this,FFrame *param_1,void *param_2)\n\n{\n  uint uStack_30;\n  undefined4 uStack_18;\n  undefined1 *puStack_14;\n  void *pvStack_10;\n  undefined1 *puStack_c;\n  undefined4 uStack_8;\n  \n                    /* 0x11a9  2239  ?execResetAnimationCache@AActor@@QAEXAAUFFrame@@QAX@Z */\n  puStack_c = &LAB_1041db40;\n  pvStack_10 = ExceptionList;\n  uStack_30 = DAT_1049fd00 ^ (uint)&stack0xfffffffc;\n  puStack_14 = (undefined1 *)&uStack_30;\n  ExceptionList = &pvStack_10;\n  uStack_8 = 0;\n  uStack_18 = 0;\n  FFrame::Step(param_1,*(UObject **)(param_1 + 8),&uStack_18);\n  *(int *)(param_1 + 0xc) = *(int *)(param_1 + 0xc) + 1;\n  if (*(USkelModel **)(this + 0x268) == (USkelModel *)0x0) {\n    FOutputDevice::Logf((FOutputDevice *)0x0,(wchar_t *)param_1);\n    ExceptionList = pvStack_10;\n    return;\n  }\n  USkelModel::UpdateSkeletonToAbsoluteFrame(*(USkelModel **)(this + 0x268),uStack_18,0,this);\n  ExceptionList = pvStack_10;\n  return;\n}\n\n",
+    "assembly": [
+      "0x103011a9: JMP 0x103d9b90"
+    ],
+    "comments": [
+      {
+        "address": "0x103011a9",
+        "kind": "comment",
+        "text": "public: void __thiscall AActor::execResetAnimationCache(struct FFrame &,void * const)"
+      },
+      {
+        "address": "0x103011a9",
+        "kind": "comment",
+        "text": "0x11a9  2239  ?execResetAnimationCache@AActor@@QAEXAAUFFrame@@QAX@Z"
+      }
+    ],
+    "callers": [],
+    "callees": [],
+    "incoming_references": [
+      {
+        "source_address": "0x1047ae00",
+        "target_address": "0x103011a9",
+        "source_procedure": null,
+        "target_procedure": {
+          "address": "0x103011a9",
+          "name": "AActor::execResetAnimationCache",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x103011a9",
+                "end": "0x103011ad"
+              }
+            ],
+            "total_bytes": 5,
+            "span_bytes": 5,
+            "non_contiguous": false,
+            "contains_entry": true
+          }
+        },
+        "kind": {
+          "available": true,
+          "provenance": "ghidra-reference-manager",
+          "type": "DATA",
+          "flow": false,
+          "call": false,
+          "jump": false,
+          "data": true,
+          "read": false,
+          "write": false,
+          "indirect": false,
+          "computed": false,
+          "conditional": false,
+          "terminal": false,
+          "primary": false,
+          "operand_index": 0,
+          "external": false
+        }
+      },
+      {
+        "source_address": "0x1049ee6c",
+        "target_address": "0x103011a9",
+        "source_procedure": null,
+        "target_procedure": {
+          "address": "0x103011a9",
+          "name": "AActor::execResetAnimationCache",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x103011a9",
+                "end": "0x103011ad"
+              }
+            ],
+            "total_bytes": 5,
+            "span_bytes": 5,
+            "non_contiguous": false,
+            "contains_entry": true
+          }
+        },
+        "kind": {
+          "available": true,
+          "provenance": "ghidra-reference-manager",
+          "type": "DATA",
+          "flow": false,
+          "call": false,
+          "jump": false,
+          "data": true,
+          "read": false,
+          "write": false,
+          "indirect": false,
+          "computed": false,
+          "conditional": false,
+          "terminal": false,
+          "primary": true,
+          "operand_index": 0,
+          "external": false
+        }
+      }
+    ],
+    "outgoing_references": [
+      {
+        "source_address": "0x103011a9",
+        "target_address": "0x103d9b90",
+        "source_procedure": {
+          "address": "0x103011a9",
+          "name": "AActor::execResetAnimationCache",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x103011a9",
+                "end": "0x103011ad"
+              }
+            ],
+            "total_bytes": 5,
+            "span_bytes": 5,
+            "non_contiguous": false,
+            "contains_entry": true
+          }
+        },
+        "target_procedure": {
+          "address": "0x103d9b90",
+          "name": "FUN_103d9b90",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x103d9b90",
+                "end": "0x103d9c2d"
+              }
+            ],
+            "total_bytes": 158,
+            "span_bytes": 158,
+            "non_contiguous": false,
+            "contains_entry": true
+          }
+        },
+        "kind": {
+          "available": true,
+          "provenance": "ghidra-reference-manager",
+          "type": "UNCONDITIONAL_JUMP",
+          "flow": true,
+          "call": false,
+          "jump": true,
+          "data": false,
+          "read": false,
+          "write": false,
+          "indirect": false,
+          "computed": false,
+          "conditional": false,
+          "terminal": false,
+          "primary": true,
+          "operand_index": 0,
+          "external": false
+        }
+      }
+    ],
+    "referenced_strings": [],
+    "referenced_names": [
+      {
+        "address": "0x103d9b90",
+        "value": "FUN_103d9b90",
+        "source_address": "0x103011a9"
+      }
+    ],
+    "basic_blocks": [
+      {
+        "start": "0x103011a9",
+        "end": "0x103011ae",
+        "successors": []
+      }
+    ],
+    "native_api": {
+      "available": true,
+      "provenance": "ghidra-high-function",
+      "signature_source": "imported",
+      "calling_convention": "__thiscall",
+      "return_type": {
+        "ordinal": null,
+        "name": null,
+        "data_type": "void",
+        "size_bytes": 0,
+        "storage": "<VOID>",
+        "confidence": "high",
+        "evidence": [
+          {
+            "kind": "signature-source",
+            "source": "ghidra-function-manager",
+            "detail": "Function signature source is imported."
+          },
+          {
+            "kind": "decompiler-type",
+            "source": "ghidra-high-function",
+            "detail": "HighFunction recovered data type void."
+          }
+        ],
+        "decompiler_artifacts": [
+          "recovered-signature",
+          "register-or-stack-storage"
+        ],
+        "role": "return"
+      },
+      "parameters": [
+        {
+          "ordinal": 0,
+          "name": "this",
+          "data_type": "AActor *",
+          "size_bytes": 4,
+          "storage": "ECX:4 (auto)",
+          "confidence": "high",
+          "evidence": [
+            {
+              "kind": "signature-source",
+              "source": "ghidra-function-manager",
+              "detail": "Function signature source is imported."
+            },
+            {
+              "kind": "decompiler-type",
+              "source": "ghidra-high-function",
+              "detail": "HighFunction recovered data type AActor *."
+            },
+            {
+              "kind": "type-lock",
+              "source": "ghidra-high-symbol",
+              "detail": "The decompiler marks this parameter type as locked."
+            }
+          ],
+          "decompiler_artifacts": [
+            "recovered-signature",
+            "register-or-stack-storage"
+          ],
+          "role": "parameter"
+        },
+        {
+          "ordinal": 1,
+          "name": "param_1",
+          "data_type": "FFrame *",
+          "size_bytes": 4,
+          "storage": "Stack[0x4]:4",
+          "confidence": "high",
+          "evidence": [
+            {
+              "kind": "signature-source",
+              "source": "ghidra-function-manager",
+              "detail": "Function signature source is imported."
+            },
+            {
+              "kind": "decompiler-type",
+              "source": "ghidra-high-function",
+              "detail": "HighFunction recovered data type FFrame *."
+            },
+            {
+              "kind": "type-lock",
+              "source": "ghidra-high-symbol",
+              "detail": "The decompiler marks this parameter type as locked."
+            }
+          ],
+          "decompiler_artifacts": [
+            "recovered-signature",
+            "register-or-stack-storage",
+            "compiler-generated-variable"
+          ],
+          "role": "parameter"
+        },
+        {
+          "ordinal": 2,
+          "name": "param_2",
+          "data_type": "void *",
+          "size_bytes": 4,
+          "storage": "Stack[0x8]:4",
+          "confidence": "high",
+          "evidence": [
+            {
+              "kind": "signature-source",
+              "source": "ghidra-function-manager",
+              "detail": "Function signature source is imported."
+            },
+            {
+              "kind": "decompiler-type",
+              "source": "ghidra-high-function",
+              "detail": "HighFunction recovered data type void *."
+            },
+            {
+              "kind": "type-lock",
+              "source": "ghidra-high-symbol",
+              "detail": "The decompiler marks this parameter type as locked."
+            }
+          ],
+          "decompiler_artifacts": [
+            "recovered-signature",
+            "register-or-stack-storage",
+            "compiler-generated-variable"
+          ],
+          "role": "parameter"
+        }
+      ],
+      "jump_tables": [],
+      "pseudocode": {
+        "classification": "decompiler-generated-non-source",
+        "compilable": false
+      },
+      "decompiler_artifacts": [
+        "recovered-signature",
+        "register-and-stack-variables",
+        "compiler-generated-control-flow",
+        "pointer-arithmetic",
+        "pseudocode"
+      ],
+      "limitations": [
+        "Types and calling conventions are Ghidra decompiler observations, not source declarations.",
+        "Register variables, compiler-generated blocks, and pointer arithmetic remain decompiler artifacts.",
+        "Pseudocode is neither original source nor guaranteed to compile."
+      ]
+    },
+    "native_value_flow": {
+      "available": true,
+      "provenance": "ghidra-high-pcode",
+      "operations": [
+        {
+          "id": "0x103d9b90#345",
+          "address": "0x103d9b90",
+          "sequence": 345,
+          "opcode": "PTRSUB",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "register",
+              "size_bytes": 4,
+              "location": "register:0x10",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "fffffffc"
+            }
+          ],
+          "output": {
+            "kind": "register",
+            "size_bytes": 4,
+            "location": "register:0x10",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9b95#10",
+          "address": "0x103d9b95",
+          "sequence": 10,
+          "opcode": "PTRSUB",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "0"
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "1041db40"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xfffffffffffffff4",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9ba0#16",
+          "address": "0x103d9ba0",
+          "sequence": 16,
+          "opcode": "COPY",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 4,
+              "location": "0xffdff000",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xfffffffffffffff0",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bac#38",
+          "address": "0x103d9bac",
+          "sequence": 38,
+          "opcode": "INT_XOR",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 4,
+              "location": "0x1049fd00",
+              "constant_hex": null
+            },
+            {
+              "kind": "unique",
+              "size_bytes": 4,
+              "location": "unique:0x1000007f",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "register",
+            "size_bytes": 4,
+            "location": "register:0x0",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bac#349",
+          "address": "0x103d9bac",
+          "sequence": 349,
+          "opcode": "CAST",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "register",
+              "size_bytes": 4,
+              "location": "register:0x10",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "unique",
+            "size_bytes": 4,
+            "location": "unique:0x1000007f",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bae#346",
+          "address": "0x103d9bae",
+          "sequence": 346,
+          "opcode": "PTRSUB",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "register",
+              "size_bytes": 4,
+              "location": "register:0x10",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "ffffffd0"
+            }
+          ],
+          "output": {
+            "kind": "unique",
+            "size_bytes": 4,
+            "location": "unique:0x10000083",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bae#350",
+          "address": "0x103d9bae",
+          "sequence": 350,
+          "opcode": "CAST",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "unique",
+              "size_bytes": 4,
+              "location": "unique:0x10000083",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "register",
+            "size_bytes": 4,
+            "location": "register:0x10",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9baf#347",
+          "address": "0x103d9baf",
+          "sequence": 347,
+          "opcode": "PTRSUB",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "register",
+              "size_bytes": 4,
+              "location": "register:0x10",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "fffffff0"
+            }
+          ],
+          "output": {
+            "kind": "unique",
+            "size_bytes": 4,
+            "location": "unique:0x6600",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bc0#60",
+          "address": "0x103d9bc0",
+          "sequence": 60,
+          "opcode": "PTRADD",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0x4",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "8"
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "1"
+            }
+          ],
+          "output": {
+            "kind": "unique",
+            "size_bytes": 4,
+            "location": "unique:0x6600",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bc0#61",
+          "address": "0x103d9bc0",
+          "sequence": 61,
+          "opcode": "LOAD",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "1a1"
+            },
+            {
+              "kind": "unique",
+              "size_bytes": 4,
+              "location": "unique:0x10000087",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "unique",
+            "size_bytes": 4,
+            "location": "unique:0x17200",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bc0#351",
+          "address": "0x103d9bc0",
+          "sequence": 351,
+          "opcode": "CAST",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "unique",
+              "size_bytes": 4,
+              "location": "unique:0x6600",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "unique",
+            "size_bytes": 4,
+            "location": "unique:0x10000087",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bc3#348",
+          "address": "0x103d9bc3",
+          "sequence": 348,
+          "opcode": "PTRSUB",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "register",
+              "size_bytes": 4,
+              "location": "register:0x10",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "ffffffe8"
+            }
+          ],
+          "output": {
+            "kind": "unique",
+            "size_bytes": 4,
+            "location": "unique:0x6600",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bca#74",
+          "address": "0x103d9bca",
+          "sequence": 74,
+          "opcode": "COPY",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "0"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xfffffffffffffff8",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bd1#77",
+          "address": "0x103d9bd1",
+          "sequence": 77,
+          "opcode": "COPY",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "0"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xffffffffffffffe8",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bd8#81",
+          "address": "0x103d9bd8",
+          "sequence": 81,
+          "opcode": "CALL",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 8,
+              "location": "0x105e6524",
+              "constant_hex": null
+            },
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0x4",
+              "constant_hex": null
+            },
+            {
+              "kind": "unique",
+              "size_bytes": 4,
+              "location": "unique:0x17200",
+              "constant_hex": null
+            },
+            {
+              "kind": "unique",
+              "size_bytes": 4,
+              "location": "unique:0x6600",
+              "constant_hex": null
+            }
+          ],
+          "output": null
+        },
+        {
+          "id": "0x103d9bd8#268",
+          "address": "0x103d9bd8",
+          "sequence": 268,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 4,
+              "location": "0x1049fd00",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "51"
+            }
+          ],
+          "output": {
+            "kind": "address",
+            "size_bytes": 4,
+            "location": "0x1049fd00",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bd8#274",
+          "address": "0x103d9bd8",
+          "sequence": 274,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "unique",
+              "size_bytes": 4,
+              "location": "unique:0x6600",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "51"
+            }
+          ],
+          "output": {
+            "kind": "address",
+            "size_bytes": 4,
+            "location": "0xffdff000",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bd8#304",
+          "address": "0x103d9bd8",
+          "sequence": 304,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "register",
+              "size_bytes": 4,
+              "location": "register:0x0",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "51"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xffffffffffffffd0",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bd8#320",
+          "address": "0x103d9bd8",
+          "sequence": 320,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xffffffffffffffe8",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "51"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xffffffffffffffe8",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bd8#324",
+          "address": "0x103d9bd8",
+          "sequence": 324,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "register",
+              "size_bytes": 4,
+              "location": "register:0x10",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "51"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xffffffffffffffec",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bd8#328",
+          "address": "0x103d9bd8",
+          "sequence": 328,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xfffffffffffffff0",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "51"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xfffffffffffffff0",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bd8#332",
+          "address": "0x103d9bd8",
+          "sequence": 332,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xfffffffffffffff4",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "51"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xfffffffffffffff4",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bd8#336",
+          "address": "0x103d9bd8",
+          "sequence": 336,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xfffffffffffffff8",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "51"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xfffffffffffffff8",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bde#82",
+          "address": "0x103d9bde",
+          "sequence": 82,
+          "opcode": "PTRADD",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0x4",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "c"
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "1"
+            }
+          ],
+          "output": {
+            "kind": "unique",
+            "size_bytes": 4,
+            "location": "unique:0x6600",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bde#85",
+          "address": "0x103d9bde",
+          "sequence": 85,
+          "opcode": "LOAD",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "1a1"
+            },
+            {
+              "kind": "unique",
+              "size_bytes": 4,
+              "location": "unique:0x1000008b",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "unique",
+            "size_bytes": 4,
+            "location": "unique:0xa300",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bde#86",
+          "address": "0x103d9bde",
+          "sequence": 86,
+          "opcode": "INT_ADD",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "unique",
+              "size_bytes": 4,
+              "location": "unique:0xa300",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "1"
+            }
+          ],
+          "output": {
+            "kind": "unique",
+            "size_bytes": 4,
+            "location": "unique:0xa300",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bde#87",
+          "address": "0x103d9bde",
+          "sequence": 87,
+          "opcode": "STORE",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "1a1"
+            },
+            {
+              "kind": "unique",
+              "size_bytes": 4,
+              "location": "unique:0x1000008f",
+              "constant_hex": null
+            },
+            {
+              "kind": "unique",
+              "size_bytes": 4,
+              "location": "unique:0xa300",
+              "constant_hex": null
+            }
+          ],
+          "output": null
+        },
+        {
+          "id": "0x103d9bde#273",
+          "address": "0x103d9bde",
+          "sequence": 273,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 4,
+              "location": "0x1049fd00",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "57"
+            }
+          ],
+          "output": {
+            "kind": "address",
+            "size_bytes": 4,
+            "location": "0x1049fd00",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bde#279",
+          "address": "0x103d9bde",
+          "sequence": 279,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 4,
+              "location": "0xffdff000",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "57"
+            }
+          ],
+          "output": {
+            "kind": "address",
+            "size_bytes": 4,
+            "location": "0xffdff000",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bde#352",
+          "address": "0x103d9bde",
+          "sequence": 352,
+          "opcode": "CAST",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "unique",
+              "size_bytes": 4,
+              "location": "unique:0x6600",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "unique",
+            "size_bytes": 4,
+            "location": "unique:0x1000008b",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bde#353",
+          "address": "0x103d9bde",
+          "sequence": 353,
+          "opcode": "CAST",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "unique",
+              "size_bytes": 4,
+              "location": "unique:0x6600",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "unique",
+            "size_bytes": 4,
+            "location": "unique:0x1000008f",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9be1#97",
+          "address": "0x103d9be1",
+          "sequence": 97,
+          "opcode": "PTRADD",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "register",
+              "size_bytes": 4,
+              "location": "register:0x4",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "268"
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "1"
+            }
+          ],
+          "output": {
+            "kind": "unique",
+            "size_bytes": 4,
+            "location": "unique:0x6800",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9be1#98",
+          "address": "0x103d9be1",
+          "sequence": 98,
+          "opcode": "LOAD",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "1a1"
+            },
+            {
+              "kind": "unique",
+              "size_bytes": 4,
+              "location": "unique:0x10000093",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "unique",
+            "size_bytes": 4,
+            "location": "unique:0x17200",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9be1#354",
+          "address": "0x103d9be1",
+          "sequence": 354,
+          "opcode": "CAST",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "unique",
+              "size_bytes": 4,
+              "location": "unique:0x6800",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "unique",
+            "size_bytes": 4,
+            "location": "unique:0x10000093",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9be7#104",
+          "address": "0x103d9be7",
+          "sequence": 104,
+          "opcode": "INT_EQUAL",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "unique",
+              "size_bytes": 4,
+              "location": "unique:0x17200",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "0"
+            }
+          ],
+          "output": {
+            "kind": "register",
+            "size_bytes": 1,
+            "location": "register:0x206",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9be9#110",
+          "address": "0x103d9be9",
+          "sequence": 110,
+          "opcode": "CBRANCH",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 1,
+              "location": "0x103d9c0e",
+              "constant_hex": null
+            },
+            {
+              "kind": "register",
+              "size_bytes": 1,
+              "location": "register:0x206",
+              "constant_hex": null
+            }
+          ],
+          "output": null
+        },
+        {
+          "id": "0x103d9bf1#120",
+          "address": "0x103d9bf1",
+          "sequence": 120,
+          "opcode": "CALL",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 8,
+              "location": "0x105e64f0",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "0"
+            },
+            {
+              "kind": "unique",
+              "size_bytes": 4,
+              "location": "unique:0x10000097",
+              "constant_hex": null
+            }
+          ],
+          "output": null
+        },
+        {
+          "id": "0x103d9bf1#270",
+          "address": "0x103d9bf1",
+          "sequence": 270,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 4,
+              "location": "0x1049fd00",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "78"
+            }
+          ],
+          "output": {
+            "kind": "address",
+            "size_bytes": 4,
+            "location": "0x1049fd00",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bf1#276",
+          "address": "0x103d9bf1",
+          "sequence": 276,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 4,
+              "location": "0xffdff000",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "78"
+            }
+          ],
+          "output": {
+            "kind": "address",
+            "size_bytes": 4,
+            "location": "0xffdff000",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bf1#306",
+          "address": "0x103d9bf1",
+          "sequence": 306,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xffffffffffffffd0",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "78"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xffffffffffffffd0",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bf1#322",
+          "address": "0x103d9bf1",
+          "sequence": 322,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xffffffffffffffe8",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "78"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xffffffffffffffe8",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bf1#326",
+          "address": "0x103d9bf1",
+          "sequence": 326,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xffffffffffffffec",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "78"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xffffffffffffffec",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bf1#330",
+          "address": "0x103d9bf1",
+          "sequence": 330,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xfffffffffffffff0",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "78"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xfffffffffffffff0",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bf1#334",
+          "address": "0x103d9bf1",
+          "sequence": 334,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xfffffffffffffff4",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "78"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xfffffffffffffff4",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bf1#338",
+          "address": "0x103d9bf1",
+          "sequence": 338,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xfffffffffffffff8",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "78"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xfffffffffffffff8",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bf1#355",
+          "address": "0x103d9bf1",
+          "sequence": 355,
+          "opcode": "CAST",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0x4",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "unique",
+            "size_bytes": 4,
+            "location": "unique:0x10000097",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9bfd#135",
+          "address": "0x103d9bfd",
+          "sequence": 135,
+          "opcode": "COPY",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xfffffffffffffff0",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "address",
+            "size_bytes": 4,
+            "location": "0xffdff000",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9c0b#160",
+          "address": "0x103d9c0b",
+          "sequence": 160,
+          "opcode": "RETURN",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "0"
+            }
+          ],
+          "output": null
+        },
+        {
+          "id": "0x103d9c0b#271",
+          "address": "0x103d9c0b",
+          "sequence": 271,
+          "opcode": "COPY",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 4,
+              "location": "0x1049fd00",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "address",
+            "size_bytes": 4,
+            "location": "0x1049fd00",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9c0b#277",
+          "address": "0x103d9c0b",
+          "sequence": 277,
+          "opcode": "COPY",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 4,
+              "location": "0xffdff000",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "address",
+            "size_bytes": 4,
+            "location": "0xffdff000",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9c15#175",
+          "address": "0x103d9c15",
+          "sequence": 175,
+          "opcode": "CALL",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 8,
+              "location": "0x103013ed",
+              "constant_hex": null
+            },
+            {
+              "kind": "unique",
+              "size_bytes": 4,
+              "location": "unique:0x17200",
+              "constant_hex": null
+            },
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xffffffffffffffe8",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "0"
+            },
+            {
+              "kind": "register",
+              "size_bytes": 4,
+              "location": "register:0x4",
+              "constant_hex": null
+            }
+          ],
+          "output": null
+        },
+        {
+          "id": "0x103d9c15#269",
+          "address": "0x103d9c15",
+          "sequence": 269,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 4,
+              "location": "0x1049fd00",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "af"
+            }
+          ],
+          "output": {
+            "kind": "address",
+            "size_bytes": 4,
+            "location": "0x1049fd00",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9c15#275",
+          "address": "0x103d9c15",
+          "sequence": 275,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 4,
+              "location": "0xffdff000",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "af"
+            }
+          ],
+          "output": {
+            "kind": "address",
+            "size_bytes": 4,
+            "location": "0xffdff000",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9c15#305",
+          "address": "0x103d9c15",
+          "sequence": 305,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xffffffffffffffd0",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "af"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xffffffffffffffd0",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9c15#321",
+          "address": "0x103d9c15",
+          "sequence": 321,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xffffffffffffffe8",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "af"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xffffffffffffffe8",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9c15#325",
+          "address": "0x103d9c15",
+          "sequence": 325,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xffffffffffffffec",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "af"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xffffffffffffffec",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9c15#329",
+          "address": "0x103d9c15",
+          "sequence": 329,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xfffffffffffffff0",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "af"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xfffffffffffffff0",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9c15#333",
+          "address": "0x103d9c15",
+          "sequence": 333,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xfffffffffffffff4",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "af"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xfffffffffffffff4",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9c15#337",
+          "address": "0x103d9c15",
+          "sequence": 337,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xfffffffffffffff8",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "af"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xfffffffffffffff8",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9c1d#181",
+          "address": "0x103d9c1d",
+          "sequence": 181,
+          "opcode": "COPY",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xfffffffffffffff0",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "address",
+            "size_bytes": 4,
+            "location": "0xffdff000",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9c2b#206",
+          "address": "0x103d9c2b",
+          "sequence": 206,
+          "opcode": "RETURN",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "0"
+            }
+          ],
+          "output": null
+        },
+        {
+          "id": "0x103d9c2b#272",
+          "address": "0x103d9c2b",
+          "sequence": 272,
+          "opcode": "COPY",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 4,
+              "location": "0x1049fd00",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "address",
+            "size_bytes": 4,
+            "location": "0x1049fd00",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x103d9c2b#278",
+          "address": "0x103d9c2b",
+          "sequence": 278,
+          "opcode": "COPY",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 4,
+              "location": "0xffdff000",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "address",
+            "size_bytes": 4,
+            "location": "0xffdff000",
+            "constant_hex": null
+          }
+        }
+      ],
+      "def_use": [
+        {
+          "definition": "0x103d9bac#349",
+          "use": "0x103d9bac#38",
+          "input_index": 1
+        },
+        {
+          "definition": "0x103d9b90#345",
+          "use": "0x103d9bac#349",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bae#346",
+          "use": "0x103d9bae#350",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bc0#351",
+          "use": "0x103d9bc0#61",
+          "input_index": 1
+        },
+        {
+          "definition": "0x103d9bc0#60",
+          "use": "0x103d9bc0#351",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bc0#61",
+          "use": "0x103d9bd8#81",
+          "input_index": 2
+        },
+        {
+          "definition": "0x103d9bc3#348",
+          "use": "0x103d9bd8#81",
+          "input_index": 3
+        },
+        {
+          "definition": "0x103d9baf#347",
+          "use": "0x103d9bd8#274",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bac#38",
+          "use": "0x103d9bd8#304",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bd1#77",
+          "use": "0x103d9bd8#320",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bae#350",
+          "use": "0x103d9bd8#324",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9ba0#16",
+          "use": "0x103d9bd8#328",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9b95#10",
+          "use": "0x103d9bd8#332",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bca#74",
+          "use": "0x103d9bd8#336",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bde#352",
+          "use": "0x103d9bde#85",
+          "input_index": 1
+        },
+        {
+          "definition": "0x103d9bde#85",
+          "use": "0x103d9bde#86",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bde#353",
+          "use": "0x103d9bde#87",
+          "input_index": 1
+        },
+        {
+          "definition": "0x103d9bde#86",
+          "use": "0x103d9bde#87",
+          "input_index": 2
+        },
+        {
+          "definition": "0x103d9bd8#268",
+          "use": "0x103d9bde#273",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bd8#274",
+          "use": "0x103d9bde#279",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bde#82",
+          "use": "0x103d9bde#352",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bde#82",
+          "use": "0x103d9bde#353",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9be1#354",
+          "use": "0x103d9be1#98",
+          "input_index": 1
+        },
+        {
+          "definition": "0x103d9be1#97",
+          "use": "0x103d9be1#354",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9be1#98",
+          "use": "0x103d9be7#104",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9be7#104",
+          "use": "0x103d9be9#110",
+          "input_index": 1
+        },
+        {
+          "definition": "0x103d9bf1#355",
+          "use": "0x103d9bf1#120",
+          "input_index": 2
+        },
+        {
+          "definition": "0x103d9bde#273",
+          "use": "0x103d9bf1#270",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bde#279",
+          "use": "0x103d9bf1#276",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bd8#304",
+          "use": "0x103d9bf1#306",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bd8#320",
+          "use": "0x103d9bf1#322",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bd8#324",
+          "use": "0x103d9bf1#326",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bd8#328",
+          "use": "0x103d9bf1#330",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bd8#332",
+          "use": "0x103d9bf1#334",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bd8#336",
+          "use": "0x103d9bf1#338",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bf1#330",
+          "use": "0x103d9bfd#135",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bf1#270",
+          "use": "0x103d9c0b#271",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bfd#135",
+          "use": "0x103d9c0b#277",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9be1#98",
+          "use": "0x103d9c15#175",
+          "input_index": 1
+        },
+        {
+          "definition": "0x103d9bd8#320",
+          "use": "0x103d9c15#175",
+          "input_index": 2
+        },
+        {
+          "definition": "0x103d9bde#273",
+          "use": "0x103d9c15#269",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bde#279",
+          "use": "0x103d9c15#275",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bd8#304",
+          "use": "0x103d9c15#305",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bd8#320",
+          "use": "0x103d9c15#321",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bd8#324",
+          "use": "0x103d9c15#325",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bd8#328",
+          "use": "0x103d9c15#329",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bd8#332",
+          "use": "0x103d9c15#333",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9bd8#336",
+          "use": "0x103d9c15#337",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9c15#329",
+          "use": "0x103d9c1d#181",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9c15#269",
+          "use": "0x103d9c2b#272",
+          "input_index": 0
+        },
+        {
+          "definition": "0x103d9c1d#181",
+          "use": "0x103d9c2b#278",
+          "input_index": 0
+        }
+      ],
+      "effects": [
+        {
+          "operation": "0x103d9bc0#61",
+          "kind": "memory_read",
+          "operand_input": 1,
+          "value_input": null
+        },
+        {
+          "operation": "0x103d9bd8#81",
+          "kind": "direct_call",
+          "operand_input": 0,
+          "value_input": null
+        },
+        {
+          "operation": "0x103d9bde#85",
+          "kind": "memory_read",
+          "operand_input": 1,
+          "value_input": null
+        },
+        {
+          "operation": "0x103d9bde#87",
+          "kind": "memory_write",
+          "operand_input": 1,
+          "value_input": 2
+        },
+        {
+          "operation": "0x103d9be1#98",
+          "kind": "memory_read",
+          "operand_input": 1,
+          "value_input": null
+        },
+        {
+          "operation": "0x103d9be9#110",
+          "kind": "conditional_branch",
+          "operand_input": null,
+          "value_input": 1
+        },
+        {
+          "operation": "0x103d9bf1#120",
+          "kind": "direct_call",
+          "operand_input": 0,
+          "value_input": null
+        },
+        {
+          "operation": "0x103d9c15#175",
+          "kind": "direct_call",
+          "operand_input": 0,
+          "value_input": null
+        }
+      ],
+      "parameters": [
+        {
+          "ordinal": 0,
+          "name": "this",
+          "data_type": "/AActor *"
+        },
+        {
+          "ordinal": 1,
+          "name": "param_1",
+          "data_type": "/Demangler/FFrame *"
+        },
+        {
+          "ordinal": 2,
+          "name": "param_2",
+          "data_type": "/void *"
+        }
+      ],
+      "parameter_uses": [
+        {
+          "ordinal": 1,
+          "use": "0x103d9bc0#60",
+          "input_index": 0
+        },
+        {
+          "ordinal": 1,
+          "use": "0x103d9bd8#81",
+          "input_index": 1
+        },
+        {
+          "ordinal": 1,
+          "use": "0x103d9bde#82",
+          "input_index": 0
+        },
+        {
+          "ordinal": 0,
+          "use": "0x103d9be1#97",
+          "input_index": 0
+        },
+        {
+          "ordinal": 1,
+          "use": "0x103d9bf1#355",
+          "input_index": 0
+        },
+        {
+          "ordinal": 0,
+          "use": "0x103d9c15#175",
+          "input_index": 4
+        }
+      ],
+      "truncated": false,
+      "omitted_operations_lower_bound": 0,
+      "known_omitted_inputs": 0,
+      "known_omitted_edges": 0,
+      "limitations": [
+        "High p-code is decompiler-derived, not original source or runtime behavior. is_dead preserves the Java AST flag; decoded block members can retain that flag, so block_membership separately reports actual syntax-tree membership.",
+        "Def-use links do not cross function boundaries and may omit memory aliasing, call side effects, or unresolved indirect flow.",
+        "Memory read/write effects include stack and temporary memory operations; they do not identify persistent state or business meaning.",
+        "Operation, input, and def-use limits can truncate large functions; inspect truncation, omitted lower bounds, and known omitted counts before drawing conclusions.",
+        "Known omitted-edge counts cover links omitted from retained operations; omitted operations may contain additional uncounted links."
+      ]
+    },
+    "limitations": [
+      "Unresolved computed or indirect flows without target addresses are not represented as reference edges.",
+      "Thunk and external classifications are Ghidra FunctionManager observations; they do not resolve targetless calls.",
+      "Pseudocode and assembly are Ghidra-specific representations, not original source or Hopper-equivalent text.",
+      "Synthetic Ghidra entry-point references without actionable memory sources are omitted."
+    ]
+  },
+  "confidence": "observed",
+  "authority": "shipped-artifact",
+  "environment": null,
+  "limitations": [
+    "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+    "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+    "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+    "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+    "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+    "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+    "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+    "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+    "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+    "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state."
+  ],
+  "locations": [],
+  "evidence_links": []
+}

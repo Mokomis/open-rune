@@ -1,0 +1,12 @@
+Rune.exe exports: 0 dependencies: steam_api.dll, KERNEL32.dll, USER32.dll, MSVCR90.dll
+Core.dll exports: 1986 dependencies: steam_api.dll, KERNEL32.dll, USER32.dll, ADVAPI32.dll, SHELL32.dll, ole32.dll, MSVCR90.dll
+Engine.dll exports: 2635 dependencies: Core.dll, steam_api.dll, Window.dll, KERNEL32.dll, USER32.dll, GDI32.dll, ADVAPI32.dll, SHELL32.dll, Theora.dll, MSVCR90.dll, MSVCP90.dll
+RuneI.dll exports: 78 dependencies: Core.dll, Engine.dll, KERNEL32.dll
+Render.dll exports: 134 dependencies: Core.dll, Engine.dll, MSVCR90.dll, KERNEL32.dll
+Core.u version: 69 licensee: 0 {'Struct': 9, 'Class': 6, 'StrProperty': 56, 'IntProperty': 101, 'FloatProperty': 107, 'ClassProperty': 4, 'BoolProperty': 57, 'ObjectProperty': 7, 'NameProperty': 14, 'Enum': 2, 'ByteProperty': 26, 'StructProperty': 105, 'Function': 162, 'Const': 8, 'TextBuffer': 6}
+Engine.u version: 69 licensee: 0 {'Class': 107, 'ObjectProperty': 1298, 'StructProperty': 676, 'FloatProperty': 853, 'ByteProperty': 279, 'BoolProperty': 837, 'IntProperty': 813, 'NameProperty': 264, 'StrProperty': 415, 'Function': 1824, 'Enum': 43, 'ClassProperty': 102, 'Palette': 22, 'State': 127, 'Struct': 7, 'Texture': 73, 'Font': 9, 'Const': 78, 'ArrayProperty': 4, 'TextBuffer': 107}
+RuneI.u version: 69 licensee: 0 {'Class': 736, 'ObjectProperty': 1542, 'ByteProperty': 201, 'StructProperty': 1072, 'NameProperty': 292, 'Function': 2908, 'StrProperty': 133, 'IntProperty': 1267, 'BoolProperty': 474, 'FloatProperty': 1072, 'ClassProperty': 111, 'State': 224, 'Enum': 12, 'Palette': 36, 'Struct': 2, 'Texture': 46, 'TextBuffer': 725, 'Const': 19, 'Sound': 1}
+Ragnar: 25 meshes; 38 joints; 612 sequences; 15594 frame-table entries
+Object boundary and every compressed animation stream validated exactly.
+First mesh: 659 vertices; 1319 triangles
+Wrote diagnostic base-pose OBJ, PNG and 12-frame walk GIF.

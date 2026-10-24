@@ -1,0 +1,40 @@
+RUNE_VM_STRUCT_OK
+RUNE_GROUPED_TEXTURE_OK
+RUNE_NATIVE_BINDINGS_OK
+RUNE_MODEL_OK meshes=25 joints=38 sequences=612 frames=15594 vertices=659 triangles=1319
+Skipping unknown property Vector
+Skipping unknown property Vector
+Skipping unknown property Vector
+Skipping unknown property Vector
+Skipping unknown property Vector
+Skipping unknown property Vector
+Skipping unknown property Vector
+Skipping unknown property Vector
+Skipping unknown property Vector
+Skipping unknown property Vector
+Skipping unknown property Vector
+RUNE_PROBE_FAILED: Property FireSpewer.ParticleArray in FireSpewer37 at 901069: Property value does not match property type!
+at Exception::CaptureStackFrames(std::__1::basic_ostringstream<char, std::__1::char_traits<char>, std::__1::allocator<char>>&, int) + 88
+at Exception::Throw(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&) + 200
+at UProperty::ThrowIfTypeMismatch(PropertyHeader const&, UnrealPropertyType) + 68
+at UStructProperty::LoadValue(void*, ObjectStream*, PropertyHeader const&) + 48
+at PropertyDataBlock::Load(ObjectStream*) + 1008
+at UObject::Load(ObjectStream*) + 836
+at UObject::LoadNow() + 88
+at PackageManager::DelayLoadNow() + 60
+at Package::GetUObject(int) + 96
+at GameApp::main(Array<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>) + 4476
+at main + 316
+at start + 6992
+
+at Exception::CaptureStackFrames(std::__1::basic_ostringstream<char, std::__1::char_traits<char>, std::__1::allocator<char>>&, int) + 88
+at Exception::Throw(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&) + 200
+at PropertyDataBlock::Load(ObjectStream*) + 2152
+at UObject::Load(ObjectStream*) + 836
+at UObject::LoadNow() + 88
+at PackageManager::DelayLoadNow() + 60
+at Package::GetUObject(int) + 96
+at GameApp::main(Array<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>) + 4476
+at main + 316
+at start + 6992
+

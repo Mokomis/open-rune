@@ -1,0 +1,43 @@
+Rune.exe exports: 0 dependencies: steam_api.dll, KERNEL32.dll, USER32.dll, MSVCR90.dll
+Core.dll exports: 1986 dependencies: steam_api.dll, KERNEL32.dll, USER32.dll, ADVAPI32.dll, SHELL32.dll, ole32.dll, MSVCR90.dll
+Engine.dll exports: 2635 dependencies: Core.dll, steam_api.dll, Window.dll, KERNEL32.dll, USER32.dll, GDI32.dll, ADVAPI32.dll, SHELL32.dll, Theora.dll, MSVCR90.dll, MSVCP90.dll
+RuneI.dll exports: 78 dependencies: Core.dll, Engine.dll, KERNEL32.dll
+Render.dll exports: 134 dependencies: Core.dll, Engine.dll, MSVCR90.dll, KERNEL32.dll
+Core.u version: 69 licensee: 0 {'Struct': 9, 'Class': 6, 'StrProperty': 56, 'IntProperty': 101, 'FloatProperty': 107, 'ClassProperty': 4, 'BoolProperty': 57, 'ObjectProperty': 7, 'NameProperty': 14, 'Enum': 2, 'ByteProperty': 26, 'StructProperty': 105, 'Function': 162, 'Const': 8, 'TextBuffer': 6}
+Engine.u version: 69 licensee: 0 {'Class': 107, 'ObjectProperty': 1298, 'StructProperty': 676, 'FloatProperty': 853, 'ByteProperty': 279, 'BoolProperty': 837, 'IntProperty': 813, 'NameProperty': 264, 'StrProperty': 415, 'Function': 1824, 'Enum': 43, 'ClassProperty': 102, 'Palette': 22, 'State': 127, 'Struct': 7, 'Texture': 73, 'Font': 9, 'Const': 78, 'ArrayProperty': 4, 'TextBuffer': 107}
+RuneI.u version: 69 licensee: 0 {'Class': 736, 'ObjectProperty': 1542, 'ByteProperty': 201, 'StructProperty': 1072, 'NameProperty': 292, 'Function': 2908, 'StrProperty': 133, 'IntProperty': 1267, 'BoolProperty': 474, 'FloatProperty': 1072, 'ClassProperty': 111, 'State': 224, 'Enum': 12, 'Palette': 36, 'Struct': 2, 'Texture': 46, 'TextBuffer': 725, 'Const': 19, 'Sound': 1}
+{'package': 'Engine', 'cls': 'Actor', 'function': 'GetJointPos', 'native_index': 602, 'exact_registration_present': False}
+{'package': 'Engine', 'cls': 'Actor', 'function': 'GetJointRot', 'native_index': 603, 'exact_registration_present': False}
+{'package': 'Engine', 'cls': 'Actor', 'function': 'GetJointName', 'native_index': 605, 'exact_registration_present': False}
+{'package': 'Engine', 'cls': 'Actor', 'function': 'ApplyJointForce', 'native_index': 608, 'exact_registration_present': False}
+{'package': 'Engine', 'cls': 'Actor', 'function': 'NumJoints', 'native_index': 609, 'exact_registration_present': False}
+{'package': 'Engine', 'cls': 'Actor', 'function': 'SetDefaultPolygroups', 'native_index': 610, 'exact_registration_present': False}
+{'package': 'Engine', 'cls': 'Actor', 'function': 'SetDefaultJointFlags', 'native_index': 611, 'exact_registration_present': False}
+{'package': 'Engine', 'cls': 'Actor', 'function': 'AttachActorToJoint', 'native_index': 613, 'exact_registration_present': False}
+{'package': 'Engine', 'cls': 'Actor', 'function': 'DetachActorFromJoint', 'native_index': 614, 'exact_registration_present': False}
+{'package': 'Engine', 'cls': 'Actor', 'function': 'TurnJointTo', 'native_index': 616, 'exact_registration_present': False}
+{'package': 'Engine', 'cls': 'Actor', 'function': 'ActorAttachedTo', 'native_index': 617, 'exact_registration_present': False}
+{'package': 'Engine', 'cls': 'Actor', 'function': 'ClosestJointTo', 'native_index': 618, 'exact_registration_present': False}
+{'package': 'Engine', 'cls': 'Actor', 'function': 'JointNamed', 'native_index': 619, 'exact_registration_present': False}
+{'package': 'Engine', 'cls': 'Actor', 'function': 'ResetAnimationCache', 'native_index': 620, 'exact_registration_present': False}
+{'package': 'Engine', 'cls': 'Actor', 'function': 'SetJointRot', 'native_index': 621, 'exact_registration_present': False}
+{'package': 'Engine', 'cls': 'Actor', 'function': 'FrameSweep', 'native_index': 622, 'exact_registration_present': False}
+{'package': 'Engine', 'cls': 'Actor', 'function': 'WaitForRelease', 'native_index': 660, 'exact_registration_present': False}
+{'package': 'Engine', 'cls': 'Actor', 'function': 'Release', 'native_index': 661, 'exact_registration_present': False}
+{'package': 'Engine', 'cls': 'Actor', 'function': 'CalcArcVelocity', 'native_index': 663, 'exact_registration_present': False}
+{'package': 'Engine', 'cls': 'Actor', 'function': 'TraceTexture', 'native_index': 666, 'exact_registration_present': True}
+{'package': 'Engine', 'cls': 'Actor', 'function': 'LipSyncString', 'native_index': 667, 'exact_registration_present': False}
+{'package': 'Engine', 'cls': 'Pawn', 'function': 'NearestNavPoint', 'native_index': 664, 'exact_registration_present': False}
+{'package': 'Engine', 'cls': 'Pawn', 'function': 'CloserNavPointTo', 'native_index': 665, 'exact_registration_present': False}
+{'package': 'Engine', 'cls': 'Pawn', 'function': 'SkeletonLook', 'native_index': 670, 'exact_registration_present': False}
+{'package': 'Engine', 'cls': 'Polyobj', 'function': 'GetCollisionRadius', 'native_index': 668, 'exact_registration_present': False}
+{'package': 'Engine', 'cls': 'Polyobj', 'function': 'GetTexture', 'native_index': 669, 'exact_registration_present': False}
+{'package': 'RuneI', 'cls': 'Confinement', 'function': 'ConfinementTick', 'native_index': 651, 'exact_registration_present': False}
+{'package': 'RuneI', 'cls': 'MeshPoint', 'function': 'MeshPointTick', 'native_index': 655, 'exact_registration_present': False}
+{'package': 'RuneI', 'cls': 'RopePoint', 'function': 'RopePointTick', 'native_index': 652, 'exact_registration_present': False}
+{'package': 'RuneI', 'cls': 'SpringPoint', 'function': 'SpringPointTick', 'native_index': 653, 'exact_registration_present': False}
+{'package': 'RuneI', 'cls': 'TreePoint', 'function': 'TreePointTick', 'native_index': 654, 'exact_registration_present': False}
+Declaration counts {'Engine': 157, 'RuneI': 5}
+Extracted texts by package {'Arena.u': 12, 'Core.u': 6, 'Editor.u': 7, 'Engine.u': 107, 'Engine101.u': 105, 'Engine107.u': 107, 'Fire.u': 6, 'HallsOfValhalla.u': 25, 'HeadBall.u': 16, 'Imports.u': 7, 'IpDrv.u': 5, 'IpServer.u': 2, 'IpServer107.u': 2, 'JunModel.u': 3, 'RBrowser.u': 8, 'RMenu.u': 83, 'RMenu101.u': 82, 'RMenu107.u': 83, 'RuneI.u': 725, 'RuneI101.u': 725, 'RuneI107.u': 729, 'RuneServerAdmin.u': 4, 'UBrowser.u': 61, 'UWeb.u': 7, 'UWindow.u': 78, 'VWCreatures.u': 20}
+Unique text hashes 1265
+600-699 declarations 31 exact registrations present 1

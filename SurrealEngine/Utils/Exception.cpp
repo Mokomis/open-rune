@@ -35,6 +35,12 @@ struct InitDbgHelp
 	bool bHasSymbols;
 };
 
+#elif defined(__ANDROID__)
+
+#include <unwind.h>
+#include <dlfcn.h>
+#include <vector>
+
 #elif defined __linux__ || defined __APPLE__ || defined __OpenBSD__
 
 #include <execinfo.h>
@@ -131,6 +137,23 @@ int Exception::CaptureStackFrames(std::ostringstream& sstream, int maxframes)
 
 
 /////////////////////////////////////////////////////////////////////
+#elif defined(__ANDROID__)
+	struct Trace { std::vector<uintptr_t> Frames; int Limit; } trace{{},maxframes};
+	_Unwind_Backtrace([](_Unwind_Context* context,void* data)
+	{
+		auto& trace=*static_cast<Trace*>(data);
+		uintptr_t address=_Unwind_GetIP(context);
+		if(address) trace.Frames.push_back(address);
+		return (int)trace.Frames.size()>=trace.Limit ? _URC_END_OF_STACK : _URC_NO_REASON;
+	},&trace);
+	for(auto address:trace.Frames)
+	{
+		Dl_info info={};
+		dladdr(reinterpret_cast<void*>(address),&info);
+		sstream << "at " << (info.dli_sname?info.dli_sname:"<native>") << " [" << reinterpret_cast<void*>(address) << "]\n";
+	}
+	return (int)trace.Frames.size();
+
 #elif defined __linux__ || defined __OpenBSD__ || defined __APPLE__
 
 	if (maxframes <= 0)

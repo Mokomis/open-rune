@@ -1,0 +1,2 @@
+class RBrowserUpdateServerWindow expands UBrowserUpdateServerWindow;
+

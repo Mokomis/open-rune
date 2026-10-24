@@ -12,6 +12,9 @@
 #include "Packages/Engine/Resources/Level/UPolys.h"
 #include "VM/ScriptCall.h"
 #include "Engine.h"
+#include "Utils/CommandLine.h"
+#include "Utils/Logger.h"
+#include <chrono>
 
 RenderSubsystem::RenderSubsystem(RenderDevice* renderdevice) : Device(renderdevice)
 {
@@ -19,6 +22,7 @@ RenderSubsystem::RenderSubsystem(RenderDevice* renderdevice) : Device(renderdevi
 
 void RenderSubsystem::DrawGame(float levelTimeElapsed)
 {
+	auto profileStart=std::chrono::steady_clock::now();
 	LevelTimeElapsed = levelTimeElapsed;
 	AutoUV += levelTimeElapsed * 64.0f;
 	engine->Level->Light.Tick(levelTimeElapsed);
@@ -55,7 +59,19 @@ void RenderSubsystem::DrawGame(float levelTimeElapsed)
 
 	PostRender();
 
-	Device->Unlock(true);
+	auto profileUnlock=std::chrono::steady_clock::now();
+    Device->Unlock(true);
+    auto profileEnd=std::chrono::steady_clock::now();
+    if(commandline->GetArgInt("", "--profile-frames",0)>0) {
+        static int frames=0; static double sceneMs=0,unlockMs=0;
+        ++frames;
+        if(frames>60) {
+            sceneMs+=std::chrono::duration<double,std::milli>(profileUnlock-profileStart).count();
+            unlockMs+=std::chrono::duration<double,std::milli>(profileEnd-profileUnlock).count();
+            int samples=commandline->GetArgInt("", "--profile-frames",0);
+            if(frames==60+samples) LogMessage("RUNE_RENDER_PROFILE scene_ms="+std::to_string(sceneMs/samples)+" unlock_ms="+std::to_string(unlockMs/samples));
+        }
+    }
 }
 
 void RenderSubsystem::DrawEditorViewport()

@@ -1,0 +1,32 @@
+#include "Precomp.h"
+#include "GameApp.h"
+#include "Utils/File.h"
+#include <SDL2/SDL_system.h>
+#include <unistd.h>
+#include <fcntl.h>
+#include <cstdio>
+#include <cstdlib>
+#include <iostream>
+
+extern "C" __attribute__((visibility("default"))) int SDL_main(int argc,char** argv)
+{
+	const char* storage=SDL_AndroidGetInternalStoragePath();
+	if(!storage) return 1;
+	std::string files=storage;
+	int log=open((files+"/native-run.log").c_str(),O_WRONLY|O_CREAT|O_TRUNC,0600);
+	if(log>=0){dup2(log,STDOUT_FILENO);dup2(log,STDERR_FILENO);close(log);}
+	setvbuf(stdout,nullptr,_IOLBF,0);
+	try
+	{
+		std::string config=files+"/config";
+		Directory::create(config+"/SurrealEngine");
+		setenv("SURREALENGINE_CONFIG_DIR",config.c_str(),1);
+		setenv("SURREALENGINE_RESOURCE_DIR",files.c_str(),1);
+		setenv("SURREALWIDGETS_DISPLAY_BACKEND","SDL2",1);
+		Array<std::string> args;
+		for(int i=1;i<argc;i++) args.push_back(argv[i]);
+		GameApp app;
+		return app.main(std::move(args));
+	}
+	catch(const std::exception& e){std::cerr << "ANDROID_LAUNCH_FAILED: " << e.what() << '\n';return 1;}
+}

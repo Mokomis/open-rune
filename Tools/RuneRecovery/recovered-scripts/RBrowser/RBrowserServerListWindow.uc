@@ -1,0 +1,2 @@
+class RBrowserServerListWindow expands UBrowserServerListWindow;
+

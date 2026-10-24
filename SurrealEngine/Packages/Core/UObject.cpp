@@ -713,7 +713,15 @@ void PropertyDataBlock::Load(ObjectStream* stream)
 			Exception::Throw("Array property is out of bounds!");
 
 		prop->Flags |= ObjectFlags::TagExp;
-		prop->LoadValue(static_cast<uint8_t*>(data) + header.arrayIndex * prop->ElementPitch(), stream, header);
+		try
+		{
+			prop->LoadValue(static_cast<uint8_t*>(data) + header.arrayIndex * prop->ElementPitch(), stream, header);
+		}
+		catch (const std::exception& e)
+		{
+			Exception::Throw("Property " + Class->Name.ToString() + "." + name.ToString() + " in " + stream->GetObjectName().ToString()
+				+ " at " + std::to_string(stream->Tell()) + ": " + e.what());
+		}
 	}
 }
 

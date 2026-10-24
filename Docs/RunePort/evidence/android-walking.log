@@ -1,0 +1,34 @@
+Game: Rune Classic (Version: 1.11)
+Loaded Engine settings
+Loaded key bindings
+SHA1Sums of some system files:
+Core.u: 855ddda943e614473ad4d07707745eededf61e16
+Engine.u: 068b818ffbbfa7d698715c1fb727ea521285b3f5
+Vulkan device: Adreno (TM) 829
+Vulkan device type: integrated gpu
+Vulkan version: 1.4.295 (api) 512.842.44 (driver)
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+Audio device initialized
+Loaded level Entry.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Entry.Mutator0
+Loaded level VillageRuin.run with game class SinglePlayerSark
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is VillageRuin.Mutator1
+Team 0
+Login: Ragnar
+Logged in pawn SarkRagnar
+All inventory from Ragnar is accepted
+AutoSave Checkpoint at Level Start
+Unknown command: LANGUAGE
+Unknown command: LANGUAGE
+Unknown command: ISADDON
+RUNE_INPUT_BEGIN binding=MoveForward state=PlayerWalking activeAxes=1
+RUNE_INPUT_END state=PlayerWalking paused=0
+RUNE_INPUT_MOVEMENT start=-1661.296143,-1631.386841,205.953339 end=-1322.913208,-1305.732910,127.999756 distance=476.057007
+BOUNDED_RUN_COMPLETE
+Shutting down...
+Saving configurations...
+Closing window...
+Audio device has been shut down

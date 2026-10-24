@@ -67,7 +67,7 @@ static constexpr int32_t DONT_SAVE_GAME = -2; // Since -1 might be used as the a
 class Engine : public GameWindowHost
 {
 public:
-	Engine(GameLaunchInfo launchinfo);
+	Engine(GameLaunchInfo launchinfo, bool packageProbe = false);
 	~Engine();
 
 	void Run();

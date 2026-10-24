@@ -59,16 +59,20 @@
 #include "VM/ScriptCall.h"
 #include "Video/VideoPlayer.h"
 #include "Utils/Convert.h"
+#include "Utils/CommandLine.h"
+#include <fstream>
 #include <chrono>
 #include <set>
 
 Engine* engine = nullptr;
 
-Engine::Engine(GameLaunchInfo launchinfo) : LaunchInfo(launchinfo)
+Engine::Engine(GameLaunchInfo launchinfo, bool packageProbe) : LaunchInfo(launchinfo)
 {
 	engine = this;
 
 	packages = std::make_unique<PackageManager>(LaunchInfo);
+	if (packageProbe)
+		return;
 
 	std::srand((unsigned int)std::time(nullptr));
 
@@ -107,6 +111,11 @@ Engine::Engine(GameLaunchInfo launchinfo) : LaunchInfo(launchinfo)
 
 Engine::~Engine()
 {
+	if (!gameengine) // The package-only probe has no game state or log destination.
+	{
+		engine = nullptr;
+		return;
+	}
 	if (audiodev)
 		audiodev->ShutdownDevice();
 
@@ -154,11 +163,22 @@ void Engine::Run()
 	auto rotprop = GC::Alloc<UStructProperty>(NameString(), nullptr, ObjectFlags::NoFlags);
 
 	bool firstCall = true;
+	int remainingFrames = commandline->GetArgInt("", "--maxframes", 0);
+	int forwardProbeFrames = commandline->GetArgInt("", "--probe-forward-frames", 0);
+	vec3 forwardProbeStart(0.0f);
+	int fireProbeFrame=commandline->GetArgInt("", "--probe-fire-frame", 0);
+	int probeFrame=0;
+	int profileFrames=commandline->GetArgInt("", "--profile-frames", 0);
+	std::vector<double> profileTimes;
+	double profileTick=0,profileRender=0;
+	std::string targetClass=commandline->GetArg("", "--probe-target", "");
+	UActor* combatProbeTarget=nullptr;
 
 	float currentZoneTimeDilation = 1.0f; // Unreal 227 allows zones to specify their own time dilations
 
 	while (!quit)
 	{
+		auto profileStart=std::chrono::steady_clock::now();
 		// Main game loop should consist of these 4 steps:
 		// Tick everything
 		// Render the scene
@@ -236,7 +256,91 @@ void Engine::Run()
 		UpdateAudio();
 
 		viewport->SetViewportRect(0, 0, engine->window->GetPixelWidth(), engine->window->GetPixelHeight());
+		auto profileDrawStart=std::chrono::steady_clock::now();
 		render->DrawGame(levelElapsed);
+		auto profileDrawEnd=std::chrono::steady_clock::now();
+		++probeFrame;
+        if(profileFrames>0 && probeFrame>60 && (int)profileTimes.size()<profileFrames) {
+            auto ms=[](auto begin,auto end){return std::chrono::duration<double,std::milli>(end-begin).count();};
+            double tick=ms(profileStart,profileDrawStart),draw=ms(profileDrawStart,profileDrawEnd);
+            profileTick+=tick; profileRender+=draw; profileTimes.push_back(tick+draw);
+            if((int)profileTimes.size()==profileFrames) {
+                std::sort(profileTimes.begin(),profileTimes.end());
+                double mean=(profileTick+profileRender)/profileFrames;
+                LogMessage("RUNE_PROFILE frames="+std::to_string(profileFrames)+" fps="+std::to_string(1000.0/mean)+" mean_ms="+std::to_string(mean)+" p50_ms="+std::to_string(profileTimes[profileFrames/2])+" p95_ms="+std::to_string(profileTimes[(profileFrames-1)*95/100])+" tick_ms="+std::to_string(profileTick/profileFrames)+" render_ms="+std::to_string(profileRender/profileFrames));
+            }
+        }
+		if (probeFrame==30 && !targetClass.empty() && LaunchInfo.IsRune() && viewport->Actor())
+		{
+			auto* player=viewport->Actor();
+			vec3 forward=(Coords::Rotation(player->Rotation()).ToMatrix()*vec4(1,0,0,0)).xyz();
+			combatProbeTarget=player->Spawn(packages->GetPackage("RuneI")->GetClass(targetClass),{}, {},player->Location()+forward*65.0f+vec3(0,0,10),Rotator(0,0,0));
+			if(!combatProbeTarget) Exception::Throw("Could not spawn combat probe target");
+			combatProbeTarget->SetPhysics(PHYS_None);
+			combatProbeTarget->SetCollision(true,false,false);
+			combatProbeTarget->SetBool("bSweepable",true);
+			combatProbeTarget->SetBool("bDestroyable",true);
+			LogMessage("RUNE_COMBAT_TARGET_SPAWN class="+targetClass);
+		}
+		if (fireProbeFrame>0 && viewport->Actor())
+		{
+			auto logProxy=[&]()
+			{
+				auto* proxy=UObject::TryCast<UActor>(viewport->Actor()->GetUObject("AnimProxy"));
+				LogMessage("RUNE_FIRE_PROXY state="+(proxy?proxy->GetStateName().ToString():"None")+" animation="+(proxy?proxy->AnimSequence().ToString():"None")+" rate="+std::to_string(proxy?proxy->AnimRate():0)+" frame="+std::to_string(proxy?proxy->AnimFrame():0));
+			};
+			if (probeFrame==fireProbeFrame)
+			{
+				auto* weapon=viewport->Actor()->GetUObject("Weapon");
+				LogMessage("RUNE_FIRE_BEGIN weapon="+(weapon?weapon->Class->Name.ToString():"None")+" state="+viewport->Actor()->GetStateName().ToString());
+				if(combatProbeTarget) LogMessage("RUNE_COMBAT_TARGET_BEFORE_FIRE destroyed="+std::to_string((bool)combatProbeTarget->bDeleteMe()));
+				OnWindowKeyDown(EInputKey::IK_LeftMouse);
+				logProxy();
+			}
+			if (probeFrame==fireProbeFrame+20) logProxy();
+			if (probeFrame==fireProbeFrame+60)
+			{
+				OnWindowKeyUp(EInputKey::IK_LeftMouse);
+				auto* weapon=viewport->Actor()->GetUObject("Weapon");
+				LogMessage("RUNE_FIRE_END weapon="+(weapon?weapon->Class->Name.ToString():"None")+" state="+(weapon?weapon->GetStateName().ToString():"None"));
+				if(combatProbeTarget) LogMessage("RUNE_COMBAT_TARGET_RESULT destroyed="+std::to_string((bool)combatProbeTarget->bDeleteMe()));
+			}
+		}
+		if (firstCall)
+		{
+			if (commandline->HasArg("", "--close-menu")) CallEvent(console,"CloseUWindow");
+			if (forwardProbeFrames>0 && viewport->Actor())
+			{
+				forwardProbeStart=viewport->Actor()->Location();
+				OnWindowKeyDown(EInputKey::IK_W);
+				LogMessage("RUNE_INPUT_BEGIN binding="+keybindings["W"]+" state="+viewport->Actor()->GetStateName().ToString()+" activeAxes="+std::to_string(activeInputAxes.size()));
+			}
+			firstCall=false;
+		}
+		else if (forwardProbeFrames>0 && --forwardProbeFrames==0 && viewport->Actor())
+		{
+			OnWindowKeyUp(EInputKey::IK_W);
+			vec3 end=viewport->Actor()->Location();
+			LogMessage("RUNE_INPUT_END state="+viewport->Actor()->GetStateName().ToString()+" paused="+std::to_string(m_GamePaused));
+			LogMessage("RUNE_INPUT_MOVEMENT start="+std::to_string(forwardProbeStart.x)+","+std::to_string(forwardProbeStart.y)+","+std::to_string(forwardProbeStart.z)+" end="+std::to_string(end.x)+","+std::to_string(end.y)+","+std::to_string(end.z)+" distance="+std::to_string(length(end-forwardProbeStart)));
+		}
+		if (remainingFrames > 0 && --remainingFrames == 0)
+		{
+			std::string capture = commandline->GetArg("", "--capture-frame", "");
+			if (!capture.empty())
+			{
+				int w=window->GetPixelWidth(), h=window->GetPixelHeight();
+				Array<TextureColor> pixels; pixels.resize((size_t)w*h);
+				window->GetRenderDevice()->ReadPixels(pixels.data());
+				std::ofstream image(capture,std::ios::binary);
+				if (!image) Exception::Throw("Cannot create frame capture");
+				image << "P6\n" << w << ' ' << h << "\n255\n";
+				for (const auto& p:pixels) { image.put((char)p.R); image.put((char)p.G); image.put((char)p.B); }
+			}
+			LogMessage("BOUNDED_RUN_COMPLETE");
+			if(combatProbeTarget) LogMessage("RUNE_COMBAT_TARGET_FINAL destroyed="+std::to_string((bool)combatProbeTarget->bDeleteMe()));
+			quit=true;
+		}
 
 		// Save the game if there is a request for it
 		if (SaveGameInfo.SaveGameSlot != DONT_SAVE_GAME)
@@ -738,6 +842,7 @@ void Engine::LoadMap(const UnrealURL& url, const std::map<std::string, std::stri
 		gameInfoClass = packages->FindClass("Botpack.DeathMatchPlus");
 	if (!gameInfoClass)
 		Exception::Throw("Could not find any gameinfo class!");
+	LogMessage("Loaded level " + url.Map + " with game class " + gameInfoClass->Name.ToString());
 
 	// Spawn GameInfo actor
 	GameInfo = UObject::Cast<UGameInfo>(LevelPackage->NewObject("gameinfo", gameInfoClass, ObjectFlags::NoFlags));
@@ -982,6 +1087,7 @@ void Engine::LoginPlayer()
 		}).ToObject());
 	if (!pawn || !error.empty())
 		Exception::Throw("GameInfo login failed: " + error);
+	LogMessage("Logged in pawn " + pawn->Class->Name.ToString());
 	bool actorActuallySpawned = Level->Actors.size() != numActors;
 
 	pawn->LoadProperties();

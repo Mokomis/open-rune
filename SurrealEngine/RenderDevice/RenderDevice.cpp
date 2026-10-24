@@ -2,6 +2,7 @@
 #include "Precomp.h"
 #include "RenderDevice.h"
 #include "LauncherSettings.h"
+#include "Utils/CommandLine.h"
 #include "Vulkan/VulkanRenderDevice.h"
 #include "OpenGL/GLRenderDevice.h"
 #ifdef WIN32
@@ -25,6 +26,10 @@ RenderDevice::RenderDevice()
 	LightMode = (int)settings.RenderDevice.Light;
 	GammaCorrectScreenshots = settings.RenderDevice.GammaCorrectScreenshots;
 	UseDebugLayer = settings.RenderDevice.UseDebugLayer;
+	int msaa=commandline->GetArgInt("", "--render-msaa", -1);
+	if(msaa>=0 && msaa<=2) AntialiasMode=msaa;
+	int vsync=commandline->GetArgInt("", "--render-vsync", -1);
+	if(vsync>=0 && vsync<=1) UseVSync=vsync!=0;
 }
 
 std::unique_ptr<RenderDevice> RenderDevice::Create(Widget* viewport, RenderAPI renderAPI)

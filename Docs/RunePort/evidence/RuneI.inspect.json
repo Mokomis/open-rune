@@ -1,0 +1,126 @@
+{
+  "evidence_id": "ev_2cbf15777ce510b12ce6adb7f614ce4fb49e8db983e5d3cef417f904e035cc2d",
+  "subject": {
+    "name": "RuneI.dll",
+    "digest": {
+      "sha256": "d8799cf0c5e44951f3aa36a743ae31d2f6d2de525958c445015a44e79a358ccd"
+    },
+    "format": "pe",
+    "architecture": "x86",
+    "local_path": "/Users/rwillmore/Documents/Codex/2026-10-23/rune/work/rune-classic/System/RuneI.dll"
+  },
+  "provider": {
+    "id": "rea-workflow",
+    "name": "REA composed investigation workflow",
+    "version": "1"
+  },
+  "analysis_profile": {
+    "provider": {
+      "id": "rea-workflow",
+      "name": "REA composed investigation workflow",
+      "version": "1"
+    },
+    "parameters": {
+      "upstream_analysis_profile": {
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.4"
+        },
+        "parameters": {
+          "target_kind": "executable",
+          "target_format": "pe",
+          "architecture": "x86",
+          "available_architectures": [
+            "x86"
+          ],
+          "import_mode": "ephemeral-source-immutable",
+          "annotation_policy": "atomic-function-entry-metadata-v1",
+          "load_image_observations": "source-mappings-entry-context-v2",
+          "function_body_evidence": "complete-inclusive-ranges-v1",
+          "function_references": "complete-body-and-entry-reference-manager-v2",
+          "location_resolution": "explicit-address-exact-entry-symbol-first-v3",
+          "instruction_flow_evidence": "decoded-return-pcode-v1",
+          "process_launch": "inspected-jvm-launch-support-v1",
+          "jump_table_evidence": "typed-case-default-blocks-v1",
+          "decompiler_jump_loads": true,
+          "loader": "auto-from-header",
+          "language_id": "auto-from-header",
+          "compiler_spec_id": "auto-default",
+          "analyzer_preset": "ghidra-default"
+        },
+        "digest": "4513115bab7888881fb0de2520dcb07ca78c153f12a628d194cdb67f70d67075"
+      },
+      "workflow_revision": 2
+    },
+    "digest": "e4129f251bf639500afebfb6bbcdecd1d7153dc4357bffe5eb4e277c7771450f"
+  },
+  "predicate_type": "rea.analysis",
+  "operation": "binary_overview",
+  "parameters": {},
+  "raw_result": null,
+  "normalized_result": {
+    "document": "target-d8799cf0c5e4.dll",
+    "segments": [
+      {
+        "name": "Headers",
+        "start": "0x10000000",
+        "end": "0x10000400",
+        "length": 1024
+      },
+      {
+        "name": ".text",
+        "start": "0x10001000",
+        "end": "0x1002c800",
+        "length": 178176
+      },
+      {
+        "name": ".rdata",
+        "start": "0x1002d000",
+        "end": "0x10033e00",
+        "length": 28160
+      },
+      {
+        "name": ".data",
+        "start": "0x10034000",
+        "end": "0x100386ac",
+        "length": 18092
+      },
+      {
+        "name": ".idata",
+        "start": "0x10039000",
+        "end": "0x1003aa00",
+        "length": 6656
+      },
+      {
+        "name": ".rsrc",
+        "start": "0x1003b000",
+        "end": "0x1003be00",
+        "length": 3584
+      },
+      {
+        "name": ".reloc",
+        "start": "0x1003c000",
+        "end": "0x1003de00",
+        "length": 7680
+      },
+      {
+        "name": "tdb",
+        "start": "0xffdff000",
+        "end": "0xffe00000",
+        "length": 4096
+      }
+    ],
+    "segment_count": 8,
+    "procedure_count": 1013,
+    "string_count": 525
+  },
+  "confidence": "derived",
+  "authority": "shipped-artifact",
+  "environment": null,
+  "limitations": [
+    "Derived by an REA composed workflow."
+  ],
+  "locations": [],
+  "evidence_links": []
+}

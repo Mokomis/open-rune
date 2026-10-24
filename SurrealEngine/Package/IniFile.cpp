@@ -21,6 +21,31 @@ static uint32_t HashIniString(const std::string& str)
 IniFile::IniFile(const std::string& filename)
 {
 	std::string text = File::read_all_text(filename);
+	// Rune Classic can save User.ini as UTF-16. Decode before recognizing
+	// section names and keys; parsing raw bytes silently loses every binding.
+	if (text.size()>=2 && (((uint8_t)text[0]==0xff && (uint8_t)text[1]==0xfe) || ((uint8_t)text[0]==0xfe && (uint8_t)text[1]==0xff)))
+	{
+		bool little=(uint8_t)text[0]==0xff;
+		if (text.size()%2) Exception::Throw("Truncated UTF-16 INI: "+filename);
+		auto unit=[&](size_t p) -> uint32_t { uint8_t a=text[p],b=text[p+1]; return little ? a|(b<<8) : (a<<8)|b; };
+		std::string decoded;
+		for (size_t p=2;p<text.size();p+=2)
+		{
+			uint32_t cp=unit(p);
+			if (cp>=0xd800 && cp<=0xdbff)
+			{
+				if (p+3>=text.size() || unit(p+2)<0xdc00 || unit(p+2)>0xdfff) Exception::Throw("Invalid UTF-16 INI: "+filename);
+				cp=0x10000+((cp-0xd800)<<10)+(unit(p+2)-0xdc00); p+=2;
+			}
+			else if (cp>=0xdc00 && cp<=0xdfff) Exception::Throw("Invalid UTF-16 INI: "+filename);
+			if(cp<0x80)decoded.push_back((char)cp);
+			else if(cp<0x800){decoded.push_back((char)(0xc0|(cp>>6)));decoded.push_back((char)(0x80|(cp&63)));}
+			else if(cp<0x10000){decoded.push_back((char)(0xe0|(cp>>12)));decoded.push_back((char)(0x80|((cp>>6)&63)));decoded.push_back((char)(0x80|(cp&63)));}
+			else{decoded.push_back((char)(0xf0|(cp>>18)));decoded.push_back((char)(0x80|((cp>>12)&63)));decoded.push_back((char)(0x80|((cp>>6)&63)));decoded.push_back((char)(0x80|(cp&63)));}
+		}
+		text=std::move(decoded);
+	}
+	else if (text.compare(0,3,"\xef\xbb\xbf")==0) text.erase(0,3);
 	size_t pos = 0;
 	std::string line;
 	std::string sectionName;

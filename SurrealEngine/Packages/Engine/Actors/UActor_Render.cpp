@@ -5,6 +5,8 @@
 #include "Packages/Engine/Resources/Level/ULevel.h"
 #include "Packages/Engine/Resources/Level/UModel.h"
 #include "Packages/Engine/Resources/Mesh/USkeletalMesh.h"
+#include "Packages/Engine/Resources/Mesh/USkelModel.h"
+#include "Engine.h"
 #include "Packages/Engine/Resources/Textures/UTexture.h"
 
 void UActor::UpdateBspInfo()
@@ -12,11 +14,10 @@ void UActor::UpdateBspInfo()
 	// Figure out where the actor is visually located in the world
 	BBox bbox;
 	EDrawType dt = (EDrawType)DrawType();
-	if (dt == DT_Mesh && Mesh())
+	if ((dt == DT_Mesh || (engine->LaunchInfo.IsRune() && (int)dt == 6)) && GetRuneDisplayMesh(this))
 	{
-		UMesh* mesh = Mesh();
-		Coords rotation = Coords::Rotation(Rotation());
-		mat4 objectToWorld = mat4::translate(Location() + PrePivot()) * Coords::Rotation(Rotation()).ToMatrix() * mat4::scale(DrawScale());
+		UMesh* mesh = GetRuneDisplayMesh(this);
+		mat4 objectToWorld = GetRuneActorToWorld(this);
 		mat4 meshToWorld = objectToWorld * mesh->meshToObject;
 		bbox = mesh->BoundingBox.transform(meshToWorld);
 	}

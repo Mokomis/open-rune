@@ -1,0 +1,2 @@
+class UBrowserNewFavoriteWindow expands UBrowserEditFavoriteWindow;
+

@@ -1,0 +1,44 @@
+//=============================================================================
+// FireObject.
+//=============================================================================
+class FireObject expands DecorationRune
+	abstract;
+
+var() bool bLit;
+var() class<ParticleSystem> FireClass;
+var() name FireJoint;
+
+var ParticleSystem Fire;
+
+//===================================================================
+//
+// PostBeginPlay
+//
+//===================================================================
+
+function PostBeginPlay()
+{
+	Super.PostBeginPlay();
+
+	if(bLit)
+		SpawnFire();
+}
+
+//===================================================================
+//
+// SpawnFire
+//
+//===================================================================
+
+function SpawnFire()
+{
+	local int jointIndex;
+
+	if(FireClass == None || FireJoint == '')
+		return;
+
+	jointIndex = JointNamed(FireJoint);
+	Fire = Spawn(FireClass, self,, Location);
+	AttachActorToJoint(Fire, jointIndex);
+}
+

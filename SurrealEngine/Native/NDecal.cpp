@@ -7,7 +7,7 @@
 
 void NDecal::RegisterFunctions()
 {
-	if (engine->LaunchInfo.IsDeusEx())
+	if (engine->LaunchInfo.IsDeusEx() || engine->LaunchInfo.IsRune())
 		RegisterVMNativeFunc_3("Decal", "AttachDecal", &NDecal::AttachDecal_Deus, 0);
 	else
 		RegisterVMNativeFunc_3("Decal", "AttachDecal", &NDecal::AttachDecal, 0);

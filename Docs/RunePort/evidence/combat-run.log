@@ -1,0 +1,12 @@
+Rune.exe exports: 0 dependencies: steam_api.dll, KERNEL32.dll, USER32.dll, MSVCR90.dll
+Core.dll exports: 1986 dependencies: steam_api.dll, KERNEL32.dll, USER32.dll, ADVAPI32.dll, SHELL32.dll, ole32.dll, MSVCR90.dll
+Engine.dll exports: 2635 dependencies: Core.dll, steam_api.dll, Window.dll, KERNEL32.dll, USER32.dll, GDI32.dll, ADVAPI32.dll, SHELL32.dll, Theora.dll, MSVCR90.dll, MSVCP90.dll
+RuneI.dll exports: 78 dependencies: Core.dll, Engine.dll, KERNEL32.dll
+Render.dll exports: 134 dependencies: Core.dll, Engine.dll, MSVCR90.dll, KERNEL32.dll
+Core.u version: 69 licensee: 0 {'Struct': 9, 'Class': 6, 'StrProperty': 56, 'IntProperty': 101, 'FloatProperty': 107, 'ClassProperty': 4, 'BoolProperty': 57, 'ObjectProperty': 7, 'NameProperty': 14, 'Enum': 2, 'ByteProperty': 26, 'StructProperty': 105, 'Function': 162, 'Const': 8, 'TextBuffer': 6}
+Engine.u version: 69 licensee: 0 {'Class': 107, 'ObjectProperty': 1298, 'StructProperty': 676, 'FloatProperty': 853, 'ByteProperty': 279, 'BoolProperty': 837, 'IntProperty': 813, 'NameProperty': 264, 'StrProperty': 415, 'Function': 1824, 'Enum': 43, 'ClassProperty': 102, 'Palette': 22, 'State': 127, 'Struct': 7, 'Texture': 73, 'Font': 9, 'Const': 78, 'ArrayProperty': 4, 'TextBuffer': 107}
+RuneI.u version: 69 licensee: 0 {'Class': 736, 'ObjectProperty': 1542, 'ByteProperty': 201, 'StructProperty': 1072, 'NameProperty': 292, 'Function': 2908, 'StrProperty': 133, 'IntProperty': 1267, 'BoolProperty': 474, 'FloatProperty': 1072, 'ClassProperty': 111, 'State': 224, 'Enum': 12, 'Palette': 36, 'Struct': 2, 'Texture': 46, 'TextBuffer': 725, 'Const': 19, 'Sound': 1}
+SkelGetFrame 0x10303e0e ev_ce14047faee03fc07128fd7d56e156550e47d18f602dc135bb1469e53b3875dd pseudocode chars 10014
+FrameSweep_body 0x103d9d20 ev_7e25dfba9939fa77598b9402efec9a587ec4320a117d027356adb76238d61977 pseudocode chars 3428
+execSweepActors 0x1030360c ev_b2d2483ff2347c2aea99eae93cb0cd789ebab5cef654b2276132f4e136a8d153 pseudocode chars 8000
+TickSkeleton 0x10303558 ev_a3301960eb2abb58e187f0f0625e73e5c4a774b193fdcc159027d29f999f52d3 pseudocode chars 4331

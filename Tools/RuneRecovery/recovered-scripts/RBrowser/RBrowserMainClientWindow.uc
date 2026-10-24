@@ -1,0 +1,2 @@
+class RBrowserMainClientWindow expands UBrowserMainClientWindow;
+

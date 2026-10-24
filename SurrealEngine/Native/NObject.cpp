@@ -676,10 +676,20 @@ void NObject::DynamicLoadObject(const std::string& ObjectName, UObject* ObjectCl
 		{
 			std::string packageName = ObjectName.substr(0, dotpos);
 			std::string objectName = ObjectName.substr(dotpos + 1);
+			std::string groupName;
+			auto groupEnd = objectName.rfind('.');
+			if (groupEnd != std::string::npos)
+			{
+				groupName = objectName.substr(0, groupEnd);
+				objectName = objectName.substr(groupEnd + 1);
+			}
 
 			try
 			{
-				ReturnValue = engine->packages->GetPackage(packageName)->GetUObject(ObjectClass->Name, objectName);
+				if (groupName.empty())
+					ReturnValue = engine->packages->GetPackage(packageName)->GetUObject(ObjectClass->Name, objectName);
+				else
+					ReturnValue = engine->packages->GetPackage(packageName)->GetUObject(ObjectClass->Name, objectName, groupName);
 			}
 			catch (...)
 			{

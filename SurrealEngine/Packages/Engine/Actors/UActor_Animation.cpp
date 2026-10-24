@@ -5,11 +5,12 @@
 #include "VM/ScriptCall.h"
 #include "VM/Frame.h"
 #include "Packages/Engine/Resources/Mesh/USkeletalMesh.h"
+#include "Packages/Engine/Resources/Mesh/USkelModel.h"
 #include "Engine.h"
 
 bool UActor::HasAnim(const NameString& sequence)
 {
-	return Mesh() && Mesh()->GetSequence(sequence);
+	return GetRuneDisplayMesh(this) && GetRuneDisplayMesh(this)->GetSequence(sequence);
 }
 
 bool UActor::IsAnimating()
@@ -43,9 +44,9 @@ void UActor::FinishAnim_HP(std::optional<NameString> RootBone)
 
 NameString UActor::GetAnimGroup(const NameString& sequence)
 {
-	if (Mesh())
+	if (GetRuneDisplayMesh(this))
 	{
-		MeshAnimSeq* seq = Mesh()->GetSequence(sequence);
+		MeshAnimSeq* seq = GetRuneDisplayMesh(this)->GetSequence(sequence);
 		if (seq)
 			return seq->Group;
 	}
@@ -70,9 +71,9 @@ NameString UActor::GetAnimGroup(const NameString& sequence)
 
 void UActor::PlayAnim(const NameString& sequence, float rate, float tweenTime)
 {
-	if (Mesh())
+	if (GetRuneDisplayMesh(this))
 	{
-		MeshAnimSeq* seq = Mesh()->GetSequence(sequence);
+		MeshAnimSeq* seq = GetRuneDisplayMesh(this)->GetSequence(sequence);
 		if (seq)
 		{
 			SetTweenFromAnimFrame();
@@ -115,13 +116,13 @@ void UActor::PlayBlendAnim(const NameString& sequenceName, float rate, float twe
 		LogMessage("Invalid channel for PlayBlendAnim!");
 		return;
 	}
-	if (!Mesh())
+	if (!GetRuneDisplayMesh(this))
 	{
 		LogMessage("No mesh for PlayBlendAnim");
 		return;
 	}
 
-	MeshAnimSeq* sequence = Mesh()->GetSequence(sequenceName);
+	MeshAnimSeq* sequence = GetRuneDisplayMesh(this)->GetSequence(sequenceName);
 	if (!sequence)
 	{
 		LogMessage("Sequence not found for PlayBlendAnim");
@@ -209,13 +210,13 @@ void UActor::TweenBlendAnim(const NameString& sequenceName, float time, int blen
 		LogMessage("Invalid channel for TweenBlendAnim!");
 		return;
 	}
-	if (!Mesh())
+	if (!GetRuneDisplayMesh(this))
 	{
 		LogMessage("No mesh for TweenBlendAnim");
 		return;
 	}
 
-	MeshAnimSeq* sequence = Mesh()->GetSequence(sequenceName);
+	MeshAnimSeq* sequence = GetRuneDisplayMesh(this)->GetSequence(sequenceName);
 	if (!sequence || sequence->Name != sequenceName)
 	{
 		LogMessage("TweenBlendAnim: Sequence '" + sequenceName.ToString() + "' not found in mesh for slot " + std::to_string(blendSlot));
@@ -245,9 +246,9 @@ void UActor::TweenBlendAnim(const NameString& sequenceName, float time, int blen
 
 void UActor::LoopAnim(const NameString& sequence, float rate, float tweenTime, float minRate)
 {
-	if (Mesh())
+	if (GetRuneDisplayMesh(this))
 	{
-		MeshAnimSeq* seq = Mesh()->GetSequence(sequence);
+		MeshAnimSeq* seq = GetRuneDisplayMesh(this)->GetSequence(sequence);
 		if (seq)
 		{
 			if (AnimSequence() == sequence && IsAnimating() && bAnimLoop())
@@ -296,9 +297,9 @@ void UActor::LoopAnim(const NameString& sequence, float rate, float tweenTime, f
 
 void UActor::TweenAnim(const NameString& sequence, float tweenTime)
 {
-	if (Mesh())
+	if (GetRuneDisplayMesh(this))
 	{
-		MeshAnimSeq* seq = Mesh()->GetSequence(sequence);
+		MeshAnimSeq* seq = GetRuneDisplayMesh(this)->GetSequence(sequence);
 		if (seq)
 		{
 			SetTweenFromAnimFrame();
@@ -329,6 +330,17 @@ void UActor::LoopAnim_HP(const NameString& Sequence, std::optional<float> Rate, 
 
 void UActor::TickAnimation(float elapsed)
 {
+	auto notifyRuneFrames=[&](float from,float to)
+	{
+		if (!engine->LaunchInfo.IsRune() || !GetBool("bFrameNotifies")) return;
+		auto* mesh=GetRuneDisplayMesh(this);
+		auto* sequence=mesh?mesh->GetSequence(AnimSequence()):nullptr;
+		if (!sequence) return;
+		int first=(int)(std::max(0.0f,from)*sequence->NumFrames)+1;
+		int last=std::min(sequence->NumFrames-1,(int)(std::max(0.0f,to)*sequence->NumFrames));
+		for (int frame=first;frame<=last;frame++)
+			CallEvent(this,"FrameNotify",{ExpressionValue::IntValue(frame)});
+	};
 	if (StateFrame && StateFrame->GetLatentState() == LatentRunState::FinishAnim)
 	{
 		if (!IsAnimating() || AnimFrame() >= AnimLast())
@@ -350,9 +362,9 @@ void UActor::TickAnimation(float elapsed)
 			float toAnimTime = fromAnimTime + animRate * elapsed;
 
 			// Stop at the next notify event, if any
-			if (Mesh() && bAnimNotify())
+			if (GetRuneDisplayMesh(this) && bAnimNotify())
 			{
-				MeshAnimSeq* seq = Mesh()->GetSequence(AnimSequence());
+				MeshAnimSeq* seq = GetRuneDisplayMesh(this)->GetSequence(AnimSequence());
 				if (seq)
 				{
 					bool foundEvent = false;
@@ -365,6 +377,7 @@ void UActor::TickAnimation(float elapsed)
 								toAnimTime = n.Time;
 								elapsed -= (toAnimTime - fromAnimTime) / animRate;
 								AnimFrame() = toAnimTime;
+								notifyRuneFrames(fromAnimTime,toAnimTime);
 								foundEvent = true;
 								CallEvent(this, n.Function);
 								break;
@@ -382,6 +395,7 @@ void UActor::TickAnimation(float elapsed)
 				toAnimTime = AnimLast();
 				elapsed -= (toAnimTime - fromAnimTime) / animRate;
 				AnimFrame() = toAnimTime;
+				notifyRuneFrames(fromAnimTime,toAnimTime);
 
 				if (StateFrame && StateFrame->GetLatentState() == LatentRunState::FinishAnim)
 					StateFrame->SetLatentState(LatentRunState::Continue);
@@ -409,6 +423,7 @@ void UActor::TickAnimation(float elapsed)
 			}
 
 			AnimFrame() = toAnimTime;
+			notifyRuneFrames(fromAnimTime,toAnimTime);
 
 			if (toAnimTime == animEndTime)
 			{
@@ -532,9 +547,9 @@ void UActor::TickBlendAnimation(float elapsed)
 
 void UActor::SetTweenFromAnimFrame()
 {
-	if (Mesh())
+	if (GetRuneDisplayMesh(this))
 	{
-		MeshAnimSeq* seq = Mesh()->GetSequence(AnimSequence());
+		MeshAnimSeq* seq = GetRuneDisplayMesh(this)->GetSequence(AnimSequence());
 		if (seq)
 		{
 			float animFrame = std::max(AnimFrame(), 0.0f) * seq->NumFrames;
@@ -542,8 +557,8 @@ void UActor::SetTweenFromAnimFrame()
 			int frame1 = frame0 + 1;
 			frame0 = frame0 % seq->NumFrames;
 			frame1 = frame1 % seq->NumFrames;
-			TweenFromAnimFrame.V0 = (seq->StartFrame + frame0) * Mesh()->FrameVerts;
-			TweenFromAnimFrame.V1 = (seq->StartFrame + frame1) * Mesh()->FrameVerts;
+			TweenFromAnimFrame.V0 = (seq->StartFrame + frame0) * GetRuneDisplayMesh(this)->FrameVerts;
+			TweenFromAnimFrame.V1 = (seq->StartFrame + frame1) * GetRuneDisplayMesh(this)->FrameVerts;
 			TweenFromAnimFrame.T = animFrame - (float)frame0;
 		}
 		else // For safety. Should never happen.
@@ -560,7 +575,7 @@ void UActor::SetTweenFromBlendAnimFrame(int slot)
 	if (slot < 0 || slot > 3)
 		return;
 
-	if (!Mesh())
+	if (!GetRuneDisplayMesh(this))
 		return;
 
 	if (BlendAnimSequence()[slot].IsNone())
@@ -571,7 +586,7 @@ void UActor::SetTweenFromBlendAnimFrame(int slot)
 		return;
 	}
 
-	MeshAnimSeq* seq = Mesh()->GetSequence(BlendAnimSequence()[slot]);
+	MeshAnimSeq* seq = GetRuneDisplayMesh(this)->GetSequence(BlendAnimSequence()[slot]);
 	if (seq)
 	{
 		float frame = std::max(BlendAnimFrame()[slot], 0.0f) * seq->NumFrames;
@@ -579,8 +594,8 @@ void UActor::SetTweenFromBlendAnimFrame(int slot)
 		int frame1 = frame0 + 1;
 		frame0 = frame0 % seq->NumFrames;
 		frame1 = frame1 % seq->NumFrames;
-		TweenFromBlendAnimFrame[slot].V0 = (seq->StartFrame + frame0) * Mesh()->FrameVerts;
-		TweenFromBlendAnimFrame[slot].V1 = (seq->StartFrame + frame1) * Mesh()->FrameVerts;
+		TweenFromBlendAnimFrame[slot].V0 = (seq->StartFrame + frame0) * GetRuneDisplayMesh(this)->FrameVerts;
+		TweenFromBlendAnimFrame[slot].V1 = (seq->StartFrame + frame1) * GetRuneDisplayMesh(this)->FrameVerts;
 		TweenFromBlendAnimFrame[slot].T = frame - (float)frame0;
 	}
 	else

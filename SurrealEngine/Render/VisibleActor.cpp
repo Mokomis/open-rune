@@ -4,6 +4,7 @@
 #include "VisibleFrame.h"
 #include "VisibleBrush.h"
 #include "VisibleMesh.h"
+#include "Packages/Engine/Resources/Mesh/USkelModel.h"
 #include "VisibleSprite.h"
 #include "Packages/Engine/UViewport.h"
 #include "Packages/Engine/Actors/Pawn/UPawn.h"
@@ -57,9 +58,9 @@ void VisibleActor::Process(VisibleFrame* frame, UActor* actor)
 		return;
 
 	EDrawType dt = (EDrawType)actor->DrawType();
-	if (dt == DT_Mesh && actor->Mesh())
+	if ((dt == DT_Mesh || (engine->LaunchInfo.IsRune() && (int)dt == 6)) && GetRuneDisplayMesh(actor))
 	{
-		Type = dt;
+		Type = DT_Mesh;
 		Actor = actor;
 		frame->Actors.push_back(*this);
 	}

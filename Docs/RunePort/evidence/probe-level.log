@@ -1,0 +1,16 @@
+RUNE_MODEL_OK meshes=25 joints=38 sequences=612 frames=15594 vertices=659 triangles=1319
+RUNE_PROBE_FAILED: Could not find package RUNESTONES
+at Exception::CaptureStackFrames(std::__1::basic_ostringstream<char, std::__1::char_traits<char>, std::__1::allocator<char>>&, int) + 88
+at Exception::Throw(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&) + 200
+at PackageManager::GetPackage(NameString const&) + 240
+at Package::GetUObject(int) + 688
+at UModel::Load(ObjectStream*) + 2204
+at UObject::LoadNow() + 88
+at ULevel::Load(ObjectStream*) + 84
+at UObject::LoadNow() + 88
+at PackageManager::DelayLoadNow() + 60
+at Package::GetUObject(int) + 96
+at GameApp::main(Array<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>) + 2108
+at main + 316
+at start + 6992
+

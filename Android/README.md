@@ -1,0 +1,152 @@
+# Android build and device guide
+
+This is the native ARM64 prototype documented in `../CLAUDE.md`. Commands below use an existing SDK/NDK/JDK. They do not install SDKs or download game assets. The original tested host is macOS ARM64; Linux host packaging paths must use its NDK prebuilt directory. Windows host building is not validated.
+
+## Dependencies and provenance
+
+- SurrealEngine base: `a041728695b929fb51b019f8387bb42cc19cbf19`.
+- SDL2: release-2.32.10, exact commit `5d249570393f7a37e037abf22cd6012a4cc56a71`.
+- NDK `27.0.12077973`, ABI `arm64-v8a`, Android API 28.
+- Android platform SDK 35 and build-tools **36.0.0** (packager currently expects those exact directory names).
+- JDK 21, CMake, Python 3, C++20 host compiler.
+- Host desktop configure dependencies: see `../Docs/Building.md`. macOS configure fetches hash-pinned MoltenVK 1.4.2.
+- Python game analysis dependencies are separate, in `../Tools/RuneRecovery/requirements.txt`.
+
+## Build native libraries and diagnostic executable
+
+From the repository root, set paths for the local machine:
+
+```sh
+export RUNE_SDK=/opt/homebrew/share/android-commandlinetools
+export RUNE_NDK="$RUNE_SDK/ndk/27.0.12077973"
+export RUNE_JDK=/opt/homebrew/opt/openjdk@21
+export RUNE_SDL=/absolute/path/to/SDL2
+```
+
+For a new SDL checkout (skip if the pinned local checkout already exists):
+
+```sh
+git clone --branch release-2.32.10 --depth 1 https://github.com/libsdl-org/SDL.git "$RUNE_SDL"
+git -C "$RUNE_SDL" rev-parse HEAD
+# Expected: 5d249570393f7a37e037abf22cd6012a4cc56a71
+```
+
+Cross compilation requires a **host** zipdir utility. The original Mac already has it at `build/zipdir`. On another host:
+
+```sh
+cmake -S . -B build-host -DCMAKE_BUILD_TYPE=RelWithDebInfo
+cmake --build build-host --target zipdir -j6
+export RUNE_HOST_ZIPDIR="$PWD/build-host/zipdir"
+```
+
+Or reuse the original Mac's built utility:
+
+```sh
+export RUNE_HOST_ZIPDIR="$PWD/build/zipdir"
+```
+
+Configure/build (all source dependencies except SDL are already in the repository):
+
+```sh
+cmake -S . -B build-android \
+  -DCMAKE_TOOLCHAIN_FILE="$RUNE_NDK/build/cmake/android.toolchain.cmake" \
+  -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-28 \
+  -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+  -DSURREAL_ANDROID_SDL_SOURCE="$RUNE_SDL" \
+  -DSURREAL_HOST_ZIPDIR="$RUNE_HOST_ZIPDIR"
+cmake --build build-android --target runeclassic SurrealEngine -j6
+```
+
+RelWithDebInfo uses `-O2`; debug symbols do not mean the engine is unoptimized. `runeclassic` produces the Activity's shared native entry library; `SurrealEngine` produces a standalone executable used for rooted headless probes.
+
+## Package the APK
+
+```sh
+python3 Android/build_apk.py \
+  --sdk "$RUNE_SDK" --java-home "$RUNE_JDK" \
+  --sdl-source "$RUNE_SDL" --build-dir "$PWD/build-android" \
+  --strip "$RUNE_NDK/toolchains/llvm/prebuilt/darwin-x86_64/bin/llvm-strip"
+```
+
+On a Linux host, use `linux-x86_64` in the strip path. Output: `build-android/apk/rune-classic-prototype.apk`. The packager compiles the SDL Java Activity, builds DEX/resources, includes the native libraries and engine PK3/licenses, aligns and signs the APK, then verifies its signature. It uses the local `build-android/apk/debug.keystore`, generating one only when absent.
+
+The existing device installation uses the original Mac's local development key. That key is excluded from GitHub. A different key will not update the installed app with `install -r`; preserve data and reuse the local key. Do not uninstall an existing data-bearing prototype without a backup and user agreement.
+
+## Install and provide the user's original assets
+
+```sh
+adb devices -l
+export RUNE_DEVICE=99cc517a
+adb -s "$RUNE_DEVICE" install -r --no-incremental build-android/apk/rune-classic-prototype.apk
+```
+
+The device may need to be unlocked to accept the ColorOS installation prompt. The first wireless/incremental installation waited indefinitely; USB plus `--no-incremental` worked. Do not disable global installation verification settings.
+
+The app needs the user's game folder in its own private `files/game` directory. On the current OPPO this import is **already complete**. `import_game.py` performs the same root-assisted copy for a fresh installation and refuses to replace an existing copy:
+
+```sh
+python3 Android/import_game.py --device "$RUNE_DEVICE" \
+  --source '/data/user/0/com.droiddeck.launcher/files/linuxfs/root/.local/share/Steam/steamapps/common/Rune Classic'
+```
+
+It reads the source and writes only the new prototype's data directory. It does not delete/reconfigure DroidDeck or alter original saves. A future user-facing asset picker is not implemented.
+
+## Launch and inspect
+
+Normal icon launch starts DM-Hildir, no frame limit, 120 Hz request, unchanged 4x MSAA. Controls: arrows move, right-side drag looks, Attack/Jump/Block/Menu buttons. Validation coverage is in CLAUDE.md.
+
+Force-stop **only this prototype** before changing launch extras; otherwise Android may deliver the new Intent to the existing Activity without restarting the engine.
+
+```sh
+adb -s "$RUNE_DEVICE" shell am force-stop org.runeclassic.port
+adb -s "$RUNE_DEVICE" shell am start -n org.runeclassic.port/.MainActivity \
+  --ei frames 120 --es map DM-Hildir.run
+adb -s "$RUNE_DEVICE" shell run-as org.runeclassic.port cat files/native-run.log
+adb -s "$RUNE_DEVICE" exec-out run-as org.runeclassic.port cat files/frame.ppm > frame.ppm
+```
+
+A bounded run intentionally exits after the requested frames. Use `--ei frames 0` for interactive testing. Private paths:
+
+- `files/native-run.log`: stdout/stderr (replaced each launch).
+- `files/frame.ppm`: last bounded framebuffer capture.
+- `files/game`: separate original asset copy and prototype game configuration/saves.
+- `files/config/SurrealEngine`: engine local configuration/log path.
+
+Automated movement test:
+
+```sh
+adb -s "$RUNE_DEVICE" shell am force-stop org.runeclassic.port
+adb -s "$RUNE_DEVICE" shell am start -n org.runeclassic.port/.MainActivity \
+  --ei frames 240 --ei forward 120 --es map VillageRuin.run
+```
+
+Controlled attack test (test fixture, not an enemy):
+
+```sh
+adb -s "$RUNE_DEVICE" shell am force-stop org.runeclassic.port
+adb -s "$RUNE_DEVICE" shell am start -n org.runeclassic.port/.MainActivity \
+  --ei frames 240 --ei fire 60 --es target Stool --ez traceCombat true --es map DM-Hildir.run
+```
+
+Repeat without `--ei fire 60` for the no-attack control. Expected final `destroyed=1` for attack, `destroyed=0` for control. The fixture is only spawned when the `target` extra is supplied.
+
+Frame-time test:
+
+```sh
+adb -s "$RUNE_DEVICE" shell am force-stop org.runeclassic.port
+adb -s "$RUNE_DEVICE" shell am start -n org.runeclassic.port/.MainActivity \
+  --ei frames 600 --ei profile 480 --ei forward 560 --es map DM-Hildir.run
+```
+
+`profile` collects 480 samples after 60 warm-up frames. Log markers: `RUNE_PROFILE`, `RUNE_RENDER_PROFILE`. Diagnostic extras `refresh=0` disables the window/surface refresh request; `msaa=0/1/2` means off/2x/4x; `vsync=0/1` overrides renderer vsync. Default quality remains 4x MSAA. Use one change per comparison and distinguish engine FPS from displayed FPS.
+
+## Desktop regressions
+
+```sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo
+cmake --build build --target SurrealEngine -j6
+build/SurrealEngine.app/Contents/MacOS/SurrealEngine \
+  --rune-probe --probe-map=SailingShip.run /absolute/path/to/RuneClassic
+```
+
+On Linux the executable is `build/SurrealEngine`. The same diagnostic flags (`--direct`, `--close-menu`, `--url`, `--maxframes`, `--capture-frame`, `--probe-forward-frames`, `--probe-fire-frame`, `--probe-target`, `--trace-rune-combat`, `--profile-frames`, `--render-msaa`, `--render-vsync`) can be passed directly to the desktop executable. Headless native Android probes additionally need the native shared libraries and PK3 together under `/data/local/tmp`, appropriate `LD_LIBRARY_PATH`, and root access when reading DroidDeck's private original asset directory; use retained `android-device-probe.log` unless new changes require another run.

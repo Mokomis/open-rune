@@ -1,0 +1,13 @@
+[  7%] Built target sdl_headers_copy
+[  7%] Generating SurrealEngine.pk3
+Zipping /Users/rwillmore/Documents/Codex/2026-10-23/rune/work/SurrealEngine/build-android/SurrealEngine.pk3
+[  8%] Built target SurrealVideo
+[  9%] Built target common
+[  9%] Built target Resources
+[ 27%] Built target SDL2
+[ 33%] Built target surrealgpu
+[ 41%] Built target OpenAL
+[ 47%] Built target surrealwidgets
+[ 62%] Built target openmpt
+[ 98%] Built target SurrealCommon
+[100%] Built target SurrealEngine

@@ -1,0 +1,116 @@
+CMake Warning (deprecated) at /opt/homebrew/share/android-commandlinetools/ndk/27.0.12077973/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /opt/homebrew/share/cmake/Modules/CMakeDetermineSystem.cmake:152 (include)
+  CMakeLists.txt:3 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+
+CMake Warning (deprecated) at /opt/homebrew/share/android-commandlinetools/ndk/27.0.12077973/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /opt/homebrew/share/android-commandlinetools/ndk/27.0.12077973/build/cmake/android.toolchain.cmake:55 (include)
+  /opt/homebrew/share/cmake/Modules/CMakeDetermineSystem.cmake:152 (include)
+  CMakeLists.txt:3 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+
+CMake Warning (deprecated) at /opt/homebrew/share/android-commandlinetools/ndk/27.0.12077973/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  build-android/CMakeFiles/4.4.3/CMakeSystem.cmake:6 (include)
+  CMakeLists.txt:3 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+
+-- The C compiler identification is Clang 18.0.1
+-- The CXX compiler identification is Clang 18.0.1
+-- Detecting C compiler ABI info
+CMake Warning (deprecated) at /opt/homebrew/share/android-commandlinetools/ndk/27.0.12077973/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /Users/rwillmore/Documents/Codex/2026-10-23/rune/work/SurrealEngine/build-android/CMakeFiles/4.4.3/CMakeSystem.cmake:6 (include)
+  /Users/rwillmore/Documents/Codex/2026-10-23/rune/work/SurrealEngine/build-android/CMakeFiles/CMakeScratch/TryCompile-PyVsV3/CMakeLists.txt:4 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+
+CMake Warning (deprecated) at /opt/homebrew/share/android-commandlinetools/ndk/27.0.12077973/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /opt/homebrew/share/android-commandlinetools/ndk/27.0.12077973/build/cmake/android.toolchain.cmake:55 (include)
+  /Users/rwillmore/Documents/Codex/2026-10-23/rune/work/SurrealEngine/build-android/CMakeFiles/4.4.3/CMakeSystem.cmake:6 (include)
+  /Users/rwillmore/Documents/Codex/2026-10-23/rune/work/SurrealEngine/build-android/CMakeFiles/CMakeScratch/TryCompile-PyVsV3/CMakeLists.txt:4 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /opt/homebrew/share/android-commandlinetools/ndk/27.0.12077973/toolchains/llvm/prebuilt/darwin-x86_64/bin/clang - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+CMake Warning (deprecated) at /opt/homebrew/share/android-commandlinetools/ndk/27.0.12077973/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /Users/rwillmore/Documents/Codex/2026-10-23/rune/work/SurrealEngine/build-android/CMakeFiles/4.4.3/CMakeSystem.cmake:6 (include)
+  /Users/rwillmore/Documents/Codex/2026-10-23/rune/work/SurrealEngine/build-android/CMakeFiles/CMakeScratch/TryCompile-MVvfOs/CMakeLists.txt:4 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+
+CMake Warning (deprecated) at /opt/homebrew/share/android-commandlinetools/ndk/27.0.12077973/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /opt/homebrew/share/android-commandlinetools/ndk/27.0.12077973/build/cmake/android.toolchain.cmake:55 (include)
+  /Users/rwillmore/Documents/Codex/2026-10-23/rune/work/SurrealEngine/build-android/CMakeFiles/4.4.3/CMakeSystem.cmake:6 (include)
+  /Users/rwillmore/Documents/Codex/2026-10-23/rune/work/SurrealEngine/build-android/CMakeFiles/CMakeScratch/TryCompile-MVvfOs/CMakeLists.txt:4 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /opt/homebrew/share/android-commandlinetools/ndk/27.0.12077973/toolchains/llvm/prebuilt/darwin-x86_64/bin/clang++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Could NOT find PkgConfig (missing: PKG_CONFIG_EXECUTABLE) 
+CMake Error at /opt/homebrew/share/cmake/Modules/FindPackageHandleStandardArgs.cmake:290 (message):
+  Could NOT find OpenGL (missing: OPENGL_opengl_LIBRARY)
+Call Stack (most recent call first):
+  /opt/homebrew/share/cmake/Modules/FindPackageHandleStandardArgs.cmake:654 (_FPHSA_FAILURE_MESSAGE)
+  /opt/homebrew/share/cmake/Modules/FindOpenGL.cmake:702 (find_package_handle_standard_args)
+  SurrealWidgets/CMakeLists.txt:22 (find_package)
+
+
+-- Configuring incomplete, errors occurred!

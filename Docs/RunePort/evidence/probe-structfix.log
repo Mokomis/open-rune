@@ -1,0 +1,3 @@
+RUNE_VM_STRUCT_OK
+RUNE_MODEL_OK meshes=25 joints=38 sequences=612 frames=15594 vertices=659 triangles=1319
+RUNE_LEVEL_OK map=RagnarVillage.run actors=2023

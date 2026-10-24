@@ -1,0 +1,17 @@
+[  1%] Built target SurrealVideo
+[  2%] Built target common
+[  4%] Built target zipdir
+[  4%] Built target Resources
+[ 12%] Built target surrealgpu
+[ 22%] Built target OpenAL
+[ 29%] Built target surrealwidgets
+[ 50%] Built target openmpt
+[ 50%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Render/VisibleMesh.cpp.o
+[ 50%] Linking CXX static library libSurrealCommon.a
+ranlib: warning: 'libSurrealCommon.a(Precomp.cpp.o)' has no symbols
+ranlib: warning: 'libSurrealCommon.a(VisiblePortal.cpp.o)' has no symbols
+ranlib: warning: 'libSurrealCommon.a(Precomp.cpp.o)' has no symbols
+ranlib: warning: 'libSurrealCommon.a(VisiblePortal.cpp.o)' has no symbols
+[100%] Built target SurrealCommon
+[100%] Linking CXX executable SurrealEngine.app/Contents/MacOS/SurrealEngine
+[100%] Built target SurrealEngine

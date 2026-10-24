@@ -1,0 +1,863 @@
+{
+  "file": "JunModel.u",
+  "sha256": "83a5843bf542fc3b2139c37e8edcce3f5538ac66bdc5d710d095a493ed3bfbd1",
+  "version": 69,
+  "licensee": 0,
+  "names": [
+    "None",
+    "InternalTime",
+    "Color",
+    "bMasked",
+    "MipZero",
+    "UBits",
+    "Palette",
+    "UClamp",
+    "VClamp",
+    "VBits",
+    "VSize",
+    "USize",
+    "BerserkYellSound",
+    "MaxColor",
+    "JunJun_arm",
+    "JunHeadJun_headpain",
+    "HitSoundLow",
+    "JunModel",
+    "HitSoundMed",
+    "Core",
+    "Engine",
+    "HitSoundHigh",
+    "RuneI",
+    "baseframe",
+    "Base",
+    "Skeletal",
+    "JunArmJun_armpain",
+    "System",
+    "JunJun_armpain",
+    "offset",
+    "Die",
+    "User",
+    "ltoe",
+    "attach_hand",
+    "PlayerJun",
+    "attach_shielda",
+    "hairb",
+    "JunArm",
+    "ApplyGoreCap",
+    "haira",
+    "KickSound",
+    "BerserkSoundLoop",
+    "UnderWaterDeathSound",
+    "FallingScreamSound",
+    "EdgeGrabSound",
+    "JumpGruntSound",
+    "WeaponDropSound",
+    "FallingDeathSound",
+    "UnderWaterHitSound",
+    "Head",
+    "base_head",
+    "torso",
+    "Jaw",
+    "pelvis",
+    "base_torso",
+    "lhip",
+    "rhip",
+    "lwrist",
+    "rwrist",
+    "lelbow",
+    "lankle",
+    "lknee",
+    "rclav",
+    "rankle",
+    "rknee",
+    "relbow",
+    "lclav",
+    "BodyPartForPolyGroup",
+    "lshoulda",
+    "rshoulda",
+    "SeveredLimbClass",
+    "rtoe",
+    "neck",
+    "spineb",
+    "rshouldb",
+    "lshouldb",
+    "chest",
+    "attatch_sword",
+    "attach_hammer",
+    "attach_axe",
+    "Die4",
+    "WeaponThrowSound",
+    "rhand",
+    "JunHead",
+    "JunJun_chest",
+    "JunJun_head",
+    "LandGrunt",
+    "Die3",
+    "SkelGroupSkins",
+    "PainSkin",
+    "base_chest",
+    "lhand",
+    "Die2",
+    "SubstituteMesh",
+    "Actor",
+    "ScriptText",
+    "SkelModel",
+    "CreaturesSnd",
+    "Palette174",
+    "gore_bone",
+    "SkelGroupFlags",
+    "ReturnValue",
+    "BodyPart",
+    "valattack05",
+    "RuneFX",
+    "Palette172",
+    "valhit01",
+    "polygroup",
+    "Palette175",
+    "Sound",
+    "LimbWeapon",
+    "RunePlayer",
+    "ragpickup01",
+    "Ragnar",
+    "ragjump03",
+    "valattack01",
+    "ragpickup02",
+    "Val",
+    "valattack04",
+    "valattack02",
+    "valattack03",
+    "valdeath03",
+    "Texture",
+    "Class",
+    "Package",
+    "valdeath02",
+    "TextBuffer",
+    "valhit02",
+    "Object",
+    "valdeath01",
+    "valhit03",
+    "Palette170",
+    "Jun",
+    "Function",
+    "ClassProperty",
+    "Palette171",
+    "JunJun_chestpain",
+    "Palette173",
+    "JunJun_headpain",
+    "ObjectProperty",
+    "IntProperty",
+    "None",
+    "Palette278",
+    "Palette275",
+    "Palette274",
+    "Palette277",
+    "Palette276",
+    "Palette279"
+  ],
+  "imports": [
+    {
+      "class_package": "Core",
+      "type": "Package",
+      "outer": 0,
+      "name": "Engine"
+    },
+    {
+      "class_package": "Core",
+      "type": "Package",
+      "outer": 0,
+      "name": "CreaturesSnd"
+    },
+    {
+      "class_package": "Core",
+      "type": "Package",
+      "outer": -2,
+      "name": "Val"
+    },
+    {
+      "class_package": "Core",
+      "type": "Package",
+      "outer": 0,
+      "name": "Core"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -1,
+      "name": "Actor"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -1,
+      "name": "Texture"
+    },
+    {
+      "class_package": "Core",
+      "type": "Package",
+      "outer": 0,
+      "name": "RuneI"
+    },
+    {
+      "class_package": "Core",
+      "type": "ObjectProperty",
+      "outer": -5,
+      "name": "SkelGroupSkins"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -1,
+      "name": "Palette"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -4,
+      "name": "IntProperty"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -7,
+      "name": "RunePlayer"
+    },
+    {
+      "class_package": "Engine",
+      "type": "Sound",
+      "outer": -3,
+      "name": "valhit03"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -4,
+      "name": "Function"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -4,
+      "name": "Class"
+    },
+    {
+      "class_package": "Core",
+      "type": "Package",
+      "outer": -2,
+      "name": "Ragnar"
+    },
+    {
+      "class_package": "Engine",
+      "type": "Sound",
+      "outer": -3,
+      "name": "valhit01"
+    },
+    {
+      "class_package": "Engine",
+      "type": "Sound",
+      "outer": -3,
+      "name": "valhit02"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -4,
+      "name": "TextBuffer"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -1,
+      "name": "SkelModel"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -4,
+      "name": "Object"
+    },
+    {
+      "class_package": "Engine",
+      "type": "Sound",
+      "outer": -15,
+      "name": "ragpickup01"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -7,
+      "name": "LimbWeapon"
+    },
+    {
+      "class_package": "Core",
+      "type": "IntProperty",
+      "outer": -5,
+      "name": "SkelGroupFlags"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -7,
+      "name": "Head"
+    },
+    {
+      "class_package": "Engine",
+      "type": "Sound",
+      "outer": -3,
+      "name": "valattack02"
+    },
+    {
+      "class_package": "Core",
+      "type": "Package",
+      "outer": 0,
+      "name": "RuneFX"
+    },
+    {
+      "class_package": "Engine",
+      "type": "Sound",
+      "outer": -3,
+      "name": "valattack05"
+    },
+    {
+      "class_package": "Engine",
+      "type": "Sound",
+      "outer": -3,
+      "name": "valdeath01"
+    },
+    {
+      "class_package": "Engine",
+      "type": "Texture",
+      "outer": -26,
+      "name": "gore_bone"
+    },
+    {
+      "class_package": "Engine",
+      "type": "Sound",
+      "outer": -3,
+      "name": "valdeath03"
+    },
+    {
+      "class_package": "Engine",
+      "type": "Sound",
+      "outer": -3,
+      "name": "valattack01"
+    },
+    {
+      "class_package": "Engine",
+      "type": "Sound",
+      "outer": -3,
+      "name": "valdeath02"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -4,
+      "name": "ObjectProperty"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -5,
+      "name": "PainSkin"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -4,
+      "name": "ClassProperty"
+    },
+    {
+      "class_package": "Engine",
+      "type": "Sound",
+      "outer": -3,
+      "name": "valattack03"
+    },
+    {
+      "class_package": "Engine",
+      "type": "Sound",
+      "outer": -3,
+      "name": "valattack04"
+    },
+    {
+      "class_package": "Engine",
+      "type": "Sound",
+      "outer": -15,
+      "name": "ragjump03"
+    },
+    {
+      "class_package": "Engine",
+      "type": "Sound",
+      "outer": -15,
+      "name": "ragpickup02"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -11,
+      "name": "BodyPartForPolyGroup"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -11,
+      "name": "ApplyGoreCap"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -11,
+      "name": "SeveredLimbClass"
+    }
+  ],
+  "exports": [
+    {
+      "class_ref": -6,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "JunJun_armpain",
+      "flags": "0xf0004",
+      "size": 87590,
+      "offset": 2274,
+      "type": "Texture",
+      "base": null
+    },
+    {
+      "class_ref": 0,
+      "base_ref": -22,
+      "outer": 0,
+      "name": "JunArm",
+      "flags": "0xf0004",
+      "size": 90,
+      "offset": 89864,
+      "type": "Class",
+      "base": "LimbWeapon"
+    },
+    {
+      "class_ref": 0,
+      "base_ref": -24,
+      "outer": 0,
+      "name": "JunHead",
+      "flags": "0xf0004",
+      "size": 96,
+      "offset": 89954,
+      "type": "Class",
+      "base": "Head"
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 24,
+      "name": "BodyPart",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 90050,
+      "type": "IntProperty",
+      "base": null
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 26,
+      "name": "BodyPart",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 90064,
+      "type": "IntProperty",
+      "base": null
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 20,
+      "name": "BodyPart",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 90078,
+      "type": "IntProperty",
+      "base": null
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 23,
+      "name": "polygroup",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 90092,
+      "type": "IntProperty",
+      "base": null
+    },
+    {
+      "class_ref": 0,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "None",
+      "flags": "0x0",
+      "size": 0,
+      "offset": -1,
+      "type": "Class",
+      "base": null
+    },
+    {
+      "class_ref": 0,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "None",
+      "flags": "0x0",
+      "size": 0,
+      "offset": -1,
+      "type": "Class",
+      "base": null
+    },
+    {
+      "class_ref": -19,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "Jun",
+      "flags": "0xf0004",
+      "size": 63677,
+      "offset": 90106,
+      "type": "SkelModel",
+      "base": null
+    },
+    {
+      "class_ref": -18,
+      "base_ref": 0,
+      "outer": 16,
+      "name": "ScriptText",
+      "flags": "0x340000",
+      "size": 2898,
+      "offset": 153783,
+      "type": "TextBuffer",
+      "base": null
+    },
+    {
+      "class_ref": 0,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "None",
+      "flags": "0x0",
+      "size": 0,
+      "offset": -1,
+      "type": "Class",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "JunJun_chestpain",
+      "flags": "0xf0004",
+      "size": 87590,
+      "offset": 156681,
+      "type": "Texture",
+      "base": null
+    },
+    {
+      "class_ref": 0,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "None",
+      "flags": "0x0",
+      "size": 0,
+      "offset": -1,
+      "type": "Class",
+      "base": null
+    },
+    {
+      "class_ref": -18,
+      "base_ref": 0,
+      "outer": 3,
+      "name": "ScriptText",
+      "flags": "0x340000",
+      "size": 373,
+      "offset": 244271,
+      "type": "TextBuffer",
+      "base": null
+    },
+    {
+      "class_ref": 0,
+      "base_ref": -11,
+      "outer": 0,
+      "name": "PlayerJun",
+      "flags": "0xf0004",
+      "size": 198,
+      "offset": 244644,
+      "type": "Class",
+      "base": "RunePlayer"
+    },
+    {
+      "class_ref": 0,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "None",
+      "flags": "0x0",
+      "size": 0,
+      "offset": -1,
+      "type": "Class",
+      "base": null
+    },
+    {
+      "class_ref": -18,
+      "base_ref": 0,
+      "outer": 2,
+      "name": "ScriptText",
+      "flags": "0x340000",
+      "size": 374,
+      "offset": 244842,
+      "type": "TextBuffer",
+      "base": null
+    },
+    {
+      "class_ref": 0,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "None",
+      "flags": "0x0",
+      "size": 0,
+      "offset": -1,
+      "type": "Class",
+      "base": null
+    },
+    {
+      "class_ref": -13,
+      "base_ref": -34,
+      "outer": 16,
+      "name": "PainSkin",
+      "flags": "0x70004",
+      "size": 132,
+      "offset": 245216,
+      "type": "Function",
+      "base": "PainSkin"
+    },
+    {
+      "class_ref": -6,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "JunJun_headpain",
+      "flags": "0xf0004",
+      "size": 87583,
+      "offset": 245348,
+      "type": "Texture",
+      "base": null
+    },
+    {
+      "class_ref": -33,
+      "base_ref": 0,
+      "outer": 20,
+      "name": "ReturnValue",
+      "flags": "0x70004",
+      "size": 15,
+      "offset": 332931,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": -13,
+      "base_ref": -40,
+      "outer": 16,
+      "name": "BodyPartForPolyGroup",
+      "flags": "0x70004",
+      "size": 89,
+      "offset": 332946,
+      "type": "Function",
+      "base": "BodyPartForPolyGroup"
+    },
+    {
+      "class_ref": -13,
+      "base_ref": -42,
+      "outer": 16,
+      "name": "SeveredLimbClass",
+      "flags": "0x70004",
+      "size": 64,
+      "offset": 333035,
+      "type": "Function",
+      "base": "SeveredLimbClass"
+    },
+    {
+      "class_ref": -10,
+      "base_ref": 0,
+      "outer": 23,
+      "name": "ReturnValue",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 333099,
+      "type": "IntProperty",
+      "base": null
+    },
+    {
+      "class_ref": -13,
+      "base_ref": -41,
+      "outer": 16,
+      "name": "ApplyGoreCap",
+      "flags": "0x70004",
+      "size": 67,
+      "offset": 333113,
+      "type": "Function",
+      "base": "ApplyGoreCap"
+    },
+    {
+      "class_ref": -19,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "JunArm",
+      "flags": "0xf0004",
+      "size": 9112,
+      "offset": 333180,
+      "type": "SkelModel",
+      "base": null
+    },
+    {
+      "class_ref": -35,
+      "base_ref": 0,
+      "outer": 24,
+      "name": "ReturnValue",
+      "flags": "0x70004",
+      "size": 16,
+      "offset": 342292,
+      "type": "ClassProperty",
+      "base": null
+    },
+    {
+      "class_ref": -19,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "JunHead",
+      "flags": "0xf0004",
+      "size": 13449,
+      "offset": 342308,
+      "type": "SkelModel",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "JunJun_head",
+      "flags": "0xf0004",
+      "size": 87590,
+      "offset": 355757,
+      "type": "Texture",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "JunHeadJun_headpain",
+      "flags": "0xf0004",
+      "size": 87583,
+      "offset": 443347,
+      "type": "Texture",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "JunJun_chest",
+      "flags": "0xf0004",
+      "size": 87590,
+      "offset": 530930,
+      "type": "Texture",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "JunJun_arm",
+      "flags": "0xf0004",
+      "size": 87590,
+      "offset": 618520,
+      "type": "Texture",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "JunArmJun_armpain",
+      "flags": "0xf0004",
+      "size": 87590,
+      "offset": 706110,
+      "type": "Texture",
+      "base": null
+    },
+    {
+      "class_ref": -9,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "Palette279",
+      "flags": "0x70004",
+      "size": 1028,
+      "offset": 793700,
+      "type": "Palette",
+      "base": null
+    },
+    {
+      "class_ref": -9,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "Palette274",
+      "flags": "0x70004",
+      "size": 1028,
+      "offset": 794728,
+      "type": "Palette",
+      "base": null
+    },
+    {
+      "class_ref": -9,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "Palette277",
+      "flags": "0x70004",
+      "size": 1028,
+      "offset": 795756,
+      "type": "Palette",
+      "base": null
+    },
+    {
+      "class_ref": -9,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "Palette278",
+      "flags": "0x70004",
+      "size": 1028,
+      "offset": 796784,
+      "type": "Palette",
+      "base": null
+    },
+    {
+      "class_ref": -9,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "Palette276",
+      "flags": "0x70004",
+      "size": 1028,
+      "offset": 797812,
+      "type": "Palette",
+      "base": null
+    },
+    {
+      "class_ref": -9,
+      "base_ref": 0,
+      "outer": 0,
+      "name": "Palette275",
+      "flags": "0x70004",
+      "size": 1028,
+      "offset": 798840,
+      "type": "Palette",
+      "base": null
+    }
+  ],
+  "types": {
+    "Texture": 8,
+    "Class": 9,
+    "IntProperty": 5,
+    "SkelModel": 3,
+    "TextBuffer": 3,
+    "Function": 4,
+    "ObjectProperty": 1,
+    "ClassProperty": 1,
+    "Palette": 6
+  }
+}

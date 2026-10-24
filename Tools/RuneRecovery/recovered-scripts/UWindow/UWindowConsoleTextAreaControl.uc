@@ -1,0 +1,2 @@
+class UWindowConsoleTextAreaControl extends UWindowDynamicTextArea;
+

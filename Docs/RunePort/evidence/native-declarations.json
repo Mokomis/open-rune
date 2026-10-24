@@ -1,0 +1,1136 @@
+[
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "ConsoleCommand",
+    "native_index": 0,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "GetJointPos",
+    "native_index": 602,
+    "exact_registration_present": false
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "GetJointRot",
+    "native_index": 603,
+    "exact_registration_present": false
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "GetJointName",
+    "native_index": 605,
+    "exact_registration_present": false
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "ApplyJointForce",
+    "native_index": 608,
+    "exact_registration_present": false
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "NumJoints",
+    "native_index": 609,
+    "exact_registration_present": false
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "SetDefaultPolygroups",
+    "native_index": 610,
+    "exact_registration_present": false
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "SetDefaultJointFlags",
+    "native_index": 611,
+    "exact_registration_present": false
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "AttachActorToJoint",
+    "native_index": 613,
+    "exact_registration_present": false
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "DetachActorFromJoint",
+    "native_index": 614,
+    "exact_registration_present": false
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "TurnJointTo",
+    "native_index": 616,
+    "exact_registration_present": false
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "ActorAttachedTo",
+    "native_index": 617,
+    "exact_registration_present": false
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "ClosestJointTo",
+    "native_index": 618,
+    "exact_registration_present": false
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "JointNamed",
+    "native_index": 619,
+    "exact_registration_present": false
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "ResetAnimationCache",
+    "native_index": 620,
+    "exact_registration_present": false
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "SetJointRot",
+    "native_index": 621,
+    "exact_registration_present": false
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "FrameSweep",
+    "native_index": 622,
+    "exact_registration_present": false
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "WaitForRelease",
+    "native_index": 660,
+    "exact_registration_present": false
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "Release",
+    "native_index": 661,
+    "exact_registration_present": false
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "CalcArcVelocity",
+    "native_index": 663,
+    "exact_registration_present": false
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "Error",
+    "native_index": 233,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "Sleep",
+    "native_index": 256,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "SetCollision",
+    "native_index": 262,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "SetCollisionSize",
+    "native_index": 283,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "Move",
+    "native_index": 266,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "SetLocation",
+    "native_index": 267,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "SetRotation",
+    "native_index": 299,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "MoveSmooth",
+    "native_index": 3969,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "AutonomousPhysics",
+    "native_index": 3971,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "SetBase",
+    "native_index": 298,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "SetOwner",
+    "native_index": 272,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "PlayAnim",
+    "native_index": 259,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "LoopAnim",
+    "native_index": 260,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "TweenAnim",
+    "native_index": 294,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "IsAnimating",
+    "native_index": 282,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "GetAnimGroup",
+    "native_index": 293,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "FinishAnim",
+    "native_index": 261,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "HasAnim",
+    "native_index": 263,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "FinishInterpolation",
+    "native_index": 301,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "SetPhysics",
+    "native_index": 3970,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "Trace",
+    "native_index": 277,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "FastTrace",
+    "native_index": 548,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "TraceTexture",
+    "native_index": 666,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "Spawn",
+    "native_index": 278,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "Destroy",
+    "native_index": 279,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "SetTimer",
+    "native_index": 280,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "LipSyncString",
+    "native_index": 667,
+    "exact_registration_present": false
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "PlaySound",
+    "native_index": 264,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "PlayOwnedSound",
+    "native_index": 0,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "StopSound",
+    "native_index": 265,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "StopAllSound",
+    "native_index": 268,
+    "exact_registration_present": false
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "GetSoundDuration",
+    "native_index": 0,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "MakeNoise",
+    "native_index": 512,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "PlayerCanSeeMe",
+    "native_index": 532,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "GetMapName",
+    "native_index": 539,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "GetNextSkin",
+    "native_index": 545,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "GetURLMap",
+    "native_index": 547,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "GetNextInt",
+    "native_index": 0,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "GetNextIntDesc",
+    "native_index": 0,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "AllActors",
+    "native_index": 304,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "ChildActors",
+    "native_index": 305,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "BasedActors",
+    "native_index": 306,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "TouchingActors",
+    "native_index": 307,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "TraceActors",
+    "native_index": 309,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "RadiusActors",
+    "native_index": 310,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "VisibleActors",
+    "native_index": 311,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "VisibleCollidingActors",
+    "native_index": 312,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Actor",
+    "function": "SweepActors",
+    "native_index": 313,
+    "exact_registration_present": false
+  },
+  {
+    "package": "Engine",
+    "cls": "Canvas",
+    "function": "StrLen",
+    "native_index": 464,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Canvas",
+    "function": "DrawText",
+    "native_index": 465,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Canvas",
+    "function": "DrawTile",
+    "native_index": 466,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Canvas",
+    "function": "DrawActor",
+    "native_index": 467,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Canvas",
+    "function": "DrawTileClipped",
+    "native_index": 468,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Canvas",
+    "function": "DrawTextClipped",
+    "native_index": 469,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Canvas",
+    "function": "TextSize",
+    "native_index": 470,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Canvas",
+    "function": "DrawClippedActor",
+    "native_index": 471,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Canvas",
+    "function": "DrawPortal",
+    "native_index": 480,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Canvas",
+    "function": "DrawLine",
+    "native_index": 490,
+    "exact_registration_present": false
+  },
+  {
+    "package": "Engine",
+    "cls": "Canvas",
+    "function": "DrawLine3D",
+    "native_index": 491,
+    "exact_registration_present": false
+  },
+  {
+    "package": "Engine",
+    "cls": "Canvas",
+    "function": "TransformPoint",
+    "native_index": 492,
+    "exact_registration_present": false
+  },
+  {
+    "package": "Engine",
+    "cls": "Console",
+    "function": "ConsoleCommand",
+    "native_index": 0,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Console",
+    "function": "SaveTimeDemo",
+    "native_index": 0,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Decal",
+    "function": "AttachDecal",
+    "native_index": 0,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Decal",
+    "function": "DetachDecal",
+    "native_index": 0,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "GameInfo",
+    "function": "GetNetworkNumber",
+    "native_index": 0,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "GameInfo",
+    "function": "ParseKillMessage",
+    "native_index": 0,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "LevelInfo",
+    "function": "GetLocalURL",
+    "native_index": 0,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "LevelInfo",
+    "function": "GetAddressURL",
+    "native_index": 0,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "NavigationPoint",
+    "function": "describeSpec",
+    "native_index": 519,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Pawn",
+    "function": "MoveTo",
+    "native_index": 500,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Pawn",
+    "function": "MoveToward",
+    "native_index": 502,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Pawn",
+    "function": "StrafeTo",
+    "native_index": 504,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Pawn",
+    "function": "StrafeFacing",
+    "native_index": 506,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Pawn",
+    "function": "TurnTo",
+    "native_index": 508,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Pawn",
+    "function": "TurnToward",
+    "native_index": 510,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Pawn",
+    "function": "LineOfSightTo",
+    "native_index": 514,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Pawn",
+    "function": "CanSee",
+    "native_index": 533,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Pawn",
+    "function": "FindPathTo",
+    "native_index": 518,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Pawn",
+    "function": "FindPathToward",
+    "native_index": 517,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Pawn",
+    "function": "FindRandomDest",
+    "native_index": 525,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Pawn",
+    "function": "ClearPaths",
+    "native_index": 522,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Pawn",
+    "function": "EAdjustJump",
+    "native_index": 523,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Pawn",
+    "function": "pointReachable",
+    "native_index": 521,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Pawn",
+    "function": "actorReachable",
+    "native_index": 520,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Pawn",
+    "function": "NearestNavPoint",
+    "native_index": 664,
+    "exact_registration_present": false
+  },
+  {
+    "package": "Engine",
+    "cls": "Pawn",
+    "function": "CloserNavPointTo",
+    "native_index": 665,
+    "exact_registration_present": false
+  },
+  {
+    "package": "Engine",
+    "cls": "Pawn",
+    "function": "PickWallAdjust",
+    "native_index": 526,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Pawn",
+    "function": "FindStairRotation",
+    "native_index": 524,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Pawn",
+    "function": "WaitForLanding",
+    "native_index": 527,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Pawn",
+    "function": "FindBestInventoryPath",
+    "native_index": 540,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Pawn",
+    "function": "AddPawn",
+    "native_index": 529,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Pawn",
+    "function": "RemovePawn",
+    "native_index": 530,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Pawn",
+    "function": "PickTarget",
+    "native_index": 531,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Pawn",
+    "function": "PickAnyTarget",
+    "native_index": 534,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Pawn",
+    "function": "FindWaterLine",
+    "native_index": 535,
+    "exact_registration_present": false
+  },
+  {
+    "package": "Engine",
+    "cls": "Pawn",
+    "function": "StopWaiting",
+    "native_index": 0,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "Pawn",
+    "function": "SkeletonLook",
+    "native_index": 670,
+    "exact_registration_present": false
+  },
+  {
+    "package": "Engine",
+    "cls": "PlayerPawn",
+    "function": "ResetKeyboard",
+    "native_index": 544,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "PlayerPawn",
+    "function": "UpdateURL",
+    "native_index": 546,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "PlayerPawn",
+    "function": "GetDefaultURL",
+    "native_index": 0,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "PlayerPawn",
+    "function": "GetEntryLevel",
+    "native_index": 0,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "PlayerPawn",
+    "function": "GetPlayerNetworkAddress",
+    "native_index": 0,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "PlayerPawn",
+    "function": "ConsoleCommand",
+    "native_index": 0,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "PlayerPawn",
+    "function": "CopyToClipboard",
+    "native_index": 0,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "PlayerPawn",
+    "function": "PasteFromClipboard",
+    "native_index": 0,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "PlayerPawn",
+    "function": "ModifyIntStat",
+    "native_index": 0,
+    "exact_registration_present": false
+  },
+  {
+    "package": "Engine",
+    "cls": "PlayerPawn",
+    "function": "ModifyFloatStat",
+    "native_index": 0,
+    "exact_registration_present": false
+  },
+  {
+    "package": "Engine",
+    "cls": "PlayerPawn",
+    "function": "GetIntStat",
+    "native_index": 0,
+    "exact_registration_present": false
+  },
+  {
+    "package": "Engine",
+    "cls": "PlayerPawn",
+    "function": "GetFloatStat",
+    "native_index": 0,
+    "exact_registration_present": false
+  },
+  {
+    "package": "Engine",
+    "cls": "PlayerPawn",
+    "function": "UnlockAchievement",
+    "native_index": 0,
+    "exact_registration_present": false
+  },
+  {
+    "package": "Engine",
+    "cls": "PlayerPawn",
+    "function": "GetAchievement",
+    "native_index": 0,
+    "exact_registration_present": false
+  },
+  {
+    "package": "Engine",
+    "cls": "Polyobj",
+    "function": "GetCollisionRadius",
+    "native_index": 668,
+    "exact_registration_present": false
+  },
+  {
+    "package": "Engine",
+    "cls": "Polyobj",
+    "function": "GetTexture",
+    "native_index": 669,
+    "exact_registration_present": false
+  },
+  {
+    "package": "Engine",
+    "cls": "ScriptedTexture",
+    "function": "DrawTile",
+    "native_index": 473,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "ScriptedTexture",
+    "function": "DrawText",
+    "native_index": 472,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "ScriptedTexture",
+    "function": "DrawColoredText",
+    "native_index": 474,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "ScriptedTexture",
+    "function": "ReplaceTexture",
+    "native_index": 475,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "ScriptedTexture",
+    "function": "TextSize",
+    "native_index": 476,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "StatLog",
+    "function": "ExecuteLocalLogBatcher",
+    "native_index": 0,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "StatLog",
+    "function": "ExecuteSilentLogBatcher",
+    "native_index": 0,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "StatLog",
+    "function": "BatchLocal",
+    "native_index": 0,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "StatLog",
+    "function": "ExecuteWorldLogBatcher",
+    "native_index": 0,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "StatLog",
+    "function": "BrowseRelativeLocalURL",
+    "native_index": 0,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "StatLog",
+    "function": "InitialCheck",
+    "native_index": 0,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "StatLog",
+    "function": "LogMutator",
+    "native_index": 0,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "StatLog",
+    "function": "GetPlayerChecksum",
+    "native_index": 0,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "StatLog",
+    "function": "GetGMTRef",
+    "native_index": 0,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "StatLog",
+    "function": "GetMapFileName",
+    "native_index": 0,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "StatLogFile",
+    "function": "OpenLog",
+    "native_index": 0,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "StatLogFile",
+    "function": "CloseLog",
+    "native_index": 0,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "StatLogFile",
+    "function": "Watermark",
+    "native_index": 0,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "StatLogFile",
+    "function": "GetChecksum",
+    "native_index": 0,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "StatLogFile",
+    "function": "FileFlush",
+    "native_index": 0,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "StatLogFile",
+    "function": "FileLog",
+    "native_index": 0,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "WarpZoneInfo",
+    "function": "Warp",
+    "native_index": 314,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "WarpZoneInfo",
+    "function": "UnWarp",
+    "native_index": 315,
+    "exact_registration_present": true
+  },
+  {
+    "package": "Engine",
+    "cls": "ZoneInfo",
+    "function": "ZoneActors",
+    "native_index": 308,
+    "exact_registration_present": true
+  },
+  {
+    "package": "RuneI",
+    "cls": "Confinement",
+    "function": "ConfinementTick",
+    "native_index": 651,
+    "exact_registration_present": false
+  },
+  {
+    "package": "RuneI",
+    "cls": "MeshPoint",
+    "function": "MeshPointTick",
+    "native_index": 655,
+    "exact_registration_present": false
+  },
+  {
+    "package": "RuneI",
+    "cls": "RopePoint",
+    "function": "RopePointTick",
+    "native_index": 652,
+    "exact_registration_present": false
+  },
+  {
+    "package": "RuneI",
+    "cls": "SpringPoint",
+    "function": "SpringPointTick",
+    "native_index": 653,
+    "exact_registration_present": false
+  },
+  {
+    "package": "RuneI",
+    "cls": "TreePoint",
+    "function": "TreePointTick",
+    "native_index": 654,
+    "exact_registration_present": false
+  }
+]

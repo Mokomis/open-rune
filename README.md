@@ -1,49 +1,23 @@
-![SEBANNER](Resources/surreal-engine-banner.png)
+# Rune Classic Android prototype
 
-# Welcome to Surreal Engine!
+Native ARM64 Android adaptation of SurrealEngine for Rune Classic 1.11. This is a private development and reverse-engineering handoff, with incomplete gameplay support.
 
-Surreal Engine is a project that aims to reimplement Unreal Engine 1; currently focused on making Unreal (Gold) and Unreal Tournament (UT99) playable. The scope of this project might expand to cover more UE1 games in the future.
+**Start with [CLAUDE.md](CLAUDE.md).** It contains the current state, exact build/deploy commands, known failures, evidence locations and next priorities.
 
-## Current Status
+- [Build and device testing](Android/README.md)
+- [Investigation and measured results](Docs/RunePort/INVESTIGATION.md)
+- [Native evidence and runtime logs](Docs/RunePort/evidence/)
+- [Recovery tools and recovered UnrealScript](Tools/RuneRecovery/README.md)
+- [Upstream project README](Docs/Upstream-README.md)
 
-Please refer to [Status.md](Docs/Status.md) for the current status of Surreal Engine!
+The installed prototype renders Rune on OPPO Pad Mini OPD2515 with Vulkan, accepts basic touch movement/look/attack input, and passes controlled walking and stool-destruction tests. Enemy encounters, campaign progression and save/load are not validated. Display sizing/orientation remains a known issue. Short walking tests measured about 60 FPS before a per-app 120 Hz request and about 69 FPS after it; this is not a sustained-performance guarantee.
 
-## System Requirements
+## Source and assets
 
-* Original copies of the UE1 games you want to run
-* Windows 10+, macOS 15+ or a modern Linux distro
-* A Direct3D 11, OpenGL 3.2 or Vulkan capable graphics card (macOS requires a Metal 2+ GPU)
+The engine source retains upstream history from [SurrealEngine](https://github.com/dpjudas/SurrealEngine), based on commit `a041728695b929fb51b019f8387bb42cc19cbf19`. SDL2 is an external pinned dependency, documented in the build guide. See [LICENSE.md](LICENSE.md) and [Rune model attribution](Docs/RuneModel-THIRD-PARTY.txt).
 
-## Building Surreal Engine
+The full original game installation, saves, personal settings, local toolchains and signing key are excluded. You need your own installed Rune Classic 1.11 assets. Recovered UnrealScript and native pseudocode are private research material from the user's installation, not a newly licensed game-source release. Keep this repository private. The APK and diagnostic archives are attached to the private prototype release.
 
-Please refer to [Building.md](Docs/Building.md) for details!
+Upstream requests that AI-authored changes stay in a fork: see [NO-AI Code Rule.md](NO-AI%20Code%20Rule.md). Do not submit this work upstream.
 
-## Downloads
-
-[Nightly builds are available on the Releases section](https://github.com/dpjudas/SurrealEngine/releases/tag/nightly).
-
-Additionally, Surreal Engine is available on following Linux distributions:
-
-* Arch: [AUR](https://aur.archlinux.org/packages/surrealengine-git)
-* Nix: [Package Search](https://search.nixos.org/packages?channel=unstable&show=surreal-engine) | [Quickstart](https://github.com/NixOS/nixpkgs/pull/337069)
-
-## How to Play
-
-* Run the `SurrealEngine` executable.
-* Add the UE1 games you want in the Folders tab.
-* Select the game you want to play in Games tab.
-* Click "Play"!
-
-## Discord Server
-
-Visit us on Discord at https://discord.gg/5AEry4s
-
-## Command Line Parameters
-
-`SurrealEngine [--url=<mapname>] [--engineversion=X] [Path to game folder]`
-
-If no game folder is specified, and the executable isn't in a System folder, the engine will search the registry (Windows only) for the registry keys Epic originally set.
-
-If no URL is specified it will use the default URL in the ini file (per default the intro map).
-
-The `--engineversion` argument overrides the internal version detected by the engine and should only be used for debugging purposes.
+The inherited desktop CI workflow is manual-only in this repository; pushing the handoff does not launch a multi-platform build matrix.

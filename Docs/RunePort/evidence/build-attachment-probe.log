@@ -1,0 +1,20 @@
+[  1%] Built target SurrealVideo
+[  4%] Built target zipdir
+[  4%] Built target common
+[  4%] Generating SurrealEngine.pk3
+Zipping /Users/rwillmore/Documents/Codex/2026-10-23/rune/work/SurrealEngine/build/SurrealEngine.pk3
+[ 12%] Built target surrealgpu
+[ 12%] Built target Resources
+[ 19%] Built target surrealwidgets
+[ 29%] Built target OpenAL
+[ 50%] Built target openmpt
+[ 50%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/GameApp.cpp.o
+[ 50%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/UActor_Render.cpp.o
+[ 50%] Linking CXX static library libSurrealCommon.a
+ranlib: warning: 'libSurrealCommon.a(Precomp.cpp.o)' has no symbols
+ranlib: warning: 'libSurrealCommon.a(VisiblePortal.cpp.o)' has no symbols
+ranlib: warning: 'libSurrealCommon.a(Precomp.cpp.o)' has no symbols
+ranlib: warning: 'libSurrealCommon.a(VisiblePortal.cpp.o)' has no symbols
+[100%] Built target SurrealCommon
+[100%] Linking CXX executable SurrealEngine.app/Contents/MacOS/SurrealEngine
+[100%] Built target SurrealEngine

@@ -1,0 +1,15 @@
+Rune.exe exports: 0 dependencies: steam_api.dll, KERNEL32.dll, USER32.dll, MSVCR90.dll
+Core.dll exports: 1986 dependencies: steam_api.dll, KERNEL32.dll, USER32.dll, ADVAPI32.dll, SHELL32.dll, ole32.dll, MSVCR90.dll
+Engine.dll exports: 2635 dependencies: Core.dll, steam_api.dll, Window.dll, KERNEL32.dll, USER32.dll, GDI32.dll, ADVAPI32.dll, SHELL32.dll, Theora.dll, MSVCR90.dll, MSVCP90.dll
+RuneI.dll exports: 78 dependencies: Core.dll, Engine.dll, KERNEL32.dll
+Render.dll exports: 134 dependencies: Core.dll, Engine.dll, MSVCR90.dll, KERNEL32.dll
+Core.u version: 69 licensee: 0 {'Struct': 9, 'Class': 6, 'StrProperty': 56, 'IntProperty': 101, 'FloatProperty': 107, 'ClassProperty': 4, 'BoolProperty': 57, 'ObjectProperty': 7, 'NameProperty': 14, 'Enum': 2, 'ByteProperty': 26, 'StructProperty': 105, 'Function': 162, 'Const': 8, 'TextBuffer': 6}
+Engine.u version: 69 licensee: 0 {'Class': 107, 'ObjectProperty': 1298, 'StructProperty': 676, 'FloatProperty': 853, 'ByteProperty': 279, 'BoolProperty': 837, 'IntProperty': 813, 'NameProperty': 264, 'StrProperty': 415, 'Function': 1824, 'Enum': 43, 'ClassProperty': 102, 'Palette': 22, 'State': 127, 'Struct': 7, 'Texture': 73, 'Font': 9, 'Const': 78, 'ArrayProperty': 4, 'TextBuffer': 107}
+RuneI.u version: 69 licensee: 0 {'Class': 736, 'ObjectProperty': 1542, 'ByteProperty': 201, 'StructProperty': 1072, 'NameProperty': 292, 'Function': 2908, 'StrProperty': 133, 'IntProperty': 1267, 'BoolProperty': 474, 'FloatProperty': 1072, 'ClassProperty': 111, 'State': 224, 'Enum': 12, 'Palette': 36, 'Struct': 2, 'Texture': 46, 'TextBuffer': 725, 'Const': 19, 'Sound': 1}
+SkelModel_array_84 0x103e6a40 ev_0e2042d3d7cd66c82045b0b1b0ea6aac61a3841e67e4c72c72cf164c69362aa7 pseudocode chars 1207
+SkelModel_array_90 0x103e2870 ev_856599deab73fe89f572b55fc28c91e8ef941141172be1d9d40b4e8c0aa0f6a0 pseudocode chars 1558
+SkelModel_array_9c 0x103e6d60 ev_c357f2c3ad9d8ced31749d32c5982fb88f6280ad80b1da191933ed071b8f261d pseudocode chars 1623
+SkelModel_array_a8 0x103e6ba0 ev_d57e3f902a1e10656d039fdaecd0e1663baee50067899ff0b25241cc4018ce28 pseudocode chars 1581
+FrameSweep 0x10304d8b ev_7a86d4c67b7bc9d2073a6dc3c589067dd473b69676b1d492a76c87a0858e643c pseudocode chars 3767
+DecodeFrame 0x10302824 ev_ced7d457b8ce5817534ea0c096130670eecfe07d1d25efbdee4df446cc5651bc pseudocode chars 4366
+PrimitiveSerialize 0x10303913 ev_ab76f4d5a3dc035cc2fc7088e72767e6db7b799cfcca1ab88137472ee5e94272 pseudocode chars 619

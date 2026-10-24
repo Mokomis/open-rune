@@ -183,6 +183,7 @@
 #include "Packages/Engine/Resources/Mesh/UAnimation.h"
 #include "Packages/Engine/Resources/Mesh/ULodMesh.h"
 #include "Packages/Engine/Resources/Mesh/UMesh.h"
+#include "Packages/Engine/Resources/Mesh/USkelModel.h"
 #include "Packages/Engine/Resources/Mesh/USkeletalMesh.h"
 #include "Packages/Engine/Resources/Mesh/UStaticMesh.h"
 #include "Packages/Engine/Resources/Textures/UBitmap.h"
@@ -246,6 +247,7 @@
 #include "Packages/UPak/UPathNodeIterator.h"
 #include "Packages/UPak/UPawnPathNodeIterator.h"
 #include "Native/NActor.h"
+#include "Native/NRune.h"
 #include "Native/N227Emitter.h"
 #include "Native/N227Projector.h"
 #include "Native/NCanvas.h"
@@ -467,7 +469,7 @@ void PackageManager::ScanFolder(const std::string& packagedir, const std::string
 			// Do not add the package again if it exists
 			// This is useful for example when you have HD textures installed in a different folder
 			// And you wish to load them instead of the original ones
-			if (dir_entry.is_regular_file() && dir_entry.path().extension() == searchExt)
+			if (dir_entry.is_regular_file() && StrTools::equals_ignore_case(dir_entry.path().extension().string(), searchExt.string()))
 			{
 				NameString fileNameString(dir_entry.path().stem().string());
 				auto it = packageFilenames.find(fileNameString);
@@ -1120,6 +1122,7 @@ void PackageManager::RegisterFunctions()
 	NStatLogFile::RegisterFunctions();
 	NWarpZoneInfo::RegisterFunctions();
 	NZoneInfo::RegisterFunctions();
+	if (launchInfo.IsRune()) NRune::RegisterFunctions();
 	NInternetLink::RegisterFunctions();
 	NTcpLink::RegisterFunctions();
 	NUdpLink::RegisterFunctions();
@@ -1251,6 +1254,8 @@ void PackageManager::RegisterNativeClasses()
 	RegisterNativeClass<UMusic>(enginePackage, "Music", "Object");
 
 	RegisterNativeClass<UPrimitive>(enginePackage, "Primitive", "Object");
+	if (launchInfo.IsRune())
+		RegisterNativeClass<USkelModel>(enginePackage, "SkelModel", "Primitive");
 	RegisterNativeClass<UMesh>(enginePackage, "Mesh", "Primitive");
 	RegisterNativeClass<ULodMesh>(enginePackage, "LodMesh", "Mesh");
 	RegisterNativeClass<USkeletalMesh>(enginePackage, "SkeletalMesh", "LodMesh");

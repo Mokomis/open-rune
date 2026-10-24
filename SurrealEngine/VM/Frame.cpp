@@ -402,7 +402,7 @@ ExpressionValue Frame::CallNative(UFunction* func, UObject* instance, const Arra
 	else
 		callback = &NativeFunctions::NativeByName[{ func->Name, func->NativeStruct->Name }];
 
-	if (callback)
+	if (callback && *callback)
 	{
 		try
 		{

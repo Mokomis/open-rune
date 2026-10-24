@@ -374,6 +374,9 @@ void Directory::create(const std::string& dirname)
 fs::path Directory::localAppData()
 {
 	// We're trying to find "~/.config" here
+	const char* configDir = getenv("SURREALENGINE_CONFIG_DIR");
+	if (configDir && *configDir)
+		return fs::path(configDir);
 	const char* homeDir = getenv("HOME");
 
 	if (!homeDir)
