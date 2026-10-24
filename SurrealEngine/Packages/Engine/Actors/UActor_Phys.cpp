@@ -1,6 +1,7 @@
 
 #include "Precomp.h"
 #include "UActor.h"
+#include "Packages/Engine/Actors/Brush/MovingBrush.h"
 #include "VM/ScriptCall.h"
 #include "Engine.h"
 #include "Packages/Engine/Actors/UProjectile.h"
@@ -101,7 +102,12 @@ bool UActor::SetRotation(const Rotator& newRotation)
 	// To do: return false if there isn't room
 
 	Rotator delta = newRotation - Rotation();
+	// Polyobj can rotate from its script Tick as well as keyed interpolation.
+	// Rehash after changing orientation so collision uses the rendered bounds.
+	bool rehash = IsRunePolyobj(this) && Collision.Inserted;
+	if (rehash) XLevel()->Collision.RemoveFromCollision(this);
 	Rotation() = newRotation;
+	if (rehash) XLevel()->Collision.AddToCollision(this);
 	TurnBasedActors(delta);
 	return true;
 }

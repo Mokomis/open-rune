@@ -1,10 +1,11 @@
 
 #include "Precomp.h"
+#include "Packages/Engine/Resources/Level/UModel.h"
 #include "OverlapTest.h"
 #include "Collision/BottomLevel/OverlapAABBModel.h"
 #include "Packages/Engine/Actors/UActor.h"
 #include "Packages/Engine/Actors/Info/ULevelInfo.h"
-#include "Packages/Engine/Actors/Brush/UMover.h"
+#include "Packages/Engine/Actors/Brush/MovingBrush.h"
 
 CollisionHitList OverlapTester::TestOverlap(const vec3& location, float height, float radius, bool testActors, bool testWorld, bool visibilityOnly)
 {
@@ -15,7 +16,7 @@ CollisionHitList OverlapTester::TestOverlap(const vec3& location, float height, 
 
 	CollisionHitList hits;
 
-	if (testActors && !visibilityOnly)
+	if ((testActors && !visibilityOnly) || (testWorld && engine->LaunchInfo.IsRune()))
 	{
 		double dradius = radius;
 		double dheight = height;
@@ -37,7 +38,8 @@ CollisionHitList OverlapTester::TestOverlap(const vec3& location, float height, 
 							if (actor->Collision.CheckCounter != checkCounter)
 							{
 								actor->Collision.CheckCounter = checkCounter;
-								if (CylinderActorOverlap(dlocation, dheight, dradius, actor))
+								if (IsRunePolyobj(actor) ? ((testWorld || (testActors && !visibilityOnly)) && CylinderActorOverlap(dlocation, dheight, dradius, actor))
+								: (testActors && !visibilityOnly && CylinderActorOverlap(dlocation, dheight, dradius, actor)))
 								{
 									vec3 normal(0.0f); // To do: do we need the normal for contact tests?
 									hits.push_back({ 0.0f, normal, actor, nullptr, nullptr });
@@ -202,7 +204,9 @@ Array<UActor*> OverlapTester::EncroachingActors(UActor* actor)
 	if (!brush)
 		return CollidingActors(actor->Location(), actor->CollisionHeight(), actor->CollisionRadius());
 
-	// To do: is radius and height correct for a mover? Should it use the brush bounding box?
+	if (brush->Nodes.empty()) return {};
+
+	// Rune Polyobj origins and cylinder bounds need not lie inside their geometry.
 
 	vec3 origin = actor->Location();
 	float height = actor->CollisionHeight();
@@ -214,7 +218,7 @@ Array<UActor*> OverlapTester::EncroachingActors(UActor* actor)
 	vec3 prePivot = actor->PrePivot();
 
 	vec3 mainScale(1.0f);
-	if (UMover* mover = UActor::TryCast<UMover>(actor))
+	if (UBrush* mover = GetMovingBrush(actor))
 	{
 		mainScale = mover->MainScale().Scale;
 	}
@@ -222,8 +226,15 @@ Array<UActor*> OverlapTester::EncroachingActors(UActor* actor)
 	Array<UActor*> hits;
 
 	int checkCounter = NextCheckCounter();
-	ivec3 start = GetStartExtents(origin, extents);
-	ivec3 end = GetEndExtents(origin, extents);
+	vec3 broadOrigin = origin;
+	if (IsRunePolyobj(actor))
+	{
+		BBox bounds = brush->BoundingBox.transform(GetMovingBrushTransform(GetMovingBrush(actor)));
+		broadOrigin = bounds.center();
+		extents = bounds.extents() + 0.1f;
+	}
+	ivec3 start = GetStartExtents(broadOrigin, extents);
+	ivec3 end = GetEndExtents(broadOrigin, extents);
 	if (end.x - start.x < 100 && end.y - start.y < 100 && end.z - start.z < 100)
 	{
 		for (int z = start.z; z < end.z; z++)
@@ -234,9 +245,9 @@ Array<UActor*> OverlapTester::EncroachingActors(UActor* actor)
 				{
 					for (UActor* testActor : GetActors(x, y, z))
 					{
-						if (actor->Collision.CheckCounter != checkCounter)
+						if (testActor->Collision.CheckCounter != checkCounter)
 						{
-							actor->Collision.CheckCounter = checkCounter;
+							testActor->Collision.CheckCounter = checkCounter;
 							if (testActor == actor || testActor->Brush())
 								continue;
 
@@ -245,7 +256,10 @@ Array<UActor*> OverlapTester::EncroachingActors(UActor* actor)
 							float testHeight = testActor->CollisionHeight();
 							float testRadius = testActor->CollisionRadius();
 							vec3 testExtents = { testRadius, testRadius, testHeight };
-							testExtents /= mainScale;
+							if (IsRunePolyobj(actor))
+								testExtents = MovingBrushLocalExtents(GetMovingBrush(actor), testExtents);
+							else
+								testExtents /= mainScale;
 
 							OverlapAABBModel test;
 							auto modelHits = test.TestOverlap(actor, brush, localOrigin, testExtents, false);
@@ -282,6 +296,8 @@ Array<UActor*> OverlapTester::EncroachingActors(UActor* actor)
 
 bool OverlapTester::IsOverlapping(UActor* actor1, UActor* actor2)
 {
+	if (IsRunePolyobj(actor1) && !actor2->Brush())
+		return CylinderActorOverlap(to_dvec3(actor2->Location()), actor2->CollisionHeight(), actor2->CollisionRadius(), actor1);
 	return CylinderActorOverlap(to_dvec3(actor1->Location()), actor1->CollisionHeight(), actor1->CollisionRadius(), actor2);
 }
 
@@ -344,7 +360,18 @@ bool OverlapTester::SphereActorOverlap(const dvec3& sphereCenter, double sphereR
 
 bool OverlapTester::CylinderActorOverlap(const dvec3& origin, double cylinderHeight, double cylinderRadius, UActor* actor)
 {
-	if (actor->Brush()) // Ignore brushes for now
+	if (IsRunePolyobj(actor))
+	{
+		auto* brush = GetMovingBrush(actor);
+		if (!brush || !brush->Brush() || brush->Brush()->Nodes.empty()) return false;
+		mat4 inverseRotation = mat4::transpose(Coords::Rotation(actor->Rotation()).ToMatrix());
+		vec3 localOrigin = (inverseRotation * vec4(to_vec3(origin) - actor->Location(), 0)).xyz()
+			/ brush->MainScale().Scale + actor->PrePivot();
+		vec3 extents = MovingBrushLocalExtents(brush, vec3((float)cylinderRadius, (float)cylinderRadius, (float)cylinderHeight));
+		OverlapAABBModel overlap;
+		return !overlap.TestOverlap(actor, brush->Brush(), localOrigin, extents, false).empty();
+	}
+	if (actor->Brush()) // Other brush overlap behavior is unchanged.
 		return false;
 
 	dvec3 center = to_dvec3(actor->Location());

@@ -1,0 +1,45 @@
+{
+  "note": "Save0 and backup match earlier baseline. Save10 and backup have newer timestamps and different hashes; cause not established. Current saves backed up locally without restoring or modifying them. These hashes are the baseline for final isolated regression. Final rope/save-flow/save-resume regression leaves all four current save hashes unchanged.",
+  "files": [
+    {
+      "file": "files/game/Save/Save10.rsa",
+      "before_sha256": "6d3e6d36bc617cb12ee66a09bf40edfa3bd048cbaaedf1d73d28fcc2750a1d98",
+      "after_sha256": "6d3e6d36bc617cb12ee66a09bf40edfa3bd048cbaaedf1d73d28fcc2750a1d98",
+      "unchanged": true,
+      "current_sha256": "03adb3145eb7ad17ca3dade2771689798ac3f77aaf66fa4765b5eb25aff38241",
+      "matches_earlier_baseline": false,
+      "after_final_regression_sha256": "03adb3145eb7ad17ca3dade2771689798ac3f77aaf66fa4765b5eb25aff38241",
+      "final_regression_unchanged": true
+    },
+    {
+      "file": "files/game/Save/Save10.rsa.old",
+      "before_sha256": "8aa0e9ba6d4f3e0d6fe9a492504b1f1d001462b892fb160309d03c44ae0c3d83",
+      "after_sha256": "8aa0e9ba6d4f3e0d6fe9a492504b1f1d001462b892fb160309d03c44ae0c3d83",
+      "unchanged": true,
+      "current_sha256": "7ad81a4a088b3e88114dde3e201fe79c94c6496bcdbef297021dff401053c921",
+      "matches_earlier_baseline": false,
+      "after_final_regression_sha256": "7ad81a4a088b3e88114dde3e201fe79c94c6496bcdbef297021dff401053c921",
+      "final_regression_unchanged": true
+    },
+    {
+      "file": "files/game/Save/Save0.rsa",
+      "before_sha256": "ef85b744793090fd1a74cc1f240c46b1fc66fb119f803f8b7bff9cd340916539",
+      "after_sha256": "ef85b744793090fd1a74cc1f240c46b1fc66fb119f803f8b7bff9cd340916539",
+      "unchanged": true,
+      "current_sha256": "ef85b744793090fd1a74cc1f240c46b1fc66fb119f803f8b7bff9cd340916539",
+      "matches_earlier_baseline": true,
+      "after_final_regression_sha256": "ef85b744793090fd1a74cc1f240c46b1fc66fb119f803f8b7bff9cd340916539",
+      "final_regression_unchanged": true
+    },
+    {
+      "file": "files/game/Save/Save0.rsa.old",
+      "before_sha256": "b3967056bcad8c32aaf66f9e8c134c6077667d9cb374d34226c70abbd44743d2",
+      "after_sha256": "b3967056bcad8c32aaf66f9e8c134c6077667d9cb374d34226c70abbd44743d2",
+      "unchanged": true,
+      "current_sha256": "b3967056bcad8c32aaf66f9e8c134c6077667d9cb374d34226c70abbd44743d2",
+      "matches_earlier_baseline": true,
+      "after_final_regression_sha256": "b3967056bcad8c32aaf66f9e8c134c6077667d9cb374d34226c70abbd44743d2",
+      "final_regression_unchanged": true
+    }
+  ]
+}

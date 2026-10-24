@@ -1,7 +1,8 @@
 
 #include "Precomp.h"
 #include "UActor.h"
-#include "Packages/Engine/Actors/Brush/UMover.h"
+#include "RuneParticles.h"
+#include "Packages/Engine/Actors/Brush/MovingBrush.h"
 #include "Packages/Engine/Resources/Level/ULevel.h"
 #include "Packages/Engine/Resources/Level/UModel.h"
 #include "Packages/Engine/Resources/Mesh/USkeletalMesh.h"
@@ -14,7 +15,11 @@ void UActor::UpdateBspInfo()
 	// Figure out where the actor is visually located in the world
 	BBox bbox;
 	EDrawType dt = (EDrawType)DrawType();
-	if ((dt == DT_Mesh || (engine->LaunchInfo.IsRune() && (int)dt == 6)) && GetRuneDisplayMesh(this))
+	if ((int)dt == 8 && RuneParticles::IsSystem(this))
+	{
+		bbox = RuneParticles::Bounds(this);
+	}
+	else if ((dt == DT_Mesh || (engine->LaunchInfo.IsRune() && (int)dt == 6)) && GetRuneDisplayMesh(this))
 	{
 		UMesh* mesh = GetRuneDisplayMesh(this);
 		mat4 objectToWorld = GetRuneActorToWorld(this);
@@ -34,7 +39,7 @@ void UActor::UpdateBspInfo()
 	else if (dt == DT_Brush && Brush())
 	{
 		UModel* brush = Brush();
-		if (UMover* mover = UObject::TryCast<UMover>(this))
+		if (UBrush* mover = GetMovingBrush(this))
 		{
 			mat4 objectToWorld = mat4::translate(Location()) * Coords::Rotation(Rotation()).ToMatrix() * mat4::scale(mover->MainScale().Scale) * mat4::translate(-PrePivot());
 			bbox = brush->BoundingBox.transform(objectToWorld);

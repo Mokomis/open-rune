@@ -2,6 +2,7 @@
 #include "NRune.h"
 #include "VM/NativeFunc.h"
 #include "Packages/Engine/Actors/UActor.h"
+#include "Packages/Engine/Actors/Brush/MovingBrush.h"
 #include "Packages/Engine/Resources/Mesh/USkelModel.h"
 #include "Math/coords.h"
 #include <cmath>
@@ -13,11 +14,13 @@
 #include "Packages/Engine/Actors/Info/ULevelInfo.h"
 #include "Packages/Engine/Actors/Info/UZoneInfo.h"
 #include "Packages/Engine/Resources/Textures/UTexture.h"
+#include "Packages/Engine/Subsystems/USurrealAudioDevice.h"
 #include "Collision/TopLevel/CollisionHit.h"
 #include "VM/ScriptCall.h"
 #include "VM/Frame.h"
 #include "VM/Iterator.h"
 #include "Packages/Engine/Actors/Pawn/UPawn.h"
+#include "Packages/Engine/Actors/NavigationPoint/UNavigationPoint.h"
 #include "Utils/CommandLine.h"
 #include "Utils/Logger.h"
 #include <limits>
@@ -67,6 +70,115 @@ bool NRune::ClipJointBox(const vec4* planes,const vec3& start,const vec3& end,fl
 
 namespace
 {
+void NearestNavPoint(UObject* self, UObject*& result)
+{
+	result = nullptr;
+	auto* pawn = UObject::Cast<UPawn>(self);
+	if (!pawn->Level()) return;
+	// execNearestNavPoint compares only squared 3D distance, with this exact
+	// initial bound (Engine.dll 0x104441d0). It does not test reachability.
+	float bestDistanceSquared = 9999999.0f;
+	for (auto* nav = pawn->Level()->NavigationPointList(); nav; nav = nav->nextNavigationPoint())
+	{
+		vec3 delta = nav->Location() - pawn->Location();
+		float distanceSquared = dot(delta, delta);
+		if (distanceSquared < bestDistanceSquared)
+		{
+			bestDistanceSquared = distanceSquared;
+			result = nav;
+		}
+	}
+}
+
+void StopAllSound(UObject*)
+{
+	// Original ALAudio StopAllSound only clears effect channels. StopSounds is
+	// viewport teardown in this engine and would also stop music/disconnect audio.
+	if (engine->audiodev) engine->audiodev->StopAllEffects();
+}
+
+void PolyobjGetCollisionRadius(UObject* self, float& result)
+{
+	auto* brush = UObject::Cast<UBrush>(self);
+	if (!brush->Brush()) Exception::Throw("Polyobj.GetCollisionRadius requires brush geometry");
+	// Original native668 requests the primitive's render bounds with precise=0,
+	// then returns half its diagonal. UModel transforms its cached local AABB.
+	result = length(brush->Brush()->BoundingBox.transform(GetMovingBrushTransform(brush)).extents());
+}
+
+void PolyobjGetTexture(UObject* self, UObject*& result)
+{
+	result = nullptr;
+	auto* actor = UObject::Cast<UActor>(self);
+	if (!actor->Brush() || !actor->XLevel() || !actor->XLevel()->Model) return;
+	auto* world = actor->XLevel()->Model;
+	Array<UTexture*> textures;
+	std::map<UTexture*, size_t> counts;
+	for (const auto& node : actor->Brush()->Nodes)
+	{
+		if (node.Surf < 0 || (size_t)node.Surf >= world->Surfaces.size()) continue;
+		const auto& surface = world->Surfaces[node.Surf];
+		if (surface.PolyFlags & PF_Invisible) continue;
+		auto* texture = surface.Material;
+		if (texture)
+		{
+			if (engine->render) engine->render->UpdateTexture(texture);
+			texture = texture->GetAnimTexture();
+		}
+		textures.push_back(texture);
+		counts[texture]++;
+	}
+	// Preserve first-surface preference on a final-count tie. Incremental winner
+	// selection would incorrectly prefer whichever texture reached its count first.
+	size_t bestCount = 0;
+	for (auto* texture : textures)
+	{
+		if (counts[texture] > bestCount)
+		{
+			result = texture;
+			bestCount = counts[texture];
+		}
+	}
+}
+
+void WaitForRelease(UObject* self)
+{
+	// The original uses the same latent poller as Sleep, with a 9999-second
+	// countdown. Release is not a queued signal and can also wake Sleep.
+	auto* actor = UObject::Cast<UActor>(self);
+	actor->LatentFloat() = 9999.0f;
+	if (self->StateFrame) self->StateFrame->SetLatentState(LatentRunState::Sleep);
+}
+
+void Release(UObject* self)
+{
+	if (self->StateFrame && self->StateFrame->GetLatentState() == LatentRunState::Sleep)
+		UObject::Cast<UActor>(self)->LatentFloat() = -1.0f;
+}
+
+void FindWaterLine(UObject* self, const vec3& start, const vec3& end, vec3& result)
+{
+	auto* actor = UObject::Cast<UActor>(self);
+	result = end;
+	auto finite = [](const vec3& v) { return std::isfinite(v.x) && std::isfinite(v.y) && std::isfinite(v.z); };
+	if (!finite(start) || !finite(end) || !actor->XLevel() || !actor->XLevel()->Model || !actor->Region().Zone)
+		return;
+	const bool water = actor->Region().Zone->bWaterZone();
+	vec3 outside = start;
+	// Original APawn::findWaterLine bisects against the body's current zone
+	// water flag until the endpoints are less than one world unit apart. It
+	// does not check for an endpoint crossing: matching midpoints replace End.
+	for (int iteration = 0; iteration < 256 && dot(result - outside, result - outside) >= 1.0f; iteration++)
+	{
+		vec3 middle = outside * 0.5f + result * 0.5f;
+		if (middle == outside || middle == result) break; // Float precision guard.
+		auto* zone = actor->XLevel()->Model->FindRegion(middle, actor->Level()).Zone;
+		if (!zone) break;
+		if (static_cast<bool>(zone->bWaterZone()) == water) result = middle;
+		else outside = middle;
+	}
+}
+
 void CalcArcVelocity(UObject* self, int trajectory, const vec3& source, const vec3& destination, vec3& result)
 {
 	auto* actor=UObject::Cast<UActor>(self);
@@ -477,6 +589,16 @@ void FrameSweep(UObject* self, int frame, const vec3& weaponVector, vec3& lastBe
 
 void NRune::RegisterFunctions()
 {
+	RegisterVMNativeFunc_0("Actor", "StopAllSound", &StopAllSound, 268);
+	RegisterVMNativeFunc_1("Polyobj", "GetCollisionRadius", &PolyobjGetCollisionRadius, 668);
+	RegisterVMNativeFunc_1("Polyobj", "GetTexture", &PolyobjGetTexture, 669);
+	RegisterVMNativeFunc_0("Actor", "WaitForRelease", &WaitForRelease, 660);
+	RegisterVMNativeFunc_0("Actor", "Release", &Release, 661);
+	// Rune stores its shared Sleep/WaitForRelease poller as 384. Keep the
+	// previously registered 257 read alias for older prototype saves.
+	RegisterLatentAction(384, LatentRunState::Sleep);
+	RegisterVMNativeFunc_3("Pawn", "FindWaterLine", &FindWaterLine, 535);
+	RegisterVMNativeFunc_1("Pawn", "NearestNavPoint", &NearestNavPoint, 664);
 	RegisterVMNativeFunc_4("Actor", "CalcArcVelocity", &CalcArcVelocity, 663);
 	RegisterVMNativeFunc_2("PlayerPawn", "ModifyIntStat", &ModifyIntStat, 0);
 	RegisterVMNativeFunc_2("PlayerPawn", "ModifyFloatStat", &ModifyFloatStat, 0);

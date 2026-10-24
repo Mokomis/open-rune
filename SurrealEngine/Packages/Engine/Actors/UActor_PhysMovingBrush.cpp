@@ -4,7 +4,7 @@
 #include "VM/ScriptCall.h"
 #include "Packages/Engine/Actors/Decoration/UDecoration.h"
 #include "Packages/Engine/Actors/Info/ULevelInfo.h"
-#include "Packages/Engine/Actors/Brush/UMover.h"
+#include "Packages/Engine/Actors/Brush/MovingBrush.h"
 #include "Packages/Engine/Actors/Pawn/UPlayerPawn.h"
 #include "Packages/Engine/Resources/Level/ULevel.h"
 #include "Packages/Engine/Resources/Level/UModel.h"
@@ -14,7 +14,7 @@ void UActor::TickMovingBrush(float elapsed)
 {
 	OldLocation() = Location();
 
-	UMover* mover = UObject::TryCast<UMover>(this);
+	UBrush* mover = GetMovingBrush(this);
 	if (mover)
 	{
 		float timeLeft = elapsed;
@@ -41,16 +41,16 @@ void UActor::TickMovingBrush(float elapsed)
 			}
 
 			float t = physAlpha;
-			if (mover->MoverGlideType() == 1/*MV_GlideByTime*/)
+			if (mover->GetByte(IsRunePolyobj(mover) ? "PolyObjGlideType" : "MoverGlideType") == 1/*MV_GlideByTime*/)
 				t = smoothstep(0.0f, 1.0f, t);
 
-			int keyIndex = clamp((int)mover->KeyNum(), 0, 7);
-			vec3 oldpos = mover->OldPos();
-			vec3 basepos = mover->BasePos();
-			vec3 keypos = mover->KeyPos()[keyIndex];
-			Rotator oldrot = mover->OldRot();
-			Rotator baserot = mover->BaseRot();
-			Rotator keyrot = mover->KeyRot()[keyIndex];
+			int keyIndex = clamp((int)mover->GetByte("KeyNum"), 0, MovingBrushKeyCount(mover) - 1);
+			vec3 oldpos = mover->GetVector("OldPos");
+			vec3 basepos = mover->GetVector("BasePos");
+			vec3 keypos = MovingBrushKeyPos(mover, keyIndex);
+			Rotator oldrot = mover->GetRotator("OldRot");
+			Rotator baserot = mover->GetRotator("BaseRot");
+			Rotator keyrot = MovingBrushKeyRot(mover, keyIndex);
 
 			vec3 deltapos = basepos + keypos - oldpos;
 			vec3 targetPos = oldpos + deltapos * t;

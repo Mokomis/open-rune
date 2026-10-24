@@ -2,7 +2,7 @@
 #include "Precomp.h"
 #include "CollisionSystem.h"
 #include "Packages/Engine/Actors/UActor.h"
-#include "Packages/Engine/Actors/Brush/UMover.h"
+#include "Packages/Engine/Actors/Brush/MovingBrush.h"
 #include "Packages/Engine/Actors/Info/ULevelInfo.h"
 #include "Packages/Engine/Resources/Level/UModel.h"
 #include "Math/floating.h"
@@ -114,7 +114,7 @@ void CollisionSystem::AddToCollision(UActor* actor)
 		float radius = actor->CollisionRadius();
 		vec3 extents = { radius, radius, height };
 
-		if (UMover* mover = UObject::TryCast<UMover>(actor))
+		if (UBrush* mover = GetMovingBrush(actor))
 		{
 			UModel* brush = mover->Brush();
 			if (brush)

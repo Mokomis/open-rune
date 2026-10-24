@@ -1,0 +1,21 @@
+{
+  "map": "RagnarVillage",
+  "passed_entry": true,
+  "observed_seconds": 231.65,
+  "states": [
+    [
+      "RagnarVillage.run",
+      "Scripting"
+    ],
+    [
+      "ragnarvillage2",
+      "PlayerWalking"
+    ]
+  ],
+  "player_died": false,
+  "presented_fps": 119.90909057721515,
+  "natural_target": "RagnarVillage2",
+  "reached_target": true,
+  "error": "",
+  "coverage": "stationary entry and original scripts; not traversal or complete level validation"
+}

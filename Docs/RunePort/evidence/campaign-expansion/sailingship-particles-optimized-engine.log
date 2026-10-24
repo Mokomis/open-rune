@@ -1,0 +1,118 @@
+Game: Rune Classic (Version: 1.11)
+Loaded Engine settings
+Loaded key bindings
+SHA1Sums of some system files:
+Core.u: 855ddda943e614473ad4d07707745eededf61e16
+Engine.u: 068b818ffbbfa7d698715c1fb727ea521285b3f5
+ANDROID_PACING extension=VK_GOOGLE_display_timing
+RUNE_VULKAN_OVERLAP enabled=1
+Vulkan device: Adreno (TM) 829
+Vulkan device type: integrated gpu
+Vulkan version: 1.4.295 (api) 512.842.44 (driver)
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+Audio device initialized
+Loaded level Entry.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Entry.Mutator0
+Loaded level SailingShip.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is SailingShip.Mutator1
+Team 0
+Login: Ragnar
+Logged in pawn Ragnar
+All inventory from Ragnar is accepted
+AutoSave Checkpoint at Level Start
+RUNE_UPSCALE mode=native scale=1.000000
+RUNE_VISUAL mode=original
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000
+Unknown command: LANGUAGE
+Unknown command: LANGUAGE
+Unknown command: ISADDON
+ANDROID_SWAPCHAIN requested=2520x1680 current=2520x1680 buffer=1680x2520 transform=2
+ANDROID_PACING active=1 initialized=1 target_fps=120 refresh_ns=8333333 library=androidx-2.1.3
+ANDROID_PRESENT images=5 mode=1
+RUNE_CAMERA frame=60 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint75 path_alpha=0.193882 path_active=1
+RUNE_CAMERA frame=120 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint75 path_alpha=0.278710 path_active=1
+RUNE_CAMERA frame=180 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint75 path_alpha=0.351788 path_active=1
+RUNE_CAMERA frame=240 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint75 path_alpha=0.425615 path_active=1
+RUNE_CAMERA frame=300 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint75 path_alpha=0.503075 path_active=1
+RUNE_CAMERA frame=360 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint75 path_alpha=0.577874 path_active=1
+RUNE_CAMERA frame=420 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint75 path_alpha=0.653253 path_active=1
+RUNE_CAMERA frame=480 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint75 path_alpha=0.729497 path_active=1
+RUNE_CAMERA frame=540 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint75 path_alpha=0.804420 path_active=1
+RUNE_CAMERA frame=600 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint75 path_alpha=0.879381 path_active=1
+RUNE_CAMERA frame=660 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint75 path_alpha=0.951922 path_active=1
+RUNE_CAMERA frame=720 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint76 path_alpha=0.027284 path_active=1
+RUNE_CAMERA frame=780 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint76 path_alpha=0.104901 path_active=1
+RUNE_CAMERA frame=840 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint76 path_alpha=0.183740 path_active=1
+RUNE_CAMERA frame=900 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint76 path_alpha=0.266865 path_active=1
+RUNE_CAMERA frame=960 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint76 path_alpha=0.349545 path_active=1
+RUNE_CAMERA frame=1020 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint76 path_alpha=0.435737 path_active=1
+RUNE_CAMERA frame=1080 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint76 path_alpha=0.519732 path_active=1
+RUNE_CAMERA frame=1140 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint76 path_alpha=0.607577 path_active=1
+RUNE_CAMERA frame=1200 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint76 path_alpha=0.697193 path_active=1
+RUNE_CAMERA frame=1260 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint76 path_alpha=0.800610 path_active=1
+RUNE_CAMERA frame=1320 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint76 path_alpha=0.896028 path_active=1
+RUNE_CAMERA frame=1380 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint76 path_alpha=0.993484 path_active=1
+RUNE_CAMERA frame=1440 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint77 path_alpha=0.099059 path_active=1
+RUNE_CAMERA frame=1500 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint77 path_alpha=0.216648 path_active=1
+RUNE_CAMERA frame=1560 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint77 path_alpha=0.364530 path_active=1
+RUNE_CAMERA frame=1620 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint77 path_alpha=0.527594 path_active=1
+RUNE_CAMERA frame=1680 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint77 path_alpha=0.741345 path_active=1
+RUNE_CAMERA frame=1740 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint77 path_alpha=0.984984 path_active=1
+RUNE_CAMERA frame=1800 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint78 path_alpha=0.213024 path_active=1
+RUNE_VULKAN_PROFILE uploads_ms=0.001877 acquire_ms=0.022037 encode_ms=0.011412 submit_ms=0.080953 present_ms=0.363978 fence_ms=0.028436 gpu_interval_ms=6.962589 gpu_wait_ms=0.000684 gpu_scene_ms=6.375597 gpu_present_ms=0.586308 gpu_samples=1800
+RUNE_RENDER_PROFILE scene_ms=3.460855 unlock_ms=0.532487
+RUNE_CAMERA frame=1860 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint78 path_alpha=0.399980 path_active=1
+RUNE_PROFILE frames=1800 fps=111.731609 mean_ms=8.950019 p50_ms=8.332917 p95_ms=12.122552 pacing_ms=0.000066 tick_ms=4.955286 render_ms=3.994667
+RUNE_PARTICLE_PROFILE tick_ms=0.059137 bounds_ms=0.045087 draw_ms=0.013183
+RUNE_CAMERA frame=1920 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint78 path_alpha=0.562728 path_active=1
+RUNE_CAMERA frame=1980 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint78 path_alpha=0.708210 path_active=1
+RUNE_CAMERA frame=2040 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint78 path_alpha=0.840914 path_active=1
+RUNE_CAMERA frame=2100 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint78 path_alpha=0.961099 path_active=1
+RUNE_CAMERA frame=2160 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint52 path_alpha=0.074448 path_active=1
+RUNE_CAMERA frame=2220 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint52 path_alpha=0.193892 path_active=1
+RUNE_CAMERA frame=2280 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint52 path_alpha=0.306415 path_active=1
+RUNE_CAMERA frame=2340 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint52 path_alpha=0.424350 path_active=1
+RUNE_CAMERA frame=2400 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint52 path_alpha=0.540823 path_active=1
+RUNE_CAMERA frame=2460 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint52 path_alpha=0.653976 path_active=1
+RUNE_CAMERA frame=2520 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint52 path_alpha=0.772659 path_active=1
+RUNE_CAMERA frame=2580 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint52 path_alpha=0.893704 path_active=1
+RUNE_CAMERA frame=2640 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint53 path_alpha=0.006035 path_active=1
+RUNE_CAMERA frame=2700 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint53 path_alpha=0.129482 path_active=1
+RUNE_CAMERA frame=2760 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint53 path_alpha=0.248136 path_active=1
+RUNE_CAMERA frame=2820 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint53 path_alpha=0.370209 path_active=1
+RUNE_CAMERA frame=2880 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint53 path_alpha=0.496074 path_active=1
+RUNE_CAMERA frame=2940 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint53 path_alpha=0.618866 path_active=1
+RUNE_CAMERA frame=3000 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint53 path_alpha=0.744492 path_active=1
+RUNE_CAMERA frame=3060 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint53 path_alpha=0.873215 path_active=1
+RUNE_CAMERA frame=3120 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint54 path_alpha=0.007865 path_active=1
+RUNE_CAMERA frame=3180 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint54 path_alpha=0.142904 path_active=1
+RUNE_CAMERA frame=3240 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint54 path_alpha=0.280769 path_active=1
+RUNE_CAMERA frame=3300 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint54 path_alpha=0.423382 path_active=1
+RUNE_CAMERA frame=3360 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint54 path_alpha=0.561547 path_active=1
+RUNE_CAMERA frame=3420 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint54 path_alpha=0.705821 path_active=1
+RUNE_CAMERA frame=3480 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint54 path_alpha=0.847052 path_active=1
+RUNE_CAMERA frame=3540 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint55 path_alpha=0.000701 path_active=1
+RUNE_CAMERA frame=3600 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint55 path_alpha=0.145985 path_active=1
+RUNE_CAMERA frame=3660 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint55 path_alpha=0.277333 path_active=1
+RUNE_CAMERA frame=3720 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint55 path_alpha=0.393835 path_active=1
+RUNE_CAMERA frame=3780 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint55 path_alpha=0.496762 path_active=1
+RUNE_CAMERA frame=3840 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint55 path_alpha=0.584686 path_active=1
+RUNE_CAMERA frame=3900 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint55 path_alpha=0.659666 path_active=1
+RUNE_CAMERA frame=3960 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint55 path_alpha=0.726577 path_active=1
+RUNE_CAMERA frame=4020 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint55 path_alpha=0.782142 path_active=1
+RUNE_CAMERA frame=4080 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint55 path_alpha=0.829612 path_active=1
+RUNE_CAMERA frame=4140 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint55 path_alpha=0.870271 path_active=1
+RUNE_CAMERA frame=4200 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint55 path_alpha=0.902973 path_active=1
+RUNE_CAMERA frame=4260 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint55 path_alpha=0.931158 path_active=1
+RUNE_CAMERA frame=4320 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint55 path_alpha=0.955255 path_active=1
+RUNE_CAMERA frame=4380 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint55 path_alpha=0.974869 path_active=1
+RUNE_CAMERA frame=4440 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint55 path_alpha=0.991522 path_active=1
+RUNE_CAMERA frame=4500 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint74 path_alpha=0.099466 path_active=1
+RUNE_CAMERA frame=4560 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint74 path_alpha=0.307719 path_active=1
+RUNE_CAMERA frame=4620 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint74 path_alpha=0.492149 path_active=1
+RUNE_CAMERA frame=4680 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint74 path_alpha=0.650400 path_active=1
+RUNE_CAMERA frame=4740 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint74 path_alpha=0.793600 path_active=1
+RUNE_CAMERA frame=4800 map=SailingShip.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 camera=CineCamera0 point=CineInterpolationPoint74 path_alpha=0.912929 path_active=1

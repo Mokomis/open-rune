@@ -1,0 +1,28 @@
+Cmdline: /system/bin/simpleperf record -p 21458 --duration 10 -f 1000 -g -o /data/local/tmp/rune-particle-perf.data
+Arch: arm64
+Event: cpu-cycles (type 0, config 0)
+Samples: 8630
+Event count: 16765107584
+
+Overhead  Symbol
+13.36%    std::__ndk1::__hash_iterator<std::__ndk1::__hash_node<std::__ndk1::__hash_value_type<std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char>>, std::__ndk1::pair<int, int>>, void*>*> std::__ndk1::__hash_table<std::__ndk1::__hash_value_type<std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char>>, std::__ndk1::pair<int, int>>, std::__ndk1::__unordered_map_hasher<std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char>>, std::__ndk1::__hash_value_type<std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char>>, std::__ndk1::pair<int, int>>, std::__ndk1::hash<std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char>>>, std::__ndk1::equal_to<std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char>>>, true>, std::__ndk1::__unordered_map_equal<std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char>>, std::__ndk1::__hash_value_type<std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char>>, std::__ndk1::pair<int, int>>, std::__ndk1::equal_to<std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char>>>, std::__ndk1::hash<std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char>>>, true>, std::__ndk1::allocator<std::__ndk1::__hash_value_type<std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char>>, std::__ndk1::pair<int, int>>>>::find<std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char>>>(std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char>> const&)
+6.89%     Frame::RunExpr(Expression*, UObject*, UObject*, void*)
+5.53%     @plt
+4.94%     VertexLight::GetVertexLight(vec3T<float> const&, vec3T<float> const&, bool, bool)
+3.92%     ExpressionValue::Deinit()
+2.69%     VertexLight::GetVertexFog(vec3T<float> const&)
+2.51%     BspClipper::DrawSpan(short, short, short, bool)
+2.37%     UStruct::FindMemberProperty(NameString const&) const
+2.26%     NameString::NameString(char const*)
+2.23%     ExpressionValue::operator=(ExpressionValue const&)
+2.10%     Frame::CallNative(UFunction*, UObject*, ArrayView<ExpressionValue> const&)
+1.87%     NameString::GetIndex(std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char>> const&)
+1.56%     je_free
+1.53%     RuneParticles::ArrayView::Resolve(RuneParticles::Field) const
+1.45%     UActor::UpdateBspInfo()
+1.44%     std::__ndk1::__murmur2_or_cityhash<unsigned long, 64ul>::operator()[abi:ne180000](void const*, unsigned long) const
+1.24%     __strlen_aarch64
+1.22%     Frame::InitVariables()
+1.03%     UObject::IsA(NameString const&) const
+1.01%     NameStringToEventName(NameString const&, EventName&)
+1.01%     __memcpy_aarch64_nt

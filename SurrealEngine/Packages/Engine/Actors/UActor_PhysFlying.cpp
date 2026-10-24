@@ -64,5 +64,7 @@ void UActor::TickFlying(float elapsed)
 	}
 
 	RecomputeVelocityFromDisplacement(elapsed);
-	Velocity().z = 0.0f;
+	// Rune rope climbing drives vertical velocity from PlayerMove while using
+	// PHYS_Flying. Clearing it each tick prevents acceleration up the rope.
+	if (!engine->LaunchInfo.IsRune()) Velocity().z = 0.0f;
 }

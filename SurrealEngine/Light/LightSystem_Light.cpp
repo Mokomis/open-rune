@@ -5,12 +5,12 @@
 #include "Engine.h"
 #include "Render/RenderSubsystem.h"
 #include "Math/hsb.h"
-#include "Packages/Engine/Actors/Brush/UMover.h"
+#include "Packages/Engine/Actors/Brush/MovingBrush.h"
 #include "Packages/Engine/Actors/Info/UZoneInfo.h"
 #include "Packages/Engine/Resources/Level/UPolys.h"
 #include "Packages/Engine/Resources/Level/UModel.h"
 
-TextureInfo LightSystem::GetMoverLightmap(UMover* mover, const Poly& poly, UZoneInfo* zoneActor, UModel* model)
+TextureInfo LightSystem::GetMoverLightmap(UBrush* mover, const Poly& poly, UZoneInfo* zoneActor, UModel* model)
 {
 	Coords localCoords;
 	localCoords.Origin = -poly.Base;
@@ -21,7 +21,7 @@ TextureInfo LightSystem::GetMoverLightmap(UMover* mover, const Poly& poly, UZone
 	vec3 scale = mover->MainScale().Scale;
 
 	mat4 objectToWorld;
-	if (mover->bDynamicLightMover())
+	if (MovingBrushDynamicLight(mover))
 	{
 		vec3 moverLocation = mover->Location();
 		Rotator moverRotation = mover->Rotation();
@@ -29,8 +29,8 @@ TextureInfo LightSystem::GetMoverLightmap(UMover* mover, const Poly& poly, UZone
 	}
 	else
 	{
-		vec3 moverLocation = mover->BasePos() + mover->KeyPos()[mover->BrushRaytraceKey()];
-		Rotator moverRotation = mover->BaseRot() + mover->KeyRot()[mover->BrushRaytraceKey()];
+		vec3 moverLocation = mover->GetVector("BasePos") + MovingBrushKeyPos(mover, mover->GetByte("BrushRaytraceKey"));
+		Rotator moverRotation = mover->GetRotator("BaseRot") + MovingBrushKeyRot(mover, mover->GetByte("BrushRaytraceKey"));
 		objectToWorld = mat4::translate(moverLocation) * Coords::Rotation(moverRotation).ToMatrix() * mat4::scale(scale) * mat4::translate(-mover->PrePivot()) * localCoords.ToMatrix();
 	}
 	Coords worldCoords = Coords::FromMatrix(objectToWorld);
@@ -66,7 +66,7 @@ TextureInfo LightSystem::GetMoverLightmap(UMover* mover, const Poly& poly, UZone
 		model, poly.BrushPolyIndex, worldCoords, zoneActor,
 		(objectToWorld * vec4(mover->Light.Center, 1.0f)).xyz(),
 		mover->Light.Radius * std::max(scale.x, std::max(scale.y, scale.z)),
-		mover->bDynamicLightMover() ? mover : nullptr, mover->bSpecialLit());
+		MovingBrushDynamicLight(mover) ? mover : nullptr, mover->bSpecialLit());
 }
 
 TextureInfo LightSystem::GetLevelLightmap(BspSurface& surface, UZoneInfo* zoneActor, UModel* model)
@@ -79,9 +79,9 @@ TextureInfo LightSystem::GetLevelLightmap(BspSurface& surface, UZoneInfo* zoneAc
 	return GetLightmap(model, surface.LightMap, mapCoords, zoneActor, surface.Center, surface.Radius, nullptr, surface.PolyFlags & PF_SpecialLit);
 }
 
-TextureInfo LightSystem::GetLightmap(UModel* model, int lightmapIndex, const Coords& coords, UZoneInfo* zoneActor, const vec3& worldLocation, float radius, UMover* dynamicMover, bool specialLit)
+TextureInfo LightSystem::GetLightmap(UModel* model, int lightmapIndex, const Coords& coords, UZoneInfo* zoneActor, const vec3& worldLocation, float radius, UBrush* dynamicMover, bool specialLit)
 {
-	if (lightmapIndex < 0)
+	if (lightmapIndex < 0 || (size_t)lightmapIndex >= model->LightMap.size())
 		return {};
 
 	LightMapIndex& lmindex = model->LightMap[lightmapIndex];

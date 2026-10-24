@@ -13,6 +13,7 @@ import subprocess
 import time
 
 CASES = {
+    'rope-deepunder3': (600, ['--es','map','DeepUnder3.run','--es','saveTest','campaign-rope-deepunder3','--ez','ropeProbe','true'], 'RUNE_ROPE_PROBE_OK'),
     'limb-head': (360, ['--es','enemy','GoblinWarrior','--ei','limbJoint','20'], 'RUNE_LIMB_OK'),
     'limb-left': (360, ['--es','enemy','GoblinWarrior','--ei','limbJoint','9'], 'RUNE_LIMB_OK'),
     'limb-right': (360, ['--es','enemy','GoblinWarrior','--ei','limbJoint','15'], 'RUNE_LIMB_OK'),

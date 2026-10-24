@@ -1,6 +1,15 @@
 
 #include "Precomp.h"
 #include "RuneDynamicProbe.h"
+#include "RunePolyobjProbe.h"
+#include "RuneCampaignNativeProbe.h"
+#include "RuneCameraProbe.h"
+#include "RunePolyobjNativeProbe.h"
+#include "RuneAudioProbe.h"
+#include "RuneNavigationCanvasProbe.h"
+#include "RuneCollisionProbe.h"
+#include "RuneParticleProbe.h"
+#include "RuneCoreVectorProbe.h"
 #include "Utils/Exception.h"
 #include "Utils/Logger.h"
 #include "Utils/CommandLine.h"
@@ -210,6 +219,13 @@ int GameApp::main(Array<std::string> args)
 				for (size_t i=0;i<model->Joints.size();i++) if (flags[i]!=(uint8_t)model->Joints[i].Flags) throw std::runtime_error("Joint flag VM binding failed");
 				std::cout << "RUNE_NATIVE_BINDINGS_OK\n";
 				RunRuneDynamicProbe(probe);
+				RunRuneCampaignNativeProbe(probe);
+				RunRuneCoreVectorProbe(probe);
+				RunRuneCameraProbe(probe);
+				RunRunePolyobjNativeProbe(probe);
+				RuneAudioProbe::Run(probe);
+				RunRuneNavigationCanvasProbe(probe);
+				RunRuneCollisionProbe(probe);
 				std::string objPath=commandline->GetArg("", "--probe-obj", "");
 				if (!objPath.empty())
 				{
@@ -229,6 +245,28 @@ int GameApp::main(Array<std::string> args)
 					auto* level=UObject::Cast<ULevel>(probe.packages->LoadMap(map)->GetUObject("Level", "MyLevel"));
 					if (!level) throw std::runtime_error("Level object not found");
 					std::cout << "RUNE_LEVEL_OK map=" << map << " actors=" << level->Actors.size() << '\n';
+					if(commandline->HasArg("", "--probe-polyobj")) RunRunePolyobjProbe(probe,level);
+					if(commandline->HasArg("", "--probe-particles")) RunRuneParticleProbe(probe,level);
+					if(commandline->HasArg("", "--probe-map-inventory"))
+						for(auto* actor:level->Actors) if(actor) {
+							std::cout<<"RUNE_MAP_ACTOR "<<std::quoted(actor->Name.ToString())<<' '<<std::quoted(actor->Class->Name.ToString())
+								<<' '<<std::quoted(actor->Tag().ToString())<<' '<<std::quoted(actor->Event().ToString())
+								<<' '<<actor->Location().x<<' '<<actor->Location().y<<' '<<actor->Location().z;
+							for(const char* prop:{"URL","NextOrder","NextOrderTag","Orders","OrderTag","OtherTag","AttachTag","InitialState","Physics","bWaitToBeTriggered","bDestroyable","Position","RateModifier","PauseTime","bInterpInstant","bSplineThruPoints","bEndOfPath","bSkipNextPath","StartSpeed","EndSpeed","DrawType","ParticleType","ParticleCount","NumConPts","SystemLifeSpan","bSystemOneShot","bSystemTicks","bEventDeath","bEventSystemInit","bEventSystemTick","bEventParticleTick","SpewerDamage","SpewerLength","SpewerRadius","bAutoStart","MsgLocation"}) {
+								auto* property=actor->Class->FindMemberProperty(prop);
+								std::string value;
+								if(property && property->ValueType==ExpressionValueType::ValueString) value=actor->GetString(prop);
+								else if(property && property->ValueType==ExpressionValueType::ValueName) value=actor->GetName(prop).ToString();
+								else if(property && property->ValueType==ExpressionValueType::ValueBool) value=actor->GetBool(prop)?"true":"false";
+								else if(property && property->ValueType==ExpressionValueType::ValueInt) value=std::to_string(actor->GetInt(prop));
+								else if(property && property->ValueType==ExpressionValueType::ValueByte) value=std::to_string(actor->GetByte(prop));
+								else if(property && property->ValueType==ExpressionValueType::ValueFloat) value=std::to_string(actor->GetFloat(prop));
+								else if(property && std::string(prop)=="MsgLocation") { auto v=actor->GetVector(prop); value=std::to_string(v.x)+","+std::to_string(v.y)+","+std::to_string(v.z); }
+								std::cout<<' '<<std::quoted(value);
+							}
+							std::cout<<'\n';
+						}
+
 				}
 				return 0;
 			}

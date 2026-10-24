@@ -1,10 +1,11 @@
 
 #include "Precomp.h"
+#include "Packages/Engine/Resources/Level/UModel.h"
 #include "TraceTest.h"
 #include "Collision/BottomLevel/TraceAABBModel.h"
 #include "Collision/BottomLevel/TraceRayModel.h"
 #include "Packages/Engine/Actors/UActor.h"
-#include "Packages/Engine/Actors/Brush/UMover.h"
+#include "Packages/Engine/Actors/Brush/MovingBrush.h"
 #include "Packages/Engine/Actors/Info/ULevelInfo.h"
 
 CollisionHitList TraceTester::Trace(const vec3& from, const vec3& to, float height, float radius, bool traceActors, bool traceWorld, bool visibilityOnly)
@@ -192,9 +193,9 @@ static vec3 CylinderHitNormal(const dvec3& hitpos, UActor* actor, double boxHeig
 
 void TraceTester::TraceActor(UActor* actor, const dvec3& origin, double tmin, const dvec3& dirNormalized, double tmax, double height, double radius, bool traceActors, bool traceWorld, bool visibilityOnly, CollisionHitList& hits)
 {
-	if (UMover* mover = UObject::TryCast<UMover>(actor))
+	if (UBrush* mover = GetMovingBrush(actor))
 	{
-		if (!traceWorld)
+		if (!traceWorld || !mover->Brush() || mover->Brush()->Nodes.empty())
 			return;
 
 		CollisionHitList brushHits;
@@ -227,7 +228,10 @@ void TraceTester::TraceActor(UActor* actor, const dvec3& origin, double tmin, co
 			// AABB/Triangle intersect
 			TraceAABBModel tracemodel;
 			dvec3 extents = { (double)radius, (double)radius, (double)height };
-			extents /= dvec3(std::abs(scale.x), std::abs(scale.y), std::abs(scale.z));
+			if (IsRunePolyobj(mover))
+				extents = dvec3(MovingBrushLocalExtents(mover, vec3((float)radius, (float)radius, (float)height)));
+			else
+				extents /= dvec3(std::abs(scale.x), std::abs(scale.y), std::abs(scale.z));
 			brushHits = tracemodel.Trace(mover, mover->Brush(), localOrigin, localTMin, localDirection, localTMax, extents, visibilityOnly);
 		}
 

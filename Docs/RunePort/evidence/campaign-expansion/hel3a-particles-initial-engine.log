@@ -1,0 +1,72 @@
+Game: Rune Classic (Version: 1.11)
+Loaded Engine settings
+Loaded key bindings
+SHA1Sums of some system files:
+Core.u: 855ddda943e614473ad4d07707745eededf61e16
+Engine.u: 068b818ffbbfa7d698715c1fb727ea521285b3f5
+ANDROID_PACING extension=VK_GOOGLE_display_timing
+RUNE_VULKAN_OVERLAP enabled=1
+Vulkan device: Adreno (TM) 829
+Vulkan device type: integrated gpu
+Vulkan version: 1.4.295 (api) 512.842.44 (driver)
+Audio device initialized
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+Loaded level Entry.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Entry.Mutator0
+Loaded level Hel3a.run with game class SinglePlayerShipwreck
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Hel3a.Mutator1
+Team 0
+Login: Ragnar
+Logged in pawn ShipWreckRagnar
+All inventory from Ragnar is accepted
+AutoSave Checkpoint at Level Start
+RUNE_UPSCALE mode=native scale=1.000000
+RUNE_VISUAL mode=original
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000
+Unknown command: LANGUAGE
+Unknown command: LANGUAGE
+Unknown command: ISADDON
+ANDROID_SWAPCHAIN requested=2520x1680 current=2520x1680 buffer=1680x2520 transform=2
+ANDROID_PACING active=1 initialized=1 target_fps=120 refresh_ns=8333333 library=androidx-2.1.3
+ANDROID_PRESENT images=5 mode=1
+RUNE_PARTICLE_UNSUPPORTED class=SmallFire feature=emitter-system-coordinates
+RUNE_PARTICLE_UNSUPPORTED class=TorchFire feature=emitter-system-coordinates
+RUNE_PARTICLE_UNSUPPORTED class=FireSpewer feature=emitter-system-coordinates
+RUNE_CAMERA frame=60 map=Hel3a.run state=PlayerWalking physics=1 distance=131.134216 alpha=1.000000 fading=0 actor_yaw=32728 view_yaw=32728 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=120 map=Hel3a.run state=PlayerWalking physics=1 distance=131.134216 alpha=1.000000 fading=0 actor_yaw=32728 view_yaw=32728 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=180 map=Hel3a.run state=PlayerWalking physics=1 distance=131.134216 alpha=1.000000 fading=0 actor_yaw=32728 view_yaw=32728 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=240 map=Hel3a.run state=PlayerWalking physics=1 distance=131.134216 alpha=1.000000 fading=0 actor_yaw=32728 view_yaw=32728 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=300 map=Hel3a.run state=PlayerWalking physics=1 distance=131.134216 alpha=1.000000 fading=0 actor_yaw=32728 view_yaw=32728 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=360 map=Hel3a.run state=PlayerWalking physics=1 distance=131.134216 alpha=1.000000 fading=0 actor_yaw=32728 view_yaw=32728 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=420 map=Hel3a.run state=PlayerWalking physics=1 distance=131.134216 alpha=1.000000 fading=0 actor_yaw=32728 view_yaw=32728 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=480 map=Hel3a.run state=PlayerWalking physics=1 distance=131.134216 alpha=1.000000 fading=0 actor_yaw=32728 view_yaw=32728 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=540 map=Hel3a.run state=PlayerWalking physics=1 distance=131.134216 alpha=1.000000 fading=0 actor_yaw=32728 view_yaw=32728 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=600 map=Hel3a.run state=PlayerWalking physics=1 distance=131.134216 alpha=1.000000 fading=0 actor_yaw=32728 view_yaw=32728 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=660 map=Hel3a.run state=PlayerWalking physics=1 distance=131.134216 alpha=1.000000 fading=0 actor_yaw=32728 view_yaw=32728 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=720 map=Hel3a.run state=PlayerWalking physics=1 distance=131.134216 alpha=1.000000 fading=0 actor_yaw=32728 view_yaw=32728 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=780 map=Hel3a.run state=PlayerWalking physics=1 distance=131.134216 alpha=1.000000 fading=0 actor_yaw=32728 view_yaw=32728 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=840 map=Hel3a.run state=PlayerWalking physics=1 distance=131.134216 alpha=1.000000 fading=0 actor_yaw=32728 view_yaw=32728 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=900 map=Hel3a.run state=PlayerWalking physics=1 distance=131.134216 alpha=1.000000 fading=0 actor_yaw=32728 view_yaw=32728 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=960 map=Hel3a.run state=PlayerWalking physics=1 distance=131.134216 alpha=1.000000 fading=0 actor_yaw=32728 view_yaw=32728 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1020 map=Hel3a.run state=PlayerWalking physics=1 distance=131.134216 alpha=1.000000 fading=0 actor_yaw=32728 view_yaw=32728 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1080 map=Hel3a.run state=PlayerWalking physics=1 distance=131.134216 alpha=1.000000 fading=0 actor_yaw=32728 view_yaw=32728 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1140 map=Hel3a.run state=PlayerWalking physics=1 distance=131.134216 alpha=1.000000 fading=0 actor_yaw=32728 view_yaw=32728 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1200 map=Hel3a.run state=PlayerWalking physics=1 distance=131.134216 alpha=1.000000 fading=0 actor_yaw=32728 view_yaw=32728 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1260 map=Hel3a.run state=PlayerWalking physics=1 distance=131.134216 alpha=1.000000 fading=0 actor_yaw=32728 view_yaw=32728 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1320 map=Hel3a.run state=PlayerWalking physics=1 distance=131.134216 alpha=1.000000 fading=0 actor_yaw=32728 view_yaw=32728 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1380 map=Hel3a.run state=PlayerWalking physics=1 distance=131.134216 alpha=1.000000 fading=0 actor_yaw=32728 view_yaw=32728 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1440 map=Hel3a.run state=PlayerWalking physics=1 distance=131.134216 alpha=1.000000 fading=0 actor_yaw=32728 view_yaw=32728 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1500 map=Hel3a.run state=PlayerWalking physics=1 distance=131.134216 alpha=1.000000 fading=0 actor_yaw=32728 view_yaw=32728 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1560 map=Hel3a.run state=PlayerWalking physics=1 distance=131.134216 alpha=1.000000 fading=0 actor_yaw=32728 view_yaw=32728 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1620 map=Hel3a.run state=PlayerWalking physics=1 distance=131.134216 alpha=1.000000 fading=0 actor_yaw=32728 view_yaw=32728 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1680 map=Hel3a.run state=PlayerWalking physics=1 distance=131.134216 alpha=1.000000 fading=0 actor_yaw=32728 view_yaw=32728 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1740 map=Hel3a.run state=PlayerWalking physics=1 distance=131.134216 alpha=1.000000 fading=0 actor_yaw=32728 view_yaw=32728 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1800 map=Hel3a.run state=PlayerWalking physics=1 distance=131.134216 alpha=1.000000 fading=0 actor_yaw=32728 view_yaw=32728 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_VULKAN_PROFILE uploads_ms=0.166496 acquire_ms=0.031176 encode_ms=0.012790 submit_ms=0.111133 present_ms=0.196444 fence_ms=0.007185 gpu_interval_ms=9.782406 gpu_wait_ms=0.000345 gpu_scene_ms=9.358875 gpu_present_ms=0.423185 gpu_samples=1800
+RUNE_RENDER_PROFILE scene_ms=3.789652 unlock_ms=0.556053
+RUNE_CAMERA frame=1860 map=Hel3a.run state=PlayerWalking physics=1 distance=131.134216 alpha=1.000000 fading=0 actor_yaw=32728 view_yaw=32728 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PROFILE frames=1800 fps=68.889839 mean_ms=14.515929 p50_ms=14.485000 p95_ms=15.645729 pacing_ms=0.000045 tick_ms=10.169140 render_ms=4.346744
+RUNE_CAMERA frame=1920 map=Hel3a.run state=PlayerWalking physics=1 distance=131.134216 alpha=1.000000 fading=0 actor_yaw=32728 view_yaw=32728 camera=None point=None path_alpha=0.000000 path_active=0

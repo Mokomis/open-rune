@@ -1,0 +1,17 @@
+{
+  "map": "HelLift",
+  "passed_entry": true,
+  "observed_seconds": 63.22,
+  "states": [
+    [
+      "HelLift.run",
+      "PlayerWalking"
+    ]
+  ],
+  "player_died": false,
+  "presented_fps": 119.24180350045191,
+  "natural_target": null,
+  "reached_target": null,
+  "error": "",
+  "coverage": "stationary entry and original scripts; not traversal or complete level validation"
+}

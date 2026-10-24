@@ -65,6 +65,7 @@ public:
 	bool PlaySound(UActor* Actor, int Id, USound* Sound, vec3 Location, float Volume, float Radius, float Pitch, bool isTalk);
 	void StopSound(UActor* Actor, int Id);
 	void ActorDestroyed(UActor* Actor);
+	void StopAllEffects();
 	void StopSounds();
 
 	void BreakpointTriggered();
@@ -73,6 +74,7 @@ public:
 	AudioDevice* GetDevice() { return m_Device.get(); }
 
 private:
+	friend struct RuneAudioProbe;
 	void StartAmbience();
 	void UpdateAmbience();
 	void UpdateSounds(const mat4& listener);

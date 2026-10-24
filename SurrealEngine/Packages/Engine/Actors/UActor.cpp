@@ -1,5 +1,6 @@
 
 #include "Precomp.h"
+#include "RuneParticles.h"
 #include "UActor.h"
 #include "Packages/Core/UClass.h"
 #include "Packages/Engine/UViewport.h"
@@ -188,9 +189,20 @@ void UActor::Tick(float elapsed)
 		LatentRunState latentState = StateFrame->GetLatentState();
 		if (latentState == LatentRunState::Sleep)
 		{
-			LatentFloat() = std::max(LatentFloat() - elapsed, 0.0f);
-			if (LatentFloat() == 0.0f)
-				StateFrame->SetLatentState(LatentRunState::Continue);
+			if (engine->LaunchInfo.IsRune())
+			{
+				// Original execPollSleep also services WaitForRelease. Release
+				// sets the countdown negative; wake on the next actor tick.
+				LatentFloat() -= elapsed;
+				if (LatentFloat() < elapsed * 0.5f)
+					StateFrame->SetLatentState(LatentRunState::Continue);
+			}
+			else
+			{
+				LatentFloat() = std::max(LatentFloat() - elapsed, 0.0f);
+				if (LatentFloat() == 0.0f)
+					StateFrame->SetLatentState(LatentRunState::Continue);
+			}
 		}
 		else if (latentState == LatentRunState::FinishInterpolation)
 		{
@@ -207,6 +219,11 @@ void UActor::Tick(float elapsed)
 	TickPhysics(elapsed);
 	TickRuneDynamics(this, elapsed);
 	UpdateRuneAttachments(this);
+
+	// Rune native particles share the original reflected ParticleArray with
+	// scripts and saves. Rendering consumes this state without ticking twice.
+	RuneParticles::Tick(this, elapsed);
+	if (engine->LaunchInfo.IsRune() && bDeleteMe()) return;
 
 	if (TimerRate() > 0.0f) // Role() == ROLE_Authority && RemoteRole() == ROLE_AutonomousProxy
 	{

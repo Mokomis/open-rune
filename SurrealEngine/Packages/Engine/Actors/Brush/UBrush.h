@@ -16,4 +16,12 @@ public:
 	Scale& TempScale() { return Value<Scale>(PropOffsets_Brush.TempScale); }
 	UObject*& UnusedLightMesh() { return Value<UObject*>(PropOffsets_Brush.UnusedLightMesh); }
 	BitfieldBool bColored() { return BoolValue(PropOffsets_Brush.bColored); }
+	// LightSystem info
+	struct
+	{
+		bool Calculated = false;
+		vec3 Center = { 0.0f };
+		float Radius = 0.0f;
+		int MoverID = 0;
+	} Light;
 };

@@ -3,7 +3,7 @@
 #include "LightSystem.h"
 #include "RenderDevice/RenderDevice.h"
 #include "FogmapBuilder.h"
-#include "Packages/Engine/Actors/Brush/UMover.h"
+#include "Packages/Engine/Actors/Brush/MovingBrush.h"
 #include "Packages/Engine/Actors/Info//UZoneInfo.h"
 #include "Packages/Engine/Resources/Level/UModel.h"
 #include "Packages/Engine/Resources/Level/UPolys.h"
@@ -19,7 +19,7 @@
 #define NOFOG
 #endif
 
-TextureInfo LightSystem::GetMoverFogmap(UMover* mover, const Poly& poly, UZoneInfo* zoneActor, UModel* model)
+TextureInfo LightSystem::GetMoverFogmap(UBrush* mover, const Poly& poly, UZoneInfo* zoneActor, UModel* model)
 {
 	Coords localCoords;
 	localCoords.Origin = -poly.Base;
@@ -27,8 +27,8 @@ TextureInfo LightSystem::GetMoverFogmap(UMover* mover, const Poly& poly, UZoneIn
 	localCoords.YAxis = poly.TextureV;
 	localCoords.ZAxis = poly.Normal;
 
-	vec3 moverLocation = mover->Location();// mover->BasePos() + mover->KeyPos()[mover->BrushRaytraceKey()];
-	Rotator moverRotation = mover->Rotation();// mover->BaseRot() + mover->KeyRot()[mover->BrushRaytraceKey()];
+	vec3 moverLocation = mover->Location();// mover->GetVector("BasePos") + MovingBrushKeyPos(mover, mover->GetByte("BrushRaytraceKey"));
+	Rotator moverRotation = mover->Rotation();// mover->GetRotator("BaseRot") + MovingBrushKeyRot(mover, mover->GetByte("BrushRaytraceKey"));
 	mat4 objectToWorld = mat4::translate(moverLocation) * Coords::Rotation(moverRotation).ToMatrix() * mat4::scale(mover->MainScale().Scale) * mat4::translate(-mover->PrePivot()) * localCoords.ToMatrix();
 	Coords worldCoords = Coords::FromMatrix(objectToWorld);
 	return GetFogmap(model, poly.BrushPolyIndex, worldCoords, zoneActor);
@@ -49,7 +49,7 @@ TextureInfo LightSystem::GetFogmap(UModel* model, int lightmapIndex, const Coord
 #ifdef NOFOG
 	return {};
 #else
-	if (!zoneActor || !zoneActor->bFogZone() || lightmapIndex < 0)
+	if (!zoneActor || !zoneActor->bFogZone() || lightmapIndex < 0 || (size_t)lightmapIndex >= model->LightMap.size())
 		return {};
 
 	uint32_t ambientID = (((uint32_t)zoneActor->AmbientHue()) << 16) | (((uint32_t)zoneActor->AmbientSaturation()) << 8) | (uint32_t)zoneActor->AmbientBrightness();

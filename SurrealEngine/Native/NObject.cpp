@@ -186,6 +186,8 @@ void NObject::RegisterFunctions()
 	RegisterVMNativeFunc_2("Object", "Tan", &NObject::Tan, 189);
 	RegisterVMNativeFunc_1("Object", "VRand", &NObject::VRand, 252);
 	RegisterVMNativeFunc_2("Object", "VSize", &NObject::VSize, 225);
+	if (engine->LaunchInfo.IsRune())
+		RegisterVMNativeFunc_2("Object", "VSize2D", &NObject::VSize2D_U227, 662);
 	RegisterVMNativeFunc_1("Object", "Warn", &NObject::Warn, 232);
 	RegisterVMNativeFunc_3("Object", "XorXor_BoolBool", &NObject::XorXor_BoolBool, 131);
 	RegisterVMNativeFunc_3("Object", "Xor_IntInt", &NObject::Xor_IntInt, 157);

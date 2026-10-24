@@ -59,6 +59,8 @@
 #include "RuneCombat.h"
 #include "RuneCombatProbe.h"
 #include "RuneSaveProbe.h"
+#include "RuneRopeProbe.h"
+#include "RuneParticleProfile.h"
 #include "VM/Frame.h"
 #include "VM/ScriptCall.h"
 #include "Video/VideoPlayer.h"
@@ -175,6 +177,7 @@ void Engine::Run()
 	int fireProbeFrame=commandline->GetArgInt("", "--probe-fire-frame", 0);
 	int probeFrame=0;
 	int profileFrames=commandline->GetArgInt("", "--profile-frames", 0);
+	RuneParticleProfile::Milliseconds = {};
 	std::vector<double> profileTimes;
 	double profileTick=0,profileRender=0,profilePacing=0;
 	int maxFps = clamp(commandline->GetArgInt("", "--maxfps", 0), 0, 1000);
@@ -189,6 +192,7 @@ void Engine::Run()
 	int combatStartFrame=0;
 	RuneCombatProbe advancedCombatProbe;
 	RuneSaveProbe saveProbe;
+	RuneRopeProbe ropeProbe;
 	bool sessionSavePending=false;
 	int fireHoldFrames=commandline->GetArgInt("", "--probe-fire-hold", 60);
 	int fireRepeat=commandline->GetArgInt("", "--probe-fire-repeat", 0);
@@ -206,6 +210,7 @@ void Engine::Run()
 
 	while (!quit)
 	{
+		RuneParticleProfile::Enabled = profileFrames > 0 && probeFrame >= 60 && probeFrame < 60 + profileFrames;
 		int sessionAction=RuneCombat::SessionRequest.exchange(0);
 		if (sessionAction) RuneCombat::Ready.store(false);
 		if (sessionAction>0 && sessionAction<5 && LaunchInfo.IsRune() && viewport->Actor())
@@ -392,9 +397,13 @@ void Engine::Run()
 		if (commandline->HasArg("", "--probe-camera") && LaunchInfo.IsRune() && viewport->Actor() && probeFrame%60==0)
 		{
 			auto* pawn=viewport->Actor();
+			UActor* camera=pawn->ViewTarget();
+			UActor* point=camera?camera->Target():nullptr;
 			LogMessage("RUNE_CAMERA frame="+std::to_string(probeFrame)+" map="+LevelInfo->URL.Map+" state="+pawn->GetStateName().ToString()+" physics="+std::to_string(pawn->Physics())+" distance="+std::to_string(pawn->GetFloat("CurrentDist"))+
 				" alpha="+std::to_string(pawn->GetFloat("ClientSideAlphaScale"))+" fading="+std::to_string(pawn->GetBool("bClientSideAlpha"))+
-				" actor_yaw="+std::to_string(pawn->Rotation().Yaw)+" view_yaw="+std::to_string(pawn->ViewRotation().Yaw));
+				" actor_yaw="+std::to_string(pawn->Rotation().Yaw)+" view_yaw="+std::to_string(pawn->ViewRotation().Yaw)+
+				" camera="+(camera?camera->Name.ToString():"None")+" point="+(point?point->Name.ToString():"None")+
+				" path_alpha="+std::to_string(camera?camera->PhysAlpha():0.0f)+" path_active="+std::to_string(camera?bool(camera->bInterpolating()):false));
 		}
         if(profileFrames>0 && probeFrame>60 && (int)profileTimes.size()<profileFrames) {
             auto ms=[](auto begin,auto end){return std::chrono::duration<double,std::milli>(end-begin).count();};
@@ -404,6 +413,8 @@ void Engine::Run()
                 std::sort(profileTimes.begin(),profileTimes.end());
                 double mean=(profilePacing+profileTick+profileRender)/profileFrames;
                 LogMessage("RUNE_PROFILE frames="+std::to_string(profileFrames)+" fps="+std::to_string(1000.0/mean)+" mean_ms="+std::to_string(mean)+" p50_ms="+std::to_string(profileTimes[profileFrames/2])+" p95_ms="+std::to_string(profileTimes[(profileFrames-1)*95/100])+" pacing_ms="+std::to_string(profilePacing/profileFrames)+" tick_ms="+std::to_string(profileTick/profileFrames)+" render_ms="+std::to_string(profileRender/profileFrames));
+                const auto& particles = RuneParticleProfile::Milliseconds;
+                LogMessage("RUNE_PARTICLE_PROFILE tick_ms="+std::to_string(particles[RuneParticleProfile::Tick]/profileFrames)+" bounds_ms="+std::to_string(particles[RuneParticleProfile::Bounds]/profileFrames)+" draw_ms="+std::to_string(particles[RuneParticleProfile::Draw]/profileFrames));
             }
         }
 		if (probeFrame==30 && !targetClass.empty() && LaunchInfo.IsRune() && viewport->Actor())
@@ -523,6 +534,7 @@ void Engine::Run()
 		if (remainingFrames > 0 && --remainingFrames == 0)
 		{
 			if(saveProbe.Active()) Exception::Throw("Bounded run ended before save probe completed");
+			if(ropeProbe.Active()) Exception::Throw("Bounded run ended before rope probe completed");
 			std::string capture = commandline->GetArg("", "--capture-frame", "");
 			if (!capture.empty())
 			{
@@ -634,6 +646,7 @@ void Engine::Run()
 			}
 		}
 		saveProbe.Tick(*this,probeFrame);
+		ropeProbe.Tick(*this,probeFrame);
 	}
 
 	LogMessage("Shutting down...");

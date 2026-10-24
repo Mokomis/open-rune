@@ -310,6 +310,7 @@ public class MainActivity extends SDLActivity {
             args.add("--save-directory="+new File(getFilesDir(),"validation-saves/"+saveTest).getAbsolutePath());
         }
         if(getIntent().getBooleanExtra("saveFlow",false)) args.add("--probe-save-flow");
+        if(getIntent().getBooleanExtra("ropeProbe",false)) args.add("--probe-rope");
         if(getIntent().hasExtra("resumeSlot")) args.add("--probe-resume-slot="+getIntent().getIntExtra("resumeSlot",-1));
         if(getIntent().hasExtra("mailbox")) args.add("--render-mailbox="+getIntent().getIntExtra("mailbox",1));
         int frames=getIntent().getIntExtra("frames",0);

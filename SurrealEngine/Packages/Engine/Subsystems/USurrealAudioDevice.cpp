@@ -489,10 +489,15 @@ void USurrealAudioDevice::StopSound(size_t index)
 	PlayingSounds[index] = {};
 }
 
-void USurrealAudioDevice::StopSounds()
+void USurrealAudioDevice::StopAllEffects()
 {
 	for (size_t i = 0; i < PlayingSounds.size(); i++)
 		StopSound(i);
+}
+
+void USurrealAudioDevice::StopSounds()
+{
+	StopAllEffects();
 
 	m_Device->PlayMusic(nullptr);
 	m_Viewport = nullptr;

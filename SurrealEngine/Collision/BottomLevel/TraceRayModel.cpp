@@ -1,6 +1,7 @@
 
 #include "Precomp.h"
 #include "TraceRayModel.h"
+#include "ModelSurfaceFlags.h"
 #include "Packages/Engine/Resources/Level/UModel.h"
 
 CollisionHitList TraceRayModel::Trace(UActor* owner, UModel* model, const dvec3& origin, double tmin, const dvec3& dirNormalized, double tmax, bool visibilityOnly)
@@ -81,7 +82,7 @@ bool TraceRayModel::TraceAnyHit(const dvec3& origin, double tmin, const dvec3& d
 
 double TraceRayModel::NodeRayIntersect(const dvec3& origin, double tmin, const dvec3& dirNormalized, double tmax, BspNode* node)
 {
-	if (node->NumVertices < 3 || (node->Surf >= 0 && Model->Surfaces[node->Surf].PolyFlags & PF_NotSolid))
+	if (node->NumVertices < 3 || (CollisionModelSurfaceFlags(Owner, Model, node->Surf) & PF_NotSolid))
 		return tmax;
 
 	// Test if plane is actually crossed.

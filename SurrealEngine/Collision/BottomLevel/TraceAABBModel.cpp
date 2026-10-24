@@ -1,6 +1,7 @@
 
 #include "Precomp.h"
 #include "TraceAABBModel.h"
+#include "ModelSurfaceFlags.h"
 #include "Packages/Engine/Resources/Level/UModel.h"
 
 CollisionHitList TraceAABBModel::Trace(UActor* owner, UModel* model, const dvec3& origin, double tmin, const dvec3& dirNormalized, double tmax, const dvec3& extents, bool visibilityOnly)
@@ -191,7 +192,7 @@ double TraceAABBModel::TriangleAABBIntersect(const dvec3& from, const dvec3& to,
 
 double TraceAABBModel::NodeAABBIntersect(const dvec3& origin, double tmin, const dvec3& dirNormalized, double tmax, const dvec3& extents, BspNode* node)
 {
-	if (node->NumVertices < 3 || (node->Surf >= 0 && Model->Surfaces[node->Surf].PolyFlags & PF_NotSolid))
+	if (node->NumVertices < 3 || (CollisionModelSurfaceFlags(Owner, Model, node->Surf) & PF_NotSolid))
 		return tmax;
 
 	dvec3 target = origin + dirNormalized * tmax;

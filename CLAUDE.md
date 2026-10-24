@@ -2,6 +2,39 @@
 
 Updated October 24, 2026. Read this before continuing. The user wants a native Android version of Rune Classic and needs another agent to continue when Codex usage runs out.
 
+## Campaign expansion checkpoint (October 24)
+
+The current source adds original Polyobj rendering/collision/keyed motion, camera
+path/event corrections, WaitForRelease/Release, waterline queries, effects-only
+StopAllSound, nearest navigation lookup, canvas projection, and native particle/
+beam rendering and lifecycle. HelLift falling and brush-surface crashes are fixed.
+Read [CAMPAIGN-EXPANSION.md](Docs/RunePort/CAMPAIGN-EXPANSION.md),
+[PARTICLES.md](Docs/RunePort/PARTICLES.md), [CAMPAIGN-GAPS.md](Docs/RunePort/CAMPAIGN-GAPS.md)
+and [CAMPAIGN-ROUTE.md](Docs/RunePort/CAMPAIGN-ROUTE.md) before continuing.
+
+Desktop and ARM headless fixtures pass. The corrected opening naturally reaches
+RagnarVillage2 and restores player control; DeepUnder3 original vine climbing,
+stopping and jumping off pass at 60/120 simulation steps. Save/load and original
+SinkingShip2 → DeepUnder1Odin → DeepUnder3 exit fixtures still pass. These are bounded
+checks, not a complete campaign traversal. HelLift has no suitable clear interval
+for the current rope fixture, so that rope case is not validated.
+
+**Performance remains active work.** Native 4x-MSAA Hel3a now shows its fire effects,
+but its initial particle build fell to67.64 displayed FPS. Local reflection caches,
+interned property names and the original hidden-particle guard reduced particle
+CPU time to0.80ms and raised the current sample to92.25FPS. SailingShip measured
+105.83FPS; a preceding HelLift checkpoint measured119.17FPS. Hardware refresh stays
+120Hz and Rune's per-app rule is unchanged. Do not advertise120FPS throughout the
+campaign. The next investigation is native rendering/MSAA bandwidth, with a bounded
+no-MSAA diagnostic control reaching113.80FPS. Default resolution and 4x-MSAA
+remain unchanged. See VULKAN-OPTIMIZATION-PLAN.md under Docs/RunePort; its
+renderer changes are proposals, not implemented work.
+
+No new game assets or saves belong in Git. The v0.6.1 pickup release is the last
+published release until a newer release is explicitly recorded. Current development
+APKs preserve the existing package and local signing key. Latest checkpoint logs
+are under `Docs/RunePort/evidence/campaign-expansion/`.
+
 ## Current outcome
 
 This is a SurrealEngine adaptation, not decompilation into a complete original C++ source project. It uses Rune's original packages, compiled UnrealScript, textures, sounds, maps and models. The new engine is native ARM64 Android code. It uses SDL2 and Vulkan, without Wine, Box64 or PC emulation.
@@ -127,3 +160,14 @@ Preserve original DroidDeck installation, saves, Punktfunk and OppoPilot setting
 Keep this repository private and preserve third-party licenses. Do not push AI-authored changes to SurrealEngine upstream; its NO-AI rule requests a separate fork. Do not force-push or commit signing keys, original game assets, local SDKs/toolchains or build outputs. The private release contains the development APK and investigation artifacts.
 
 When reporting progress, distinguish source support, headless probes, actual Android rendered behavior and unverified gameplay. The original game's campaign is not complete merely because a map renders.
+
+### Sequential repeat caveat
+
+After the no-MSAA diagnostic, restoring native 4x MSAA measured 54.375 displayed
+FPS in another stationary Hel3a sample. CPU tick increased to 5.923 ms and the
+combined GPU scene/resolve/postprocessing interval to 13.958 ms. The earlier
+92.250 FPS sample is therefore not a stable sustained result. These sequential
+runs do not isolate device state, and the source of this variation is unresolved.
+Do not attribute the full difference to antialiasing or advertise a fixed gain.
+The latest ARM headless suite passes, including SystemCoords, Core.VSize2D and
+hidden-particle assertions.

@@ -83,6 +83,10 @@ void UActor::TickFalling(float elapsed)
 		vec3 dirNormal = normalize(newVelocity);
 
 		CollisionHit hit = TryMove(moveDelta);
+		if (ShouldAbortMovementTick(PHYS_Falling)) break;
+		// Static/immovable actors reject TryMove with fraction zero and no hit
+		// actor. There is no wall event to dispatch in that case (HelLift).
+		if (hit.Fraction < 1.0f && !hit.Actor) break;
 		timeLeft -= timeLeft * hit.Fraction;
 
 		if (hit.Fraction < 1.0f)

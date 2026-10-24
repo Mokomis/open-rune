@@ -20,6 +20,7 @@ public:
 	static void StrLen(UObject* Self, const std::string& String, float& XL, float& YL);
 	static void StrLen_219(UObject* Self, const std::string& Text, int NumChars, int StartIndex, int& XL, int& YL);
 	static void TextSize(UObject* Self, const std::string& String, float& XL, float& YL);
+	static void TransformPoint_Rune(UObject* Self, const vec3& Point, int& X, int& Y);
 
 	// 227 Additions
 	static void Draw2DLine_U227(UObject* Self, Color& Col, vec3& Start, vec3& End);

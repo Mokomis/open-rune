@@ -6,10 +6,11 @@
 #include "VisibleMesh.h"
 #include "Packages/Engine/Resources/Mesh/USkelModel.h"
 #include "VisibleSprite.h"
+#include "VisibleRuneParticles.h"
 #include "Packages/Engine/UViewport.h"
 #include "Packages/Engine/Actors/Pawn/UPawn.h"
 #include "Packages/Engine/Actors/Pawn/UPlayerPawn.h"
-#include "Packages/Engine/Actors/Brush/UMover.h"
+#include "Packages/Engine/Actors/Brush/MovingBrush.h"
 
 void VisibleActor::Process(VisibleFrame* frame, UActor* actor)
 {
@@ -58,7 +59,13 @@ void VisibleActor::Process(VisibleFrame* frame, UActor* actor)
 		return;
 
 	EDrawType dt = (EDrawType)actor->DrawType();
-	if ((dt == DT_Mesh || (engine->LaunchInfo.IsRune() && (int)dt == 6)) && GetRuneDisplayMesh(actor))
+	if ((int)dt == 8 && RuneParticles::IsSystem(actor))
+	{
+		Type = dt;
+		Actor = actor;
+		frame->Actors.push_back(*this);
+	}
+	else if ((dt == DT_Mesh || (engine->LaunchInfo.IsRune() && (int)dt == 6)) && GetRuneDisplayMesh(actor))
 	{
 		Type = DT_Mesh;
 		Actor = actor;
@@ -70,7 +77,7 @@ void VisibleActor::Process(VisibleFrame* frame, UActor* actor)
 		Actor = actor;
 		frame->Actors.push_back(*this);
 	}
-	else if (dt == DT_Brush && actor->Brush() && UActor::TryCast<UMover>(actor))
+	else if (dt == DT_Brush && actor->Brush() && GetMovingBrush(actor))
 	{
 		Type = dt;
 		Actor = actor;
@@ -89,7 +96,7 @@ void VisibleActor::DrawOpaque(VisibleFrame* frame)
 			frame->Translucents.emplace_back(*this, dot(v, v));
 		}
 	}
-	else if (Type == DT_Sprite || Type == DT_SpriteAnimOnce)
+	else if (Type == DT_Sprite || Type == DT_SpriteAnimOnce || ((int)Type == 8 && engine->LaunchInfo.IsRune()))
 	{
 		// Assume all sprites are translucent for now
 		vec3 v = Actor->Location() - frame->ViewLocation.xyz();
@@ -108,7 +115,11 @@ void VisibleActor::DrawOpaque(VisibleFrame* frame)
 
 void VisibleActor::DrawTranslucent(VisibleFrame* frame)
 {
-	if (Type == DT_Mesh)
+	if ((int)Type == 8 && engine->LaunchInfo.IsRune())
+	{
+		DrawRuneParticles(frame, Actor);
+	}
+	else if (Type == DT_Mesh)
 	{
 		VisibleMesh vismesh;
 		vismesh.DrawMesh(frame, Actor, false, true);

@@ -16,7 +16,7 @@ class UActor;
 class CollisionHitList;
 class CollisionHit;
 struct TextureInfo;
-class UMover;
+class UBrush;
 
 struct LightmapTexture
 {
@@ -191,16 +191,16 @@ public:
 
 	void SetLevel(ULevel* level);
 
-	TextureInfo GetMoverLightmap(UMover* mover, const Poly& poly, UZoneInfo* zoneActor, UModel* model);
+	TextureInfo GetMoverLightmap(UBrush* mover, const Poly& poly, UZoneInfo* zoneActor, UModel* model);
 	TextureInfo GetLevelLightmap(BspSurface& surface, UZoneInfo* zoneActor, UModel* model);
 
-	TextureInfo GetMoverFogmap(UMover* mover, const Poly& poly, UZoneInfo* zoneActor, UModel* model);
+	TextureInfo GetMoverFogmap(UBrush* mover, const Poly& poly, UZoneInfo* zoneActor, UModel* model);
 	TextureInfo GetLevelFogmap(BspSurface& surface, UZoneInfo* zoneActor, UModel* model);
 
 	void InitVertexLight(VertexLight& vertexlight, UActor* actor, UZoneInfo* zoneActor);
 
 private:
-	TextureInfo GetLightmap(UModel* model, int lightmapIndex, const Coords& coords, UZoneInfo* zoneActor, const vec3& worldLocation, float radius, UMover* mover, bool specialLit);
+	TextureInfo GetLightmap(UModel* model, int lightmapIndex, const Coords& coords, UZoneInfo* zoneActor, const vec3& worldLocation, float radius, UBrush* mover, bool specialLit);
 	TextureInfo GetFogmap(UModel* model, int lightmapIndex, const Coords& coords, UZoneInfo* zoneActor);
 	void CheckLight(UActor* light);
 	void UpdateFogmapTexture(uint32_t* texels, UModel* model, const Coords& mapCoords, int lightMap, UZoneInfo* zoneActor);

@@ -6,15 +6,15 @@
 #include "RenderDevice/RenderDevice.h"
 #include "VM/ScriptCall.h"
 #include "Engine.h"
-#include "Packages/Engine/Actors/Brush/UMover.h"
+#include "Packages/Engine/Actors/Brush/MovingBrush.h"
 #include "Packages/Engine/Actors/Info/ULevelInfo.h"
 #include "Packages/Engine/Resources/Level/UModel.h"
 #include "Packages/Engine/Resources/Level/UPolys.h"
 
 bool VisibleBrush::Draw(VisibleFrame* frame, UActor* actor, bool translucentPass)
 {
-	UMover* mover = UActor::TryCast<UMover>(actor);
-	if (!mover)
+	UBrush* mover = GetMovingBrush(actor);
+	if (!mover || !mover->Brush() || !mover->Brush()->Polys)
 		return false;
 
 	engine->render->Stats.Actors++;
@@ -46,7 +46,7 @@ bool VisibleBrush::Draw(VisibleFrame* frame, UActor* actor, bool translucentPass
 	return needTranslucentPass;
 }
 
-bool VisibleBrush::DrawBrushPoly(VisibleFrame* frame, UModel* model, const Poly& poly, int pass, UMover* mover, bool translucentPass)
+bool VisibleBrush::DrawBrushPoly(VisibleFrame* frame, UModel* model, const Poly& poly, int pass, UBrush* mover, bool translucentPass)
 {
 	uint32_t PolyFlags = poly.PolyFlags;
 

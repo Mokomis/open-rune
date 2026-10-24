@@ -1,0 +1,17 @@
+{
+  "map": "SailingShip",
+  "passed_entry": true,
+  "observed_seconds": 52.17,
+  "states": [
+    [
+      "SailingShip.run",
+      "Scripting"
+    ]
+  ],
+  "player_died": false,
+  "presented_fps": 105.82986987006532,
+  "natural_target": null,
+  "reached_target": null,
+  "error": "",
+  "coverage": "stationary entry and original scripts; not traversal or complete level validation"
+}

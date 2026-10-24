@@ -9,6 +9,7 @@
 #include "Packages/Engine/UCanvas.h"
 #include "Packages/Engine/UClient.h"
 #include "Render/RenderSubsystem.h"
+#include <cmath>
 
 #ifdef _MSC_VER
 #pragma warning(disable: 4244) // warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
@@ -32,6 +33,8 @@ void NCanvas::RegisterFunctions()
 		RegisterVMNativeFunc_5("Canvas", "StrLen", &NCanvas::StrLen_219, 467); // Maybe only in KHG?
 	}
 	RegisterVMNativeFunc_3("Canvas", "TextSize", &NCanvas::TextSize, 470);
+	if (engine->LaunchInfo.IsRune())
+		RegisterVMNativeFunc_3("Canvas", "TransformPoint", &NCanvas::TransformPoint_Rune, 492);
 	if (engine->LaunchInfo.IsUnreal1_227())
 	{
 		RegisterVMNativeFunc_3("Canvas", "Draw2DLine", &NCanvas::Draw2DLine_U227, 1750);
@@ -63,6 +66,36 @@ void NCanvas::RegisterFunctions()
 		RegisterVMNativeFunc_9("Canvas", "CreateFont", &NCanvas::CreateFont_UT469, 0);
 		RegisterVMNativeFunc_1("Canvas", "GetDesktopDPI", &NCanvas::GetDesktopDPI_UT469, 0);
 	}
+}
+
+void NCanvas::TransformPoint_Rune(UObject* Self, const vec3& Point, int& X, int& Y)
+{
+	// Original native492 leaves out parameters unchanged without a scene frame.
+	// Stats.Frames also guards the uninitialized MainFrame before its first draw.
+	if (!engine->render || engine->render->Stats.Frames == 0) return;
+	auto* canvas = UObject::Cast<UCanvas>(Self);
+	const auto& frame = engine->render->MainFrame.Frame;
+	if (frame.FX <= 0.0f || frame.FY <= 0.0f) return;
+	vec4 view = frame.WorldToView * vec4(Point, 1.0f);
+	if (!(view.z > 1.0f))
+	{
+		X = Y = -1000;
+		return;
+	}
+	vec4 clip = frame.Projection * view;
+	// Canvas drawing in this port uses logical UI pixels. Project into the same
+	// space so world labels stay attached when the UI or scene resolution scales.
+	float x = (1.0f + clip.x / clip.w) * canvas->SizeX() * 0.5f;
+	float y = (1.0f + clip.y / clip.w) * canvas->SizeY() * 0.5f;
+	if (!std::isfinite(x) || !std::isfinite(y) ||
+		x < -2147483648.0 || x >= 2147483648.0 || y < -2147483648.0 || y >= 2147483648.0)
+	{
+		X = Y = -1000;
+		return;
+	}
+	// Original uses the MSVC truncating float-to-int helper, not rounding.
+	X = (int)x;
+	Y = (int)y;
 }
 
 void NCanvas::DrawActor(UObject* Self, UObject* A, bool WireFrame, std::optional<bool> ClearZ)
