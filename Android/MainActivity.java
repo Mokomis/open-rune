@@ -23,8 +23,18 @@ public class MainActivity extends SDLActivity {
     private static native void nativeSetEnhanced(boolean enabled);
     private static native int nativeGetVisualMode();
     private static native float nativeGetEngineFps();
+    private static native void nativeSetUpscaled(boolean enabled);
+    private static native int nativeGetUpscaleMode();
+    private Button upscaleButton;
+    private boolean requestedUpscale;
+    private boolean initialUpscale() {
+        return getIntent().hasExtra("upscale") ? getIntent().getBooleanExtra("upscale",false)
+            : getPreferences(MODE_PRIVATE).getBoolean("upscale",false);
+    }
     private Button visualButton;
     private TextView fpsLabel;
+    private long nextBatteryRead;
+    private String batteryStatus="";
     private boolean requestedEnhanced;
     private boolean controlsVisible;
     private boolean initialEnhanced() {
@@ -37,8 +47,19 @@ public class MainActivity extends SDLActivity {
             int mode=nativeGetVisualMode();
             visualButton.setEnabled(mode>=0);
             visualButton.setText(mode<0 ? "Loading…" : mode==1 ? "Enhanced · tap to compare" : "Original · tap to compare");
+            int upscale=nativeGetUpscaleMode();
+            upscaleButton.setEnabled(upscale>=0);
+            upscaleButton.setText(upscale<0 ? "Loading…" : upscale==1 ? "Upscaled 75% · tap to compare" : "Native · tap to compare");
             float fps=nativeGetEngineFps();
-            fpsLabel.setText(fps>0 ? String.format(Locale.US,"Engine: %.0f FPS",fps) : "Engine: measuring…");
+            long now=android.os.SystemClock.elapsedRealtime();
+            if(now>=nextBatteryRead) {
+                android.content.Intent battery=registerReceiver(null,new android.content.IntentFilter(android.content.Intent.ACTION_BATTERY_CHANGED));
+                if(battery!=null && battery.hasExtra(android.os.BatteryManager.EXTRA_TEMPERATURE))
+                    batteryStatus=String.format(Locale.US," · Battery %.1f°C",battery.getIntExtra(android.os.BatteryManager.EXTRA_TEMPERATURE,0)/10.0f);
+                nextBatteryRead=now+5000;
+            }
+            String target=getIntent().getIntExtra("pacing",1)!=0 ? "Target: 120 FPS" : "Pacing off";
+            fpsLabel.setText((fps>0 ? String.format(Locale.US,"Engine: %.0f FPS",fps) : "Engine: measuring…")+"\n"+target+batteryStatus);
             visualButton.postDelayed(this,500);
         }
     };
@@ -124,19 +145,38 @@ public class MainActivity extends SDLActivity {
         // of the Vulkan SurfaceView. Keep the overlay's vote consistent.
         int refresh=getIntent().getIntExtra("refresh",120);
         if(android.os.Build.VERSION.SDK_INT>=35 && refresh>0) {
-            visualButton.setRequestedFrameRate(refresh);
-            fpsLabel.setRequestedFrameRate(refresh);
+            visualButton.setRequestedFrameRate(View.REQUESTED_FRAME_RATE_CATEGORY_HIGH);
+            fpsLabel.setRequestedFrameRate(View.REQUESTED_FRAME_RATE_CATEGORY_HIGH);
         }
         RelativeLayout.LayoutParams fpsPos=new RelativeLayout.LayoutParams(-2,-2);
         fpsPos.addRule(RelativeLayout.ALIGN_PARENT_TOP);
         fpsPos.addRule(RelativeLayout.ALIGN_PARENT_RIGHT);
-        fpsPos.topMargin=dp(62);
+        fpsPos.topMargin=dp(112);
         fpsPos.rightMargin=dp(16);
         overlay.addView(fpsLabel,fpsPos);
         visualButton.setOnClickListener(view-> {
             requestedEnhanced=!requestedEnhanced;
             nativeSetEnhanced(requestedEnhanced);
             getPreferences(MODE_PRIVATE).edit().putBoolean("enhanced",requestedEnhanced).apply();
+        });
+        requestedUpscale=initialUpscale();
+        upscaleButton=new Button(this);
+        upscaleButton.setAllCaps(false);
+        upscaleButton.setTextSize(13);
+        upscaleButton.setAlpha(0.8f);
+        upscaleButton.setText("Loading…");
+        upscaleButton.setEnabled(false);
+        if(android.os.Build.VERSION.SDK_INT>=35 && refresh>0) upscaleButton.setRequestedFrameRate(View.REQUESTED_FRAME_RATE_CATEGORY_HIGH);
+        RelativeLayout.LayoutParams upscalePos=new RelativeLayout.LayoutParams(dp(210),dp(48));
+        upscalePos.addRule(RelativeLayout.ALIGN_PARENT_TOP);
+        upscalePos.addRule(RelativeLayout.ALIGN_PARENT_RIGHT);
+        upscalePos.topMargin=dp(62);
+        upscalePos.rightMargin=dp(12);
+        overlay.addView(upscaleButton,upscalePos);
+        upscaleButton.setOnClickListener(view-> {
+            requestedUpscale=!requestedUpscale;
+            nativeSetUpscaled(requestedUpscale);
+            getPreferences(MODE_PRIVATE).edit().putBoolean("upscale",requestedUpscale).apply();
         });
         mLayout.addView(overlay,new RelativeLayout.LayoutParams(-1,-1));
     }
@@ -171,6 +211,10 @@ public class MainActivity extends SDLActivity {
             }
         }
         addTouchControls();
+        if(android.os.Build.VERSION.SDK_INT>=35 && refresh>0) {
+            mLayout.setRequestedFrameRate(View.REQUESTED_FRAME_RATE_CATEGORY_HIGH);
+            getWindow().getDecorView().setRequestedFrameRate(View.REQUESTED_FRAME_RATE_CATEGORY_HIGH);
+        }
     }
     @Override protected void onPause() {
         controlsVisible=false;
@@ -200,6 +244,8 @@ public class MainActivity extends SDLActivity {
         if(getIntent().getStringExtra("map")==null) args.set(2,"--url=DM-Hildir.run");
         args.add("--maxfps="+getIntent().getIntExtra("fps",0));
         args.add("--visual-enhanced="+(initialEnhanced()?1:0));
+        args.add("--upscale="+(initialUpscale()?1:0));
+        args.add("--frame-pacing="+getIntent().getIntExtra("pacing",1));
         if(getIntent().hasExtra("seed")) args.add("--probe-seed="+getIntent().getIntExtra("seed",1));
         if(getIntent().hasExtra("mailbox")) args.add("--render-mailbox="+getIntent().getIntExtra("mailbox",1));
         int frames=getIntent().getIntExtra("frames",0);

@@ -34,6 +34,8 @@ shutil.copy2(root / 'LICENSE.md', licenses / 'SurrealEngine.txt')
 shutil.copy2(root / 'Docs/RuneModel-THIRD-PARTY.txt', licenses / 'RuneModel.txt')
 shutil.copy2(args.sdl_source / 'LICENSE.txt', licenses / 'SDL2.txt')
 shutil.copy2(root / 'Thirdparty/openal-soft/COPYING', licenses / 'OpenAL.txt')
+shutil.copy2(root / 'Thirdparty/sgsr/LICENSE', licenses / 'SnapdragonGSR.txt')
+shutil.copy2(root / 'Android/Swappy-LICENSE.txt', licenses / 'Swappy.txt')
 
 classes = out / 'classes'
 dex = out / 'dex'

@@ -1,6 +1,7 @@
 
 #include "Precomp.h"
 #include "FileResource.h"
+#include "sgsr/SGSRShader.h"
 
 // I probably should find a less brain dead way of doing this. :)
 
@@ -160,6 +161,8 @@ std::string FileResource::readAllText(const std::string& filename)
 				vec4 GammaCorrection;
 				vec4 TextureRow0;
 				vec4 TextureRow1;
+                vec4 SourceSize;
+                int Upscale;
 			};
 
 			layout(binding = 0) uniform sampler2D texSampler;
@@ -167,6 +170,7 @@ std::string FileResource::readAllText(const std::string& filename)
 			layout(location = 0) in vec2 texCoord;
 			layout(location = 0) out vec4 outColor;
 
+        )" + std::string(SGSRShader) + R"(
 			vec3 dither(vec3 c)
 			{
 				vec2 texSize = vec2(textureSize(texDither, 0));
@@ -263,7 +267,7 @@ std::string FileResource::readAllText(const std::string& filename)
 			{
 				vec3 coord = vec3(texCoord, 1.0);
 				vec2 sampleCoord = vec2(dot(TextureRow0.xyz, coord), dot(TextureRow1.xyz, coord));
-				vec3 color = gammaCorrect(colorCorrect(texture(texSampler, sampleCoord).rgb));
+				vec3 color = gammaCorrect(colorCorrect(Upscale != 0 ? upscaleSGSR(sampleCoord) : texture(texSampler, sampleCoord).rgb));
 			#if defined(HDR_MODE)
 				outColor = vec4(linearHdr(color), 1.0f);
 			#else

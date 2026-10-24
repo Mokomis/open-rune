@@ -42,6 +42,8 @@ public:
 	void QueuePresent(int imageIndex, VulkanSemaphore* semaphore = nullptr);
 
 private:
+	void DestroySwapchain(VkSwapchainKHR handle);
+	bool framePacing = false;
 	void SelectFormat(const VulkanSurfaceCapabilities& caps, bool hdr);
 
 	bool CreateSwapchain(int width, int height, int imageCount, bool vsync, bool hdr, bool preferMailbox = false);

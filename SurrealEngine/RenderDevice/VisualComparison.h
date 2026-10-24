@@ -8,5 +8,7 @@ namespace VisualComparison
 {
 inline std::atomic<int> RequestedMode{-1};
 inline std::atomic<int> AppliedMode{-1};
+inline std::atomic<int> RequestedUpscale{-1};
+inline std::atomic<int> AppliedUpscale{-1};
 inline std::atomic<float> EngineFps{0.0f};
 }

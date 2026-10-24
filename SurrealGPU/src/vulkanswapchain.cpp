@@ -3,6 +3,7 @@
 #include "vulkanobjects.h"
 #include "vulkansurface.h"
 #include "vulkanbuilders.h"
+#include "androidframepacing.h"
 #include <cstdio>
 
 #ifdef WIN32
@@ -24,7 +25,16 @@ VulkanSwapChain::~VulkanSwapChain()
 	views.clear();
 	images.clear();
 	if (swapchain)
-		vkDestroySwapchainKHR(device->device, swapchain, nullptr);
+		DestroySwapchain(swapchain);
+}
+
+void VulkanSwapChain::DestroySwapchain(VkSwapchainKHR handle)
+{
+#ifdef __ANDROID__
+    if (framePacing) AndroidFramePacingDestroy(device, handle);
+#endif
+    framePacing = false;
+    vkDestroySwapchainKHR(device->device, handle, nullptr);
 }
 
 void VulkanSwapChain::Create(int width, int height, int imageCount, bool vsync, bool hdr, bool preferMailbox)
@@ -131,6 +141,11 @@ bool VulkanSwapChain::CreateSwapchain(int width, int height, int imageCount, boo
 			presentMode = VK_PRESENT_MODE_IMMEDIATE_KHR;
 	}
 
+#ifdef __ANDROID__
+    // Swappy schedules submission/presentation. Keep mailbox available on
+    // Android; some drivers behave differently with the FIFO queue.
+    if (AndroidFramePacingRequested() && !preferMailbox) presentMode = VK_PRESENT_MODE_FIFO_KHR;
+#endif
 	SelectFormat(caps, hdr);
 
 	requestedExtent = { static_cast<uint32_t>(width), static_cast<uint32_t>(height) };
@@ -147,7 +162,7 @@ bool VulkanSwapChain::CreateSwapchain(int width, int height, int imageCount, boo
 	if (actualExtent.width == 0 || actualExtent.height == 0)
 	{
 		if (swapchain)
-			vkDestroySwapchainKHR(device->device, swapchain, nullptr);
+			DestroySwapchain(swapchain);
 		swapchain = VK_NULL_HANDLE;
 		lost = true;
 		return false;
@@ -206,7 +221,7 @@ bool VulkanSwapChain::CreateSwapchain(int width, int height, int imageCount, boo
 	VkResult result = vkCreateSwapchainKHR(device->device, &swapChainCreateInfo, nullptr, &swapchain);
 
 	if (swapChainCreateInfo.oldSwapchain)
-		vkDestroySwapchainKHR(device->device, swapChainCreateInfo.oldSwapchain, nullptr);
+		DestroySwapchain(swapChainCreateInfo.oldSwapchain);
 
 	if (result != VK_SUCCESS)
 	{
@@ -215,6 +230,9 @@ bool VulkanSwapChain::CreateSwapchain(int width, int height, int imageCount, boo
 		return false;
 	}
 
+#ifdef __ANDROID__
+    framePacing = AndroidFramePacingInit(device, swapchain);
+#endif
 	return true;
 }
 
@@ -257,7 +275,12 @@ void VulkanSwapChain::QueuePresent(int imageIndex, VulkanSemaphore* semaphore)
 	presentInfo.pSwapchains = &swapchain;
 	presentInfo.pImageIndices = &index;
 	presentInfo.pResults = nullptr;
-	VkResult result = vkQueuePresentKHR(device->PresentQueue, &presentInfo);
+	VkResult result;
+#ifdef __ANDROID__
+    if (framePacing) result = SwappyVk_queuePresent(device->PresentQueue, &presentInfo);
+    else
+#endif
+        result = vkQueuePresentKHR(device->PresentQueue, &presentInfo);
 	if (result == VK_SUCCESS || result == VK_SUBOPTIMAL_KHR)
 	{
 		if (result == VK_SUBOPTIMAL_KHR) lost = true;

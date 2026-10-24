@@ -45,7 +45,7 @@ Or reuse the original Mac's built utility:
 export RUNE_HOST_ZIPDIR="$PWD/build/zipdir"
 ```
 
-Configure/build (all source dependencies except SDL are already in the repository):
+Configure/build (SDL is provided separately; configure downloads the SHA-256-pinned AndroidX frame-pacing 2.1.3 AAR from Google Maven):
 
 ```sh
 cmake -S . -B build-android \
@@ -93,7 +93,7 @@ It reads the source and writes only the new prototype's data directory. It does 
 
 ## Launch and inspect
 
-Normal icon launch starts DM-Hildir, no frame or FPS limit, native resolution, 120 Hz request, 4x MSAA, CPU/GPU overlap and mailbox presentation where supported. This OPPO additionally has a Rune-only 120 Hz refresh rule; see `../Docs/RunePort/PERFORMANCE.md`. Controls: arrows move, right-side drag looks, Attack/Jump/Block/Menu buttons. Validation coverage is in CLAUDE.md.
+Normal icon launch starts DM-Hildir, no frame limit, saved Native/Upscaled quality (Native initially), 120 FPS Swappy pacing with mailbox presentation when supported, a 120 Hz request, 4x MSAA and CPU/GPU overlap. The independent Original/Enhanced choice also persists. See `../Docs/RunePort/UPSCALING.md` for comparison controls, pacing integration and measured limits. This OPPO additionally has a Rune-only 120 Hz refresh rule; see `../Docs/RunePort/PERFORMANCE.md`. Controls: arrows move, right-side drag looks, Attack/Jump/Block/Menu buttons. Validation coverage is in CLAUDE.md.
 
 The top-right **Original / Enhanced** button switches the Vulkan visual preset during gameplay. Enhanced computes quarter-resolution glow while preserving the native-resolution game scene. It adds restrained highlight bloom (threshold 0.85, intensity 0.18, blur sigma 0.9), 3.5% extra contrast and 3% lower saturation. Original uses the unchanged renderer settings; switching does not edit game INIs. The button remembers your selection in this prototype's private preferences. The counter below it is **engine FPS**, averaged over roughly one second; it is not the display refresh rate or unique presented FPS. It resets briefly when switching modes.
 
@@ -173,3 +173,7 @@ build/SurrealEngine.app/Contents/MacOS/SurrealEngine \
 ```
 
 On Linux the executable is `build/SurrealEngine`. The same diagnostic flags (`--direct`, `--close-menu`, `--url`, `--maxframes`, `--capture-frame`, `--probe-forward-frames`, `--probe-fire-frame`, `--probe-target`, `--trace-rune-combat`, `--profile-frames`, `--render-msaa`, `--render-vsync`, `--render-overlap`, `--render-mailbox`, `--maxfps`, `--probe-seed`, `--vulkan-validation`) can be passed directly to the desktop executable. Headless native Android probes additionally need the native shared libraries and PK3 together under `/data/local/tmp`, appropriate `LD_LIBRARY_PATH`, and root access when reading DroidDeck's private original asset directory; use retained `android-device-probe.log` unless new changes require another run.
+
+### Upscaler and pacing diagnostics
+
+`--ez upscale true` selects GSR at 75% dimensions; `false` selects Native. `--ei pacing 0` restores the old uncapped presentation path for comparisons. Pacing defaults to 1. Both flags are Activity launch extras. Do not combine pacing with the legacy `fps` sleep-cap extra. The UI reports battery temperature and engine FPS; use `Tools/RuneValidation/android_present.py` for actual presentation intervals.

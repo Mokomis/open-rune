@@ -181,6 +181,9 @@ void Engine::Run()
 	UActor* combatProbeTarget=nullptr;
 	bool enhanced = commandline->GetArgInt("", "--visual-enhanced", 0) != 0;
 	int appliedVisualMode = -1;
+	bool upscaled = commandline->GetArgInt("", "--upscale", 0) != 0;
+	int appliedUpscale = -1;
+	const float originalScale = window->GetRenderDevice()->ResolutionScale;
 	int visualFpsFrames = 0;
 	auto visualFpsStart = std::chrono::steady_clock::now();
 
@@ -188,6 +191,18 @@ void Engine::Run()
 
 	while (!quit)
 	{
+		int requestedUpscale = VisualComparison::RequestedUpscale.exchange(-1);
+		if (requestedUpscale >= 0) upscaled = requestedUpscale != 0;
+		window->GetRenderDevice()->UpscaleSGSR = upscaled;
+		window->GetRenderDevice()->ResolutionScale = upscaled ? 0.75f : originalScale;
+		if (appliedUpscale != (int)upscaled)
+		{
+			appliedUpscale = (int)upscaled;
+			visualFpsFrames = 0;
+			visualFpsStart = std::chrono::steady_clock::now();
+			VisualComparison::EngineFps.store(0.0f);
+			LogMessage(std::string("RUNE_UPSCALE mode=") + (upscaled ? "sgsr75" : "native") + " scale=" + std::to_string(window->GetRenderDevice()->ResolutionScale));
+		}
 		int requestedVisualMode = VisualComparison::RequestedMode.exchange(-1);
 		if (requestedVisualMode >= 0) enhanced = requestedVisualMode != 0;
 		window->GetRenderDevice()->VisualEnhanced = enhanced;
@@ -290,6 +305,7 @@ void Engine::Run()
 		render->DrawGame(levelElapsed);
 		auto profileDrawEnd=std::chrono::steady_clock::now();
 		VisualComparison::AppliedMode.store(appliedVisualMode);
+		VisualComparison::AppliedUpscale.store(appliedUpscale);
 		++visualFpsFrames;
 		double visualSeconds = std::chrono::duration<double>(profileDrawEnd - visualFpsStart).count();
 		if (visualSeconds >= 1.0)

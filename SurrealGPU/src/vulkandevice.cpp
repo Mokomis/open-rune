@@ -2,6 +2,7 @@
 #include "vulkandevice.h"
 #include "vulkanobjects.h"
 #include "vulkancompatibledevice.h"
+#include "androidframepacing.h"
 #include <algorithm>
 #include <set>
 #include <string>
@@ -90,6 +91,10 @@ void VulkanDevice::CreateDevice()
 		queueCreateInfos.push_back(queueCreateInfo);
 	}
 
+
+#ifdef __ANDROID__
+	AndroidFramePacingExtensions(this);
+#endif
 	std::vector<const char*> extensionNames;
 	extensionNames.reserve(EnabledDeviceExtensions.size());
 	for (const auto& name : EnabledDeviceExtensions)
@@ -166,6 +171,10 @@ void VulkanDevice::ReleaseResources()
 	if (allocator)
 		vmaDestroyAllocator(allocator);
 
+
+#ifdef __ANDROID__
+	if (device && AndroidFramePacingRequested()) SwappyVk_destroyDevice(device);
+#endif
 	if (device)
 		vkDestroyDevice(device, nullptr);
 	device = nullptr;

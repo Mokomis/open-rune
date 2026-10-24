@@ -26,20 +26,22 @@ Verified:
 
 ## Latest user decision and next work
 
-The user subsequently requested a subtle bloom/color comparison with a live toggle. It is implemented in the top-right Android overlay, with a remembered Original/Enhanced preference and an explicitly labeled engine-FPS counter. Read `Docs/RunePort/VISUAL-COMPARISON.md` for the preset, actual display measurements, and thermal-policy limitation. The initial half-resolution bloom preset reached 120 displayed FPS in one 30-second run, but longer work exposed an OPPO thermal request for 90 Hz. Final quarter-resolution glow reduced the effect cost. Final short runs measured Original 179.72 engine / 119.99 displayed FPS, Enhanced 133.36 / 90.12, and Enhanced at 75% scene scale 180.28 / 90.13; the panel was 90 Hz in both Enhanced trials. These are different thermal states, not a clean fixed-clock A/B. The user raised upscaling next: 75% uses existing bilinear filtering, not a quality upscaler; GSR v1 plus proper frame pacing is the proposed next experiment. Do not promise sustained 120 FPS or confuse engine FPS with presentation. Gameplay validation remains the next porting priority.
+The user requested subtle bloom/color tuning, then a quality upscaler and proper 120 FPS pacing with live comparison. Both are implemented. The first top-right button switches Original/Enhanced; the second switches Native/75% Snapdragon GSR v1. Both persist. The overlay shows engine FPS, target FPS and battery temperature. Read `Docs/RunePort/UPSCALING.md` for the current implementation, measured presentation/thermal results, and validation. `VISUAL-COMPARISON.md` is the previous uncapped release and remains historical evidence. The game HUD is still part of the lower-resolution scene; Android controls are native. Gameplay validation remains the next porting priority.
 
 The user prioritized low FPS and expected 120 FPS. There were two separate bottlenecks: synchronous rendering/presentation and an OPPO hardware refresh restriction. Android reported 120 Hz and no UID override while SurfaceFlinger presentation timestamps and the SDM hardware dump showed 60 Hz. The earlier conclusion that a refresh exception was unnecessary was incorrect.
 
 The existing OppoPilot/Refresh Manager mechanism now holds **only Rune** at 120 Hz: `persist.opdrr.42800e61=3`, applied through `oplusscreenmode` transaction 12 for `org.runeclassic.port`. The property was previously absent/empty. Other refresh properties were compared and unchanged. Original DroidDeck configuration hashes also match. No global refresh, GPU clocks, audio, Wi-Fi or firmware settings were changed. The hook was already installed; no reboot was needed.
 
-Current Android defaults: full native resolution, 4x MSAA, CPU/GPU overlap, mailbox presentation if supported, uncapped engine, 120 Hz window/surface request. An optional 120 FPS sleep-based limiter averaged 119.4 engine FPS but only 109.7 displayed FPS due to missed refresh deadlines, so it is not the default. Proper Android frame pacing is future work; do not replace measured displayed performance with an engine FPS number.
+Current Android defaults: saved Native/75% GSR quality (Native initially), 4x MSAA, CPU/GPU overlap, AndroidX Swappy 2.1.3 targeting 120 FPS, mailbox presentation when supported, and 120 Hz window/surface requests. Android UI Views request the high refresh category. The manifest identifies the same package as a game; UID 10300, signing identity and Rune's existing refresh entry were preserved. A paced-mailbox short control measured 119.993 displayed FPS with an 8.334 ms p95. Do not infer sustained performance from this alone; the longer results and limitations are in UPSCALING.md. `--ei pacing 0` remains an uncapped control, and `--ei mailbox 0` selects FIFO while pacing is on. Do not combine the old sleep-based `fps` cap with Swappy.
+
+Swappy integration details matter: configure auto interval mode *after* initialization; calling before init is a no-op. Its internal semaphore reuse failed modern synchronization validation, so a function-provider presentation bridge consumes its semaphore on the queue and supplies WSI with a per-image semaphore. Preserve this fix and validate swapchain changes. A FIFO+Swappy experiment underperformed on this OPPO even though uncapped FIFO reached 120; mailbox+Swappy is the selected path.
 
 Next work:
 
 1. Validate a real enemy encounter: damage, blocking, death, joint collisions and required native interfaces.
 2. Validate save/load and level transitions while preserving saves; exercise renderer cache flush/reallocation across transitions.
-3. Measure more maps, active combat and longer thermal behavior. Consider Android frame pacing to reduce excess rendering while preserving smooth 120 Hz presentation.
-4. Verify the opposite physical landscape orientation and background/resume. A reverse-orientation intent alone did not rotate this OPPO, so do not claim both orientations are validated.
+3. Measure more maps, active combat and longer thermal behavior. Extend the upscaler/pacing comparison to active combat, sustained sessions and cooling-normalized repetitions.
+4. Verify the opposite physical landscape orientation and more lifecycle cases. Background/resume and repeated quality/effects switching passed the upscaler validation checks. A reverse-orientation intent alone did not rotate this OPPO, so do not claim both orientations are validated.
 
 ## Important remaining limitations
 
@@ -66,7 +68,9 @@ Next work:
 - `SurrealEngine/RenderDevice/Vulkan/VulkanRenderDevice.*`: alternate vertex/index/upload buffers, presentation pre-rotation and explicit waits before cache/resource destruction.
 - `SurrealEngine/RenderDevice/RenderDevice.cpp`: render-scale and MSAA/vsync diagnostics.
 - `Tools/RuneValidation/`: BSP coverage oracle and Android presentation-timestamp reader.
-- `Android/MainActivity.java`: SDL Activity, asset preparation, basic touch overlay, launch arguments, per-app 120 Hz request and lifecycle workaround.
+- `Android/MainActivity.java`: SDL Activity, asset preparation, touch overlay, persistent quality/effects toggles, battery/FPS display, per-app refresh requests and lifecycle workaround.
+- `SurrealGPU/src/androidframepacing.*`: Swappy extension/lifecycle integration and per-image presentation semaphore bridge. `Android/FramePacing.cmake` pins the official library.
+- `Thirdparty/sgsr/`: licensed spatial upscaler source and presentation-shader adaptation.
 - `Android/MainAndroid.cpp`: SDL_main, private log and resource/config paths.
 - `Android/build_apk.py`: manual SDK/JDK packaging and local debug signing; no Gradle required.
 - CMake/SurrealWidgets changes: Android SDL2 backend, resource/fonts/file/error portability and shared entry library.
@@ -75,7 +79,7 @@ Other compatibility changes include UTF-16 INI loading, case-insensitive package
 
 ## Build, deploy and test
 
-See `Android/README.md` for commands. The repo includes engine dependencies already tracked by upstream, but SDL2 is fetched separately at the pinned commit. No game download is provided.
+See `Android/README.md` for commands. The repo includes engine dependencies already tracked by upstream, but SDL2 is fetched separately at the pinned commit and Android configure downloads the hash-pinned official Swappy AAR. No game download is provided.
 
 Local continuation workspace (same Mac): `/Users/rwillmore/Documents/Codex/2026-10-23/rune`.
 

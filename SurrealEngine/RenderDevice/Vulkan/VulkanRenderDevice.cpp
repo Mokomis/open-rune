@@ -1364,6 +1364,8 @@ void VulkanRenderDevice::ComputeBlurSamples(int sampleCount, float blurAmount, f
 PresentPushConstants VulkanRenderDevice::GetPresentPushConstants()
 {
 	PresentPushConstants pushconstants;
+	pushconstants.SourceSize = vec4(1.0f / Textures->Scene->Width, 1.0f / Textures->Scene->Height, (float)Textures->Scene->Width, (float)Textures->Scene->Height);
+	pushconstants.Upscale = UpscaleSGSR && ResolutionScale < 1.0f ? 1 : 0;
 	pushconstants.HdrScale = 0.8f + HdrScale * (3.0f / 255.0f);
 	if (IsOrtho)
 	{

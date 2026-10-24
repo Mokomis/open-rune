@@ -23,6 +23,10 @@ if(ANDROID)
 	set(ALSOFT_UTILS OFF CACHE BOOL "" FORCE)
 endif()
 
+if(ANDROID)
+	include(Android/FramePacing.cmake)
+endif()
+
 add_subdirectory(Thirdparty/openmpt)
 add_subdirectory(SurrealGPU)
 add_subdirectory(SurrealWidgets)

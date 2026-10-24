@@ -35,6 +35,8 @@ struct PresentPushConstants
 	vec4 GammaCorrection;
 	vec4 TextureRow0 = vec4(1, 0, 0, 0);
 	vec4 TextureRow1 = vec4(0, 1, 0, 0);
+	vec4 SourceSize;
+	int Upscale = 0;
 };
 
 struct BloomPushConstants

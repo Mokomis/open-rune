@@ -1,0 +1,15 @@
+[  1%] Built target SurrealVideo
+[  2%] Built target common
+[  4%] Built target zipdir
+[  4%] Built target Resources
+[ 14%] Built target OpenAL
+[ 21%] Built target surrealwidgets
+[ 22%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/vulkanswapchain.cpp.o
+[ 43%] Built target openmpt
+[ 92%] Built target SurrealCommon
+[ 92%] Linking CXX static library libsurrealgpu.a
+ranlib: warning: 'libsurrealgpu.a(SpvTools.cpp.o)' has no symbols
+ranlib: warning: 'libsurrealgpu.a(SpvTools.cpp.o)' has no symbols
+[100%] Built target surrealgpu
+[100%] Linking CXX executable SurrealEngine.app/Contents/MacOS/SurrealEngine
+[100%] Built target SurrealEngine

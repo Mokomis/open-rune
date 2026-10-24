@@ -143,6 +143,7 @@ public:
 	// Settings
 	bool UseVSync = true;
 	float ResolutionScale = 1.0f;
+	bool UpscaleSGSR = false;
 	float GammaOffset = 0.0f;
 	float GammaOffsetRed = 0.0f;
 	float GammaOffsetGreen = 0.0f;

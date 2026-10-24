@@ -1,0 +1,26 @@
+[  0%] Built target Resources
+[  7%] Built target sdl_headers_copy
+[  8%] Built target SurrealVideo
+[  9%] Built target common
+[ 27%] Built target SDL2
+[ 35%] Built target OpenAL
+[ 39%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/vulkanswapchain.cpp.o
+[ 41%] Built target surrealwidgets
+[ 57%] Built target openmpt
+[ 93%] Built target SurrealCommon
+[ 93%] Linking CXX static library libsurrealgpu.a
+[100%] Built target surrealgpu
+[100%] Linking CXX shared library libruneclassic.so
+[100%] Built target runeclassic
+[  0%] Built target Resources
+[  7%] Built target sdl_headers_copy
+[  8%] Built target SurrealVideo
+[  9%] Built target common
+[ 27%] Built target SDL2
+[ 35%] Built target OpenAL
+[ 41%] Built target surrealwidgets
+[ 57%] Built target openmpt
+[ 63%] Built target surrealgpu
+[100%] Built target SurrealCommon
+[100%] Linking CXX executable SurrealEngine
+[100%] Built target SurrealEngine

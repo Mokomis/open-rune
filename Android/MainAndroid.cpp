@@ -25,6 +25,15 @@ extern "C" JNIEXPORT jfloat JNICALL Java_org_runeclassic_port_MainActivity_nativ
 	return VisualComparison::EngineFps.load();
 }
 
+extern "C" JNIEXPORT void JNICALL Java_org_runeclassic_port_MainActivity_nativeSetUpscaled(JNIEnv*, jclass, jboolean enabled)
+{
+	VisualComparison::RequestedUpscale.store(enabled ? 1 : 0);
+}
+extern "C" JNIEXPORT jint JNICALL Java_org_runeclassic_port_MainActivity_nativeGetUpscaleMode(JNIEnv*, jclass)
+{
+	return VisualComparison::AppliedUpscale.load();
+}
+
 extern "C" __attribute__((visibility("default"))) int SDL_main(int argc,char** argv)
 {
 	const char* storage=SDL_AndroidGetInternalStoragePath();
@@ -41,7 +50,11 @@ extern "C" __attribute__((visibility("default"))) int SDL_main(int argc,char** a
 		setenv("SURREALENGINE_RESOURCE_DIR",files.c_str(),1);
 		setenv("SURREALWIDGETS_DISPLAY_BACKEND","SDL2",1);
 		Array<std::string> args;
-		for(int i=1;i<argc;i++) args.push_back(argv[i]);
+		setenv("SURREAL_ANDROID_FRAME_PACING", "1", 1);
+		for(int i=1;i<argc;i++) {
+			args.push_back(argv[i]);
+			if (args.back() == "--frame-pacing=0") setenv("SURREAL_ANDROID_FRAME_PACING", "0", 1);
+		}
 		GameApp app;
 		return app.main(std::move(args));
 	}
