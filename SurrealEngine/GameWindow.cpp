@@ -31,12 +31,12 @@ RenderDevice* GameWindow::GetRenderDevice()
 
 int GameWindow::GetPixelWidth()
 {
-	return GetNativePixelWidth();
+	return device->GetRenderWidth();
 }
 
 int GameWindow::GetPixelHeight()
 {
-	return GetNativePixelHeight();
+	return device->GetRenderHeight();
 }
 
 void GameWindow::ToggleWindowFullscreen(Size newResolution)

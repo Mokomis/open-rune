@@ -97,6 +97,8 @@ public:
 class RenderDevice
 {
 public:
+	int GetRenderWidth() const;
+	int GetRenderHeight() const;
 	static std::unique_ptr<RenderDevice> Create(Widget* viewport, RenderAPI renderAPI);
 
 	RenderDevice();
@@ -140,6 +142,7 @@ public:
 
 	// Settings
 	bool UseVSync = true;
+	float ResolutionScale = 1.0f;
 	float GammaOffset = 0.0f;
 	float GammaOffsetRed = 0.0f;
 	float GammaOffsetGreen = 0.0f;

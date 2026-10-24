@@ -179,21 +179,13 @@ void UObject::Save(PackageStreamWriter* stream)
 
 PropertyDataOffset UObject::GetPropertyDataOffset(const NameString& name) const
 {
-	for (UProperty* prop : PropertyData.Class->Properties)
-	{
-		if (prop->Name == name)
-			return prop->DataOffset;
-	}
+	if (auto* prop = PropertyData.Class->FindMemberProperty(name)) return prop->DataOffset;
 	return PropertyDataOffset();
 }
 
 UProperty* UObject::GetMemberProperty(const NameString& propName) const
 {
-	for (UProperty* prop : PropertyData.Class->Properties)
-	{
-		if (prop->Name == propName)
-			return prop;
-	}
+	if (auto* prop = PropertyData.Class->FindMemberProperty(propName)) return prop;
 	Exception::Throw("Object Property '" + Name.ToString() + "." + propName.ToString() + "' not found");
 }
 
@@ -219,12 +211,7 @@ void* UObject::GetProperty(const NameString& propName)
 
 bool UObject::HasProperty(const NameString& name) const
 {
-	for (UProperty* prop : PropertyData.Class->Properties)
-	{
-		if (prop->Name == name)
-			return true;
-	}
-	return false;
+	return PropertyData.Class->FindMemberProperty(name) != nullptr;
 }
 
 std::string UObject::GetPropertyAsString(const NameString& propName) const

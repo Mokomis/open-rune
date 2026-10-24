@@ -98,6 +98,11 @@ void SDL2DisplayWindow::SetWindowIcon(const std::vector<std::shared_ptr<Image>>&
 
 void SDL2DisplayWindow::SetClientFrame(const Rect& box)
 {
+#ifdef __ANDROID__
+	// Android owns the SurfaceView size. SDL_SetWindowSize would replace its
+	// cached dimensions without resizing the actual native surface.
+	return;
+#endif
 	// Is there a way to set both in one call?
 
 	double uiscale = GetDpiScale();
@@ -279,6 +284,8 @@ int SDL2DisplayWindow::GetPixelWidth() const
 	int h = 0;
 	if (RendererHandle)
 		SDL_GetRendererOutputSize(RendererHandle, &w, &h);
+	else if (SDL_GetWindowFlags(Handle.window) & SDL_WINDOW_VULKAN)
+		SDL_Vulkan_GetDrawableSize(Handle.window, &w, &h);
 	else
 		SDL_GL_GetDrawableSize(Handle.window, &w, &h);
 	return w;
@@ -290,6 +297,8 @@ int SDL2DisplayWindow::GetPixelHeight() const
 	int h = 0;
 	if (RendererHandle)
 		SDL_GetRendererOutputSize(RendererHandle, &w, &h);
+	else if (SDL_GetWindowFlags(Handle.window) & SDL_WINDOW_VULKAN)
+		SDL_Vulkan_GetDrawableSize(Handle.window, &w, &h);
 	else
 		SDL_GL_GetDrawableSize(Handle.window, &w, &h);
 	return h;

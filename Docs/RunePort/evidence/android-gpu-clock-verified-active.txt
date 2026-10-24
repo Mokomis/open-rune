@@ -1,0 +1,369 @@
+sample=1 pid=6571
+freq=195000000
+busy=      0       0
+sample=2 pid=6571
+freq=301000000
+busy=  79572 1002726
+sample=3 pid=6571
+freq=195000000
+busy=  79572 1002726
+sample=4 pid=6571
+freq=195000000
+busy=      0       0
+sample=5 pid=6571
+freq=500000000
+busy=      0       0
+sample=6 pid=6571
+freq=500000000
+busy= 330292 1000822
+sample=7 pid=6571
+freq=714000000
+busy= 330292 1000822
+sample=8 pid=6571
+freq=646000000
+busy=      0       0
+sample=9 pid=6571
+freq=500000000
+busy=      0       0
+sample=10 pid=6571
+freq=732000000
+busy= 680225 1002186
+sample=11 pid=6571
+freq=732000000
+busy= 680225 1002186
+sample=12 pid=6571
+freq=732000000
+busy=      0       0
+sample=13 pid=6571
+freq=589000000
+busy= 545365 1002648
+sample=14 pid=6571
+freq=589000000
+busy= 545365 1002648
+sample=15 pid=6571
+freq=732000000
+busy= 545365 1002648
+sample=16 pid=6571
+freq=732000000
+busy=      0       0
+sample=17 pid=6571
+freq=795000000
+busy= 539047 1002377
+sample=18 pid=6571
+freq=732000000
+busy= 539047 1002377
+sample=19 pid=6571
+freq=589000000
+busy= 539047 1002377
+sample=20 pid=6571
+freq=732000000
+busy= 539047 1002377
+sample=21 pid=6571
+freq=795000000
+busy= 528076 1002147
+sample=22 pid=6571
+freq=795000000
+busy= 528076 1002147
+sample=23 pid=6571
+freq=795000000
+busy= 528076 1002147
+sample=24 pid=6571
+freq=714000000
+busy= 528076 1002147
+sample=25 pid=6571
+freq=732000000
+busy= 535518 1002739
+sample=26 pid=6571
+freq=646000000
+busy=      0       0
+sample=27 pid=6571
+freq=714000000
+busy=      0       0
+sample=28 pid=6571
+freq=714000000
+busy=      0       0
+sample=29 pid=6571
+freq=500000000
+busy= 537863 1002474
+sample=30 pid=6571
+freq=795000000
+busy=      0       0
+sample=31 pid=6571
+freq=732000000
+busy=      0       0
+sample=32 pid=6571
+freq=714000000
+busy= 526074 1002112
+sample=33 pid=6571
+freq=714000000
+busy= 526074 1002112
+sample=34 pid=6571
+freq=646000000
+busy= 526074 1002112
+sample=35 pid=6571
+freq=589000000
+busy= 526074 1002112
+sample=36 pid=6571
+freq=589000000
+busy= 530468 1002562
+sample=37 pid=6571
+freq=589000000
+busy=      0       0
+sample=38 pid=6571
+freq=732000000
+busy=      0       0
+sample=39 pid=6571
+freq=646000000
+busy=      0       0
+sample=40 pid=6571
+freq=500000000
+busy= 532274 1002335
+sample=41 pid=6571
+freq=732000000
+busy= 532274 1002335
+sample=42 pid=6571
+freq=714000000
+busy=      0       0
+sample=43 pid=6571
+freq=714000000
+busy=      0       0
+sample=44 pid=6571
+freq=646000000
+busy= 531127 1002389
+sample=45 pid=6571
+freq=646000000
+busy=      0       0
+sample=46 pid=6571
+freq=646000000
+busy=      0       0
+sample=47 pid=6571
+freq=589000000
+busy= 502627 1002330
+sample=48 pid=6571
+freq=732000000
+busy= 502627 1002330
+sample=49 pid=6571
+freq=589000000
+busy= 502627 1002330
+sample=50 pid=6571
+freq=732000000
+busy= 502627 1002330
+sample=51 pid=6571
+freq=646000000
+busy= 525178 1002289
+sample=52 pid=6571
+freq=646000000
+busy=      0       0
+sample=53 pid=6571
+freq=732000000
+busy=      0       0
+sample=54 pid=6571
+freq=795000000
+busy=      0       0
+sample=55 pid=6571
+freq=732000000
+busy= 529304 1002621
+sample=56 pid=6571
+freq=732000000
+busy=      0       0
+sample=57 pid=6571
+freq=732000000
+busy=      0       0
+sample=58 pid=6571
+freq=589000000
+busy= 520311 1002432
+sample=59 pid=6571
+freq=646000000
+busy= 520311 1002432
+sample=60 pid=6571
+freq=589000000
+busy=      0       0
+acd
+bcl
+bus_split
+clock_mhz
+clx
+dcvs_mode
+dcvs_profile_enabled
+dcvs_tuning_mingap
+dcvs_tuning_numbusy
+dcvs_tuning_penalty
+default_pwrlevel
+dev
+device
+dms
+force_bus_on
+force_clk_on
+force_no_nap
+force_rail_on
+freq_table_mhz
+ft_hang_intr_status
+ft_long_ib_detect
+ft_pagefault_policy
+ft_policy
+gmu
+gmu_ab
+gpu_available_frequencies
+gpu_busy_percentage
+gpu_clock_stats
+gpu_llc_slice_enable
+gpu_model
+gpubusy
+gpuclk
+gpufault_procs
+gpufaults
+gpuhtw_llc_slice_enable
+gpumv_llc_slice_enable
+hwcg
+idle_timer
+ifpc
+ifpc_count
+l3_vote
+lm
+lpac
+max_clock_mhz
+max_gpuclk
+max_pwrlevel
+min_clock_mhz
+min_pwrlevel
+minbw_timer
+num_pwrlevels
+pagefault_procs
+pagefaults
+perfcounter
+popp
+power
+preempt_count
+preempt_info
+preemption
+pwrscale
+reset_count
+rt_bus_hint
+rt_pwrlevel_hint
+snapshot
+sptp_pc
+subsystem
+temp
+thermal_pwrlevel
+thermal_time
+throttling
+touch_wake
+uevent
+wake_nice
+wake_timeout
+IsStatusOverride: false
+ThermalEventListeners:
+	callbacks: 3
+	killed: false
+	broadcasts count: -1
+ThermalStatusListeners:
+	callbacks: 5
+	killed: false
+	broadcasts count: -1
+Thermal Status: 0
+Cached temperatures:
+	Temperature{mValue=29.0, mType=2, mName=battery, mStatus=0}
+	Temperature{mValue=99.6, mType=0, mName=CPU0, mStatus=0}
+	Temperature{mValue=94.6, mType=0, mName=CPU1, mStatus=0}
+	Temperature{mValue=99.6, mType=0, mName=CPU2, mStatus=0}
+	Temperature{mValue=92.7, mType=0, mName=CPU3, mStatus=0}
+	Temperature{mValue=99.6, mType=0, mName=CPU4, mStatus=0}
+	Temperature{mValue=87.6, mType=0, mName=CPU5, mStatus=0}
+	Temperature{mValue=99.6, mType=0, mName=CPU6, mStatus=0}
+	Temperature{mValue=99.6, mType=0, mName=CPU7, mStatus=0}
+	Temperature{mValue=63.6, mType=1, mName=GPU0, mStatus=0}
+	Temperature{mValue=61.2, mType=1, mName=GPU1, mStatus=0}
+	Temperature{mValue=65.1, mType=1, mName=GPU2, mStatus=0}
+	Temperature{mValue=64.7, mType=1, mName=GPU3, mStatus=0}
+	Temperature{mValue=62.8, mType=1, mName=GPU4, mStatus=0}
+	Temperature{mValue=67.8, mType=1, mName=GPU5, mStatus=0}
+	Temperature{mValue=70.9, mType=1, mName=GPU6, mStatus=0}
+	Temperature{mValue=72.1, mType=1, mName=GPU7, mStatus=0}
+	Temperature{mValue=0.75, mType=7, mName=ibat, mStatus=0}
+	Temperature{mValue=67.4, mType=9, mName=nsp0, mStatus=0}
+	Temperature{mValue=67.1, mType=9, mName=nsp1, mStatus=0}
+	Temperature{mValue=66.3, mType=9, mName=nsp2, mStatus=0}
+	Temperature{mValue=71.7, mType=9, mName=nsp4, mStatus=0}
+	Temperature{mValue=76.4, mType=9, mName=nsp5, mStatus=0}
+	Temperature{mValue=30.4686, mType=3, mName=skin, mStatus=0}
+	Temperature{mValue=66.0, mType=8, mName=socd, mStatus=0}
+	Temperature{mValue=4.384, mType=6, mName=vbat, mStatus=0}
+	Temperature{mValue=35.0, mType=3, mName=shell_skin, mStatus=0}
+HAL Ready: true
+HAL connection:
+	ThermalHAL AIDL 3  connected: yes
+Current temperatures from HAL:
+	Temperature{mValue=4.135, mType=6, mName=vbat, mStatus=0}
+	Temperature{mValue=43.0, mType=0, mName=CPU1, mStatus=0}
+	Temperature{mValue=0.375, mType=7, mName=ibat, mStatus=0}
+	Temperature{mValue=43.0, mType=9, mName=nsp5, mStatus=0}
+	Temperature{mValue=43.0, mType=9, mName=nsp2, mStatus=0}
+	Temperature{mValue=42.2, mType=9, mName=nsp0, mStatus=0}
+	Temperature{mValue=43.4, mType=0, mName=CPU5, mStatus=0}
+	Temperature{mValue=33.9638, mType=3, mName=skin, mStatus=0}
+	Temperature{mValue=44.6, mType=1, mName=GPU7, mStatus=0}
+	Temperature{mValue=43.8, mType=1, mName=GPU5, mStatus=0}
+	Temperature{mValue=18.0, mType=8, mName=socd, mStatus=0}
+	Temperature{mValue=44.2, mType=1, mName=GPU3, mStatus=0}
+	Temperature{mValue=43.0, mType=0, mName=CPU3, mStatus=0}
+	Temperature{mValue=33.2, mType=2, mName=battery, mStatus=0}
+	Temperature{mValue=43.4, mType=1, mName=GPU2, mStatus=0}
+	Temperature{mValue=43.8, mType=0, mName=CPU2, mStatus=0}
+	Temperature{mValue=43.8, mType=1, mName=GPU0, mStatus=0}
+	Temperature{mValue=43.8, mType=0, mName=CPU7, mStatus=0}
+	Temperature{mValue=44.9, mType=1, mName=GPU6, mStatus=0}
+	Temperature{mValue=43.0, mType=0, mName=CPU6, mStatus=0}
+	Temperature{mValue=43.4, mType=1, mName=GPU4, mStatus=0}
+	Temperature{mValue=43.8, mType=0, mName=CPU4, mStatus=0}
+	Temperature{mValue=43.0, mType=1, mName=GPU1, mStatus=0}
+	Temperature{mValue=43.4, mType=9, mName=nsp4, mStatus=0}
+	Temperature{mValue=42.6, mType=9, mName=nsp1, mStatus=0}
+	Temperature{mValue=43.8, mType=0, mName=CPU0, mStatus=0}
+Current cooling devices from HAL:
+	CoolingDevice{mValue=0, mType=2, mName=cpu-cluster0}
+	CoolingDevice{mValue=0, mType=2, mName=cpufreq-cpu6}
+	CoolingDevice{mValue=0, mType=2, mName=thermal-pause-80}
+	CoolingDevice{mValue=0, mType=5, mName=cdsp_hw}
+	CoolingDevice{mValue=0, mType=2, mName=thermal-pause-20}
+	CoolingDevice{mValue=0, mType=3, mName=kgsl}
+	CoolingDevice{mValue=0, mType=2, mName=thermal-pause-4}
+	CoolingDevice{mValue=0, mType=2, mName=cpu-cluster1}
+	CoolingDevice{mValue=0, mType=9, mName=display-fps}
+	CoolingDevice{mValue=0, mType=9, mName=panel0-backlight}
+	CoolingDevice{mValue=0, mType=2, mName=thermal-pause-1}
+	CoolingDevice{mValue=0, mType=2, mName=cpufreq-cpu0}
+	CoolingDevice{mValue=0, mType=2, mName=thermal-pause-10}
+	CoolingDevice{mValue=0, mType=2, mName=thermal-pause-40}
+	CoolingDevice{mValue=0, mType=2, mName=thermal-pause-8}
+	CoolingDevice{mValue=0, mType=5, mName=cdsp}
+	CoolingDevice{mValue=0, mType=3, mName=gpu}
+	CoolingDevice{mValue=0, mType=2, mName=thermal-pause-2}
+Temperature static thresholds from HAL:
+	TemperatureThreshold{mType=6, mName=vbat, mHotThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN], mColdThrottlingThresholds=[NaN, NaN, NaN, 3.2, NaN, NaN, 3.0]}
+	TemperatureThreshold{mType=0, mName=CPU1, mHotThrottlingThresholds=[NaN, NaN, NaN, 105.0, NaN, NaN, 125.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=7, mName=ibat, mHotThrottlingThresholds=[NaN, NaN, NaN, 11.0, NaN, NaN, 11.8], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=9, mName=nsp5, mHotThrottlingThresholds=[NaN, NaN, NaN, 105.0, NaN, NaN, 125.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=9, mName=nsp2, mHotThrottlingThresholds=[NaN, NaN, NaN, 105.0, NaN, NaN, 125.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=9, mName=nsp0, mHotThrottlingThresholds=[NaN, NaN, NaN, 105.0, NaN, NaN, 125.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=0, mName=CPU5, mHotThrottlingThresholds=[NaN, NaN, NaN, 105.0, NaN, NaN, 125.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=3, mName=skin, mHotThrottlingThresholds=[NaN, 48.0, 49.0, 50.0, 60.0, 61.0, 90.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=1, mName=GPU7, mHotThrottlingThresholds=[NaN, NaN, NaN, 105.0, NaN, NaN, 125.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=1, mName=GPU5, mHotThrottlingThresholds=[NaN, NaN, NaN, 105.0, NaN, NaN, 125.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=8, mName=socd, mHotThrottlingThresholds=[NaN, NaN, NaN, 90.0, NaN, NaN, 99.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=1, mName=GPU3, mHotThrottlingThresholds=[NaN, NaN, NaN, 105.0, NaN, NaN, 125.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=0, mName=CPU3, mHotThrottlingThresholds=[NaN, NaN, NaN, 105.0, NaN, NaN, 125.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=2, mName=battery, mHotThrottlingThresholds=[NaN, NaN, NaN, 80.0, NaN, NaN, 90.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=1, mName=GPU2, mHotThrottlingThresholds=[NaN, NaN, NaN, 105.0, NaN, NaN, 125.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=0, mName=CPU2, mHotThrottlingThresholds=[NaN, NaN, NaN, 105.0, NaN, NaN, 125.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=1, mName=GPU0, mHotThrottlingThresholds=[NaN, NaN, NaN, 105.0, NaN, NaN, 125.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=0, mName=CPU7, mHotThrottlingThresholds=[NaN, NaN, NaN, 105.0, NaN, NaN, 125.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=1, mName=GPU6, mHotThrottlingThresholds=[NaN, NaN, NaN, 105.0, NaN, NaN, 125.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=0, mName=CPU6, mHotThrottlingThresholds=[NaN, NaN, NaN, 105.0, NaN, NaN, 125.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=1, mName=GPU4, mHotThrottlingThresholds=[NaN, NaN, NaN, 105.0, NaN, NaN, 125.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=0, mName=CPU4, mHotThrottlingThresholds=[NaN, NaN, NaN, 105.0, NaN, NaN, 125.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=1, mName=GPU1, mHotThrottlingThresholds=[NaN, NaN, NaN, 105.0, NaN, NaN, 125.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=9, mName=nsp4, mHotThrottlingThresholds=[NaN, NaN, NaN, 105.0, NaN, NaN, 125.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=9, mName=nsp1, mHotThrottlingThresholds=[NaN, NaN, NaN, 105.0, NaN, NaN, 125.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=0, mName=CPU0, mHotThrottlingThresholds=[NaN, NaN, NaN, 105.0, NaN, NaN, 125.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+Temperature headroom thresholds:
+[NaN, 0.93333334, 0.96666664, 1.0, 1.3333334, 1.3666667, 2.3333333]

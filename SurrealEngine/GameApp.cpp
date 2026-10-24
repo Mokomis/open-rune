@@ -65,6 +65,13 @@ int GameApp::main(Array<std::string> args)
 				UStructProperty* region=nullptr;
 				for (auto* p:actorClass->Properties) if (p->Name=="Region") region=UObject::Cast<UStructProperty>(p);
 				if (!region) throw std::runtime_error("PointRegion property missing");
+				auto* layout=GC::Alloc<UStruct>(NameString("RunePropertyLookupProbe"),nullptr,ObjectFlags::NoFlags);
+				if(layout->FindMemberProperty("Region")) throw std::runtime_error("Empty layout returned a property");
+				layout->Properties.push_back(region);
+				if(layout->FindMemberProperty("rEgIoN")!=region) throw std::runtime_error("Property cache miss invalidation or case folding failed");
+				layout->Properties=actorClass->Properties;
+				if(layout->FindMemberProperty("Region")!=region || layout->FindMemberProperty("RuneAbsentProbeField")) throw std::runtime_error("Property cache layout replacement failed");
+				std::cout << "RUNE_PROPERTY_CACHE_OK\n";
 				auto defaultRegion=ExpressionValue::DefaultValue(region);
 				auto copiedRegion=ExpressionValue::PropertyValue(region);
 				copiedRegion.Store(defaultRegion);

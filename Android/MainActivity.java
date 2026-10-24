@@ -51,6 +51,13 @@ public class MainActivity extends SDLActivity {
         RelativeLayout.LayoutParams area=new RelativeLayout.LayoutParams(getResources().getDisplayMetrics().widthPixels/2,-1);
         area.addRule(RelativeLayout.ALIGN_PARENT_RIGHT);
         overlay.addView(look,area);
+        overlay.addOnLayoutChangeListener((view,l,t,r,b,oldL,oldT,oldR,oldB)-> {
+            int width=(r-l)/2;
+            if(area.width!=width && width>0) {
+                area.width=width;
+                look.setLayoutParams(area);
+            }
+        });
         look.setOnTouchListener(new View.OnTouchListener() {
             int pointer=-1; float x,y;
             public boolean onTouch(View view,MotionEvent event) {
@@ -77,7 +84,8 @@ public class MainActivity extends SDLActivity {
         return new String[]{"SDL2", "openal", "SurrealVideo", "runeclassic"};
     }
     @Override public void setOrientationBis(int width,int height,boolean resizable,String hint) {
-        super.setOrientationBis(width,height,resizable,"LandscapeLeft LandscapeRight");
+        String landscape=getIntent().getBooleanExtra("reverseLandscape",false)?"LandscapeRight":"LandscapeLeft LandscapeRight";
+        super.setOrientationBis(width,height,resizable,landscape);
     }
     @Override protected void onCreate(Bundle state) {
         try (InputStream input=getAssets().open("SurrealEngine.pk3");
@@ -87,6 +95,8 @@ public class MainActivity extends SDLActivity {
             while((count=input.read(bytes))!=-1) output.write(bytes,0,count);
         } catch(Exception e) { throw new RuntimeException("Could not prepare game resources",e); }
         super.onCreate(state);
+        if(getIntent().getBooleanExtra("reverseLandscape",false))
+            setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_REVERSE_LANDSCAPE);
         int refresh=getIntent().getIntExtra("refresh",120);
         if(refresh>0) {
             WindowManager.LayoutParams params=getWindow().getAttributes();
@@ -118,6 +128,9 @@ public class MainActivity extends SDLActivity {
         args.add("--close-menu");
         args.add("--url="+getIntent().getStringExtra("map"));
         if(getIntent().getStringExtra("map")==null) args.set(2,"--url=DM-Hildir.run");
+        args.add("--maxfps="+getIntent().getIntExtra("fps",0));
+        if(getIntent().hasExtra("seed")) args.add("--probe-seed="+getIntent().getIntExtra("seed",1));
+        if(getIntent().hasExtra("mailbox")) args.add("--render-mailbox="+getIntent().getIntExtra("mailbox",1));
         int frames=getIntent().getIntExtra("frames",0);
         if(frames>0) {
             args.add("--maxframes="+frames);
@@ -125,6 +138,10 @@ public class MainActivity extends SDLActivity {
         }
         int profile=getIntent().getIntExtra("profile",0);
         if(profile>0) args.add("--profile-frames="+profile);
+        if(getIntent().getBooleanExtra("validation",false)) args.add("--vulkan-validation");
+        if(getIntent().hasExtra("overlap")) args.add("--render-overlap="+getIntent().getIntExtra("overlap",0));
+        if(getIntent().hasExtra("scale")) args.add("--render-scale="+getIntent().getFloatExtra("scale",1.0f));
+        if(getIntent().hasExtra("images")) args.add("--swapchain-images="+getIntent().getIntExtra("images",3));
         if(getIntent().hasExtra("msaa")) args.add("--render-msaa="+getIntent().getIntExtra("msaa",2));
         if(getIntent().hasExtra("vsync")) args.add("--render-vsync="+getIntent().getIntExtra("vsync",1));
         int forward=getIntent().getIntExtra("forward",0);

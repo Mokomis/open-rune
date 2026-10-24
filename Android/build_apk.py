@@ -12,6 +12,7 @@ p.add_argument('--java-home', type=Path, required=True)
 p.add_argument('--sdl-source', type=Path, required=True)
 p.add_argument('--build-dir', type=Path, required=True)
 p.add_argument('--strip', type=Path)
+p.add_argument('--validation-layer', type=Path, help='Optional arm64 Khronos validation library for development checks')
 args = p.parse_args()
 root = Path(__file__).resolve().parent.parent
 build = args.build_dir.resolve()
@@ -45,6 +46,10 @@ run([tools / 'd8', '--lib', android, '--min-api', '28', '--output', dex, *classe
 unsigned = out / 'unsigned.apk'
 run([tools / 'aapt2', 'link', '-o', unsigned, '--manifest', root / 'Android/AndroidManifest.xml', '-I', android, '-A', assets])
 libraries = [build / 'libruneclassic.so', build / 'libSurrealVideo.so', build / 'SDL2/libSDL2.so', build / 'Thirdparty/openal-soft/libopenal.so']
+if args.validation_layer:
+    if args.validation_layer.name != 'libVkLayer_khronos_validation.so':
+        p.error('--validation-layer must name libVkLayer_khronos_validation.so')
+    libraries.append(args.validation_layer.resolve())
 with zipfile.ZipFile(unsigned, 'a', zipfile.ZIP_STORED) as archive:
     archive.write(dex / 'classes.dex', 'classes.dex')
     for library in libraries:

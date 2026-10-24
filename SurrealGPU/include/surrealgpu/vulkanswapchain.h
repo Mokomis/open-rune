@@ -25,11 +25,13 @@ public:
 	VulkanSwapChain(VulkanDevice* device);
 	~VulkanSwapChain();
 
-	void Create(int width, int height, int imageCount, bool vsync, bool hdr);
+	void Create(int width, int height, int imageCount, bool vsync, bool hdr, bool preferMailbox = false);
 	bool Lost() const { return lost; }
 
 	int Width() const { return actualExtent.width; }
 	int Height() const { return actualExtent.height; }
+	bool MatchesSize(int width, int height) const { return requestedExtent.width == (uint32_t)width && requestedExtent.height == (uint32_t)height; }
+	VkSurfaceTransformFlagBitsKHR Transform() const { return preTransform; }
 	VkSurfaceFormatKHR Format() const { return format; }
 
 	int ImageCount() const { return (int)images.size(); }
@@ -42,7 +44,7 @@ public:
 private:
 	void SelectFormat(const VulkanSurfaceCapabilities& caps, bool hdr);
 
-	bool CreateSwapchain(int width, int height, int imageCount, bool vsync, bool hdr);
+	bool CreateSwapchain(int width, int height, int imageCount, bool vsync, bool hdr, bool preferMailbox = false);
 
 	VulkanSurfaceCapabilities GetSurfaceCapabilities();
 
@@ -50,6 +52,8 @@ private:
 	bool lost = true;
 
 	VkExtent2D actualExtent = {};
+	VkExtent2D requestedExtent = {};
+	VkSurfaceTransformFlagBitsKHR preTransform = VK_SURFACE_TRANSFORM_IDENTITY_BIT_KHR;
 	VkSwapchainKHR swapchain = VK_NULL_HANDLE;
 	VkSurfaceFormatKHR format = {};
 	VkPresentModeKHR presentMode = {};

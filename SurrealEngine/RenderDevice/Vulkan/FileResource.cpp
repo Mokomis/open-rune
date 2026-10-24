@@ -158,6 +158,8 @@ std::string FileResource::readAllText(const std::string& filename)
 				float Brightness;
 				float HdrScale;
 				vec4 GammaCorrection;
+				vec4 TextureRow0;
+				vec4 TextureRow1;
 			};
 
 			layout(binding = 0) uniform sampler2D texSampler;
@@ -259,7 +261,9 @@ std::string FileResource::readAllText(const std::string& filename)
 
 			void main()
 			{
-				vec3 color = gammaCorrect(colorCorrect(texture(texSampler, texCoord).rgb));
+				vec3 coord = vec3(texCoord, 1.0);
+				vec2 sampleCoord = vec2(dot(TextureRow0.xyz, coord), dot(TextureRow1.xyz, coord));
+				vec3 color = gammaCorrect(colorCorrect(texture(texSampler, sampleCoord).rgb));
 			#if defined(HDR_MODE)
 				outColor = vec4(linearHdr(color), 1.0f);
 			#else

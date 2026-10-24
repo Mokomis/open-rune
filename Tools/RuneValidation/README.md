@@ -1,0 +1,32 @@
+# Focused native regressions
+
+`bsp_spans.cpp` drives the actual production `BspClipper::DrawSpan` against an independent per-pixel coverage oracle. It checks returned visibility, exact newly visible portal gaps, and accumulated coverage through 100,000 deterministic operations, including empty spans, overlaps, fragmented rows and complete coverage. It does not rely on a copy of the optimized interval algorithm.
+
+Run from the repository root on the existing macOS host:
+
+```sh
+clang++ -O2 -std=c++20 -I SurrealEngine \
+  Tools/RuneValidation/bsp_spans.cpp SurrealEngine/Render/BspClipper.cpp \
+  SurrealEngine/Math/FrustumPlanes.cpp SurrealEngine/Math/mat.cpp \
+  -o build/bsp-spans-test
+build/bsp-spans-test
+```
+
+Expected: `BSP_SPAN_ORACLE_OK operations=100000`.
+
+The pre-fix implementation fails at deterministic operation 0:91 because merging/erasing an interval during its gap walk skips the following gap. Retained logs are in `Docs/RunePort/evidence/`. The optimized implementation walks the affected gaps first and merges the touched intervals once.
+
+The `--rune-probe` runtime also checks property lookup cache semantics: missing properties, case-insensitive names and invalidation while a class layout grows/replaces its property vector, alongside the existing model, VM, joint and package checks. Run it with the user's own game data as documented in `Android/README.md`.
+
+## Actual Android presentation rate
+
+Run the game first, leave it visible, and use the read-only timestamp reader:
+
+```sh
+python3 Tools/RuneValidation/android_present.py --device 192.168.68.51:37547 \
+  --samples 60 --output /absolute/path/to/analysis/display
+```
+
+Use `--adb /path/to/adb` if needed. It reads the game's BLAST SurfaceView, deduplicates actual-present timestamps, discards history before the first poll, and writes JSON plus raw timestamps. No fresh timestamps means failure, not a zero or inferred FPS. `--samples 60` takes roughly 30–40 seconds including wireless command overhead. Keep the same app instance alive throughout.
+
+On this OPPO, the hardware FPS lines and presentation timestamps exposed 60 Hz even while `dumpsys display` claimed a 120 Hz mode. See `Docs/RunePort/PERFORMANCE.md` before making device-policy changes. This helper does not alter any policy.

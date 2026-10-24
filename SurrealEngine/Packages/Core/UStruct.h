@@ -1,6 +1,7 @@
 #pragma once
 
 #include "UField.h"
+#include <unordered_map>
 
 class UTextBuffer;
 class UStruct;
@@ -38,12 +39,18 @@ public:
 	size_t StructAlignment = 1;
 	size_t StructSize = 0;
 	Array<UProperty*> Properties;
+	UProperty* FindMemberProperty(const NameString& name) const;
 	bool IsNativeFunc = false;
 
 	int GetStatementLine(Expression* statement);
 	FunctionDebugInfo* GetDebugInfo();
 
 private:
+	// Layouts are immutable after loading; the guards also handle the loader
+	// growing/replacing its property vector before that point.
+	mutable std::unordered_map<int, UProperty*> MemberPropertyCache;
+	mutable const UProperty* const* MemberPropertyStorage = nullptr;
+	mutable size_t MemberPropertyCount = 0;
 	ExprToken ReadToken(ObjectStream* stream, int depth);
 	void PushBytes(const void* data, size_t size);
 	void PushUInt8(uint8_t value);

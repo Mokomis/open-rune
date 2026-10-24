@@ -117,6 +117,18 @@ void VulkanInstance::CreateInstance()
 	const VkStructureType VK_STRUCTURE_TYPE_LAYER_SETTINGS_CREATE_INFO_EXT = (VkStructureType)1000496000;
 
 	std::vector<VkLayerSettingEXT> layersettings;
+	VkBool32 validateSync = VK_TRUE;
+	if (debugLayerFound)
+	{
+		EnabledExtensions.insert("VK_EXT_layer_settings");
+		VkLayerSettingEXT setting = {};
+		setting.pLayerName = "VK_LAYER_KHRONOS_validation";
+		setting.pSettingName = "validate_sync";
+		setting.type = VK_LAYER_SETTING_TYPE_BOOL32_EXT;
+		setting.valueCount = 1;
+		setting.pValues = &validateSync;
+		layersettings.push_back(setting);
+	}
 	int32_t mkvalue2 = 2;
 	if (moltenVKLayerFound)
 	{
@@ -173,7 +185,7 @@ void VulkanInstance::CreateInstance()
 		VkLayerSettingsCreateInfoEXT layerSettingsInfo = { VK_STRUCTURE_TYPE_LAYER_SETTINGS_CREATE_INFO_EXT };
 		layerSettingsInfo.settingCount = (uint32_t)layersettings.size();
 		layerSettingsInfo.pSettings = layersettings.data();
-		if (moltenVKLayerFound)
+		if (!layersettings.empty())
 			createInfo.pNext = &layerSettingsInfo;
 
 		result = vkCreateInstance(&createInfo, nullptr, &Instance);

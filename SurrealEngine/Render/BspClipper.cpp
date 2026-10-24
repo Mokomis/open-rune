@@ -189,72 +189,48 @@ bool BspClipper::IsVisible(int16_t y, int16_t x0, int16_t x1)
 
 bool BspClipper::DrawSpan(int16_t y, int16_t x0, int16_t x1, bool solid)
 {
-	if (x1 <= x0)
-		return false;
+    if (x1 <= x0) return false;
+    if (!solid) return IsVisible(y, x0, x1);
+    numDrawSpans++;
 
-	if (!solid)
-		return IsVisible(y, x0, x1);
+    auto& line = Viewport[y];
+    size_t first = 0;
+    while (line[first].x1 < x0) ++first;
+    if (line[first].x0 <= x0 && line[first].x1 >= x1) return false;
 
-	numDrawSpans++;
+    // Read the uncovered gaps before modifying the occlusion intervals.
+    // Merge all touched spans once; erasing while walking can skip a gap.
+    bool visible = false;
+    int16_t cursor = x0;
+    size_t end = first;
+    while (end < line.size() && line[end].x0 <= x1)
+    {
+        const auto span = line[end];
+        int16_t right = std::min(span.x0, x1);
+        if (cursor < right)
+        {
+            visible = true;
+            if (CollectSpans) VisibleSpans.push_back({y, cursor, right});
+        }
+        cursor = std::max(cursor, span.x1);
+        ++end;
+    }
+    if (cursor < x1)
+    {
+        visible = true;
+        if (CollectSpans) VisibleSpans.push_back({y, cursor, x1});
+    }
 
-	auto& line = Viewport[y];
-
-	bool collect = CollectSpans;
-	bool visible = false;
-	for (size_t pos = 0; pos < line.size(); pos++)
-	{
-		ClipSpan& span = line[pos];
-		ClipSpan& nextspan = line[pos + 1];
-
-		int16_t left = span.x1;
-		if (left >= x1)
-			break;
-		int16_t right = nextspan.x0;
-
-		left = std::max(left, x0);
-		right = std::min(right, x1);
-		if (left < right)
-		{
-			visible = true;
-
-			if (collect)
-			{
-				PortalSpan portalSpan;
-				portalSpan.x0 = left;
-				portalSpan.x1 = right;
-				portalSpan.y = y;
-				VisibleSpans.push_back(portalSpan);
-			}
-
-			if (left == span.x1)
-			{
-				span.x1 = right;
-				if (span.x1 == nextspan.x0)
-				{
-					span.x1 = nextspan.x1;
-					line.erase(line.begin() + pos + 1);
-				}
-			}
-			else if (right == nextspan.x0)
-			{
-				nextspan.x0 = left;
-				if (span.x1 == nextspan.x0)
-				{
-					span.x1 = nextspan.x1;
-					line.erase(line.begin() + pos + 1);
-				}
-			}
-			else
-			{
-				pos++;
-				ClipSpan span;
-				span.x0 = left;
-				span.x1 = right;
-				line.insert(line.begin() + pos, span);
-			}
-		}
-	}
-	return visible;
+    if (end == first)
+    {
+        line.insert(line.begin() + first, {x0, x1});
+    }
+    else
+    {
+        line[first] = {std::min(x0, line[first].x0), std::max(x1, line[end - 1].x1)};
+        if (end > first + 1) line.erase(line.begin() + first + 1, line.begin() + end);
+    }
+    return visible;
 }
 
 bool BspClipper::DrawTriangle(const ShadedVertex* const* vert, bool solid, bool ccw)

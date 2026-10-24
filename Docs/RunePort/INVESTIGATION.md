@@ -176,3 +176,8 @@ The installed Android build uses compiler optimization (-O2); it was not an unop
 The APK now requests 120 Hz for its own window and native surface. System-wide display settings were not changed. The final trial averages about 15% more engine frames than the repeated baseline, while retaining 4x MSAA because disabling it barely helped. This is a short observed improvement, not a sustained-performance guarantee. In the final trial, tick work averaged 2.00 ms and rendering including submission/presentation waits averaged 12.54 ms. The latter includes 5.75 ms before renderer unlock and 6.78 ms in unlock. These CPU wall-clock sections do not by themselves distinguish GPU execution from synchronization or display waits.
 
 The updated APK was installed; the desktop build and SailingShip regression probe also pass. Remaining work includes finer renderer profiling, frame pacing and animation smoothness, sustained measurements and testing heavier scenes. No claim of steady 120 FPS is supported.
+
+
+## October 24: native-resolution display, renderer overlap and actual 120 Hz presentation
+
+See [the performance validation report](PERFORMANCE.md) for the current implementation and evidence. It supersedes earlier display/FPS conclusions: the original Android drawable was incorrectly 1024x768, and an Android-reported 120 Hz mode did not prove the hardware was refreshing at 120 Hz. The updated native-resolution build plus the Rune-only refresh rule measured 120.0028 displayed FPS over 37.6408 seconds with 4x MSAA. The 6000-frame engine sample averaged 174.97 FPS. Full campaign, enemy combat and long thermal behavior remain unverified.

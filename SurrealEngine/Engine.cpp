@@ -62,6 +62,7 @@
 #include "Utils/CommandLine.h"
 #include <fstream>
 #include <chrono>
+#include <thread>
 #include <set>
 
 Engine* engine = nullptr;
@@ -74,7 +75,8 @@ Engine::Engine(GameLaunchInfo launchinfo, bool packageProbe) : LaunchInfo(launch
 	if (packageProbe)
 		return;
 
-	std::srand((unsigned int)std::time(nullptr));
+	int probeSeed = commandline->GetArgInt("", "--probe-seed", -1);
+	std::srand(probeSeed >= 0 ? (unsigned int)probeSeed : (unsigned int)std::time(nullptr));
 
 	auto transientpkg = packages->GetTransientPackage();
 	auto enginepkg = packages->GetPackage("Engine");
@@ -170,7 +172,10 @@ void Engine::Run()
 	int probeFrame=0;
 	int profileFrames=commandline->GetArgInt("", "--profile-frames", 0);
 	std::vector<double> profileTimes;
-	double profileTick=0,profileRender=0;
+	double profileTick=0,profileRender=0,profilePacing=0;
+	int maxFps = clamp(commandline->GetArgInt("", "--maxfps", 0), 0, 1000);
+	auto frameInterval = std::chrono::duration_cast<std::chrono::steady_clock::duration>(std::chrono::duration<double>(maxFps ? 1.0/maxFps : 0.0));
+	auto nextFrame = std::chrono::steady_clock::now();
 	std::string targetClass=commandline->GetArg("", "--probe-target", "");
 	UActor* combatProbeTarget=nullptr;
 
@@ -179,6 +184,15 @@ void Engine::Run()
 	while (!quit)
 	{
 		auto profileStart=std::chrono::steady_clock::now();
+		if (maxFps > 0)
+		{
+			std::this_thread::sleep_until(nextFrame);
+			auto now = std::chrono::steady_clock::now();
+			// Keep a stable cadence, but never burst through missed deadlines after
+			// a pause, map load, or a frame that takes more than a full interval.
+			nextFrame = now > nextFrame + frameInterval ? now + frameInterval : nextFrame + frameInterval;
+		}
+		auto profileGameStart=std::chrono::steady_clock::now();
 		// Main game loop should consist of these 4 steps:
 		// Tick everything
 		// Render the scene
@@ -262,12 +276,12 @@ void Engine::Run()
 		++probeFrame;
         if(profileFrames>0 && probeFrame>60 && (int)profileTimes.size()<profileFrames) {
             auto ms=[](auto begin,auto end){return std::chrono::duration<double,std::milli>(end-begin).count();};
-            double tick=ms(profileStart,profileDrawStart),draw=ms(profileDrawStart,profileDrawEnd);
-            profileTick+=tick; profileRender+=draw; profileTimes.push_back(tick+draw);
+            double pacing=ms(profileStart,profileGameStart),tick=ms(profileGameStart,profileDrawStart),draw=ms(profileDrawStart,profileDrawEnd);
+            profilePacing+=pacing; profileTick+=tick; profileRender+=draw; profileTimes.push_back(pacing+tick+draw);
             if((int)profileTimes.size()==profileFrames) {
                 std::sort(profileTimes.begin(),profileTimes.end());
-                double mean=(profileTick+profileRender)/profileFrames;
-                LogMessage("RUNE_PROFILE frames="+std::to_string(profileFrames)+" fps="+std::to_string(1000.0/mean)+" mean_ms="+std::to_string(mean)+" p50_ms="+std::to_string(profileTimes[profileFrames/2])+" p95_ms="+std::to_string(profileTimes[(profileFrames-1)*95/100])+" tick_ms="+std::to_string(profileTick/profileFrames)+" render_ms="+std::to_string(profileRender/profileFrames));
+                double mean=(profilePacing+profileTick+profileRender)/profileFrames;
+                LogMessage("RUNE_PROFILE frames="+std::to_string(profileFrames)+" fps="+std::to_string(1000.0/mean)+" mean_ms="+std::to_string(mean)+" p50_ms="+std::to_string(profileTimes[profileFrames/2])+" p95_ms="+std::to_string(profileTimes[(profileFrames-1)*95/100])+" pacing_ms="+std::to_string(profilePacing/profileFrames)+" tick_ms="+std::to_string(profileTick/profileFrames)+" render_ms="+std::to_string(profileRender/profileFrames));
             }
         }
 		if (probeFrame==30 && !targetClass.empty() && LaunchInfo.IsRune() && viewport->Actor())

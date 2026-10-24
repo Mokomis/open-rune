@@ -93,7 +93,7 @@ It reads the source and writes only the new prototype's data directory. It does 
 
 ## Launch and inspect
 
-Normal icon launch starts DM-Hildir, no frame limit, 120 Hz request, unchanged 4x MSAA. Controls: arrows move, right-side drag looks, Attack/Jump/Block/Menu buttons. Validation coverage is in CLAUDE.md.
+Normal icon launch starts DM-Hildir, no frame or FPS limit, native resolution, 120 Hz request, 4x MSAA, CPU/GPU overlap and mailbox presentation where supported. This OPPO additionally has a Rune-only 120 Hz refresh rule; see `../Docs/RunePort/PERFORMANCE.md`. Controls: arrows move, right-side drag looks, Attack/Jump/Block/Menu buttons. Validation coverage is in CLAUDE.md.
 
 Force-stop **only this prototype** before changing launch extras; otherwise Android may deliver the new Intent to the existing Activity without restarting the engine.
 
@@ -138,7 +138,26 @@ adb -s "$RUNE_DEVICE" shell am start -n org.runeclassic.port/.MainActivity \
   --ei frames 600 --ei profile 480 --ei forward 560 --es map DM-Hildir.run
 ```
 
-`profile` collects 480 samples after 60 warm-up frames. Log markers: `RUNE_PROFILE`, `RUNE_RENDER_PROFILE`. Diagnostic extras `refresh=0` disables the window/surface refresh request; `msaa=0/1/2` means off/2x/4x; `vsync=0/1` overrides renderer vsync. Default quality remains 4x MSAA. Use one change per comparison and distinguish engine FPS from displayed FPS.
+`profile` collects the requested number of samples after 60 warm-up frames. Log markers: `RUNE_PROFILE`, `RUNE_RENDER_PROFILE`, `RUNE_VULKAN_PROFILE`. `fence_ms` is the remaining CPU wait when retiring a submission, not total GPU work; timestamp intervals are reported separately. Timing queries are enabled only when profiling.
+
+Diagnostic extras:
+
+| Extra | Meaning |
+| --- | --- |
+| `--ei seed 1` | Reproducible random seed; normal launch uses time-based randomness |
+| `--ei overlap 0` | Restore synchronous CPU/GPU operation; Android default is 1 |
+| `--ei mailbox 0 --ei vsync 1` | Force the legacy FIFO selection; Android mailbox preference defaults to 1 |
+| `--ei fps 120` | Optional sleep-based engine cap; default 0 is uncapped; this cap missed display deadlines in testing |
+| `--ef scale 0.5` | Half internal width/height; default 1.0 is full native resolution |
+| `--ei images 3` | Requested swapchain image count, clamped 2–4; driver actual count can differ |
+| `--ei refresh 0` | Disable the window/surface rate request for comparison |
+| `--ei msaa 0/1/2` | Off/2x/4x; default remains 4x |
+| `--ez reverseLandscape true` | Request reverse landscape; this OPPO ignored the request and retained rotation 90 |
+| `--ez validation true` | Require the packaged Khronos validation layer and enable synchronization validation |
+
+Use one change per comparison. Distinguish engine FPS, unique displayed frames, and the hardware refresh rate. To read presentation timestamps independently, see `../Tools/RuneValidation/README.md`.
+
+For development validation, optionally pass `--validation-layer /path/to/arm64-v8a/libVkLayer_khronos_validation.so` to the APK packager. The tested layer is Khronos 1.4.363.0, downloaded from its official release and hash-checked. Omit that option for the release APK; no global Android debug-layer setting is needed.
 
 ## Desktop regressions
 
@@ -149,4 +168,4 @@ build/SurrealEngine.app/Contents/MacOS/SurrealEngine \
   --rune-probe --probe-map=SailingShip.run /absolute/path/to/RuneClassic
 ```
 
-On Linux the executable is `build/SurrealEngine`. The same diagnostic flags (`--direct`, `--close-menu`, `--url`, `--maxframes`, `--capture-frame`, `--probe-forward-frames`, `--probe-fire-frame`, `--probe-target`, `--trace-rune-combat`, `--profile-frames`, `--render-msaa`, `--render-vsync`) can be passed directly to the desktop executable. Headless native Android probes additionally need the native shared libraries and PK3 together under `/data/local/tmp`, appropriate `LD_LIBRARY_PATH`, and root access when reading DroidDeck's private original asset directory; use retained `android-device-probe.log` unless new changes require another run.
+On Linux the executable is `build/SurrealEngine`. The same diagnostic flags (`--direct`, `--close-menu`, `--url`, `--maxframes`, `--capture-frame`, `--probe-forward-frames`, `--probe-fire-frame`, `--probe-target`, `--trace-rune-combat`, `--profile-frames`, `--render-msaa`, `--render-vsync`, `--render-overlap`, `--render-mailbox`, `--maxfps`, `--probe-seed`, `--vulkan-validation`) can be passed directly to the desktop executable. Headless native Android probes additionally need the native shared libraries and PK3 together under `/data/local/tmp`, appropriate `LD_LIBRARY_PATH`, and root access when reading DroidDeck's private original asset directory; use retained `android-device-probe.log` unless new changes require another run.

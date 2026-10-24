@@ -3,6 +3,7 @@
 #include "vulkanobjects.h"
 #include "vulkansurface.h"
 #include "vulkanbuilders.h"
+#include <cstdio>
 
 #ifdef WIN32
 #ifndef NOMINMAX
@@ -26,12 +27,12 @@ VulkanSwapChain::~VulkanSwapChain()
 		vkDestroySwapchainKHR(device->device, swapchain, nullptr);
 }
 
-void VulkanSwapChain::Create(int width, int height, int imageCount, bool vsync, bool hdr)
+void VulkanSwapChain::Create(int width, int height, int imageCount, bool vsync, bool hdr, bool preferMailbox)
 {
 	views.clear();
 	images.clear();
 
-	CreateSwapchain(width, height, imageCount, vsync, hdr);
+	CreateSwapchain(width, height, imageCount, vsync, hdr, preferMailbox);
 
 	if (swapchain)
 	{
@@ -57,6 +58,9 @@ void VulkanSwapChain::Create(int width, int height, int imageCount, bool vsync, 
 			images.push_back(std::move(image));
 			views.push_back(std::move(view));
 		}
+#ifdef __ANDROID__
+		std::fprintf(stderr, "ANDROID_PRESENT images=%zu mode=%u\n", images.size(), (unsigned)presentMode);
+#endif
 	}
 }
 
@@ -93,7 +97,7 @@ void VulkanSwapChain::SelectFormat(const VulkanSurfaceCapabilities& caps, bool h
 	format = caps.Formats.front();
 }
 
-bool VulkanSwapChain::CreateSwapchain(int width, int height, int imageCount, bool vsync, bool hdr)
+bool VulkanSwapChain::CreateSwapchain(int width, int height, int imageCount, bool vsync, bool hdr, bool preferMailbox)
 {
 	lost = false;
 
@@ -107,22 +111,37 @@ bool VulkanSwapChain::CreateSwapchain(int width, int height, int imageCount, boo
 	bool supportsImmediate = std::find(caps.PresentModes.begin(), caps.PresentModes.end(), VK_PRESENT_MODE_IMMEDIATE_KHR) != caps.PresentModes.end();
 
 	presentMode = VK_PRESENT_MODE_FIFO_KHR;
-	if (vsync)
+	if (preferMailbox && supportsMailbox)
+	{
+		presentMode = VK_PRESENT_MODE_MAILBOX_KHR;
+	}
+	else if (vsync)
 	{
 		if (supportsFifoRelaxed)
 			presentMode = VK_PRESENT_MODE_FIFO_RELAXED_KHR;
 	}
 	else
 	{
-		/*if (supportsMailbox)
+#ifdef __ANDROID__
+		if (supportsMailbox)
 			presentMode = VK_PRESENT_MODE_MAILBOX_KHR;
-		else*/ if (supportsImmediate)
+		else
+#endif
+		if (supportsImmediate)
 			presentMode = VK_PRESENT_MODE_IMMEDIATE_KHR;
 	}
 
 	SelectFormat(caps, hdr);
 
-	actualExtent = { static_cast<uint32_t>(width), static_cast<uint32_t>(height) };
+	requestedExtent = { static_cast<uint32_t>(width), static_cast<uint32_t>(height) };
+	preTransform = caps.Capabilites.currentTransform;
+	actualExtent = requestedExtent;
+#ifdef __ANDROID__
+	// Images are stored in the display's natural orientation. The final
+	// presentation shader pre-rotates the upright offscreen scene into them.
+	if (preTransform == VK_SURFACE_TRANSFORM_ROTATE_90_BIT_KHR || preTransform == VK_SURFACE_TRANSFORM_ROTATE_270_BIT_KHR)
+		std::swap(actualExtent.width, actualExtent.height);
+#endif
 	actualExtent.width = std::max(caps.Capabilites.minImageExtent.width, std::min(caps.Capabilites.maxImageExtent.width, actualExtent.width));
 	actualExtent.height = std::max(caps.Capabilites.minImageExtent.height, std::min(caps.Capabilites.maxImageExtent.height, actualExtent.height));
 	if (actualExtent.width == 0 || actualExtent.height == 0)
@@ -166,8 +185,20 @@ bool VulkanSwapChain::CreateSwapchain(int width, int height, int imageCount, boo
 		swapChainCreateInfo.pQueueFamilyIndices = nullptr;
 	}
 
-	swapChainCreateInfo.preTransform = caps.Capabilites.currentTransform;
-	swapChainCreateInfo.compositeAlpha = VK_COMPOSITE_ALPHA_OPAQUE_BIT_KHR; // If alpha channel is passed on to the DWM or not
+	swapChainCreateInfo.preTransform = preTransform;
+#ifdef __ANDROID__
+	std::fprintf(stderr, "ANDROID_SWAPCHAIN requested=%dx%d current=%ux%u buffer=%ux%u transform=%u\n", width, height, caps.Capabilites.currentExtent.width, caps.Capabilites.currentExtent.height, actualExtent.width, actualExtent.height, (unsigned)preTransform);
+#endif
+	// Android surfaces can expose INHERIT only. Select a supported mode instead
+	// of assuming the desktop OPAQUE mode is available.
+	for (auto alpha : { VK_COMPOSITE_ALPHA_OPAQUE_BIT_KHR, VK_COMPOSITE_ALPHA_INHERIT_BIT_KHR, VK_COMPOSITE_ALPHA_PRE_MULTIPLIED_BIT_KHR, VK_COMPOSITE_ALPHA_POST_MULTIPLIED_BIT_KHR })
+	{
+		if (caps.Capabilites.supportedCompositeAlpha & alpha)
+		{
+			swapChainCreateInfo.compositeAlpha = alpha;
+			break;
+		}
+	}
 	swapChainCreateInfo.presentMode = presentMode;
 	swapChainCreateInfo.clipped = VK_TRUE; // Applications SHOULD set this value to VK_TRUE if they do not expect to read back the content of presentable images before presenting them or after reacquiring them, and if their fragment shaders do not have any side effects that require them to run for all pixels in the presentable image
 	swapChainCreateInfo.oldSwapchain = swapchain;
@@ -196,6 +227,7 @@ int VulkanSwapChain::AcquireImage(VulkanSemaphore* semaphore, VulkanFence* fence
 	VkResult result = vkAcquireNextImageKHR(device->device, swapchain, 1'000'000'000, semaphore ? semaphore->semaphore : VK_NULL_HANDLE, fence ? fence->fence : VK_NULL_HANDLE, &imageIndex);
 	if (result == VK_SUCCESS || result == VK_SUBOPTIMAL_KHR)
 	{
+		if (result == VK_SUBOPTIMAL_KHR) lost = true;
 		return imageIndex;
 	}
 	else if (result == VK_ERROR_OUT_OF_DATE_KHR || result == VK_ERROR_FULL_SCREEN_EXCLUSIVE_MODE_LOST_EXT)
@@ -228,6 +260,7 @@ void VulkanSwapChain::QueuePresent(int imageIndex, VulkanSemaphore* semaphore)
 	VkResult result = vkQueuePresentKHR(device->PresentQueue, &presentInfo);
 	if (result == VK_SUCCESS || result == VK_SUBOPTIMAL_KHR)
 	{
+		if (result == VK_SUBOPTIMAL_KHR) lost = true;
 		return;
 	}
 	else if (result == VK_ERROR_OUT_OF_DATE_KHR  || result == VK_ERROR_SURFACE_LOST_KHR || result == VK_ERROR_FULL_SCREEN_EXCLUSIVE_MODE_LOST_EXT)

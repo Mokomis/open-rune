@@ -1,0 +1,37 @@
+[  0%] Built target Resources
+[  8%] Built target sdl_headers_copy
+[  9%] Built target SurrealVideo
+[ 10%] Built target common
+[ 28%] Built target SDL2
+[ 33%] Built target surrealgpu
+[ 41%] Built target OpenAL
+[ 47%] Built target surrealwidgets
+[ 63%] Built target openmpt
+[ 63%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/RenderDevice.cpp.o
+[ 63%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/Vulkan/CommandBufferManager.cpp.o
+[ 64%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/Vulkan/BufferManager.cpp.o
+[ 64%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/Vulkan/DescriptorSetManager.cpp.o
+[ 64%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/Vulkan/RenderPassManager.cpp.o
+[ 64%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/Vulkan/FramebufferManager.cpp.o
+[ 64%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/Vulkan/SamplerManager.cpp.o
+[ 64%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/Vulkan/SceneTextures.cpp.o
+[ 64%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/Vulkan/ShaderManager.cpp.o
+[ 64%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/Vulkan/TextureManager.cpp.o
+[ 64%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/Vulkan/UploadManager.cpp.o
+[ 64%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/Vulkan/VulkanRenderDevice.cpp.o
+[ 64%] Linking CXX static library libSurrealCommon.a
+[100%] Built target SurrealCommon
+[100%] Linking CXX shared library libruneclassic.so
+[100%] Built target runeclassic
+[  0%] Built target Resources
+[  8%] Built target sdl_headers_copy
+[  9%] Built target SurrealVideo
+[ 10%] Built target common
+[ 28%] Built target SDL2
+[ 33%] Built target surrealgpu
+[ 39%] Built target surrealwidgets
+[ 47%] Built target OpenAL
+[ 62%] Built target openmpt
+[ 98%] Built target SurrealCommon
+[100%] Linking CXX executable SurrealEngine
+[100%] Built target SurrealEngine

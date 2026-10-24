@@ -18,6 +18,26 @@ UStruct::UStruct(NameString name, UClass* cls, ObjectFlags flags, UStruct* base)
 	BaseStruct = base;
 }
 
+UProperty* UStruct::FindMemberProperty(const NameString& name) const
+{
+	if (MemberPropertyStorage != Properties.data() || MemberPropertyCount != Properties.size())
+	{
+		MemberPropertyCache.clear();
+		MemberPropertyStorage = Properties.data();
+		MemberPropertyCount = Properties.size();
+	}
+	int key = name.GetCompareIndex();
+	auto found = MemberPropertyCache.find(key);
+	if (found != MemberPropertyCache.end()) return found->second;
+	UProperty* result = nullptr;
+	for (auto* prop : Properties)
+	{
+		if (prop->Name == name) { result = prop; break; }
+	}
+	MemberPropertyCache.emplace(key, result);
+	return result;
+}
+
 void UStruct::Load(ObjectStream* stream)
 {
 	UField::Load(stream);

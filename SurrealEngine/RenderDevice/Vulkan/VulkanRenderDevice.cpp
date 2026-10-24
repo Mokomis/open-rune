@@ -3,6 +3,7 @@
 #include "VulkanRenderDevice.h"
 #include "CachedTexture.h"
 #include "Utils/Logger.h"
+#include "Utils/CommandLine.h"
 #include "Packages/Engine/Resources/Level/UModel.h"
 #include <surrealgpu/vulkanbuilders.h>
 #include <surrealgpu/vulkanswapchain.h>
@@ -17,11 +18,18 @@ VulkanRenderDevice::VulkanRenderDevice(Widget* InViewport)
 
 	try
 	{
+		UseDebugLayer = UseDebugLayer || commandline->HasArg("", "--vulkan-validation");
 		std::shared_ptr<VulkanInstance> instance = VulkanInstanceBuilder()
 			.RequireExtensions(Viewport->GetVulkanInstanceExtensions())
 			.OptionalSwapchainColorspace()
 			.DebugLayer(UseDebugLayer)
 			.Create();
+		if (UseDebugLayer)
+		{
+			if (!instance->DebugLayerActive)
+				throw std::runtime_error("Requested Vulkan validation layer is unavailable");
+			LogMessage("RUNE_VULKAN_VALIDATION active=1 synchronization=1");
+		}
 
 		auto surface = std::make_shared<VulkanSurface>(instance, Viewport->CreateVulkanSurface(instance->Instance));
 		if (!surface)
@@ -48,6 +56,15 @@ VulkanRenderDevice::VulkanRenderDevice(Widget* InViewport)
 		Samplers.reset(new SamplerManager(this));
 		Textures.reset(new TextureManager(this));
 		Buffers.reset(new BufferManager(this));
+		int defaultOverlap = 0;
+#ifdef __ANDROID__
+		defaultOverlap = 1;
+#endif
+		PreferMailbox = commandline->GetArgInt("", "--render-mailbox", defaultOverlap) != 0;
+		OverlapFrames = commandline->GetArgInt("", "--render-overlap", defaultOverlap) != 0;
+		if (OverlapFrames)
+			AlternateBuffers = std::make_unique<BufferManager>(this);
+		LogMessage("RUNE_VULKAN_OVERLAP enabled=" + std::to_string(OverlapFrames));
 		Shaders.reset(new ShaderManager(this));
 		Uploads.reset(new UploadManager(this));
 		DescriptorSets.reset(new DescriptorSetManager(this));
@@ -82,6 +99,8 @@ VulkanRenderDevice::VulkanRenderDevice(Widget* InViewport)
 
 VulkanRenderDevice::~VulkanRenderDevice()
 {
+	if (Commands)
+		Commands->WaitForPending();
 	if (Device)
 		vkDeviceWaitIdle(Device->device);
 
@@ -91,6 +110,7 @@ VulkanRenderDevice::~VulkanRenderDevice()
 	Uploads.reset();
 	Shaders.reset();
 	Buffers.reset();
+	AlternateBuffers.reset();
 	Textures.reset();
 	Samplers.reset();
 	Commands.reset();
@@ -108,11 +128,11 @@ void VulkanError(const char* text)
 	throw std::runtime_error(text);
 }
 
-void VulkanRenderDevice::SubmitAndWait(bool present, int presentWidth, int presentHeight, bool presentFullscreen)
+void VulkanRenderDevice::SubmitFrame(bool present, int presentWidth, int presentHeight, bool presentFullscreen)
 {
-	DescriptorSets->UpdateBindlessSet();
-
-	Commands->SubmitCommands(present, presentWidth, presentHeight, presentFullscreen);
+	Commands->SubmitCommands(present, presentWidth, presentHeight, presentFullscreen, !OverlapFrames || !present || HitData);
+	if (present && OverlapFrames)
+		Buffers.swap(AlternateBuffers);
 
 	Batch.SceneIndexStart = 0;
 	SceneVertexPos = 0;
@@ -125,7 +145,7 @@ void VulkanRenderDevice::Flush(bool AllowPrecache)
 	{
 		DrawBatch(Commands->GetDrawCommands());
 		Commands->GetDrawCommands()->endRenderPass();
-		SubmitAndWait(false, 0, 0, false);
+		SubmitFrame(false, 0, 0, false);
 
 		ClearTextureCache();
 
@@ -179,11 +199,17 @@ void VulkanRenderDevice::Lock(vec4 InFlashScale, vec4 InFlashFog, vec4 ScreenCle
 	ForceHitIndex = -1;
 
 	// If frame textures no longer match the window or user settings, recreate them along with the swap chain
-	if (!Textures->Scene || Textures->Scene->Width != Viewport->GetNativePixelWidth() || Textures->Scene->Height != Viewport->GetNativePixelHeight() ||Textures->Scene->Multisample != GetSettingsMultisample())
+	int renderWidth = GetRenderWidth();
+	int renderHeight = GetRenderHeight();
+	if (!Textures->Scene || Textures->Scene->Width != renderWidth || Textures->Scene->Height != renderHeight || Textures->Scene->Multisample != GetSettingsMultisample())
 	{
+		Commands->WaitForPending();
 		Framebuffers->DestroySceneFramebuffer();
 		Textures->Scene.reset();
-		Textures->Scene.reset(new SceneTextures(this, Viewport->GetNativePixelWidth(), Viewport->GetNativePixelHeight(), GetSettingsMultisample()));
+		Textures->Scene.reset(new SceneTextures(this, renderWidth, renderHeight, GetSettingsMultisample()));
+#ifdef __ANDROID__
+		LogMessage("ANDROID_RENDER_TARGET size=" + std::to_string(renderWidth) + "x" + std::to_string(renderHeight) + " scale=" + std::to_string(ResolutionScale));
+#endif
 		RenderPasses->CreateRenderPass();
 		RenderPasses->CreatePipelines();
 		Framebuffers->CreateSceneFramebuffer();
@@ -227,7 +253,7 @@ void VulkanRenderDevice::FlushDrawBatchAndWait()
 {
 	DrawBatch(Commands->GetDrawCommands());
 	Commands->GetDrawCommands()->endRenderPass();
-	SubmitAndWait(false, 0, 0, false);
+	SubmitFrame(false, 0, 0, false);
 
 	auto drawcommands = Commands->GetDrawCommands();
 
@@ -271,12 +297,13 @@ void VulkanRenderDevice::Unlock(bool Blit)
 	int windowWidth = Viewport->GetNativePixelWidth();
 	int windowHeight = Viewport->GetNativePixelHeight();
 
-	SubmitAndWait(Blit ? true : false, windowWidth, windowHeight, Viewport->IsFullscreen());
+	SubmitFrame(Blit ? true : false, windowWidth, windowHeight, Viewport->IsFullscreen());
 
 	Batch.Pipeline = nullptr;
 
 	if (Samplers->LODBias != LODBias)
 	{
+		Commands->WaitForPending();
 		DescriptorSets->ClearCache();
 		Textures->ClearAllBindlessIndexes();
 		Samplers->CreateSceneSamplers();
@@ -858,8 +885,8 @@ void VulkanRenderDevice::ReadPixels(TextureColor* Pixels)
 	// Convert from rgba16f to bgra8 using the GPU:
 	auto srcimage = Textures->Scene->PPImage[GammaCorrectScreenshots ? 1 : 0].get();
 
-	int w = Viewport->GetNativePixelWidth();
-	int h = Viewport->GetNativePixelHeight();
+	int w = Textures->Scene->Width;
+	int h = Textures->Scene->Height;
 	void* data = Pixels;
 
 	auto dstimage = ImageBuilder()
@@ -914,7 +941,7 @@ void VulkanRenderDevice::ReadPixels(TextureColor* Pixels)
 	cmdbuffer->copyImageToBuffer(dstimage->image, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, staging->buffer, 1, &region);
 
 	// Submit command buffers and wait for device to finish the work
-	SubmitAndWait(false, 0, 0, false);
+	SubmitFrame(false, 0, 0, false);
 
 	uint8_t* pixels = (uint8_t*)staging->Map(0, w * h * 4);
 	memcpy(data, pixels, w * h * 4);
@@ -1002,6 +1029,7 @@ void VulkanRenderDevice::PrecacheTexture(TextureInfo& Info, uint32_t PolyFlags)
 
 void VulkanRenderDevice::ClearTextureCache()
 {
+	Commands->WaitForPending();
 	DescriptorSets->ClearCache();
 	Textures->ClearCache();
 	Uploads->ClearCache();
@@ -1384,6 +1412,30 @@ void VulkanRenderDevice::DrawPresentTexture(int width, int height)
 	int vpHeight = Viewport->GetNativePixelHeight();
 
 	PresentPushConstants pushconstants = GetPresentPushConstants();
+	int sourceWidth = vpWidth;
+	int sourceHeight = vpHeight;
+#ifdef __ANDROID__
+	// The scene and HUD stay upright; only the final full-screen sample is
+	// rotated into the natural-orientation swapchain image.
+	auto transform = Commands->SwapChain->Transform();
+	if (transform == VK_SURFACE_TRANSFORM_ROTATE_90_BIT_KHR)
+	{
+		pushconstants.TextureRow0 = vec4(0, 1, 0, 0);
+		pushconstants.TextureRow1 = vec4(-1, 0, 1, 0);
+		std::swap(sourceWidth, sourceHeight);
+	}
+	else if (transform == VK_SURFACE_TRANSFORM_ROTATE_180_BIT_KHR)
+	{
+		pushconstants.TextureRow0 = vec4(-1, 0, 1, 0);
+		pushconstants.TextureRow1 = vec4(0, -1, 1, 0);
+	}
+	else if (transform == VK_SURFACE_TRANSFORM_ROTATE_270_BIT_KHR)
+	{
+		pushconstants.TextureRow0 = vec4(0, -1, 1, 0);
+		pushconstants.TextureRow1 = vec4(1, 0, 0, 0);
+		std::swap(sourceWidth, sourceHeight);
+	}
+#endif
 
 	bool ActiveHdr = (Commands->SwapChain->Format().colorSpace == VK_COLOR_SPACE_EXTENDED_SRGB_LINEAR_EXT) ? 1 : 0;
 
@@ -1393,9 +1445,9 @@ void VulkanRenderDevice::DrawPresentTexture(int width, int height)
 	if (GammaMode == 1) presentShader |= 2;
 	if (pushconstants.Brightness != 0.0f || pushconstants.Contrast != 1.0f || pushconstants.Saturation != 1.0f) presentShader |= (clamp(GrayFormula, 0, 2) + 1) << 2;
 
-	float scale = std::min(width / (float)vpWidth, height / (float)vpHeight);
-	int letterboxWidth = (int)std::round(vpWidth * scale);
-	int letterboxHeight = (int)std::round(vpHeight * scale);
+	float scale = std::min(width / (float)sourceWidth, height / (float)sourceHeight);
+	int letterboxWidth = (int)std::round(sourceWidth * scale);
+	int letterboxHeight = (int)std::round(sourceHeight * scale);
 	int letterboxX = (width - letterboxWidth) / 2;
 	int letterboxY = (height - letterboxHeight) / 2;
 

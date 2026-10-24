@@ -17,19 +17,27 @@ Verified:
 - On-screen Attack registers the same stool hit; before/after screen captures show removal. Movement button and right-side drag look visibly change player/view position. Jump/block/menu buttons exist but are not individually validated; simultaneous multi-touch is not validated.
 - Original DroidDeck configuration/save hashes matched before/after initial device tests.
 - Android app relaunch originally failed due to process-global native registrations. The Activity now calls its superclass destruction (which joins the SDL engine thread), then kills only its own process. Multiple launches passed afterward. This is a prototype lifecycle workaround.
-- Short Android walking benchmark: existing refresh behavior 60.05 FPS and repeat 60.00 FPS; per-app 120 Hz request 68.31 FPS and final installed default 68.79 FPS. 4x MSAA stays enabled; disabling it barely helped (69.14 FPS). These are engine wall-clock samples, not independently counted displayed frames.
+- Android display now fills the 2520x1680 landscape surface with upright world/HUD/controls. The renderer pre-rotates its final image into the native swapchain orientation. Actual 90-degree transform is verified; forcing reverse landscape was ignored by this firmware, so the 270-degree branch remains unverified.
+- Native-resolution performance improved through corrected BSP span merging, cached class-property lookup, CPU/GPU overlap and mailbox presentation. Short uncapped engine runs reached 164.8 and 165.5 FPS with 4x MSAA. Independently measured presentation reached 120.05 FPS after applying the Rune-only OPPO refresh rule. See `Docs/RunePort/PERFORMANCE.md` for the final release measurement and limitations.
+- Original 60-69 FPS results used a broken 1024x768 drawable and are not comparable to native-resolution results.
+- Vulkan core and synchronization validation completed 1800-frame runs without reported graphics warnings/errors after fixing the unsupported composite-alpha setting. Android and desktop headless probes pass, plus the 100000-operation BSP coverage oracle and sanitizer checks.
+- Stool control survives and attack destroys it with the new renderer. On-screen attack, movement and drag-look were checked again with screenshots.
 - Latest desktop build and headless SailingShip regression pass.
 
 ## Latest user decision and next work
 
-The user asked whether OPPO's refresh exception program was needed. Live inspection showed Rune has no `persist.opdrr.42800e61` rule, but its window and native surface request 120 Hz, the active display mode is 120 Hz, and Android reports no UID frame-rate override. OPPO logs revised its initial launch rate to 120 Hz. No refresh exception or global display setting was changed. Avoid treating panel refresh as game FPS.
+The user prioritized low FPS and expected 120 FPS. There were two separate bottlenecks: synchronous rendering/presentation and an OPPO hardware refresh restriction. Android reported 120 Hz and no UID override while SurfaceFlinger presentation timestamps and the SDM hardware dump showed 60 Hz. The earlier conclusion that a refresh exception was unnecessary was incorrect.
 
-The recommended order, before this GitHub handoff request, was:
+The existing OppoPilot/Refresh Manager mechanism now holds **only Rune** at 120 Hz: `persist.opdrr.42800e61=3`, applied through `oplusscreenmode` transaction 12 for `org.runeclassic.port`. The property was previously absent/empty. Other refresh properties were compared and unchanged. Original DroidDeck configuration hashes also match. No global refresh, GPU clocks, audio, Wi-Fi or firmware settings were changed. The hook was already installed; no reboot was needed.
 
-1. Fix Android display sizing/orientation. Portrait device captures show landscape game/controls at the top and unused black space below; earlier captures also showed a stretched portrait layout. Do not claim this is fixed merely because the manifest requests landscape. Native offscreen capture is 1024x768; the panel is 1680x2520/2520x1680. Investigate SDL drawable size, Android surface transform and swapchain extent with live evidence.
-2. Profile rendering/frame pacing and animation smoothness while moving/fighting. Current benchmark averages about 2 ms game tick and 12.5 ms rendering including submission/presentation waits. Do not call this proven GPU saturation. CPU scene work, CPU skinning/repeated skeleton decoding, synchronization and presentation are candidates to measure.
-3. Validate one real enemy encounter: damage, blocking, death, joint collisions and required native interfaces.
-4. Validate save/load and level transitions while preserving existing saves.
+Current Android defaults: full native resolution, 4x MSAA, CPU/GPU overlap, mailbox presentation if supported, uncapped engine, 120 Hz window/surface request. An optional 120 FPS sleep-based limiter averaged 119.4 engine FPS but only 109.7 displayed FPS due to missed refresh deadlines, so it is not the default. Proper Android frame pacing is future work; do not replace measured displayed performance with an engine FPS number.
+
+Next work:
+
+1. Validate a real enemy encounter: damage, blocking, death, joint collisions and required native interfaces.
+2. Validate save/load and level transitions while preserving saves; exercise renderer cache flush/reallocation across transitions.
+3. Measure more maps, active combat and longer thermal behavior. Consider Android frame pacing to reduce excess rendering while preserving smooth 120 Hz presentation.
+4. Verify the opposite physical landscape orientation and background/resume. A reverse-orientation intent alone did not rotate this OPPO, so do not claim both orientations are validated.
 
 ## Important remaining limitations
 
@@ -40,7 +48,7 @@ The recommended order, before this GitHub handoff request, was:
 - Attachment following and detachment pass transform probes, but original scale/orientation and dropped/thrown weapon parity are not proven.
 - Audio initializes, but audible output has not been independently verified.
 - Background/resume, interruptions, controllers, jump/block/menu and multi-touch need tests.
-- No sustained 120 FPS or latency claim is supported.
+- Measured 120 FPS presentation covers the documented DM-Hildir tests, not the full campaign or a long thermal soak. End-to-end input latency is unmeasured.
 
 ## Source map
 
@@ -52,7 +60,10 @@ The recommended order, before this GitHub handoff request, was:
 - `SurrealEngine/GameApp.cpp`: headless regression suite, direct launch.
 - `SurrealEngine/Engine.cpp`: bounded frame capture, movement/attack/target probes and benchmark timing.
 - `SurrealEngine/Render/RenderSubsystem.cpp`: opt-in broad renderer timing.
-- `SurrealEngine/RenderDevice/RenderDevice.cpp`: diagnostic MSAA/vsync overrides.
+- `SurrealEngine/RenderDevice/Vulkan/CommandBufferManager.*`: one pending GPU submission, retained command/resource lifetimes, CPU/GPU timing and safe completion before shared descriptor updates.
+- `SurrealEngine/RenderDevice/Vulkan/VulkanRenderDevice.*`: alternate vertex/index/upload buffers, presentation pre-rotation and explicit waits before cache/resource destruction.
+- `SurrealEngine/RenderDevice/RenderDevice.cpp`: render-scale and MSAA/vsync diagnostics.
+- `Tools/RuneValidation/`: BSP coverage oracle and Android presentation-timestamp reader.
 - `Android/MainActivity.java`: SDL Activity, asset preparation, basic touch overlay, launch arguments, per-app 120 Hz request and lifecycle workaround.
 - `Android/MainAndroid.cpp`: SDL_main, private log and resource/config paths.
 - `Android/build_apk.py`: manual SDK/JDK packaging and local debug signing; no Gradle required.
@@ -84,7 +95,7 @@ The APK signing key remains local at `build-android/apk/debug.keystore` and is d
 
 `Docs/RunePort/INVESTIGATION.md` is the longer chronological investigation. Its later sections supersede earlier intermediate milestones. `Docs/RunePort/evidence/` contains retained native pseudocode, REA evidence JSON, package inventories, model/native probes, build/runtime logs and before/after configuration hashes. Failed intermediate logs are retained intentionally; use the final/control logs to assess validated behavior.
 
-Useful current logs:
+Latest performance/validation evidence is listed in `Docs/RunePort/PERFORMANCE.md`. Historical logs below cover earlier milestones:
 
 - `android-device-probe.log`, `android-render-first.log`, `android-walking.log`.
 - `android-combat-control.log`, `android-combat-attack.log`, `android-touch-attack.log`.

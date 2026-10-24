@@ -1,0 +1,21 @@
+Cmdline: /system/bin/simpleperf record -p 31351 -e cpu-clock:u -f 400 -g --duration 10 -o /data/local/tmp/rune-display-cpu.data
+Arch: arm64
+Event: cpu-clock:u (type 1, config 0)
+Samples: 2515
+Event count: 6287500000
+
+Overhead  Symbol
+25.96%    BspClipper::DrawSpan(short, short, short, bool)
+10.06%    UObject::GetMemberProperty(NameString const&) const
+7.91%     BspClipper::DrawClippedTriangle(vec4T<float> const* const*, bool)
+4.57%     Frame::RunExpr(Expression*, UObject*, UObject*, void*)
+3.50%     @plt
+3.38%     BspClipper::ClipEdge(BspClipper::ShadedVertex const* const*)
+2.90%     VertexLight::GetVertexLight(vec3T<float> const&, vec3T<float> const&, bool, bool)
+2.15%     UObject::HasProperty(NameString const&) const
+2.11%     std::__ndk1::__hash_iterator<std::__ndk1::__hash_node<std::__ndk1::__hash_value_type<std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char>>, std::__ndk1::pair<int, int>>, void*>*> std::__ndk1::__hash_table<std::__ndk1::__hash_value_type<std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char>>, std::__ndk1::pair<int, int>>, std::__ndk1::__unordered_map_hasher<std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char>>, std::__ndk1::__hash_value_type<std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char>>, std::__ndk1::pair<int, int>>, std::__ndk1::hash<std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char>>>, std::__ndk1::equal_to<std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char>>>, true>, std::__ndk1::__unordered_map_equal<std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char>>, std::__ndk1::__hash_value_type<std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char>>, std::__ndk1::pair<int, int>>, std::__ndk1::equal_to<std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char>>>, std::__ndk1::hash<std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char>>>, true>, std::__ndk1::allocator<std::__ndk1::__hash_value_type<std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char>>, std::__ndk1::pair<int, int>>>>::find<std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char>>>(std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char>> const&)
+1.87%     VisibleMesh::DrawMesh(VisibleFrame*, UActor*, UActor*, UMesh*, mat4 const&, mat3 const&, bool)
+1.67%     USkelModel::DecodeFrame(unsigned long, int, bool, UActor*) const::$_1::operator()() const
+1.59%     LightActorTree::CollectLights(vec3T<float> const&, float, int)
+1.39%     ExpressionValue::Deinit()
+1.07%     VulkanRenderDevice::DrawGouraudPolygon(SceneNode*, TextureInfo&, GouraudVertex const*, int, unsigned int)

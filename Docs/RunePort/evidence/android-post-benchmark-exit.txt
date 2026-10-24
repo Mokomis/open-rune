@@ -1,0 +1,9 @@
+---- TIME 10/24/26 2:05:16 PM ----
+ACTIVITY MANAGER PROCESS EXIT INFO (dumpsys activity exit-info)
+Last Timestamp of Persistence Into Persistent Storage: 2026-10-24 13:34:49.306
+  package: org.runeclassic.port
+    Historical Process Exit for uid=10300
+        ApplicationExitInfo #0:
+          timestamp=2026-10-24 14:02:46.513 pid=15677 realUid=10300 packageUid=10300 definingUid=10300 user=0
+          process=org.runeclassic.port reason=13 (OTHER KILLS BY SYSTEM) subreason=2040 (UNKNOWN) status=0
+          importance=400 pss=0.00 rss=435MB description=stop org.runeclassic.port due to o-stop(40) state=empty trace=null

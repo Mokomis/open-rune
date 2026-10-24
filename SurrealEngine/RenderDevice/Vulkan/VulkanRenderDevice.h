@@ -60,6 +60,7 @@ public:
 	std::unique_ptr<FramebufferManager> Framebuffers;
 
 	int VkDeviceIndex = 0;
+	bool PreferMailbox = false;
 
 	void RunBloomPass();
 	void BloomStep(VulkanCommandBuffer* cmdbuffer, VulkanPipeline* pipeline, VulkanDescriptorSet* input, VulkanFramebuffer* output, int width, int height, const BloomPushConstants &pushconstants);
@@ -136,12 +137,14 @@ private:
 	float RFY2 = 0.0f;
 
 	bool IsLocked = false;
+	bool OverlapFrames = false;
+	std::unique_ptr<BufferManager> AlternateBuffers;
 
 	void SetPipeline(PipelineState* pipeline);
 	ivec4 GetTextureIndexes(uint32_t PolyFlags, CachedTexture* tex, bool clamp = false);
 	ivec4 GetTextureIndexes(uint32_t PolyFlags, CachedTexture* tex, CachedTexture* lightmap, CachedTexture* macrotex, CachedTexture* detailtex);
 	void DrawBatch(VulkanCommandBuffer* cmdbuffer);
-	void SubmitAndWait(bool present, int presentWidth, int presentHeight, bool presentFullscreen);
+	void SubmitFrame(bool present, int presentWidth, int presentHeight, bool presentFullscreen);
 
 	vec4 ApplyInverseGamma(vec4 color);
 
