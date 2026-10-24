@@ -1,0 +1,98 @@
+Game: Rune Classic (Version: 1.11)
+Loaded Engine settings
+Loaded key bindings
+SHA1Sums of some system files:
+Core.u: 855ddda943e614473ad4d07707745eededf61e16
+Engine.u: 068b818ffbbfa7d698715c1fb727ea521285b3f5
+ANDROID_PACING extension=VK_GOOGLE_display_timing
+RUNE_VULKAN_OVERLAP enabled=1
+Vulkan device: Adreno (TM) 829
+Vulkan device type: integrated gpu
+Vulkan version: 1.4.295 (api) 512.842.44 (driver)
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+Audio device initialized
+Loaded level Entry.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Entry.Mutator0
+Loaded level SinkingShip2.run with game class SinglePlayerShipwreck
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is SinkingShip2.Mutator1
+Team 0
+Login: Ragnar
+Logged in pawn ShipWreckRagnar
+All inventory from Ragnar is accepted
+AutoSave Checkpoint at Level Start
+RUNE_UPSCALE mode=native scale=1.000000
+RUNE_VISUAL mode=original
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000
+Unknown command: LANGUAGE
+Unknown command: LANGUAGE
+Unknown command: ISADDON
+ANDROID_SWAPCHAIN requested=2520x1680 current=2520x1680 buffer=1680x2520 transform=2
+ANDROID_PACING active=1 initialized=1 target_fps=120 refresh_ns=8333333 library=androidx-2.1.3
+ANDROID_PRESENT images=5 mode=1
+Could not find usable location when trying to spawn: DealieFish
+Could not find usable location when trying to spawn: DealieFish
+RUNE_SAVE_FIXTURE_PICKUP class=HandAxe placement=stowed player_state=PlayerSwimming
+RUNE_SAVE_FIXTURE_PICKUP class=VikingShield placement=equipped player_state=PlayerSwimming
+RUNE_SAVE_FIXTURE equipment_granted=1
+RUNE_SAVE_BEGIN slot=90 map=SinkingShip2
+RUNE_SAVE_VERIFY stage=roundtrip map=SinkingShip2 health=73 weapon=None shield=RuneI.VikingShield shield_health=41
+RUNE_SAVE_SLEEP_OK actor=DealieFishSchool6 remaining=0.269235
+RUNE_SAVE_ROUNDTRIP_OK slot=90 map=SinkingShip2
+RUNE_SAVE_BEGIN slot=91 map=SinkingShip2
+RUNE_SAVE_VERIFY stage=roundtrip map=SinkingShip2 health=73 weapon=None shield=RuneI.VikingShield shield_health=41
+RUNE_SAVE_SLEEP_OK actor=DealieFishSchool6 remaining=0.269235
+RUNE_SAVE_ROUNDTRIP_OK slot=91 map=SinkingShip2
+RUNE_SAVE_MOVING_BEGIN fixture=synthetic_falling physics=2 velocity=64,-32,120
+RUNE_SAVE_BEGIN slot=90 map=SinkingShip2
+RUNE_SAVE_VERIFY stage=roundtrip map=SinkingShip2 health=73 weapon=None shield=RuneI.VikingShield shield_health=41
+RUNE_SAVE_SLEEP_OK actor=DealieFishSchool6 remaining=0.269235
+RUNE_SAVE_ROUNDTRIP_OK slot=90 map=SinkingShip2
+RUNE_SAVE_MOVING_OK physics=falling motion_and_animation_preserved=1
+RUNE_SAVE_VERIFY stage=restore moving fixture baseline map=SinkingShip2 health=73 weapon=None shield=RuneI.VikingShield shield_health=41
+RUNE_TRAVEL_POLICY shield_health=class_default expected=70
+RUNE_TRAVEL_BEGIN map=SinkingShip2 exit=Teleporter0 url=DeepUnder1Odin/Start fixture=original_touch_event
+Client travel to DeepUnder1Odin?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=?Difficulty=1Start
+Loaded level DeepUnder1Odin with game class SinglePlayerShipwreck
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=?Difficulty=1
+Base Mutator is DeepUnder1Odin.Mutator2
+Team 0
+Login: Ragnar
+Logged in pawn ShipWreckRagnar
+All inventory from Ragnar is accepted
+AutoSave Checkpoint at Level Start
+AutoSave Checkpoint at Level Start
+RUNE_SAVE_VERIFY stage=first transition map=DeepUnder1Odin health=73 weapon=None shield=RuneI.VikingShield shield_health=70
+RUNE_TRAVEL_OK from=SinkingShip2 to=DeepUnder1Odin health=73
+RUNE_SAVE_BEGIN slot=91 map=DeepUnder1Odin
+RUNE_SAVE_VERIFY stage=roundtrip map=DeepUnder1Odin health=73 weapon=None shield=RuneI.VikingShield shield_health=70
+RUNE_SAVE_SLEEP_SKIPPED reason=no_active_sleeping_actor
+RUNE_SAVE_ROUNDTRIP_OK slot=91 map=DeepUnder1Odin
+Unknown command: LANGUAGE
+RUNE_TRAVEL_POLICY shield_health=class_default expected=70
+RUNE_TRAVEL_BEGIN map=DeepUnder1Odin exit=Teleporter1 url=DeepUnder3/Start fixture=original_touch_event
+Client travel to DeepUnder3?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=?Difficulty=1Start
+Loaded level DeepUnder3 with game class SinglePlayerShipwreck
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=?Difficulty=1
+Base Mutator is DeepUnder3.Mutator3
+Team 0
+Login: Ragnar
+Logged in pawn ShipWreckRagnar
+All inventory from Ragnar is accepted
+AutoSave Checkpoint at Level Start
+AutoSave Checkpoint at Level Start
+RUNE_SAVE_VERIFY stage=second transition map=DeepUnder3 health=73 weapon=None shield=RuneI.VikingShield shield_health=70
+RUNE_TRAVEL_OK from=DeepUnder1Odin to=DeepUnder3 health=73
+Unknown command: LANGUAGE
+RUNE_SAVE_BEGIN slot=90 map=DeepUnder3
+RUNE_SAVE_VERIFY stage=roundtrip map=DeepUnder3 health=73 weapon=None shield=RuneI.VikingShield shield_health=70
+RUNE_SAVE_SLEEP_OK actor=Lizard0 remaining=3.510348
+RUNE_SAVE_ROUNDTRIP_OK slot=90 map=DeepUnder3
+RUNE_SAVE_FLOW_OK maps=SinkingShip2,DeepUnder1Odin,DeepUnder3 final_slot=90
+BOUNDED_RUN_COMPLETE
+Shutting down...
+Saving configurations...
+Closing window...
+Audio device has been shut down

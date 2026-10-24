@@ -1,0 +1,48 @@
+Game: Rune Classic (Version: 1.11)
+Loaded Engine settings
+Loaded key bindings
+SHA1Sums of some system files:
+Core.u: 855ddda943e614473ad4d07707745eededf61e16
+Engine.u: 068b818ffbbfa7d698715c1fb727ea521285b3f5
+ANDROID_PACING extension=VK_GOOGLE_display_timing
+RUNE_VULKAN_OVERLAP enabled=1
+Vulkan device: Adreno (TM) 829
+Vulkan device type: integrated gpu
+Vulkan version: 1.4.295 (api) 512.842.44 (driver)
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+Audio device initialized
+Loaded level Entry.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Entry.Mutator0
+Loaded level DM-Hildir.run with game class RuneMultiPlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is DM-Hildir.Mutator1
+Login: Ragnar
+Logged in pawn Ragnar
+RUNE_UPSCALE mode=native scale=1.000000
+RUNE_VISUAL mode=original
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000
+Unknown command: LANGUAGE
+Unknown command: LANGUAGE
+Unknown command: ISADDON
+ANDROID_SWAPCHAIN requested=2520x1680 current=2520x1680 buffer=1680x2520 transform=2
+ANDROID_PACING active=1 initialized=1 target_fps=120 refresh_ns=8333333 library=androidx-2.1.3
+ANDROID_PRESENT images=5 mode=1
+RUNE_SHIELD_PICKUP state=Sleeping equipped=1
+RUNE_ENEMY_SPAWN class=GoblinWarrior health=70
+Could not find usable location when trying to spawn: DebrisWood
+Could not find usable location when trying to spawn: DebrisWood
+Could not find usable location when trying to spawn: DebrisWood
+Could not find usable location when trying to spawn: DebrisWood
+Could not find usable location when trying to spawn: DebrisWood
+Could not find usable location when trying to spawn: DebrisWood
+RUNE_REACHABILITY_OK pawn_contact=1 elevated=0 obstructed=0 location_preserved=1
+RUNE_ENCOUNTER frame=240 enemy_health=70 enemy_state=Startup enemy_anim=idleA enemy_weapon=None enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=VikingShield shield_health=70 distance=140.356705
+RUNE_ENCOUNTER frame=300 enemy_health=70 enemy_state=Charging enemy_anim=w_gallopB_weapon enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=VikingShield shield_health=70 distance=132.662903
+RUNE_ENCOUNTER frame=360 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=VikingShield shield_health=70 distance=47.301041
+BOUNDED_RUN_COMPLETE
+Shutting down...
+Saving configurations...
+Closing window...
+Audio device has been shut down

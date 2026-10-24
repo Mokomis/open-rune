@@ -6,6 +6,9 @@
 #include "Engine.h"
 #include "Packages/Engine/Resources/Textures/UTexture.h"
 #include "Packages/Engine/Resources/Level/ULevel.h"
+#include "Packages/Engine/Actors/Info/UZoneInfo.h"
+#include "VM/ScriptCall.h"
+#include "VM/Frame.h"
 #include <algorithm>
 #include <cmath>
 
@@ -64,6 +67,149 @@ Array<mat4> USkelModel::ActorJointMatrices(UActor* actor) const
 	for(size_t i=0;i<Sequences.size();i++) if(Sequences[i].Info.Name==name){sequence=i;break;}
 	int frame=(int)(std::max(0.0f,actor->AnimFrame())*Sequences[sequence].Info.NumFrames)%Sequences[sequence].Info.NumFrames;
 	return JointMatrices(DecodeFrame(sequence,frame,false,actor));
+}
+
+void USkelModel::InitializeDynamics(UActor* actor) const
+{
+	auto* flags=static_cast<uint8_t*>(actor->GetProperty("JointFlags"));
+	bool needed=false;
+	for(size_t j=0;j<Joints.size() && j<50;j++) if(flags[j]&0xe6) { needed=true; break; }
+	if(!needed) { actor->RuneDynamics.clear(); actor->RuneDynamicModel=this; return; }
+	bool reset=actor->RuneDynamicModel!=this || actor->RuneDynamics.size()!=Joints.size();
+	if(reset) { actor->RuneDynamics.clear(); actor->RuneDynamics.resize(Joints.size()); actor->RuneDynamicModel=this; }
+	NameString name=actor->AnimSequence().IsNone()?actor->RuneResetSequence:actor->AnimSequence();
+	size_t sequence=0;
+	for(size_t i=0;i<Sequences.size();i++) if(Sequences[i].Info.Name==name) { sequence=i; break; }
+	Array<RuneJointPose> initial;
+	for(size_t j=0;j<Joints.size() && j<50;j++)
+	{
+		auto& state=actor->RuneDynamics[j]; uint8_t kind=flags[j]&0xe6;
+		if(!reset && state.Flags==kind) continue;
+		state={}; state.Flags=kind;
+		if(!kind) continue;
+		if(initial.empty()) initial=DecodeFrame(sequence,0);
+		if(kind&6) { state.Position=initial[j].Position; state.Rotation=initial[j].Rotation; }
+		if(kind&4) state.Target=state.Position;
+	}
+}
+
+void USkelModel::ApplyDynamicPose(UActor* actor, Array<RuneJointPose>& pose) const
+{
+	InitializeDynamics(actor);
+	if(actor->RuneDynamics.empty()) return;
+	// Recovered DynamicPosition/Rotation and ApplyDynamicPose: spring points
+	// replace local positions; accelerators bend their parent instead of moving
+	// the child endpoint independently. There is no dynamic scale operation.
+	for(size_t j=0;j<pose.size() && j<50;j++)
+	{
+		auto& state=actor->RuneDynamics[j]; uint8_t flags=state.Flags;
+		if(flags&0x20) pose[j].Position=state.Position;
+		else if(flags&0x80) { state.Target=vec3(0.0f); state.Length=length(pose[j].Position); }
+		else if(flags&2)
+		{
+			state.Length=length(pose[j].Position);
+			float magnitude=5000.0f;
+			if(auto* function=FindEventFunction(actor,"GetAccelJointMagnitude"))
+			{
+				Array<ExpressionValue> args={ExpressionValue::IntValue((int)j)};
+				magnitude=Frame::Call(function,actor,{args.data(),args.size()}).ToFloat();
+			}
+			state.Target=state.Length>1e-8f && std::isfinite(magnitude)?pose[j].Position*(magnitude/state.Length):vec3(0.0f);
+		}
+		else if(flags&4) { state.Target=pose[j].Position; pose[j].Position=state.Position; }
+		if(flags&0x40) pose[j].Rotation=state.Rotation;
+		else if(!(flags&0x82) && (flags&4)) { state.RotationTarget=pose[j].Rotation; pose[j].Rotation=state.Rotation; }
+	}
+	for(size_t j=0;j<pose.size();j++) for(int child:Joints[j].Children)
+	{
+		if(child<0 || child>=50 || child>=(int)actor->RuneDynamics.size()) continue;
+		const auto& state=actor->RuneDynamics[child];
+		if(!(state.Flags&0x82)) continue;
+		Rotator rest=Rotator::FromVector(state.Target), displaced=Rotator::FromVector(state.Position);
+		pose[j].Rotation.Pitch+=displaced.Roll-rest.Roll;
+		pose[j].Rotation.Yaw+=displaced.Yaw-rest.Yaw;
+		int pitch=displaced.Pitch-rest.Pitch;
+		pose[j].Rotation.Roll+=rest.Yaw>0?-pitch:pitch;
+	}
+}
+
+void USkelModel::ApplyJointForce(UActor* actor, int joint, const vec3& force) const
+{
+	if(joint<0 || joint>=50 || joint>=(int)Joints.size() || !std::isfinite(force.x) || !std::isfinite(force.y) || !std::isfinite(force.z)) return;
+	auto* flags=static_cast<uint8_t*>(actor->GetProperty("JointFlags"));
+	if(!(flags[joint]&0x86)) return;
+	InitializeDynamics(actor);
+	mat3 world(GetRuneActorToWorld(actor)*meshToObject*ActorJointMatrices(actor)[joint]);
+	if(std::abs(mat3::determinant(world))<1e-12) return;
+	// execApplyJointForce adds the world-to-joint vector to velocity, not to
+	// acceleration. The next skeleton tick integrates the impulse.
+	vec3 velocity=actor->RuneDynamics[joint].Velocity+mat3::inverse(world)*force;
+	if(std::isfinite(velocity.x) && std::isfinite(velocity.y) && std::isfinite(velocity.z)) actor->RuneDynamics[joint].Velocity=velocity;
+}
+
+void TickRuneDynamics(UActor* actor, float elapsed)
+{
+	if(!engine->LaunchInfo.IsRune() || actor->bDeleteMe() || actor->IsA("AnimationProxy")) return;
+	if(auto* model=UObject::TryCast<USkelModel>(GetRuneDisplayMesh(actor))) model->TickDynamics(actor,elapsed);
+}
+
+void USkelModel::TickDynamics(UActor* actor, float elapsed) const
+{
+	if(!std::isfinite(elapsed) || elapsed<=0) return;
+	InitializeDynamics(actor);
+	if(actor->RuneDynamics.empty()) return;
+	// Refresh animation targets and the current joint coordinate frames before
+	// integrating; this also makes impulses independent of render visibility.
+	auto bones=ActorJointMatrices(actor);
+	mat4 world=GetRuneActorToWorld(actor)*meshToObject;
+	for(size_t j=0;j<actor->RuneDynamics.size() && j<50;j++)
+	{
+		auto& state=actor->RuneDynamics[j]; if(!(state.Flags&0x86)) continue;
+		mat3 jointWorld(world*bones[j]);
+		if(std::abs(mat3::determinant(jointWorld))<1e-12) continue;
+		mat3 worldToJoint=mat3::inverse(jointWorld);
+		Array<ExpressionValue> parms={ExpressionValue::IntValue((int)j),ExpressionValue::FloatValue(1),ExpressionValue::FloatValue(2000)};
+		if(state.Flags&0x82)
+		{
+			if(auto* function=FindEventFunction(actor,"GetAccelJointParms")) Frame::Call(function,actor,{parms.data(),parms.size()});
+			float damping=parms[1].ToFloat(), threshold=parms[2].ToFloat();
+			if(!std::isfinite(damping) || !std::isfinite(threshold)) continue;
+			vec3 previous=state.Position;
+			state.Velocity+=state.Target*elapsed;
+			state.Position+=state.Velocity*elapsed;
+			if(!(state.Flags&0x80) && actor->GetBool("bApplyLagToAccelerators")) state.Position+=worldToJoint*(-actor->Velocity())*elapsed;
+			float magnitude=length(state.Position);
+			if(magnitude>1e-8f) state.Position*=state.Length/magnitude;
+			state.Velocity=(state.Position-previous)*((1.0f-damping)/elapsed);
+			if(!(state.Flags&0x80))
+			{
+				float denom=length(state.Position)*length(state.Target);
+				if(denom>1e-8f && dot(state.Position,state.Target)/denom<std::cos(threshold*(3.14159265358979323846f/32768.0f))) state.Velocity=vec3(0.0f);
+			}
+		}
+		else if(state.Flags&4)
+		{
+			parms.push_back(ExpressionValue::VectorValue(vec3(0.0f)));
+			if(auto* function=FindEventFunction(actor,"GetSpringJointParms")) Frame::Call(function,actor,{parms.data(),parms.size()});
+			float damping=parms[1].ToFloat(), spring=parms[2].ToFloat();
+			vec3 threshold=worldToJoint*parms[3].ToVector();
+			if(!std::isfinite(damping) || !std::isfinite(spring)) continue;
+			vec3 previous=state.Position-state.Target;
+			state.Velocity-=previous*(spring*elapsed);
+			float drag=damping*elapsed;
+			state.Velocity=std::abs(drag)<=1.0f?state.Velocity*(1.0f-drag):vec3(0.0f);
+			state.Position+=state.Velocity*elapsed;
+			state.RotationVelocity+=(state.RotationTarget-state.Rotation)*(spring*elapsed);
+			state.Rotation+=state.RotationVelocity*elapsed;
+			vec3 offset=state.Position-state.Target;
+			for(int axis=0;axis<3;axis++) offset[axis]=std::clamp(offset[axis],-std::abs(threshold[axis]),std::abs(threshold[axis]));
+			state.Position=state.Target+offset;
+			if(length(offset)<0.1f && dot(state.Velocity,state.Velocity)<0.1f) { state.Position=state.Target; state.Velocity=vec3(0.0f); offset=vec3(0.0f); }
+			vec3 changed(0.0f);
+			for(int axis=0;axis<3;axis++) if(previous[axis]*offset[axis]<0) changed[axis]=offset[axis];
+			if(changed!=vec3(0.0f)) CallEvent(actor,"JointChangedDirection",{ExpressionValue::IntValue((int)j),ExpressionValue::VectorValue(jointWorld*state.Velocity),ExpressionValue::VectorValue(jointWorld*changed)});
+		}
+	}
 }
 
 mat4 GetRuneActorToWorld(UActor* actor,int depth)
@@ -220,6 +366,7 @@ Array<RuneJointPose> USkelModel::DecodeFrame(size_t sequence, int frame, bool va
 				break;
 			}
 		}
+		ApplyDynamicPose(actor,result);
 		for (size_t i=0;i<result.size() && i<50;i++) result[i].Rotation+=actor->RuneJointOffsets[i];
 	}
 	return result;

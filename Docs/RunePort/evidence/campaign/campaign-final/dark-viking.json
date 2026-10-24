@@ -1,0 +1,6 @@
+{
+  "case": "dark-viking",
+  "passed": true,
+  "frames": 900,
+  "assertion": "enemy_state=Pain"
+}

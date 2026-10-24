@@ -6,7 +6,7 @@ Updated October 24, 2026. Read this before continuing. The user wants a native A
 
 This is a SurrealEngine adaptation, not decompilation into a complete original C++ source project. It uses Rune's original packages, compiled UnrealScript, textures, sounds, maps and models. The new engine is native ARM64 Android code. It uses SDL2 and Vulkan, without Wine, Box64 or PC emulation.
 
-A signed prototype APK is installed as **Rune Classic Prototype**, package `org.runeclassic.port`, on rooted **OPPO Pad Mini OPD2515**, Adreno 829. Its files are independent of DroidDeck. Normal icon launch starts DM-Hildir with a hand axe and no frame limit. Tap **New fight** (top left) to reload this arena with a fresh player, Viking shield and one GoblinWarrior. The button also retries after death; it does not save a campaign.
+A signed prototype APK is installed as **Rune Classic Prototype**, package `org.runeclassic.port`, on rooted **OPPO Pad Mini OPD2515**, Adreno 829. Its files are independent of DroidDeck. Normal icon launch starts DM-Hildir with a hand axe and no frame limit. Tap **New fight** (top left) to reload this arena with a fresh player, Viking shield and one GoblinWarrior. The button also retries after death. **Campaign / saves** starts the original Medium campaign or saves/loads quick slot 9 and checkpoint 10. **Use** and **Throw** are now exposed on touch controls. New campaign/load warns before replacing unsaved progress.
 
 Verified:
 
@@ -15,7 +15,7 @@ Verified:
 - Native Android headless probe parses Ragnar: 25 mesh variants, 38 joints, 612 sequences, 15,594 frame entries, and SailingShip: 1,904 actors.
 - Vulkan rendering on the device: textured world, animated Ragnar and HUD; captured frame inspected.
 - VillageRuin enters PlayerWalking and moves about 470 horizontal units with normal W input in a bounded test.
-- DM-Hildir gives a hand axe through original game startup. A spawned stool survives the no-attack control and is destroyed after attack input. These tests pass on desktop and Android. The stool uses capsule collision fallback, so enemy joint-hit masks and dismemberment are unverified.
+- DM-Hildir gives a hand axe through original game startup. A spawned stool survives the no-attack control and is destroyed after attack input. These tests pass on desktop and Android. The stool uses capsule collision fallback. New direct-script severing fixtures pass; natural melee joint-mask parity remains unverified.
 - On-screen Attack registers the same stool hit; before/after screen captures show removal. Movement button and right-side drag look visibly change player/view position. Jump/menu buttons and simultaneous multi-touch are not validated. The Block button is now tested with an equipped shield; see the combat evidence.
 - Original DroidDeck configuration/save hashes matched before/after initial device tests.
 - Android app relaunch originally failed due to process-global native registrations. The Activity now calls its superclass destruction (which joins the SDL engine thread), then kills only its own process. Multiple launches passed afterward. This is a prototype lifecycle workaround.
@@ -28,7 +28,7 @@ Verified:
 
 ## Latest user decision and next work
 
-The user requested subtle bloom/color tuning, then a quality upscaler and proper 120 FPS pacing with live comparison. Both are implemented. The first top-right button switches Original/Enhanced; the second switches Native/75% Snapdragon GSR v1. Both persist. The overlay shows engine FPS, target FPS and battery temperature. Read `Docs/RunePort/UPSCALING.md` for the current implementation, measured presentation/thermal results, and validation. `VISUAL-COMPARISON.md` is the previous uncapped release and remains historical evidence. The game HUD is still part of the lower-resolution scene; Android controls are native. The user then asked to continue enemy combat autonomously; the first goblin encounter is now validated. Campaign save/load and transitions are next.
+The user requested subtle bloom/color tuning, then a quality upscaler and proper 120 FPS pacing with live comparison. Both are implemented. The first top-right button switches Original/Enhanced; the second switches Native/75% Snapdragon GSR v1. Both persist. The overlay shows engine FPS, target FPS and battery temperature. Read `Docs/RunePort/UPSCALING.md` for the current implementation, measured presentation/thermal results, and validation. `VISUAL-COMPARISON.md` is the previous uncapped release and remains historical evidence. The game HUD is still part of the lower-resolution scene; Android controls are native. The user then asked to continue enemy combat autonomously; the first goblin encounter is now validated. Camera crowding, wider combat, save/load and transitions are now implemented and tested; read `Docs/RunePort/CAMPAIGN.md` and `DYNAMIC-JOINTS.md`. The latest user direction is to prioritize correct displayed FPS at every tested stage using native resolution only; extended heat and dual-resolution testing are not needed.
 
 The user prioritized low FPS and expected 120 FPS. There were two separate bottlenecks: synchronous rendering/presentation and an OPPO hardware refresh restriction. Android reported 120 Hz and no UID override while SurfaceFlinger presentation timestamps and the SDM hardware dump showed 60 Hz. The earlier conclusion that a refresh exception was unnecessary was incorrect.
 
@@ -40,28 +40,28 @@ Swappy integration details matter: configure auto interval mode *after* initiali
 
 Next work:
 
-1. Extend beyond the validated goblin encounter: additional enemy classes, limb severing, thrown weapons and collision parity. Do not infer full combat compatibility from one enemy.
-2. Validate save/load and level transitions while preserving saves; exercise renderer cache flush/reallocation across transitions.
-3. Measure more maps, active combat and longer thermal behavior. Extend the upscaler/pacing comparison to active combat, sustained sessions and cooling-normalized repetitions.
-4. Verify the opposite physical landscape orientation and more lifecycle cases. Background/resume and repeated quality/effects switching passed the upscaler validation checks. A reverse-orientation intent alone did not rotate this OPPO, so do not claim both orientations are validated.
+1. Continue campaign compatibility beyond the tested opening and SinkingShip2 → DeepUnder1Odin → DeepUnder3 exits. These exits were invoked through original Touch scripts, not reached by a full playthrough.
+2. Expand enemy and natural melee limb-hit coverage. Goblin direct limb-damage fixtures, thrown/dropped weapon recovery, and DarkViking damage in both directions pass; this does not establish exact collision parity.
+3. Keep measuring actual displayed FPS when adding heavier scenes, enemies or effects. The user explicitly deprioritized heat testing. See CAMPAIGN.md for the latest stage measurements; do not extrapolate them to the entire game.
+4. Fractional proxy interpolation/tween continuity, opposite landscape orientation, controllers and wider lifecycle coverage remain.
 
 ## Important remaining limitations
 
-- Full campaign compatibility is not established; one goblin encounter is validated. Offline stat/achievement callbacks are functional **session-only** counters; they do not persist or sync with Steam.
-- Joint force/IK natives such as ApplyJointForce and GetJointRot still need work. Missing natives should fail by name and script stack; implement from evidence rather than silently stubbing.
-- AnimProxy upper-body pose currently selects integer frames; fractional proxy interpolation, tween continuity and dynamic joint physics remain incomplete. Apparent animation stutter may differ from engine FPS.
-- SweepActors is an initial implementation: animated flagged joint boxes, capsule fallback, world occlusion, low/high hit masks and sample cap. Exact native sample/end-point behavior, collision parity and dismemberment remain unverified.
-- Attachment following and detachment pass transform probes, but original scale/orientation and dropped/thrown weapon parity are not proven.
+- Full campaign compatibility is not established; see CAMPAIGN.md for the tested enemy, save and transition subset. Offline stat/achievement callbacks are functional **session-only** counters; they do not persist or sync with Steam.
+- GetJointRot and ApplyJointForce now work, with transient spring/accelerative skeleton dynamics validated numerically on desktop and ARM. Exact original physics parity, moving-platform collision and joint momentum continuity across save/load are not established. Other missing natives must fail by name/stack.
+- AnimProxy upper-body pose currently selects integer frames; fractional proxy interpolation and tween continuity remain incomplete. Apparent animation stutter may differ from engine FPS.
+- SweepActors is an initial implementation: animated flagged joint boxes, capsule fallback, world occlusion, low/high hit masks and sample cap. Exact native sample/end-point behavior and collision parity remain unverified. Direct script severing tests pass but are not proof of every natural melee hit mask.
+- Attachment following and detachment pass transform probes. Throw/drop detachment, settling and normal Use reacquisition pass on Android; complete original scale/orientation and collision parity are not proven.
 - Audio initializes, but audible output has not been independently verified.
 - Interruptions, controllers, jump/menu and multi-touch need tests. Raised-shield combat and the Block touch button are verified; a bare hand has no shield protection.
-- Measured 120 FPS presentation covers the documented DM-Hildir tests, not the full campaign or a long thermal soak. End-to-end input latency is unmeasured.
+- Native gameplay samples measure 118.98–119.68 displayed FPS in combat, the village opening and underwater. The combined save/load/exit fixture has pauses up to 266.72 ms; full-game performance is unproven. End-to-end input latency is unmeasured.
 
 ## Source map
 
 - `SurrealEngine/Packages/Engine/Resources/Mesh/USkelModel.*`: Rune resource parser, compressed animation reader, CPU skinning, layered pose and attachment transforms.
 - `SurrealEngine/Native/NRune.*`: Rune native bindings, joint queries/look, attach/detach, FrameSweep/SweepActors (including carried shields), ballistic CalcArcVelocity and offline session stats.
 - `SurrealEngine/Packages/Engine/Actors/Pawn/UPawn_ReachWalking.cpp`: blocking goal contact counts as reachable; obstacle and vertical checks remain.
-- `SurrealEngine/RuneCombat.h`: atomic UI request for a fresh arena; Engine.cpp consumes it between frames.
+- `SurrealEngine/RuneCombat.h`: atomic UI requests for arena/campaign/save/load actions; Engine.cpp consumes it between frames.
 - `SurrealEngine/Packages/Engine/Actors/UActor_Animation.cpp`: proxy mesh resolution and FrameNotify dispatch.
 - `SurrealEngine/Packages/Engine/Actors/UActor.cpp`: attachment updates after physics.
 - `SurrealEngine/Render/VisibleMesh.cpp`, `VisibleActor.cpp`, actor render bounds: Rune display mesh/transforms.

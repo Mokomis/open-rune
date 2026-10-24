@@ -6,6 +6,7 @@
 #include "IniFile.h"
 #include "PackageWriter.h"
 #include "Utils/File.h"
+#include "Utils/CommandLine.h"
 #include "Utils/StrTools.h"
 #include "VM/NativeFunc.h"
 #include "Packages/ConSys/UConAudioList.h"
@@ -507,6 +508,19 @@ void PackageManager::ScanPaths()
 	// Handle SavePath and CachePath
 	const auto savePath = convert_path_separators(GetIniValue("System", "Core.System", "SavePath"));
 	gameSaveFolderPath = (gameSystemFolderPath / savePath).lexically_normal();
+	// Validation runs must isolate automatic checkpoints as well as explicit saves.
+	// Keep this process-local: changing Core.System.SavePath would affect later play.
+	const std::string saveDirectory = commandline ? commandline->GetArg("", "--save-directory", "") : "";
+	if (!saveDirectory.empty())
+	{
+		const fs::path overridePath(saveDirectory);
+		if (!overridePath.is_absolute())
+			Exception::Throw("--save-directory must be an absolute directory path");
+		gameSaveFolderPath = overridePath.lexically_normal();
+		fs::create_directories(gameSaveFolderPath);
+		if (!fs::is_directory(gameSaveFolderPath))
+			Exception::Throw("--save-directory is not a directory");
+	}
 
 	const auto cachePath = convert_path_separators(GetIniValue("System", "Core.System", "CachePath"));
 	gameCacheFolderPath = (gameSystemFolderPath / cachePath).lexically_normal();

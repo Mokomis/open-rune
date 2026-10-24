@@ -1,0 +1,6 @@
+{
+  "case": "limb-left",
+  "passed": true,
+  "frames": 360,
+  "assertion": "RUNE_LIMB_OK"
+}

@@ -665,7 +665,9 @@ void NActor::SetTimer(UObject* Self, float NewTimerRate, bool bLoop)
 void NActor::Sleep(UObject* Self, float Seconds)
 {
 	UActor* SelfActor = UObject::Cast<UActor>(Self);
-	SelfActor->SleepTimeLeft = Seconds;
+	// LatentFloat is serialized with the actor; an out-of-band countdown
+	// would wake sleeping scripts immediately after restoring a saved game.
+	SelfActor->LatentFloat() = Seconds;
 	if (Self->StateFrame)
 		Self->StateFrame->SetLatentState(LatentRunState::Sleep);
 }

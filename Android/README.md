@@ -199,3 +199,44 @@ Run one device test at a time. Other cases: `unblocked`, `reach`, `stool-control
 Activity extras: `--es enemy GoblinWarrior`, `--ei enemyFrame 240`, `--es shield VikingShield`, `--ei fire 60`, `--ei fireHold 8`, `--ei fireRepeat 60`, `--ei block 200`, `--ei blockHold 1600`, `--ez checkReach true`. Shield grant occurs at frame 120; default enemy spawn is frame 30. Reachability assertions need an unobstructed seed-1 arena fixture. Corresponding native flags are `--probe-enemy`, `--probe-enemy-frame`, `--probe-shield`, `--probe-fire-frame`, `--probe-fire-hold`, `--probe-fire-repeat`, `--probe-block-frame`, `--probe-block-hold`, `--probe-check-reach`.
 
 See `../Docs/RunePort/COMBAT.md` for exact results and remaining gaps.
+
+### Camera, campaign and wider combat
+
+Ragnar and carried equipment now follow the original near-camera fade request.
+`--ei cameraFade 0` disables it for diagnostics; default is 1. `--ez cameraProbe true`
+logs camera distance, fade, map, player state and physics without changing them.
+The Vulkan frame-capture path uses RGBA and the internal render dimensions; use an
+Android screenshot to inspect the final GSR presentation and native overlays.
+
+**Use** picks up a landed weapon through the original use/animation path. **Throw**
+uses the original throw input. **Campaign / saves** offers the original Medium
+campaign opening, quick save (slot 9), quick load and checkpoint load (slot 10).
+Saving follows the original guards: alive, single-player, outside scripted or
+uninterrupted states. Loading/new campaign asks before discarding the current
+unsaved session. Native UI requests are queued and consumed between game frames.
+
+For reproducible tests without altering normal save slots:
+
+```sh
+python3 Tools/RuneValidation/android_campaign.py --device "$RUNE_DEVICE" \
+  --output /absolute/path/to/analysis/campaign --cases save-flow save-resume
+python3 Tools/RuneValidation/android_campaign.py --device "$RUNE_DEVICE" \
+  --output /absolute/path/to/analysis/campaign --cases limb-head limb-left limb-right throw drop dark-viking
+python3 Tools/RuneValidation/android_stage_fps.py --device "$RUNE_DEVICE" \
+  --stage combat --output /absolute/path/to/analysis/fps-combat-native
+```
+
+Other FPS stages: `village`, `underwater`, `transitions`. Native resolution is the
+default. Combat replenishes health/durability only in the opt-in endurance fixture
+so the sample stays active; it is a synthetic workload. The user prioritizes FPS
+across stages, not extended heat comparisons. These tools do not change refresh
+policy and leave the game visible after a presentation measurement.
+
+`--es saveTest NAME` puts fixture saves and `.mapname` metadata in the app's
+`files/validation-saves/NAME`. The equivalent native option is
+`--save-directory=/absolute/path`. `--ez saveFlow true` exercises repeated saves,
+a moving-state roundtrip and two original exits; `--ei resumeSlot 90` checks a fresh
+process resume. `--es weaponProbe throw/drop`, `--ei limbJoint 9/15/20`, and
+`--ez endurance true` are opt-in fixtures. Do not enable fixtures during normal play.
+
+Read `../Docs/RunePort/CAMPAIGN.md` for tested coverage and remaining limits.

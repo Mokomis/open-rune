@@ -1,5 +1,6 @@
 
 #include "Precomp.h"
+#include "RuneDynamicProbe.h"
 #include "Utils/Exception.h"
 #include "Utils/Logger.h"
 #include "Utils/CommandLine.h"
@@ -155,6 +156,19 @@ int GameApp::main(Array<std::string> args)
 				invoke("AttachActorToJoint",{ExpressionValue::ObjectValue(child),ExpressionValue::IntValue(head)});
 				if (invoke("ActorAttachedTo",{ExpressionValue::IntValue(head)}).ToObject()!=child || child->GetUObject("AttachParent")!=actor || !child->GetBool("bCarriedItem")) throw std::runtime_error("Attachment bindings failed");
 				vec3 pos=invoke("GetJointPos",{ExpressionValue::IntValue(head)}).ToVector();
+				for (int joint : {0, head})
+				{
+					Rotator rotation=invoke("GetJointRot",{ExpressionValue::IntValue(joint)}).ToRotator();
+					mat4 actual=Coords::Rotation(rotation).ToMatrix();
+					mat4 expected=GetRuneActorToWorld(runeActor)*model->meshToObject*model->ActorJointMatrices(runeActor)[joint]*Coords::InverseRotation(model->RotationOffset).ToMatrix();
+					for (vec4 axis : {vec4(1,0,0,0),vec4(0,1,0,0),vec4(0,0,1,0)})
+						if(dot(normalize((actual*axis).xyz()),normalize((expected*axis).xyz()))<0.999f)
+							throw std::runtime_error("GetJointRot orientation does not match joint axes");
+				}
+				if(invoke("GetJointRot",{ExpressionValue::IntValue(-1)}).ToRotator()!=Rotator(0,0,0) ||
+					invoke("GetJointRot",{ExpressionValue::IntValue(50)}).ToRotator()!=Rotator(0,0,0))
+					throw std::runtime_error("GetJointRot invalid joint must return zero");
+				std::cout << "RUNE_JOINT_ROTATION_OK\n";
 				if (!std::isfinite(pos.x) || !std::isfinite(pos.y) || !std::isfinite(pos.z)) throw std::runtime_error("Joint position binding failed");
 				vec3 attached=(GetRuneActorToWorld(UObject::Cast<UActor>(child))*vec4(0,0,0,1)).xyz();
 				if(length(attached-pos)>0.001f) throw std::runtime_error("Attachment transform differs from joint position");
@@ -195,6 +209,7 @@ int GameApp::main(Array<std::string> args)
 				auto* flags=static_cast<uint8_t*>(actor->GetProperty("JointFlags"));
 				for (size_t i=0;i<model->Joints.size();i++) if (flags[i]!=(uint8_t)model->Joints[i].Flags) throw std::runtime_error("Joint flag VM binding failed");
 				std::cout << "RUNE_NATIVE_BINDINGS_OK\n";
+				RunRuneDynamicProbe(probe);
 				std::string objPath=commandline->GetArg("", "--probe-obj", "");
 				if (!objPath.empty())
 				{

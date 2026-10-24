@@ -6,6 +6,7 @@ class UActor;
 UMesh* GetRuneDisplayMesh(UActor* actor);
 mat4 GetRuneActorToWorld(UActor* actor, int depth = 0);
 void UpdateRuneAttachments(UActor* actor);
+void TickRuneDynamics(UActor* actor, float elapsed);
 
 // Rune's USkelModel resource is not UE1's USkeletalMesh. Its serialized base is
 // Primitive; UMesh supplies a transient adapter for the existing render path.
@@ -73,6 +74,10 @@ public:
 	Array<RuneJointPose> DecodeFrame(size_t sequence, int frame, bool validateToEnd = false, UActor* actor = nullptr) const;
 	Array<mat4> JointMatrices(const Array<RuneJointPose>& pose) const;
 	Array<mat4> ActorJointMatrices(UActor* actor) const;
+	void InitializeDynamics(UActor* actor) const;
+	void ApplyJointForce(UActor* actor, int joint, const vec3& force) const;
+	void TickDynamics(UActor* actor, float elapsed) const;
+	void ApplyDynamicPose(UActor* actor, Array<RuneJointPose>& pose) const;
 	Array<vec3> SkinFrame(size_t mesh, size_t sequence, int frame, UActor* actor = nullptr) const;
 	void PrepareMesh(int variant, NameString sequence, float frame, UActor* actor = nullptr);
 	void ValidateAnimations() const;

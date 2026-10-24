@@ -264,6 +264,7 @@ void SetDefaultJointFlags(UObject* self)
 	auto* actor=UObject::Cast<UActor>(self); auto* model=Model(self);
 	auto* flags=static_cast<uint8_t*>(actor->GetProperty("JointFlags"));
 	for (size_t i=0;i<50;i++) flags[i]=(model && i<model->Joints.size()) ? (uint8_t)model->Joints[i].Flags : 0;
+	actor->RuneDynamics.clear(); actor->RuneDynamicModel=nullptr;
 }
 bool ValidJoint(USkelModel* model, int joint)
 {
@@ -277,6 +278,7 @@ void ResetAnimationCache(UObject* self, const NameString& sequence)
 	{
 		model->DecodeFrame(i,0);
 		actor->RuneResetSequence=sequence;
+		actor->RuneDynamics.clear(); actor->RuneDynamicModel=nullptr;
 		return;
 	}
 }
@@ -330,6 +332,26 @@ void GetJointPos(UObject* self, int joint, vec3& result)
 	auto bones=model->JointMatrices(model->DecodeFrame(seq,frame,false,actor));
 	mat4 toWorld=GetRuneActorToWorld(actor);
 	result=(toWorld*model->meshToObject*bones[joint]*vec4(0,0,0,1)).xyz();
+}
+void GetJointRot(UObject* self, int joint, Rotator& result)
+{
+	auto* actor=UObject::Cast<UActor>(self); auto* model=Model(self);
+	result={0,0,0};
+	if (!ValidJoint(model,joint)) return;
+	// execGetJointRot takes the latest joint coordinates, removes the model's
+	// RotationOffset and extracts their world orientation (native 603).
+	mat4 transform=GetRuneActorToWorld(actor)*model->meshToObject*model->ActorJointMatrices(actor)[joint]*
+		Coords::InverseRotation(model->RotationOffset).ToMatrix();
+	vec3 x=(transform*vec4(1,0,0,0)).xyz(), y=(transform*vec4(0,1,0,0)).xyz();
+	if (length(x)<1e-8f || length(y)<1e-8f) return;
+	x=normalize(x); y=normalize(y);
+	result=Rotator::FromVector(x);
+	Coords axes=Coords::Rotation(result);
+	result.Roll=(int)(std::atan2(-dot(y,axes.ZAxis),dot(y,axes.YAxis))*65536.0f/(2.0f*3.14159265358979323846f));
+}
+void ApplyJointForce(UObject* self, int joint, const vec3& force)
+{
+	if(auto* model=Model(self)) model->ApplyJointForce(UObject::Cast<UActor>(self),joint,force);
 }
 // Native cache +0x94 stores Rune's model-axis rotation delta. These swizzles
 // follow execSetJointRot and USkelModel::TurnJointTo from the shipped engine.
@@ -468,6 +490,8 @@ void NRune::RegisterFunctions()
 	RegisterVMNativeFunc_0("Actor", "SetDefaultJointFlags", &SetDefaultJointFlags, 611);
 	RegisterVMNativeFunc_2("Actor", "JointNamed", &JointNamed, 619);
 	RegisterVMNativeFunc_2("Actor", "GetJointPos", &GetJointPos, 602);
+	RegisterVMNativeFunc_2("Actor", "GetJointRot", &GetJointRot, 603);
+	RegisterVMNativeFunc_2("Actor", "ApplyJointForce", &ApplyJointForce, 608);
 	RegisterVMNativeFunc_2("Actor", "AttachActorToJoint", &AttachActorToJoint, 613);
 	RegisterVMNativeFunc_2("Actor", "ActorAttachedTo", &ActorAttachedTo, 617);
 	RegisterVMNativeFunc_2("Actor", "DetachActorFromJoint", &DetachActorFromJoint, 614);

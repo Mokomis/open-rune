@@ -495,6 +495,9 @@ void VulkanRenderDevice::DrawGouraudPolygon(SceneNode* Frame, TextureInfo& Info,
 	if (NumPts < 3) return; // This can apparently happen!!
 
 	PolyFlags = ApplyPrecedenceRules(PolyFlags);
+	bool alphaFade = Pts[0].Opacity < 1.0f;
+	if (alphaFade)
+		PolyFlags = (PolyFlags & ~(PF_Occlude | PF_Translucent | PF_Modulated)) | PF_Highlighted;
 
 	SetPipeline(RenderPasses->GetPipeline(PolyFlags));
 
@@ -504,6 +507,7 @@ void VulkanRenderDevice::DrawGouraudPolygon(SceneNode* Frame, TextureInfo& Info,
 	float UMult = GetUMult(Info);
 	float VMult = GetVMult(Info);
 	int flags = (PolyFlags & (PF_RenderFog | PF_Translucent | PF_Modulated)) == PF_RenderFog ? 16 : 0;
+	if (alphaFade) flags |= 128;
 
 	if ((PolyFlags & (PF_Translucent | PF_Modulated)) == 0 && LightMode == 2) flags |= 32;
 
@@ -530,7 +534,7 @@ void VulkanRenderDevice::DrawGouraudPolygon(SceneNode* Frame, TextureInfo& Info,
 				vertex->TexCoord2.t = P->Fog.y;
 				vertex->TexCoord3.s = P->Fog.z;
 				vertex->TexCoord3.t = P->Fog.w;
-				vertex->TexCoord4.s = 0.0f;
+				vertex->TexCoord4.s = P->Opacity;
 				vertex->TexCoord4.t = 0.0f;
 				vertex->Color.r = 1.0f;
 				vertex->Color.g = 1.0f;
@@ -556,7 +560,7 @@ void VulkanRenderDevice::DrawGouraudPolygon(SceneNode* Frame, TextureInfo& Info,
 				vertex->TexCoord2.t = P->Fog.y;
 				vertex->TexCoord3.s = P->Fog.z;
 				vertex->TexCoord3.t = P->Fog.w;
-				vertex->TexCoord4.s = 0.0f;
+				vertex->TexCoord4.s = P->Opacity;
 				vertex->TexCoord4.t = 0.0f;
 				vertex->Color.r = P->Light.x;
 				vertex->Color.g = P->Light.y;
@@ -882,15 +886,16 @@ void VulkanRenderDevice::ReadPixels(TextureColor* Pixels)
 			.Execute(cmdbuffer, VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT, VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT);
 	}
 
-	// Convert from rgba16f to bgra8 using the GPU:
+	// TextureColor uses RGBA. ReadPixels callers allocate the render dimensions,
+	// which can be smaller than the native window when upscaling is active.
 	auto srcimage = Textures->Scene->PPImage[GammaCorrectScreenshots ? 1 : 0].get();
 
-	int w = Textures->Scene->Width;
-	int h = Textures->Scene->Height;
+	int w = GetRenderWidth();
+	int h = GetRenderHeight();
 	void* data = Pixels;
 
 	auto dstimage = ImageBuilder()
-		.Format(VK_FORMAT_B8G8R8A8_UNORM)
+		.Format(VK_FORMAT_R8G8B8A8_UNORM)
 		.Usage(VK_IMAGE_USAGE_TRANSFER_SRC_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT)
 		.Size(w, h)
 		.DebugName("ReadPixelsDstImage")

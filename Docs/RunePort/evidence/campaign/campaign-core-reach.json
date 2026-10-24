@@ -1,0 +1,11 @@
+{
+  "case": "reach",
+  "seed": 1,
+  "frames": 360,
+  "samples": 3,
+  "player_min_health": 100,
+  "enemy_min_health": 70,
+  "player_died": false,
+  "enemy_died": false,
+  "passed": true
+}

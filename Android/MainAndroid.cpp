@@ -18,12 +18,21 @@ extern "C" JNIEXPORT void JNICALL Java_org_runeclassic_port_MainActivity_nativeS
 
 extern "C" JNIEXPORT void JNICALL Java_org_runeclassic_port_MainActivity_nativeNewFight(JNIEnv*, jclass)
 {
-	if (RuneCombat::Ready.exchange(false)) RuneCombat::RequestedNewFight.store(true);
+	RuneCombat::Request(5);
 }
 
 extern "C" JNIEXPORT jboolean JNICALL Java_org_runeclassic_port_MainActivity_nativeCombatReady(JNIEnv*, jclass)
 {
 	return RuneCombat::Ready.load();
+}
+
+extern "C" JNIEXPORT void JNICALL Java_org_runeclassic_port_MainActivity_nativeSessionAction(JNIEnv*, jclass, jint action)
+{
+	if (action>=1 && action<=4) RuneCombat::Request(action);
+}
+extern "C" JNIEXPORT jint JNICALL Java_org_runeclassic_port_MainActivity_nativeSessionResult(JNIEnv*, jclass)
+{
+	return RuneCombat::SessionResult.exchange(0);
 }
 
 extern "C" JNIEXPORT jint JNICALL Java_org_runeclassic_port_MainActivity_nativeGetVisualMode(JNIEnv*, jclass)

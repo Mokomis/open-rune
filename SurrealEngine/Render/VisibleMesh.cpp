@@ -13,6 +13,7 @@
 #include "Packages/Engine/Resources/Mesh/USkeletalMesh.h"
 #include "Packages/Engine/Resources/Mesh/USkelModel.h"
 #include "Packages/Engine/Resources/Level/UModel.h"
+#include "Utils/CommandLine.h"
 
 bool VisibleMesh::DrawMesh(VisibleFrame* frame, UActor* actor, bool wireframe, bool translucentPass)
 {
@@ -133,6 +134,17 @@ bool VisibleMesh::DrawMesh(VisibleFrame* frame, UActor* actor, UActor* lightLoca
 	}
 
 	SetupMeshTextures(actor, mesh);
+	float opacity = 1.0f;
+	if (engine->LaunchInfo.IsRune() && commandline->GetArgInt("", "--rune-camera-fade", 1) != 0)
+	{
+		if (actor->Style() == STY_AlphaBlend)
+			opacity = clamp(actor->GetFloat("AlphaScale"), 0.0f, 1.0f);
+		// Equipment follows its carrier's camera fade so a shield cannot replace
+		// Ragnar as the obstruction. Only attached, carried items inherit it.
+		if (actor->bCarriedItem() && actor->Owner() && actor->Owner()->IsA("PlayerPawn") && actor->Owner()->GetBool("bClientSideAlpha"))
+			opacity = std::min(opacity, clamp(actor->Owner()->GetFloat("ClientSideAlphaScale"), 0.0f, 1.0f));
+	}
+	if (opacity <= 0.0f) return false;
 
 	uint32_t polyflags = 0;
 	switch (actor->Style())
@@ -175,7 +187,7 @@ bool VisibleMesh::DrawMesh(VisibleFrame* frame, UActor* actor, UActor* lightLoca
 		if (!tex)
 			continue;
 
-		bool isTranslucent = (renderflags & (PF_Translucent | PF_Modulated | PF_Highlighted)) != 0;
+		bool isTranslucent = opacity < 1.0f || (renderflags & (PF_Translucent | PF_Modulated | PF_Highlighted)) != 0;
 		if (isTranslucent && !translucentPass)
 		{
 			needTranslucentPass = true;
@@ -243,6 +255,7 @@ bool VisibleMesh::DrawMesh(VisibleFrame* frame, UActor* actor, UActor* lightLoca
 		{
 			vertices[i].Light = vertexLight.GetVertexLight(vertices[i].Point, normals[i], !!(renderflags & PF_Unlit), !!(renderflags & PF_TwoSided));
 			vertices[i].Fog = vertexLight.GetVertexFog(vertices[i].Point);
+			vertices[i].Opacity = opacity;
 		}
 
 		renderflags |= PF_RenderFog;

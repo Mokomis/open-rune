@@ -9,6 +9,7 @@ class UPawn;
 class UInventory;
 class UPrimitive;
 class UMesh;
+class USkelModel;
 class ULevel;
 class ULevelInfo;
 class UModel;
@@ -505,6 +506,16 @@ public:
 	// Rune cache initialization is per actor, not per shared model resource.
 	NameString RuneResetSequence;
 	Rotator RuneJointOffsets[50] = {};
+	struct RuneDynamicJoint
+	{
+		vec3 Position = vec3(0.0f), Velocity = vec3(0.0f), Target = vec3(0.0f);
+		Rotator Rotation = {0,0,0};
+		Rotator RotationVelocity = {0,0,0}, RotationTarget = {0,0,0};
+		float Length = 1.0f;
+		uint8_t Flags = 0;
+	};
+	const USkelModel* RuneDynamicModel = nullptr;
+	Array<RuneDynamicJoint> RuneDynamics;
 	void AddToBspNode(BspNode* node);
 	void RemoveFromBspNode();
 	static int NodeAABBOverlap(const vec3& center, const vec3& extents, BspNode* node);
@@ -580,7 +591,6 @@ public:
 
 	int LastDrawFrame = -1;
 
-	float SleepTimeLeft = 0.0f;
 	vec3 gravityVector;
 
 	// Index in level Actors array

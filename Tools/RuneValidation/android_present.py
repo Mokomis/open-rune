@@ -63,6 +63,9 @@ result = {
     'presented_fps': (len(timestamps) - 1) / seconds,
     'median_ms': statistics.median(intervals),
     'p95_ms': sorted(intervals)[int((len(intervals) - 1) * 0.95)],
+    'p99_ms': sorted(intervals)[int((len(intervals) - 1) * 0.99)],
+    'max_ms': max(intervals),
+    'intervals_over_50ms': sum(ms > 50 for ms in intervals),
     'surface_refresh_period_ns': refresh_period,
     'hwc_fps_lines': [line.strip() for line in surface.splitlines() if 'FPS min:' in line],
 }

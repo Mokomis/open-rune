@@ -188,8 +188,8 @@ void UActor::Tick(float elapsed)
 		LatentRunState latentState = StateFrame->GetLatentState();
 		if (latentState == LatentRunState::Sleep)
 		{
-			SleepTimeLeft = std::max(SleepTimeLeft - elapsed, 0.0f);
-			if (SleepTimeLeft == 0.0f)
+			LatentFloat() = std::max(LatentFloat() - elapsed, 0.0f);
+			if (LatentFloat() == 0.0f)
 				StateFrame->SetLatentState(LatentRunState::Continue);
 		}
 		else if (latentState == LatentRunState::FinishInterpolation)
@@ -205,6 +205,7 @@ void UActor::Tick(float elapsed)
 	}
 
 	TickPhysics(elapsed);
+	TickRuneDynamics(this, elapsed);
 	UpdateRuneAttachments(this);
 
 	if (TimerRate() > 0.0f) // Role() == ROLE_Authority && RemoteRole() == ROLE_AutonomousProxy

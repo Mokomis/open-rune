@@ -27,6 +27,9 @@ public class MainActivity extends SDLActivity {
     private static native int nativeGetUpscaleMode();
     private static native void nativeNewFight();
     private static native boolean nativeCombatReady();
+    private static native void nativeSessionAction(int action);
+    private static native int nativeSessionResult();
+    private Button campaignButton;
     private Button fightButton;
     private Button upscaleButton;
     private boolean requestedUpscale;
@@ -49,6 +52,10 @@ public class MainActivity extends SDLActivity {
             if(!controlsVisible || visualButton==null) return;
             int mode=nativeGetVisualMode();
             fightButton.setEnabled(nativeCombatReady());
+            campaignButton.setEnabled(nativeCombatReady());
+            int result=nativeSessionResult();
+            String[] messages={"","Game saved","Game loaded","No save exists in this slot","Save unavailable here: leave combat arena or cinematic","Campaign started"};
+            if(result>0 && result<messages.length) android.widget.Toast.makeText(MainActivity.this,messages[result],android.widget.Toast.LENGTH_SHORT).show();
             visualButton.setEnabled(mode>=0);
             visualButton.setText(mode<0 ? "Loading…" : mode==1 ? "Enhanced · tap to compare" : "Original · tap to compare");
             int upscale=nativeGetUpscaleMode();
@@ -127,6 +134,8 @@ public class MainActivity extends SDLActivity {
         button(overlay,"Jump",KeyEvent.KEYCODE_SPACE,80,20,true);
         button(overlay,"Block",KeyEvent.KEYCODE_CTRL_RIGHT,12,132,true);
         button(overlay,"Menu",KeyEvent.KEYCODE_ESCAPE,12,20,false);
+        button(overlay,"Use",KeyEvent.KEYCODE_CTRL_LEFT,148,20,false);
+        button(overlay,"Throw",KeyEvent.KEYCODE_Q,148,20,true);
         fightButton=new Button(this);
         fightButton.setText("New fight");
         fightButton.setAllCaps(false);
@@ -144,6 +153,30 @@ public class MainActivity extends SDLActivity {
             fightButton.setEnabled(false);
             nativeNewFight();
         });
+        campaignButton=new Button(this);
+        campaignButton.setText("Campaign / saves");
+        campaignButton.setAllCaps(false);
+        campaignButton.setTextSize(13);
+        campaignButton.setAlpha(0.8f);
+        campaignButton.setEnabled(false);
+        RelativeLayout.LayoutParams campaignPos=new RelativeLayout.LayoutParams(dp(148),dp(48));
+        campaignPos.addRule(RelativeLayout.ALIGN_PARENT_TOP);
+        campaignPos.addRule(RelativeLayout.ALIGN_PARENT_LEFT);
+        campaignPos.topMargin=dp(62); campaignPos.leftMargin=dp(12);
+        overlay.addView(campaignButton,campaignPos);
+        campaignButton.setOnClickListener(view->new android.app.AlertDialog.Builder(this)
+            .setTitle("Campaign and saves")
+            .setItems(new String[]{"New campaign · Medium","Save · quick slot","Load quick save","Load checkpoint"},(dialog,index)-> {
+                Runnable action=()-> {
+                    for(int code:new HashSet<>(heldKeys)) key(code,false);
+                    campaignButton.setEnabled(false);
+                    nativeSessionAction(index+1);
+                };
+                if(index==1) action.run();
+                else new android.app.AlertDialog.Builder(this).setTitle(index==0?"Start a new campaign?":"Load saved progress?")
+                    .setMessage("This replaces the current unsaved session.")
+                    .setNegativeButton("Cancel",null).setPositiveButton("Continue",(confirm,which)->action.run()).show();
+            }).setNegativeButton("Cancel",null).show());
         requestedEnhanced=initialEnhanced();
         visualButton=new Button(this);
         visualButton.setAllCaps(false);
@@ -269,6 +302,15 @@ public class MainActivity extends SDLActivity {
         args.add("--upscale="+(initialUpscale()?1:0));
         args.add("--frame-pacing="+getIntent().getIntExtra("pacing",1));
         if(getIntent().hasExtra("seed")) args.add("--probe-seed="+getIntent().getIntExtra("seed",1));
+        if(getIntent().hasExtra("cameraFade")) args.add("--rune-camera-fade="+getIntent().getIntExtra("cameraFade",1));
+        if(getIntent().getBooleanExtra("cameraProbe",false)) args.add("--probe-camera");
+        String saveTest=getIntent().getStringExtra("saveTest");
+        if(saveTest!=null) {
+            if(!saveTest.matches("[A-Za-z0-9_-]+")) throw new IllegalArgumentException("Invalid save test name");
+            args.add("--save-directory="+new File(getFilesDir(),"validation-saves/"+saveTest).getAbsolutePath());
+        }
+        if(getIntent().getBooleanExtra("saveFlow",false)) args.add("--probe-save-flow");
+        if(getIntent().hasExtra("resumeSlot")) args.add("--probe-resume-slot="+getIntent().getIntExtra("resumeSlot",-1));
         if(getIntent().hasExtra("mailbox")) args.add("--render-mailbox="+getIntent().getIntExtra("mailbox",1));
         int frames=getIntent().getIntExtra("frames",0);
         if(frames>0) {
@@ -290,6 +332,9 @@ public class MainActivity extends SDLActivity {
         String target=getIntent().getStringExtra("target");
         if(target!=null) args.add("--probe-target="+target);
         String enemy=getIntent().getStringExtra("enemy");
+        String weaponProbe=getIntent().getStringExtra("weaponProbe");
+        if(weaponProbe!=null) args.add("--probe-weapon="+weaponProbe);
+        if(getIntent().hasExtra("limbJoint")) args.add("--probe-limb-joint="+getIntent().getIntExtra("limbJoint",-1));
         if(enemy!=null) args.add("--probe-enemy="+enemy);
         if(getIntent().getBooleanExtra("checkReach",false)) args.add("--probe-check-reach");
         String shield=getIntent().getStringExtra("shield");
@@ -300,6 +345,7 @@ public class MainActivity extends SDLActivity {
         if(getIntent().hasExtra("block")) args.add("--probe-block-frame="+getIntent().getIntExtra("block",0));
         if(getIntent().hasExtra("blockHold")) args.add("--probe-block-hold="+getIntent().getIntExtra("blockHold",600));
         if(getIntent().getBooleanExtra("traceCombat",false)) args.add("--trace-rune-combat");
+        if(getIntent().getBooleanExtra("endurance",false)) args.add("--probe-endurance");
         args.add(new File(getFilesDir(),"game").getAbsolutePath());
         return args.toArray(new String[0]);
     }

@@ -57,6 +57,8 @@
 #include "RenderDevice/RenderDevice.h"
 #include "RenderDevice/VisualComparison.h"
 #include "RuneCombat.h"
+#include "RuneCombatProbe.h"
+#include "RuneSaveProbe.h"
 #include "VM/Frame.h"
 #include "VM/ScriptCall.h"
 #include "Video/VideoPlayer.h"
@@ -185,6 +187,9 @@ void Engine::Run()
 	int enemySpawnFrame=commandline->GetArgInt("", "--probe-enemy-frame", 30);
 	UPawn* combatEnemy=nullptr;
 	int combatStartFrame=0;
+	RuneCombatProbe advancedCombatProbe;
+	RuneSaveProbe saveProbe;
+	bool sessionSavePending=false;
 	int fireHoldFrames=commandline->GetArgInt("", "--probe-fire-hold", 60);
 	int fireRepeat=commandline->GetArgInt("", "--probe-fire-repeat", 0);
 	int blockFrame=commandline->GetArgInt("", "--probe-block-frame", 0);
@@ -201,7 +206,44 @@ void Engine::Run()
 
 	while (!quit)
 	{
-		if (RuneCombat::RequestedNewFight.exchange(false) && LaunchInfo.IsRune())
+		int sessionAction=RuneCombat::SessionRequest.exchange(0);
+		if (sessionAction) RuneCombat::Ready.store(false);
+		if (sessionAction>0 && sessionAction<5 && LaunchInfo.IsRune() && viewport->Actor())
+		{
+			if (sessionAction==2)
+			{
+				CallEvent(viewport->Actor(), "QuickSave");
+				sessionSavePending=SaveGameInfo.SaveGameSlot==9;
+				if (!sessionSavePending) RuneCombat::SessionResult.store(4);
+			}
+			else
+			{
+				int slot=sessionAction==4?10:9;
+				if (sessionAction!=1 && !fs::is_regular_file(packages->GetSaveFolderPath()/("Save"+std::to_string(slot)+"."+packages->GetSaveExtension())))
+					RuneCombat::SessionResult.store(3);
+				else
+				{
+					combatEnemy=nullptr; combatProbeTarget=nullptr;
+					activeInputButtons.clear(); activeInputAxes.clear();
+					targetClass.clear(); enemyClass.clear(); shieldClass.clear();
+					fireProbeFrame=blockFrame=forwardProbeFrames=0;
+					ClientTravelInfo.TravelType=ETravelType::TRAVEL_Absolute;
+					ClientTravelInfo.TransferItems=false;
+					if (sessionAction==1)
+					{
+						auto url=GetDefaultURL("RagnarVillage.run");
+						url.AddOrReplaceOption("Difficulty=1");
+						LoadMap(url); LoginPlayer();
+					}
+					else { LoadFromSaveFile(UnrealURL("?load="+std::to_string(slot))); PossessSavedPlayer(); }
+					CallEvent(console,"CloseUWindow");
+					CalcTimeElapsed();
+					RuneCombat::SessionResult.store(sessionAction==1?5:2);
+					LogMessage("RUNE_SESSION_ACTION action="+std::to_string(sessionAction)+" map="+LevelInfo->URL.Map);
+				}
+			}
+		}
+		if (sessionAction==5 && LaunchInfo.IsRune())
 		{
 			// A fresh arena is deliberately separate from campaign saves. Drop
 			// references and held inputs before unloading the previous encounter.
@@ -337,7 +379,7 @@ void Engine::Run()
 		auto profileDrawEnd=std::chrono::steady_clock::now();
 		VisualComparison::AppliedMode.store(appliedVisualMode);
 		VisualComparison::AppliedUpscale.store(appliedUpscale);
-		RuneCombat::Ready.store(LaunchInfo.IsRune());
+		RuneCombat::Ready.store(LaunchInfo.IsRune() && RuneCombat::SessionRequest.load()==0);
 		++visualFpsFrames;
 		double visualSeconds = std::chrono::duration<double>(profileDrawEnd - visualFpsStart).count();
 		if (visualSeconds >= 1.0)
@@ -347,6 +389,13 @@ void Engine::Run()
 			visualFpsStart = profileDrawEnd;
 		}
 		++probeFrame;
+		if (commandline->HasArg("", "--probe-camera") && LaunchInfo.IsRune() && viewport->Actor() && probeFrame%60==0)
+		{
+			auto* pawn=viewport->Actor();
+			LogMessage("RUNE_CAMERA frame="+std::to_string(probeFrame)+" map="+LevelInfo->URL.Map+" state="+pawn->GetStateName().ToString()+" physics="+std::to_string(pawn->Physics())+" distance="+std::to_string(pawn->GetFloat("CurrentDist"))+
+				" alpha="+std::to_string(pawn->GetFloat("ClientSideAlphaScale"))+" fading="+std::to_string(pawn->GetBool("bClientSideAlpha"))+
+				" actor_yaw="+std::to_string(pawn->Rotation().Yaw)+" view_yaw="+std::to_string(pawn->ViewRotation().Yaw));
+		}
         if(profileFrames>0 && probeFrame>60 && (int)profileTimes.size()<profileFrames) {
             auto ms=[](auto begin,auto end){return std::chrono::duration<double,std::milli>(end-begin).count();};
             double pacing=ms(profileStart,profileGameStart),tick=ms(profileGameStart,profileDrawStart),draw=ms(profileDrawStart,profileDrawEnd);
@@ -424,6 +473,7 @@ void Engine::Run()
 				" shield_health="+std::to_string(shield?shield->GetInt("Health"):0)+
 				" distance="+std::to_string(length(combatEnemy->Location()-player->Location())));
 		}
+		advancedCombatProbe.Tick(*this,probeFrame,combatEnemy);
 		if (blockFrame>0 && probeFrame==blockFrame) OnWindowKeyDown(EInputKey::IK_RControl);
 		if (blockFrame>0 && probeFrame==blockFrame+blockHold) OnWindowKeyUp(EInputKey::IK_RControl);
 		if (fireProbeFrame>0 && viewport->Actor())
@@ -472,6 +522,7 @@ void Engine::Run()
 		}
 		if (remainingFrames > 0 && --remainingFrames == 0)
 		{
+			if(saveProbe.Active()) Exception::Throw("Bounded run ended before save probe completed");
 			std::string capture = commandline->GetArg("", "--capture-frame", "");
 			if (!capture.empty())
 			{
@@ -489,6 +540,18 @@ void Engine::Run()
 		}
 
 		// Save the game if there is a request for it
+		if (sessionSavePending)
+		{
+			// A checkpoint queued during Level.Tick must not replace a user save.
+			SaveGameToSlot(9,"Quick save");
+			if (SaveGameInfo.SaveGameSlot==9) {
+				SaveGameInfo.SaveGameSlot=DONT_SAVE_GAME;
+				SaveGameInfo.SaveGameDescription.clear();
+			}
+			RuneCombat::SessionResult.store(1);
+			sessionSavePending=false;
+			LogMessage("RUNE_SESSION_SAVE_OK slot=9 map="+LevelInfo->URL.Map);
+		}
 		if (SaveGameInfo.SaveGameSlot != DONT_SAVE_GAME)
 		{
 			SaveGameToSlot(SaveGameInfo.SaveGameSlot, SaveGameInfo.SaveGameDescription);
@@ -570,6 +633,7 @@ void Engine::Run()
 				LoginPlayer();
 			}
 		}
+		saveProbe.Tick(*this,probeFrame);
 	}
 
 	LogMessage("Shutting down...");
@@ -1079,6 +1143,11 @@ void Engine::LoadFromSaveFile(const UnrealURL& url)
 	// LevelInfo->URL is not serialized, so it is
 	// never restored by loading the save package and must be rebuilt
 	std::string realMapName = packages->GetIniValue("user", "SaveGame", "MapName" + std::to_string(slotNum));
+	if (LaunchInfo.IsRune() && commandline->HasArg("", "--save-directory"))
+	{
+		std::ifstream metadata(packages->GetSaveFolderPath()/("Save"+std::to_string(slotNum)+".mapname"));
+		if (!std::getline(metadata,realMapName) || realMapName.empty()) Exception::Throw("Isolated save has no map metadata");
+	}
 	if (realMapName.empty())
 		realMapName = LevelPackage->GetPackageName().ToString();
 	LevelInfo->URL = UnrealURL(realMapName);
@@ -1128,7 +1197,9 @@ void Engine::PossessSavedPlayer()
 
 	viewport->Actor() = pawn;
 	viewport->Actor()->Player() = viewport;
-	CallEvent(viewport->Actor(), EventName::Possess);
+	// Rune Possess runs ClientRestart, resetting saved movement, animation and
+	// script state. A saved pawn already owns those; only reconnect its viewport.
+	if (!LaunchInfo.IsRune()) CallEvent(viewport->Actor(), EventName::Possess);
 
 	render->OnMapLoaded();
 }
@@ -1179,7 +1250,23 @@ void Engine::SaveGameToSlot(int32_t slotNum, const std::string& saveDescription)
 
 		// The save package is later reloaded by its slot filename ("SaveN"), not by the original
 		// map name, so record the real map name here for LoadFromSaveFile() to recover.
-		packages->SetIniValue("user", "SaveGame", "MapName" + std::to_string(slotNum), Level->package->GetPackageName().ToString());
+		std::string mapName = LevelInfo->URL.Map;
+		if (mapName.empty()) mapName = Level->package->GetPackageName().ToString();
+		if (LaunchInfo.IsRune() && commandline->HasArg("", "--save-directory"))
+		{
+			// Keep validation checkpoints and their metadata out of normal slots.
+			auto path=saveFolderPath/("Save"+std::to_string(slotNum)+".mapname");
+			auto temporary=path; temporary+=".tmp";
+			std::ofstream metadata(temporary); metadata<<mapName<<'\n'; metadata.close();
+			if (!metadata) Exception::Throw("Could not write isolated save map metadata");
+			fs::rename(temporary,path);
+		}
+		else
+		{
+			packages->SetIniValue("user", "SaveGame", "MapName" + std::to_string(slotNum), mapName);
+			// Android can terminate a background process without engine shutdown.
+			if (LaunchInfo.IsRune()) packages->SaveAllIniFiles();
+		}
 	}
 }
 
@@ -2337,6 +2424,7 @@ void Engine::LinkActorsToLevel()
 		if (actor)
 		{
 			actor->XLevel() = Level;
+			actor->ChildActors.clear();
 			Level->Collision.AddToCollision(actor);
 		}
 	}
@@ -2349,7 +2437,12 @@ void Engine::LinkActorsToLevel()
 	for (UActor* actor : Level->Actors)
 	{
 		if (actor)
+		{
 			actor->RelinkBasedActor();
+			// Owner is serialized; the reverse runtime list is not. Reconstruct
+			// it without replaying ownership events during load.
+			if (actor->Owner()) actor->Owner()->ChildActors.push_back(actor);
+		}
 	}
 }
 

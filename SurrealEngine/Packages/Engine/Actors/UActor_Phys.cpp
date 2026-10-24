@@ -146,7 +146,9 @@ void UActor::PhysLanded(UActor* hitActor, const vec3& hitNormal)
 		hitActor = Level();
 
 	// landed on the floor
-	CallEvent(this, EventName::Landed, { ExpressionValue::VectorValue(hitNormal) });
+	if (engine->LaunchInfo.IsRune())
+		CallEvent(this, EventName::Landed, { ExpressionValue::VectorValue(hitNormal), ExpressionValue::ObjectValue(hitActor) });
+	else CallEvent(this, EventName::Landed, { ExpressionValue::VectorValue(hitNormal) });
 
 	if (Physics() == PHYS_Falling) // Landed event might have changed the physics mode
 	{

@@ -1,0 +1,8 @@
+{
+  "apk_sha256": "6484889a4b5e3ecdbf9b39ef7e2a8ada882ca8f873719c814fa730e436ead506",
+  "installed_matches": true,
+  "validation_layer_packaged": false,
+  "refresh_properties_unchanged": true,
+  "rune_refresh_rule": "persist.opdrr.42800e61=3",
+  "original_configuration_hashes_unchanged": true
+}

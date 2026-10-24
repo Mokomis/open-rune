@@ -1,0 +1,84 @@
+Game: Rune Classic (Version: 1.11)
+Loaded Engine settings
+Loaded key bindings
+SHA1Sums of some system files:
+Core.u: 855ddda943e614473ad4d07707745eededf61e16
+Engine.u: 068b818ffbbfa7d698715c1fb727ea521285b3f5
+ANDROID_PACING extension=VK_GOOGLE_display_timing
+RUNE_VULKAN_OVERLAP enabled=1
+Vulkan device: Adreno (TM) 829
+Vulkan device type: integrated gpu
+Vulkan version: 1.4.295 (api) 512.842.44 (driver)
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+Audio device initialized
+Loaded level Entry.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Entry.Mutator0
+Loaded level DM-Hildir.run with game class RuneMultiPlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is DM-Hildir.Mutator1
+Login: Ragnar
+Logged in pawn Ragnar
+RUNE_UPSCALE mode=native scale=1.000000
+RUNE_VISUAL mode=original
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000
+Unknown command: LANGUAGE
+Unknown command: LANGUAGE
+Unknown command: ISADDON
+ANDROID_SWAPCHAIN requested=2520x1680 current=2520x1680 buffer=1680x2520 transform=2
+ANDROID_PACING active=1 initialized=1 target_fps=120 refresh_ns=8333333 library=androidx-2.1.3
+ANDROID_PRESENT images=5 mode=1
+RUNE_CAMERA frame=60 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_CAMERA frame=120 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_CAMERA frame=180 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572899 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_CAMERA frame=240 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572922 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_CAMERA frame=300 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572899 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_CAMERA frame=360 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_CAMERA frame=420 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_CAMERA frame=480 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572922 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_CAMERA frame=540 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_CAMERA frame=600 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572899 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_CAMERA frame=660 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_CAMERA frame=720 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_CAMERA frame=780 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_CAMERA frame=840 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_CAMERA frame=900 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_CAMERA frame=960 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572899 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_CAMERA frame=1020 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572899 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_CAMERA frame=1080 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572899 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_CAMERA frame=1140 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572899 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_CAMERA frame=1200 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_CAMERA frame=1260 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572899 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_CAMERA frame=1320 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572899 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_CAMERA frame=1380 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572922 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_CAMERA frame=1440 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572922 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_CAMERA frame=1500 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572899 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_CAMERA frame=1560 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_CAMERA frame=1620 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572899 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_CAMERA frame=1680 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_CAMERA frame=1740 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_CAMERA frame=1800 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_CAMERA frame=1860 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572922 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_CAMERA frame=1920 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_CAMERA frame=1980 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_CAMERA frame=2040 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_CAMERA frame=2100 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572899 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_SESSION_ACTION action=4 map=DM-Hildir
+RUNE_CAMERA frame=2160 map=DM-Hildir state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=3324 view_yaw=3324
+RUNE_CAMERA frame=2220 map=DM-Hildir state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=3324 view_yaw=3324
+RUNE_CAMERA frame=2280 map=DM-Hildir state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=3324 view_yaw=3324
+RUNE_CAMERA frame=2340 map=DM-Hildir state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=3324 view_yaw=3324
+RUNE_CAMERA frame=2400 map=DM-Hildir state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=3324 view_yaw=3324
+RUNE_CAMERA frame=2460 map=DM-Hildir state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=3324 view_yaw=3324
+RUNE_CAMERA frame=2520 map=DM-Hildir state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=3324 view_yaw=3324
+RUNE_CAMERA frame=2580 map=DM-Hildir state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=3324 view_yaw=3324
+RUNE_CAMERA frame=2640 map=DM-Hildir state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=3324 view_yaw=3324
+RUNE_CAMERA frame=2700 map=DM-Hildir state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=3324 view_yaw=3324
+RUNE_CAMERA frame=2760 map=DM-Hildir state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=3324 view_yaw=3324
+RUNE_CAMERA frame=2820 map=DM-Hildir state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=3324 view_yaw=3324
+RUNE_CAMERA frame=2880 map=DM-Hildir state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=3324 view_yaw=3324
+RUNE_CAMERA frame=2940 map=DM-Hildir state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=3324 view_yaw=3324
+RUNE_CAMERA frame=3000 map=DM-Hildir state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=3324 view_yaw=3324
+RUNE_CAMERA frame=3060 map=DM-Hildir state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=3324 view_yaw=3324
+RUNE_CAMERA frame=3120 map=DM-Hildir state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=3324 view_yaw=3324

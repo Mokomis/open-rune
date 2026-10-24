@@ -1,5 +1,7 @@
 # First enemy combat encounter
 
+> Historical v0.5.0 milestone. Current camera, wider combat, dynamic joints and campaign save/transition results are in [CAMPAIGN.md](CAMPAIGN.md) and [DYNAMIC-JOINTS.md](DYNAMIC-JOINTS.md).
+
 October 24, 2026. Native ARM64 Android prototype on OPPO Pad Mini OPD2515.
 
 ## Play it

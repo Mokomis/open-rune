@@ -40,7 +40,8 @@ elif a.case.startswith('stool'):
 adb('shell', 'am', 'force-stop', package)
 adb('shell', 'run-as', package, 'rm', '-f', 'files/native-run.log')
 adb('shell', 'am', 'start', '-n', package + '/.MainActivity', '--es', 'map', 'DM-Hildir.run',
-    '--ei', 'seed', str(a.seed), '--ei', 'frames', str(frames), '--ez', 'traceCombat', 'true', *extras)
+    '--ei', 'seed', str(a.seed), '--ei', 'frames', str(frames), '--ez', 'traceCombat', 'true',
+    '--ez', 'upscale', 'false', '--ez', 'enhanced', 'false', *extras)
 deadline = time.monotonic() + 100
 log = ''
 captured = False

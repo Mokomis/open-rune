@@ -122,6 +122,9 @@ std::string FileResource::readAllText(const std::string& filename)
 				#endif
 
 				outColor = clamp(outColor, 0.0, 1.0);
+				// Premultiplied actor opacity, after fog and texture alpha testing.
+				// Masked texels stay holes even when the whole actor is fading.
+				if ((flags & 128) != 0) outColor *= clamp(texCoord4.x, 0.0, 1.0);
 
 				outHitIndex = hitIndex;
 			}

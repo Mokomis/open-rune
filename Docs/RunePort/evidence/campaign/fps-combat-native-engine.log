@@ -1,0 +1,465 @@
+Game: Rune Classic (Version: 1.11)
+Loaded Engine settings
+Loaded key bindings
+SHA1Sums of some system files:
+Core.u: 855ddda943e614473ad4d07707745eededf61e16
+Engine.u: 068b818ffbbfa7d698715c1fb727ea521285b3f5
+ANDROID_PACING extension=VK_GOOGLE_display_timing
+RUNE_VULKAN_OVERLAP enabled=1
+Vulkan device: Adreno (TM) 829
+Vulkan device type: integrated gpu
+Vulkan version: 1.4.295 (api) 512.842.44 (driver)
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+Audio device initialized
+Loaded level Entry.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Entry.Mutator0
+Loaded level DM-Hildir.run with game class RuneMultiPlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is DM-Hildir.Mutator1
+Login: Ragnar
+Logged in pawn Ragnar
+RUNE_UPSCALE mode=native scale=1.000000
+RUNE_VISUAL mode=original
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000
+Unknown command: LANGUAGE
+Unknown command: LANGUAGE
+Unknown command: ISADDON
+ANDROID_SWAPCHAIN requested=2520x1680 current=2520x1680 buffer=1680x2520 transform=2
+ANDROID_PACING active=1 initialized=1 target_fps=120 refresh_ns=8333333 library=androidx-2.1.3
+ANDROID_PRESENT images=5 mode=1
+RUNE_ENEMY_SPAWN class=GoblinWarrior health=70
+RUNE_ENDURANCE_BEGIN synthetic=1 health_and_durability_replenished=1
+RUNE_CAMERA frame=60 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=60 enemy_health=70 enemy_state=Waiting enemy_anim=w_idleA enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=140.356705
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.639792
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackA rate=4.750000 frame=0.277167
+RUNE_CAMERA frame=120 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=120 enemy_health=70 enemy_state=Charging enemy_anim=w_gallopB_weapon enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 distance=128.702881
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.462579
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=180 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=180 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=50.210297
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.178275
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=240 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=240 enemy_health=70 enemy_state=Pain enemy_anim=Pain enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 distance=44.523731
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.354106
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=300 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572899 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=300 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=44.521179
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.220940
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=360 map=DM-Hildir.run state=PlayerWalking physics=1 distance=57.819851 alpha=0.502781 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=360 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Pain player_shield=None shield_health=0 distance=45.221069
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Pain animation=X1_painFront rate=1.800000 frame=0.219744
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=420 map=DM-Hildir.run state=PlayerWalking physics=1 distance=57.755638 alpha=0.502223 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=420 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=45.239120
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.178714
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=480 map=DM-Hildir.run state=PlayerWalking physics=1 distance=56.982803 alpha=0.495503 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=480 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=45.936096
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=-0.062566
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=540 map=DM-Hildir.run state=PlayerWalking physics=1 distance=56.968994 alpha=0.495383 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=540 enemy_health=70 enemy_state=Pain enemy_anim=Pain enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 distance=46.049606
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.522845
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=600 map=DM-Hildir.run state=PlayerWalking physics=1 distance=56.968384 alpha=0.495377 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=600 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=46.049942
+RUNE_ENDURANCE_ACTIVE frame=600 player_damage=40 enemy_damage=60
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.262342
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=660 map=DM-Hildir.run state=PlayerWalking physics=1 distance=56.968349 alpha=0.495377 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=660 enemy_health=70 enemy_state=Pain enemy_anim=Pain enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 distance=46.054401
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.494795
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=720 map=DM-Hildir.run state=PlayerWalking physics=1 distance=56.968323 alpha=0.495377 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=720 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=46.054035
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.269376
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=780 map=DM-Hildir.run state=PlayerWalking physics=1 distance=56.968311 alpha=0.495377 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=780 enemy_health=70 enemy_state=Pain enemy_anim=Pain enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 distance=46.053352
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.542605
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=840 map=DM-Hildir.run state=PlayerWalking physics=1 distance=56.968334 alpha=0.495377 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=840 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=46.053143
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.276528
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=900 map=DM-Hildir.run state=PlayerWalking physics=1 distance=56.968323 alpha=0.495377 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=900 enemy_health=70 enemy_state=Pain enemy_anim=Pain enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 distance=46.054874
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.542735
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=960 map=DM-Hildir.run state=PlayerWalking physics=1 distance=56.968349 alpha=0.495377 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=960 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=46.051842
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.276688
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=1020 map=DM-Hildir.run state=PlayerWalking physics=1 distance=56.218689 alpha=0.488858 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=1020 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Pain player_shield=None shield_health=0 distance=46.737766
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Pain animation=X1_painFront rate=1.800000 frame=0.337810
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=1080 map=DM-Hildir.run state=PlayerWalking physics=1 distance=56.202850 alpha=0.488720 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=1080 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=46.742062
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.228937
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=1140 map=DM-Hildir.run state=PlayerWalking physics=1 distance=55.527809 alpha=0.482851 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=1140 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=47.367107
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=-0.038152
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=1200 map=DM-Hildir.run state=PlayerWalking physics=1 distance=55.526390 alpha=0.482838 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=1200 enemy_health=70 enemy_state=Pain enemy_anim=Pain enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 distance=47.461964
+RUNE_ENDURANCE_ACTIVE frame=1200 player_damage=80 enemy_damage=180
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.497648
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_VULKAN_PROFILE uploads_ms=0.005433 acquire_ms=0.021234 encode_ms=0.013764 submit_ms=0.092330 present_ms=2.227643 fence_ms=0.288192 gpu_interval_ms=6.128961 gpu_wait_ms=0.000428 gpu_scene_ms=5.668487 gpu_present_ms=0.460046 gpu_samples=1200
+RUNE_RENDER_PROFILE scene_ms=3.842232 unlock_ms=2.673996
+RUNE_CAMERA frame=1260 map=DM-Hildir.run state=PlayerWalking physics=1 distance=55.526386 alpha=0.482838 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_PROFILE frames=1200 fps=122.301724 mean_ms=8.176500 p50_ms=8.311250 p95_ms=8.652552 pacing_ms=0.000088 tick_ms=1.658294 render_ms=6.518118
+RUNE_ENCOUNTER frame=1260 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=47.458824
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.262412
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=1320 map=DM-Hildir.run state=PlayerWalking physics=1 distance=55.526375 alpha=0.482838 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=1320 enemy_health=70 enemy_state=Pain enemy_anim=Pain enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 distance=47.460846
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.520489
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=1380 map=DM-Hildir.run state=PlayerWalking physics=1 distance=55.526375 alpha=0.482838 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=1380 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=47.459671
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.277127
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=1440 map=DM-Hildir.run state=PlayerWalking physics=1 distance=54.851448 alpha=0.476969 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=1440 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Pain player_shield=None shield_health=0 distance=48.090141
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Pain animation=X1_painFront rate=1.800000 frame=0.368026
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=1500 map=DM-Hildir.run state=PlayerWalking physics=1 distance=54.838547 alpha=0.476857 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=1500 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=48.095066
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.239849
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=1560 map=DM-Hildir.run state=PlayerWalking physics=1 distance=54.156113 alpha=0.470923 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=1560 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=48.727749
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=-0.034673
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=1620 map=DM-Hildir.run state=PlayerWalking physics=1 distance=54.153934 alpha=0.470904 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=1620 enemy_health=70 enemy_state=Pain enemy_anim=Pain enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 distance=48.823315
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.543533
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=1680 map=DM-Hildir.run state=PlayerWalking physics=1 distance=54.153923 alpha=0.470904 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=1680 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=48.822369
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.269467
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=1740 map=DM-Hildir.run state=PlayerWalking physics=1 distance=53.484489 alpha=0.465083 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=1740 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Pain player_shield=None shield_health=0 distance=49.450790
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Pain animation=X1_painFront rate=1.800000 frame=0.344957
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=1800 map=DM-Hildir.run state=PlayerWalking physics=1 distance=53.471169 alpha=0.464967 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=1800 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=49.454697
+RUNE_ENDURANCE_ACTIVE frame=1800 player_damage=140 enemy_damage=240
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.243111
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=1860 map=DM-Hildir.run state=PlayerWalking physics=1 distance=52.785679 alpha=0.459006 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=1860 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=50.091431
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=-0.031103
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=1920 map=DM-Hildir.run state=PlayerWalking physics=1 distance=52.779312 alpha=0.458951 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=1920 enemy_health=70 enemy_state=Pain enemy_anim=Pain enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 distance=50.190048
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.498240
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=1980 map=DM-Hildir.run state=PlayerWalking physics=1 distance=52.779354 alpha=0.458951 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=1980 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=50.189556
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.255092
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=2040 map=DM-Hildir.run state=PlayerWalking physics=1 distance=52.779278 alpha=0.458950 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=2040 enemy_health=70 enemy_state=Pain enemy_anim=Pain enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 distance=50.197617
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.520562
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=2100 map=DM-Hildir.run state=PlayerWalking physics=1 distance=52.779278 alpha=0.458950 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=2100 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=50.197201
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.265084
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=2160 map=DM-Hildir.run state=PlayerWalking physics=1 distance=52.779289 alpha=0.458950 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=2160 enemy_health=70 enemy_state=Pain enemy_anim=Pain enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 distance=50.198414
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.526848
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=2220 map=DM-Hildir.run state=PlayerWalking physics=1 distance=52.779289 alpha=0.458950 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=2220 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=50.197506
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.268577
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=2280 map=DM-Hildir.run state=PlayerWalking physics=1 distance=52.107731 alpha=0.453111 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=2280 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Pain player_shield=None shield_health=0 distance=50.826275
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Pain animation=X1_painFront rate=1.800000 frame=0.360477
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=2340 map=DM-Hildir.run state=PlayerWalking physics=1 distance=52.091766 alpha=0.452972 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=2340 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=50.833851
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.242898
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=2400 map=DM-Hildir.run state=PlayerWalking physics=1 distance=51.411671 alpha=0.447058 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=2400 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=51.465149
+RUNE_ENDURANCE_ACTIVE frame=2400 player_damage=200 enemy_damage=330
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=-0.027802
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=2460 map=DM-Hildir.run state=PlayerWalking physics=1 distance=51.410530 alpha=0.447048 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=2460 enemy_health=70 enemy_state=Pain enemy_anim=Pain enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 distance=51.559544
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.520291
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=2520 map=DM-Hildir.run state=PlayerWalking physics=1 distance=51.410454 alpha=0.447047 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=2520 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=51.559032
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.285563
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=2580 map=DM-Hildir.run state=PlayerWalking physics=1 distance=50.731987 alpha=0.441148 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=2580 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=52.193012
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=-0.076393
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=2640 map=DM-Hildir.run state=PlayerWalking physics=1 distance=50.720203 alpha=0.441045 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=2640 enemy_health=70 enemy_state=Pain enemy_anim=Pain enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 distance=52.199539
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.522055
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=2700 map=DM-Hildir.run state=PlayerWalking physics=1 distance=50.720203 alpha=0.441045 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=2700 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=52.197525
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.269638
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=2760 map=DM-Hildir.run state=PlayerWalking physics=1 distance=50.720203 alpha=0.441045 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=2760 enemy_health=70 enemy_state=Pain enemy_anim=Pain enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 distance=52.197781
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.534706
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=2820 map=DM-Hildir.run state=PlayerWalking physics=1 distance=50.720203 alpha=0.441045 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=2820 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=52.197720
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.262292
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=2880 map=DM-Hildir.run state=PlayerWalking physics=1 distance=50.720203 alpha=0.441045 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=2880 enemy_health=70 enemy_state=Pain enemy_anim=Pain enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 distance=52.198971
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.520516
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=2940 map=DM-Hildir.run state=PlayerWalking physics=1 distance=50.720203 alpha=0.441045 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=2940 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=52.198051
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.271746
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=3000 map=DM-Hildir.run state=PlayerWalking physics=1 distance=50.720203 alpha=0.441045 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=3000 enemy_health=70 enemy_state=Pain enemy_anim=Pain enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 distance=52.200527
+RUNE_ENDURANCE_ACTIVE frame=3000 player_damage=220 enemy_damage=482
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.542626
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=3060 map=DM-Hildir.run state=PlayerWalking physics=1 distance=50.720203 alpha=0.441045 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=3060 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=52.197777
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.276493
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=3120 map=DM-Hildir.run state=PlayerWalking physics=1 distance=50.043694 alpha=0.435163 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=3120 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Pain player_shield=None shield_health=0 distance=52.831139
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Pain animation=X1_painFront rate=1.800000 frame=0.356146
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=3180 map=DM-Hildir.run state=PlayerWalking physics=1 distance=50.028519 alpha=0.435031 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=3180 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=52.837502
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.236090
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=3240 map=DM-Hildir.run state=PlayerWalking physics=1 distance=49.345657 alpha=0.429093 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=3240 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=53.470886
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=-0.034680
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=3300 map=DM-Hildir.run state=PlayerWalking physics=1 distance=49.344517 alpha=0.429083 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=3300 enemy_health=70 enemy_state=Pain enemy_anim=Pain enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 distance=53.567574
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.538343
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=3360 map=DM-Hildir.run state=PlayerWalking physics=1 distance=49.344517 alpha=0.429083 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=3360 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=53.563797
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.276364
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=3420 map=DM-Hildir.run state=PlayerWalking physics=1 distance=48.669147 alpha=0.423210 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=3420 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Pain player_shield=None shield_health=0 distance=54.195210
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Pain animation=X1_painFront rate=1.800000 frame=0.363202
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=3480 map=DM-Hildir.run state=PlayerWalking physics=1 distance=48.658657 alpha=0.423119 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=3480 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=54.199467
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.263232
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=3540 map=DM-Hildir.run state=PlayerWalking physics=1 distance=47.975636 alpha=0.417179 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=3540 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=54.834095
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=-0.021993
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=3600 map=DM-Hildir.run state=PlayerWalking physics=1 distance=47.973778 alpha=0.417163 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=3600 enemy_health=70 enemy_state=Pain enemy_anim=Pain enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 distance=54.835011
+RUNE_ENDURANCE_ACTIVE frame=3600 player_damage=300 enemy_damage=546
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.478425
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=3660 map=DM-Hildir.run state=PlayerWalking physics=1 distance=47.973778 alpha=0.417163 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=3660 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=54.833542
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.255372
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=3720 map=DM-Hildir.run state=PlayerWalking physics=1 distance=47.973766 alpha=0.417163 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=3720 enemy_health=70 enemy_state=Pain enemy_anim=Pain enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 distance=54.835735
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.520253
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=3780 map=DM-Hildir.run state=PlayerWalking physics=1 distance=47.973778 alpha=0.417163 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=3780 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=54.834137
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.269573
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=3840 map=DM-Hildir.run state=PlayerWalking physics=1 distance=47.973766 alpha=0.417163 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=3840 enemy_health=70 enemy_state=Pain enemy_anim=Pain enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 distance=54.837784
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.520464
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=3900 map=DM-Hildir.run state=PlayerWalking physics=1 distance=47.973778 alpha=0.417163 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=3900 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=54.836788
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.269700
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=3960 map=DM-Hildir.run state=PlayerWalking physics=1 distance=47.297939 alpha=0.411286 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=3960 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Pain player_shield=None shield_health=0 distance=55.469303
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Pain animation=X1_painFront rate=1.800000 frame=0.345082
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=4020 map=DM-Hildir.run state=PlayerWalking physics=1 distance=47.281258 alpha=0.411141 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=4020 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=55.478157
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.229120
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=4080 map=DM-Hildir.run state=PlayerWalking physics=1 distance=46.593880 alpha=0.405164 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=4080 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=56.116688
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=-0.041599
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=4140 map=DM-Hildir.run state=PlayerWalking physics=1 distance=46.418240 alpha=0.403637 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=4140 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Pain player_shield=None shield_health=0 distance=56.444511
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Pain animation=X1_painFront rate=1.800000 frame=-0.049872
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=4200 map=DM-Hildir.run state=PlayerWalking physics=1 distance=45.905182 alpha=0.399175 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=4200 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=56.755581
+RUNE_ENDURANCE_ACTIVE frame=4200 player_damage=360 enemy_damage=610
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.027917
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=4260 map=DM-Hildir.run state=PlayerWalking physics=1 distance=45.905128 alpha=0.399175 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=4260 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 distance=56.852291
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.564761
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=4320 map=DM-Hildir.run state=PlayerWalking physics=1 distance=45.905128 alpha=0.399175 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=4320 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=56.852173
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.280818
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=4380 map=DM-Hildir.run state=PlayerWalking physics=1 distance=45.218658 alpha=0.393206 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=4380 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Pain player_shield=None shield_health=0 distance=57.495468
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Pain animation=X1_painFront rate=1.800000 frame=0.361190
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=4440 map=DM-Hildir.run state=PlayerWalking physics=1 distance=45.208977 alpha=0.393122 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=4440 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=57.499214
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.222177
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=4500 map=DM-Hildir.run state=PlayerWalking physics=1 distance=44.532356 alpha=0.387238 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=4500 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=58.129635
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=-0.031331
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=4560 map=DM-Hildir.run state=PlayerWalking physics=1 distance=44.530487 alpha=0.387222 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=4560 enemy_health=70 enemy_state=Pain enemy_anim=Pain enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 distance=58.130165
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.519503
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=4620 map=DM-Hildir.run state=PlayerWalking physics=1 distance=44.530487 alpha=0.387222 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=4620 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=58.128765
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.269462
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=4680 map=DM-Hildir.run state=PlayerWalking physics=1 distance=44.524128 alpha=0.387166 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=4680 enemy_health=70 enemy_state=Pain enemy_anim=Pain enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 distance=58.129391
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.520204
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=4740 map=DM-Hildir.run state=PlayerWalking physics=1 distance=44.526237 alpha=0.387185 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=4740 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=58.128330
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.255505
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=4800 map=DM-Hildir.run state=PlayerWalking physics=1 distance=44.530499 alpha=0.387222 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=4800 enemy_health=70 enemy_state=Pain enemy_anim=Pain enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 distance=58.130699
+RUNE_ENDURANCE_ACTIVE frame=4800 player_damage=400 enemy_damage=750
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.542846
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=4860 map=DM-Hildir.run state=PlayerWalking physics=1 distance=44.530487 alpha=0.387222 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=4860 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=58.130802
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.276628
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=4920 map=DM-Hildir.run state=PlayerWalking physics=1 distance=44.530487 alpha=0.387222 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=4920 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 distance=58.130802
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.520000
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=4980 map=DM-Hildir.run state=PlayerWalking physics=1 distance=44.530499 alpha=0.387222 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=4980 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=58.130802
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.276426
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_CAMERA frame=5040 map=DM-Hildir.run state=PlayerWalking physics=1 distance=44.530487 alpha=0.387222 fading=1 actor_yaw=25464 view_yaw=25464
+RUNE_ENCOUNTER frame=5040 enemy_health=70 enemy_state=Pain enemy_anim=Pain enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 distance=58.229397
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.521781
+RUNE_FIRE_END weapon=handaxe state=Active

@@ -34,3 +34,9 @@ On this OPPO, the hardware FPS lines and presentation timestamps exposed 60 Hz e
 ## Enemy encounter checks
 
 `android_combat.py` runs one bounded installed-app encounter at a time and asserts the expected damage/death/shield outcome. Use the commands in `Android/README.md`. It force-stops only the prototype and does not change device policy or original assets. Final results and source evidence are in `Docs/RunePort/COMBAT.md`.
+
+## Campaign, weapons and saves
+
+`android_campaign.py --device DEVICE --output /absolute/path/campaign` runs severed head/arms, throw/drop/recovery, isolated save round trips and fresh-process resume, DarkViking damage, and a replenished combat workload. Select cases with `--cases`; run `save-flow` before `save-resume`. It records explicit assertion markers and requires bounded completion. The save flow also checks quick-save/checkpoint overlap and rejection of overlapping session actions. Keep one device test running at a time.
+
+`android_stage_fps.py --device DEVICE --stage combat --output /absolute/path/fps-combat-native` measures actual displayed frames during combat, village, underwater or transitions. Native is the default and the user's current requested test mode. It runs Original visuals at 4x MSAA and leaves the app visible. Combat is sustained with replenished health; transitions use isolated save slots and invoke real exit scripts. These are bounded fixtures, not a full playthrough. See `Docs/RunePort/CAMPAIGN.md` for results and limits.
