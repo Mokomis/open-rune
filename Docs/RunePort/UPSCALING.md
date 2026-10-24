@@ -67,7 +67,15 @@ The device was unplugged throughout, brightness setting 4095, Enhanced effects o
 seed 1, DM-Hildir, same stationary starting view. These are prototype scene tests,
 not a full-game or long-session performance guarantee.
 
-The matching GSR run is collected after cooling back toward the same start.
+The GSR comparison displayed **119.878 FPS over 184.522 seconds**, median
+8.3351 ms and p95 8.3357 ms, with a 120 Hz hardware readout. Battery temperature
+was **37.8 → 37.7°C**; PhoneTemp was **38 → 40°C**. This followed a 333-second
+cooldown. Battery start was within 0.2°C of Native, but PhoneTemp started 3°C
+lower, so the temperature difference is **encouraging, not a fully controlled
+heat-saving claim**. The engine's early 1,200-frame profile was 122.733 FPS with
+a 5.833 ms GPU interval; this startup-window value is distinct from the longer
+actual-presentation measurement. More maps and repeated, order-balanced runs are
+needed before generalizing power/thermal gains.
 Raw temperature and frame traces are retained; battery readings are coarse and
 updated irregularly. The thermal service's cached CPU/battery fields can be stale,
 so they are retained for diagnosis but are not used as current temperature claims.
@@ -79,3 +87,43 @@ Reported battery-current readings are not a calibrated power measurement.
 - https://developer.android.com/games/sdk/frame-pacing/vulkan/add-functions
 - https://developer.android.com/games/sdk/reference/frame-pacing/group/swappy-vk
 - https://docs.vulkan.org/guide/latest/swapchain_semaphore_reuse.html
+
+## Reproduce a comparison
+
+Use the same APK, map, seed, effect setting and screen brightness; unplug USB.
+For each mode, launch only Rune, let startup settle, then run the two readers in
+parallel. Replace `false` with `true` for GSR and use a different output prefix:
+
+```sh
+adb -s "$RUNE_DEVICE" shell am force-stop org.runeclassic.port
+adb -s "$RUNE_DEVICE" shell am start -n org.runeclassic.port/.MainActivity \
+  --ei seed 1 --ei profile 1200 --ez enhanced true --ez upscale false
+sleep 5
+python3 Tools/RuneValidation/android_present.py --device "$RUNE_DEVICE" \
+  --samples 300 --output "$RUNE_RESULT" &
+python3 Tools/RuneValidation/android_thermal.py --device "$RUNE_DEVICE" \
+  --seconds 180 --output "$RUNE_RESULT-thermal.json"
+wait
+```
+
+Keep the game foreground and avoid input/toggles during a static comparison.
+Inspect `files/native-run.log` through `run-as org.runeclassic.port`: there must
+be exactly one `RUNE_UPSCALE` and one `RUNE_VISUAL` selection, no validation layer,
+and `ANDROID_PACING active=1`. Collect a screenshot and `dumpsys oplusscreenmode`.
+Cool between runs and compare starting battery **and** other temperature readings.
+For active gameplay, repeat with a matched route rather than comparing different
+views. Preserve any thermal cap; report it instead of forcing it off.
+
+## Extended upscaled run
+
+The game remained running for a second three-minute measurement: **119.891
+displayed FPS over 184.893 seconds**, median 8.3345 ms and p95 8.3350 ms, with
+the panel still at 120 Hz. Battery temperature went **37.7 → 38.1°C**, and
+PhoneTemp stayed at **40°C**. Thus the upscaled mode remained near 38°C after
+more than six minutes of continuous rendering in this scene. This supports the
+cooler-running trend, while the unmatched initial PhoneTemp and single test
+order still prevent a precise power/heat-savings claim.
+
+The installed, layer-free APK matches SHA-256
+`0b8a709ec49b0e4cfbf5e13fc74f3d6f7d97ff33533376b0259df39fa25c9be3`.
+Implementation commit: `3ddabca38978b1757a131a04091373ae429fbe58`.
