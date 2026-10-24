@@ -1,0 +1,97 @@
+Game: Rune Classic (Version: 1.11)
+Loaded Engine settings
+Loaded key bindings
+SHA1Sums of some system files:
+Core.u: 855ddda943e614473ad4d07707745eededf61e16
+Engine.u: 068b818ffbbfa7d698715c1fb727ea521285b3f5
+ANDROID_PACING extension=VK_GOOGLE_display_timing
+RUNE_VULKAN_INPASS_RESOLVE enabled=0
+RUNE_VULKAN_OMIT_HIT enabled=1
+RUNE_VULKAN_DISCARD_HIT enabled=0
+RUNE_VULKAN_OVERLAP enabled=1
+Vulkan device: Adreno (TM) 829
+Vulkan device type: integrated gpu
+Vulkan version: 1.4.295 (api) 512.842.44 (driver)
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+Audio device initialized
+Loaded level Entry.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Entry.Mutator0
+Loaded level Thor1.run with game class SinglePlayerSnow
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Thor1.Mutator1
+Team 0
+Login: Ragnar
+Logged in pawn RagnarSnow
+All inventory from Ragnar is accepted
+AutoSave Checkpoint at Level Start
+RUNE_UPSCALE mode=native scale=1.000000
+RUNE_VISUAL mode=original
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000 samples=4
+Unknown command: LANGUAGE
+Unknown command: LANGUAGE
+Unknown command: ISADDON
+ANDROID_SWAPCHAIN requested=2520x1680 current=2520x1680 buffer=1680x2520 transform=2
+ANDROID_PACING active=1 initialized=1 target_fps=120 refresh_ns=8333333 library=androidx-2.1.3
+ANDROID_PRESENT images=5 mode=1
+RUNE_CAMERA frame=60 map=Thor1.run state=Scripting physics=1 distance=122.151749 alpha=1.000000 fading=0 actor_yaw=-10368 view_yaw=-10368 x=-926.896362 y=240.867218 z=43.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint22 path_alpha=0.748520 path_active=1
+RUNE_CAMERA frame=120 map=Thor1.run state=Scripting physics=1 distance=122.151749 alpha=1.000000 fading=0 actor_yaw=-10368 view_yaw=-10368 x=-926.896362 y=240.867218 z=43.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint22 path_alpha=0.933858 path_active=1
+RUNE_CAMERA frame=180 map=Thor1.run state=Scripting physics=1 distance=122.151749 alpha=1.000000 fading=0 actor_yaw=-10368 view_yaw=-10368 x=-926.896362 y=240.867218 z=43.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint16 path_alpha=0.087025 path_active=1
+RUNE_CAMERA frame=240 map=Thor1.run state=Scripting physics=1 distance=122.151779 alpha=1.000000 fading=0 actor_yaw=-10368 view_yaw=-10368 x=-926.896362 y=240.867218 z=43.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint16 path_alpha=0.219603 path_active=1
+RUNE_CAMERA frame=300 map=Thor1.run state=Scripting physics=1 distance=122.151779 alpha=1.000000 fading=0 actor_yaw=-10368 view_yaw=-10368 x=-926.896362 y=240.867218 z=43.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint16 path_alpha=0.344179 path_active=1
+RUNE_CAMERA frame=360 map=Thor1.run state=Scripting physics=1 distance=122.151749 alpha=1.000000 fading=0 actor_yaw=-10368 view_yaw=-10368 x=-926.896362 y=240.867218 z=43.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint16 path_alpha=0.479701 path_active=1
+RUNE_CAMERA frame=420 map=Thor1.run state=Scripting physics=1 distance=122.151749 alpha=1.000000 fading=0 actor_yaw=-10368 view_yaw=-10368 x=-926.896362 y=240.867218 z=43.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint16 path_alpha=0.614696 path_active=1
+RUNE_CAMERA frame=480 map=Thor1.run state=Scripting physics=1 distance=122.151749 alpha=1.000000 fading=0 actor_yaw=-10368 view_yaw=-10368 x=-926.896362 y=240.867218 z=43.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint16 path_alpha=0.754789 path_active=1
+RUNE_CAMERA frame=540 map=Thor1.run state=Scripting physics=1 distance=122.151810 alpha=1.000000 fading=0 actor_yaw=-10368 view_yaw=-10368 x=-926.896362 y=240.867218 z=43.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint16 path_alpha=0.899279 path_active=1
+RUNE_CAMERA frame=600 map=Thor1.run state=Scripting physics=1 distance=122.151810 alpha=1.000000 fading=0 actor_yaw=-10368 view_yaw=-10368 x=-926.896362 y=240.867218 z=43.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint17 path_alpha=0.029633 path_active=1
+RUNE_CAMERA frame=660 map=Thor1.run state=Scripting physics=1 distance=122.151779 alpha=1.000000 fading=0 actor_yaw=-10368 view_yaw=-10368 x=-926.896362 y=240.867218 z=43.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint17 path_alpha=0.172292 path_active=1
+RUNE_CAMERA frame=720 map=Thor1.run state=Scripting physics=1 distance=122.151749 alpha=1.000000 fading=0 actor_yaw=-10368 view_yaw=-10368 x=-926.896362 y=240.867218 z=43.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint17 path_alpha=0.319889 path_active=1
+RUNE_CAMERA frame=780 map=Thor1.run state=Scripting physics=1 distance=122.151779 alpha=1.000000 fading=0 actor_yaw=-10368 view_yaw=-10368 x=-926.896362 y=240.867218 z=43.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint17 path_alpha=0.469825 path_active=1
+RUNE_CAMERA frame=840 map=Thor1.run state=Scripting physics=1 distance=122.151749 alpha=1.000000 fading=0 actor_yaw=-10368 view_yaw=-10368 x=-926.896362 y=240.867218 z=43.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint17 path_alpha=0.614852 path_active=1
+RUNE_CAMERA frame=900 map=Thor1.run state=Scripting physics=1 distance=122.151810 alpha=1.000000 fading=0 actor_yaw=-10368 view_yaw=-10368 x=-926.896362 y=240.867218 z=43.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint17 path_alpha=0.745770 path_active=1
+RUNE_CAMERA frame=960 map=Thor1.run state=Scripting physics=1 distance=122.151779 alpha=1.000000 fading=0 actor_yaw=-10368 view_yaw=-10368 x=-926.896362 y=240.867218 z=43.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint17 path_alpha=0.877462 path_active=1
+RUNE_CAMERA frame=1020 map=Thor1.run state=Scripting physics=1 distance=122.151810 alpha=1.000000 fading=0 actor_yaw=-10368 view_yaw=-10368 x=-926.896362 y=240.867218 z=43.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint18 path_alpha=0.017347 path_active=1
+RUNE_CAMERA frame=1080 map=Thor1.run state=Scripting physics=1 distance=122.151810 alpha=1.000000 fading=0 actor_yaw=-10368 view_yaw=-10368 x=-926.896362 y=240.867218 z=43.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint18 path_alpha=0.167492 path_active=1
+RUNE_CAMERA frame=1140 map=Thor1.run state=Scripting physics=1 distance=122.151779 alpha=1.000000 fading=0 actor_yaw=-10368 view_yaw=-10368 x=-926.896362 y=240.867218 z=43.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint18 path_alpha=0.302183 path_active=1
+RUNE_CAMERA frame=1200 map=Thor1.run state=Scripting physics=1 distance=122.151779 alpha=1.000000 fading=0 actor_yaw=-10368 view_yaw=-10368 x=-926.896362 y=240.867218 z=43.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint18 path_alpha=0.426499 path_active=1
+RUNE_CAMERA frame=1260 map=Thor1.run state=Scripting physics=1 distance=122.151779 alpha=1.000000 fading=0 actor_yaw=-10368 view_yaw=-10368 x=-926.896362 y=240.867218 z=43.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint18 path_alpha=0.561937 path_active=1
+RUNE_CAMERA frame=1320 map=Thor1.run state=Scripting physics=1 distance=122.151779 alpha=1.000000 fading=0 actor_yaw=-10368 view_yaw=-10368 x=-926.896362 y=240.867218 z=43.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint18 path_alpha=0.694111 path_active=1
+RUNE_CAMERA frame=1380 map=Thor1.run state=Scripting physics=1 distance=122.151779 alpha=1.000000 fading=0 actor_yaw=-10368 view_yaw=-10368 x=-926.896362 y=240.867218 z=43.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint18 path_alpha=0.825644 path_active=1
+RUNE_CAMERA frame=1440 map=Thor1.run state=Scripting physics=1 distance=122.151779 alpha=1.000000 fading=0 actor_yaw=-10368 view_yaw=-10368 x=-926.896362 y=240.867218 z=43.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint18 path_alpha=0.956323 path_active=1
+RUNE_CAMERA frame=1500 map=Thor1.run state=Scripting physics=1 distance=122.151779 alpha=1.000000 fading=0 actor_yaw=-10368 view_yaw=-10368 x=-926.896362 y=240.867218 z=43.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint19 path_alpha=0.079707 path_active=1
+RUNE_CAMERA frame=1560 map=Thor1.run state=Scripting physics=1 distance=122.151779 alpha=1.000000 fading=0 actor_yaw=-10368 view_yaw=-10368 x=-926.896362 y=240.867218 z=43.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint19 path_alpha=0.205195 path_active=1
+RUNE_CAMERA frame=1620 map=Thor1.run state=Scripting physics=1 distance=122.151749 alpha=1.000000 fading=0 actor_yaw=-10368 view_yaw=-10368 x=-926.896362 y=240.867218 z=43.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint19 path_alpha=0.336951 path_active=1
+RUNE_CAMERA frame=1680 map=Thor1.run state=Scripting physics=1 distance=122.151810 alpha=1.000000 fading=0 actor_yaw=-10368 view_yaw=-10368 x=-926.896362 y=240.867218 z=43.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint19 path_alpha=0.468788 path_active=1
+RUNE_CAMERA frame=1740 map=Thor1.run state=Scripting physics=1 distance=122.151779 alpha=1.000000 fading=0 actor_yaw=-10368 view_yaw=-10368 x=-926.896362 y=240.867218 z=43.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint19 path_alpha=0.603551 path_active=1
+RUNE_CAMERA frame=1800 map=Thor1.run state=Scripting physics=1 distance=122.151749 alpha=1.000000 fading=0 actor_yaw=-10368 view_yaw=-10368 x=-926.896362 y=240.867218 z=43.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint19 path_alpha=0.742993 path_active=1
+RUNE_VULKAN_PROFILE uploads_ms=0.001178 acquire_ms=0.021624 encode_ms=0.012110 submit_ms=0.087418 present_ms=1.457976 fence_ms=0.235268 gpu_interval_ms=5.920885 gpu_wait_ms=0.000464 gpu_scene_ms=5.452004 gpu_present_ms=0.468416 gpu_samples=1800
+RUNE_RENDER_PROFILE scene_ms=4.114246 unlock_ms=1.846105
+RUNE_CAMERA frame=1860 map=Thor1.run state=Scripting physics=1 distance=122.151749 alpha=1.000000 fading=0 actor_yaw=-10368 view_yaw=-10368 x=-926.896362 y=240.867218 z=43.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint19 path_alpha=0.888376 path_active=1
+RUNE_PROFILE frames=1800 fps=125.993733 mean_ms=7.936903 p50_ms=8.282344 p95_ms=9.365520 pacing_ms=0.000042 tick_ms=1.975287 render_ms=5.961574
+RUNE_PARTICLE_PROFILE tick_ms=0.328409 bounds_ms=0.072773 draw_ms=0.006052
+RUNE_CAMERA frame=1920 map=Thor1.run state=Scripting physics=1 distance=135.350433 alpha=1.000000 fading=0 actor_yaw=-10368 view_yaw=-10368 x=-907.233582 y=215.320984 z=43.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint23 path_alpha=0.037133 path_active=1
+RUNE_CAMERA frame=1980 map=Thor1.run state=Scripting physics=1 distance=179.598038 alpha=1.000000 fading=0 actor_yaw=-10368 view_yaw=-10368 x=-812.785156 y=92.614655 z=43.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint23 path_alpha=0.179315 path_active=1
+RUNE_CAMERA frame=2040 map=Thor1.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-10368 view_yaw=-10368 x=-803.099915 y=73.990166 z=43.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint23 path_alpha=0.316993 path_active=1
+RUNE_CAMERA frame=2100 map=Thor1.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-10368 view_yaw=-10368 x=-803.099915 y=73.990166 z=43.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint23 path_alpha=0.445777 path_active=1
+Could not find usable location when trying to spawn: DebrisWood
+Could not find usable location when trying to spawn: DebrisWood
+Could not find usable location when trying to spawn: DebrisWood
+Could not find usable location when trying to spawn: DebrisWood
+Could not find usable location when trying to spawn: DebrisWood
+Could not find usable location when trying to spawn: DebrisWood
+Could not find usable location when trying to spawn: DebrisWood
+Could not find usable location when trying to spawn: DebrisWood
+Could not find usable location when trying to spawn: DebrisWood
+Could not find usable location when trying to spawn: DebrisWood
+Could not find usable location when trying to spawn: DebrisWood
+Could not find usable location when trying to spawn: DebrisWood
+Could not find usable location when trying to spawn: DebrisWood
+Could not find usable location when trying to spawn: DebrisWood
+Could not find usable location when trying to spawn: DebrisWood
+Could not find usable location when trying to spawn: DebrisWood
+Could not find usable location when trying to spawn: DebrisWood
+Could not find usable location when trying to spawn: DebrisWood
+Could not find usable location when trying to spawn: DebrisWood
+RUNE_CAMERA frame=2160 map=Thor1.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-10368 view_yaw=-10368 x=-803.099915 y=73.990166 z=43.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint23 path_alpha=0.573684 path_active=1
+RUNE_CAMERA frame=2220 map=Thor1.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-10368 view_yaw=-10368 x=-803.099915 y=73.990166 z=43.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint23 path_alpha=0.679351 path_active=1

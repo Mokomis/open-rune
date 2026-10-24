@@ -1,0 +1,109 @@
+Game: Rune Classic (Version: 1.11)
+Loaded Engine settings
+Loaded key bindings
+SHA1Sums of some system files:
+Core.u: 855ddda943e614473ad4d07707745eededf61e16
+Engine.u: 068b818ffbbfa7d698715c1fb727ea521285b3f5
+ANDROID_PACING extension=VK_GOOGLE_display_timing
+RUNE_VULKAN_INPASS_RESOLVE enabled=0
+RUNE_VULKAN_OMIT_HIT enabled=1
+RUNE_VULKAN_DISCARD_HIT enabled=0
+RUNE_VULKAN_OVERLAP enabled=1
+Vulkan device: Adreno (TM) 829
+Vulkan device type: integrated gpu
+Vulkan version: 1.4.295 (api) 512.842.44 (driver)
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+Audio device initialized
+Loaded level Entry.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Entry.Mutator0
+Loaded level DM-Hildir.run with game class RuneMultiPlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is DM-Hildir.Mutator1
+Login: Ragnar
+Logged in pawn Ragnar
+RUNE_UPSCALE mode=native scale=1.000000
+RUNE_VISUAL mode=original
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000 samples=4
+Unknown command: LANGUAGE
+Unknown command: LANGUAGE
+Unknown command: ISADDON
+ANDROID_SWAPCHAIN requested=2520x1680 current=2520x1680 buffer=1680x2520 transform=2
+ANDROID_PACING active=1 initialized=1 target_fps=120 refresh_ns=8333333 library=androidx-2.1.3
+ANDROID_PRESENT images=5 mode=1
+RUNE_WEAPON_BEGIN action=throw class=handaxe
+RUNE_WEAPON_STATE frame=120 state=Active carried=1 attached=1 physics=0 distance=0.000000 equipped=1
+RUNE_WEAPON_STATE frame=180 state=Active carried=1 attached=1 physics=0 distance=0.000000 equipped=1
+RUNE_WEAPON_STATE frame=240 state=Active carried=1 attached=1 physics=0 distance=0.000000 equipped=1
+RUNE_WEAPON_STATE frame=300 state=Active carried=1 attached=1 physics=0 distance=0.000000 equipped=1
+RUNE_INPUT key=Q binding=Throw
+RUNE_WEAPON_STATE frame=360 state=Active carried=1 attached=1 physics=0 distance=0.000000 equipped=1
+RUNE_WEAPON_STATE frame=420 state=Throw carried=0 attached=0 physics=2 distance=173.589798 equipped=0
+RUNE_WEAPON_STATE frame=480 state=Settling carried=0 attached=0 physics=2 distance=342.778076 equipped=0
+RUNE_WEAPON_STATE frame=540 state=Settling carried=0 attached=0 physics=2 distance=484.052490 equipped=0
+RUNE_WEAPON_STATE frame=600 state=Settling carried=0 attached=0 physics=2 distance=564.522339 equipped=0
+RUNE_WEAPON_STATE frame=660 state=Settling carried=0 attached=0 physics=2 distance=560.443298 equipped=0
+RUNE_WEAPON_STATE frame=720 state=Pickup carried=0 attached=0 physics=0 distance=560.521790 equipped=0
+RUNE_WEAPON_STATE frame=780 state=Pickup carried=0 attached=0 physics=0 distance=560.521790 equipped=0
+RUNE_WEAPON_STATE frame=840 state=Pickup carried=0 attached=0 physics=0 distance=560.521790 equipped=0
+RUNE_WEAPON_STATE frame=900 state=Pickup carried=0 attached=0 physics=0 distance=560.521790 equipped=0
+RUNE_WEAPON_STATE frame=960 state=Pickup carried=0 attached=0 physics=0 distance=560.521790 equipped=0
+RUNE_WEAPON_STATE frame=1020 state=Pickup carried=0 attached=0 physics=0 distance=560.521790 equipped=0
+RUNE_WEAPON_STATE frame=1080 state=Pickup carried=0 attached=0 physics=0 distance=560.521790 equipped=0
+RUNE_WEAPON_TOUCH_READY
+RUNE_INPUT key=LControl binding=Use
+RUNE_WEAPON_STATE frame=1140 state=Pickup carried=0 attached=0 physics=0 distance=560.521790 equipped=0
+RUNE_STATS backend=offline-session persistence=none steam_sync=0
+RUNE_WEAPON_STATE frame=1200 state=Sleeping carried=0 attached=0 physics=0 distance=560.521790 equipped=1
+RUNE_WEAPON_STATE frame=1260 state=Sleeping carried=0 attached=0 physics=0 distance=560.521790 equipped=1
+RUNE_WEAPON_STATE frame=1320 state=Sleeping carried=0 attached=0 physics=0 distance=560.521790 equipped=1
+RUNE_WEAPON_STATE frame=1380 state=Sleeping carried=0 attached=0 physics=0 distance=560.521790 equipped=1
+RUNE_WEAPON_STATE frame=1440 state=Sleeping carried=0 attached=0 physics=0 distance=560.521790 equipped=1
+RUNE_WEAPON_STATE frame=1500 state=Sleeping carried=0 attached=0 physics=0 distance=560.521790 equipped=1
+RUNE_WEAPON_STATE frame=1560 state=Sleeping carried=0 attached=0 physics=0 distance=560.521790 equipped=1
+RUNE_WEAPON_STATE frame=1620 state=Sleeping carried=0 attached=0 physics=0 distance=560.521790 equipped=1
+RUNE_WEAPON_STATE frame=1680 state=Sleeping carried=0 attached=0 physics=0 distance=560.521790 equipped=1
+RUNE_WEAPON_STATE frame=1740 state=Sleeping carried=0 attached=0 physics=0 distance=560.521790 equipped=1
+RUNE_WEAPON_STATE frame=1800 state=Sleeping carried=0 attached=0 physics=0 distance=560.521790 equipped=1
+RUNE_WEAPON_STATE frame=1860 state=Sleeping carried=0 attached=0 physics=0 distance=560.521790 equipped=1
+RUNE_WEAPON_STATE frame=1920 state=Sleeping carried=0 attached=0 physics=0 distance=560.521790 equipped=1
+RUNE_WEAPON_STATE frame=1980 state=Sleeping carried=0 attached=0 physics=0 distance=560.521790 equipped=1
+RUNE_WEAPON_STATE frame=2040 state=Sleeping carried=0 attached=0 physics=0 distance=560.521790 equipped=1
+RUNE_WEAPON_STATE frame=2100 state=Sleeping carried=0 attached=0 physics=0 distance=560.521790 equipped=1
+RUNE_WEAPON_STATE frame=2160 state=Sleeping carried=0 attached=0 physics=0 distance=560.521790 equipped=1
+RUNE_WEAPON_OK action=throw moved=564.522339 picked_up=1 attached=1 touch=1
+RUNE_WEAPON_STATE frame=2220 state=Sleeping carried=0 attached=0 physics=0 distance=560.521790 equipped=1
+RUNE_WEAPON_STATE frame=2280 state=Sleeping carried=0 attached=0 physics=0 distance=560.521790 equipped=1
+RUNE_WEAPON_STATE frame=2340 state=Sleeping carried=0 attached=0 physics=0 distance=560.521790 equipped=1
+RUNE_WEAPON_STATE frame=2400 state=Sleeping carried=0 attached=0 physics=0 distance=560.521790 equipped=1
+RUNE_FOOD_TOUCH_BEGIN health=50 class=HealthFruit1
+RUNE_WEAPON_STATE frame=2460 state=Sleeping carried=0 attached=0 physics=0 distance=560.521790 equipped=1
+RUNE_WEAPON_STATE frame=2520 state=Sleeping carried=0 attached=0 physics=0 distance=560.521790 equipped=1
+RUNE_WEAPON_STATE frame=2580 state=Sleeping carried=0 attached=0 physics=0 distance=560.521790 equipped=1
+RUNE_FOOD_TOUCH_READY
+RUNE_INPUT key=LControl binding=Use
+RUNE_WEAPON_STATE frame=2640 state=Sleeping carried=0 attached=0 physics=0 distance=560.521790 equipped=1
+RUNE_WEAPON_STATE frame=2700 state=Sleeping carried=0 attached=0 physics=0 distance=560.521790 equipped=0
+RUNE_WEAPON_STATE frame=2760 state=Sleeping carried=0 attached=0 physics=0 distance=560.521790 equipped=0
+RUNE_WEAPON_STATE frame=2820 state=Sleeping carried=0 attached=0 physics=0 distance=560.521790 equipped=0
+RUNE_WEAPON_STATE frame=2880 state=Sleeping carried=0 attached=0 physics=0 distance=560.521790 equipped=0
+RUNE_WEAPON_STATE frame=2940 state=Sleeping carried=0 attached=0 physics=0 distance=560.521790 equipped=1
+RUNE_WEAPON_STATE frame=3000 state=Sleeping carried=0 attached=0 physics=0 distance=560.521790 equipped=1
+RUNE_WEAPON_STATE frame=3060 state=Sleeping carried=0 attached=0 physics=0 distance=560.521790 equipped=1
+RUNE_WEAPON_STATE frame=3120 state=Sleeping carried=0 attached=0 physics=0 distance=560.521790 equipped=1
+RUNE_WEAPON_STATE frame=3180 state=Sleeping carried=0 attached=0 physics=0 distance=560.521790 equipped=1
+RUNE_WEAPON_STATE frame=3240 state=Sleeping carried=0 attached=0 physics=0 distance=560.521790 equipped=1
+RUNE_WEAPON_STATE frame=3300 state=Sleeping carried=0 attached=0 physics=0 distance=560.521790 equipped=1
+RUNE_WEAPON_STATE frame=3360 state=Sleeping carried=0 attached=0 physics=0 distance=560.521790 equipped=1
+RUNE_FOOD_TOUCH_OK health_before=50 health_after=65
+RUNE_WEAPON_STATE frame=3420 state=Sleeping carried=0 attached=0 physics=0 distance=560.521790 equipped=1
+RUNE_WEAPON_STATE frame=3480 state=Sleeping carried=0 attached=0 physics=0 distance=560.521790 equipped=1
+RUNE_WEAPON_STATE frame=3540 state=Sleeping carried=0 attached=0 physics=0 distance=560.521790 equipped=1
+RUNE_WEAPON_STATE frame=3600 state=Sleeping carried=0 attached=0 physics=0 distance=560.521790 equipped=1
+RUNE_WEAPON_STATE frame=3660 state=Sleeping carried=0 attached=0 physics=0 distance=560.521790 equipped=1
+BOUNDED_RUN_COMPLETE
+Shutting down...
+Saving configurations...
+Closing window...
+Audio device has been shut down

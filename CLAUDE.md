@@ -2,6 +2,17 @@
 
 Updated October 24, 2026. Read this before continuing. The user wants a native Android version of Rune Classic and needs another agent to continue when Codex usage runs out.
 
+## Latest playability checkpoint
+
+Read [PLAYABILITY.md](Docs/RunePort/PLAYABILITY.md). Ordinary Rune skeletons now
+use the original world-space PositionOffset; this fixes displaced dwarf mech
+geometry and restores damage in both directions. Mech, SnowBeast and goblin
+encounters, real touch weapon/food pickup, rope release and isolated save/load
+regressions pass. Desktop/ARM placement and mechanics fixtures pass. Short
+native4x encounter samples measured119.97FPS, including death/idle states.
+SailingShip naturally reaches SinkingShip and releases the player to swimming;
+the next exit is still unverified. Full campaign traversal remains incomplete.
+
 ## Campaign expansion checkpoint (October 24)
 
 The current source adds original Polyobj rendering/collision/keyed motion, camera

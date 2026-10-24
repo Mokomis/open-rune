@@ -394,6 +394,21 @@ void Engine::Run()
 			visualFpsStart = profileDrawEnd;
 		}
 		++probeFrame;
+		if (probeFrame == 1 && commandline->HasArg("", "--probe-start") && LaunchInfo.IsRune() && viewport->Actor())
+		{
+			// Select a placed start for opt-in encounter fixtures; do not bypass
+			// world collision or alter ordinary campaign spawning.
+			NameString requested = commandline->GetArg("", "--probe-start", "");
+			UActor* start = nullptr;
+			for (auto* actor : Level->Actors)
+				if (actor && actor->Name == requested && actor->IsA("PlayerStart")) { start = actor; break; }
+			auto* player = viewport->Actor();
+			if (!start || !player->SetLocation(start->Location())) Exception::Throw("Encounter start is unavailable");
+			player->SetRotation(start->Rotation());
+			player->ViewRotation() = start->Rotation();
+			player->Velocity() = vec3(0);
+			LogMessage("RUNE_ENCOUNTER_START name="+requested.ToString());
+		}
 		if (probeFrame == 120 && commandline->HasArg("", "--probe-vulkan"))
 		{
 			OutputDevice output;
@@ -408,6 +423,8 @@ void Engine::Run()
 			LogMessage("RUNE_CAMERA frame="+std::to_string(probeFrame)+" map="+LevelInfo->URL.Map+" state="+pawn->GetStateName().ToString()+" physics="+std::to_string(pawn->Physics())+" distance="+std::to_string(pawn->GetFloat("CurrentDist"))+
 				" alpha="+std::to_string(pawn->GetFloat("ClientSideAlphaScale"))+" fading="+std::to_string(pawn->GetBool("bClientSideAlpha"))+
 				" actor_yaw="+std::to_string(pawn->Rotation().Yaw)+" view_yaw="+std::to_string(pawn->ViewRotation().Yaw)+
+				" x="+std::to_string(pawn->Location().x)+" y="+std::to_string(pawn->Location().y)+" z="+std::to_string(pawn->Location().z)+
+				" health="+std::to_string(pawn->Health())+" view_pitch="+std::to_string(pawn->ViewRotation().Pitch)+
 				" camera="+(camera?camera->Name.ToString():"None")+" point="+(point?point->Name.ToString():"None")+
 				" path_alpha="+std::to_string(camera?camera->PhysAlpha():0.0f)+" path_active="+std::to_string(camera?bool(camera->bInterpolating()):false));
 		}
@@ -456,6 +473,8 @@ void Engine::Run()
 				player->Location()+forward*140.0f+vec3(0,0,10),Rotator(0,player->Rotation().Yaw+32768,0)));
 			if(!combatEnemy) Exception::Throw("Could not spawn combat probe enemy");
 			LogMessage("RUNE_ENEMY_SPAWN class="+enemyClass+" health="+std::to_string(combatEnemy->Health()));
+			LogMessage("RUNE_ENEMY_GEOMETRY radius="+std::to_string(combatEnemy->CollisionRadius())+" height="+std::to_string(combatEnemy->CollisionHeight())+
+				" prepivot_z="+std::to_string(combatEnemy->PrePivot().z)+" frame_notifies="+std::to_string(combatEnemy->GetBool("bFrameNotifies")));
 			if (commandline->HasArg("", "--probe-check-reach"))
 			{
 				vec3 before=combatEnemy->Location();
@@ -488,6 +507,9 @@ void Engine::Run()
 				" player_health="+std::to_string(player->Health())+" player_state="+player->GetStateName().ToString()+
 				" player_proxy="+(proxy?proxy->GetStateName().ToString():"None")+" player_shield="+(shield?shield->Class->Name.ToString():"None")+
 				" shield_health="+std::to_string(shield?shield->GetInt("Health"):0)+
+				" weapon_state="+(weapon?weapon->GetStateName().ToString():"None")+
+				" player_xyz="+std::to_string(player->Location().x)+","+std::to_string(player->Location().y)+","+std::to_string(player->Location().z)+
+				" enemy_xyz="+std::to_string(combatEnemy->Location().x)+","+std::to_string(combatEnemy->Location().y)+","+std::to_string(combatEnemy->Location().z)+
 				" distance="+std::to_string(length(combatEnemy->Location()-player->Location())));
 		}
 		advancedCombatProbe.Tick(*this,probeFrame,combatEnemy);

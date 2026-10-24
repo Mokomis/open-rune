@@ -235,7 +235,7 @@ class RuneSweepIterator : public Iterator
 {
 public:
 	RuneSweepIterator(UActor* caller,UObject* baseClass,UObject** output,const vec3& b1,const vec3& e1,const vec3& b2,const vec3& e2,float radius,vec3& location,vec3& normal,int& low,int& high)
-		: Output(output),Location(location),Normal(normal),Low(low),High(high)
+		: Caller(caller),Output(output),Location(location),Normal(normal),Low(low),High(high)
 	{
 		auto* level=caller->XLevel();
 		if(!level || !std::isfinite(radius)) return;
@@ -254,7 +254,7 @@ public:
 			auto* flags=static_cast<uint8_t*>(actor->GetProperty("JointFlags"));
 			RuneSweepTarget target;target.Actor=actor;
 			auto bones=model->ActorJointMatrices(actor);
-			mat4 world=GetRuneActorToWorld(actor)*model->meshToObject;
+			mat4 world=GetRuneMeshToWorld(actor);
 			for(size_t j=0;j<model->Joints.size() && j<50;j++) if(flags[j]&0x10)
 			{
 				RuneJointHull hull;hull.Joint=(int)j;
@@ -325,12 +325,13 @@ public:
 		{
 			const auto& hit=Hits[Index++];
 			if(hit.Actor->bDeleteMe()) continue;
-			if(commandline->HasArg("","--trace-rune-combat")) LogMessage("RUNE_SWEEP_HIT actor="+hit.Actor->Name.ToString()+" low="+std::to_string(hit.Low)+" high="+std::to_string(hit.High));
+			if(commandline->HasArg("","--trace-rune-combat")) LogMessage("RUNE_SWEEP_HIT actor="+hit.Actor->Name.ToString()+" low="+std::to_string(hit.Low)+" high="+std::to_string(hit.High)+" caller="+Caller->Name.ToString());
 			*Output=hit.Actor;Location=hit.Location;Normal=hit.Normal;Low=(int)hit.Low;High=(int)hit.High;return true;
 		}
 		*Output=nullptr;Low=0;High=0;return false;
 	}
 private:
+	UActor* Caller;
 	UObject** Output;
 	vec3& Location;
 	vec3& Normal;
@@ -442,8 +443,8 @@ void GetJointPos(UObject* self, int joint, vec3& result)
 	for (size_t i=0;i<model->Sequences.size();i++) if (model->Sequences[i].Info.Name==sequence) { seq=i; break; }
 	int frame=(int)(std::max(0.0f,actor->AnimFrame())*model->Sequences[seq].Info.NumFrames)%model->Sequences[seq].Info.NumFrames;
 	auto bones=model->JointMatrices(model->DecodeFrame(seq,frame,false,actor));
-	mat4 toWorld=GetRuneActorToWorld(actor);
-	result=(toWorld*model->meshToObject*bones[joint]*vec4(0,0,0,1)).xyz();
+	mat4 toWorld=GetRuneMeshToWorld(actor);
+	result=(toWorld*bones[joint]*vec4(0,0,0,1)).xyz();
 }
 void GetJointRot(UObject* self, int joint, Rotator& result)
 {
@@ -452,7 +453,7 @@ void GetJointRot(UObject* self, int joint, Rotator& result)
 	if (!ValidJoint(model,joint)) return;
 	// execGetJointRot takes the latest joint coordinates, removes the model's
 	// RotationOffset and extracts their world orientation (native 603).
-	mat4 transform=GetRuneActorToWorld(actor)*model->meshToObject*model->ActorJointMatrices(actor)[joint]*
+	mat4 transform=GetRuneMeshToWorld(actor)*model->ActorJointMatrices(actor)[joint]*
 		Coords::InverseRotation(model->RotationOffset).ToMatrix();
 	vec3 x=(transform*vec4(1,0,0,0)).xyz(), y=(transform*vec4(0,1,0,0)).xyz();
 	if (length(x)<1e-8f || length(y)<1e-8f) return;
@@ -576,7 +577,7 @@ void FrameSweep(UObject* self, int frame, const vec3& weaponVector, vec3& lastBe
 		auto pose=model->DecodeFrame(sequence,frame);
 		for (size_t i=0;i<pose.size() && i<50;i++) pose[i].Rotation+=parent->RuneJointOffsets[i];
 		auto bones=model->JointMatrices(pose);
-		mat4 transform=mat4::translate(parent->Location()+parent->PrePivot())*Coords::Rotation(parent->Rotation()).ToMatrix()*mat4::scale(parent->DrawScale())*model->meshToObject*bones[joint];
+		mat4 transform=GetRuneMeshToWorld(parent)*bones[joint];
 		vec3 begin=(transform*vec4(0,0,0,1)).xyz();
 		vec3 end=(transform*vec4(weaponVector,1)).xyz();
 		CallEvent(weapon,"FrameSwept",{ExpressionValue::VectorValue(lastBegin),ExpressionValue::VectorValue(lastEnd),ExpressionValue::VectorValue(begin),ExpressionValue::VectorValue(end)});

@@ -26,7 +26,7 @@ adb('shell','am','force-stop',package)
 adb('shell','run-as',package,'rm','-f','files/native-run.log')
 adb('shell','am','start','-n',package+'/.MainActivity','--es','map','DM-Hildir.run',
     '--es','saveTest','touch-pickup','--ei','seed','1','--ei','frames','3700',
-    '--ez','upscale','false','--ez','enhanced','false','--ez','traceCombat','true',
+    '--ei','msaa','2','--ez','upscale','false','--ez','enhanced','false','--ez','traceCombat','true',
     '--es','weaponProbe','throw','--ez','weaponTouch','true')
 # Locate real buttons from the Android accessibility tree, not fixed coordinates.
 adb('shell','uiautomator','dump','/data/local/tmp/rune-touch-pickup.xml')

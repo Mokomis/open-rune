@@ -36,6 +36,7 @@
 #include <iostream>
 #include <fstream>
 #include <iomanip>
+#include "RuneEnemyGeometryProbe.h"
 
 int GameApp::main(Array<std::string> args)
 {
@@ -111,6 +112,7 @@ int GameApp::main(Array<std::string> args)
 				NObject::DynamicLoadObject("UWindow.Icons.RCBack0",probe.packages->GetPackage("Engine")->GetClass("Texture"),false,background);
 				if (!background || background->Name!="RCBack0") throw std::runtime_error("Grouped texture lookup failed");
 				std::cout << "RUNE_GROUPED_TEXTURE_OK\n";
+				if (commandline->HasArg("", "--probe-enemy-geometry")) RunRuneEnemyGeometryProbe(probe);
 				auto* model=UObject::Cast<USkelModel>(probe.packages->GetPackage("Players")->GetUObject("SkelModel", "Ragnar"));
 				if (!model) throw std::runtime_error("Ragnar model not found");
 				model->ValidateAnimations();
@@ -169,7 +171,7 @@ int GameApp::main(Array<std::string> args)
 				{
 					Rotator rotation=invoke("GetJointRot",{ExpressionValue::IntValue(joint)}).ToRotator();
 					mat4 actual=Coords::Rotation(rotation).ToMatrix();
-					mat4 expected=GetRuneActorToWorld(runeActor)*model->meshToObject*model->ActorJointMatrices(runeActor)[joint]*Coords::InverseRotation(model->RotationOffset).ToMatrix();
+					mat4 expected=GetRuneMeshToWorld(runeActor)*model->ActorJointMatrices(runeActor)[joint]*Coords::InverseRotation(model->RotationOffset).ToMatrix();
 					for (vec4 axis : {vec4(1,0,0,0),vec4(0,1,0,0),vec4(0,0,1,0)})
 						if(dot(normalize((actual*axis).xyz()),normalize((expected*axis).xyz()))<0.999f)
 							throw std::runtime_error("GetJointRot orientation does not match joint axes");

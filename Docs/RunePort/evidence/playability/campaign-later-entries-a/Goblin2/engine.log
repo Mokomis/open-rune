@@ -1,0 +1,82 @@
+Game: Rune Classic (Version: 1.11)
+Loaded Engine settings
+Loaded key bindings
+SHA1Sums of some system files:
+Core.u: 855ddda943e614473ad4d07707745eededf61e16
+Engine.u: 068b818ffbbfa7d698715c1fb727ea521285b3f5
+ANDROID_PACING extension=VK_GOOGLE_display_timing
+RUNE_VULKAN_INPASS_RESOLVE enabled=0
+RUNE_VULKAN_OMIT_HIT enabled=1
+RUNE_VULKAN_DISCARD_HIT enabled=0
+RUNE_VULKAN_OVERLAP enabled=1
+Vulkan device: Adreno (TM) 829
+Vulkan device type: integrated gpu
+Vulkan version: 1.4.295 (api) 512.842.44 (driver)
+Audio device initialized
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+Loaded level Entry.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Entry.Mutator0
+Loaded level Goblin2.run with game class SinglePlayerShipwreck
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Goblin2.Mutator1
+Team 0
+Login: Ragnar
+Logged in pawn ShipWreckRagnar
+All inventory from Ragnar is accepted
+AutoSave Checkpoint at Level Start
+RUNE_UPSCALE mode=native scale=1.000000
+RUNE_VISUAL mode=original
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000 samples=4
+Unknown command: LANGUAGE
+Unknown command: LANGUAGE
+Unknown command: ISADDON
+ANDROID_SWAPCHAIN requested=2520x1680 current=2520x1680 buffer=1680x2520 transform=2
+ANDROID_PACING active=1 initialized=1 target_fps=120 refresh_ns=8333333 library=androidx-2.1.3
+ANDROID_PRESENT images=5 mode=1
+RUNE_CAMERA frame=60 map=Goblin2.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16432 view_yaw=-16432 x=7708.217285 y=9313.768555 z=-3183.260986 health=50 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint17 path_alpha=0.159066 path_active=1
+RUNE_CAMERA frame=120 map=Goblin2.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16432 view_yaw=-16432 x=7708.217285 y=9313.768555 z=-3019.027344 health=50 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint17 path_alpha=0.653746 path_active=1
+RUNE_CAMERA frame=180 map=Goblin2.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16432 view_yaw=-16432 x=7708.217285 y=9313.768555 z=-2854.208984 health=50 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint7 path_alpha=0.150187 path_active=1
+RUNE_CAMERA frame=240 map=Goblin2.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16432 view_yaw=-16432 x=7708.217285 y=9313.768555 z=-2688.358643 health=50 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint7 path_alpha=0.649736 path_active=1
+RUNE_CAMERA frame=300 map=Goblin2.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16432 view_yaw=-16432 x=7708.217285 y=9313.768555 z=-2527.692383 health=50 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint15 path_alpha=0.131178 path_active=1
+RUNE_CAMERA frame=360 map=Goblin2.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16432 view_yaw=-16432 x=7708.217285 y=9313.768555 z=-2359.162598 health=50 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint15 path_alpha=0.584041 path_active=1
+RUNE_CAMERA frame=420 map=Goblin2.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16432 view_yaw=-16432 x=7708.217285 y=9313.768555 z=-2182.925293 health=50 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint15 path_alpha=0.989288 path_active=1
+RUNE_CAMERA frame=480 map=Goblin2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16432 view_yaw=-16432 x=7708.217285 y=9313.768555 z=-2041.986328 health=50 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=540 map=Goblin2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16432 view_yaw=-16432 x=7708.217285 y=9313.768555 z=-2026.716309 health=50 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=600 map=Goblin2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16432 view_yaw=-16432 x=7708.217285 y=9313.768555 z=-2033.471191 health=50 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=660 map=Goblin2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16432 view_yaw=-16432 x=7708.217285 y=9313.768555 z=-2037.000000 health=50 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=720 map=Goblin2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16432 view_yaw=-16432 x=7708.217285 y=9313.768555 z=-2037.000000 health=50 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=780 map=Goblin2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16432 view_yaw=-16432 x=7708.217285 y=9313.768555 z=-2037.000000 health=50 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=840 map=Goblin2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16432 view_yaw=-16432 x=7708.217285 y=9313.768555 z=-2037.000000 health=50 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=900 map=Goblin2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16432 view_yaw=-16432 x=7708.217285 y=9313.768555 z=-2037.000000 health=50 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=960 map=Goblin2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16432 view_yaw=-16432 x=7708.217285 y=9313.768555 z=-2037.000000 health=50 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1020 map=Goblin2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16432 view_yaw=-16432 x=7708.217285 y=9313.768555 z=-2037.000000 health=50 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1080 map=Goblin2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16432 view_yaw=-16432 x=7708.217285 y=9313.768555 z=-2037.000000 health=50 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1140 map=Goblin2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16432 view_yaw=-16432 x=7708.217285 y=9313.768555 z=-2037.000000 health=50 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1200 map=Goblin2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16432 view_yaw=-16432 x=7708.217285 y=9313.768555 z=-2037.000000 health=50 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1260 map=Goblin2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16432 view_yaw=-16432 x=7708.217285 y=9313.768555 z=-2037.000000 health=50 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1320 map=Goblin2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16432 view_yaw=-16432 x=7708.217285 y=9313.768555 z=-2037.000000 health=50 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1380 map=Goblin2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16432 view_yaw=-16432 x=7708.217285 y=9313.768555 z=-2037.000000 health=50 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1440 map=Goblin2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16432 view_yaw=-16432 x=7708.217285 y=9313.768555 z=-2037.000000 health=50 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1500 map=Goblin2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16432 view_yaw=-16432 x=7708.217285 y=9313.768555 z=-2037.000000 health=50 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1560 map=Goblin2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16432 view_yaw=-16432 x=7708.217285 y=9313.768555 z=-2037.000000 health=50 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1620 map=Goblin2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16432 view_yaw=-16432 x=7708.217285 y=9313.768555 z=-2037.000000 health=50 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1680 map=Goblin2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16432 view_yaw=-16432 x=7708.217285 y=9313.768555 z=-2037.000000 health=50 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1740 map=Goblin2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16432 view_yaw=-16432 x=7708.217285 y=9313.768555 z=-2037.000000 health=50 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1800 map=Goblin2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16432 view_yaw=-16432 x=7708.217285 y=9313.768555 z=-2037.000000 health=50 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_VULKAN_PROFILE uploads_ms=0.243584 acquire_ms=0.030431 encode_ms=0.015232 submit_ms=0.136853 present_ms=0.530640 fence_ms=0.828631 gpu_interval_ms=5.568842 gpu_wait_ms=0.000409 gpu_scene_ms=5.145226 gpu_present_ms=0.423207 gpu_samples=1800
+RUNE_RENDER_PROFILE scene_ms=2.617695 unlock_ms=1.828222
+RUNE_CAMERA frame=1860 map=Goblin2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16432 view_yaw=-16432 x=7708.217285 y=9313.768555 z=-2037.000000 health=50 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PROFILE frames=1800 fps=135.016219 mean_ms=7.406518 p50_ms=7.039323 p95_ms=8.893177 pacing_ms=0.000037 tick_ms=2.959125 render_ms=4.447356
+RUNE_PARTICLE_PROFILE tick_ms=0.424945 bounds_ms=0.070050 draw_ms=0.020083
+RUNE_CAMERA frame=1920 map=Goblin2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16432 view_yaw=-16432 x=7708.217285 y=9313.768555 z=-2037.000000 health=50 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1980 map=Goblin2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16432 view_yaw=-16432 x=7708.217285 y=9313.768555 z=-2037.000000 health=50 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=2040 map=Goblin2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16432 view_yaw=-16432 x=7708.217285 y=9313.768555 z=-2037.000000 health=50 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=2100 map=Goblin2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16432 view_yaw=-16432 x=7708.217285 y=9313.768555 z=-2037.000000 health=50 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=2160 map=Goblin2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16432 view_yaw=-16432 x=7708.217285 y=9313.768555 z=-2037.000000 health=50 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=2220 map=Goblin2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16432 view_yaw=-16432 x=7708.217285 y=9313.768555 z=-2037.000000 health=50 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=2280 map=Goblin2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16432 view_yaw=-16432 x=7708.217285 y=9313.768555 z=-2037.000000 health=50 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=2340 map=Goblin2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16432 view_yaw=-16432 x=7708.217285 y=9313.768555 z=-2037.000000 health=50 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=2400 map=Goblin2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16432 view_yaw=-16432 x=7708.217285 y=9313.768555 z=-2037.000000 health=50 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=2460 map=Goblin2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16432 view_yaw=-16432 x=7708.217285 y=9313.768555 z=-2037.000000 health=50 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0

@@ -342,6 +342,7 @@ public class MainActivity extends SDLActivity {
         if(getIntent().getBooleanExtra("weaponTouch",false)) args.add("--probe-weapon-touch");
         if(getIntent().hasExtra("limbJoint")) args.add("--probe-limb-joint="+getIntent().getIntExtra("limbJoint",-1));
         if(enemy!=null) args.add("--probe-enemy="+enemy);
+        if(getIntent().hasExtra("probeStart")) args.add("--probe-start="+getIntent().getStringExtra("probeStart"));
         if(getIntent().getBooleanExtra("checkReach",false)) args.add("--probe-check-reach");
         String shield=getIntent().getStringExtra("shield");
         if(shield!=null) args.add("--probe-shield="+shield);

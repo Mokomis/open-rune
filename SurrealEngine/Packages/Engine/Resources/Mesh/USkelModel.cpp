@@ -139,7 +139,7 @@ void USkelModel::ApplyJointForce(UActor* actor, int joint, const vec3& force) co
 	auto* flags=static_cast<uint8_t*>(actor->GetProperty("JointFlags"));
 	if(!(flags[joint]&0x86)) return;
 	InitializeDynamics(actor);
-	mat3 world(GetRuneActorToWorld(actor)*meshToObject*ActorJointMatrices(actor)[joint]);
+	mat3 world(GetRuneMeshToWorld(actor)*ActorJointMatrices(actor)[joint]);
 	if(std::abs(mat3::determinant(world))<1e-12) return;
 	// execApplyJointForce adds the world-to-joint vector to velocity, not to
 	// acceleration. The next skeleton tick integrates the impulse.
@@ -161,7 +161,7 @@ void USkelModel::TickDynamics(UActor* actor, float elapsed) const
 	// Refresh animation targets and the current joint coordinate frames before
 	// integrating; this also makes impulses independent of render visibility.
 	auto bones=ActorJointMatrices(actor);
-	mat4 world=GetRuneActorToWorld(actor)*meshToObject;
+	mat4 world=GetRuneMeshToWorld(actor);
 	for(size_t j=0;j<actor->RuneDynamics.size() && j<50;j++)
 	{
 		auto& state=actor->RuneDynamics[j]; if(!(state.Flags&0x86)) continue;
@@ -221,9 +221,26 @@ mat4 GetRuneActorToWorld(UActor* actor,int depth)
 		auto* model=parent?UObject::TryCast<USkelModel>(GetRuneDisplayMesh(parent)):nullptr;
 		int joint=actor->GetByte("AttachParentJoint");
 		if(model && joint<(int)model->Joints.size())
-			return GetRuneActorToWorld(parent,depth+1)*model->meshToObject*model->ActorJointMatrices(parent)[joint]*mat4::scale(actor->DrawScale());
+			return GetRuneMeshToWorld(parent,depth+1)*model->ActorJointMatrices(parent)[joint]*mat4::scale(actor->DrawScale());
 	}
 	return mat4::translate(actor->Location()+actor->PrePivot())*Coords::Rotation(actor->Rotation()).ToMatrix()*mat4::scale(actor->DrawScale());
+}
+
+mat4 GetRuneMeshToWorld(UActor* actor,int depth)
+{
+	auto* mesh=GetRuneDisplayMesh(actor);
+	mat4 actorToWorld=GetRuneActorToWorld(actor,depth);
+	if (!mesh) return actorToWorld;
+	if (auto* model=UObject::TryCast<USkelModel>(mesh); model && !actor->bCarriedItem())
+	{
+		// Original SetAnimFrame adds PositionOffset to Location + PrePivot
+		// before either rotation or DrawScale. UEViewer's negated mesh origin
+		// is a conversion convention, not the original actor placement.
+		return mat4::translate(model->PositionOffset)*actorToWorld*Coords::Rotation(model->RotationOffset).ToMatrix();
+	}
+	// Carried items use their parent's joint frame; retain their distinct
+	// local mesh conversion rather than adding a world-space actor offset.
+	return actorToWorld*mesh->meshToObject;
 }
 
 void UpdateRuneAttachments(UActor* actor)
@@ -236,7 +253,7 @@ void UpdateRuneAttachments(UActor* actor)
 	for(size_t j=0;j<model->Joints.size() && j<50;j++) if(children[j]){hasChildren=true;break;}
 	if(!hasChildren) return;
 	auto bones=model->ActorJointMatrices(actor);
-	mat4 world=GetRuneActorToWorld(actor)*model->meshToObject;
+	mat4 world=GetRuneMeshToWorld(actor);
 	for(size_t j=0;j<model->Joints.size() && j<50;j++)
 	{
 		auto* child=UObject::TryCast<UActor>(children[j]);

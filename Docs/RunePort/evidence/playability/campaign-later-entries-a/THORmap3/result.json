@@ -1,0 +1,22 @@
+{
+  "map": "THORmap3",
+  "passed_entry": true,
+  "observed_seconds": 22.94,
+  "states": [
+    [
+      "THORmap3.run",
+      "PlayerWalking"
+    ]
+  ],
+  "player_died": false,
+  "presented_fps": 119.64719428688264,
+  "natural_target": null,
+  "reached_target": null,
+  "error": "",
+  "observed_existing_run": false,
+  "msaa_override": 2,
+  "discard_hit_override": null,
+  "inpass_resolve_override": null,
+  "omit_hit_override": null,
+  "coverage": "stationary entry and original scripts; not traversal or complete level validation"
+}

@@ -28,12 +28,11 @@ bool VisibleMesh::DrawMesh(VisibleFrame* frame, UActor* actor, bool wireframe, b
 
 	// DrawDebugInfo(frame, actor);
 
-	mat4 objectToWorld = GetRuneActorToWorld(actor);
-	mat4 meshToWorld = objectToWorld * mesh->meshToObject;
+	mat4 meshToWorld = GetRuneMeshToWorld(actor);
 
 	// Note: using transpose seems to be wrong here
 	mat3 meshNormalToWorld = mat3(Coords::Rotation(actor->Rotation()).ToMatrix() * Coords::Rotation(mesh->RotOrigin).ToMatrix());
-	if (engine->LaunchInfo.IsRune() && actor->bCarriedItem()) meshNormalToWorld=mat3(objectToWorld*mesh->meshToObject);
+	if (engine->LaunchInfo.IsRune() && actor->bCarriedItem()) meshNormalToWorld=mat3(meshToWorld);
 
 	bool needsTranslucentPass = DrawMeshAtLocation(frame, actor, actor, mesh, meshToWorld, meshNormalToWorld, translucentPass);
 

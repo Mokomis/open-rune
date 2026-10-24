@@ -1,0 +1,49 @@
+RUNE_UNICODE_CONFIG_OK
+RUNE_JOINT_COLLISION_GEOMETRY_OK
+RUNE_BALLISTIC_ARC_OK
+RUNE_PROPERTY_CACHE_OK
+RUNE_VM_STRUCT_OK
+RUNE_GROUPED_TEXTURE_OK
+RUNE_ENEMY_MODEL class=DwarfMech model=MechaDwarf root=0 scale=1 origin=0,0,-50
+RUNE_ENEMY_MODEL_POSE sequence=Idle rendered_z=1.353,93.7021 stored_z=-49.1667,30.3367
+RUNE_ENEMY_MODEL_JOINT name=torso xyz=-49.8945,0.00390566,44.3867
+RUNE_ENEMY_MODEL_JOINT name=rwrist xyz=-31.2139,44.0178,58.4279
+RUNE_ENEMY_MODEL_JOINT name=lwrist xyz=-29.4825,-41.5801,64.51
+RUNE_ENEMY_MODEL_POSE sequence=spin_cycle rendered_z=2.82365,102.687 stored_z=-96.8524,110.65
+RUNE_ENEMY_MODEL_JOINT name=torso xyz=-51.7734,0.00390563,57.9648
+RUNE_ENEMY_MODEL_JOINT name=rwrist xyz=-1.18401,67.8137,75.0352
+RUNE_ENEMY_MODEL_JOINT name=lwrist xyz=-112.558,-67.802,75.0352
+RUNE_ENEMY_MODEL class=SnowBeast model=SnowBeast root=0 scale=1 origin=0,0,-4
+RUNE_ENEMY_MODEL class=StoneGuard model=Ragnar root=0 scale=1 origin=0,0,-4
+RUNE_ENEMY_MODEL_POSE sequence=Idle rendered_z=-42.2501,40.0088 stored_z=-16.9195,32.9401
+RUNE_ENEMY_MODEL_JOINT name=torso xyz=-14.9648,1.59766,3.53906
+RUNE_ENEMY_MODEL_JOINT name=lwrist xyz=8.66801,-2.324,19.7198
+RUNE_ENEMY_MODEL_JOINT name=rwrist xyz=-0.474545,14.7018,23.5726
+RUNE_ANIMATION_PROXY_OK
+RUNE_LAYERED_POSE_OK
+RUNE_STATS backend=offline-session persistence=none steam_sync=0
+RUNE_OFFLINE_SESSION_STATS_OK
+RUNE_JOINT_ROTATION_OK
+RUNE_ATTACHMENT_TRANSFORM_OK
+RUNE_LOOK_AND_POSE_OK
+RUNE_NATIVE_BINDINGS_OK
+RUNE_DYNAMIC_SPRING_OK class=Drum1 joint=2 max_displacement=0.787323 final_displacement=0 bound=5 steps=1200 hz=120
+RUNE_DYNAMIC_FORCE_GUARDS_OK invalid=2 unflagged=1 nonfinite=1
+RUNE_DYNAMIC_ACCELERATOR_OK class=Tree1 joint=3 direction_change=4.38159 mesh_change=1.65373 length_preserved=1 finite=1 steps=600 hz=120
+RUNE_DYNAMIC_RESET_OK velocity_cleared=1 pose_restored=1
+RUNE_CAMPAIGN_WAIT_OK vm_suspend=1 actor_target=1 script_trigger=1 sleep_release=1 guards=4 timeout=1 save_index=384 legacy_read=257
+RUNE_CAMPAIGN_WATER_OK wet_z=-0.625 dry_z=0 same_zone_z=-10.625 horizontal_x=-0.625 crossing=3 no_crossing=2 zero_length=1
+RUNE_CORE_VSIZE2D_OK native=662 xy=5 sign=1 ignores_z=1 vertical_zero=1 fractional=0.5 rope_threshold=1
+Model.FindRegion encountered an empty model: RunePathModel
+RUNE_CAMERA_CURVES_OK catmull_midpoint=1 through_endpoint=1 bspline_midpoint=1 wrapped_rotation=1 integer_rotation=101
+RUNE_CAMERA_OWNER_OK old_alpha=1 rate=1 time_dilation=0.8 default_fov_factor=0.9 flash_scale=0.375 flash_fog=1
+RUNE_CAMERA_EVENTS_OK reached_node_pause=1 timer_resume=1 instant=1 skip=1 reverse=1 equality_threshold=1
+RUNE_CAMERA_END_OK original_callback=1 camera_destroyed=1 temporary_points_destroyed=3 links_restored=1 slots_cleared=1
+RUNE_FALLING_NO_HIT_OK immovable=1 null_hit=1
+RUNE_POLYOBJ_NATIVE_OK transformed_radius=23.8537 majority=1 invisible=1 tie_first=1 animated=1 null=1 empty=1
+RUNE_AUDIO_STOP_ALL_OK active_stopped=2 queued_cleared=1 music_preserved=1 viewport_preserved=1 repeat=1 no_device=1
+RUNE_NEAREST_NAV_OK empty=1 distance3d=1 eligibility_ignored=1 tie_first=1 cutoff=1 original_flee=1 excluded_previous=1
+RUNE_CANVAS_TRANSFORM_OK center=1 axes=1 truncation=1 offscreen=1 near=1 no_frame=1 scaled_ui=1 camera=1
+RUNE_POLYOBJ_WORLD_SURFACE_OK local_index_out_of_range=1 solid_ray=1 nonsolid_ray=1 lighting_anyhit=1
+RUNE_MODEL_OK meshes=25 joints=38 sequences=612 frames=15594 vertices=659 triangles=1319
+RUNE_LEVEL_OK map=DM-Hildir.run actors=783

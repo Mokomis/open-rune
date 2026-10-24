@@ -77,9 +77,9 @@ Recommended assertions: first point selected, point sequence advances, no duplic
 
 ## Coverage checklist
 
-- [ ] RagnarVillage → RagnarVillage2 through original initiation/narration cinematic.
+- [x] RagnarVillage → RagnarVillage2 through original initiation/narration cinematic (bounded device check; see CAMPAIGN-EXPANSION.md).
 - [ ] RagnarVillage2 alarm sequence → SailingShip.
-- [ ] SailingShip camera/boat sequence → SinkingShip.
+- [x] SailingShip camera/boat sequence → SinkingShip (natural transition and PlayerSwimming; see PLAYABILITY.md).
 - [ ] SinkingShip flooding/exiting sequence → SinkingShip2.
 - [ ] SinkingShip2 playable swimming and actual exit reachability.
 - [ ] DeepUnder1Odin scripted encounter, water/land/climb traversal and actual exit.

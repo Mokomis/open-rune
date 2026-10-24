@@ -5,6 +5,8 @@
 class UActor;
 UMesh* GetRuneDisplayMesh(UActor* actor);
 mat4 GetRuneActorToWorld(UActor* actor, int depth = 0);
+// Render vertices, joint queries and weapon sweeps must share this transform.
+mat4 GetRuneMeshToWorld(UActor* actor, int depth = 0);
 void UpdateRuneAttachments(UActor* actor);
 void TickRuneDynamics(UActor* actor, float elapsed);
 

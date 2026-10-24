@@ -98,7 +98,7 @@ inline void RunRuneDynamicProbe(Engine& game)
     vec3 initialDirection=tree->RuneDynamics[accelerator].Position;
     vec3 perpendicular=cross(initialDirection,vec3(1,0,0));
     if(length(perpendicular)<0.001f) perpendicular=cross(initialDirection,vec3(0,1,0));
-    mat3 world(GetRuneActorToWorld(tree)*treeModel->meshToObject*treeModel->ActorJointMatrices(tree)[accelerator]);
+    mat3 world(GetRuneMeshToWorld(tree)*treeModel->ActorJointMatrices(tree)[accelerator]);
     force(tree,accelerator,world*(normalize(perpendicular)*100.0f));
     auto meshBefore=treeModel->SkinFrame(tree->GetByte("SkelMesh"),0,0,tree);
     float directionChange=0,meshChange=0;

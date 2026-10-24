@@ -1,0 +1,64 @@
+[
+  {
+    "enemy": "DwarfMech",
+    "seed": 1,
+    "start": "PlayerStart2",
+    "forward_frames": 180,
+    "completed": true,
+    "runtime_errors": [],
+    "states": [
+      "Fighting",
+      "FightingHigh",
+      "GoingHome",
+      "Pain",
+      "Waiting"
+    ],
+    "enemy_initial_health": 150,
+    "enemy_min_health": 120,
+    "player_min_health": -5,
+    "presented_fps": 119.97122388193226,
+    "native_4x": true,
+    "coverage": "spawned arena encounter with ordinary attack input; not campaign or every attack",
+    "damage_both_directions": true
+  },
+  {
+    "enemy": "SnowBeast",
+    "seed": 1,
+    "start": "PlayerStart2",
+    "forward_frames": 180,
+    "completed": true,
+    "runtime_errors": [],
+    "states": [
+      "Fighting",
+      "GoingHome",
+      "Waiting"
+    ],
+    "enemy_initial_health": 300,
+    "enemy_min_health": 60,
+    "player_min_health": -5,
+    "presented_fps": 119.96653180752487,
+    "native_4x": true,
+    "coverage": "spawned arena encounter with ordinary attack input; not campaign or every attack",
+    "damage_both_directions": true
+  },
+  {
+    "enemy": "GoblinWarrior",
+    "seed": 1,
+    "start": "PlayerStart2",
+    "forward_frames": 180,
+    "completed": true,
+    "runtime_errors": [],
+    "states": [
+      "Dying",
+      "Fighting",
+      "Waiting"
+    ],
+    "enemy_initial_health": 70,
+    "enemy_min_health": -20,
+    "player_min_health": 60,
+    "presented_fps": 119.96899338938547,
+    "native_4x": true,
+    "coverage": "spawned arena encounter with ordinary attack input; not campaign or every attack",
+    "damage_both_directions": true
+  }
+]

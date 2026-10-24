@@ -10,7 +10,9 @@ Native ARM64 Android adaptation of SurrealEngine for Rune Classic 1.11. This is 
 - [Recovery tools and recovered UnrealScript](Tools/RuneRecovery/README.md)
 - [Upstream project README](Docs/Upstream-README.md)
 
-The installed prototype runs natively on OPPO Pad Mini OPD2515 with Vulkan at 2520×1680. Goblin combat, shields, camera fading, direct-script limb severing, thrown/dropped weapon recovery, campaign entry, isolated save/load and two original level exits have passed bounded checks. The earlier combat/village/underwater milestone measured 118.98–119.68 displayed FPS; new campaign effects still need optimization (Hel3a ranged from 54.38 to 92.25 FPS in recent sequential samples; SailingShip measured 105.83 FPS at native resolution). See [campaign expansion](Docs/RunePort/CAMPAIGN-EXPANSION.md). Save/load and level transitions still pause briefly. Full campaign compatibility is not established. See [current coverage and FPS](Docs/RunePort/CAMPAIGN.md) and [dynamic-joint implementation](Docs/RunePort/DYNAMIC-JOINTS.md).
+The installed prototype runs natively on OPPO Pad Mini OPD2515 with Vulkan at 2520×1680. Goblin, snow-beast and dwarf mech combat, shields, touch weapon/food pickup, rope release, isolated save/load and selected original level transitions pass bounded checks. The opening village and ship cinematics each have verified natural transitions. Full campaign compatibility is not established; save/load and map transitions still pause briefly. See [latest playability](Docs/RunePort/PLAYABILITY.md), [campaign expansion](Docs/RunePort/CAMPAIGN-EXPANSION.md) and the [remaining route checklist](Docs/RunePort/CAMPAIGN-ROUTE.md).
+
+Native4x short samples reach about120 displayed FPS in the tested encounters. Earlier sustained renderer runs varied with available GPU clocks, so this is not a sustained120FPS claim. [Renderer fixes and limitations](Docs/RunePort/RENDERER-FIXES.md) records the current defaults and evidence.
 
 ## Source and assets
 

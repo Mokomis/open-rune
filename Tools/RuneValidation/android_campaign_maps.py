@@ -12,12 +12,14 @@ p.add_argument('--output',type=Path,required=True)
 p.add_argument('--seconds',type=float,default=20)
 p.add_argument('--samples',type=int,default=30)
 p.add_argument('--until-map')
+p.add_argument('--observe-running',action='store_true',help='Continue observing an already isolated run without restarting it; requires one source map')
 p.add_argument('--oppo-clocks',action='store_true')
 p.add_argument('--omit-hit',type=int,choices=[0,1])
 p.add_argument('--resolve',type=int,choices=[0,1])
 p.add_argument('--discard-hit',type=int,choices=[0,1])
 p.add_argument('--msaa',type=int,choices=[0,1,2],help='Diagnostic override: 0=off, 1=2x, 2=4x; resolution stays native')
 a=p.parse_args();a.output.mkdir(parents=True,exist_ok=True)
+assert not a.observe_running or (len(a.maps)==1 and a.until_map), 'Observation requires one source and one target map'
 lock=open(a.output.parent/'android-case.lock','w');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
 package='org.runeclassic.port'
 def adb(*args):return subprocess.run(['adb','-s',a.device,*args],check=True,capture_output=True,timeout=25).stdout
@@ -26,15 +28,16 @@ for name in a.maps:
     name=Path(name).stem
     folder=a.output/name;folder.mkdir(exist_ok=True)
     (folder/'battery-start.txt').write_bytes(adb('shell','dumpsys','battery'))
-    adb('shell','am','force-stop',package)
-    adb('shell','run-as',package,'rm','-f','files/native-run.log')
-    adb('shell','am','start','-n',package+'/.MainActivity','--es','map',name+'.run',
-        '--es','saveTest','campaign-map-'+name,'--ez','upscale','false','--ez','enhanced','false',
-        '--ei','seed','1','--ez','cameraProbe','true','--ei','profile','1800',
-        *(['--ei','msaa',str(a.msaa)] if a.msaa is not None else []),
-        *(['--ei','discardHit',str(a.discard_hit)] if a.discard_hit is not None else []),
-        *(['--ei','inpassResolve',str(a.resolve)] if a.resolve is not None else []),
-        *(['--ei','omitHit',str(a.omit_hit)] if a.omit_hit is not None else []))
+    if not a.observe_running:
+        adb('shell','am','force-stop',package)
+        adb('shell','run-as',package,'rm','-f','files/native-run.log')
+        adb('shell','am','start','-n',package+'/.MainActivity','--es','map',name+'.run',
+            '--es','saveTest','campaign-map-'+name,'--ez','upscale','false','--ez','enhanced','false',
+            '--ei','seed','1','--ez','cameraProbe','true','--ei','profile','1800',
+            *(['--ei','msaa',str(a.msaa)] if a.msaa is not None else []),
+            *(['--ei','discardHit',str(a.discard_hit)] if a.discard_hit is not None else []),
+            *(['--ei','inpassResolve',str(a.resolve)] if a.resolve is not None else []),
+            *(['--ei','omitHit',str(a.omit_hit)] if a.omit_hit is not None else []))
     start=time.monotonic();log='';measured=False;reached=False;error='';laststate=''
     try:
         while time.monotonic()-start<a.seconds+40:
@@ -44,6 +47,8 @@ for name in a.maps:
                 if time.monotonic()-start<30:continue
                 error='native log unavailable after startup';break
             log=read.stdout.decode()
+            if a.observe_running and not re.search(r'RUNE_CAMERA .*map='+re.escape(name)+r'\.run\b',log,re.I):
+                error='running log does not match source map';break
             if re.search(r'LAUNCH_FAILED|Script error:|Unknown native',log):error='runtime error';break
             if re.search(r'RUNE_NEW_FIGHT|RUNE_SESSION_ACTION|RUNE_UPSCALE mode=sgsr|RUNE_VISUAL mode=enhanced',log):
                 error='comparison interrupted by session or graphics change';break
@@ -70,10 +75,13 @@ for name in a.maps:
         (folder/'engine.log').write_text(log)
         (folder/'battery-end.txt').write_bytes(adb('shell','dumpsys','battery'))
     result={'map':name,'passed_entry':bool(measured and not error),'observed_seconds':round(time.monotonic()-start,2),
+        'compatibility_warnings':sorted(set(re.findall(r'^.*(?:Unimplemented:|RUNE_PARTICLE_UNSUPPORTED|Unknown command:).*$',log,re.M))),
+        'native_4x_verified':'size=2520x1680 scale=1.000000 samples=4' in log,
         'states':sorted(set(re.findall(r'RUNE_CAMERA.*?map=(\S+) state=(\S+)',log))),
         'player_died': bool(re.search(r'RUNE_CAMERA.*?state=Dying',log)),
         'presented_fps': json.loads((folder/'native-fps.json').read_text())['presented_fps'] if measured else None,
         'natural_target':a.until_map,'reached_target':reached if a.until_map else None,'error':error,
+        'observed_existing_run':a.observe_running,
         'msaa_override':a.msaa,'discard_hit_override':a.discard_hit,'inpass_resolve_override':a.resolve,'omit_hit_override':a.omit_hit,
         'coverage':'stationary entry and original scripts; not traversal or complete level validation'}
     (folder/'result.json').write_text(json.dumps(result,indent=2)+'\n');results.append(result)

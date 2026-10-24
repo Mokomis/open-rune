@@ -1,0 +1,9 @@
+{
+  "loaded_sailing_ship": 1,
+  "loaded_sinking_ship": 1,
+  "first_sinking_frame": "28440",
+  "restored_swimming": true,
+  "errors": [],
+  "input": "5 seconds forward and 4 seconds Jump via real Android touch buttons; screenshots differ, no quantitative movement assertion in this build",
+  "coverage": "Full SailingShip cinematic exit observed naturally; SinkingShip2 exit not traversed. Initial 280 second observation ended too early; second observation continued same process."
+}

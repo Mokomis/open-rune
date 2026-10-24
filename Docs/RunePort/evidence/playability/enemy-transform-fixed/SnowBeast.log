@@ -1,0 +1,538 @@
+Game: Rune Classic (Version: 1.11)
+Loaded Engine settings
+Loaded key bindings
+SHA1Sums of some system files:
+Core.u: 855ddda943e614473ad4d07707745eededf61e16
+Engine.u: 068b818ffbbfa7d698715c1fb727ea521285b3f5
+ANDROID_PACING extension=VK_GOOGLE_display_timing
+RUNE_VULKAN_INPASS_RESOLVE enabled=0
+RUNE_VULKAN_OMIT_HIT enabled=1
+RUNE_VULKAN_DISCARD_HIT enabled=0
+RUNE_VULKAN_OVERLAP enabled=1
+Vulkan device: Adreno (TM) 829
+Vulkan device type: integrated gpu
+Vulkan version: 1.4.295 (api) 512.842.44 (driver)
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+Audio device initialized
+Loaded level Entry.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Entry.Mutator0
+Loaded level DM-Hildir.run with game class RuneMultiPlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is DM-Hildir.Mutator1
+Login: Ragnar
+Logged in pawn Ragnar
+RUNE_UPSCALE mode=native scale=1.000000
+RUNE_VISUAL mode=original
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000 samples=4
+Unknown command: LANGUAGE
+Unknown command: LANGUAGE
+Unknown command: ISADDON
+ANDROID_SWAPCHAIN requested=2520x1680 current=2520x1680 buffer=1680x2520 transform=2
+ANDROID_PACING active=1 initialized=1 target_fps=120 refresh_ns=8333333 library=androidx-2.1.3
+ANDROID_PRESENT images=5 mode=1
+RUNE_ENCOUNTER_START name=PlayerStart2
+RUNE_INPUT key=W binding=MoveForward
+RUNE_INPUT_BEGIN binding=MoveForward state=PlayerWalking activeAxes=1
+RUNE_ENEMY_SPAWN class=SnowBeast health=300
+RUNE_ENEMY_GEOMETRY radius=40.000000 height=47.000000 prepivot_z=0.000000 frame_notifies=1
+RUNE_ENCOUNTER frame=60 enemy_health=300 enemy_state=Fighting enemy_anim=LeepR enemy_weapon=SnowbeastPaw enemy_destroyed=0 player_health=70 player_state=Pain player_proxy=Idle player_shield=None shield_health=0 weapon_state=Active player_xyz=-415.226501,1060.986328,-213.000000 enemy_xyz=-460.079651,1099.316406,-208.000015 distance=59.211483
+RUNE_FIRE_BEGIN weapon=handaxe state=Pain
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Attacking animation=S1_painBack rate=2.250000 frame=-0.117286
+RUNE_PARTICLE_UNSUPPORTED class=WeaponSwipeBlue feature=generic-particle-update
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_FIRE_PROXY state=Pain animation=S1_painBack rate=2.250000 frame=0.161424
+RUNE_ENCOUNTER frame=120 enemy_health=300 enemy_state=Fighting enemy_anim=LeepR enemy_weapon=SnowbeastPaw enemy_destroyed=0 player_health=70 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Active player_xyz=-415.226959,1060.986694,-213.000000 enemy_xyz=-459.615021,1098.919922,-208.000000 distance=58.602303
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Attacking animation=S1_Walk rate=1.500000 frame=0.138271
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_SWEEP_HIT actor=SnowBeast0 low=256 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=256 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=256 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=524288 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=524288 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=524288 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=524288 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=524288 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=524288 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=524288 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=524288 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=256 high=0 caller=handaxe0
+RUNE_ENCOUNTER frame=180 enemy_health=270 enemy_state=Fighting enemy_anim=LeepR enemy_weapon=SnowbeastPaw enemy_destroyed=0 player_health=70 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 weapon_state=Active player_xyz=-415.226959,1060.986694,-213.000000 enemy_xyz=-459.615021,1098.919922,-208.000565 distance=58.602253
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.543150
+RUNE_INPUT_END state=PlayerWalking paused=0
+RUNE_INPUT_MOVEMENT start=-302.682251,964.802490,-173.899963 end=-415.226959,1060.986694,-213.000000 distance=153.122589
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=240 enemy_health=270 enemy_state=Fighting enemy_anim=bite enemy_weapon=SnowbeastPaw enemy_destroyed=0 player_health=70 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Active player_xyz=-415.226959,1060.986694,-213.000000 enemy_xyz=-459.615021,1098.919922,-208.000565 distance=58.602253
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.105765
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=524288 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=524288 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=524288 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=524288 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=524288 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=524288 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=524288 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=524288 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=256 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=256 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=256 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=256 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=256 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=256 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=256 high=0 caller=handaxe0
+RUNE_ENCOUNTER frame=300 enemy_health=240 enemy_state=Fighting enemy_anim=bite enemy_weapon=SnowbeastPaw enemy_destroyed=0 player_health=70 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 weapon_state=Active player_xyz=-415.226959,1060.986694,-213.000000 enemy_xyz=-459.614990,1098.919922,-208.001083 distance=58.602188
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.497610
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=360 enemy_health=240 enemy_state=Fighting enemy_anim=swipeL enemy_weapon=SnowbeastPaw enemy_destroyed=0 player_health=70 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Active player_xyz=-415.226959,1060.986694,-213.000000 enemy_xyz=-459.614990,1098.919922,-208.001083 distance=58.602188
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.248768
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=4 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=4 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=4 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=4 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=4 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=16777216 high=0 caller=SnowbeastPaw1
+RUNE_ENCOUNTER frame=420 enemy_health=210 enemy_state=Fighting enemy_anim=swipeL enemy_weapon=SnowbeastPaw enemy_destroyed=0 player_health=55 player_state=PlayerWalking player_proxy=Pain player_shield=None shield_health=0 weapon_state=Active player_xyz=-414.635590,1060.864624,-213.131958 enemy_xyz=-459.614990,1098.919922,-208.001083 distance=59.141171
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Pain animation=Onehand_painLeft rate=2.272727 frame=0.341659
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=480 enemy_health=210 enemy_state=Fighting enemy_anim=bite enemy_weapon=SnowbeastPaw enemy_destroyed=0 player_health=55 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Active player_xyz=-414.625336,1060.859253,-213.131958 enemy_xyz=-459.614990,1098.919922,-208.001083 distance=59.152428
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.194538
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=524288 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=524288 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=524288 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=524288 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=524288 high=0 caller=handaxe0
+RUNE_ENCOUNTER frame=540 enemy_health=180 enemy_state=Fighting enemy_anim=swipeL enemy_weapon=SnowbeastPaw enemy_destroyed=0 player_health=55 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 weapon_state=Active player_xyz=-414.625336,1060.859253,-213.131958 enemy_xyz=-459.614990,1098.919922,-208.001083 distance=59.152428
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.497675
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=600 enemy_health=180 enemy_state=Fighting enemy_anim=swipeL enemy_weapon=SnowbeastPaw enemy_destroyed=0 player_health=55 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Swinging player_xyz=-414.625336,1060.859253,-213.131958 enemy_xyz=-459.614990,1098.919922,-208.001083 distance=59.152428
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.261974
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0 caller=SnowbeastPaw1
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=4 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=4 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=4 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=4 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=4 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=16777216 high=0 caller=SnowbeastPaw1
+RUNE_ENCOUNTER frame=660 enemy_health=180 enemy_state=Fighting enemy_anim=swipeL enemy_weapon=SnowbeastPaw enemy_destroyed=0 player_health=40 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Active player_xyz=-414.114044,1060.750854,-213.131958 enemy_xyz=-459.614990,1098.919922,-208.001083 distance=59.611576
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=-0.009049
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=256 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=256 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=256 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=256 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=256 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=256 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=256 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=SnowbeastPaw1
+RUNE_ENCOUNTER frame=720 enemy_health=150 enemy_state=Fighting enemy_anim=swipeL enemy_weapon=SnowbeastPaw enemy_destroyed=0 player_health=25 player_state=Pain player_proxy=Attacking player_shield=None shield_health=0 weapon_state=Swinging player_xyz=-414.113403,1060.749634,-213.131958 enemy_xyz=-459.614990,1098.919922,-208.001083 distance=59.612846
+RUNE_FIRE_BEGIN weapon=handaxe state=Pain
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Attacking animation=Onehand_painLeft rate=2.272727 frame=-0.090909
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=4 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=4 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=4 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=4 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=4 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=16777216 high=0 caller=SnowbeastPaw1
+RUNE_ENCOUNTER frame=780 enemy_health=150 enemy_state=Fighting enemy_anim=bite enemy_weapon=SnowbeastPaw enemy_destroyed=0 player_health=25 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Active player_xyz=-413.584320,1060.639526,-213.160889 enemy_xyz=-459.614990,1098.919922,-208.001083 distance=60.090221
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=-0.002176
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=8 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=524288 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=524288 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=524288 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=524288 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=256 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=256 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=256 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=256 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=256 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=256 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=256 high=0 caller=handaxe0
+RUNE_ENCOUNTER frame=840 enemy_health=120 enemy_state=Fighting enemy_anim=bite enemy_weapon=SnowbeastPaw enemy_destroyed=0 player_health=25 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 weapon_state=Active player_xyz=-413.583984,1060.638794,-213.160889 enemy_xyz=-459.614990,1098.919922,-208.001083 distance=60.090946
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.520543
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=900 enemy_health=120 enemy_state=Fighting enemy_anim=swipeL enemy_weapon=SnowbeastPaw enemy_destroyed=0 player_health=25 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Active player_xyz=-413.583984,1060.638794,-213.160889 enemy_xyz=-459.614990,1098.919922,-208.001083 distance=60.090946
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.269422
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=256 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=256 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=256 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=256 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=256 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=256 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=256 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=256 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=256 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=256 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=256 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=2147483648 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=2147483648 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=4 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=4 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=4 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=4 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=4 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=16777216 high=0 caller=SnowbeastPaw1
+RUNE_ENCOUNTER frame=960 enemy_health=90 enemy_state=Fighting enemy_anim=swipeL enemy_weapon=SnowbeastPaw enemy_destroyed=0 player_health=10 player_state=PlayerWalking player_proxy=Pain player_shield=None shield_health=0 weapon_state=Active player_xyz=-413.076660,1060.536865,-213.163971 enemy_xyz=-459.614990,1098.919922,-208.001205 distance=60.545265
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Pain animation=Onehand_painLeft rate=2.272727 frame=0.378748
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=1020 enemy_health=90 enemy_state=Fighting enemy_anim=swipeL enemy_weapon=SnowbeastPaw enemy_destroyed=0 player_health=10 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Active player_xyz=-413.070953,1060.530396,-213.163971 enemy_xyz=-459.614990,1098.919922,-208.001205 distance=60.553753
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.208492
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=256 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=256 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=256 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=256 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=256 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=256 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=256 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=256 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=256 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=256 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=SnowBeast0 low=256 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=2147483648 high=0 caller=SnowbeastPaw1
+RUNE_STATS backend=offline-session persistence=none steam_sync=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=4 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=RagnarCarcass0 low=4 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=4 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=RagnarCarcass0 low=4 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=4 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=RagnarCarcass0 low=4 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=4 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=RagnarCarcass0 low=4 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=4 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=RagnarCarcass0 low=4 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=4 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=RagnarCarcass0 low=4 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=4 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=RagnarCarcass0 low=4 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=4 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=RagnarCarcass0 low=4 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=Ragnar0 low=16777216 high=0 caller=SnowbeastPaw1
+RUNE_SWEEP_HIT actor=RagnarCarcass0 low=16777216 high=0 caller=SnowbeastPaw1
+RUNE_ENCOUNTER frame=1080 enemy_health=60 enemy_state=Fighting enemy_anim=swipeL enemy_weapon=SnowbeastPaw enemy_destroyed=0 player_health=-5 player_state=Dying player_proxy=Dying player_shield=None shield_health=0 weapon_state=Active player_xyz=-412.943085,1060.504150,-213.299118 enemy_xyz=-459.614990,1098.919922,-208.001205 distance=60.680363
+RUNE_FIRE_END weapon=None state=None
+RUNE_ENCOUNTER frame=1140 enemy_health=60 enemy_state=GoingHome enemy_anim=Walk enemy_weapon=SnowbeastPaw enemy_destroyed=0 player_health=-5 player_state=Dying player_proxy=Dying player_shield=None shield_health=0 weapon_state=Active player_xyz=-412.943085,1060.504150,-213.299118 enemy_xyz=-459.614990,1098.919922,-208.001205 distance=60.680363
+RUNE_FIRE_END weapon=None state=None
+RUNE_ENCOUNTER frame=1200 enemy_health=60 enemy_state=GoingHome enemy_anim=Walk enemy_weapon=SnowbeastPaw enemy_destroyed=0 player_health=-5 player_state=Dying player_proxy=Dying player_shield=None shield_health=0 weapon_state=Active player_xyz=-412.943085,1060.504150,-213.299118 enemy_xyz=-459.614990,1098.919922,-208.001205 distance=60.680363
+RUNE_FIRE_END weapon=None state=None
+RUNE_ENCOUNTER frame=1260 enemy_health=60 enemy_state=GoingHome enemy_anim=Walk enemy_weapon=SnowbeastPaw enemy_destroyed=0 player_health=-5 player_state=Dying player_proxy=Dying player_shield=None shield_health=0 weapon_state=Active player_xyz=-412.943085,1060.504150,-213.299118 enemy_xyz=-459.614990,1098.919922,-208.001205 distance=60.680363
+RUNE_FIRE_END weapon=None state=None
+RUNE_ENCOUNTER frame=1320 enemy_health=60 enemy_state=GoingHome enemy_anim=Walk enemy_weapon=SnowbeastPaw enemy_destroyed=0 player_health=-5 player_state=Dying player_proxy=Dying player_shield=None shield_health=0 weapon_state=Active player_xyz=-412.943085,1060.504150,-213.299118 enemy_xyz=-459.614990,1098.919922,-208.001205 distance=60.680363
+RUNE_FIRE_END weapon=None state=None
+RUNE_ENCOUNTER frame=1380 enemy_health=60 enemy_state=Waiting enemy_anim=IDL_SBEAST_breathe1_AN0N enemy_weapon=SnowbeastPaw enemy_destroyed=0 player_health=-5 player_state=Dying player_proxy=Dying player_shield=None shield_health=0 weapon_state=Active player_xyz=-412.943085,1060.504150,-213.299118 enemy_xyz=-459.614990,1098.919922,-208.001205 distance=60.680363
+RUNE_FIRE_END weapon=None state=None
+Unimplemented: ActorReachable called for unsupported physics mode
+RUNE_ENCOUNTER frame=1440 enemy_health=60 enemy_state=Waiting enemy_anim=IDL_SBEAST_breathe1_AN0N enemy_weapon=SnowbeastPaw enemy_destroyed=0 player_health=-5 player_state=Dying player_proxy=Dying player_shield=None shield_health=0 weapon_state=Active player_xyz=-412.943085,1060.504150,-213.299118 enemy_xyz=-459.614990,1098.919922,-208.001205 distance=60.680363
+RUNE_FIRE_END weapon=None state=None
+RUNE_ENCOUNTER frame=1500 enemy_health=60 enemy_state=Waiting enemy_anim=IDL_SBEAST_breathe1_AN0N enemy_weapon=SnowbeastPaw enemy_destroyed=0 player_health=-5 player_state=Dying player_proxy=Dying player_shield=None shield_health=0 weapon_state=Active player_xyz=-412.943085,1060.504150,-213.299118 enemy_xyz=-459.614990,1098.919922,-208.001205 distance=60.680363
+RUNE_FIRE_END weapon=None state=None
+RUNE_ENCOUNTER frame=1560 enemy_health=60 enemy_state=Waiting enemy_anim=IDL_SBEAST_breathe1_AN0N enemy_weapon=SnowbeastPaw enemy_destroyed=0 player_health=-5 player_state=Dying player_proxy=Dying player_shield=None shield_health=0 weapon_state=Active player_xyz=-412.943085,1060.504150,-213.299118 enemy_xyz=-459.614990,1098.919922,-208.001205 distance=60.680363
+RUNE_FIRE_END weapon=None state=None
+RUNE_ENCOUNTER frame=1620 enemy_health=60 enemy_state=Waiting enemy_anim=IDL_SBEAST_breathe1_AN0N enemy_weapon=SnowbeastPaw enemy_destroyed=0 player_health=-5 player_state=Dying player_proxy=Dying player_shield=None shield_health=0 weapon_state=Active player_xyz=-412.943085,1060.504150,-213.299118 enemy_xyz=-459.614990,1098.919922,-208.001205 distance=60.680363
+RUNE_FIRE_END weapon=None state=None
+RUNE_ENCOUNTER frame=1680 enemy_health=60 enemy_state=Waiting enemy_anim=IDL_SBEAST_breathe1_AN0N enemy_weapon=SnowbeastPaw enemy_destroyed=0 player_health=-5 player_state=Dying player_proxy=Dying player_shield=None shield_health=0 weapon_state=Active player_xyz=-412.943085,1060.504150,-213.299118 enemy_xyz=-459.614990,1098.919922,-208.001205 distance=60.680363
+RUNE_FIRE_END weapon=None state=None
+RUNE_ENCOUNTER frame=1740 enemy_health=60 enemy_state=Waiting enemy_anim=IDL_SBEAST_breathe1_AN0N enemy_weapon=SnowbeastPaw enemy_destroyed=0 player_health=-5 player_state=Dying player_proxy=Dying player_shield=None shield_health=0 weapon_state=Active player_xyz=-412.943085,1060.504150,-213.299118 enemy_xyz=-459.614990,1098.919922,-208.001205 distance=60.680363
+RUNE_FIRE_END weapon=None state=None
+RUNE_ENCOUNTER frame=1800 enemy_health=60 enemy_state=Waiting enemy_anim=IDL_SBEAST_breathe1_AN0N enemy_weapon=SnowbeastPaw enemy_destroyed=0 player_health=-5 player_state=Dying player_proxy=Dying player_shield=None shield_health=0 weapon_state=Active player_xyz=-412.943085,1060.504150,-213.299118 enemy_xyz=-459.614990,1098.919922,-208.001205 distance=60.680363
+BOUNDED_RUN_COMPLETE
+Shutting down...
+Saving configurations...
+Closing window...
+Audio device has been shut down

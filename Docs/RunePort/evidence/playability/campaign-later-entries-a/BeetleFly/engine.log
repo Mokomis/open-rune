@@ -1,0 +1,79 @@
+Game: Rune Classic (Version: 1.11)
+Loaded Engine settings
+Loaded key bindings
+SHA1Sums of some system files:
+Core.u: 855ddda943e614473ad4d07707745eededf61e16
+Engine.u: 068b818ffbbfa7d698715c1fb727ea521285b3f5
+ANDROID_PACING extension=VK_GOOGLE_display_timing
+RUNE_VULKAN_INPASS_RESOLVE enabled=0
+RUNE_VULKAN_OMIT_HIT enabled=1
+RUNE_VULKAN_DISCARD_HIT enabled=0
+RUNE_VULKAN_OVERLAP enabled=1
+Vulkan device: Adreno (TM) 829
+Vulkan device type: integrated gpu
+Vulkan version: 1.4.295 (api) 512.842.44 (driver)
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+Audio device initialized
+Loaded level Entry.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Entry.Mutator0
+Loaded level BeetleFly.run with game class SinglePlayerBeetle
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is BeetleFly.Mutator1
+Team 0
+Login: Ragnar
+Logged in pawn RagnarFlight
+All inventory from Ragnar is accepted
+AutoSave Checkpoint at Level Start
+RUNE_UPSCALE mode=native scale=1.000000
+RUNE_VISUAL mode=original
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000 samples=4
+Unknown command: LANGUAGE
+Unknown command: LANGUAGE
+Unknown command: ISADDON
+ANDROID_SWAPCHAIN requested=2520x1680 current=2520x1680 buffer=1680x2520 transform=2
+ANDROID_PACING active=1 initialized=1 target_fps=120 refresh_ns=8333333 library=androidx-2.1.3
+ANDROID_PRESENT images=5 mode=1
+RUNE_CAMERA frame=60 map=BeetleFly.run state=Scripting physics=8 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=46026 view_yaw=46026 x=706.482544 y=-330.570831 z=1905.899292 health=100 view_pitch=-1825 camera=CineCamera0 point=CineInterpolationPoint31 path_alpha=0.445383 path_active=1
+RUNE_CAMERA frame=120 map=BeetleFly.run state=Scripting physics=8 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=46327 view_yaw=46327 x=643.445801 y=-517.983032 z=1925.703125 health=100 view_pitch=-2043 camera=CineCamera0 point=CineInterpolationPoint31 path_alpha=0.623470 path_active=1
+RUNE_CAMERA frame=180 map=BeetleFly.run state=Scripting physics=8 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=46697 view_yaw=46697 x=571.150391 y=-698.277344 z=1943.788330 health=100 view_pitch=-2285 camera=CineCamera0 point=CineInterpolationPoint31 path_alpha=0.792680 path_active=1
+RUNE_CAMERA frame=240 map=BeetleFly.run state=Scripting physics=8 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=46986 view_yaw=46986 x=480.616669 y=-879.197510 z=1951.506104 health=100 view_pitch=-2484 camera=CineCamera0 point=CineInterpolationPoint31 path_alpha=0.951307 path_active=1
+RUNE_CAMERA frame=300 map=BeetleFly.run state=Scripting physics=8 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=47152 view_yaw=47152 x=372.092407 y=-1085.822632 z=1944.898804 health=100 view_pitch=-2620 camera=CineCamera0 point=CineInterpolationPoint32 path_alpha=0.109287 path_active=1
+RUNE_CAMERA frame=360 map=BeetleFly.run state=Scripting physics=8 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=47173 view_yaw=47173 x=266.775940 y=-1350.417847 z=1918.868164 health=100 view_pitch=-2670 camera=CineCamera0 point=CineInterpolationPoint32 path_alpha=0.281171 path_active=1
+RUNE_CAMERA frame=420 map=BeetleFly.run state=Scripting physics=8 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=47014 view_yaw=47014 x=203.471832 y=-1677.348145 z=1870.536133 health=100 view_pitch=-2600 camera=CineCamera0 point=CineInterpolationPoint32 path_alpha=0.457642 path_active=1
+RUNE_CAMERA frame=480 map=BeetleFly.run state=Scripting physics=8 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=46635 view_yaw=46635 x=176.480347 y=-2065.778076 z=1806.984253 health=100 view_pitch=-2416 camera=CineCamera0 point=CineInterpolationPoint32 path_alpha=0.644785 path_active=1
+RUNE_CAMERA frame=540 map=BeetleFly.run state=Scripting physics=8 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=46020 view_yaw=46020 x=148.435593 y=-2452.315918 z=1752.083252 health=100 view_pitch=-2176 camera=CineCamera0 point=CineInterpolationPoint32 path_alpha=0.831815 path_active=1
+RUNE_CAMERA frame=600 map=BeetleFly.run state=Scripting physics=8 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=45096 view_yaw=45096 x=76.791847 y=-2833.952881 z=1721.307617 health=100 view_pitch=-1906 camera=CineCamera0 point=CineInterpolationPoint33 path_alpha=0.042130 path_active=1
+RUNE_CAMERA frame=660 map=BeetleFly.run state=Scripting physics=8 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=44125 view_yaw=44125 x=-45.625259 y=-3183.290527 z=1722.644531 health=100 view_pitch=-1651 camera=CineCamera0 point=CineInterpolationPoint33 path_alpha=0.255867 path_active=1
+RUNE_CAMERA frame=720 map=BeetleFly.run state=Scripting physics=8 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43439 view_yaw=43439 x=-205.696167 y=-3499.430664 z=1751.039795 health=100 view_pitch=-1440 camera=CineCamera0 point=CineInterpolationPoint33 path_alpha=0.454298 path_active=1
+RUNE_CAMERA frame=780 map=BeetleFly.run state=Scripting physics=8 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43049 view_yaw=43049 x=-386.236328 y=-3788.975098 z=1795.653809 health=100 view_pitch=-1271 camera=CineCamera0 point=CineInterpolationPoint33 path_alpha=0.638366 path_active=1
+RUNE_CAMERA frame=840 map=BeetleFly.run state=Scripting physics=8 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=42728 view_yaw=42728 x=-537.534607 y=-4008.408936 z=1835.100586 health=100 view_pitch=-1144 camera=CineCamera0 point=CineInterpolationPoint33 path_alpha=0.790311 path_active=1
+RUNE_CAMERA frame=900 map=BeetleFly.run state=Scripting physics=8 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=42247 view_yaw=42247 x=-658.828125 y=-4178.498535 z=1863.289917 health=100 view_pitch=-1031 camera=CineCamera0 point=CineInterpolationPoint33 path_alpha=0.931682 path_active=1
+RUNE_CAMERA frame=960 map=BeetleFly.run state=Scripting physics=8 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=41639 view_yaw=41639 x=-747.312378 y=-4296.926758 z=1878.052124 health=100 view_pitch=-950 camera=CineCamera0 point=CineInterpolationPoint34 path_alpha=0.058684 path_active=1
+RUNE_CAMERA frame=1020 map=BeetleFly.run state=Scripting physics=8 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=41070 view_yaw=41070 x=-828.054138 y=-4387.148438 z=1887.561523 health=100 view_pitch=-936 camera=CineCamera0 point=CineInterpolationPoint34 path_alpha=0.186437 path_active=1
+RUNE_CAMERA frame=1080 map=BeetleFly.run state=Scripting physics=8 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=40632 view_yaw=40632 x=-933.379822 y=-4476.009766 z=1899.592651 health=100 view_pitch=-1031 camera=CineCamera0 point=CineInterpolationPoint34 path_alpha=0.336779 path_active=1
+RUNE_CAMERA frame=1140 map=BeetleFly.run state=Scripting physics=8 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=40512 view_yaw=40512 x=-1070.990112 y=-4567.535156 z=1918.151245 health=100 view_pitch=-1252 camera=CineCamera0 point=CineInterpolationPoint34 path_alpha=0.495619 path_active=1
+RUNE_CAMERA frame=1200 map=BeetleFly.run state=Scripting physics=8 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=40637 view_yaw=40637 x=-1261.049561 y=-4685.447754 z=1943.214722 health=100 view_pitch=-1488 camera=CineCamera0 point=CineInterpolationPoint34 path_alpha=0.689849 path_active=1
+RUNE_CAMERA frame=1260 map=BeetleFly.run state=Scripting physics=8 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=40802 view_yaw=40802 x=-1450.448242 y=-4811.859375 z=1962.577026 health=100 view_pitch=-1467 camera=CineCamera0 point=CineInterpolationPoint34 path_alpha=0.882955 path_active=1
+RUNE_CAMERA frame=1320 map=BeetleFly.run state=Scripting physics=8 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=40824 view_yaw=40824 x=-1663.223145 y=-4982.608887 z=1971.877808 health=100 view_pitch=-900 camera=CineCamera0 point=CineInterpolationPoint35 path_alpha=0.105489 path_active=1
+RUNE_CAMERA frame=1380 map=BeetleFly.run state=Scripting physics=8 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=40509 view_yaw=40509 x=-1976.132202 y=-5291.723145 z=1972.105835 health=100 view_pitch=1058 camera=CineCamera0 point=CineInterpolationPoint35 path_alpha=0.434293 path_active=1
+RUNE_CAMERA frame=1440 map=BeetleFly.run state=Scripting physics=8 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=40792 view_yaw=40792 x=-2323.944824 y=-5626.770508 z=2049.729004 health=100 view_pitch=4220 camera=CineCamera0 point=CineInterpolationPoint35 path_alpha=0.951823 path_active=1
+RUNE_CAMERA frame=1500 map=BeetleFly.run state=Scripting physics=8 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=45961 view_yaw=45961 x=-2800.149902 y=-5805.298340 z=2370.701660 health=100 view_pitch=8041 camera=CineCamera0 point=CineInterpolationPoint36 path_alpha=0.678229 path_active=1
+RUNE_CAMERA frame=1560 map=BeetleFly.run state=Scripting physics=8 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=53902 view_yaw=53902 x=-3088.533691 y=-5997.528320 z=3012.243164 health=100 view_pitch=6425 camera=CineCamera0 point=CineInterpolationPoint37 path_alpha=0.527000 path_active=1
+RUNE_CAMERA frame=1620 map=BeetleFly.run state=Scripting physics=8 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=60796 view_yaw=60796 x=-2748.064941 y=-6452.927246 z=3626.864990 health=100 view_pitch=4957 camera=CineCamera0 point=CineInterpolationPoint38 path_alpha=0.350184 path_active=1
+RUNE_CAMERA frame=1680 map=BeetleFly.run state=Scripting physics=8 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=64559 view_yaw=64559 x=-2315.463379 y=-6638.474609 z=4236.907715 health=100 view_pitch=5733 camera=CineCamera0 point=CineInterpolationPoint39 path_alpha=0.120681 path_active=1
+RUNE_CAMERA frame=1740 map=BeetleFly.run state=Scripting physics=8 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=65309 view_yaw=65309 x=-1856.436401 y=-6539.401855 z=4818.259766 health=100 view_pitch=5804 camera=CineCamera0 point=CineInterpolationPoint39 path_alpha=0.835243 path_active=1
+RUNE_CAMERA frame=1800 map=BeetleFly.run state=Scripting physics=8 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=66220 view_yaw=66220 x=-1625.836914 y=-6512.319336 z=5440.823730 health=100 view_pitch=5180 camera=CineCamera0 point=CineInterpolationPoint40 path_alpha=0.536020 path_active=1
+RUNE_VULKAN_PROFILE uploads_ms=0.077883 acquire_ms=0.023128 encode_ms=0.013902 submit_ms=0.131293 present_ms=1.534858 fence_ms=0.180824 gpu_interval_ms=5.331135 gpu_wait_ms=0.000607 gpu_scene_ms=4.773619 gpu_present_ms=0.556910 gpu_samples=1800
+RUNE_RENDER_PROFILE scene_ms=4.216770 unlock_ms=1.999039
+RUNE_CAMERA frame=1860 map=BeetleFly.run state=Scripting physics=8 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=71988 view_yaw=71988 x=-1080.159668 y=-6606.908203 z=6198.019043 health=100 view_pitch=3447 camera=CineCamera0 point=CineInterpolationPoint41 path_alpha=0.259642 path_active=1
+RUNE_PROFILE frames=1800 fps=126.741535 mean_ms=7.890073 p50_ms=8.265729 p95_ms=10.295782 pacing_ms=0.000041 tick_ms=1.672712 render_ms=6.217320
+RUNE_PARTICLE_PROFILE tick_ms=0.118630 bounds_ms=0.083382 draw_ms=0.039859
+RUNE_CAMERA frame=1920 map=BeetleFly.run state=Scripting physics=8 distance=168.543121 alpha=1.000000 fading=0 actor_yaw=76935 view_yaw=76935 x=-600.823853 y=-6510.372559 z=6762.005371 health=100 view_pitch=1876 camera=CineCamera0 point=CineInterpolationPoint41 path_alpha=0.948432 path_active=1
+RUNE_CAMERA frame=1980 map=BeetleFly.run state=Scripting physics=8 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=14110 view_yaw=14110 x=-355.359344 y=-6038.659180 z=7057.145996 health=100 view_pitch=1046 camera=CineCamera0 point=CineInterpolationPoint42 path_alpha=0.659853 path_active=1
+RUNE_CAMERA frame=2040 map=BeetleFly.run state=Scripting physics=8 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=15492 view_yaw=15492 x=-245.559418 y=-5405.472168 z=7101.416992 health=100 view_pitch=1717 camera=CineCamera0 point=CineInterpolationPoint43 path_alpha=0.367029 path_active=1
+RUNE_CAMERA frame=2100 map=BeetleFly.run state=Scripting physics=8 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=17945 view_yaw=17945 x=-444.168457 y=-4949.959961 z=7310.398438 health=100 view_pitch=3392 camera=CineCamera0 point=CineInterpolationPoint44 path_alpha=0.028014 path_active=1
+RUNE_CAMERA frame=2160 map=BeetleFly.run state=Scripting physics=8 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16484 view_yaw=16484 x=-737.829590 y=-4531.962402 z=7664.245605 health=100 view_pitch=1984 camera=CineCamera0 point=CineInterpolationPoint44 path_alpha=0.656331 path_active=1
+RUNE_CAMERA frame=2220 map=BeetleFly.run state=Scripting physics=8 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16158 view_yaw=16158 x=-749.695190 y=-3766.165771 z=7921.407227 health=100 view_pitch=726 camera=CineCamera0 point=CineInterpolationPoint45 path_alpha=0.335901 path_active=1
+RUNE_CAMERA frame=2280 map=BeetleFly.run state=Scripting physics=8 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=18214 view_yaw=18214 x=-643.241028 y=-2936.954834 z=8019.399414 health=100 view_pitch=1645 camera=CineCamera0 point=CineInterpolationPoint45 path_alpha=0.954965 path_active=1
