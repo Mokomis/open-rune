@@ -6,6 +6,8 @@
 #include "Utils/Logger.h"
 #include <chrono>
 #include <surrealgpu/vulkanswapchain.h>
+#include <surrealgpu/vulkansurface.h>
+#include <surrealwidgets/core/widget.h>
 
 CommandBufferManager::CommandBufferManager(VulkanRenderDevice* renderer) : renderer(renderer)
 {
@@ -94,6 +96,18 @@ void CommandBufferManager::SubmitCommands(bool present, int presentWidth, int pr
 			UsingHdr = renderer->Hdr;
 			UsingMailbox = renderer->PreferMailbox;
 			renderer->Framebuffers->DestroySwapChainFramebuffers();
+			if (SwapChain->SurfaceLost())
+			{
+				// Android replaces its native window after background/resume. The
+				// old surface cannot be reused even with a new swapchain. Retire
+				// all its presentation objects before releasing that surface.
+				SwapChain.reset();
+				auto instance = renderer->Device->Surface->Instance;
+				renderer->Device->Surface = std::make_shared<VulkanSurface>(instance,
+					renderer->Viewport->CreateVulkanSurface(instance->Instance));
+				SwapChain = VulkanSwapChainBuilder().Create(renderer->Device.get());
+				LogMessage("RUNE_VULKAN_SURFACE recreated=1");
+			}
 			int imageCount = renderer->UseVSync ? 2 : 3;
 #ifdef __ANDROID__
 			// Diagnostic override for presentation-buffer comparisons. Keep the

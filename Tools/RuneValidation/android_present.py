@@ -13,6 +13,7 @@ parser.add_argument('--adb', default='adb')
 parser.add_argument('--device', required=True)
 parser.add_argument('--package', default='org.runeclassic.port')
 parser.add_argument('--samples', type=int, default=60, help='Poll every half second')
+parser.add_argument('--oppo-clocks', action='store_true', help='Read OPPO GPU/CPU clocks with existing root access; never change them')
 parser.add_argument('--output', type=Path, required=True, help='Output filename prefix')
 args = parser.parse_args()
 if args.samples < 2:
@@ -32,8 +33,25 @@ if not candidates:
     raise SystemExit('No game SurfaceView found. Launch the game and keep it visible.')
 layer = max(candidates)[1]
 rows = {}
+clock_samples = []
+clock_paths = {
+    'gpu_hz': '/sys/class/kgsl/kgsl-3d0/gpuclk',
+    'gpu_max_hz': '/sys/class/kgsl/kgsl-3d0/max_gpuclk',
+    'gpu_busy': '/sys/class/kgsl/kgsl-3d0/gpu_busy_percentage',
+    'cpu0_khz': '/sys/devices/system/cpu/cpufreq/policy0/scaling_cur_freq',
+    'cpu0_max_khz': '/sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq',
+    'cpu6_khz': '/sys/devices/system/cpu/cpufreq/policy6/scaling_cur_freq',
+    'cpu6_max_khz': '/sys/devices/system/cpu/cpufreq/policy6/scaling_max_freq',
+}
 initial = None
 for sample in range(args.samples):
+    if args.oppo_clocks and sample % 4 == 0:
+        command = 'cat ' + ' '.join(shlex.quote(path) for path in clock_paths.values())
+        try:
+            values = shell('su -c ' + shlex.quote(command)).splitlines()
+            clock_samples.append({'sample': sample, **dict(zip(clock_paths, values))})
+        except subprocess.SubprocessError as error:
+            clock_samples.append({'sample': sample, 'error': str(error)})
     output = shell('dumpsys SurfaceFlinger --latency ' + shlex.quote(layer))
     lines = output.splitlines()
     refresh_period = lines[0] if lines else None
@@ -67,6 +85,7 @@ result = {
     'max_ms': max(intervals),
     'intervals_over_50ms': sum(ms > 50 for ms in intervals),
     'surface_refresh_period_ns': refresh_period,
+    'clock_samples': clock_samples,
     'hwc_fps_lines': [line.strip() for line in surface.splitlines() if 'FPS min:' in line],
 }
 args.output.parent.mkdir(parents=True, exist_ok=True)

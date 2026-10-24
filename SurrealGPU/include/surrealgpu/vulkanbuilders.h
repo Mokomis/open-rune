@@ -483,6 +483,7 @@ public:
 
 	RenderPassBuilder& AddSubpass();
 	RenderPassBuilder& AddSubpassColorAttachmentRef(uint32_t index, VkImageLayout layout);
+	RenderPassBuilder& AddSubpassResolveAttachmentRef(uint32_t index, VkImageLayout layout);
 	RenderPassBuilder& AddSubpassDepthStencilAttachmentRef(uint32_t index, VkImageLayout layout);
 
 	RenderPassBuilder& DebugName(const char* name) { debugName = name; return *this; }
@@ -499,6 +500,7 @@ private:
 	struct SubpassData
 	{
 		std::vector<VkAttachmentReference> colorRefs;
+		std::vector<VkAttachmentReference> resolveRefs;
 		VkAttachmentReference depthRef = { };
 	};
 

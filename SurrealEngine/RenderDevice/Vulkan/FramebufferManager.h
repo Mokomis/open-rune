@@ -17,7 +17,9 @@ public:
 
 	VulkanFramebuffer* GetSwapChainFramebuffer();
 
+	VulkanFramebuffer* GetSceneFramebuffer(bool noHit) { return noHit ? SceneFramebufferNoHit.get() : SceneFramebuffer.get(); }
 	std::unique_ptr<VulkanFramebuffer> SceneFramebuffer;
+	std::unique_ptr<VulkanFramebuffer> SceneFramebufferNoHit;
 	std::unique_ptr<VulkanFramebuffer> PPImageFB[2];
 
 	struct

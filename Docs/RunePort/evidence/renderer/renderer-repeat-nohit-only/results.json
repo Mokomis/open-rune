@@ -1,0 +1,23 @@
+[
+  {
+    "map": "Hel3a",
+    "passed_entry": true,
+    "observed_seconds": 43.12,
+    "states": [
+      [
+        "Hel3a.run",
+        "PlayerWalking"
+      ]
+    ],
+    "player_died": false,
+    "presented_fps": 118.62250999384614,
+    "natural_target": null,
+    "reached_target": null,
+    "error": "",
+    "msaa_override": 2,
+    "discard_hit_override": 0,
+    "inpass_resolve_override": 0,
+    "omit_hit_override": 1,
+    "coverage": "stationary entry and original scripts; not traversal or complete level validation"
+  }
+]

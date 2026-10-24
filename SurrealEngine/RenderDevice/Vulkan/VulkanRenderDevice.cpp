@@ -61,6 +61,12 @@ VulkanRenderDevice::VulkanRenderDevice(Widget* InViewport)
 		defaultOverlap = 1;
 #endif
 		PreferMailbox = commandline->GetArgInt("", "--render-mailbox", defaultOverlap) != 0;
+		InPassResolve = commandline->GetArgInt("", "--render-inpass-resolve", 0) != 0;
+		LogMessage("RUNE_VULKAN_INPASS_RESOLVE enabled=" + std::to_string(InPassResolve));
+		OmitUnusedHit = commandline->GetArgInt("", "--render-omit-hit", defaultOverlap) != 0;
+		LogMessage("RUNE_VULKAN_OMIT_HIT enabled=" + std::to_string(OmitUnusedHit));
+		DiscardUnusedHit = commandline->GetArgInt("", "--render-discard-hit", 0) != 0;
+		LogMessage("RUNE_VULKAN_DISCARD_HIT enabled=" + std::to_string(DiscardUnusedHit));
 		OverlapFrames = commandline->GetArgInt("", "--render-overlap", defaultOverlap) != 0;
 		if (OverlapFrames)
 			AlternateBuffers = std::make_unique<BufferManager>(this);
@@ -153,20 +159,21 @@ void VulkanRenderDevice::Flush(bool AllowPrecache)
 
 		VkAccessFlags srcColorAccess = VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT | VK_ACCESS_COLOR_ATTACHMENT_READ_BIT;
 		VkAccessFlags dstColorAccess = VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT | VK_ACCESS_COLOR_ATTACHMENT_READ_BIT;
-		VkAccessFlags srcDepthAccess = VK_PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT | VK_PIPELINE_STAGE_LATE_FRAGMENT_TESTS_BIT;
-		VkAccessFlags dstDepthAccess = VK_PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT | VK_PIPELINE_STAGE_LATE_FRAGMENT_TESTS_BIT;
+		VkAccessFlags srcDepthAccess = VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_READ_BIT | VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT;
+		VkAccessFlags dstDepthAccess = VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_READ_BIT | VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT;
 		VkPipelineStageFlags srcStages = VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT | VK_PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT | VK_PIPELINE_STAGE_LATE_FRAGMENT_TESTS_BIT;
 		VkPipelineStageFlags dstStages = VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT | VK_PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT | VK_PIPELINE_STAGE_LATE_FRAGMENT_TESTS_BIT;
 
 		PipelineBarrier()
 			.AddImage(Textures->Scene->ColorBuffer.get(), VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, srcColorAccess, dstColorAccess)
 			.AddImage(Textures->Scene->HitBuffer.get(), VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, srcColorAccess, dstColorAccess)
-			.AddImage(Textures->Scene->DepthBuffer.get(), VK_IMAGE_LAYOUT_DEPTH_ATTACHMENT_OPTIMAL, VK_IMAGE_LAYOUT_DEPTH_ATTACHMENT_OPTIMAL, srcDepthAccess, dstDepthAccess, VK_IMAGE_ASPECT_DEPTH_BIT)
+			.AddImage(Textures->Scene->DepthBuffer.get(), VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL, VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL, srcDepthAccess, dstDepthAccess, VK_IMAGE_ASPECT_DEPTH_BIT)
 			.Execute(cmdbuffer, srcStages, dstStages);
 
+		PrepareResolveTarget(cmdbuffer, true);
 		RenderPassBegin()
-			.RenderPass(RenderPasses->Scene.RenderPassContinue.get())
-			.Framebuffer(Framebuffers->SceneFramebuffer.get())
+			.RenderPass(RenderPasses->GetScenePass(true, DiscardHitThisFrame, OmitHitThisFrame))
+			.Framebuffer(Framebuffers->GetSceneFramebuffer(OmitHitThisFrame))
 			.RenderArea(0, 0, Textures->Scene->Width, Textures->Scene->Height)
 			.AddClearColor(0.0f, 0.0f, 0.0f, 0.0f)
 			.AddClearColor(0.0f, 0.0f, 0.0f, 0.0f)
@@ -177,6 +184,7 @@ void VulkanRenderDevice::Flush(bool AllowPrecache)
 		VkDeviceSize offsets[] = { 0 };
 		cmdbuffer->bindVertexBuffers(0, 1, vertexBuffers, offsets);
 		cmdbuffer->bindIndexBuffer(Buffers->SceneIndexBuffer->buffer, 0, VK_INDEX_TYPE_UINT32);
+		cmdbuffer->setViewport(0, 1, &viewportdesc);
 	}
 	else
 	{
@@ -190,6 +198,8 @@ void VulkanRenderDevice::Flush(bool AllowPrecache)
 void VulkanRenderDevice::Lock(vec4 InFlashScale, vec4 InFlashFog, vec4 ScreenClear, uint8_t* InHitData, int* InHitSize)
 {
 	HitData = InHitData;
+	DiscardHitThisFrame = DiscardUnusedHit && !InHitData;
+	OmitHitThisFrame = OmitUnusedHit && !InHitData;
 	HitSize = InHitSize;
 
 	FlashScale = InFlashScale;
@@ -208,7 +218,7 @@ void VulkanRenderDevice::Lock(vec4 InFlashScale, vec4 InFlashFog, vec4 ScreenCle
 		Textures->Scene.reset();
 		Textures->Scene.reset(new SceneTextures(this, renderWidth, renderHeight, GetSettingsMultisample()));
 #ifdef __ANDROID__
-		LogMessage("ANDROID_RENDER_TARGET size=" + std::to_string(renderWidth) + "x" + std::to_string(renderHeight) + " scale=" + std::to_string(ResolutionScale));
+		LogMessage("ANDROID_RENDER_TARGET size=" + std::to_string(renderWidth) + "x" + std::to_string(renderHeight) + " scale=" + std::to_string(ResolutionScale) + " samples=" + std::to_string(Textures->Scene->SceneSamples));
 #endif
 		RenderPasses->CreateRenderPass();
 		RenderPasses->CreatePipelines();
@@ -219,22 +229,23 @@ void VulkanRenderDevice::Lock(vec4 InFlashScale, vec4 InFlashFog, vec4 ScreenCle
 	auto cmdbuffer = Commands->GetDrawCommands();
 
 	// Special thanks to Khronos and AMD for making this absolute hell to use.
-	VkAccessFlags srcColorAccess = VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT | VK_ACCESS_COLOR_ATTACHMENT_READ_BIT;
+	VkAccessFlags srcColorAccess = VK_ACCESS_TRANSFER_READ_BIT | VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT | VK_ACCESS_COLOR_ATTACHMENT_READ_BIT;
 	VkAccessFlags dstColorAccess = VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT | VK_ACCESS_COLOR_ATTACHMENT_READ_BIT;
-	VkAccessFlags srcDepthAccess = VK_PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT | VK_PIPELINE_STAGE_LATE_FRAGMENT_TESTS_BIT;
-	VkAccessFlags dstDepthAccess = VK_PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT | VK_PIPELINE_STAGE_LATE_FRAGMENT_TESTS_BIT;
-	VkPipelineStageFlags srcStages = VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT | VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT | VK_PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT | VK_PIPELINE_STAGE_LATE_FRAGMENT_TESTS_BIT;
+	VkAccessFlags srcDepthAccess = VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_READ_BIT | VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT;
+	VkAccessFlags dstDepthAccess = VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_READ_BIT | VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT;
+	VkPipelineStageFlags srcStages = VK_PIPELINE_STAGE_TRANSFER_BIT | VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT | VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT | VK_PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT | VK_PIPELINE_STAGE_LATE_FRAGMENT_TESTS_BIT;
 	VkPipelineStageFlags dstStages = VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT | VK_PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT | VK_PIPELINE_STAGE_LATE_FRAGMENT_TESTS_BIT;
 
 	PipelineBarrier()
 		.AddImage(Textures->Scene->ColorBuffer.get(), VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, srcColorAccess, dstColorAccess)
 		.AddImage(Textures->Scene->HitBuffer.get(), VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, srcColorAccess, dstColorAccess)
-		.AddImage(Textures->Scene->DepthBuffer.get(), VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_DEPTH_ATTACHMENT_OPTIMAL, srcDepthAccess, dstDepthAccess, VK_IMAGE_ASPECT_DEPTH_BIT)
+		.AddImage(Textures->Scene->DepthBuffer.get(), VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL, srcDepthAccess, dstDepthAccess, VK_IMAGE_ASPECT_DEPTH_BIT)
 		.Execute(cmdbuffer, srcStages, dstStages);
 
+	PrepareResolveTarget(cmdbuffer, false);
 	RenderPassBegin()
-		.RenderPass(RenderPasses->Scene.RenderPass.get())
-		.Framebuffer(Framebuffers->SceneFramebuffer.get())
+		.RenderPass(RenderPasses->GetScenePass(false, DiscardHitThisFrame, OmitHitThisFrame))
+		.Framebuffer(Framebuffers->GetSceneFramebuffer(OmitHitThisFrame))
 		.RenderArea(0, 0, Textures->Scene->Width, Textures->Scene->Height)
 		.AddClearColor(ScreenClear.x, ScreenClear.y, ScreenClear.z, ScreenClear.w)
 		.AddClearColor(0.0f, 0.0f, 0.0f, 0.0f)
@@ -259,20 +270,21 @@ void VulkanRenderDevice::FlushDrawBatchAndWait()
 
 	VkAccessFlags srcColorAccess = VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT | VK_ACCESS_COLOR_ATTACHMENT_READ_BIT;
 	VkAccessFlags dstColorAccess = VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT | VK_ACCESS_COLOR_ATTACHMENT_READ_BIT;
-	VkAccessFlags srcDepthAccess = VK_PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT | VK_PIPELINE_STAGE_LATE_FRAGMENT_TESTS_BIT;
-	VkAccessFlags dstDepthAccess = VK_PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT | VK_PIPELINE_STAGE_LATE_FRAGMENT_TESTS_BIT;
+	VkAccessFlags srcDepthAccess = VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_READ_BIT | VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT;
+	VkAccessFlags dstDepthAccess = VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_READ_BIT | VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT;
 	VkPipelineStageFlags srcStages = VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT | VK_PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT | VK_PIPELINE_STAGE_LATE_FRAGMENT_TESTS_BIT;
 	VkPipelineStageFlags dstStages = VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT | VK_PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT | VK_PIPELINE_STAGE_LATE_FRAGMENT_TESTS_BIT;
 
 	PipelineBarrier()
 		.AddImage(Textures->Scene->ColorBuffer.get(), VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, srcColorAccess, dstColorAccess)
 		.AddImage(Textures->Scene->HitBuffer.get(), VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, srcColorAccess, dstColorAccess)
-		.AddImage(Textures->Scene->DepthBuffer.get(), VK_IMAGE_LAYOUT_DEPTH_ATTACHMENT_OPTIMAL, VK_IMAGE_LAYOUT_DEPTH_ATTACHMENT_OPTIMAL, srcDepthAccess, dstDepthAccess, VK_IMAGE_ASPECT_DEPTH_BIT)
+		.AddImage(Textures->Scene->DepthBuffer.get(), VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL, VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL, srcDepthAccess, dstDepthAccess, VK_IMAGE_ASPECT_DEPTH_BIT)
 		.Execute(drawcommands, srcStages, dstStages);
 
+	PrepareResolveTarget(drawcommands, true);
 	RenderPassBegin()
-		.RenderPass(RenderPasses->Scene.RenderPassContinue.get())
-		.Framebuffer(Framebuffers->SceneFramebuffer.get())
+		.RenderPass(RenderPasses->GetScenePass(true, DiscardHitThisFrame, OmitHitThisFrame))
+		.Framebuffer(Framebuffers->GetSceneFramebuffer(OmitHitThisFrame))
 		.RenderArea(0, 0, Textures->Scene->Width, Textures->Scene->Height)
 		.Execute(drawcommands);
 
@@ -1040,14 +1052,30 @@ void VulkanRenderDevice::ClearTextureCache()
 	Uploads->ClearCache();
 }
 
+void VulkanRenderDevice::PrepareResolveTarget(VulkanCommandBuffer* commands, bool continuation)
+{
+	if (!UsesInPassResolve()) return;
+	// The final scene pass writes PPImage[0] directly. Continuations resolve the
+	// complete preserved MSAA color again; never discard the color/depth source.
+	const VkAccessFlags srcAccess = continuation ? VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT :
+		VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_TRANSFER_READ_BIT | VK_ACCESS_TRANSFER_WRITE_BIT | VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT;
+	const VkPipelineStageFlags srcStages = continuation ? VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT :
+		VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT | VK_PIPELINE_STAGE_TRANSFER_BIT | VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT;
+	PipelineBarrier().AddImage(Textures->Scene->PPImage[0].get(),
+		continuation ? VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL : VK_IMAGE_LAYOUT_UNDEFINED,
+		VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, srcAccess, VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT)
+		.Execute(commands, srcStages, VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT);
+}
+
 void VulkanRenderDevice::BlitSceneToPostprocess()
 {
 	auto buffers = Textures->Scene.get();
 	auto cmdbuffer = Commands->GetDrawCommands();
 
+	const bool inpass = UsesInPassResolve();
 	PipelineBarrier barrer0;
-	VkPipelineStageFlags srcStageMask = VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT | VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT;
-	barrer0.AddImage(
+	VkPipelineStageFlags srcStageMask = VK_PIPELINE_STAGE_TRANSFER_BIT | VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT | VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT;
+	if (!inpass) barrer0.AddImage(
 		buffers->ColorBuffer.get(),
 		VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL,
 		VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
@@ -1067,15 +1095,15 @@ void VulkanRenderDevice::BlitSceneToPostprocess()
 			VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
 			VK_ACCESS_TRANSFER_READ_BIT,
 			VK_ACCESS_TRANSFER_WRITE_BIT);
-		srcStageMask |= VK_ACCESS_TRANSFER_WRITE_BIT;
+		srcStageMask |= VK_PIPELINE_STAGE_TRANSFER_BIT;
 	}
-	barrer0.AddImage(
+	if (!inpass) barrer0.AddImage(
 		buffers->PPImage[0].get(),
 		VK_IMAGE_LAYOUT_UNDEFINED,
 		VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
-		VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_COLOR_ATTACHMENT_READ_BIT | VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT,
+		VK_ACCESS_TRANSFER_READ_BIT | VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_COLOR_ATTACHMENT_READ_BIT | VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT,
 		VK_ACCESS_TRANSFER_WRITE_BIT);
-	barrer0.Execute(
+	if (!inpass || HitData) barrer0.Execute(
 		Commands->GetDrawCommands(),
 		srcStageMask,
 		VK_PIPELINE_STAGE_TRANSFER_BIT);
@@ -1088,7 +1116,7 @@ void VulkanRenderDevice::BlitSceneToPostprocess()
 		resolve.dstSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
 		resolve.dstSubresource.layerCount = 1;
 		resolve.extent = { (uint32_t)buffers->ColorBuffer->width, (uint32_t)buffers->ColorBuffer->height, 1 };
-		cmdbuffer->resolveImage(
+		if (!inpass) cmdbuffer->resolveImage(
 			buffers->ColorBuffer->image, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
 			buffers->PPImage[0]->image, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
 			1, &resolve);
@@ -1134,9 +1162,9 @@ void VulkanRenderDevice::BlitSceneToPostprocess()
 	PipelineBarrier barrier1;
 	barrier1.AddImage(
 		buffers->PPImage[0].get(),
-		VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
+		inpass ? VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL : VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
 		VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,
-		VK_ACCESS_TRANSFER_WRITE_BIT,
+		inpass ? VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT : VK_ACCESS_TRANSFER_WRITE_BIT,
 		VK_ACCESS_SHADER_READ_BIT);
 	if (HitData)
 	{
@@ -1149,7 +1177,7 @@ void VulkanRenderDevice::BlitSceneToPostprocess()
 	}
 	barrier1.Execute(
 		Commands->GetDrawCommands(),
-		VK_PIPELINE_STAGE_TRANSFER_BIT,
+		(inpass ? VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT : VK_PIPELINE_STAGE_TRANSFER_BIT) | (HitData ? VK_PIPELINE_STAGE_TRANSFER_BIT : 0),
 		HitData ? VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT | VK_PIPELINE_STAGE_TRANSFER_BIT : VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT);
 
 	if (HitData)
@@ -1513,3 +1541,5 @@ void VulkanRenderDevice::DrawPresentTexture(int width, int height)
 		.AddImage(Commands->SwapChain->GetImage(Commands->PresentImageIndex), VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, VK_IMAGE_LAYOUT_PRESENT_SRC_KHR, VK_ACCESS_COLOR_ATTACHMENT_READ_BIT | VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT, 0)
 		.Execute(cmdbuffer, VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT, VK_PIPELINE_STAGE_ALL_COMMANDS_BIT);
 }
+
+#include "VulkanValidationProbe.h"

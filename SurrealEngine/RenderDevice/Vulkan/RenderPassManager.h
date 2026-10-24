@@ -19,6 +19,7 @@ public:
 
 	void CreateRenderPass();
 	void CreatePipelines();
+	VulkanRenderPass* GetScenePass(bool continuation, bool discardHit, bool noHit = false) const;
 
 	void CreatePresentRenderPass();
 	void CreatePresentPipeline();
@@ -29,17 +30,24 @@ public:
 
 	PipelineState* GetPipeline(uint32_t polyflags);
 	PipelineState* GetEndFlashPipeline();
-	PipelineState* GetLinePipeline(bool occludeLines) { return &Scene.LinePipeline[occludeLines]; }
-	PipelineState* GetPointPipeline(bool occludeLines) { return &Scene.PointPipeline[occludeLines]; }
+	PipelineState* GetLinePipeline(bool occludeLines);
+	PipelineState* GetPointPipeline(bool occludeLines);
 
 	struct
 	{
 		std::unique_ptr<VulkanPipelineLayout> BindlessPipelineLayout;
 		std::unique_ptr<VulkanRenderPass> RenderPass;
 		std::unique_ptr<VulkanRenderPass> RenderPassContinue;
-		PipelineState Pipeline[33];
-		PipelineState LinePipeline[2];
-		PipelineState PointPipeline[2];
+		std::unique_ptr<VulkanRenderPass> RenderPassDiscardHit;
+		std::unique_ptr<VulkanRenderPass> RenderPassContinueDiscardHit;
+		std::unique_ptr<VulkanRenderPass> RenderPassNoHit;
+		std::unique_ptr<VulkanRenderPass> RenderPassContinueNoHit;
+		struct PipelineSet
+		{
+			PipelineState Pipeline[33];
+			PipelineState LinePipeline[2];
+			PipelineState PointPipeline[2];
+		} Pipelines[2];
 	} Scene;
 
 	struct

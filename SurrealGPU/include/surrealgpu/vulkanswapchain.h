@@ -27,6 +27,7 @@ public:
 
 	void Create(int width, int height, int imageCount, bool vsync, bool hdr, bool preferMailbox = false);
 	bool Lost() const { return lost; }
+	bool SurfaceLost() const { return surfaceLost; }
 
 	int Width() const { return actualExtent.width; }
 	int Height() const { return actualExtent.height; }
@@ -52,6 +53,7 @@ private:
 
 	VulkanDevice* device = nullptr;
 	bool lost = true;
+	bool surfaceLost = false;
 
 	VkExtent2D actualExtent = {};
 	VkExtent2D requestedExtent = {};

@@ -19,16 +19,15 @@ SinkingShip2 → DeepUnder1Odin → DeepUnder3 exit fixtures still pass. These a
 checks, not a complete campaign traversal. HelLift has no suitable clear interval
 for the current rope fixture, so that rope case is not validated.
 
-**Performance remains active work.** Native 4x-MSAA Hel3a now shows its fire effects,
-but its initial particle build fell to67.64 displayed FPS. Local reflection caches,
-interned property names and the original hidden-particle guard reduced particle
-CPU time to0.80ms and raised the current sample to92.25FPS. SailingShip measured
-105.83FPS; a preceding HelLift checkpoint measured119.17FPS. Hardware refresh stays
-120Hz and Rune's per-app rule is unchanged. Do not advertise120FPS throughout the
-campaign. The next investigation is native rendering/MSAA bandwidth, with a bounded
-no-MSAA diagnostic control reaching113.80FPS. Default resolution and 4x-MSAA
-remain unchanged. See VULKAN-OPTIMIZATION-PLAN.md under Docs/RunePort; its
-renderer changes are proposals, not implemented work.
+**Latest priority: get the game working.** Further graphics/heat tuning is deferred.
+The renderer now omits its unused selection output on Android, fixes dynamic
+viewport restoration and depth barriers, and recovers a lost Android Vulkan
+surface after HOME/resume. Three resume cycles and native 4x pixel/hit/bloom
+validation pass. Read [RENDERER-FIXES.md](Docs/RunePort/RENDERER-FIXES.md).
+Short optimized samples reached118FPS, but a longer sample fell to101.59FPS as
+available GPU clocks changed. This does not establish sustained120FPS or a
+controlled speedup. In-pass resolve and store-discard experiments default off.
+Continue campaign progression, enemy mechanics and blockers with native4x checks.
 
 No new game assets or saves belong in Git. The v0.6.1 pickup release is the last
 published release until a newer release is explicitly recorded. Current development

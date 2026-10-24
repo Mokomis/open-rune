@@ -1,3 +1,5 @@
+> Follow-up: see [RENDERER-FIXES.md](RENDERER-FIXES.md) for implemented changes, selected defaults and validation. This document retains the original proposal.
+
 # Native Vulkan bandwidth optimization plan
 
 October 24, 2026. Read-only source audit; neither experiment below is implemented

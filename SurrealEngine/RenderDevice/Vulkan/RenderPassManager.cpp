@@ -85,252 +85,253 @@ PipelineState* RenderPassManager::GetPipeline(uint32_t PolyFlags)
 		index = 32;
 	}
 
-	return &Scene.Pipeline[index];
+	return &Scene.Pipelines[renderer->OmitsHitOutput()].Pipeline[index];
 }
 
 PipelineState* RenderPassManager::GetEndFlashPipeline()
 {
-	return &Scene.Pipeline[2];
+	return &Scene.Pipelines[renderer->OmitsHitOutput()].Pipeline[2];
 }
 
 void RenderPassManager::CreatePipelines()
 {
-	const std::vector<uint32_t>& vertShader = renderer->Shaders->Scene.VertexShader;
-	const std::vector<uint32_t>& fragShader = renderer->Shaders->Scene.FragmentShader;
-	const std::vector<uint32_t>& fragShaderAlphaTest = renderer->Shaders->Scene.FragmentShaderAlphaTest;
-	VulkanPipelineLayout* layout = Scene.BindlessPipelineLayout.get();
-	static const char* debugName = "ScenePipeline";
-
-	for (int i = 0; i < 33; i++)
+	for (int noHit = 0; noHit < 2; noHit++)
 	{
-		GraphicsPipelineBuilder builder;
-		builder.AddVertexShader(vertShader);
-		builder.Viewport(0.0f, 0.0f, (float)renderer->Textures->Scene->Width, (float)renderer->Textures->Scene->Height);
-		builder.Scissor(0, 0, renderer->Textures->Scene->Width, renderer->Textures->Scene->Height);
-		builder.Topology(VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST);
-		builder.Cull(VK_CULL_MODE_NONE, VK_FRONT_FACE_CLOCKWISE);
-		builder.AddVertexBufferBinding(0, sizeof(SceneVertex));
-		builder.AddVertexAttribute(0, 0, VK_FORMAT_R32_UINT, offsetof(SceneVertex, Flags));
-		builder.AddVertexAttribute(1, 0, VK_FORMAT_R32G32B32_SFLOAT, offsetof(SceneVertex, Position));
-		builder.AddVertexAttribute(2, 0, VK_FORMAT_R32G32_SFLOAT, offsetof(SceneVertex, TexCoord));
-		builder.AddVertexAttribute(3, 0, VK_FORMAT_R32G32_SFLOAT, offsetof(SceneVertex, TexCoord2));
-		builder.AddVertexAttribute(4, 0, VK_FORMAT_R32G32_SFLOAT, offsetof(SceneVertex, TexCoord3));
-		builder.AddVertexAttribute(5, 0, VK_FORMAT_R32G32_SFLOAT, offsetof(SceneVertex, TexCoord4));
-		builder.AddVertexAttribute(6, 0, VK_FORMAT_R32G32B32A32_SFLOAT, offsetof(SceneVertex, Color));
-		builder.AddVertexAttribute(7, 0, VK_FORMAT_R32G32B32A32_SINT, offsetof(SceneVertex, TextureBinds));
-		builder.AddDynamicState(VK_DYNAMIC_STATE_VIEWPORT);
-		builder.AddDynamicState(VK_DYNAMIC_STATE_BLEND_CONSTANTS);
-		builder.Layout(layout);
-		builder.RenderPass(Scene.RenderPass.get());
+		auto& shaders = noHit ? renderer->Shaders->SceneNoHit : renderer->Shaders->Scene;
+		auto& pipelines = Scene.Pipelines[noHit];
+		const std::vector<uint32_t>& vertShader = shaders.VertexShader;
+		const std::vector<uint32_t>& fragShader = shaders.FragmentShader;
+		const std::vector<uint32_t>& fragShaderAlphaTest = shaders.FragmentShaderAlphaTest;
+		VulkanPipelineLayout* layout = Scene.BindlessPipelineLayout.get();
+		static const char* debugName = "ScenePipeline";
 
-		// Avoid clipping the weapon. The UE1 engine clips the geometry anyway.
-		if (renderer->Device.get()->EnabledFeatures.Features.depthClamp)
-			builder.DepthClampEnable(true);
-
-		if (i < 32)
+		for (int i = 0; i < 33; i++)
 		{
-			ColorBlendAttachmentBuilder colorblend;
-			switch (i & 3)
-			{
-			case 0: // PF_Translucent
-				colorblend.BlendMode(VK_BLEND_OP_ADD, VK_BLEND_FACTOR_ONE, VK_BLEND_FACTOR_ONE_MINUS_SRC_COLOR);
-				builder.DepthBias(true, -1.0f, 0.0f, -1.0f);
-				break;
-			case 1: // PF_Modulated
-				colorblend.BlendMode(VK_BLEND_OP_ADD, VK_BLEND_FACTOR_DST_COLOR, VK_BLEND_FACTOR_SRC_COLOR);
-				builder.DepthBias(true, -1.0f, 0.0f, -1.0f);
-				break;
-			case 2: // PF_Highlighted
-				colorblend.BlendMode(VK_BLEND_OP_ADD, VK_BLEND_FACTOR_ONE, VK_BLEND_FACTOR_ONE_MINUS_SRC_ALPHA);
-				builder.DepthBias(true, -1.0f, 0.0f, -1.0f);
-				break;
-			case 3:
-				colorblend.BlendMode(VK_BLEND_OP_ADD, VK_BLEND_FACTOR_ONE, VK_BLEND_FACTOR_ZERO); // Hmm, is it faster to keep the blend mode enabled or to toggle it?
-				break;
-			}
+			GraphicsPipelineBuilder builder;
+			builder.AddVertexShader(vertShader);
+			builder.Viewport(0.0f, 0.0f, (float)renderer->Textures->Scene->Width, (float)renderer->Textures->Scene->Height);
+			builder.Scissor(0, 0, renderer->Textures->Scene->Width, renderer->Textures->Scene->Height);
+			builder.Topology(VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST);
+			builder.Cull(VK_CULL_MODE_NONE, VK_FRONT_FACE_CLOCKWISE);
+			builder.AddVertexBufferBinding(0, sizeof(SceneVertex));
+			builder.AddVertexAttribute(0, 0, VK_FORMAT_R32_UINT, offsetof(SceneVertex, Flags));
+			builder.AddVertexAttribute(1, 0, VK_FORMAT_R32G32B32_SFLOAT, offsetof(SceneVertex, Position));
+			builder.AddVertexAttribute(2, 0, VK_FORMAT_R32G32_SFLOAT, offsetof(SceneVertex, TexCoord));
+			builder.AddVertexAttribute(3, 0, VK_FORMAT_R32G32_SFLOAT, offsetof(SceneVertex, TexCoord2));
+			builder.AddVertexAttribute(4, 0, VK_FORMAT_R32G32_SFLOAT, offsetof(SceneVertex, TexCoord3));
+			builder.AddVertexAttribute(5, 0, VK_FORMAT_R32G32_SFLOAT, offsetof(SceneVertex, TexCoord4));
+			builder.AddVertexAttribute(6, 0, VK_FORMAT_R32G32B32A32_SFLOAT, offsetof(SceneVertex, Color));
+			builder.AddVertexAttribute(7, 0, VK_FORMAT_R32G32B32A32_SINT, offsetof(SceneVertex, TextureBinds));
+			builder.AddDynamicState(VK_DYNAMIC_STATE_VIEWPORT);
+			builder.AddDynamicState(VK_DYNAMIC_STATE_BLEND_CONSTANTS);
+			builder.Layout(layout);
+			builder.RenderPass(noHit ? Scene.RenderPassNoHit.get() : Scene.RenderPass.get());
 
-			if (i & 4) // PF_Invisible
-			{
-				colorblend.ColorWriteMask(0);
-			}
+			// Avoid clipping the weapon. The UE1 engine clips the geometry anyway.
+			if (renderer->Device.get()->EnabledFeatures.Features.depthClamp)
+				builder.DepthClampEnable(true);
 
-			if (i & 8) // PF_Occlude
+			if (i < 32)
 			{
-				builder.DepthStencilEnable(true, true, false);
-			}
-			else
-			{
-				builder.DepthStencilEnable(true, false, false);
-			}
+				ColorBlendAttachmentBuilder colorblend;
+				switch (i & 3)
+				{
+				case 0: // PF_Translucent
+					colorblend.BlendMode(VK_BLEND_OP_ADD, VK_BLEND_FACTOR_ONE, VK_BLEND_FACTOR_ONE_MINUS_SRC_COLOR);
+					builder.DepthBias(true, -1.0f, 0.0f, -1.0f);
+					break;
+				case 1: // PF_Modulated
+					colorblend.BlendMode(VK_BLEND_OP_ADD, VK_BLEND_FACTOR_DST_COLOR, VK_BLEND_FACTOR_SRC_COLOR);
+					builder.DepthBias(true, -1.0f, 0.0f, -1.0f);
+					break;
+				case 2: // PF_Highlighted
+					colorblend.BlendMode(VK_BLEND_OP_ADD, VK_BLEND_FACTOR_ONE, VK_BLEND_FACTOR_ONE_MINUS_SRC_ALPHA);
+					builder.DepthBias(true, -1.0f, 0.0f, -1.0f);
+					break;
+				case 3:
+					colorblend.BlendMode(VK_BLEND_OP_ADD, VK_BLEND_FACTOR_ONE, VK_BLEND_FACTOR_ZERO); // Hmm, is it faster to keep the blend mode enabled or to toggle it?
+					break;
+				}
 
-			if (i & 16) // PF_Masked
+				if (i & 4) // PF_Invisible
+				{
+					colorblend.ColorWriteMask(0);
+				}
+
+				if (i & 8) // PF_Occlude
+				{
+					builder.DepthStencilEnable(true, true, false);
+				}
+				else
+				{
+					builder.DepthStencilEnable(true, false, false);
+				}
+
+				if (i & 16) // PF_Masked
+					builder.AddFragmentShader(fragShaderAlphaTest);
+				else
+					builder.AddFragmentShader(fragShader);
+
+				builder.AddColorBlendAttachment(colorblend.Create());
+				if (!noHit) builder.AddColorBlendAttachment(ColorBlendAttachmentBuilder().Create());
+			}
+			else // PF_SubpixelFont
+			{
 				builder.AddFragmentShader(fragShaderAlphaTest);
-			else
-				builder.AddFragmentShader(fragShader);
+				builder.AddColorBlendAttachment(ColorBlendAttachmentBuilder()
+					.BlendMode(VK_BLEND_OP_ADD, VK_BLEND_FACTOR_CONSTANT_COLOR, VK_BLEND_FACTOR_ONE_MINUS_SRC_COLOR)
+					.Create());
+				if (!noHit) builder.AddColorBlendAttachment(ColorBlendAttachmentBuilder().Create());
+			}
 
-			builder.AddColorBlendAttachment(colorblend.Create());
-			builder.AddColorBlendAttachment(ColorBlendAttachmentBuilder().Create());
-		}
-		else // PF_SubpixelFont
-		{
-			builder.AddFragmentShader(fragShaderAlphaTest);
-			builder.AddColorBlendAttachment(ColorBlendAttachmentBuilder()
-				.BlendMode(VK_BLEND_OP_ADD, VK_BLEND_FACTOR_CONSTANT_COLOR, VK_BLEND_FACTOR_ONE_MINUS_SRC_COLOR)
-				.Create());
-			builder.AddColorBlendAttachment(ColorBlendAttachmentBuilder().Create());
+			builder.RasterizationSamples(renderer->Textures->Scene->SceneSamples);
+			builder.DebugName(debugName);
+
+			pipelines.Pipeline[i].Pipeline = builder.Create(renderer->Device.get());
 		}
 
-		builder.RasterizationSamples(renderer->Textures->Scene->SceneSamples);
-		builder.DebugName(debugName);
-
-		Scene.Pipeline[i].Pipeline = builder.Create(renderer->Device.get());
-	}
-
-	// Line pipeline
-	for (int i = 0; i < 2; i++)
-	{
-		GraphicsPipelineBuilder builder;
-		builder.AddVertexShader(vertShader);
-		builder.Viewport(0.0f, 0.0f, (float)renderer->Textures->Scene->Width, (float)renderer->Textures->Scene->Height);
-		builder.Scissor(0, 0, renderer->Textures->Scene->Width, renderer->Textures->Scene->Height);
-		builder.Topology(VK_PRIMITIVE_TOPOLOGY_LINE_LIST);
-		builder.Cull(VK_CULL_MODE_NONE, VK_FRONT_FACE_CLOCKWISE);
-		builder.AddVertexBufferBinding(0, sizeof(SceneVertex));
-		builder.AddVertexAttribute(0, 0, VK_FORMAT_R32_UINT, offsetof(SceneVertex, Flags));
-		builder.AddVertexAttribute(1, 0, VK_FORMAT_R32G32B32_SFLOAT, offsetof(SceneVertex, Position));
-		builder.AddVertexAttribute(2, 0, VK_FORMAT_R32G32_SFLOAT, offsetof(SceneVertex, TexCoord));
-		builder.AddVertexAttribute(3, 0, VK_FORMAT_R32G32_SFLOAT, offsetof(SceneVertex, TexCoord2));
-		builder.AddVertexAttribute(4, 0, VK_FORMAT_R32G32_SFLOAT, offsetof(SceneVertex, TexCoord3));
-		builder.AddVertexAttribute(5, 0, VK_FORMAT_R32G32_SFLOAT, offsetof(SceneVertex, TexCoord4));
-		builder.AddVertexAttribute(6, 0, VK_FORMAT_R32G32B32A32_SFLOAT, offsetof(SceneVertex, Color));
-		builder.AddVertexAttribute(7, 0, VK_FORMAT_R32G32B32A32_SINT, offsetof(SceneVertex, TextureBinds));
-		builder.AddDynamicState(VK_DYNAMIC_STATE_VIEWPORT);
-		builder.AddDynamicState(VK_DYNAMIC_STATE_BLEND_CONSTANTS);
-		builder.Layout(layout);
-		builder.RenderPass(Scene.RenderPass.get());
-
-		builder.AddColorBlendAttachment(ColorBlendAttachmentBuilder().BlendMode(VK_BLEND_OP_ADD, VK_BLEND_FACTOR_ONE, VK_BLEND_FACTOR_ONE_MINUS_SRC_ALPHA).Create());
-		builder.AddColorBlendAttachment(ColorBlendAttachmentBuilder().Create());
-
-		builder.DepthStencilEnable(true, true, false);
-		builder.AddFragmentShader(fragShader);
-
-		builder.RasterizationSamples(renderer->Textures->Scene->SceneSamples);
-		builder.DebugName(debugName);
-
-		Scene.LinePipeline[i].Pipeline = builder.Create(renderer->Device.get());
-
-		if (i == 0)
+		// Line pipeline
+		for (int i = 0; i < 2; i++)
 		{
-			Scene.LinePipeline[i].MinDepth = 0.0f;
-			Scene.LinePipeline[i].MaxDepth = 0.1f;
+			GraphicsPipelineBuilder builder;
+			builder.AddVertexShader(vertShader);
+			builder.Viewport(0.0f, 0.0f, (float)renderer->Textures->Scene->Width, (float)renderer->Textures->Scene->Height);
+			builder.Scissor(0, 0, renderer->Textures->Scene->Width, renderer->Textures->Scene->Height);
+			builder.Topology(VK_PRIMITIVE_TOPOLOGY_LINE_LIST);
+			builder.Cull(VK_CULL_MODE_NONE, VK_FRONT_FACE_CLOCKWISE);
+			builder.AddVertexBufferBinding(0, sizeof(SceneVertex));
+			builder.AddVertexAttribute(0, 0, VK_FORMAT_R32_UINT, offsetof(SceneVertex, Flags));
+			builder.AddVertexAttribute(1, 0, VK_FORMAT_R32G32B32_SFLOAT, offsetof(SceneVertex, Position));
+			builder.AddVertexAttribute(2, 0, VK_FORMAT_R32G32_SFLOAT, offsetof(SceneVertex, TexCoord));
+			builder.AddVertexAttribute(3, 0, VK_FORMAT_R32G32_SFLOAT, offsetof(SceneVertex, TexCoord2));
+			builder.AddVertexAttribute(4, 0, VK_FORMAT_R32G32_SFLOAT, offsetof(SceneVertex, TexCoord3));
+			builder.AddVertexAttribute(5, 0, VK_FORMAT_R32G32_SFLOAT, offsetof(SceneVertex, TexCoord4));
+			builder.AddVertexAttribute(6, 0, VK_FORMAT_R32G32B32A32_SFLOAT, offsetof(SceneVertex, Color));
+			builder.AddVertexAttribute(7, 0, VK_FORMAT_R32G32B32A32_SINT, offsetof(SceneVertex, TextureBinds));
+			builder.AddDynamicState(VK_DYNAMIC_STATE_VIEWPORT);
+			builder.AddDynamicState(VK_DYNAMIC_STATE_BLEND_CONSTANTS);
+			builder.Layout(layout);
+			builder.RenderPass(noHit ? Scene.RenderPassNoHit.get() : Scene.RenderPass.get());
+
+			builder.AddColorBlendAttachment(ColorBlendAttachmentBuilder().BlendMode(VK_BLEND_OP_ADD, VK_BLEND_FACTOR_ONE, VK_BLEND_FACTOR_ONE_MINUS_SRC_ALPHA).Create());
+			if (!noHit) builder.AddColorBlendAttachment(ColorBlendAttachmentBuilder().Create());
+
+			builder.DepthStencilEnable(true, true, false);
+			builder.AddFragmentShader(fragShader);
+
+			builder.RasterizationSamples(renderer->Textures->Scene->SceneSamples);
+			builder.DebugName(debugName);
+
+			pipelines.LinePipeline[i].Pipeline = builder.Create(renderer->Device.get());
+
+			if (i == 0)
+			{
+				pipelines.LinePipeline[i].MinDepth = 0.0f;
+				pipelines.LinePipeline[i].MaxDepth = 0.1f;
+			}
 		}
-	}
 
-	// Point pipeline
-	for (int i = 0; i < 2; i++)
-	{
-		GraphicsPipelineBuilder builder;
-		builder.AddVertexShader(vertShader);
-		builder.AddFragmentShader(fragShader);
-		builder.Viewport(0.0f, 0.0f, (float)renderer->Textures->Scene->Width, (float)renderer->Textures->Scene->Height);
-		builder.Scissor(0, 0, renderer->Textures->Scene->Width, renderer->Textures->Scene->Height);
-		builder.Topology(VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST);
-		builder.Cull(VK_CULL_MODE_NONE, VK_FRONT_FACE_CLOCKWISE);
-		builder.AddVertexBufferBinding(0, sizeof(SceneVertex));
-		builder.AddVertexAttribute(0, 0, VK_FORMAT_R32_UINT, offsetof(SceneVertex, Flags));
-		builder.AddVertexAttribute(1, 0, VK_FORMAT_R32G32B32_SFLOAT, offsetof(SceneVertex, Position));
-		builder.AddVertexAttribute(2, 0, VK_FORMAT_R32G32_SFLOAT, offsetof(SceneVertex, TexCoord));
-		builder.AddVertexAttribute(3, 0, VK_FORMAT_R32G32_SFLOAT, offsetof(SceneVertex, TexCoord2));
-		builder.AddVertexAttribute(4, 0, VK_FORMAT_R32G32_SFLOAT, offsetof(SceneVertex, TexCoord3));
-		builder.AddVertexAttribute(5, 0, VK_FORMAT_R32G32_SFLOAT, offsetof(SceneVertex, TexCoord4));
-		builder.AddVertexAttribute(6, 0, VK_FORMAT_R32G32B32A32_SFLOAT, offsetof(SceneVertex, Color));
-		builder.AddVertexAttribute(7, 0, VK_FORMAT_R32G32B32A32_SINT, offsetof(SceneVertex, TextureBinds));
-		builder.AddDynamicState(VK_DYNAMIC_STATE_VIEWPORT);
-		builder.AddDynamicState(VK_DYNAMIC_STATE_BLEND_CONSTANTS);
-		builder.Layout(layout);
-		builder.RenderPass(Scene.RenderPass.get());
-
-		builder.AddColorBlendAttachment(ColorBlendAttachmentBuilder().BlendMode(VK_BLEND_OP_ADD, VK_BLEND_FACTOR_ONE, VK_BLEND_FACTOR_ONE_MINUS_SRC_ALPHA).Create());
-		builder.AddColorBlendAttachment(ColorBlendAttachmentBuilder().Create());
-
-		builder.DepthStencilEnable(true, true, false);
-		builder.RasterizationSamples(renderer->Textures->Scene->SceneSamples);
-		builder.DebugName(debugName);
-
-		Scene.PointPipeline[i].Pipeline = builder.Create(renderer->Device.get());
-
-		if (i == 0)
+		// Point pipeline
+		for (int i = 0; i < 2; i++)
 		{
-			Scene.PointPipeline[i].MinDepth = 0.0f;
-			Scene.PointPipeline[i].MaxDepth = 0.1f;
+			GraphicsPipelineBuilder builder;
+			builder.AddVertexShader(vertShader);
+			builder.AddFragmentShader(fragShader);
+			builder.Viewport(0.0f, 0.0f, (float)renderer->Textures->Scene->Width, (float)renderer->Textures->Scene->Height);
+			builder.Scissor(0, 0, renderer->Textures->Scene->Width, renderer->Textures->Scene->Height);
+			builder.Topology(VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST);
+			builder.Cull(VK_CULL_MODE_NONE, VK_FRONT_FACE_CLOCKWISE);
+			builder.AddVertexBufferBinding(0, sizeof(SceneVertex));
+			builder.AddVertexAttribute(0, 0, VK_FORMAT_R32_UINT, offsetof(SceneVertex, Flags));
+			builder.AddVertexAttribute(1, 0, VK_FORMAT_R32G32B32_SFLOAT, offsetof(SceneVertex, Position));
+			builder.AddVertexAttribute(2, 0, VK_FORMAT_R32G32_SFLOAT, offsetof(SceneVertex, TexCoord));
+			builder.AddVertexAttribute(3, 0, VK_FORMAT_R32G32_SFLOAT, offsetof(SceneVertex, TexCoord2));
+			builder.AddVertexAttribute(4, 0, VK_FORMAT_R32G32_SFLOAT, offsetof(SceneVertex, TexCoord3));
+			builder.AddVertexAttribute(5, 0, VK_FORMAT_R32G32_SFLOAT, offsetof(SceneVertex, TexCoord4));
+			builder.AddVertexAttribute(6, 0, VK_FORMAT_R32G32B32A32_SFLOAT, offsetof(SceneVertex, Color));
+			builder.AddVertexAttribute(7, 0, VK_FORMAT_R32G32B32A32_SINT, offsetof(SceneVertex, TextureBinds));
+			builder.AddDynamicState(VK_DYNAMIC_STATE_VIEWPORT);
+			builder.AddDynamicState(VK_DYNAMIC_STATE_BLEND_CONSTANTS);
+			builder.Layout(layout);
+			builder.RenderPass(noHit ? Scene.RenderPassNoHit.get() : Scene.RenderPass.get());
+
+			builder.AddColorBlendAttachment(ColorBlendAttachmentBuilder().BlendMode(VK_BLEND_OP_ADD, VK_BLEND_FACTOR_ONE, VK_BLEND_FACTOR_ONE_MINUS_SRC_ALPHA).Create());
+			if (!noHit) builder.AddColorBlendAttachment(ColorBlendAttachmentBuilder().Create());
+
+			builder.DepthStencilEnable(true, true, false);
+			builder.RasterizationSamples(renderer->Textures->Scene->SceneSamples);
+			builder.DebugName(debugName);
+
+			pipelines.PointPipeline[i].Pipeline = builder.Create(renderer->Device.get());
+
+			if (i == 0)
+			{
+				pipelines.PointPipeline[i].MinDepth = 0.0f;
+				pipelines.PointPipeline[i].MaxDepth = 0.1f;
+			}
 		}
 	}
 }
 
+PipelineState* RenderPassManager::GetLinePipeline(bool occludeLines)
+{
+	return &Scene.Pipelines[renderer->OmitsHitOutput()].LinePipeline[occludeLines];
+}
+
+PipelineState* RenderPassManager::GetPointPipeline(bool occludeLines)
+{
+	return &Scene.Pipelines[renderer->OmitsHitOutput()].PointPipeline[occludeLines];
+}
+
+VulkanRenderPass* RenderPassManager::GetScenePass(bool continuation, bool discardHit, bool noHit) const
+{
+	if (noHit) return continuation ? Scene.RenderPassContinueNoHit.get() : Scene.RenderPassNoHit.get();
+	if (discardHit)
+		return continuation ? Scene.RenderPassContinueDiscardHit.get() : Scene.RenderPassDiscardHit.get();
+	return continuation ? Scene.RenderPassContinue.get() : Scene.RenderPass.get();
+}
+
 void RenderPassManager::CreateRenderPass()
 {
-	Scene.RenderPass = RenderPassBuilder()
-		.AddAttachment(
-			VK_FORMAT_R16G16B16A16_SFLOAT,
-			renderer->Textures->Scene->SceneSamples,
-			VK_ATTACHMENT_LOAD_OP_CLEAR,
-			VK_ATTACHMENT_STORE_OP_STORE,
-			VK_IMAGE_LAYOUT_UNDEFINED,
-			VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL)
-		.AddAttachment(
-			VK_FORMAT_R32_UINT,
-			renderer->Textures->Scene->SceneSamples,
-			VK_ATTACHMENT_LOAD_OP_CLEAR,
-			VK_ATTACHMENT_STORE_OP_STORE,
-			VK_IMAGE_LAYOUT_UNDEFINED,
-			VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL)
-		.AddDepthStencilAttachment(
-			VK_FORMAT_D32_SFLOAT,
-			renderer->Textures->Scene->SceneSamples,
-			VK_ATTACHMENT_LOAD_OP_CLEAR,
-			VK_ATTACHMENT_STORE_OP_STORE,
-			VK_ATTACHMENT_LOAD_OP_DONT_CARE,
-			VK_ATTACHMENT_STORE_OP_DONT_CARE,
-			VK_IMAGE_LAYOUT_UNDEFINED,
-			VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL)
-		.AddSubpass()
-		.AddSubpassColorAttachmentRef(0, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL)
-		.AddSubpassColorAttachmentRef(1, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL)
-		.AddSubpassDepthStencilAttachmentRef(2, VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL)
-		.DebugName("SceneRenderPass")
-		.Create(renderer->Device.get());
-
-	Scene.RenderPassContinue = RenderPassBuilder()
-		.AddAttachment(
-			VK_FORMAT_R16G16B16A16_SFLOAT,
-			renderer->Textures->Scene->SceneSamples,
-			VK_ATTACHMENT_LOAD_OP_LOAD,
-			VK_ATTACHMENT_STORE_OP_STORE,
-			VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL,
-			VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL)
-		.AddAttachment(
-			VK_FORMAT_R32_UINT,
-			renderer->Textures->Scene->SceneSamples,
-			VK_ATTACHMENT_LOAD_OP_LOAD,
-			VK_ATTACHMENT_STORE_OP_STORE,
-			VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL,
-			VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL)
-		.AddDepthStencilAttachment(
-			VK_FORMAT_D32_SFLOAT,
-			renderer->Textures->Scene->SceneSamples,
-			VK_ATTACHMENT_LOAD_OP_LOAD,
-			VK_ATTACHMENT_STORE_OP_STORE,
-			VK_ATTACHMENT_LOAD_OP_DONT_CARE,
-			VK_ATTACHMENT_STORE_OP_DONT_CARE,
-			VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL,
-			VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL)
-		.AddSubpass()
-		.AddSubpassColorAttachmentRef(0, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL)
-		.AddSubpassColorAttachmentRef(1, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL)
-		.AddSubpassDepthStencilAttachmentRef(2, VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL)
-		.DebugName("SceneRenderPassContinue")
-		.Create(renderer->Device.get());
+	// Load/store operations do not affect render-pass compatibility. All four
+	// variants share pipelines and framebuffer; selection frames retain hit data.
+	auto create = [&](bool continuation, bool discardHit, bool noHit = false)
+	{
+		const auto load = continuation ? VK_ATTACHMENT_LOAD_OP_LOAD : VK_ATTACHMENT_LOAD_OP_CLEAR;
+		RenderPassBuilder builder;
+		builder.AddAttachment(VK_FORMAT_R16G16B16A16_SFLOAT, renderer->Textures->Scene->SceneSamples,
+				load, VK_ATTACHMENT_STORE_OP_STORE,
+				VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL)
+			.AddAttachment(VK_FORMAT_R32_UINT, renderer->Textures->Scene->SceneSamples,
+				noHit || (continuation && discardHit) ? VK_ATTACHMENT_LOAD_OP_DONT_CARE : load,
+				discardHit ? VK_ATTACHMENT_STORE_OP_DONT_CARE : VK_ATTACHMENT_STORE_OP_STORE,
+				VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL)
+			.AddDepthStencilAttachment(VK_FORMAT_D32_SFLOAT, renderer->Textures->Scene->SceneSamples,
+				load, VK_ATTACHMENT_STORE_OP_STORE,
+				VK_ATTACHMENT_LOAD_OP_DONT_CARE, VK_ATTACHMENT_STORE_OP_DONT_CARE,
+				VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL, VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL);
+		if (renderer->UsesInPassResolve())
+			builder.AddAttachment(VK_FORMAT_R16G16B16A16_SFLOAT, VK_SAMPLE_COUNT_1_BIT,
+				VK_ATTACHMENT_LOAD_OP_DONT_CARE, VK_ATTACHMENT_STORE_OP_STORE,
+				VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL);
+		builder.AddSubpass()
+			.AddSubpassColorAttachmentRef(0, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL);
+		if (!noHit) builder.AddSubpassColorAttachmentRef(1, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL);
+		builder.AddSubpassDepthStencilAttachmentRef(2, VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL);
+		if (renderer->UsesInPassResolve())
+			{
+			builder.AddSubpassResolveAttachmentRef(3, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL);
+			if (!noHit) builder.AddSubpassResolveAttachmentRef(VK_ATTACHMENT_UNUSED, VK_IMAGE_LAYOUT_UNDEFINED);
+		}
+		return builder.DebugName(continuation ? "SceneContinue" : "SceneClear")
+			.Create(renderer->Device.get());
+	};
+	Scene.RenderPass = create(false, false);
+	Scene.RenderPassContinue = create(true, false);
+	Scene.RenderPassDiscardHit = create(false, true);
+	Scene.RenderPassContinueDiscardHit = create(true, true);
+	Scene.RenderPassNoHit = create(false, true, true);
+	Scene.RenderPassContinueNoHit = create(true, true, true);
 }
 
 void RenderPassManager::CreatePresentRenderPass()

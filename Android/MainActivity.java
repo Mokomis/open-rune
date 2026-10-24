@@ -320,6 +320,10 @@ public class MainActivity extends SDLActivity {
         }
         int profile=getIntent().getIntExtra("profile",0);
         if(profile>0) args.add("--profile-frames="+profile);
+        if(getIntent().getBooleanExtra("vulkanProbe",false)) args.add("--probe-vulkan");
+        if(getIntent().hasExtra("omitHit")) args.add("--render-omit-hit="+getIntent().getIntExtra("omitHit",0));
+        if(getIntent().hasExtra("inpassResolve")) args.add("--render-inpass-resolve="+getIntent().getIntExtra("inpassResolve",0));
+        if(getIntent().hasExtra("discardHit")) args.add("--render-discard-hit="+getIntent().getIntExtra("discardHit",1));
         if(getIntent().getBooleanExtra("validation",false)) args.add("--vulkan-validation");
         if(getIntent().hasExtra("overlap")) args.add("--render-overlap="+getIntent().getIntExtra("overlap",0));
         if(getIntent().hasExtra("scale")) args.add("--render-scale="+getIntent().getFloatExtra("scale",1.0f));

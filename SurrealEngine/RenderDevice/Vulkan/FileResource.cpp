@@ -34,7 +34,9 @@ std::string FileResource::readAllText(const std::string& filename)
 			layout(location = 3) out vec2 texCoord3;
 			layout(location = 4) out vec2 texCoord4;
 			layout(location = 5) out vec4 color;
+			#ifndef NO_HIT_OUTPUT
 			layout(location = 6) flat out uint hitIndex;
+			#endif
 			layout(location = 7) flat out ivec4 textureBinds;
 
 			void main()
@@ -47,7 +49,9 @@ std::string FileResource::readAllText(const std::string& filename)
 				texCoord3 = aTexCoord3;
 				texCoord4 = aTexCoord4;
 				color = aColor;
-				hitIndex = uHitIndex;
+				#ifndef NO_HIT_OUTPUT
+			hitIndex = uHitIndex;
+			#endif
 				textureBinds = aTextureBinds;
 			}
 		)";
@@ -63,11 +67,15 @@ std::string FileResource::readAllText(const std::string& filename)
 			layout(location = 3) in vec2 texCoord3;
 			layout(location = 4) in vec2 texCoord4;
 			layout(location = 5) in vec4 color;
+			#ifndef NO_HIT_OUTPUT
 			layout(location = 6) flat in uint hitIndex;
+			#endif
 			layout(location = 7) flat in ivec4 textureBinds;
 
 			layout(location = 0) out vec4 outColor;
+			#ifndef NO_HIT_OUTPUT
 			layout(location = 1) out uint outHitIndex;
+			#endif
 
 			vec4 darkClamp(vec4 c)
 			{
@@ -126,7 +134,9 @@ std::string FileResource::readAllText(const std::string& filename)
 				// Masked texels stay holes even when the whole actor is fading.
 				if ((flags & 128) != 0) outColor *= clamp(texCoord4.x, 0.0, 1.0);
 
-				outHitIndex = hitIndex;
+				#ifndef NO_HIT_OUTPUT
+			outHitIndex = hitIndex;
+			#endif
 			}
 		)";
 	}

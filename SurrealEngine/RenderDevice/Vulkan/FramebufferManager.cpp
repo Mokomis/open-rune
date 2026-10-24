@@ -11,14 +11,19 @@ FramebufferManager::FramebufferManager(VulkanRenderDevice* renderer) : renderer(
 
 void FramebufferManager::CreateSceneFramebuffer()
 {
-	SceneFramebuffer = FramebufferBuilder()
+	FramebufferBuilder builder;
+	builder
 		.RenderPass(renderer->RenderPasses->Scene.RenderPass.get())
 		.Size(renderer->Textures->Scene->Width, renderer->Textures->Scene->Height)
 		.AddAttachment(renderer->Textures->Scene->ColorBufferView.get())
 		.AddAttachment(renderer->Textures->Scene->HitBufferView.get())
-		.AddAttachment(renderer->Textures->Scene->DepthBufferView.get())
-		.DebugName("SceneFramebuffer")
+		.AddAttachment(renderer->Textures->Scene->DepthBufferView.get());
+	if (renderer->UsesInPassResolve())
+		builder.AddAttachment(renderer->Textures->Scene->PPImageView[0].get());
+	SceneFramebuffer = builder.DebugName("SceneFramebuffer")
 		.Create(renderer->Device.get());
+
+	SceneFramebufferNoHit = builder.RenderPass(renderer->RenderPasses->Scene.RenderPassNoHit.get()).DebugName("SceneFramebufferNoHit").Create(renderer->Device.get());
 
 	for (int level = 0; level < NumBloomLevels; level++)
 	{
@@ -51,6 +56,7 @@ void FramebufferManager::CreateSceneFramebuffer()
 void FramebufferManager::DestroySceneFramebuffer()
 {
 	SceneFramebuffer.reset();
+	SceneFramebufferNoHit.reset();
 	for (int level = 0; level < NumBloomLevels; level++)
 	{
 		BloomBlurLevels[level].VTextureFB.reset();

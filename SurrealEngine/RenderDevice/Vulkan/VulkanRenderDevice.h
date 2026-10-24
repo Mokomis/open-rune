@@ -24,6 +24,7 @@ public:
 	~VulkanRenderDevice();
 
 	void Flush(bool AllowPrecache) override;
+	bool Exec(std::string Cmd, OutputDevice& Ar) override;
 	void Lock(vec4 FlashScale, vec4 FlashFog, vec4 ScreenClear, uint8_t* HitData, int* HitSize) override;
 	void Unlock(bool Blit) override;
 	void DrawComplexSurface(SceneNode* Frame, SurfaceInfo& Surface, SurfaceFacet& Facet) override;
@@ -61,6 +62,8 @@ public:
 
 	int VkDeviceIndex = 0;
 	bool PreferMailbox = false;
+	bool OmitsHitOutput() const { return OmitHitThisFrame; }
+	bool UsesInPassResolve() const { return InPassResolve && Textures->Scene && Textures->Scene->SceneSamples != VK_SAMPLE_COUNT_1_BIT; }
 
 	void RunBloomPass();
 	void BloomStep(VulkanCommandBuffer* cmdbuffer, VulkanPipeline* pipeline, VulkanDescriptorSet* input, VulkanFramebuffer* output, int width, int height, const BloomPushConstants &pushconstants);
@@ -93,6 +96,13 @@ public:
 
 private:
 	void ClearTextureCache();
+	void RunValidationProbe();
+	void PrepareResolveTarget(VulkanCommandBuffer* commands, bool continuation);
+	bool InPassResolve = false;
+	bool OmitUnusedHit = false;
+	bool OmitHitThisFrame = false;
+	bool DiscardUnusedHit = false;
+	bool DiscardHitThisFrame = false;
 	void BlitSceneToPostprocess();
 
 	struct VertexReserveInfo

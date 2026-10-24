@@ -42,6 +42,7 @@ for case in a.cases:
     adb('shell','am','force-stop',package)
     adb('shell','run-as',package,'rm','-f','files/native-run.log','files/frame.ppm')
     adb('shell','am','start','-n',package+'/.MainActivity','--es','map','DM-Hildir.run',
+        '--es','saveTest','campaign-'+case,'--ei','msaa','2',
         '--ei','seed','1','--ei','frames',str(frames),'--ez','enhanced','false','--ez','upscale','false',*extras)
     log=''
     deadline=time.monotonic()+100

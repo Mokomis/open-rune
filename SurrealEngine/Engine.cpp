@@ -394,6 +394,12 @@ void Engine::Run()
 			visualFpsStart = profileDrawEnd;
 		}
 		++probeFrame;
+		if (probeFrame == 120 && commandline->HasArg("", "--probe-vulkan"))
+		{
+			OutputDevice output;
+			if (!window->GetRenderDevice()->Exec("RuneVulkanProbe", output))
+				Exception::Throw("Vulkan probe requires Vulkan renderer");
+		}
 		if (commandline->HasArg("", "--probe-camera") && LaunchInfo.IsRune() && viewport->Actor() && probeFrame%60==0)
 		{
 			auto* pawn=viewport->Actor();

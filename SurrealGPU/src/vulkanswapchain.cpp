@@ -248,9 +248,10 @@ int VulkanSwapChain::AcquireImage(VulkanSemaphore* semaphore, VulkanFence* fence
 		if (result == VK_SUBOPTIMAL_KHR) lost = true;
 		return imageIndex;
 	}
-	else if (result == VK_ERROR_OUT_OF_DATE_KHR || result == VK_ERROR_FULL_SCREEN_EXCLUSIVE_MODE_LOST_EXT)
+	else if (result == VK_ERROR_OUT_OF_DATE_KHR || result == VK_ERROR_FULL_SCREEN_EXCLUSIVE_MODE_LOST_EXT || result == VK_ERROR_SURFACE_LOST_KHR)
 	{
 		lost = true;
+		surfaceLost = result == VK_ERROR_SURFACE_LOST_KHR;
 		return -1;
 	}
 	else if (result == VK_NOT_READY || result == VK_TIMEOUT)
@@ -259,7 +260,7 @@ int VulkanSwapChain::AcquireImage(VulkanSemaphore* semaphore, VulkanFence* fence
 	}
 	else
 	{
-		VulkanError("Failed to acquire next image!");
+		VulkanError(("Failed to acquire next image (VkResult=" + std::to_string(result) + ")").c_str());
 		return -1;
 	}
 }
@@ -289,6 +290,7 @@ void VulkanSwapChain::QueuePresent(int imageIndex, VulkanSemaphore* semaphore)
 	else if (result == VK_ERROR_OUT_OF_DATE_KHR  || result == VK_ERROR_SURFACE_LOST_KHR || result == VK_ERROR_FULL_SCREEN_EXCLUSIVE_MODE_LOST_EXT)
 	{
 		lost = true;
+		surfaceLost = result == VK_ERROR_SURFACE_LOST_KHR;
 	}
 	else if (result == VK_ERROR_OUT_OF_HOST_MEMORY || result == VK_ERROR_OUT_OF_DEVICE_MEMORY)
 	{

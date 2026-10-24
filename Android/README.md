@@ -244,3 +244,14 @@ Read `../Docs/RunePort/CAMPAIGN.md` for tested coverage and remaining limits.
 ### Use button pickup
 
 Stand near the item, stop moving and tap **Use** after the current animation finishes. The Android Left Control event now falls back to Rune's legacy Ctrl binding when Left Control is unassigned; Block's separate Right Control binding is preserved. Food follows the original health rules. The end-to-end regression is `Tools/RuneValidation/android_touch_pickup.py`; it taps real Android buttons and checks both axe recovery and food consumption.
+
+### Renderer recovery and diagnostics
+
+Android gameplay omits the unused Vulkan selection output by default; actual
+selection frames retain their original path. Native resolution and 4x MSAA are
+unchanged. HOME/resume now recreates a lost Android surface without restarting
+the game; three validation-enabled cycles passed. Read RENDERER-FIXES.md under
+Docs/RunePort for evidence, performance caveats and fixture instructions.
+`--ei omitHit 0` restores the original output for diagnostics. In-pass color
+resolve (`--ei inpassResolve 1`) and unused-store discard (`--ei discardHit 1`)
+remain opt-in experiments. All three options require a fresh Activity launch.

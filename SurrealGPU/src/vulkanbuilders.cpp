@@ -1411,6 +1411,13 @@ RenderPassBuilder& RenderPassBuilder::AddSubpassColorAttachmentRef(uint32_t inde
 	return *this;
 }
 
+RenderPassBuilder& RenderPassBuilder::AddSubpassResolveAttachmentRef(uint32_t index, VkImageLayout layout)
+{
+	subpassData.back()->resolveRefs.push_back({index, layout});
+	subpasses.back().pResolveAttachments = subpassData.back()->resolveRefs.data();
+	return *this;
+}
+
 RenderPassBuilder& RenderPassBuilder::AddSubpassDepthStencilAttachmentRef(uint32_t index, VkImageLayout layout)
 {
 	VkAttachmentReference& depthAttachmentRef = subpassData.back()->depthRef;
@@ -1424,6 +1431,9 @@ RenderPassBuilder& RenderPassBuilder::AddSubpassDepthStencilAttachmentRef(uint32
 
 std::unique_ptr<VulkanRenderPass> RenderPassBuilder::Create(VulkanDevice* device)
 {
+	for (const auto& data : subpassData)
+		if (!data->resolveRefs.empty() && data->resolveRefs.size() != data->colorRefs.size())
+			throw std::runtime_error("Resolve references must match color attachment count");
 	VkRenderPass renderPass = 0;
 	VkResult result = vkCreateRenderPass(device->device, &renderPassInfo, nullptr, &renderPass);
 	device->CheckVulkanError(result, "Could not create render pass");

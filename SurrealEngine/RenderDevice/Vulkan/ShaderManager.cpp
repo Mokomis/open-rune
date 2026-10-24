@@ -9,20 +9,19 @@ ShaderManager::ShaderManager(VulkanRenderDevice* renderer) : renderer(renderer)
 {
 	GLSLCompiler::Init();
 
-	Scene.VertexShader = GLSLCompiler()
-		.Type(ShaderType::Vertex)
-		.AddSource("shaders/Scene.vert", LoadShaderCode("shaders/Scene.vert", "#extension GL_EXT_nonuniform_qualifier : enable\r\n"))
-		.Compile(renderer->Device.get());
-
-	Scene.FragmentShader = GLSLCompiler()
-		.Type(ShaderType::Fragment)
-		.AddSource("shaders/Scene.frag", LoadShaderCode("shaders/Scene.frag", "#extension GL_EXT_nonuniform_qualifier : enable\r\n#"))
-		.Compile(renderer->Device.get());
-
-	Scene.FragmentShaderAlphaTest = GLSLCompiler()
-		.Type(ShaderType::Fragment)
-		.AddSource("shaders/Scene.frag", LoadShaderCode("shaders/Scene.frag", "#extension GL_EXT_nonuniform_qualifier : enable\r\n#define ALPHATEST"))
-		.Compile(renderer->Device.get());
+	auto compileScene = [&](SceneShaders& shaders, bool noHit)
+	{
+		std::string defines = "#extension GL_EXT_nonuniform_qualifier : enable\n";
+		if (noHit) defines += "#define NO_HIT_OUTPUT\n";
+		shaders.VertexShader = GLSLCompiler().Type(ShaderType::Vertex)
+			.AddSource("shaders/Scene.vert", LoadShaderCode("shaders/Scene.vert", defines)).Compile(renderer->Device.get());
+		shaders.FragmentShader = GLSLCompiler().Type(ShaderType::Fragment)
+			.AddSource("shaders/Scene.frag", LoadShaderCode("shaders/Scene.frag", defines)).Compile(renderer->Device.get());
+		shaders.FragmentShaderAlphaTest = GLSLCompiler().Type(ShaderType::Fragment)
+			.AddSource("shaders/Scene.frag", LoadShaderCode("shaders/Scene.frag", defines + "#define ALPHATEST\n")).Compile(renderer->Device.get());
+	};
+	compileScene(Scene, false);
+	compileScene(SceneNoHit, true);
 
 	Postprocess.VertexShader = GLSLCompiler()
 		.Type(ShaderType::Vertex)
