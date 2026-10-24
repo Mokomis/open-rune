@@ -1,0 +1,320 @@
+Game: Rune Classic (Version: 1.11)
+Loaded Engine settings
+Loaded key bindings
+SHA1Sums of some system files:
+Core.u: 855ddda943e614473ad4d07707745eededf61e16
+Engine.u: 068b818ffbbfa7d698715c1fb727ea521285b3f5
+ANDROID_PACING extension=VK_GOOGLE_display_timing
+RUNE_VULKAN_INPASS_RESOLVE enabled=0
+RUNE_VULKAN_OMIT_HIT enabled=1
+RUNE_VULKAN_DISCARD_HIT enabled=0
+RUNE_VULKAN_OVERLAP enabled=1
+Vulkan device: Adreno (TM) 829
+Vulkan device type: integrated gpu
+Vulkan version: 1.4.295 (api) 512.842.44 (driver)
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+Audio device initialized
+Loaded level Entry.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Entry.Mutator0
+Loaded level DM-Hildir.run with game class RuneMultiPlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is DM-Hildir.Mutator1
+Login: Ragnar
+Logged in pawn Ragnar
+RUNE_UPSCALE mode=native scale=1.000000
+RUNE_VISUAL mode=original
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000 samples=4
+Unknown command: LANGUAGE
+Unknown command: LANGUAGE
+Unknown command: ISADDON
+ANDROID_SWAPCHAIN requested=2520x1680 current=2520x1680 buffer=1680x2520 transform=8
+ANDROID_PACING active=1 initialized=1 target_fps=120 refresh_ns=11111111 library=androidx-2.1.3
+ANDROID_PRESENT images=5 mode=1
+RUNE_ENCOUNTER_START name=PlayerStart2
+RUNE_INPUT key=W binding=MoveForward
+RUNE_INPUT_BEGIN binding=MoveForward state=PlayerWalking activeAxes=1
+RUNE_ENEMY_SPAWN class=DwarfMech health=150
+RUNE_ENEMY_GEOMETRY radius=50.000000 height=47.000000 prepivot_z=0.000000 frame_notifies=1
+RUNE_ENCOUNTER frame=60 enemy_health=150 enemy_state=Fighting enemy_anim=plant enemy_weapon=MechBlade enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Active player_xyz=-428.382172,1072.227173,-213.000000 enemy_xyz=-480.836426,1117.055176,-208.000000 distance=69.180908
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Attacking animation=S1_Walk rate=1.500000 frame=0.782582
+RUNE_PARTICLE_UNSUPPORTED class=WeaponSwipeBlue feature=generic-particle-update
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_SWEEP_HIT actor=DwarfMech0 low=4194304 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=4194304 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=4194304 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=4194304 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=4194304 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=4194304 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=4194304 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=4194304 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=4194304 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=4194304 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=4194304 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=1048576 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=1048576 high=0 caller=handaxe0
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackA rate=4.750000 frame=0.271890
+RUNE_SWEEP_HIT actor=DwarfMech0 low=1048576 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=1048576 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=1048576 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=1048576 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=1048576 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=1048576 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=1048576 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=1048576 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=1048576 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=1048576 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=1048576 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=1048576 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=1048576 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=4194304 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=4194304 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=4194304 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=4194304 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=4194304 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=4194304 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=4194304 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=4194304 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=1048576 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=1048576 high=0 caller=handaxe0
+RUNE_ENCOUNTER frame=120 enemy_health=150 enemy_state=Fighting enemy_anim=plant enemy_weapon=MechBlade enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 weapon_state=Active player_xyz=-428.382172,1072.227173,-213.000000 enemy_xyz=-480.836426,1117.055176,-208.000000 distance=69.180908
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.494157
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_PARTICLE_UNSUPPORTED class=WeaponSwipePurple feature=generic-particle-update
+RUNE_ENCOUNTER frame=180 enemy_health=150 enemy_state=FightingHigh enemy_anim=spin_cycle enemy_weapon=MechBlade enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Swinging player_xyz=-428.382172,1072.227173,-213.000000 enemy_xyz=-480.836426,1117.055176,-208.000000 distance=69.180908
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Attacking animation=S1_Walk rate=1.500000 frame=0.336744
+RUNE_INPUT_END state=PlayerWalking paused=0
+RUNE_INPUT_MOVEMENT start=-302.682251,964.802490,-173.899963 end=-428.382172,1072.227173,-213.000000 distance=169.909821
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_SWEEP_HIT actor=DwarfMech0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=32 high=0 caller=handaxe0
+RUNE_ENCOUNTER frame=240 enemy_health=120 enemy_state=Pain enemy_anim=spin_cycle enemy_weapon=MechBlade enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 weapon_state=Swinging player_xyz=-428.382172,1072.227173,-213.000000 enemy_xyz=-480.836700,1117.055054,-208.003677 distance=69.180779
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.497537
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=300 enemy_health=120 enemy_state=FightingHigh enemy_anim=spin_cycle enemy_weapon=MechBlade enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Swinging player_xyz=-428.382172,1072.227173,-213.000000 enemy_xyz=-480.836700,1117.055054,-208.003677 distance=69.180779
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.248575
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_SWEEP_HIT actor=DwarfMech0 low=1024 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=1024 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=1024 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=1024 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=1024 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=1024 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=1024 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=1024 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=1024 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=Ragnar0 low=2147483648 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=Ragnar0 low=2147483648 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=Ragnar0 low=131072 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=Ragnar0 low=131072 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=Ragnar0 low=131072 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=Ragnar0 low=131072 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=Ragnar0 low=131072 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=Ragnar0 low=131072 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=Ragnar0 low=131072 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=Ragnar0 low=131072 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=Ragnar0 low=131072 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=Ragnar0 low=131072 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=Ragnar0 low=131072 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=Ragnar0 low=131072 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=Ragnar0 low=131072 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=Ragnar0 low=131072 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=Ragnar0 low=131072 high=0 caller=MechBlade0
+RUNE_ENCOUNTER frame=360 enemy_health=120 enemy_state=FightingHigh enemy_anim=spin_cycle enemy_weapon=MechBlade enemy_destroyed=0 player_health=85 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Swinging player_xyz=-427.590271,1072.493774,-213.178238 enemy_xyz=-480.836700,1117.055054,-208.003677 distance=69.625175
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=-0.079825
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_SWEEP_HIT actor=Ragnar0 low=131072 high=0 caller=MechBlade1
+RUNE_SWEEP_HIT actor=Ragnar0 low=131072 high=0 caller=MechBlade1
+RUNE_SWEEP_HIT actor=Ragnar0 low=131072 high=0 caller=MechBlade1
+RUNE_SWEEP_HIT actor=Ragnar0 low=131072 high=0 caller=MechBlade1
+RUNE_SWEEP_HIT actor=Ragnar0 low=131072 high=0 caller=MechBlade1
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=MechBlade1
+RUNE_ENCOUNTER frame=420 enemy_health=120 enemy_state=FightingHigh enemy_anim=spin_cycle enemy_weapon=MechBlade enemy_destroyed=0 player_health=70 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Swinging player_xyz=-426.884521,1072.490356,-213.267014 enemy_xyz=-480.836700,1117.055054,-208.003677 distance=70.175156
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=-0.052297
+RUNE_SWEEP_HIT actor=Ragnar0 low=2048 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=Ragnar0 low=2048 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=Ragnar0 low=2048 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=Ragnar0 low=2048 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=Ragnar0 low=2048 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=Ragnar0 low=131072 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=Ragnar0 low=131072 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=Ragnar0 low=131072 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=MechBlade0
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_SWEEP_HIT actor=Ragnar0 low=131072 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=Ragnar0 low=131072 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=Ragnar0 low=131072 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=Ragnar0 low=131072 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=Ragnar0 low=131072 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=Ragnar0 low=131072 high=0 caller=MechBlade0
+RUNE_ENCOUNTER frame=480 enemy_health=120 enemy_state=FightingHigh enemy_anim=spin_cycle enemy_weapon=MechBlade enemy_destroyed=0 player_health=40 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Swinging player_xyz=-425.947113,1073.924438,-213.418304 enemy_xyz=-480.836700,1117.055054,-208.003677 distance=70.017387
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=-0.010400
+RUNE_SWEEP_HIT actor=Ragnar0 low=131072 high=0 caller=MechBlade1
+RUNE_SWEEP_HIT actor=Ragnar0 low=131072 high=0 caller=MechBlade1
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=MechBlade1
+RUNE_SWEEP_HIT actor=Ragnar0 low=131072 high=0 caller=MechBlade1
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=MechBlade1
+RUNE_SWEEP_HIT actor=Ragnar0 low=131072 high=0 caller=MechBlade1
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=MechBlade1
+RUNE_SWEEP_HIT actor=Ragnar0 low=131072 high=0 caller=MechBlade1
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=MechBlade1
+RUNE_SWEEP_HIT actor=Ragnar0 low=131072 high=0 caller=MechBlade1
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=MechBlade1
+RUNE_SWEEP_HIT actor=Ragnar0 low=2147483648 high=0 caller=MechBlade1
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=MechBlade1
+RUNE_SWEEP_HIT actor=Ragnar0 low=2147483648 high=0 caller=MechBlade1
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=MechBlade1
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=MechBlade1
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=MechBlade1
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=MechBlade1
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=MechBlade1
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=MechBlade1
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=MechBlade1
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_SWEEP_HIT actor=Ragnar0 low=2048 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=Ragnar0 low=2048 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=Ragnar0 low=2048 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=Ragnar0 low=2048 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=Ragnar0 low=2048 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=Ragnar0 low=2048 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=Ragnar0 low=2048 high=0 caller=MechBlade0
+RUNE_ENCOUNTER frame=540 enemy_health=120 enemy_state=FightingHigh enemy_anim=spin_cycle enemy_weapon=MechBlade enemy_destroyed=0 player_health=10 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Swinging player_xyz=-424.984192,1074.806274,-213.455109 enemy_xyz=-480.836700,1117.055054,-208.003677 distance=70.243721
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=-0.019205
+RUNE_SWEEP_HIT actor=Ragnar0 low=131072 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=Ragnar0 low=131072 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=Ragnar0 low=131072 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=Ragnar0 low=131072 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=Ragnar0 low=131072 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=Ragnar0 low=131072 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=Ragnar0 low=16777216 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=Ragnar0 low=2147483648 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=Ragnar0 low=2147483648 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=Ragnar0 low=2147483648 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=Ragnar0 low=2147483648 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=Ragnar0 low=2147483648 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=MechBlade0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0 caller=MechBlade0
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_SWEEP_HIT actor=DwarfMech0 low=1048576 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=1048576 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=1048576 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=1048576 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=1048576 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=1048576 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=1048576 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=1048576 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=1048576 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=1048576 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=1048576 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=1048576 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=1048576 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=1048576 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=1048576 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=DwarfMech0 low=32 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=Ragnar0 low=2147483648 high=0 caller=MechBlade1
+RUNE_STATS backend=offline-session persistence=none steam_sync=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=131072 high=0 caller=MechBlade1
+RUNE_SWEEP_HIT actor=RagnarCarcass0 low=131072 high=0 caller=MechBlade1
+RUNE_SWEEP_HIT actor=Ragnar0 low=131072 high=0 caller=MechBlade1
+RUNE_SWEEP_HIT actor=RagnarCarcass0 low=131072 high=0 caller=MechBlade1
+RUNE_SWEEP_HIT actor=Ragnar0 low=131072 high=0 caller=MechBlade1
+RUNE_SWEEP_HIT actor=RagnarCarcass0 low=131072 high=0 caller=MechBlade1
+RUNE_SWEEP_HIT actor=Ragnar0 low=131072 high=0 caller=MechBlade1
+RUNE_SWEEP_HIT actor=RagnarCarcass0 low=131072 high=0 caller=MechBlade1
+RUNE_SWEEP_HIT actor=RagnarCarcass0 low=131072 high=0 caller=MechBlade1
+RUNE_SWEEP_HIT actor=Ragnar0 low=131072 high=0 caller=MechBlade1
+RUNE_SWEEP_HIT actor=RagnarCarcass0 low=131072 high=0 caller=MechBlade1
+RUNE_ENCOUNTER frame=600 enemy_health=120 enemy_state=FightingHigh enemy_anim=spin_cycle enemy_weapon=MechBlade enemy_destroyed=0 player_health=-5 player_state=Dying player_proxy=Dying player_shield=None shield_health=0 weapon_state=Swinging player_xyz=-424.724854,1074.889160,-213.538925 enemy_xyz=-480.836700,1117.055054,-208.003677 distance=70.406967
+RUNE_FIRE_END weapon=None state=None
+RUNE_ENCOUNTER frame=660 enemy_health=120 enemy_state=FightingHigh enemy_anim=high_tran enemy_weapon=MechBlade enemy_destroyed=0 player_health=-5 player_state=Dying player_proxy=Dying player_shield=None shield_health=0 weapon_state=Active player_xyz=-424.724854,1074.889160,-213.538925 enemy_xyz=-480.836700,1117.055054,-208.003677 distance=70.406967
+RUNE_FIRE_END weapon=None state=None
+RUNE_ENCOUNTER frame=720 enemy_health=120 enemy_state=Fighting enemy_anim=unplant enemy_weapon=MechBlade enemy_destroyed=0 player_health=-5 player_state=Dying player_proxy=Dying player_shield=None shield_health=0 weapon_state=Active player_xyz=-424.724854,1074.889160,-213.538925 enemy_xyz=-480.836700,1117.055054,-208.003677 distance=70.406967
+RUNE_FIRE_END weapon=None state=None
+RUNE_ENCOUNTER frame=780 enemy_health=120 enemy_state=Fighting enemy_anim=unplant enemy_weapon=MechBlade enemy_destroyed=0 player_health=-5 player_state=Dying player_proxy=Dying player_shield=None shield_health=0 weapon_state=Active player_xyz=-424.724854,1074.889160,-213.538925 enemy_xyz=-480.836700,1117.055054,-208.003677 distance=70.406967
+RUNE_FIRE_END weapon=None state=None
+RUNE_ENCOUNTER frame=840 enemy_health=120 enemy_state=GoingHome enemy_anim=Walk enemy_weapon=MechBlade enemy_destroyed=0 player_health=-5 player_state=Dying player_proxy=Dying player_shield=None shield_health=0 weapon_state=Active player_xyz=-424.724854,1074.889160,-213.538925 enemy_xyz=-480.836700,1117.055054,-208.003677 distance=70.406967
+RUNE_FIRE_END weapon=None state=None
+RUNE_ENCOUNTER frame=900 enemy_health=120 enemy_state=GoingHome enemy_anim=Walk enemy_weapon=MechBlade enemy_destroyed=0 player_health=-5 player_state=Dying player_proxy=Dying player_shield=None shield_health=0 weapon_state=Active player_xyz=-424.724854,1074.889160,-213.538925 enemy_xyz=-480.836700,1117.055054,-208.003677 distance=70.406967
+RUNE_FIRE_END weapon=None state=None
+RUNE_ENCOUNTER frame=960 enemy_health=120 enemy_state=GoingHome enemy_anim=run enemy_weapon=MechBlade enemy_destroyed=0 player_health=-5 player_state=Dying player_proxy=Dying player_shield=None shield_health=0 weapon_state=Active player_xyz=-424.724854,1074.889160,-213.538925 enemy_xyz=-480.836700,1117.055054,-208.003677 distance=70.406967
+RUNE_FIRE_END weapon=None state=None
+RUNE_ENCOUNTER frame=1020 enemy_health=120 enemy_state=GoingHome enemy_anim=run enemy_weapon=MechBlade enemy_destroyed=0 player_health=-5 player_state=Dying player_proxy=Dying player_shield=None shield_health=0 weapon_state=Active player_xyz=-424.724854,1074.889160,-213.538925 enemy_xyz=-480.836700,1117.055054,-208.003677 distance=70.406967
+RUNE_FIRE_END weapon=None state=None
+RUNE_ENCOUNTER frame=1080 enemy_health=120 enemy_state=GoingHome enemy_anim=run enemy_weapon=MechBlade enemy_destroyed=0 player_health=-5 player_state=Dying player_proxy=Dying player_shield=None shield_health=0 weapon_state=Active player_xyz=-424.724854,1074.889160,-213.538925 enemy_xyz=-480.836700,1117.055054,-208.003677 distance=70.406967
+RUNE_FIRE_END weapon=None state=None
+RUNE_ENCOUNTER frame=1140 enemy_health=120 enemy_state=Waiting enemy_anim=Idle enemy_weapon=MechBlade enemy_destroyed=0 player_health=-5 player_state=Dying player_proxy=Dying player_shield=None shield_health=0 weapon_state=Active player_xyz=-424.724854,1074.889160,-213.538925 enemy_xyz=-480.836700,1117.055054,-208.003677 distance=70.406967
+RUNE_FIRE_END weapon=None state=None
+RUNE_ENCOUNTER frame=1200 enemy_health=120 enemy_state=Waiting enemy_anim=Idle enemy_weapon=MechBlade enemy_destroyed=0 player_health=-5 player_state=Dying player_proxy=Dying player_shield=None shield_health=0 weapon_state=Active player_xyz=-424.724854,1074.889160,-213.538925 enemy_xyz=-480.836700,1117.055054,-208.003677 distance=70.406967
+RUNE_FIRE_END weapon=None state=None
+RUNE_ENCOUNTER frame=1260 enemy_health=120 enemy_state=Waiting enemy_anim=Idle enemy_weapon=MechBlade enemy_destroyed=0 player_health=-5 player_state=Dying player_proxy=Dying player_shield=None shield_health=0 weapon_state=Active player_xyz=-424.724854,1074.889160,-213.538925 enemy_xyz=-480.836700,1117.055054,-208.003677 distance=70.406967
+RUNE_FIRE_END weapon=None state=None
+RUNE_ENCOUNTER frame=1320 enemy_health=120 enemy_state=Waiting enemy_anim=Idle enemy_weapon=MechBlade enemy_destroyed=0 player_health=-5 player_state=Dying player_proxy=Dying player_shield=None shield_health=0 weapon_state=Active player_xyz=-424.724854,1074.889160,-213.538925 enemy_xyz=-480.836700,1117.055054,-208.003677 distance=70.406967
+RUNE_FIRE_END weapon=None state=None
+RUNE_ENCOUNTER frame=1380 enemy_health=120 enemy_state=Waiting enemy_anim=Idle enemy_weapon=MechBlade enemy_destroyed=0 player_health=-5 player_state=Dying player_proxy=Dying player_shield=None shield_health=0 weapon_state=Active player_xyz=-424.724854,1074.889160,-213.538925 enemy_xyz=-480.836700,1117.055054,-208.003677 distance=70.406967
+RUNE_FIRE_END weapon=None state=None
+RUNE_ENCOUNTER frame=1440 enemy_health=120 enemy_state=Waiting enemy_anim=Idle enemy_weapon=MechBlade enemy_destroyed=0 player_health=-5 player_state=Dying player_proxy=Dying player_shield=None shield_health=0 weapon_state=Active player_xyz=-424.724854,1074.889160,-213.538925 enemy_xyz=-480.836700,1117.055054,-208.003677 distance=70.406967
+RUNE_FIRE_END weapon=None state=None
+RUNE_ENCOUNTER frame=1500 enemy_health=120 enemy_state=Waiting enemy_anim=Idle enemy_weapon=MechBlade enemy_destroyed=0 player_health=-5 player_state=Dying player_proxy=Dying player_shield=None shield_health=0 weapon_state=Active player_xyz=-424.724854,1074.889160,-213.538925 enemy_xyz=-480.836700,1117.055054,-208.003677 distance=70.406967
+RUNE_FIRE_END weapon=None state=None
+RUNE_ENCOUNTER frame=1560 enemy_health=120 enemy_state=Waiting enemy_anim=Idle enemy_weapon=MechBlade enemy_destroyed=0 player_health=-5 player_state=Dying player_proxy=Dying player_shield=None shield_health=0 weapon_state=Active player_xyz=-424.724854,1074.889160,-213.538925 enemy_xyz=-480.836700,1117.055054,-208.003677 distance=70.406967
+RUNE_FIRE_END weapon=None state=None
+RUNE_ENCOUNTER frame=1620 enemy_health=120 enemy_state=Waiting enemy_anim=Idle enemy_weapon=MechBlade enemy_destroyed=0 player_health=-5 player_state=Dying player_proxy=Dying player_shield=None shield_health=0 weapon_state=Active player_xyz=-424.724854,1074.889160,-213.538925 enemy_xyz=-480.836700,1117.055054,-208.003677 distance=70.406967
+RUNE_FIRE_END weapon=None state=None
+RUNE_ENCOUNTER frame=1680 enemy_health=120 enemy_state=Waiting enemy_anim=Idle enemy_weapon=MechBlade enemy_destroyed=0 player_health=-5 player_state=Dying player_proxy=Dying player_shield=None shield_health=0 weapon_state=Active player_xyz=-424.724854,1074.889160,-213.538925 enemy_xyz=-480.836700,1117.055054,-208.003677 distance=70.406967
+RUNE_FIRE_END weapon=None state=None
+RUNE_ENCOUNTER frame=1740 enemy_health=120 enemy_state=Waiting enemy_anim=Idle enemy_weapon=MechBlade enemy_destroyed=0 player_health=-5 player_state=Dying player_proxy=Dying player_shield=None shield_health=0 weapon_state=Active player_xyz=-424.724854,1074.889160,-213.538925 enemy_xyz=-480.836700,1117.055054,-208.003677 distance=70.406967
+RUNE_FIRE_END weapon=None state=None
+RUNE_ENCOUNTER frame=1800 enemy_health=120 enemy_state=Waiting enemy_anim=Idle enemy_weapon=MechBlade enemy_destroyed=0 player_health=-5 player_state=Dying player_proxy=Dying player_shield=None shield_health=0 weapon_state=Active player_xyz=-424.724854,1074.889160,-213.538925 enemy_xyz=-480.836700,1117.055054,-208.003677 distance=70.406967
+BOUNDED_RUN_COMPLETE
+Shutting down...
+Saving configurations...
+Closing window...
+Audio device has been shut down

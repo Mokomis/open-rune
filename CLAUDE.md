@@ -11,7 +11,13 @@ encounters, real touch weapon/food pickup, rope release and isolated save/load
 regressions pass. Desktop/ARM placement and mechanics fixtures pass. Short
 native4x encounter samples measured119.97FPS, including death/idle states.
 SailingShip naturally reaches SinkingShip and releases the player to swimming;
-the next exit is still unverified. Full campaign traversal remains incomplete.
+the next exit is still unverified. Twenty-four later map entries through Asgard
+load without script exceptions; most short samples were117–120FPS, with the
+waterwheel entry104.09FPS and DwarfMap2 at115.11FPS. TrialPit/THORmap5B longer
+opening checks return player control. Full campaign traversal remains incomplete.
+Rune also now accepts nearby pawn targets using the original melee-reach rule,
+with desktop/ARM VM tests preserving wall/pain/water/distance guards. Further
+reachability differences and visual warnings remain documented in PLAYABILITY.md.
 
 ## Campaign expansion checkpoint (October 24)
 
@@ -40,10 +46,11 @@ available GPU clocks changed. This does not establish sustained120FPS or a
 controlled speedup. In-pass resolve and store-discard experiments default off.
 Continue campaign progression, enemy mechanics and blockers with native4x checks.
 
-No new game assets or saves belong in Git. The v0.6.1 pickup release is the last
-published release until a newer release is explicitly recorded. Current development
-APKs preserve the existing package and local signing key. Latest checkpoint logs
-are under `Docs/RunePort/evidence/campaign-expansion/`.
+No new game assets or saves belong in Git. The v0.7.0-playability candidate APK preserves the existing package and local
+signing key. Its hash and installed-device verification are recorded in
+`Docs/RunePort/evidence/playability/installed-build.json`. Check the GitHub release
+for publication status; v0.6.1-pickup was the preceding published release.
+Latest playability logs are under `Docs/RunePort/evidence/playability/`.
 
 ## Current outcome
 

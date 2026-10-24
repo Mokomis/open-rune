@@ -1,0 +1,64 @@
+[
+  {
+    "enemy": "DwarfMech",
+    "seed": 1,
+    "start": "PlayerStart2",
+    "forward_frames": 180,
+    "completed": true,
+    "runtime_errors": [],
+    "states": [
+      "Fighting",
+      "FightingHigh",
+      "GoingHome",
+      "Pain",
+      "Waiting"
+    ],
+    "enemy_initial_health": 150,
+    "enemy_min_health": 120,
+    "player_min_health": -5,
+    "presented_fps": 119.58511315961653,
+    "native_4x": true,
+    "coverage": "spawned arena encounter with ordinary attack input; not campaign or every attack",
+    "damage_both_directions": true
+  },
+  {
+    "enemy": "DarkViking",
+    "seed": 1,
+    "start": "PlayerStart2",
+    "forward_frames": 180,
+    "completed": true,
+    "runtime_errors": [],
+    "states": [
+      "Fighting",
+      "GoingHome",
+      "Waiting"
+    ],
+    "enemy_initial_health": 100,
+    "enemy_min_health": 10,
+    "player_min_health": -20,
+    "presented_fps": 119.58267612503039,
+    "native_4x": true,
+    "coverage": "spawned arena encounter with ordinary attack input; not campaign or every attack",
+    "damage_both_directions": true
+  },
+  {
+    "enemy": "GoblinWarrior",
+    "seed": 1,
+    "start": "PlayerStart2",
+    "forward_frames": 180,
+    "completed": true,
+    "runtime_errors": [],
+    "states": [
+      "Dying",
+      "Fighting",
+      "Waiting"
+    ],
+    "enemy_initial_health": 70,
+    "enemy_min_health": -20,
+    "player_min_health": 60,
+    "presented_fps": 119.17024165291575,
+    "native_4x": true,
+    "coverage": "spawned arena encounter with ordinary attack input; not campaign or every attack",
+    "damage_both_directions": true
+  }
+]

@@ -1,0 +1,476 @@
+[
+  {
+    "map": "THORmap5A",
+    "passed_entry": true,
+    "observed_seconds": 22.35,
+    "states": [
+      [
+        "THORmap5A.run",
+        "PlayerWalking"
+      ]
+    ],
+    "player_died": false,
+    "presented_fps": 119.5165358511806,
+    "natural_target": null,
+    "reached_target": null,
+    "error": "",
+    "observed_existing_run": false,
+    "msaa_override": 2,
+    "discard_hit_override": null,
+    "inpass_resolve_override": null,
+    "omit_hit_override": null,
+    "coverage": "stationary entry and original scripts; not traversal or complete level validation",
+    "compatibility_warnings": [
+      "Unknown command: ISADDON",
+      "Unknown command: LANGUAGE"
+    ],
+    "native_4x_verified": true
+  },
+  {
+    "map": "THORmap5B",
+    "passed_entry": true,
+    "observed_seconds": 24.61,
+    "states": [
+      [
+        "THORmap5B.run",
+        "PlayerWalking"
+      ],
+      [
+        "THORmap5B.run",
+        "Scripting"
+      ]
+    ],
+    "player_died": false,
+    "presented_fps": 118.13557512362536,
+    "natural_target": null,
+    "reached_target": null,
+    "error": "",
+    "observed_existing_run": false,
+    "msaa_override": 2,
+    "discard_hit_override": null,
+    "inpass_resolve_override": null,
+    "omit_hit_override": null,
+    "coverage": "stationary entry and original scripts; not traversal or complete level validation",
+    "compatibility_warnings": [
+      "Unimplemented: ActorReachable called for unsupported physics mode",
+      "Unknown command: ISADDON",
+      "Unknown command: LANGUAGE"
+    ],
+    "native_4x_verified": true
+  },
+  {
+    "map": "THORmap6Loki",
+    "passed_entry": true,
+    "observed_seconds": 22.61,
+    "states": [
+      [
+        "THORmap6Loki.run",
+        "PlayerWalking"
+      ]
+    ],
+    "player_died": false,
+    "presented_fps": 118.68132343448325,
+    "natural_target": null,
+    "reached_target": null,
+    "error": "",
+    "observed_existing_run": false,
+    "msaa_override": 2,
+    "discard_hit_override": null,
+    "inpass_resolve_override": null,
+    "omit_hit_override": null,
+    "coverage": "stationary entry and original scripts; not traversal or complete level validation",
+    "compatibility_warnings": [
+      "Unknown command: ISADDON",
+      "Unknown command: LANGUAGE"
+    ],
+    "native_4x_verified": true
+  },
+  {
+    "map": "Mountain2",
+    "passed_entry": true,
+    "observed_seconds": 23.39,
+    "states": [
+      [
+        "Mountain2.run",
+        "PlayerWalking"
+      ]
+    ],
+    "player_died": false,
+    "presented_fps": 119.31561210837043,
+    "natural_target": null,
+    "reached_target": null,
+    "error": "",
+    "observed_existing_run": false,
+    "msaa_override": 2,
+    "discard_hit_override": null,
+    "inpass_resolve_override": null,
+    "omit_hit_override": null,
+    "coverage": "stationary entry and original scripts; not traversal or complete level validation",
+    "compatibility_warnings": [
+      "Unknown command: ISADDON",
+      "Unknown command: LANGUAGE"
+    ],
+    "native_4x_verified": true
+  },
+  {
+    "map": "DwarfTrans",
+    "passed_entry": true,
+    "observed_seconds": 23.2,
+    "states": [
+      [
+        "DwarfTrans.run",
+        "PlayerWalking"
+      ],
+      [
+        "DwarfTrans.run",
+        "Scripting"
+      ]
+    ],
+    "player_died": false,
+    "presented_fps": 119.29811154750013,
+    "natural_target": null,
+    "reached_target": null,
+    "error": "",
+    "observed_existing_run": false,
+    "msaa_override": 2,
+    "discard_hit_override": null,
+    "inpass_resolve_override": null,
+    "omit_hit_override": null,
+    "coverage": "stationary entry and original scripts; not traversal or complete level validation",
+    "compatibility_warnings": [
+      "Unknown command: ISADDON",
+      "Unknown command: LANGUAGE"
+    ],
+    "native_4x_verified": true
+  },
+  {
+    "map": "Dwarf1wwheel",
+    "passed_entry": true,
+    "observed_seconds": 25.11,
+    "states": [
+      [
+        "Dwarf1wwheel.run",
+        "PlayerSwimming"
+      ]
+    ],
+    "player_died": false,
+    "presented_fps": 104.08574949541003,
+    "natural_target": null,
+    "reached_target": null,
+    "error": "",
+    "observed_existing_run": false,
+    "msaa_override": 2,
+    "discard_hit_override": null,
+    "inpass_resolve_override": null,
+    "omit_hit_override": null,
+    "coverage": "stationary entry and original scripts; not traversal or complete level validation",
+    "compatibility_warnings": [
+      "RUNE_PARTICLE_UNSUPPORTED class=BubbleSystemOneShot feature=relative-emitter-transform",
+      "Unknown command: ISADDON",
+      "Unknown command: LANGUAGE"
+    ],
+    "native_4x_verified": true
+  },
+  {
+    "map": "DwarfMap2",
+    "passed_entry": true,
+    "observed_seconds": 25.17,
+    "states": [
+      [
+        "DwarfMap2.run",
+        "PlayerWalking"
+      ]
+    ],
+    "player_died": false,
+    "presented_fps": 115.11436699188114,
+    "natural_target": null,
+    "reached_target": null,
+    "error": "",
+    "observed_existing_run": false,
+    "msaa_override": 2,
+    "discard_hit_override": null,
+    "inpass_resolve_override": null,
+    "omit_hit_override": null,
+    "coverage": "stationary entry and original scripts; not traversal or complete level validation",
+    "compatibility_warnings": [
+      "Unknown command: ISADDON",
+      "Unknown command: LANGUAGE"
+    ],
+    "native_4x_verified": true
+  },
+  {
+    "map": "DwarfMap5B",
+    "passed_entry": true,
+    "observed_seconds": 23.44,
+    "states": [
+      [
+        "DwarfMap5B.run",
+        "PlayerSwimming"
+      ]
+    ],
+    "player_died": false,
+    "presented_fps": 118.19114883274223,
+    "natural_target": null,
+    "reached_target": null,
+    "error": "",
+    "observed_existing_run": false,
+    "msaa_override": 2,
+    "discard_hit_override": null,
+    "inpass_resolve_override": null,
+    "omit_hit_override": null,
+    "coverage": "stationary entry and original scripts; not traversal or complete level validation",
+    "compatibility_warnings": [
+      "RUNE_PARTICLE_UNSUPPORTED class=BubbleSystemOneShot feature=relative-emitter-transform",
+      "Unimplemented: ActorReachable called for unsupported physics mode",
+      "Unknown command: ISADDON",
+      "Unknown command: LANGUAGE"
+    ],
+    "native_4x_verified": true
+  },
+  {
+    "map": "DwarfMap6DarkDwarf",
+    "passed_entry": true,
+    "observed_seconds": 23.89,
+    "states": [
+      [
+        "DwarfMap6DarkDwarf.run",
+        "PlayerWalking"
+      ]
+    ],
+    "player_died": false,
+    "presented_fps": 118.79893879402046,
+    "natural_target": null,
+    "reached_target": null,
+    "error": "",
+    "observed_existing_run": false,
+    "msaa_override": 2,
+    "discard_hit_override": null,
+    "inpass_resolve_override": null,
+    "omit_hit_override": null,
+    "coverage": "stationary entry and original scripts; not traversal or complete level validation",
+    "compatibility_warnings": [
+      "Unknown command: ISADDON",
+      "Unknown command: LANGUAGE"
+    ],
+    "native_4x_verified": true
+  },
+  {
+    "map": "Loki1",
+    "passed_entry": true,
+    "observed_seconds": 23.92,
+    "states": [
+      [
+        "Loki1.run",
+        "Scripting"
+      ]
+    ],
+    "player_died": false,
+    "presented_fps": 118.46473109465185,
+    "natural_target": null,
+    "reached_target": null,
+    "error": "",
+    "observed_existing_run": false,
+    "msaa_override": 2,
+    "discard_hit_override": null,
+    "inpass_resolve_override": null,
+    "omit_hit_override": null,
+    "coverage": "stationary entry and original scripts; not traversal or complete level validation",
+    "compatibility_warnings": [
+      "Unimplemented: ActorReachable called for unsupported physics mode",
+      "Unknown command: ISADDON",
+      "Unknown command: LANGUAGE"
+    ],
+    "native_4x_verified": true
+  },
+  {
+    "map": "Loki1A",
+    "passed_entry": true,
+    "observed_seconds": 23.79,
+    "states": [
+      [
+        "Loki1A.run",
+        "PlayerWalking"
+      ]
+    ],
+    "player_died": false,
+    "presented_fps": 118.83997686603466,
+    "natural_target": null,
+    "reached_target": null,
+    "error": "",
+    "observed_existing_run": false,
+    "msaa_override": 2,
+    "discard_hit_override": null,
+    "inpass_resolve_override": null,
+    "omit_hit_override": null,
+    "coverage": "stationary entry and original scripts; not traversal or complete level validation",
+    "compatibility_warnings": [
+      "Unimplemented: ActorReachable called for unsupported physics mode",
+      "Unknown command: ISADDON",
+      "Unknown command: LANGUAGE"
+    ],
+    "native_4x_verified": true
+  },
+  {
+    "map": "loki-maze",
+    "passed_entry": true,
+    "observed_seconds": 23.19,
+    "states": [
+      [
+        "loki-maze.run",
+        "PlayerWalking"
+      ]
+    ],
+    "player_died": false,
+    "presented_fps": 118.35803801958569,
+    "natural_target": null,
+    "reached_target": null,
+    "error": "",
+    "observed_existing_run": false,
+    "msaa_override": 2,
+    "discard_hit_override": null,
+    "inpass_resolve_override": null,
+    "omit_hit_override": null,
+    "coverage": "stationary entry and original scripts; not traversal or complete level validation",
+    "compatibility_warnings": [
+      "Unknown command: ISADDON",
+      "Unknown command: LANGUAGE"
+    ],
+    "native_4x_verified": true
+  },
+  {
+    "map": "Loki2",
+    "passed_entry": true,
+    "observed_seconds": 22.93,
+    "states": [
+      [
+        "Loki2.run",
+        "Scripting"
+      ]
+    ],
+    "player_died": false,
+    "presented_fps": 119.0777252713511,
+    "natural_target": null,
+    "reached_target": null,
+    "error": "",
+    "observed_existing_run": false,
+    "msaa_override": 2,
+    "discard_hit_override": null,
+    "inpass_resolve_override": null,
+    "omit_hit_override": null,
+    "coverage": "stationary entry and original scripts; not traversal or complete level validation",
+    "compatibility_warnings": [
+      "Unknown command: ISADDON",
+      "Unknown command: LANGUAGE"
+    ],
+    "native_4x_verified": true
+  },
+  {
+    "map": "Loki3a",
+    "passed_entry": true,
+    "observed_seconds": 23.29,
+    "states": [
+      [
+        "Loki3a.run",
+        "Scripting"
+      ]
+    ],
+    "player_died": false,
+    "presented_fps": 116.86671701731576,
+    "natural_target": null,
+    "reached_target": null,
+    "error": "",
+    "observed_existing_run": false,
+    "msaa_override": 2,
+    "discard_hit_override": null,
+    "inpass_resolve_override": null,
+    "omit_hit_override": null,
+    "coverage": "stationary entry and original scripts; not traversal or complete level validation",
+    "compatibility_warnings": [
+      "Unimplemented: ActorReachable called for unsupported physics mode",
+      "Unknown command: ISADDON",
+      "Unknown command: LANGUAGE"
+    ],
+    "native_4x_verified": true
+  },
+  {
+    "map": "Loki3b",
+    "passed_entry": true,
+    "observed_seconds": 24.31,
+    "states": [
+      [
+        "Loki3b.run",
+        "PlayerWalking"
+      ]
+    ],
+    "player_died": false,
+    "presented_fps": 118.93482691196398,
+    "natural_target": null,
+    "reached_target": null,
+    "error": "",
+    "observed_existing_run": false,
+    "msaa_override": 2,
+    "discard_hit_override": null,
+    "inpass_resolve_override": null,
+    "omit_hit_override": null,
+    "coverage": "stationary entry and original scripts; not traversal or complete level validation",
+    "compatibility_warnings": [
+      "Unknown command: ISADDON",
+      "Unknown command: LANGUAGE"
+    ],
+    "native_4x_verified": true
+  },
+  {
+    "map": "VillageRuin",
+    "passed_entry": true,
+    "observed_seconds": 23.56,
+    "states": [
+      [
+        "VillageRuin.run",
+        "PlayerWalking"
+      ]
+    ],
+    "player_died": false,
+    "presented_fps": 119.16300936519569,
+    "natural_target": null,
+    "reached_target": null,
+    "error": "",
+    "observed_existing_run": false,
+    "msaa_override": 2,
+    "discard_hit_override": null,
+    "inpass_resolve_override": null,
+    "omit_hit_override": null,
+    "coverage": "stationary entry and original scripts; not traversal or complete level validation",
+    "compatibility_warnings": [
+      "Unknown command: ISADDON",
+      "Unknown command: LANGUAGE"
+    ],
+    "native_4x_verified": true
+  },
+  {
+    "map": "Asgard",
+    "passed_entry": true,
+    "observed_seconds": 22.92,
+    "states": [
+      [
+        "Asgard.run",
+        "PlayerWalking"
+      ]
+    ],
+    "player_died": false,
+    "presented_fps": 117.67958841764306,
+    "natural_target": null,
+    "reached_target": null,
+    "error": "",
+    "observed_existing_run": false,
+    "msaa_override": 2,
+    "discard_hit_override": null,
+    "inpass_resolve_override": null,
+    "omit_hit_override": null,
+    "coverage": "stationary entry and original scripts; not traversal or complete level validation",
+    "compatibility_warnings": [
+      "Unknown command: ISADDON",
+      "Unknown command: LANGUAGE"
+    ],
+    "native_4x_verified": true
+  }
+]

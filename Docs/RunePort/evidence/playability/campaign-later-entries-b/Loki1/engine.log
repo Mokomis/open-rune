@@ -1,0 +1,79 @@
+Game: Rune Classic (Version: 1.11)
+Loaded Engine settings
+Loaded key bindings
+SHA1Sums of some system files:
+Core.u: 855ddda943e614473ad4d07707745eededf61e16
+Engine.u: 068b818ffbbfa7d698715c1fb727ea521285b3f5
+ANDROID_PACING extension=VK_GOOGLE_display_timing
+RUNE_VULKAN_INPASS_RESOLVE enabled=0
+RUNE_VULKAN_OMIT_HIT enabled=1
+RUNE_VULKAN_DISCARD_HIT enabled=0
+RUNE_VULKAN_OVERLAP enabled=1
+Vulkan device: Adreno (TM) 829
+Vulkan device type: integrated gpu
+Vulkan version: 1.4.295 (api) 512.842.44 (driver)
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+Audio device initialized
+Loaded level Entry.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Entry.Mutator0
+Loaded level Loki1.run with game class SinglePlayerLeather
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Loki1.Mutator1
+Team 0
+Login: Ragnar
+Logged in pawn Ragnar
+All inventory from Ragnar is accepted
+AutoSave Checkpoint at Level Start
+RUNE_UPSCALE mode=native scale=1.000000
+RUNE_VISUAL mode=original
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000 samples=4
+Unknown command: LANGUAGE
+Unknown command: LANGUAGE
+Unknown command: ISADDON
+ANDROID_SWAPCHAIN requested=2520x1680 current=2520x1680 buffer=1680x2520 transform=2
+ANDROID_PACING active=1 initialized=1 target_fps=120 refresh_ns=8333333 library=androidx-2.1.3
+ANDROID_PRESENT images=5 mode=1
+RUNE_CAMERA frame=60 map=Loki1.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=114688 view_yaw=114688 x=-8214.091797 y=8800.939453 z=107.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPointTemp1 path_alpha=0.376608 path_active=1
+RUNE_CAMERA frame=120 map=Loki1.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=114688 view_yaw=114688 x=-8214.091797 y=8800.939453 z=107.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPointTemp1 path_alpha=0.668204 path_active=1
+RUNE_CAMERA frame=180 map=Loki1.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=114688 view_yaw=114688 x=-8214.091797 y=8800.939453 z=107.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPointTemp1 path_alpha=0.865793 path_active=1
+RUNE_CAMERA frame=240 map=Loki1.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=114688 view_yaw=114688 x=-8214.091797 y=8800.939453 z=107.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPointTemp1 path_alpha=0.996770 path_active=1
+RUNE_CAMERA frame=300 map=Loki1.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=114688 view_yaw=114688 x=-8214.091797 y=8800.939453 z=107.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint35 path_alpha=0.099005 path_active=1
+Unimplemented: ActorReachable called for unsupported physics mode
+RUNE_CAMERA frame=360 map=Loki1.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=114688 view_yaw=114688 x=-8214.091797 y=8800.939453 z=107.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint35 path_alpha=0.194223 path_active=1
+RUNE_CAMERA frame=420 map=Loki1.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=114688 view_yaw=114688 x=-8214.091797 y=8800.939453 z=107.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint35 path_alpha=0.291703 path_active=1
+RUNE_CAMERA frame=480 map=Loki1.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=114688 view_yaw=114688 x=-8214.091797 y=8800.939453 z=107.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint35 path_alpha=0.391715 path_active=1
+RUNE_CAMERA frame=540 map=Loki1.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=114688 view_yaw=114688 x=-8214.091797 y=8800.939453 z=107.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint35 path_alpha=0.492044 path_active=1
+RUNE_CAMERA frame=600 map=Loki1.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=114688 view_yaw=114688 x=-8214.091797 y=8800.939453 z=107.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint35 path_alpha=0.593428 path_active=1
+RUNE_CAMERA frame=660 map=Loki1.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=114688 view_yaw=114688 x=-8214.091797 y=8800.939453 z=107.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint35 path_alpha=0.688657 path_active=1
+RUNE_CAMERA frame=720 map=Loki1.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=114688 view_yaw=114688 x=-8214.091797 y=8800.939453 z=107.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint35 path_alpha=0.785034 path_active=1
+RUNE_CAMERA frame=780 map=Loki1.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=114688 view_yaw=114688 x=-8214.091797 y=8800.939453 z=107.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint35 path_alpha=0.883472 path_active=1
+RUNE_CAMERA frame=840 map=Loki1.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=114688 view_yaw=114688 x=-8214.091797 y=8800.939453 z=107.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint35 path_alpha=0.986055 path_active=1
+RUNE_CAMERA frame=900 map=Loki1.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=114688 view_yaw=114688 x=-8214.091797 y=8800.939453 z=107.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint36 path_alpha=0.085083 path_active=1
+RUNE_CAMERA frame=960 map=Loki1.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=114688 view_yaw=114688 x=-8214.091797 y=8800.939453 z=107.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint36 path_alpha=0.180186 path_active=1
+RUNE_CAMERA frame=1020 map=Loki1.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=114688 view_yaw=114688 x=-8214.091797 y=8800.939453 z=107.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint36 path_alpha=0.286748 path_active=1
+RUNE_CAMERA frame=1080 map=Loki1.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=114688 view_yaw=114688 x=-8214.091797 y=8800.939453 z=107.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint36 path_alpha=0.383174 path_active=1
+RUNE_CAMERA frame=1140 map=Loki1.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=114688 view_yaw=114688 x=-8214.091797 y=8800.939453 z=107.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint36 path_alpha=0.481869 path_active=1
+RUNE_CAMERA frame=1200 map=Loki1.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=114688 view_yaw=114688 x=-8214.091797 y=8800.939453 z=107.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint36 path_alpha=0.581899 path_active=1
+RUNE_CAMERA frame=1260 map=Loki1.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=114688 view_yaw=114688 x=-8214.091797 y=8800.939453 z=107.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint36 path_alpha=0.676922 path_active=1
+RUNE_CAMERA frame=1320 map=Loki1.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=114688 view_yaw=114688 x=-8214.091797 y=8800.939453 z=107.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint36 path_alpha=0.773624 path_active=1
+RUNE_CAMERA frame=1380 map=Loki1.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=114688 view_yaw=114688 x=-8214.091797 y=8800.939453 z=107.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint36 path_alpha=0.873678 path_active=1
+RUNE_CAMERA frame=1440 map=Loki1.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=114688 view_yaw=114688 x=-8214.091797 y=8800.939453 z=107.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint36 path_alpha=0.970328 path_active=1
+RUNE_CAMERA frame=1500 map=Loki1.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=114688 view_yaw=114688 x=-8214.091797 y=8800.939453 z=107.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint37 path_alpha=0.073653 path_active=1
+RUNE_CAMERA frame=1560 map=Loki1.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=114688 view_yaw=114688 x=-8214.091797 y=8800.939453 z=107.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint37 path_alpha=0.163683 path_active=1
+RUNE_CAMERA frame=1620 map=Loki1.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=114688 view_yaw=114688 x=-8214.091797 y=8800.939453 z=107.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint37 path_alpha=0.237681 path_active=1
+RUNE_CAMERA frame=1680 map=Loki1.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=114688 view_yaw=114688 x=-8214.091797 y=8800.939453 z=107.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint37 path_alpha=0.318722 path_active=1
+RUNE_CAMERA frame=1740 map=Loki1.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=114688 view_yaw=114688 x=-8214.091797 y=8800.939453 z=107.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint37 path_alpha=0.403737 path_active=1
+RUNE_CAMERA frame=1800 map=Loki1.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=114688 view_yaw=114688 x=-8214.091797 y=8800.939453 z=107.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint37 path_alpha=0.490530 path_active=1
+RUNE_VULKAN_PROFILE uploads_ms=0.018340 acquire_ms=0.020228 encode_ms=0.011816 submit_ms=0.089707 present_ms=1.484205 fence_ms=0.215960 gpu_interval_ms=5.960274 gpu_wait_ms=0.000524 gpu_scene_ms=5.441514 gpu_present_ms=0.518237 gpu_samples=1800
+RUNE_RENDER_PROFILE scene_ms=4.507963 unlock_ms=1.870120
+RUNE_CAMERA frame=1860 map=Loki1.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=114688 view_yaw=114688 x=-8214.091797 y=8800.939453 z=107.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint37 path_alpha=0.582047 path_active=1
+RUNE_PROFILE frames=1800 fps=124.471102 mean_ms=8.033993 p50_ms=8.296354 p95_ms=9.858437 pacing_ms=0.000040 tick_ms=1.654754 render_ms=6.379200
+RUNE_PARTICLE_PROFILE tick_ms=0.109220 bounds_ms=0.057875 draw_ms=0.012541
+RUNE_CAMERA frame=1920 map=Loki1.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=114688 view_yaw=114688 x=-8214.091797 y=8800.939453 z=107.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint37 path_alpha=0.673790 path_active=1
+RUNE_CAMERA frame=1980 map=Loki1.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=114688 view_yaw=114688 x=-8214.091797 y=8800.939453 z=107.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint37 path_alpha=0.767210 path_active=1
+RUNE_CAMERA frame=2040 map=Loki1.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=114688 view_yaw=114688 x=-8214.091797 y=8800.939453 z=107.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint37 path_alpha=0.852201 path_active=1
+RUNE_CAMERA frame=2100 map=Loki1.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=114688 view_yaw=114688 x=-8214.091797 y=8800.939453 z=107.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint37 path_alpha=0.948814 path_active=1
+RUNE_CAMERA frame=2160 map=Loki1.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=114688 view_yaw=114688 x=-8214.091797 y=8800.939453 z=107.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint38 path_alpha=0.042399 path_active=1
+RUNE_CAMERA frame=2220 map=Loki1.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=114688 view_yaw=114688 x=-8214.091797 y=8800.939453 z=107.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint38 path_alpha=0.131905 path_active=1

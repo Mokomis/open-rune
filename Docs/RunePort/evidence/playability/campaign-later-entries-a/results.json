@@ -23,7 +23,12 @@
     "discard_hit_override": null,
     "inpass_resolve_override": null,
     "omit_hit_override": null,
-    "coverage": "stationary entry and original scripts; not traversal or complete level validation"
+    "coverage": "stationary entry and original scripts; not traversal or complete level validation",
+    "compatibility_warnings": [
+      "Unknown command: ISADDON",
+      "Unknown command: LANGUAGE"
+    ],
+    "native_4x_verified": true
   },
   {
     "map": "TrialPit",
@@ -45,7 +50,14 @@
     "discard_hit_override": null,
     "inpass_resolve_override": null,
     "omit_hit_override": null,
-    "coverage": "stationary entry and original scripts; not traversal or complete level validation"
+    "coverage": "stationary entry and original scripts; not traversal or complete level validation",
+    "compatibility_warnings": [
+      "RUNE_PARTICLE_UNSUPPORTED class=WeaponSwipeBlue feature=generic-particle-update",
+      "Unimplemented: ActorReachable called for unsupported physics mode",
+      "Unknown command: ISADDON",
+      "Unknown command: LANGUAGE"
+    ],
+    "native_4x_verified": true
   },
   {
     "map": "BeetleFly",
@@ -67,7 +79,12 @@
     "discard_hit_override": null,
     "inpass_resolve_override": null,
     "omit_hit_override": null,
-    "coverage": "stationary entry and original scripts; not traversal or complete level validation"
+    "coverage": "stationary entry and original scripts; not traversal or complete level validation",
+    "compatibility_warnings": [
+      "Unknown command: ISADDON",
+      "Unknown command: LANGUAGE"
+    ],
+    "native_4x_verified": true
   },
   {
     "map": "ThorApproach",
@@ -89,7 +106,12 @@
     "discard_hit_override": null,
     "inpass_resolve_override": null,
     "omit_hit_override": null,
-    "coverage": "stationary entry and original scripts; not traversal or complete level validation"
+    "coverage": "stationary entry and original scripts; not traversal or complete level validation",
+    "compatibility_warnings": [
+      "Unknown command: ISADDON",
+      "Unknown command: LANGUAGE"
+    ],
+    "native_4x_verified": true
   },
   {
     "map": "Thor1",
@@ -111,7 +133,12 @@
     "discard_hit_override": null,
     "inpass_resolve_override": null,
     "omit_hit_override": null,
-    "coverage": "stationary entry and original scripts; not traversal or complete level validation"
+    "coverage": "stationary entry and original scripts; not traversal or complete level validation",
+    "compatibility_warnings": [
+      "Unknown command: ISADDON",
+      "Unknown command: LANGUAGE"
+    ],
+    "native_4x_verified": true
   },
   {
     "map": "THORmap3",
@@ -133,7 +160,12 @@
     "discard_hit_override": null,
     "inpass_resolve_override": null,
     "omit_hit_override": null,
-    "coverage": "stationary entry and original scripts; not traversal or complete level validation"
+    "coverage": "stationary entry and original scripts; not traversal or complete level validation",
+    "compatibility_warnings": [
+      "Unknown command: ISADDON",
+      "Unknown command: LANGUAGE"
+    ],
+    "native_4x_verified": true
   },
   {
     "map": "ThorMap4A",
@@ -155,6 +187,11 @@
     "discard_hit_override": null,
     "inpass_resolve_override": null,
     "omit_hit_override": null,
-    "coverage": "stationary entry and original scripts; not traversal or complete level validation"
+    "coverage": "stationary entry and original scripts; not traversal or complete level validation",
+    "compatibility_warnings": [
+      "Unknown command: ISADDON",
+      "Unknown command: LANGUAGE"
+    ],
+    "native_4x_verified": true
   }
 ]

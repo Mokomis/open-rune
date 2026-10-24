@@ -1,0 +1,49 @@
+{
+  "map": "TrialPit",
+  "passed_entry": true,
+  "observed_seconds": 67.17,
+  "compatibility_warnings": [
+    "RUNE_PARTICLE_UNSUPPORTED class=WeaponSwipeBlue feature=generic-particle-update",
+    "Unimplemented: ActorReachable called for unsupported physics mode actor=GoblinCrazy3 physics=0 state=Waiting target=InventorySpot3",
+    "Unimplemented: ActorReachable called for unsupported physics mode actor=GoblinCrazy3 physics=0 state=Waiting target=PathNode12",
+    "Unimplemented: ActorReachable called for unsupported physics mode actor=GoblinCrazy3 physics=0 state=Waiting target=PathNode13",
+    "Unimplemented: ActorReachable called for unsupported physics mode actor=GoblinCrazy3 physics=0 state=Waiting target=PathNode14",
+    "Unimplemented: ActorReachable called for unsupported physics mode actor=GoblinCrazy3 physics=0 state=Waiting target=ScriptPoint11",
+    "Unimplemented: ActorReachable called for unsupported physics mode actor=GoblinCrazy3 physics=0 state=Waiting target=ScriptPoint6",
+    "Unimplemented: ActorReachable called for unsupported physics mode actor=GoblinCrazy3 physics=0 state=Waiting target=ScriptPoint9",
+    "Unimplemented: ActorReachable called for unsupported physics mode actor=GoblinMohawk0 physics=0 state=Waiting target=InventorySpot3",
+    "Unimplemented: ActorReachable called for unsupported physics mode actor=GoblinMohawk0 physics=0 state=Waiting target=PathNode12",
+    "Unimplemented: ActorReachable called for unsupported physics mode actor=GoblinMohawk0 physics=0 state=Waiting target=PathNode13",
+    "Unimplemented: ActorReachable called for unsupported physics mode actor=GoblinMohawk0 physics=0 state=Waiting target=PathNode14",
+    "Unimplemented: ActorReachable called for unsupported physics mode actor=GoblinMohawk0 physics=0 state=Waiting target=PathNode15",
+    "Unimplemented: ActorReachable called for unsupported physics mode actor=GoblinMohawk0 physics=0 state=Waiting target=PlayerStart3",
+    "Unimplemented: ActorReachable called for unsupported physics mode actor=GoblinMohawk0 physics=0 state=Waiting target=ScriptPoint11",
+    "Unimplemented: ActorReachable called for unsupported physics mode actor=GoblinMohawk0 physics=0 state=Waiting target=ScriptPoint15",
+    "Unimplemented: ActorReachable called for unsupported physics mode actor=GoblinMohawk0 physics=0 state=Waiting target=ScriptPoint8",
+    "Unimplemented: ActorReachable called for unsupported physics mode actor=GoblinMohawk0 physics=0 state=Waiting target=ScriptPoint9",
+    "Unknown command: ISADDON",
+    "Unknown command: LANGUAGE"
+  ],
+  "native_4x_verified": true,
+  "states": [
+    [
+      "TrialPit.run",
+      "PlayerWalking"
+    ],
+    [
+      "TrialPit.run",
+      "Scripting"
+    ]
+  ],
+  "player_died": false,
+  "presented_fps": 109.57588128789881,
+  "natural_target": null,
+  "reached_target": null,
+  "error": "",
+  "observed_existing_run": false,
+  "msaa_override": 2,
+  "discard_hit_override": null,
+  "inpass_resolve_override": null,
+  "omit_hit_override": null,
+  "coverage": "stationary entry and original scripts; not traversal or complete level validation"
+}

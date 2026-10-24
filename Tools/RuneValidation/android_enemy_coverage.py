@@ -19,6 +19,9 @@ p.add_argument('--enemies', nargs='+', default=['DwarfMech', 'SnowBeast', 'Stone
 p.add_argument('--frames', type=int, default=1800)
 p.add_argument('--forward', type=int, default=0, help='Frames of ordinary forward input to approach a stationary enemy')
 p.add_argument('--seed', type=int, default=1)
+p.add_argument('--require-damage-both', action='store_true', help='Require both sides to take damage; omit for invulnerable scripted bosses')
+p.add_argument('--fps-start', type=int, default=240)
+p.add_argument('--fps-samples', type=int, default=5)
 p.add_argument('--start', help='Placed PlayerStart name, resolved with normal world collision')
 a = p.parse_args()
 a.output.mkdir(parents=True, exist_ok=True)
@@ -52,9 +55,10 @@ for enemy in a.enemies:
             log = adb('shell', 'run-as', package, 'cat', 'files/native-run.log').decode()
         except subprocess.CalledProcessError:
             continue
-        if not measured and re.search(r'RUNE_ENCOUNTER frame=(?:[6-9]\d{2}|[1-9]\d{3,})\b', log):
+        encounter_frames = [int(x) for x in re.findall(r'RUNE_ENCOUNTER frame=(\d+)', log)]
+        if not measured and encounter_frames and encounter_frames[-1] >= a.fps_start:
             subprocess.run([sys.executable, str(Path(__file__).with_name('android_present.py')),
-                            '--device', a.device, '--samples', '10',
+                            '--device', a.device, '--samples', str(a.fps_samples),
                             '--output', str(a.output / (enemy + '-fps'))], check=True,
                            stdout=subprocess.DEVNULL)
             measured = True
@@ -83,3 +87,6 @@ for enemy in a.enemies:
     if result['runtime_errors']:
         break
 assert all(r['completed'] and r['native_4x'] and not r['runtime_errors'] for r in results), 'Encounter failed; inspect logs'
+
+if a.require_damage_both:
+    assert all(r['damage_both_directions'] for r in results), 'Expected reciprocal damage did not occur'

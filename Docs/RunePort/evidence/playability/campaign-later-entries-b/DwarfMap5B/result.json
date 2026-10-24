@@ -1,0 +1,29 @@
+{
+  "map": "DwarfMap5B",
+  "passed_entry": true,
+  "observed_seconds": 23.44,
+  "states": [
+    [
+      "DwarfMap5B.run",
+      "PlayerSwimming"
+    ]
+  ],
+  "player_died": false,
+  "presented_fps": 118.19114883274223,
+  "natural_target": null,
+  "reached_target": null,
+  "error": "",
+  "observed_existing_run": false,
+  "msaa_override": 2,
+  "discard_hit_override": null,
+  "inpass_resolve_override": null,
+  "omit_hit_override": null,
+  "coverage": "stationary entry and original scripts; not traversal or complete level validation",
+  "compatibility_warnings": [
+    "RUNE_PARTICLE_UNSUPPORTED class=BubbleSystemOneShot feature=relative-emitter-transform",
+    "Unimplemented: ActorReachable called for unsupported physics mode",
+    "Unknown command: ISADDON",
+    "Unknown command: LANGUAGE"
+  ],
+  "native_4x_verified": true
+}

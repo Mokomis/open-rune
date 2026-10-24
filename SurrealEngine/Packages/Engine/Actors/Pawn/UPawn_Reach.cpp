@@ -1,6 +1,7 @@
 
 #include "Precomp.h"
 #include "UPawn.h"
+#include "Engine.h"
 #include "Packages/Engine/Actors/Info/ULevelInfo.h"
 #include "Packages/Engine/Actors/NavigationPoint/UNavigationPoint.h"
 #include "Packages/Engine/Actors/NavigationPoint/UInventorySpot.h"
@@ -120,6 +121,17 @@ bool UPawn::ActorReachable(UActor* anActor, bool checkNavpoint)
 	if (!FastTrace(anActor->Location(), eyePos))
 		return false;
 
+	if (engine->LaunchInfo.IsRune() && aPawn)
+	{
+		// Original actorReachable accepts pawn targets already in melee reach
+		// before destination placement or physics dispatch. Keep the pain,
+		// swimming-capability and line-of-sight checks above this shortcut.
+		const float reach = CollisionRadius() + std::min(MeleeRange(), 1.5f * CollisionRadius()) + aPawn->CollisionRadius();
+		const vec3 delta = aPawn->Location() - Location();
+		if (dot(delta, delta) <= reach * reach)
+			return true;
+	}
+
 	// If we can't stand at the actor location we can't go there
 	if (!CheckLocation(anActor->Location(), CollisionRadius(), CollisionHeight(), bCollideWorld() || bCollideWhenPlacing()).first)
 		return false;
@@ -137,6 +149,11 @@ bool UPawn::ActorReachable(UActor* anActor, bool checkNavpoint)
 		return ReachableFlying(anActor);
 	case PHYS_Spider:
 		return ReachableSpider(anActor);
+	case PHYS_None:
+		// Rune's original Reachable rejects a stationary pawn on dry land
+		// after the close-target shortcut. This is intentional, not a stub.
+		if (engine->LaunchInfo.IsRune() && !Region().Zone->bWaterZone()) return false;
+		[[fallthrough]];
 	case PHYS_Rotating:
 	case PHYS_Projectile:
 	case PHYS_Rolling:
@@ -144,7 +161,9 @@ bool UPawn::ActorReachable(UActor* anActor, bool checkNavpoint)
 	case PHYS_MovingBrush:
 	case PHYS_Trailer:
 	default:
-		LogUnimplemented("ActorReachable called for unsupported physics mode");
+		LogUnimplemented("ActorReachable called for unsupported physics mode" +
+			(engine->LaunchInfo.IsRune() ? " actor=" + Name.ToString() + " physics=" + std::to_string(Physics()) +
+				" state=" + GetStateName().ToString() + " target=" + anActor->Name.ToString() : std::string()));
 		return false;
 	}
 }

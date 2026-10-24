@@ -7,6 +7,7 @@
 #include "RunePolyobjNativeProbe.h"
 #include "RuneAudioProbe.h"
 #include "RuneNavigationCanvasProbe.h"
+#include "RuneActorReachProbe.h"
 #include "RuneCollisionProbe.h"
 #include "RuneParticleProbe.h"
 #include "RuneCoreVectorProbe.h"
@@ -227,6 +228,7 @@ int GameApp::main(Array<std::string> args)
 				RunRunePolyobjNativeProbe(probe);
 				RuneAudioProbe::Run(probe);
 				RunRuneNavigationCanvasProbe(probe);
+				RunRuneActorReachProbe(probe);
 				RunRuneCollisionProbe(probe);
 				std::string objPath=commandline->GetArg("", "--probe-obj", "");
 				if (!objPath.empty())
