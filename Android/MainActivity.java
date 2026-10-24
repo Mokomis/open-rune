@@ -16,8 +16,32 @@ import android.view.SurfaceHolder;
 import android.view.Surface;
 import android.widget.Button;
 import android.widget.RelativeLayout;
+import android.widget.TextView;
+import java.util.Locale;
 
 public class MainActivity extends SDLActivity {
+    private static native void nativeSetEnhanced(boolean enabled);
+    private static native int nativeGetVisualMode();
+    private static native float nativeGetEngineFps();
+    private Button visualButton;
+    private TextView fpsLabel;
+    private boolean requestedEnhanced;
+    private boolean controlsVisible;
+    private boolean initialEnhanced() {
+        return getIntent().hasExtra("enhanced") ? getIntent().getBooleanExtra("enhanced",false)
+            : getPreferences(MODE_PRIVATE).getBoolean("enhanced",false);
+    }
+    private final Runnable updateVisualStatus=new Runnable() {
+        public void run() {
+            if(!controlsVisible || visualButton==null) return;
+            int mode=nativeGetVisualMode();
+            visualButton.setEnabled(mode>=0);
+            visualButton.setText(mode<0 ? "Loading…" : mode==1 ? "Enhanced · tap to compare" : "Original · tap to compare");
+            float fps=nativeGetEngineFps();
+            fpsLabel.setText(fps>0 ? String.format(Locale.US,"Engine: %.0f FPS",fps) : "Engine: measuring…");
+            visualButton.postDelayed(this,500);
+        }
+    };
     private final HashSet<Integer> heldKeys=new HashSet<>();
     private int dp(int value) { return Math.round(value*getResources().getDisplayMetrics().density); }
     private void key(int code,boolean down) {
@@ -78,6 +102,42 @@ public class MainActivity extends SDLActivity {
         button(overlay,"Jump",KeyEvent.KEYCODE_SPACE,80,20,true);
         button(overlay,"Block",KeyEvent.KEYCODE_CTRL_RIGHT,12,132,true);
         button(overlay,"Menu",KeyEvent.KEYCODE_ESCAPE,12,20,false);
+        requestedEnhanced=initialEnhanced();
+        visualButton=new Button(this);
+        visualButton.setAllCaps(false);
+        visualButton.setTextSize(13);
+        visualButton.setAlpha(0.8f);
+        visualButton.setText("Loading…");
+        visualButton.setEnabled(false);
+        RelativeLayout.LayoutParams visualPos=new RelativeLayout.LayoutParams(dp(210),dp(48));
+        visualPos.addRule(RelativeLayout.ALIGN_PARENT_TOP);
+        visualPos.addRule(RelativeLayout.ALIGN_PARENT_RIGHT);
+        visualPos.topMargin=dp(12);
+        visualPos.rightMargin=dp(12);
+        overlay.addView(visualButton,visualPos);
+        fpsLabel=new TextView(this);
+        fpsLabel.setTextColor(0xffffffff);
+        fpsLabel.setBackgroundColor(0x99000000);
+        fpsLabel.setTextSize(13);
+        fpsLabel.setPadding(dp(8),dp(4),dp(8),dp(4));
+        // Updating Android Views can otherwise vote for 60 Hz independently
+        // of the Vulkan SurfaceView. Keep the overlay's vote consistent.
+        int refresh=getIntent().getIntExtra("refresh",120);
+        if(android.os.Build.VERSION.SDK_INT>=35 && refresh>0) {
+            visualButton.setRequestedFrameRate(refresh);
+            fpsLabel.setRequestedFrameRate(refresh);
+        }
+        RelativeLayout.LayoutParams fpsPos=new RelativeLayout.LayoutParams(-2,-2);
+        fpsPos.addRule(RelativeLayout.ALIGN_PARENT_TOP);
+        fpsPos.addRule(RelativeLayout.ALIGN_PARENT_RIGHT);
+        fpsPos.topMargin=dp(62);
+        fpsPos.rightMargin=dp(16);
+        overlay.addView(fpsLabel,fpsPos);
+        visualButton.setOnClickListener(view-> {
+            requestedEnhanced=!requestedEnhanced;
+            nativeSetEnhanced(requestedEnhanced);
+            getPreferences(MODE_PRIVATE).edit().putBoolean("enhanced",requestedEnhanced).apply();
+        });
         mLayout.addView(overlay,new RelativeLayout.LayoutParams(-1,-1));
     }
     @Override protected String[] getLibraries() {
@@ -113,8 +173,18 @@ public class MainActivity extends SDLActivity {
         addTouchControls();
     }
     @Override protected void onPause() {
+        controlsVisible=false;
+        if(visualButton!=null) visualButton.removeCallbacks(updateVisualStatus);
         for(int code:new HashSet<>(heldKeys)) key(code,false);
         super.onPause();
+    }
+    @Override protected void onResume() {
+        super.onResume();
+        controlsVisible=true;
+        if(visualButton!=null) {
+            visualButton.removeCallbacks(updateVisualStatus);
+            visualButton.post(updateVisualStatus);
+        }
     }
     @Override protected void onDestroy() {
         super.onDestroy();
@@ -129,6 +199,7 @@ public class MainActivity extends SDLActivity {
         args.add("--url="+getIntent().getStringExtra("map"));
         if(getIntent().getStringExtra("map")==null) args.set(2,"--url=DM-Hildir.run");
         args.add("--maxfps="+getIntent().getIntExtra("fps",0));
+        args.add("--visual-enhanced="+(initialEnhanced()?1:0));
         if(getIntent().hasExtra("seed")) args.add("--probe-seed="+getIntent().getIntExtra("seed",1));
         if(getIntent().hasExtra("mailbox")) args.add("--render-mailbox="+getIntent().getIntExtra("mailbox",1));
         int frames=getIntent().getIntExtra("frames",0);

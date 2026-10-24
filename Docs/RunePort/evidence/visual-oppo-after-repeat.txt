@@ -1,0 +1,132 @@
+Current Version:20260430
+Config{ mEnableRateOverride=true mEnableFodHighRate=true mVoiceSceneLowRate=true mVoiceSceneLowRateDelay=500 mMaxRefreshSettings=3 mAppSwitchBoost=true mAppSwitchBoostType=0 mAppSwitchBoostMaxTemp=47 mDefaultMaxRate=120.0 mDisableViewOverrideDefaultValue=false mExtremeHighEnable=false}
+mLowRateDisplayPackages: {com.oplus.cast, com.heytap.cast}
+mExtremeHighRateItems: []
+mDisableCameraOverridePackages: {com.whatsapp, com.tencent.mobileqq}
+mOriginalPolicyPackages: [android.graphics.cts, android.display.cts, android.view.cts, android.cts.graphics, android.uirendering.cts, android.gameframerate.cts, android.view.surfacecontrol.cts]
+user override list size: 0
+-
+------------------------------
+current mode={id=3, width=1680, height=2520, fps=90.0, vsync=90.0, synthetic=false, alternativeRefreshRates=[60.000004, 120.00001, 144.00002], supportedHdrTypes=[1, 2, 3, 4]}
+mDisplayId=0
+sDisableFpsPixelAdjust=false
+mLowBrightnessMode=false
+mFreezeTokens=[]
+mOifaceRequestedRates={org.runeclassic.port=3}
+mNonHighRefreshRatePackages={}
+mAudioLowRefreshRatePackages={}
+mSupportMaxRefreshRate=144.0
+mCurrentPickMode=0
+mCurrentDefaultRateId =0
+mCurrentResolution=Point(1680, 2520)
+dAlwaysRespectAppRequestedMode =false
+mSupportMultiDisplayRefreshRate=false
+mCurrentScreenMode=0
+mSupportedScreen=[]
+mSupportPWMSwitch=false
+mIsDisableInputLowRateWindow=false
+mPanelRateData = RateData{PreferredRefreshRateData{mPreferredRefreshRateId=[3, 2, 2, 3],isAnimBoost=true}}
+supportMemcGameFeature=false
+mBrightnessEnterCount=0,exitCount=0
+isDisplayPWMOn=false
+isIPEPencilConnected=false
+------------------------------
+mCurrentPickRate=90.0
+mHasFloatOrZoomWindow=false
+mRegisterThermalListenerStatus=true
+isExtremeHighEnable=false
+isExtremeHighSettingOn=false
+pickWin:Window{3525eae u0 org.runeclassic.port/org.runeclassic.port.MainActivity}
+11.2 & 11.3 actName:org.runeclassic.port/.MainActivity
+above 11.3  actName:org.runeclassic.port.MainActivity
+app request preferredRefreshRate:120.0
+mWindowOverrideRateId:2
+mOifaceOverrideRateId:3
+mIsGame:false
+mPreferredRefreshRateId:null
+
+adfr support=false
+mOplusVrrRefreshRate=0.0
+OplusAdfrV32Controller:
+{mSupportAdfrV32Lp=true,mSupportAdfrV32Hp=false,mAdfrV32DirectorEnable=true,mCurrentFrtcRate=0.0,mCurrentDirectorState=0,mLastDirectorState=0,mSimulateV32frtcResult=true}
+------------------------------
+RefreshRateCore:
+mVotes:
+PRIORITY_HIGH_TEMPERATURE -> Vote{mRefreshRate=90.0, mMinRefreshRate=60.000004, mRequestSource=null}
+PRIORITY_WINDOW_REQUEST -> Vote{mRefreshRate=120.0, mMinRefreshRate=120.0, mRequestSource=null}
+
+mActiveVotes:
+PRIORITY_HIGH_TEMPERATURE -> Vote{mRefreshRate=90.0, mMinRefreshRate=60.000004, mRequestSource=null}
+PRIORITY_WINDOW_REQUEST -> Vote{mRefreshRate=120.0, mMinRefreshRate=120.0, mRequestSource=null}
+
+mFreezing:false
+OplusLowRefreshRate:
+,LowRefreshRate:false
+refresh rate switch info:
+ Refresh rate changing from 120.00001 to 90.0,maxRefreshRate=90.0 FOR:{
+    | COURSE[; Win preferred rateId=3, appReqFirst=false, data= RateData{,mOifaceOverrideRateId:3,mWindowOverrideRateId:2} ;win name:org.runeclassic.port/org.runeclassic.port.MainActivity]
+    | VOTES[PRIORITY_HIGH_TEMPERATURE -> Vote{mRefreshRate=90.0, mMinRefreshRate=60.000004, mRequestSource=null};PRIORITY_WINDOW_REQUEST -> Vote{mRefreshRate=120.0, mMinRefreshRate=120.0, mRequestSource=null};]
+    | TIME:2026-10-24 19:20:41}
+ Refresh rate changing from 90.0 to 120.00001,maxRefreshRate=120.00001 FOR:{
+    | COURSE[Trigger app switch boost, ar=ActivityRecord{175746836 u0 com.android.launcher/.Launcher t5},currDisplayRate=90.0,boostId=3setDisplayConfigSpecs complete: targetMode={id=1, width=1680, height=2520, fps=120.00001, vsync=120.00001, synthetic=false, alternativeRefreshRates=[60.000004, 90.0, 144.00002], supportedHdrTypes=[1, 2, 3, 4]},srcMode={id=1, width=1680, height=2520, fps=120.00001, vsync=120.00001, synthetic=false, alternativeRefreshRates=[60.000004, 90.0, 144.00002], supportedHdrTypes=[1, 2, 3, 4]},sfModId=0,rate=120.00001]
+    | VOTES[PRIORITY_START_ANIMATION_BOOST -> Vote{mRefreshRate=120.0, mMinRefreshRate=120.0, mRequestSource=null};PRIORITY_HIGH_TEMPERATURE -> Vote{mRefreshRate=90.0, mMinRefreshRate=60.000004, mRequestSource=null};PRIORITY_WINDOW_REQUEST -> Vote{mRefreshRate=120.0, mMinRefreshRate=120.0, mRequestSource=null};]
+    | TIME:2026-10-24 19:20:50}
+ Refresh rate changing from 120.00001 to 90.0,maxRefreshRate=90.0 FOR:{
+    | COURSE[; isAnimating , rateId:3 ;win name:Splash Screen org.runeclassic.port]
+    | VOTES[PRIORITY_HIGH_TEMPERATURE -> Vote{mRefreshRate=90.0, mMinRefreshRate=60.000004, mRequestSource=null};PRIORITY_WINDOW_REQUEST -> Vote{mRefreshRate=120.0, mMinRefreshRate=120.0, mRequestSource=null};]
+    | TIME:2026-10-24 19:20:56}
+ Refresh rate changing from 90.0 to 120.00001,maxRefreshRate=120.00001 FOR:{
+    | COURSE[; Win preferred rateId=3, appReqFirst=false, data= RateData{,mOifaceOverrideRateId:3,mWindowOverrideRateId:2} ;win name:org.runeclassic.port/org.runeclassic.port.MainActivity]
+    | VOTES[PRIORITY_WINDOW_REQUEST -> Vote{mRefreshRate=120.0, mMinRefreshRate=120.0, mRequestSource=null};]
+    | TIME:2026-10-24 19:21:11}
+ Refresh rate changing from 120.00001 to 90.0,maxRefreshRate=90.0 FOR:{
+    | COURSE[; Win preferred rateId=3, appReqFirst=false, data= RateData{,mOifaceOverrideRateId:3,mWindowOverrideRateId:2} ;win name:org.runeclassic.port/org.runeclassic.port.MainActivity]
+    | VOTES[PRIORITY_HIGH_TEMPERATURE -> Vote{mRefreshRate=90.0, mMinRefreshRate=60.000004, mRequestSource=null};PRIORITY_WINDOW_REQUEST -> Vote{mRefreshRate=120.0, mMinRefreshRate=120.0, mRequestSource=null};]
+    | TIME:2026-10-24 19:22:56}
+mIsEnableFollowFocus:true
+refresh rate remoteConnection size:0
+------------------------------------------------------------------------------------------
+=========RESOLUTION DUMP=========
+FHD_DPI_ZOOM=
+QHD_DPI_ZOOM=
+FHD_DENSITY=480
+QHD_DENSITY=640
+FHD_SIZE=
+QHD_SIZE=
+DEBUG_START_EMPTY=true
+RESOLUTION_SWITCH_FREEZING_TIME=800
+mResolutionSettings=2
+mAutoResolutionSetting=1
+mDisplay.getMode={id=3, width=1680, height=2520, fps=90.0, vsync=90.0, synthetic=false, alternativeRefreshRates=[60.000004, 120.00001, 144.00002], supportedHdrTypes=[1, 2, 3, 4]}
+mDefaultMode= record resolutionId=2,mode ={id=1, width=1680, height=2520, fps=120.00001, vsync=120.00001, synthetic=false, alternativeRefreshRates=[60.000004, 90.0, 144.00002], supportedHdrTypes=[1, 2, 3, 4]}
+mResolutionSupport=true
+mMaxScreenPhysicalWidth=1680
+mResolutionSwitchEnable=false
+mFakeResolutionSwitch=false
+mDisplayDensityIndex:1
+mSupportedResolutions:
+    size=Point(1680, 2520)
+-----------------------------------
+LastResolutionChangeInfo:
+    density:
+    ResolutionDebugInfo{mDensity=0, mWidth=0, mHeight=0, mCallingUid=0, mCallingPid=0, mCallingTime='null', mTopWin='null', mCallingStackTrace='null'}
+    size:
+    ResolutionDebugInfo{mDensity=0, mWidth=0, mHeight=0, mCallingUid=0, mCallingPid=0, mCallingTime='null', mTopWin='null', mCallingStackTrace='null'}
+-----------------------------------
+AutoResolutionConfig:
+ resolution config {
+  VERSION = 20260630
+  mInitialComplete=true
+  mAppScaleInfo= AppScaleInfo{ mScale:1.17037,mInvScale:0.85443,mDensity:320,mask:10,mOriginScaleMode:false,mEnable:true,zoomEnable:false}
+  mAppOpOnSwitch=272
+  mCurResolutionId=1
+  mHighResoDownscale=true
+  mResolutionSwitchFreezingTime=1000
+  mScreenPhysicalWidth=1680
+  mZoomEnable=true
+  mAutoResolutionPkgMap size=8
+  mDynamicResolutionPkgMap size=0
+ }
+Top Pkg AutoResolutionInfo: pkg :org.runeclassic.port not on auto resolution list
+ mSupportedResolutions size =1
+ mOriginalPolicyFirst =false

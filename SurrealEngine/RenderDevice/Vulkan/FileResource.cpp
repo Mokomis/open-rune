@@ -285,6 +285,8 @@ std::string FileResource::readAllText(const std::string& filename)
 				float SampleWeights5;
 				float SampleWeights6;
 				float SampleWeights7;
+				float Intensity;
+				float Threshold;
 			};
 
 			layout(binding = 0) uniform sampler2D texSampler;
@@ -293,7 +295,7 @@ std::string FileResource::readAllText(const std::string& filename)
 
 			void main()
 			{
-				outColor = vec4(max(texture(texSampler, texCoord).rgb - 1.0, 0.0), 0.0);
+				outColor = vec4(max(texture(texSampler, texCoord).rgb - Threshold, 0.0) * Intensity, 0.0);
 			}
 		)";
 	}
@@ -310,6 +312,8 @@ std::string FileResource::readAllText(const std::string& filename)
 				float SampleWeights5;
 				float SampleWeights6;
 				float SampleWeights7;
+				float Intensity;
+				float Threshold;
 			};
 
 			layout(binding = 0) uniform sampler2D texSampler;
@@ -335,6 +339,8 @@ std::string FileResource::readAllText(const std::string& filename)
 				float SampleWeights5;
 				float SampleWeights6;
 				float SampleWeights7;
+				float Intensity;
+				float Threshold;
 			};
 
 			layout(binding = 0) uniform sampler2D texSampler;

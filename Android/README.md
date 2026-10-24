@@ -95,6 +95,10 @@ It reads the source and writes only the new prototype's data directory. It does 
 
 Normal icon launch starts DM-Hildir, no frame or FPS limit, native resolution, 120 Hz request, 4x MSAA, CPU/GPU overlap and mailbox presentation where supported. This OPPO additionally has a Rune-only 120 Hz refresh rule; see `../Docs/RunePort/PERFORMANCE.md`. Controls: arrows move, right-side drag looks, Attack/Jump/Block/Menu buttons. Validation coverage is in CLAUDE.md.
 
+The top-right **Original / Enhanced** button switches the Vulkan visual preset during gameplay. Enhanced computes quarter-resolution glow while preserving the native-resolution game scene. It adds restrained highlight bloom (threshold 0.85, intensity 0.18, blur sigma 0.9), 3.5% extra contrast and 3% lower saturation. Original uses the unchanged renderer settings; switching does not edit game INIs. The button remembers your selection in this prototype's private preferences. The counter below it is **engine FPS**, averaged over roughly one second; it is not the display refresh rate or unique presented FPS. It resets briefly when switching modes.
+
+Launch with `--ez enhanced true` or `--ez enhanced false` for a controlled comparison independent of the saved button preference. Desktop Vulkan accepts `--visual-enhanced=1` / `0`. Default for a fresh installation is Original. Resolution, anti-aliasing, frame pacing and device refresh policy are identical in both modes. See `../Docs/RunePort/VISUAL-COMPARISON.md` for device results and limitations.
+
 Force-stop **only this prototype** before changing launch extras; otherwise Android may deliver the new Intent to the existing Activity without restarting the engine.
 
 ```sh

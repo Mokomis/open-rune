@@ -154,6 +154,7 @@ public:
 	bool Hdr = false;
 	uint8_t HdrScale = 128;
 	bool Bloom = false;
+	bool VisualEnhanced = false; // Optional Vulkan comparison; leaves original settings intact.
 	uint8_t BloomAmount = 128;
 	float LODBias = -0.5f;
 	uint8_t AntialiasMode = 2; // 4x multisample

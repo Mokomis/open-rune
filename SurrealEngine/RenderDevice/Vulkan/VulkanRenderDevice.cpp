@@ -289,7 +289,7 @@ void VulkanRenderDevice::Unlock(bool Blit)
 	Commands->GetDrawCommands()->endRenderPass();
 
 	BlitSceneToPostprocess();
-	if (Bloom)
+	if (Bloom || VisualEnhanced)
 	{
 		RunBloomPass();
 	}
@@ -1166,25 +1166,36 @@ void VulkanRenderDevice::RunBloomPass()
 {
 	float blurAmount = 0.6f + BloomAmount * (1.9f / 255.0f);
 	BloomPushConstants pushconstants;
+	// Extract only bright highlights, with a restrained contribution. The
+	// original bloom path keeps its existing threshold/intensity defaults.
+	if (VisualEnhanced)
+	{
+		blurAmount = 0.9f;
+		pushconstants.Threshold = 0.85f;
+		pushconstants.Intensity = 0.18f;
+	}
 	ComputeBlurSamples(7, blurAmount, pushconstants.SampleWeights);
 
+	// The subtle preset only needs quarter-resolution glow; preserve the
+	// original half-resolution bloom path when the preset is disabled.
+	int firstLevel = VisualEnhanced ? 1 : 0;
 	auto cmdbuffer = Commands->GetDrawCommands();
 
 	PipelineBarrier()
-		.AddImage(Textures->Scene->BloomBlurLevels[0].VTexture.get(), VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, VK_ACCESS_SHADER_READ_BIT, VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT | VK_ACCESS_COLOR_ATTACHMENT_READ_BIT)
+		.AddImage(Textures->Scene->BloomBlurLevels[firstLevel].VTexture.get(), VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, VK_ACCESS_SHADER_READ_BIT, VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT | VK_ACCESS_COLOR_ATTACHMENT_READ_BIT)
 		.Execute(cmdbuffer, VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT, VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT);
 
 	// Extract overbright pixels that we want to bloom:
 	BloomStep(cmdbuffer,
 		RenderPasses->Bloom.Extract.get(),
 		DescriptorSets->GetBloomPPImageSet(),
-		Framebuffers->BloomBlurLevels[0].VTextureFB.get(),
-		Textures->Scene->BloomBlurLevels[0].Width,
-		Textures->Scene->BloomBlurLevels[0].Height,
+		Framebuffers->BloomBlurLevels[firstLevel].VTextureFB.get(),
+		Textures->Scene->BloomBlurLevels[firstLevel].Width,
+		Textures->Scene->BloomBlurLevels[firstLevel].Height,
 		pushconstants);
 
 	// Blur and downscale:
-	for (int i = 0; i < NumBloomLevels - 1; i++)
+	for (int i = firstLevel; i < NumBloomLevels - 1; i++)
 	{
 		PipelineBarrier()
 			.AddImage(Textures->Scene->BloomBlurLevels[i].HTexture.get(), VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, VK_ACCESS_SHADER_READ_BIT, VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT | VK_ACCESS_COLOR_ATTACHMENT_READ_BIT)
@@ -1229,7 +1240,7 @@ void VulkanRenderDevice::RunBloomPass()
 	}
 
 	// Blur and upscale:
-	for (int i = NumBloomLevels - 1; i >= 0; i--)
+	for (int i = NumBloomLevels - 1; i >= firstLevel; i--)
 	{
 		PipelineBarrier()
 			.AddImage(Textures->Scene->BloomBlurLevels[i].HTexture.get(), VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, VK_ACCESS_SHADER_READ_BIT, VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT | VK_ACCESS_COLOR_ATTACHMENT_READ_BIT)
@@ -1259,7 +1270,7 @@ void VulkanRenderDevice::RunBloomPass()
 			pushconstants);
 
 		// Linear upscale
-		if (i > 0)
+		if (i > firstLevel)
 		{
 			PipelineBarrier()
 				.AddImage(Textures->Scene->BloomBlurLevels[i - 1].VTexture.get(), VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, VK_ACCESS_SHADER_READ_BIT, VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT | VK_ACCESS_COLOR_ATTACHMENT_READ_BIT)
@@ -1278,13 +1289,13 @@ void VulkanRenderDevice::RunBloomPass()
 
 	PipelineBarrier()
 		.AddImage(Textures->Scene->PPImage[0].get(), VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, VK_ACCESS_SHADER_READ_BIT, VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT | VK_ACCESS_COLOR_ATTACHMENT_READ_BIT)
-		.AddImage(Textures->Scene->BloomBlurLevels[0].VTexture.get(), VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT | VK_ACCESS_COLOR_ATTACHMENT_READ_BIT, VK_ACCESS_SHADER_READ_BIT)
+		.AddImage(Textures->Scene->BloomBlurLevels[firstLevel].VTexture.get(), VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT | VK_ACCESS_COLOR_ATTACHMENT_READ_BIT, VK_ACCESS_SHADER_READ_BIT)
 		.Execute(cmdbuffer, VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT | VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT, VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT | VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT);
 
 	// Add bloom back to frame post process texture:
 	BloomStep(cmdbuffer,
 		RenderPasses->Bloom.Combine.get(),
-		DescriptorSets->GetBloomVTextureSet(0),
+		DescriptorSets->GetBloomVTextureSet(firstLevel),
 		Framebuffers->PPImageFB[0].get(),
 		Textures->Scene->Width,
 		Textures->Scene->Height,
@@ -1392,6 +1403,12 @@ PresentPushConstants VulkanRenderDevice::GetPresentPushConstants()
 
 		// pushconstants.Saturation = clamp(Saturation, -1.0f, 1.0f);
 		pushconstants.Saturation = 1.0f - 2.0f * (255 - Saturation) / 255.0f;
+
+		if (VisualEnhanced)
+		{
+			pushconstants.Contrast *= 1.035f;
+			pushconstants.Saturation *= 0.97f;
+		}
 
 		// pushconstants.Brightness = clamp(LinearBrightness, -1.8f, 1.8f);
 		if (LinearBrightness >= 128)

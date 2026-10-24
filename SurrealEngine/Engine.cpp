@@ -55,6 +55,7 @@
 #include "Math/FrustumPlanes.h"
 #include "GameWindow.h"
 #include "RenderDevice/RenderDevice.h"
+#include "RenderDevice/VisualComparison.h"
 #include "VM/Frame.h"
 #include "VM/ScriptCall.h"
 #include "Video/VideoPlayer.h"
@@ -178,11 +179,26 @@ void Engine::Run()
 	auto nextFrame = std::chrono::steady_clock::now();
 	std::string targetClass=commandline->GetArg("", "--probe-target", "");
 	UActor* combatProbeTarget=nullptr;
+	bool enhanced = commandline->GetArgInt("", "--visual-enhanced", 0) != 0;
+	int appliedVisualMode = -1;
+	int visualFpsFrames = 0;
+	auto visualFpsStart = std::chrono::steady_clock::now();
 
 	float currentZoneTimeDilation = 1.0f; // Unreal 227 allows zones to specify their own time dilations
 
 	while (!quit)
 	{
+		int requestedVisualMode = VisualComparison::RequestedMode.exchange(-1);
+		if (requestedVisualMode >= 0) enhanced = requestedVisualMode != 0;
+		window->GetRenderDevice()->VisualEnhanced = enhanced;
+		if (appliedVisualMode != (int)enhanced)
+		{
+			appliedVisualMode = (int)enhanced;
+			visualFpsFrames = 0;
+			visualFpsStart = std::chrono::steady_clock::now();
+			VisualComparison::EngineFps.store(0.0f);
+			LogMessage(std::string("RUNE_VISUAL mode=") + (enhanced ? "enhanced" : "original"));
+		}
 		auto profileStart=std::chrono::steady_clock::now();
 		if (maxFps > 0)
 		{
@@ -273,6 +289,15 @@ void Engine::Run()
 		auto profileDrawStart=std::chrono::steady_clock::now();
 		render->DrawGame(levelElapsed);
 		auto profileDrawEnd=std::chrono::steady_clock::now();
+		VisualComparison::AppliedMode.store(appliedVisualMode);
+		++visualFpsFrames;
+		double visualSeconds = std::chrono::duration<double>(profileDrawEnd - visualFpsStart).count();
+		if (visualSeconds >= 1.0)
+		{
+			VisualComparison::EngineFps.store((float)(visualFpsFrames / visualSeconds));
+			visualFpsFrames = 0;
+			visualFpsStart = profileDrawEnd;
+		}
 		++probeFrame;
         if(profileFrames>0 && probeFrame>60 && (int)profileTimes.size()<profileFrames) {
             auto ms=[](auto begin,auto end){return std::chrono::duration<double,std::milli>(end-begin).count();};

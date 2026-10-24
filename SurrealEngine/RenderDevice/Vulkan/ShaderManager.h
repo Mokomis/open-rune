@@ -40,6 +40,8 @@ struct PresentPushConstants
 struct BloomPushConstants
 {
 	float SampleWeights[8];
+	float Intensity = 1.0f;
+	float Threshold = 1.0f;
 };
 
 class ShaderManager

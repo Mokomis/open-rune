@@ -1,12 +1,29 @@
 #include "Precomp.h"
 #include "GameApp.h"
 #include "Utils/File.h"
+#include "RenderDevice/VisualComparison.h"
+#include <jni.h>
 #include <SDL2/SDL_system.h>
 #include <unistd.h>
 #include <fcntl.h>
 #include <cstdio>
 #include <cstdlib>
 #include <iostream>
+
+extern "C" JNIEXPORT void JNICALL Java_org_runeclassic_port_MainActivity_nativeSetEnhanced(JNIEnv*, jclass, jboolean enabled)
+{
+	VisualComparison::RequestedMode.store(enabled ? 1 : 0);
+}
+
+extern "C" JNIEXPORT jint JNICALL Java_org_runeclassic_port_MainActivity_nativeGetVisualMode(JNIEnv*, jclass)
+{
+	return VisualComparison::AppliedMode.load();
+}
+
+extern "C" JNIEXPORT jfloat JNICALL Java_org_runeclassic_port_MainActivity_nativeGetEngineFps(JNIEnv*, jclass)
+{
+	return VisualComparison::EngineFps.load();
+}
 
 extern "C" __attribute__((visibility("default"))) int SDL_main(int argc,char** argv)
 {
