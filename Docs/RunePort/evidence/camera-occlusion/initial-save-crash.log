@@ -1,0 +1,83 @@
+Game: Rune Classic (Version: 1.11)
+Loaded Engine settings
+Loaded key bindings
+SHA1Sums of some system files:
+Core.u: 855ddda943e614473ad4d07707745eededf61e16
+Engine.u: 068b818ffbbfa7d698715c1fb727ea521285b3f5
+ANDROID_PACING extension=VK_GOOGLE_display_timing
+RUNE_TEXTURE_FILTER requested=8.000000 applied=8.000000
+RUNE_VULKAN_INPASS_RESOLVE enabled=0
+RUNE_VULKAN_OMIT_HIT enabled=1
+RUNE_VULKAN_DISCARD_HIT enabled=0
+RUNE_VULKAN_OVERLAP enabled=1
+Vulkan device: Adreno (TM) 829
+Vulkan device type: integrated gpu
+Vulkan version: 1.4.295 (api) 512.842.44 (driver)
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+Audio device initialized
+Loaded level Entry.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Entry.Mutator0
+Loaded level DM-Hildir.run with game class RuneMultiPlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is DM-Hildir.Mutator1
+Login: Ragnar
+Logged in pawn Ragnar
+RUNE_UPSCALE mode=native scale=1.000000
+RUNE_CLARITY code=13 sharp=1 shadows=1 anisotropy=16.000000
+RUNE_VISUAL mode=original
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000 samples=4
+Unknown command: LANGUAGE
+Unknown command: LANGUAGE
+Unknown command: ISADDON
+ANDROID_SWAPCHAIN requested=2520x1680 current=2520x1680 buffer=1680x2520 transform=2
+ANDROID_PACING active=1 initialized=1 target_fps=120 refresh_ns=8333333 library=androidx-2.1.3
+ANDROID_PRESENT images=5 mode=1
+RUNE_TEXTURE_FILTER requested=16.000000 applied=16.000000
+RUNE_PARTICLE_UNSUPPORTED class=WeaponSwipeBlue feature=generic-particle-update
+RUNE_VULKAN_SURFACE recreated=1
+ANDROID_SWAPCHAIN requested=2520x1680 current=2520x1680 buffer=1680x2520 transform=2
+ANDROID_PACING active=1 initialized=1 target_fps=120 refresh_ns=8333333 library=androidx-2.1.3
+ANDROID_PRESENT images=5 mode=1
+RUNE_UPSCALE mode=sgsr75 scale=0.750000
+ANDROID_RENDER_TARGET size=1890x1260 scale=0.750000 samples=4
+RUNE_UPSCALE mode=native scale=1.000000
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000 samples=4
+RUNE_UPSCALE mode=sgsr75 scale=0.750000
+ANDROID_RENDER_TARGET size=1890x1260 scale=0.750000 samples=4
+RUNE_STATS backend=offline-session persistence=none steam_sync=0
+RUNE_VISUAL mode=enhanced
+RUNE_VISUAL mode=original
+RUNE_VISUAL mode=enhanced
+RUNE_CLARITY code=0 sharp=0 shadows=0 anisotropy=8.000000
+RUNE_TEXTURE_FILTER requested=8.000000 applied=8.000000
+RUNE_CLARITY code=14 sharp=2 shadows=1 anisotropy=16.000000
+RUNE_TEXTURE_FILTER requested=16.000000 applied=16.000000
+RUNE_CLARITY code=22 sharp=2 shadows=2 anisotropy=16.000000
+AutoSave Checkpoint!
+RUNE_VISUAL mode=original
+RUNE_VISUAL mode=enhanced
+AutoSave Checkpoint!
+Audio device has been shut down
+DIRECT_LAUNCH_FAILED: stoi: no conversion (value = [0])
+at _ZN9Exception18CaptureStackFramesERNSt6__ndk119basic_ostringstreamIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEi [0x6eef0b34b8]
+at _ZN9Exception5ThrowERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE [0x6eef0b3754]
+at _ZN7Convert8to_int32ERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE [0x6eef0b28c8]
+at _ZN7IniFile10UpdateFileERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE [0x6eef27fe44]
+at _ZN7IniFile14UpdateIfExistsERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE [0x6eef280b1c]
+at _ZN14PackageManager15SaveAllIniFilesEv [0x6eef1bfe8c]
+at _ZNK6Engine14SaveGameToSlotEiRKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE [0x6eef08db94]
+at _ZN6Engine3RunEv [0x6eef07a2dc]
+at _ZN7GameApp4mainE5ArrayINSt6__ndk112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEE [0x6eef034788]
+at SDL_main [0x6eef0321c8]
+at Java_org_libsdl_app_SDLActivity_nativeRunMain [0x6ef519ebbc]
+at <native> [0x7039f36504]
+at <native> [0x7039f1ac64]
+at _ZN3art11interpreter6DoCallILb0EEEbPNS_9ArtMethodEPNS_6ThreadERNS_11ShadowFrameEPKNS_11InstructionEtbPNS_6JValueE [0x703a10576c]
+at <native> [0x703a0f6c1c]
+at <native> [0x7039f0624c]
+at <native> [0x7039f0547c]
+at <native> [0x7039f04b6c]
+at <native> [0x7039f3663c]
+

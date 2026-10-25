@@ -7,6 +7,8 @@
 #include "Packages/Engine/Resources/Mesh/USkelModel.h"
 #include "VisibleSprite.h"
 #include "VisibleRuneParticles.h"
+#include "RuneAttachmentVisibility.h"
+#include "Utils/CommandLine.h"
 #include "Packages/Engine/UViewport.h"
 #include "Packages/Engine/Actors/Pawn/UPawn.h"
 #include "Packages/Engine/Actors/Pawn/UPlayerPawn.h"
@@ -14,6 +16,20 @@
 
 void VisibleActor::Process(VisibleFrame* frame, UActor* actor)
 {
+	if (engine->LaunchInfo.IsRune())
+	{
+		auto* player = engine->viewport->Actor();
+		auto attachment = GetRuneAttachmentVisibility(actor, player);
+		// Bloodlust eye flames are children of hidden eye gear. They must
+		// inherit that visibility rather than shine through the player's head.
+		if (attachment.HiddenParent) return;
+		// Decorative attached particles cannot retain layered translucency
+		// while their carrier uses coverage fading. Hide only those effects
+		// in the crowded view; detached projectiles and world effects remain.
+		if (attachment.AttachedToPlayer && RuneParticles::IsSystem(actor) &&
+			player->GetBool("bClientSideAlpha") && player->GetFloat("ClientSideAlphaScale") < 1.0f &&
+			commandline->GetArgInt("", "--rune-camera-coverage", 1) != 0) return;
+	}
 	if (actor->bCorona())
 	{
 		if (engine->LaunchInfo.IsDeusEx())

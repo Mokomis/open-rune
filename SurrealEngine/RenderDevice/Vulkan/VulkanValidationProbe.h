@@ -31,7 +31,7 @@ void VulkanRenderDevice::RunValidationProbe()
 	{
 		if (!ok) throw std::runtime_error(std::string("Vulkan probe: ") + message);
 	};
-	auto rect = [&](float x0, float x1, float z, vec4 color, bool alpha)
+	auto rect = [&](float x0, float x1, float z, vec4 color, bool alpha, float coverage = -1.0f)
 	{
 		SetPipeline(RenderPasses->GetPipeline(alpha ? PF_Highlighted : PF_Occlude));
 		auto binds = GetTextureIndexes(0, nullptr);
@@ -39,7 +39,7 @@ void VulkanRenderDevice::RunValidationProbe()
 		require(alloc.vptr != nullptr, "vertex allocation");
 		const vec3 positions[] = {{x0,-0.8f,z},{x1,-0.8f,z},{x1,0.8f,z},{x0,0.8f,z}};
 		for (int i = 0; i < 4; i++)
-			alloc.vptr[i] = {0, positions[i], vec2(0.0f), vec2(0.0f), vec2(0.0f), vec2(0.0f), color, binds};
+			alloc.vptr[i] = {coverage >= 0 ? 256u : 0u, positions[i], vec2(0.0f), vec2(0.0f), vec2(0.0f), vec2(coverage, 0.0f), color, binds};
 		const uint32_t indices[] = {0,1,2,0,2,3};
 		for (int i = 0; i < 6; i++) alloc.iptr[i] = alloc.vpos + indices[i];
 		UseVertices(4, 6);
@@ -105,6 +105,36 @@ void VulkanRenderDevice::RunValidationProbe()
 			}
 		}
 	}
+	VisualEnhanced = false;
+	for (int order = 0; order < 2; order++)
+		for (int step = 0; step <= 4; step++)
+		{
+			float coverage = step * 0.25f;
+			Lock(vec4(0.5f), vec4(0.0f), vec4(0.0f), nullptr, nullptr);
+			SetSceneNode(&frame);
+			pushconstants.objectToProjection = mat4::identity();
+			pushconstants.objectToView = mat4::identity();
+			pushconstants.nearClip = vec4(0,0,0,1);
+			rect(-0.8f, 0.8f, 0.8f, vec4(0,1,0,1), false);
+			for (int surface = 0; surface < 2; surface++)
+			{
+				bool near = (surface == order);
+				rect(-0.8f, 0.8f, near ? 0.2f : 0.5f, near ? vec4(1,0,0,1) : vec4(0,0,1,1), false, coverage);
+			}
+			Unlock(false);
+			ReadPixels(pixels.data());
+			int covered = 0, total = 0;
+			for (int y = h/3; y < h*2/3; y++)
+				for (int x = w/3; x < w*2/3; x++)
+				{
+					auto c = pixels[(size_t)y*w+x];
+					require(c.B < 2, "camera fade shows hidden rear surface");
+					require((c.R > 250 && c.G < 2) || (c.G > 250 && c.R < 2), "camera fade must retain nearest surface or background");
+					covered += c.R > 250; total++;
+				}
+			require(std::abs(float(covered)/total - coverage) < 0.01f, "camera fade coverage fraction");
+		}
+	LogMessage("RUNE_CAMERA_COVERAGE_OK native=1 samples=4 fractions=5 draw_orders=2 hidden_surface=0 background_visible=1");
 	// Exercise the actual final shader, including screenshot readback. Flat
 	// gray patches must survive sharpening; boundaries must change. Shadow
 	// adjustment must lift dark/mid gray while preserving black and white.

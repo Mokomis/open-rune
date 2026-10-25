@@ -38,6 +38,7 @@ struct GouraudVertex
 	vec2 UV;
 	vec4 Fog;
 	float Opacity = 1.0f;
+	bool CameraFade = false; // Screen coverage with depth writes, not layered translucency.
 };
 
 struct SurfaceFacet

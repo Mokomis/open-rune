@@ -508,7 +508,10 @@ void VulkanRenderDevice::DrawGouraudPolygon(SceneNode* Frame, TextureInfo& Info,
 
 	PolyFlags = ApplyPrecedenceRules(PolyFlags);
 	bool alphaFade = Pts[0].Opacity < 1.0f;
-	if (alphaFade)
+	bool cameraFade = alphaFade && Pts[0].CameraFade;
+	if (cameraFade)
+		PolyFlags = (PolyFlags & ~(PF_Highlighted | PF_Translucent | PF_Modulated)) | PF_Occlude;
+	else if (alphaFade)
 		PolyFlags = (PolyFlags & ~(PF_Occlude | PF_Translucent | PF_Modulated)) | PF_Highlighted;
 
 	SetPipeline(RenderPasses->GetPipeline(PolyFlags));
@@ -519,7 +522,8 @@ void VulkanRenderDevice::DrawGouraudPolygon(SceneNode* Frame, TextureInfo& Info,
 	float UMult = GetUMult(Info);
 	float VMult = GetVMult(Info);
 	int flags = (PolyFlags & (PF_RenderFog | PF_Translucent | PF_Modulated)) == PF_RenderFog ? 16 : 0;
-	if (alphaFade) flags |= 128;
+	if (cameraFade) flags |= 256;
+	else if (alphaFade) flags |= 128;
 
 	if ((PolyFlags & (PF_Translucent | PF_Modulated)) == 0 && LightMode == 2) flags |= 32;
 

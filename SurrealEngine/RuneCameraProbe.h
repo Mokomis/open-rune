@@ -1,4 +1,5 @@
 #pragma once
+#include "Render/RuneAttachmentVisibility.h"
 #include "Engine.h"
 #include "Package/Package.h"
 #include "Package/PackageManager.h"
@@ -143,6 +144,21 @@ inline void RunRuneCameraProbe(Engine& game)
     for(auto* a:level.Actors) require(a==nullptr,"Destroyed cinematic fixture retained an actor slot");
     points[2]->bEndOfPath()=false;points[0]->Prev()=nullptr;points[3]->Next()=nullptr;
     std::cout<<"RUNE_CAMERA_END_OK original_callback=1 camera_destroyed=1 temporary_points_destroyed=3 links_restored=1 slots_cleared=1\n";
+
+    auto* gear=make("RuneVisibilityGear",ep->GetClass("Actor"));
+    auto* effect=make("RuneVisibilityEffect",ep->GetClass("Actor"));
+    gear->bCarriedItem()=true;gear->SetObject("AttachParent",owner);
+    effect->bCarriedItem()=true;effect->SetObject("AttachParent",gear);
+    gear->bHidden()=true;
+    auto visibility=GetRuneAttachmentVisibility(effect,owner);
+    require(visibility.HiddenParent && visibility.AttachedToPlayer,"Nested hidden attachment visibility");
+    gear->bHidden()=false;
+    visibility=GetRuneAttachmentVisibility(effect,owner);
+    require(!visibility.HiddenParent && visibility.AttachedToPlayer,"Visible attachment restoration");
+    effect->bCarriedItem()=false;effect->Owner()=gear;gear->bHidden()=true;
+    visibility=GetRuneAttachmentVisibility(effect,owner);
+    require(!visibility.HiddenParent && !visibility.AttachedToPlayer,"Detached owned effect must remain visible");
+    std::cout<<"RUNE_ATTACHMENT_VISIBILITY_OK nested_hidden=1 restore=1 detached_owner_ignored=1\n";
 
     auto* immovable=UObject::Cast<UPawn>(make("RuneImmovableFall",ep->GetClass("Pawn")));
     immovable->Region().ZoneNumber=1;immovable->FootRegion().Zone=info;immovable->Physics()=PHYS_Falling;immovable->bMovable()=false;

@@ -7,6 +7,8 @@
 #include "Engine.h"
 #include "VM/Frame.h"
 #include "Packages/Engine/Actors/Pawn/UPawn.h"
+#include "Packages/Engine/Actors/Pawn/UPlayerPawn.h"
+#include "Packages/Engine/UViewport.h"
 #include "Packages/Engine/Actors/Inventory/UWeapon.h"
 #include "Packages/Engine/Actors/Info/ULevelInfo.h"
 #include "Packages/Engine/Actors/NavigationPoint/UNavigationPoint.h"
@@ -134,6 +136,7 @@ bool VisibleMesh::DrawMesh(VisibleFrame* frame, UActor* actor, UActor* lightLoca
 
 	SetupMeshTextures(actor, mesh);
 	float opacity = 1.0f;
+	bool cameraFade = false;
 	if (engine->LaunchInfo.IsRune() && commandline->GetArgInt("", "--rune-camera-fade", 1) != 0)
 	{
 		if (actor->Style() == STY_AlphaBlend)
@@ -142,6 +145,20 @@ bool VisibleMesh::DrawMesh(VisibleFrame* frame, UActor* actor, UActor* lightLoca
 		// Ragnar as the obstruction. Only attached, carried items inherit it.
 		if (actor->bCarriedItem() && actor->Owner() && actor->Owner()->IsA("PlayerPawn") && actor->Owner()->GetBool("bClientSideAlpha"))
 			opacity = std::min(opacity, clamp(actor->Owner()->GetFloat("ClientSideAlphaScale"), 0.0f, 1.0f));
+		auto* localPawn = engine->viewport->Actor();
+		if (localPawn && localPawn->IsA("RunePlayer") && localPawn->GetBool("bClientSideAlpha") &&
+			(actor == localPawn || (actor->bCarriedItem() && actor->Owner() == localPawn)) &&
+			commandline->GetArgInt("", "--rune-camera-coverage", 1) != 0)
+		{
+			cameraFade = opacity < 1.0f;
+			// Rune places the camera CurrentDist - 15 units behind its pivot.
+			// Once that offset enters the player's radius, hide the body rather
+			// than displaying its interior. Ease back into the script's fade.
+			float clearance = localPawn->GetFloat("CurrentDist") - 15.0f - localPawn->CollisionRadius();
+			float t = clamp(clearance / 20.0f, 0.0f, 1.0f);
+			opacity *= t * t * (3.0f - 2.0f * t);
+			cameraFade = opacity < 1.0f;
+		}
 	}
 	if (opacity <= 0.0f) return false;
 
@@ -186,7 +203,7 @@ bool VisibleMesh::DrawMesh(VisibleFrame* frame, UActor* actor, UActor* lightLoca
 		if (!tex)
 			continue;
 
-		bool isTranslucent = opacity < 1.0f || (renderflags & (PF_Translucent | PF_Modulated | PF_Highlighted)) != 0;
+		bool isTranslucent = !cameraFade && (opacity < 1.0f || (renderflags & (PF_Translucent | PF_Modulated | PF_Highlighted)) != 0);
 		if (isTranslucent && !translucentPass)
 		{
 			needTranslucentPass = true;
@@ -255,6 +272,7 @@ bool VisibleMesh::DrawMesh(VisibleFrame* frame, UActor* actor, UActor* lightLoca
 			vertices[i].Light = vertexLight.GetVertexLight(vertices[i].Point, normals[i], !!(renderflags & PF_Unlit), !!(renderflags & PF_TwoSided));
 			vertices[i].Fog = vertexLight.GetVertexFog(vertices[i].Point);
 			vertices[i].Opacity = opacity;
+			vertices[i].CameraFade = cameraFade;
 		}
 
 		renderflags |= PF_RenderFog;

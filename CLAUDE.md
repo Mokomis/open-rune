@@ -4,6 +4,15 @@ Updated October 24, 2026. Read this before continuing. The user wants a native A
 
 ## Latest playability checkpoint
 
+Latest fix: [CAMERA-OCCLUSION.md](Docs/RunePort/CAMERA-OCCLUSION.md). Close-camera
+fading now preserves surface depth, hides the body when the camera enters it,
+and respects hidden attachment parents. Actual wall movement and native4x GPU
+checks pass; a short displayed sample measured119.80FPS. The INI save crash on
+bracketed metadata is also fixed; isolated save/load and ARM regressions pass.
+Normal saves/preferences are preserved. v0.7.2-camera-fix supersedes the earlier
+visual release below. The user's current saved clarity is Medium/16x/Medium,
+with Enhanced and upscaling enabled; native4x tests use intent overrides.
+
 Latest visual addition: [CLARITY.md](Docs/RunePort/CLARITY.md). Android now defaults
 to Low adaptive sharpening, 16x texture filtering and Low shadow/midtone lift,
 with independent controls and an Original comparison in the Clarity menu. These

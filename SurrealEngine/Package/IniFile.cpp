@@ -5,6 +5,7 @@
 #include "Utils/Convert.h"
 #include "MurmurHash3/MurmurHash3.h"
 #include <algorithm>
+#include <charconv>
 
 static uint32_t HashIniString(const std::string& str)
 {
@@ -332,12 +333,26 @@ void IniFile::UpdateFile(const std::string& filename)
 					   right_bracket_pos = key.find(']');
 
 				int bracket_index = 0;
+				key_has_brackets = false;
 
-				if (left_bracket_pos != std::string::npos && right_bracket_pos != std::string::npos && left_bracket_pos < right_bracket_pos)
+				// The loader preserves bracketed names literally (e.g. Rune's
+				// SavedGameInfo[0]). Prefer that exact key when updating it. Only
+				// decode an index for an explicitly indexed in-memory base key.
+				bool literalKey = false;
+				for (const auto& entry : current_section->GetKeys())
+					if (NameString(entry.GetName()) == NameString(key)) literalKey = true;
+				if (!literalKey && left_bracket_pos != std::string::npos && right_bracket_pos == key.size() - 1 && left_bracket_pos + 1 < right_bracket_pos)
 				{
-					bracket_index = Convert::to_int32(key.substr(left_bracket_pos, right_bracket_pos - left_bracket_pos + 1));
-					key_without_brackets = key.substr(0, left_bracket_pos);
-					key_has_brackets = true;
+					const char* first = key.data() + left_bracket_pos + 1;
+					const char* last = key.data() + right_bracket_pos;
+					auto parsed = std::from_chars(first, last, bracket_index);
+					if (parsed.ec == std::errc() && parsed.ptr == last && bracket_index >= 0)
+						for (const auto& entry : current_section->GetKeys())
+							if (entry.GetIndexed() && NameString(entry.GetName()) == NameString(key.substr(0, left_bracket_pos)))
+							{
+								key_without_brackets = key.substr(0, left_bracket_pos);
+								key_has_brackets = true;
+							}
 				}
 
 				// If the key don't have any brackets, check if we encountered the said key before
@@ -360,7 +375,7 @@ void IniFile::UpdateFile(const std::string& filename)
 				if (!occurance_found)
 				{
 					// Must be a new occurrance
-					keyOccurrances.push_back({ key, 0 });
+						keyOccurrances.push_back({ key_without_brackets, 0 });
 				}
 
 				// Read and compare the value of the current line

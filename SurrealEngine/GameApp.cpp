@@ -38,6 +38,7 @@
 #include <fstream>
 #include <iomanip>
 #include "RuneEnemyGeometryProbe.h"
+#include "RuneIniProbe.h"
 
 int GameApp::main(Array<std::string> args)
 {
@@ -63,6 +64,8 @@ int GameApp::main(Array<std::string> args)
 				if (originalUser.GetValue("Engine.Input","W")!="MoveForward" || originalUser.GetValue("DefaultPlayer","Name")!="Ragnar")
 					throw std::runtime_error("Rune UTF-16 configuration did not decode");
 				std::cout << "RUNE_UNICODE_CONFIG_OK\n";
+				std::string iniProbePath = commandline->GetArg("", "--probe-ini-file", "");
+				if (!iniProbePath.empty()) RunRuneIniProbe(iniProbePath);
 				vec4 cube[6]={{1,0,0,1},{-1,0,0,1},{0,1,0,1},{0,-1,0,1},{0,0,1,1},{0,0,-1,1}};
 				float hitTime;vec3 hitNormal;
 				if(!NRune::ClipJointBox(cube,{-3,0,0},{1,0,0},0,hitTime,hitNormal) || std::abs(hitTime-0.475f)>0.0001f || hitNormal!=vec3(-1,0,0))

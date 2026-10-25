@@ -363,6 +363,7 @@ public class MainActivity extends SDLActivity {
         args.add("--frame-pacing="+getIntent().getIntExtra("pacing",1));
         if(getIntent().hasExtra("seed")) args.add("--probe-seed="+getIntent().getIntExtra("seed",1));
         if(getIntent().hasExtra("cameraFade")) args.add("--rune-camera-fade="+getIntent().getIntExtra("cameraFade",1));
+        if(getIntent().hasExtra("cameraCoverage")) args.add("--rune-camera-coverage="+getIntent().getIntExtra("cameraCoverage",1));
         if(getIntent().getBooleanExtra("cameraProbe",false)) args.add("--probe-camera");
         String saveTest=getIntent().getStringExtra("saveTest");
         if(saveTest!=null) {

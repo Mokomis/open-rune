@@ -134,6 +134,20 @@ std::string FileResource::readAllText(const std::string& filename)
 				// Premultiplied actor opacity, after fog and texture alpha testing.
 				// Masked texels stay holes even when the whole actor is fading.
 				if ((flags & 128) != 0) outColor *= clamp(texCoord4.x, 0.0, 1.0);
+				if ((flags & 256) != 0)
+				{
+					// All player/equipment surfaces share the same screen coverage.
+					// Surviving samples write depth, so eyes/front faces cannot bleed
+					// through the back while the world remains visible in the gaps.
+					const int bayer[64] = int[64](
+						0,32,8,40,2,34,10,42, 48,16,56,24,50,18,58,26,
+						12,44,4,36,14,46,6,38, 60,28,52,20,62,30,54,22,
+						3,35,11,43,1,33,9,41, 51,19,59,27,49,17,57,25,
+						15,47,7,39,13,45,5,37, 63,31,55,23,61,29,53,21);
+					ivec2 pixel = ivec2(gl_FragCoord.xy) & ivec2(7);
+					float threshold = (float(bayer[pixel.y * 8 + pixel.x]) + 0.5) / 64.0;
+					if (clamp(texCoord4.x, 0.0, 1.0) < threshold) discard;
+				}
 
 				#ifndef NO_HIT_OUTPUT
 			outHitIndex = hitIndex;
