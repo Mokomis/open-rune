@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "map": "Dwarf1wwheel",
+  "native_4x_verified": true,
+  "actual_android_settings": true,
+  "applied_anisotropy": 16,
+  "individual_controls_tested": false,
+  "final_settings": {
+    "sharp": "low",
+    "filtering": 16,
+    "shadows": "low"
+  },
+  "presented_fps": {
+    "original_a": 96.1162352047199,
+    "adjusted": 82.44393543953645,
+    "original_b": 71.7368457622849
+  },
+  "coverage": "short stationary A/B/A; device clocks can vary"
+}

@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "map": "Hel3a",
+  "native_4x_verified": true,
+  "actual_android_settings": true,
+  "applied_anisotropy": 16,
+  "final_settings": {
+    "sharp": "low",
+    "filtering": 16,
+    "shadows": "low"
+  },
+  "presented_fps": {
+    "original_a": 118.89841704457876,
+    "adjusted": 118.5366206349017,
+    "original_b": 118.49038983471343
+  },
+  "coverage": "short stationary A/B/A; device clocks can vary"
+}

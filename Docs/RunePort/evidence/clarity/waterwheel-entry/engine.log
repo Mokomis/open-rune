@@ -1,0 +1,79 @@
+Game: Rune Classic (Version: 1.11)
+Loaded Engine settings
+Loaded key bindings
+SHA1Sums of some system files:
+Core.u: 855ddda943e614473ad4d07707745eededf61e16
+Engine.u: 068b818ffbbfa7d698715c1fb727ea521285b3f5
+ANDROID_PACING extension=VK_GOOGLE_display_timing
+RUNE_TEXTURE_FILTER requested=8.000000 applied=8.000000
+RUNE_VULKAN_INPASS_RESOLVE enabled=0
+RUNE_VULKAN_OMIT_HIT enabled=1
+RUNE_VULKAN_DISCARD_HIT enabled=0
+RUNE_VULKAN_OVERLAP enabled=1
+Vulkan device: Adreno (TM) 829
+Vulkan device type: integrated gpu
+Vulkan version: 1.4.295 (api) 512.842.44 (driver)
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+Audio device initialized
+Loaded level Entry.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Entry.Mutator0
+Loaded level Dwarf1wwheel.run with game class SinglePlayerLeather
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Dwarf1wwheel.Mutator1
+Team 0
+Login: Ragnar
+Logged in pawn Ragnar
+All inventory from Ragnar is accepted
+AutoSave Checkpoint at Level Start
+RUNE_UPSCALE mode=native scale=1.000000
+RUNE_CLARITY code=13 sharp=1 shadows=1 anisotropy=16.000000
+RUNE_VISUAL mode=original
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000 samples=4
+Unknown command: LANGUAGE
+Unknown command: LANGUAGE
+Unknown command: ISADDON
+ANDROID_SWAPCHAIN requested=2520x1680 current=2520x1680 buffer=1680x2520 transform=2
+ANDROID_PACING active=1 initialized=1 target_fps=120 refresh_ns=8333333 library=androidx-2.1.3
+ANDROID_PRESENT images=5 mode=1
+RUNE_TEXTURE_FILTER requested=16.000000 applied=16.000000
+RUNE_PARTICLE_UNSUPPORTED class=BubbleSystemOneShot feature=relative-emitter-transform
+RUNE_CAMERA frame=60 map=Dwarf1wwheel.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16224 view_yaw=-16224 x=-1914.564209 y=1715.595947 z=-1089.976562 health=100 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=120 map=Dwarf1wwheel.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16224 view_yaw=-16224 x=-1914.564209 y=1715.595947 z=-1094.278809 health=100 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=180 map=Dwarf1wwheel.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16224 view_yaw=-16224 x=-1914.564209 y=1715.595947 z=-1098.901978 health=100 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=240 map=Dwarf1wwheel.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16224 view_yaw=-16224 x=-1914.564209 y=1715.595947 z=-1103.398438 health=100 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=300 map=Dwarf1wwheel.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16224 view_yaw=-16224 x=-1914.564209 y=1715.595947 z=-1107.637085 health=100 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=360 map=Dwarf1wwheel.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16224 view_yaw=-16224 x=-1914.564209 y=1715.595947 z=-1112.001953 health=100 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=420 map=Dwarf1wwheel.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16224 view_yaw=-16224 x=-1914.564209 y=1715.595947 z=-1116.113159 health=100 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=480 map=Dwarf1wwheel.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16224 view_yaw=-16224 x=-1914.564209 y=1715.418701 z=-1118.065552 health=100 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=540 map=Dwarf1wwheel.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16224 view_yaw=-16224 x=-1914.564209 y=1715.188354 z=-1118.861572 health=100 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=600 map=Dwarf1wwheel.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16224 view_yaw=-16224 x=-1914.564209 y=1714.894409 z=-1118.781128 health=100 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=660 map=Dwarf1wwheel.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16224 view_yaw=-16224 x=-1914.564209 y=1714.571777 z=-1118.561035 health=100 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=720 map=Dwarf1wwheel.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16224 view_yaw=-16224 x=-1914.564209 y=1714.314087 z=-1118.712280 health=100 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=780 map=Dwarf1wwheel.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16224 view_yaw=-16224 x=-1914.564209 y=1714.060303 z=-1118.445679 health=100 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=840 map=Dwarf1wwheel.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16224 view_yaw=-16224 x=-1914.564209 y=1713.809692 z=-1119.135864 health=100 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=900 map=Dwarf1wwheel.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16224 view_yaw=-16224 x=-1914.564209 y=1713.613281 z=-1119.151367 health=100 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=960 map=Dwarf1wwheel.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16224 view_yaw=-16224 x=-1914.564209 y=1713.440430 z=-1118.874878 health=100 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1020 map=Dwarf1wwheel.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16224 view_yaw=-16224 x=-1914.564209 y=1713.269775 z=-1119.364502 health=100 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1080 map=Dwarf1wwheel.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16224 view_yaw=-16224 x=-1914.564209 y=1713.073853 z=-1119.276733 health=100 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1140 map=Dwarf1wwheel.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16224 view_yaw=-16224 x=-1914.564209 y=1712.877075 z=-1119.457642 health=100 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1200 map=Dwarf1wwheel.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16224 view_yaw=-16224 x=-1914.564209 y=1712.620239 z=-1119.531616 health=100 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1260 map=Dwarf1wwheel.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16224 view_yaw=-16224 x=-1914.564209 y=1712.316040 z=-1119.501587 health=100 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1320 map=Dwarf1wwheel.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16224 view_yaw=-16224 x=-1914.564209 y=1712.067871 z=-1119.247192 health=100 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1380 map=Dwarf1wwheel.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16224 view_yaw=-16224 x=-1914.564209 y=1711.906982 z=-1119.573364 health=100 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1440 map=Dwarf1wwheel.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16224 view_yaw=-16224 x=-1914.564209 y=1711.637939 z=-1119.442261 health=100 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1500 map=Dwarf1wwheel.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16224 view_yaw=-16224 x=-1914.564209 y=1711.281738 z=-1118.802734 health=100 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1560 map=Dwarf1wwheel.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16224 view_yaw=-16224 x=-1914.564209 y=1711.007812 z=-1118.886475 health=100 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1620 map=Dwarf1wwheel.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16224 view_yaw=-16224 x=-1914.564209 y=1710.773071 z=-1119.288696 health=100 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1680 map=Dwarf1wwheel.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16224 view_yaw=-16224 x=-1914.564209 y=1710.592041 z=-1119.571411 health=100 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1740 map=Dwarf1wwheel.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16224 view_yaw=-16224 x=-1914.564209 y=1710.424072 z=-1119.689209 health=100 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1800 map=Dwarf1wwheel.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16224 view_yaw=-16224 x=-1914.564209 y=1710.284302 z=-1118.750488 health=100 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_VULKAN_PROFILE uploads_ms=0.265223 acquire_ms=0.035006 encode_ms=0.018766 submit_ms=0.143416 present_ms=0.222777 fence_ms=1.761824 gpu_interval_ms=12.434971 gpu_wait_ms=0.000627 gpu_scene_ms=11.278755 gpu_present_ms=1.155590 gpu_samples=1800
+RUNE_RENDER_PROFILE scene_ms=7.902527 unlock_ms=2.507860
+RUNE_CAMERA frame=1860 map=Dwarf1wwheel.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16224 view_yaw=-16224 x=-1914.564209 y=1710.213257 z=-1119.312622 health=100 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PROFILE frames=1800 fps=70.598877 mean_ms=14.164531 p50_ms=14.351303 p95_ms=15.781718 pacing_ms=0.000043 tick_ms=3.752635 render_ms=10.411854
+RUNE_PARTICLE_PROFILE tick_ms=0.433776 bounds_ms=0.103219 draw_ms=0.031162
+RUNE_CAMERA frame=1920 map=Dwarf1wwheel.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16224 view_yaw=-16224 x=-1914.564209 y=1710.046021 z=-1119.675903 health=100 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1980 map=Dwarf1wwheel.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16224 view_yaw=-16224 x=-1914.564209 y=1709.858521 z=-1119.447266 health=100 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=2040 map=Dwarf1wwheel.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16224 view_yaw=-16224 x=-1914.564209 y=1709.737427 z=-1119.524292 health=100 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0

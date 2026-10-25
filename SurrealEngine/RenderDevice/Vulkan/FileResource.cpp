@@ -2,6 +2,7 @@
 #include "Precomp.h"
 #include "FileResource.h"
 #include "sgsr/SGSRShader.h"
+#include "cas/CASShader.h"
 
 // I probably should find a less brain dead way of doing this. :)
 
@@ -176,6 +177,8 @@ std::string FileResource::readAllText(const std::string& filename)
 				vec4 TextureRow1;
                 vec4 SourceSize;
                 int Upscale;
+				float AdaptiveSharpness;
+				float ShadowLift;
 			};
 
 			layout(binding = 0) uniform sampler2D texSampler;
@@ -183,7 +186,17 @@ std::string FileResource::readAllText(const std::string& filename)
 			layout(location = 0) in vec2 texCoord;
 			layout(location = 0) out vec4 outColor;
 
-        )" + std::string(SGSRShader) + R"(
+        )" + std::string(SGSRShader) + std::string(CASShader) + R"(
+			vec3 liftShadows(vec3 color)
+			{
+				if (ShadowLift <= 0.0) return color;
+				vec3 c = clamp(color, 0.0, 1.0);
+				float luminance = dot(c, vec3(0.2126, 0.7152, 0.0722));
+				float gain = 1.0 + ShadowLift * pow(1.0 - luminance, 3.0);
+				// Keep black black, preserve channel ratios and avoid clipping highlights.
+				gain = min(gain, 1.0 / max(max(c.r, max(c.g, c.b)), 0.0001));
+				return c * gain;
+			}
 			vec3 dither(vec3 c)
 			{
 				vec2 texSize = vec2(textureSize(texDither, 0));
@@ -280,7 +293,7 @@ std::string FileResource::readAllText(const std::string& filename)
 			{
 				vec3 coord = vec3(texCoord, 1.0);
 				vec2 sampleCoord = vec2(dot(TextureRow0.xyz, coord), dot(TextureRow1.xyz, coord));
-				vec3 color = gammaCorrect(colorCorrect(Upscale != 0 ? upscaleSGSR(sampleCoord) : texture(texSampler, sampleCoord).rgb));
+				vec3 color = liftShadows(gammaCorrect(colorCorrect(Upscale != 0 ? upscaleSGSR(sampleCoord) : adaptiveSharpen(sampleCoord))));
 			#if defined(HDR_MODE)
 				outColor = vec4(linearHdr(color), 1.0f);
 			#else

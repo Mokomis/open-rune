@@ -5,6 +5,7 @@ Native ARM64 Android adaptation of SurrealEngine for Rune Classic 1.11. This is 
 **Start with [CLAUDE.md](CLAUDE.md).** It contains the current state, exact build/deploy commands, known failures, evidence locations and next priorities.
 
 - [Build and device testing](Android/README.md)
+- [Adaptive sharpening, filtering and shadow controls](Docs/RunePort/CLARITY.md)
 - [Investigation and measured results](Docs/RunePort/INVESTIGATION.md)
 - [Native evidence and runtime logs](Docs/RunePort/evidence/)
 - [Recovery tools and recovered UnrealScript](Tools/RuneRecovery/README.md)

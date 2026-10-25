@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "marker": [
+    "RUNE_CLARITY_PROBE_OK native=1 samples=4 black=1 white=1 flat_gray=1 shadows=1 midtones=1 off_roundtrip=1 sharp_low_changed=8039 sharp_medium_changed=10936"
+  ]
+}

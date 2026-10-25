@@ -25,6 +25,8 @@ public class MainActivity extends SDLActivity {
     private static native float nativeGetEngineFps();
     private static native void nativeSetUpscaled(boolean enabled);
     private static native int nativeGetUpscaleMode();
+    private static native void nativeSetClarity(int settings);
+    private static native int nativeGetClarity();
     private static native void nativeNewFight();
     private static native boolean nativeCombatReady();
     private static native void nativeSessionAction(int action);
@@ -32,6 +34,43 @@ public class MainActivity extends SDLActivity {
     private Button campaignButton;
     private Button fightButton;
     private Button upscaleButton;
+    private Button clarityButton;
+    private int claritySettings;
+    private boolean clarityEnabled;
+    private int initialClarity() {
+        if(getIntent().hasExtra("clarity")) return getIntent().getIntExtra("clarity",13);
+        return getPreferences(MODE_PRIVATE).getBoolean("clarityEnabled",true)
+            ? getPreferences(MODE_PRIVATE).getInt("claritySettings",13) : 0;
+    }
+    private void applyClarity() {
+        nativeSetClarity(clarityEnabled ? claritySettings : 0);
+        getPreferences(MODE_PRIVATE).edit().putBoolean("clarityEnabled",clarityEnabled)
+            .putInt("claritySettings",claritySettings).apply();
+    }
+    private void showClaritySettings() {
+        for(int code:new HashSet<>(heldKeys)) key(code,false);
+        String[] levels={"Off","Low","Medium"};
+        String[] items={"Compare: "+(clarityEnabled ? "Adjusted → Original" : "Original → Adjusted"),
+            "Adaptive sharpening: "+levels[Math.min(claritySettings&3,2)],
+            "Texture filtering: "+((claritySettings&4)!=0 ? "16×" : "8×"),
+            "Shadow / midtone lift: "+levels[Math.min((claritySettings>>3)&3,2)]};
+        new android.app.AlertDialog.Builder(this).setTitle("Clarity / lighting")
+            .setItems(items,(dialog,index)-> {
+                if(index==0) { clarityEnabled=!clarityEnabled; applyClarity(); return; }
+                String[] choices=index==2 ? new String[]{"8×","16×"} : levels;
+                int selected=index==1 ? claritySettings&3 : index==2 ? ((claritySettings&4)!=0?1:0) : (claritySettings>>3)&3;
+                String title=index==1 ? "Sharpening · native resolution" : index==2 ? "Texture filtering" : "Shadow / midtone lift";
+                new android.app.AlertDialog.Builder(this).setTitle(title)
+                    .setSingleChoiceItems(choices,Math.min(selected,choices.length-1),(choice,value)-> {
+                        if(index==1) claritySettings=(claritySettings&~3)|value;
+                        else if(index==2) claritySettings=(claritySettings&~4)|(value<<2);
+                        else claritySettings=(claritySettings&~24)|(value<<3);
+                        clarityEnabled=true;
+                        applyClarity();
+                        choice.dismiss();
+                    }).setNegativeButton("Close",null).show();
+            }).setNegativeButton("Close",null).show();
+    }
     private boolean requestedUpscale;
     private boolean initialUpscale() {
         return getIntent().hasExtra("upscale") ? getIntent().getBooleanExtra("upscale",false)
@@ -57,7 +96,10 @@ public class MainActivity extends SDLActivity {
             String[] messages={"","Game saved","Game loaded","No save exists in this slot","Save unavailable here: leave combat arena or cinematic","Campaign started"};
             if(result>0 && result<messages.length) android.widget.Toast.makeText(MainActivity.this,messages[result],android.widget.Toast.LENGTH_SHORT).show();
             visualButton.setEnabled(mode>=0);
-            visualButton.setText(mode<0 ? "Loading…" : mode==1 ? "Enhanced · tap to compare" : "Original · tap to compare");
+            visualButton.setText(mode<0 ? "Loading…" : mode==1 ? "Bloom/color: Enhanced" : "Bloom/color: Original");
+            int clarity=nativeGetClarity();
+            clarityButton.setEnabled(clarity>=0);
+            clarityButton.setText(clarity<0 ? "Loading…" : clarity==0 ? "Clarity: Original · settings" : "Clarity: Adjusted · settings");
             int upscale=nativeGetUpscaleMode();
             upscaleButton.setEnabled(upscale>=0);
             upscaleButton.setText(upscale<0 ? "Loading…" : upscale==1 ? "Upscaled 75% · tap to compare" : "Native · tap to compare");
@@ -205,7 +247,7 @@ public class MainActivity extends SDLActivity {
         RelativeLayout.LayoutParams fpsPos=new RelativeLayout.LayoutParams(-2,-2);
         fpsPos.addRule(RelativeLayout.ALIGN_PARENT_TOP);
         fpsPos.addRule(RelativeLayout.ALIGN_PARENT_RIGHT);
-        fpsPos.topMargin=dp(112);
+        fpsPos.topMargin=dp(162);
         fpsPos.rightMargin=dp(16);
         overlay.addView(fpsLabel,fpsPos);
         visualButton.setOnClickListener(view-> {
@@ -232,6 +274,23 @@ public class MainActivity extends SDLActivity {
             nativeSetUpscaled(requestedUpscale);
             getPreferences(MODE_PRIVATE).edit().putBoolean("upscale",requestedUpscale).apply();
         });
+        claritySettings=getPreferences(MODE_PRIVATE).getInt("claritySettings",13);
+        clarityEnabled=initialClarity()!=0;
+        if(clarityEnabled) claritySettings=initialClarity();
+        clarityButton=new Button(this);
+        clarityButton.setAllCaps(false);
+        clarityButton.setTextSize(13);
+        clarityButton.setAlpha(0.8f);
+        clarityButton.setText("Loading…");
+        clarityButton.setEnabled(false);
+        if(android.os.Build.VERSION.SDK_INT>=35 && refresh>0) clarityButton.setRequestedFrameRate(View.REQUESTED_FRAME_RATE_CATEGORY_HIGH);
+        RelativeLayout.LayoutParams clarityPos=new RelativeLayout.LayoutParams(dp(210),dp(48));
+        clarityPos.addRule(RelativeLayout.ALIGN_PARENT_TOP);
+        clarityPos.addRule(RelativeLayout.ALIGN_PARENT_RIGHT);
+        clarityPos.topMargin=dp(112);
+        clarityPos.rightMargin=dp(12);
+        overlay.addView(clarityButton,clarityPos);
+        clarityButton.setOnClickListener(view->showClaritySettings());
         mLayout.addView(overlay,new RelativeLayout.LayoutParams(-1,-1));
     }
     @Override protected String[] getLibraries() {
@@ -299,6 +358,7 @@ public class MainActivity extends SDLActivity {
         if(getIntent().getStringExtra("map")==null) args.set(2,"--url=DM-Hildir.run");
         args.add("--maxfps="+getIntent().getIntExtra("fps",0));
         args.add("--visual-enhanced="+(initialEnhanced()?1:0));
+        args.add("--clarity="+initialClarity());
         args.add("--upscale="+(initialUpscale()?1:0));
         args.add("--frame-pacing="+getIntent().getIntExtra("pacing",1));
         if(getIntent().hasExtra("seed")) args.add("--probe-seed="+getIntent().getIntExtra("seed",1));

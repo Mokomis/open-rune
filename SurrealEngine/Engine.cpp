@@ -200,6 +200,8 @@ void Engine::Run()
 	int blockHold=commandline->GetArgInt("", "--probe-block-hold", 600);
 	bool enhanced = commandline->GetArgInt("", "--visual-enhanced", 0) != 0;
 	int appliedVisualMode = -1;
+	int clarity = commandline->GetArgInt("", "--clarity", 0);
+	int appliedClarity = -1;
 	bool upscaled = commandline->GetArgInt("", "--upscale", 0) != 0;
 	int appliedUpscale = -1;
 	const float originalScale = window->GetRenderDevice()->ResolutionScale;
@@ -282,6 +284,24 @@ void Engine::Run()
 			LogMessage(std::string("RUNE_UPSCALE mode=") + (upscaled ? "sgsr75" : "native") + " scale=" + std::to_string(window->GetRenderDevice()->ResolutionScale));
 		}
 		int requestedVisualMode = VisualComparison::RequestedMode.exchange(-1);
+		int requestedClarity = VisualComparison::RequestedClarity.exchange(-1);
+		if (requestedClarity >= 0) clarity = requestedClarity;
+		// Clamp each field independently; 0 remains the exact pre-clarity path.
+		int sharpLevel = clamp(clarity & 3, 0, 2);
+		int shadowLevel = clamp((clarity >> 3) & 3, 0, 2);
+		clarity = sharpLevel | (clarity & 4) | (shadowLevel << 3);
+		auto clarityRenderer = window->GetRenderDevice();
+		clarityRenderer->AdaptiveSharpness = sharpLevel == 1 ? 0.35f : sharpLevel == 2 ? 0.65f : 0.0f;
+		clarityRenderer->ShadowLift = shadowLevel == 1 ? 0.35f : shadowLevel == 2 ? 0.65f : 0.0f;
+		clarityRenderer->TextureAnisotropy = (clarity & 4) ? 16.0f : 8.0f;
+		if (appliedClarity != clarity)
+		{
+			appliedClarity = clarity;
+			visualFpsFrames = 0;
+			visualFpsStart = std::chrono::steady_clock::now();
+			VisualComparison::EngineFps.store(0.0f);
+			LogMessage("RUNE_CLARITY code=" + std::to_string(clarity) + " sharp=" + std::to_string(sharpLevel) + " shadows=" + std::to_string(shadowLevel) + " anisotropy=" + std::to_string(clarityRenderer->TextureAnisotropy));
+		}
 		if (requestedVisualMode >= 0) enhanced = requestedVisualMode != 0;
 		window->GetRenderDevice()->VisualEnhanced = enhanced;
 		if (appliedVisualMode != (int)enhanced)
@@ -384,6 +404,7 @@ void Engine::Run()
 		auto profileDrawEnd=std::chrono::steady_clock::now();
 		VisualComparison::AppliedMode.store(appliedVisualMode);
 		VisualComparison::AppliedUpscale.store(appliedUpscale);
+		VisualComparison::AppliedClarity.store(appliedClarity);
 		RuneCombat::Ready.store(LaunchInfo.IsRune() && RuneCombat::SessionRequest.load()==0);
 		++visualFpsFrames;
 		double visualSeconds = std::chrono::duration<double>(profileDrawEnd - visualFpsStart).count();

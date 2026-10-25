@@ -18,6 +18,7 @@ p.add_argument('--omit-hit',type=int,choices=[0,1])
 p.add_argument('--resolve',type=int,choices=[0,1])
 p.add_argument('--discard-hit',type=int,choices=[0,1])
 p.add_argument('--msaa',type=int,choices=[0,1,2],help='Diagnostic override: 0=off, 1=2x, 2=4x; resolution stays native')
+p.add_argument('--clarity',type=int,default=0,help='Explicit clarity settings; 0=original, 13=Low/16x/Low')
 a=p.parse_args();a.output.mkdir(parents=True,exist_ok=True)
 assert not a.observe_running or (len(a.maps)==1 and a.until_map), 'Observation requires one source and one target map'
 lock=open(a.output.parent/'android-case.lock','w');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
@@ -34,6 +35,7 @@ for name in a.maps:
         adb('shell','am','start','-n',package+'/.MainActivity','--es','map',name+'.run',
             '--es','saveTest','campaign-map-'+name,'--ez','upscale','false','--ez','enhanced','false',
             '--ei','seed','1','--ez','cameraProbe','true','--ei','profile','1800',
+            '--ei','clarity',str(a.clarity),
             *(['--ei','msaa',str(a.msaa)] if a.msaa is not None else []),
             *(['--ei','discardHit',str(a.discard_hit)] if a.discard_hit is not None else []),
             *(['--ei','inpassResolve',str(a.resolve)] if a.resolve is not None else []),
@@ -83,6 +85,7 @@ for name in a.maps:
         'natural_target':a.until_map,'reached_target':reached if a.until_map else None,'error':error,
         'observed_existing_run':a.observe_running,
         'msaa_override':a.msaa,'discard_hit_override':a.discard_hit,'inpass_resolve_override':a.resolve,'omit_hit_override':a.omit_hit,
+        'clarity_settings':a.clarity,
         'coverage':'stationary entry and original scripts; not traversal or complete level validation'}
     (folder/'result.json').write_text(json.dumps(result,indent=2)+'\n');results.append(result)
     (a.output/'results.json').write_text(json.dumps(results,indent=2)+'\n')

@@ -21,6 +21,16 @@ extern "C" JNIEXPORT void JNICALL Java_org_runeclassic_port_MainActivity_nativeN
 	RuneCombat::Request(5);
 }
 
+extern "C" JNIEXPORT void JNICALL Java_org_runeclassic_port_MainActivity_nativeSetClarity(JNIEnv*, jclass, jint settings)
+{
+	VisualComparison::RequestedClarity.store(settings);
+}
+
+extern "C" JNIEXPORT jint JNICALL Java_org_runeclassic_port_MainActivity_nativeGetClarity(JNIEnv*, jclass)
+{
+	return VisualComparison::AppliedClarity.load();
+}
+
 extern "C" JNIEXPORT jboolean JNICALL Java_org_runeclassic_port_MainActivity_nativeCombatReady(JNIEnv*, jclass)
 {
 	return RuneCombat::Ready.load();

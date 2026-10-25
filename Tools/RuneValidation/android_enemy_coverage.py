@@ -23,6 +23,7 @@ p.add_argument('--require-damage-both', action='store_true', help='Require both 
 p.add_argument('--fps-start', type=int, default=240)
 p.add_argument('--fps-samples', type=int, default=5)
 p.add_argument('--start', help='Placed PlayerStart name, resolved with normal world collision')
+p.add_argument('--clarity', type=int, default=0, help='0=original, 13=Low/16x/Low')
 a = p.parse_args()
 a.output.mkdir(parents=True, exist_ok=True)
 lock = open(a.output.parent / 'android-case.lock', 'w')
@@ -41,6 +42,7 @@ for enemy in a.enemies:
         '--es', 'map', 'DM-Hildir.run', '--es', 'saveTest', 'enemy-' + enemy,
         '--es', 'enemy', enemy, '--ei', 'seed', str(a.seed), '--ei', 'frames', str(a.frames),
         '--ei', 'msaa', '2', '--ez', 'upscale', 'false', '--ez', 'enhanced', 'false',
+        '--ei', 'clarity', str(a.clarity),
         '--ei', 'fire', '60', '--ei', 'fireHold', '8', '--ei', 'fireRepeat', '60',
         '--ei', 'forward', str(a.forward),
         '--ez', 'traceCombat', 'true',
@@ -78,6 +80,7 @@ for enemy in a.enemies:
               'player_min_health': min((int(r['player_health']) for r in rows), default=None),
               'presented_fps': json.loads((a.output / (enemy + '-fps.json')).read_text())['presented_fps'] if measured else None,
               'native_4x': 'size=2520x1680 scale=1.000000 samples=4' in log,
+              'clarity_settings': a.clarity,
               'coverage': 'spawned arena encounter with ordinary attack input; not campaign or every attack'}
     result['damage_both_directions'] = bool(rows and initial and result['player_min_health'] < 100
                                            and result['enemy_min_health'] < int(initial[1]))

@@ -2,6 +2,7 @@
 #include "Precomp.h"
 #include "SamplerManager.h"
 #include "VulkanRenderDevice.h"
+#include "Utils/Logger.h"
 #include <surrealgpu/vulkanbuilders.h>
 
 SamplerManager::SamplerManager(VulkanRenderDevice* renderer) : renderer(renderer)
@@ -29,10 +30,12 @@ SamplerManager::SamplerManager(VulkanRenderDevice* renderer) : renderer(renderer
 
 void SamplerManager::CreateSceneSamplers()
 {
+	const float anisotropy = clamp(renderer->TextureAnisotropy, 1.0f,
+		renderer->Device->PhysicalDevice.Properties.Properties.limits.maxSamplerAnisotropy);
 	for (int i = 0; i < 4; i++)
 	{
 		SamplerBuilder builder;
-		builder.Anisotropy(8.0f);
+		builder.Anisotropy(anisotropy);
 		builder.MipLodBias(renderer->LODBias);
 
 		if (i & 1)
@@ -63,4 +66,6 @@ void SamplerManager::CreateSceneSamplers()
 	}
 
 	LODBias = renderer->LODBias;
+	RequestedAnisotropy = renderer->TextureAnisotropy;
+	LogMessage("RUNE_TEXTURE_FILTER requested=" + std::to_string(RequestedAnisotropy) + " applied=" + std::to_string(anisotropy));
 }

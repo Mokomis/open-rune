@@ -4,6 +4,13 @@ Updated October 24, 2026. Read this before continuing. The user wants a native A
 
 ## Latest playability checkpoint
 
+Latest visual addition: [CLARITY.md](Docs/RunePort/CLARITY.md). Android now defaults
+to Low adaptive sharpening, 16x texture filtering and Low shadow/midtone lift,
+with independent controls and an Original comparison in the Clarity menu. These
+are separate from bloom/color and preserve native resolution / 4x MSAA. Native
+GPU pixel and synchronization checks pass. See the clarity ledger for device
+comparison results and the installed build; v0.7.0 below is the earlier release.
+
 Read [PLAYABILITY.md](Docs/RunePort/PLAYABILITY.md). Ordinary Rune skeletons now
 use the original world-space PositionOffset; this fixes displaced dwarf mech
 geometry and restores damage in both directions. Mech, SnowBeast and goblin

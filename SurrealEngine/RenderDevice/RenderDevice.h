@@ -157,6 +157,9 @@ public:
 	uint8_t HdrScale = 128;
 	bool Bloom = false;
 	bool VisualEnhanced = false; // Optional Vulkan comparison; leaves original settings intact.
+	float AdaptiveSharpness = 0.0f;
+	float ShadowLift = 0.0f;
+	float TextureAnisotropy = 8.0f;
 	uint8_t BloomAmount = 128;
 	float LODBias = -0.5f;
 	uint8_t AntialiasMode = 2; // 4x multisample

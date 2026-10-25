@@ -4,6 +4,13 @@ This is the native ARM64 prototype documented in `../CLAUDE.md`. Commands below 
 
 ## Dependencies and provenance
 
+The **Clarity** menu defaults to Low adaptive sharpening, 16x filtering and Low
+shadow/midtone lift. It has independent settings and an Original comparison.
+See [CLARITY.md](../Docs/RunePort/CLARITY.md) for rendering details and evidence.
+For reproducible launches, integer intent extra `clarity` overrides preferences:
+`0` restores Original and `13` selects Low / 16x / Low. It does not alter the
+separate bloom/color or native/upscaled preferences.
+
 - SurrealEngine base: `a041728695b929fb51b019f8387bb42cc19cbf19`.
 - SDL2: release-2.32.10, exact commit `5d249570393f7a37e037abf22cd6012a4cc56a71`.
 - NDK `27.0.12077973`, ABI `arm64-v8a`, Android API 28.

@@ -16,6 +16,8 @@ void VulkanRenderDevice::RunValidationProbe()
 	const bool savedEnhanced = VisualEnhanced, savedBloom = Bloom;
 	const bool savedGamma = GammaCorrectScreenshots;
 	const bool savedResolve = InPassResolve;
+	const float savedSharpness = AdaptiveSharpness, savedShadowLift = ShadowLift, savedAnisotropy = TextureAnisotropy;
+	AdaptiveSharpness = ShadowLift = 0.0f;
 	const int savedHitX = HitX, savedHitY = HitY, savedHitWidth = HitWidth, savedHitHeight = HitHeight;
 	const int w = GetRenderWidth(), h = GetRenderHeight();
 	SceneNode frame = {};
@@ -103,6 +105,57 @@ void VulkanRenderDevice::RunValidationProbe()
 			}
 		}
 	}
+	// Exercise the actual final shader, including screenshot readback. Flat
+	// gray patches must survive sharpening; boundaries must change. Shadow
+	// adjustment must lift dark/mid gray while preserving black and white.
+	VisualEnhanced = false;
+	GammaCorrectScreenshots = true;
+	std::vector<TextureColor> clarityBaseline(baseline.size());
+	size_t lowChanges = 0, mediumChanges = 0;
+	int lowShadow = 0;
+	for (int mode = 0; mode < 7; mode++)
+	{
+		AdaptiveSharpness = mode == 1 || mode == 5 ? 0.35f : mode == 2 ? 0.65f : 0.0f;
+		ShadowLift = mode == 3 || mode == 5 ? 0.35f : mode == 4 ? 0.65f : 0.0f;
+		TextureAnisotropy = mode % 2 ? 16.0f : 8.0f;
+		Lock(vec4(0.5f), vec4(0.0f), vec4(0.0f), nullptr, nullptr);
+		SetSceneNode(&frame);
+		pushconstants.objectToProjection = mat4::identity();
+		pushconstants.objectToView = mat4::identity();
+		pushconstants.nearClip = vec4(0,0,0,1);
+		const float grays[] = {0.0f, 0.05f, 0.1f, 0.2f, 0.4f, 0.6f, 0.8f, 1.0f};
+		for (int band = 0; band < 8; band++)
+			rect(-0.8f + band * 0.2f, -0.6f + band * 0.2f, 0.5f, vec4(grays[band],grays[band],grays[band],1), false);
+		Unlock(false);
+		ReadPixels(pixels.data());
+		if (!mode) clarityBaseline = pixels;
+		auto at = [&](const std::vector<TextureColor>& image, int band) {
+			return image[(size_t)(h / 2) * w + w * (15 + band * 10) / 100].R;
+		};
+		require(std::abs(int(at(pixels, 0)) - at(clarityBaseline, 0)) <= 1, "clarity black preservation");
+		require(std::abs(int(at(pixels, 7)) - at(clarityBaseline, 7)) <= 1, "clarity white preservation");
+		if (mode == 1 || mode == 2)
+		{
+			for (int band = 1; band < 7; band++)
+				require(std::abs(int(at(pixels, band)) - at(clarityBaseline, band)) <= 1, "sharpening flat gray preservation");
+			size_t changes = 0;
+			for (size_t i = 0; i < pixels.size(); i++)
+				changes += std::abs(int(pixels[i].R) - clarityBaseline[i].R) > 1;
+			if (mode == 1) lowChanges = changes; else mediumChanges = changes;
+			require(changes > 0, "sharpening must affect gray boundaries");
+		}
+		if (mode == 3 || mode == 4 || mode == 5)
+		{
+			require(at(pixels, 2) > at(clarityBaseline, 2) && at(pixels, 4) > at(clarityBaseline, 4), "shadow and midtone lift");
+			if (mode == 3) lowShadow = at(pixels, 2);
+			if (mode == 4) require(at(pixels, 2) > lowShadow, "medium shadow strength");
+		}
+		if (mode == 6)
+			for (size_t i = 0; i < pixels.size(); i++)
+				require(std::abs(int(pixels[i].R) - clarityBaseline[i].R) <= 1 && std::abs(int(pixels[i].G) - clarityBaseline[i].G) <= 1 && std::abs(int(pixels[i].B) - clarityBaseline[i].B) <= 1, "clarity off round trip");
+	}
+	LogMessage("RUNE_CLARITY_PROBE_OK native=1 samples=4 black=1 white=1 flat_gray=1 shadows=1 midtones=1 off_roundtrip=1 sharp_low_changed=" + std::to_string(lowChanges) + " sharp_medium_changed=" + std::to_string(mediumChanges));
+	AdaptiveSharpness = savedSharpness; ShadowLift = savedShadowLift; TextureAnisotropy = savedAnisotropy;
 	InPassResolve = savedResolve;
 	VisualEnhanced = savedEnhanced; Bloom = savedBloom; GammaCorrectScreenshots = savedGamma;
 	HitX = savedHitX; HitY = savedHitY; HitWidth = savedHitWidth; HitHeight = savedHitHeight;

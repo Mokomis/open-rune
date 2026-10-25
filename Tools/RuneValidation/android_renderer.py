@@ -28,6 +28,7 @@ adb('shell', 'run-as', package, 'rm', '-f', 'files/native-run.log')
 adb('shell', 'am', 'start', '-n', package + '/.MainActivity',
     '--es', 'map', a.map + '.run', '--es', 'saveTest', 'renderer-validation',
     '--ez', 'upscale', 'false', '--ez', 'enhanced', 'false', '--ei', 'msaa', '2',
+    '--ei', 'clarity', '0',
     '--ei', 'seed', '1', '--ei', 'frames', '240', '--ez', 'validation', 'true',
     '--ez', 'vulkanProbe', 'true', '--ei', 'discardHit', str(a.discard_hit),
     '--ei', 'inpassResolve', str(a.resolve), '--ei', 'omitHit', str(a.omit_hit))
@@ -45,10 +46,12 @@ while time.monotonic() < deadline:
 errors = re.findall(r'^.*\[vulkan (?:error|warning)\].*$', log, re.M)
 passed = ('RUNE_VULKAN_VALIDATION active=1 synchronization=1' in log
           and 'RUNE_VULKAN_PROBE_OK' in log and 'BOUNDED_RUN_COMPLETE' in log
+          and 'RUNE_CLARITY_PROBE_OK' in log
           and not errors)
 result = {'passed': passed, 'validation_messages': errors,
           'discard_hit': a.discard_hit, 'omit_hit': a.omit_hit, 'inpass_resolve': a.resolve,
-          'map': a.map, 'native': True, 'msaa_samples': 4}
+          'map': a.map, 'native': True, 'msaa_samples': 4,
+          'clarity_pixels': 'RUNE_CLARITY_PROBE_OK' in log}
 (a.output / 'result.json').write_text(json.dumps(result, indent=2) + '\n')
 if 'BOUNDED_RUN_COMPLETE' in log:
     (a.output / 'frame.ppm').write_bytes(adb('exec-out', 'run-as', package, 'cat', 'files/frame.ppm'))

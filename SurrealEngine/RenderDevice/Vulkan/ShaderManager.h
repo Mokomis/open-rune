@@ -37,6 +37,8 @@ struct PresentPushConstants
 	vec4 TextureRow1 = vec4(0, 1, 0, 0);
 	vec4 SourceSize;
 	int Upscale = 0;
+	float AdaptiveSharpness = 0.0f;
+	float ShadowLift = 0.0f;
 };
 
 struct BloomPushConstants
