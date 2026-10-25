@@ -1,0 +1,8 @@
+{
+  "runtime_errors": false,
+  "material_count": 0,
+  "original_fps": 96.0251908282038,
+  "features_fps": 96.06412636632845,
+  "driver_initial_assertion": "Expected material generation in a view with no eligible textures; corrected in driver",
+  "material_performance_validated": false
+}

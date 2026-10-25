@@ -43,6 +43,7 @@ struct GouraudVertex
 
 struct SurfaceFacet
 {
+	vec3 ReliefLightDirection = vec3(0.0f);
 	Coords MapCoords;
 	vec3* Vertices;
 	uint32_t VertexCount;
@@ -158,6 +159,7 @@ public:
 	uint8_t HdrScale = 128;
 	bool Bloom = false;
 	bool VisualEnhanced = false; // Optional Vulkan comparison; leaves original settings intact.
+	int WorldFeatures = 0;
 	float AdaptiveSharpness = 0.0f;
 	float ShadowLift = 0.0f;
 	float TextureAnisotropy = 8.0f;

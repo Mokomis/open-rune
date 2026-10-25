@@ -27,6 +27,28 @@ public class MainActivity extends SDLActivity {
     private static native int nativeGetUpscaleMode();
     private static native void nativeSetClarity(int settings);
     private static native int nativeGetClarity();
+    private static native void nativeSetWorldFeatures(int settings);
+    private static native int nativeGetWorldFeatures();
+    private int initialWorldFeatures() {
+        return getIntent().hasExtra("worldFeatures") ? getIntent().getIntExtra("worldFeatures",1)
+            : getPreferences(MODE_PRIVATE).getInt("worldFeatures",1);
+    }
+    private void showWorldFeatures() {
+        int current=Math.max(0,nativeGetWorldFeatures());
+        String[] names={"Environmental sound", "Surface detail", "Surface depth", "Headphone spatial audio"};
+        boolean[] checked=new boolean[4];
+        for(int i=0;i<4;i++) checked[i]=(current&(1<<i))!=0;
+        new android.app.AlertDialog.Builder(this).setTitle("World detail / sound")
+            .setMultiChoiceItems(names,checked,(dialog,index,on)-> {
+                int value=0; checked[index]=on;
+                for(int i=0;i<4;i++) if(checked[i]) value|=1<<i;
+                nativeSetWorldFeatures(value);
+                getPreferences(MODE_PRIVATE).edit().putInt("worldFeatures",value).apply();
+            }).setNeutralButton("Original",(dialog,which)-> {
+                nativeSetWorldFeatures(0);
+                getPreferences(MODE_PRIVATE).edit().putInt("worldFeatures",0).apply();
+            }).setNegativeButton("Close",null).show();
+    }
     private static native void nativeNewFight();
     private static native boolean nativeCombatReady();
     private static native void nativeSessionAction(int action);
@@ -53,9 +75,10 @@ public class MainActivity extends SDLActivity {
         String[] items={"Compare: "+(clarityEnabled ? "Adjusted → Original" : "Original → Adjusted"),
             "Adaptive sharpening: "+levels[Math.min(claritySettings&3,2)],
             "Texture filtering: "+((claritySettings&4)!=0 ? "16×" : "8×"),
-            "Shadow / midtone lift: "+levels[Math.min((claritySettings>>3)&3,2)]};
+            "Shadow / midtone lift: "+levels[Math.min((claritySettings>>3)&3,2)], "World detail / sound"};
         new android.app.AlertDialog.Builder(this).setTitle("Clarity / lighting")
             .setItems(items,(dialog,index)-> {
+                if(index==4) { showWorldFeatures(); return; }
                 if(index==0) { clarityEnabled=!clarityEnabled; applyClarity(); return; }
                 String[] choices=index==2 ? new String[]{"8×","16×"} : levels;
                 int selected=index==1 ? claritySettings&3 : index==2 ? ((claritySettings&4)!=0?1:0) : (claritySettings>>3)&3;
@@ -359,6 +382,7 @@ public class MainActivity extends SDLActivity {
         args.add("--maxfps="+getIntent().getIntExtra("fps",0));
         args.add("--visual-enhanced="+(initialEnhanced()?1:0));
         args.add("--clarity="+initialClarity());
+        args.add("--world-features="+initialWorldFeatures());
         args.add("--upscale="+(initialUpscale()?1:0));
         args.add("--frame-pacing="+getIntent().getIntExtra("pacing",1));
         if(getIntent().hasExtra("seed")) args.add("--probe-seed="+getIntent().getIntExtra("seed",1));

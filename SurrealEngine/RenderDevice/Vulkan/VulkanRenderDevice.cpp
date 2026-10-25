@@ -440,6 +440,10 @@ void VulkanRenderDevice::DrawComplexSurface(SceneNode* Frame, SurfaceInfo& Surfa
 	if (fogmap) flags |= 8;
 
 	if (LightMode == 1) flags |= 64;
+    CachedTexture* relief = nullptr;
+    if ((WorldFeatures & 6) && !macrotex && (PolyFlags & (PF_Unlit | PF_Translucent | PF_Modulated | PF_Masked | PF_FakeBackdrop | PF_AutoUPan | PF_AutoVPan | PF_SmallWavy | PF_BigWavy)) == 0)
+        relief = Textures->GetRelief(Surface.Texture);
+    if (relief) { flags |= 512; if(WorldFeatures & 2) flags |= 1024; if(WorldFeatures & 4) flags |= 2048; }
 
 	if (fogmap) // if Surface.FogMap exists, use instead of detail texture
 	{
@@ -452,8 +456,22 @@ void VulkanRenderDevice::DrawComplexSurface(SceneNode* Frame, SurfaceInfo& Surfa
 
 	SetPipeline(RenderPasses->GetPipeline(PolyFlags));
 
-	ivec4 textureBinds = GetTextureIndexes(PolyFlags, tex, lightmap, macrotex, detailtex);
+	ivec4 textureBinds = GetTextureIndexes(PolyFlags, tex, lightmap, relief ? relief : macrotex, detailtex);
 	vec4 color(1.0f);
+    if (relief)
+    {
+        vec3 light=Facet.ReliefLightDirection;
+        float len=length(light);
+        light = len > 0.001f ? light / len : vec3(0.0f);
+        vec3 normal = normalize(cross(Facet.MapCoords.XAxis, Facet.MapCoords.YAxis));
+        vec3 tangent = normalize(cross(Facet.MapCoords.YAxis, normal));
+        vec3 bitangent = normalize(cross(normal, Facet.MapCoords.XAxis));
+        mat4 toView = Frame->WorldToView * Frame->ObjectToWorld;
+        vec4 viewNormal = toView * vec4(normal, 0.0f);
+        vec4 viewPoint = toView * vec4(Facet.Vertices[0], 1.0f);
+        if (dot(vec3(viewNormal.x,viewNormal.y,viewNormal.z), vec3(viewPoint.x,viewPoint.y,viewPoint.z)) > 0.0f) normal = -normal;
+        color=vec4(dot(light,tangent),dot(light,bitangent),dot(light,normal),1.0f);
+    }
 
 	auto pts = Facet.Vertices;
 	uint32_t vcount = Facet.VertexCount;

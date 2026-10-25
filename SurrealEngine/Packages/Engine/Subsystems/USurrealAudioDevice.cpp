@@ -1,5 +1,7 @@
 
 #include "Precomp.h"
+#include "RenderDevice/VisualComparison.h"
+#include "Packages/Engine/Actors/Info/UZoneInfo.h"
 #include "USurrealAudioDevice.h"
 #include "Engine.h"
 #include "Package/PackageManager.h"
@@ -179,6 +181,7 @@ void USurrealAudioDevice::SetViewport(UViewport* InViewport)
 
 void USurrealAudioDevice::Update(const mat4& listener)
 {
+	UpdateEnvironment();
 	StartAmbience();
 	UpdateAmbience();
 	UpdateSounds(listener);
@@ -187,6 +190,55 @@ void USurrealAudioDevice::Update(const mat4& listener)
 	m_Device->SetMusicVolume(MusicVolume / 255.0f);
 	m_Device->SetSoundVolume(SoundVolume / 255.0f * 0.5f);
 	m_Device->Update();
+}
+
+void USurrealAudioDevice::UpdateEnvironment()
+{
+    int features = std::max(VisualComparison::AppliedWorldFeatures.load(), 0);
+    bool enabled = engine->LaunchInfo.IsRune() && (features & 1) && UseReverb;
+    m_Device->SetHeadphones((features & 8) != 0);
+    float now = engine->LevelInfo ? engine->LevelInfo->TimeSeconds() : 0.0f;
+    ProbeObstruction = now >= NextEnvironmentUpdate || now < NextEnvironmentUpdate - 0.3f || enabled != EnvironmentEnabled;
+    EnvironmentEnabled = enabled;
+    if (!ProbeObstruction) return;
+    NextEnvironmentUpdate = now + 0.1f; // bounded 10 Hz world/door traces, independent of render FPS.
+    UActor* listener = engine->CameraActor;
+    auto* zone = listener ? listener->Region().Zone : nullptr;
+    float wet = -1.0f, decay = 0.7f, hf = 0.7f;
+    if (enabled && listener && engine->Level)
+    {
+        wet = 0.0f;
+        if (zone && zone->bReverbZone())
+        {
+            wet = std::clamp(zone->MasterGain() / 255.0f, 0.0f, 0.8f);
+            int delay = 0; for (int i=0;i<6;i++) delay = std::max(delay,(int)zone->Delay()[i]);
+            decay = std::clamp(0.4f + delay * 0.012f, 0.4f, 3.0f);
+            if (zone->CutoffHz() > 0) hf = std::clamp(zone->CutoffHz()/12000.0f,0.15f,0.9f);
+        }
+        else
+        {
+            // Conservative enclosure estimate for maps without authored reverb.
+            // An open ceiling stays dry; this is an enhancement, not EAX parity.
+            vec3 p = engine->CameraLocation;
+            const vec3 dirs[] = {{1,0,0},{-1,0,0},{0,1,0},{0,-1,0},{0,0,1}};
+            int enclosed = 0; bool ceiling = false;
+            for (int i=0;i<5;i++)
+            {
+                bool hit = !listener->FastTrace(p + dirs[i]*700.0f,p);
+                enclosed += hit; if(i==4) ceiling=hit;
+            }
+            if (ceiling && enclosed >= 3) { wet=0.20f + 0.04f*(enclosed-3); decay=1.2f; }
+        }
+        if (zone && zone->bWaterZone()) { wet=0.25f; decay=0.6f; hf=0.12f; }
+    }
+    m_Device->SetEnvironment(wet, decay, hf);
+    static int lastZone=-1, lastEnabled=-1;
+    int zoneIndex = listener ? listener->Region().ZoneNumber : -1;
+    if (lastZone != zoneIndex || lastEnabled != (int)enabled)
+    {
+        LogMessage("RUNE_AUDIO_ENV enabled="+std::to_string(enabled)+" zone="+std::to_string(zoneIndex)+" wet="+std::to_string(wet)+" decay="+std::to_string(decay));
+        lastZone=zoneIndex;lastEnabled=enabled;
+    }
 }
 
 void USurrealAudioDevice::StartAmbience()
@@ -320,6 +372,7 @@ void USurrealAudioDevice::UpdateSounds(const mat4& listener)
 			UpdateLipSync(Playing);
 
 			// Update the sound.
+            bool newVoice = !Playing.IsActive;
 			if (Playing.IsActive)
 			{
 				if (m_Device->IsPlaying((int)i))
@@ -337,6 +390,24 @@ void USurrealAudioDevice::UpdateSounds(const mat4& listener)
 				m_Device->PlaySound((int)i, Playing.Sound, Playing.Location, Playing.Volume, Playing.Radius, Playing.Pitch);
 				Playing.IsActive = true;
 			}
+            if (Playing.IsActive && (ProbeObstruction || newVoice))
+            {
+                float target = 0.0f;
+                if (EnvironmentEnabled && Playing.Actor != ViewActor && engine->Level)
+                {
+                    TraceFlags flags; flags.world=true; flags.movers=true;
+                    auto hit = engine->Level->Collision.TraceFirstHit(engine->CameraLocation, Playing.Location,
+                        ViewActor, vec3(0.0f), flags);
+                    target = hit.Actor ? 1.0f : 0.0f;
+                }
+                if (Playing.Occluded != (target > 0.5f))
+                {
+                    Playing.Occluded = target > 0.5f;
+                    LogMessage("RUNE_AUDIO_OCCLUSION channel="+std::to_string(i)+" blocked="+std::to_string(Playing.Occluded));
+                }
+                Playing.Obstruction += (target - Playing.Obstruction) * 0.5f;
+                m_Device->SetObstruction((int)i, EnvironmentEnabled ? Playing.Obstruction : 0.0f);
+            }
 		}
 	}
 }

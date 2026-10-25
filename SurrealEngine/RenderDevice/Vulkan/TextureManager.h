@@ -14,6 +14,7 @@ public:
 
 	void UpdateTextureRect(TextureInfo* info, int x, int y, int w, int h);
 	CachedTexture* GetTexture(TextureInfo* info, bool masked);
+	CachedTexture* GetRelief(TextureInfo* info);
 
 	void ClearCache();
 	void ClearAllBindlessIndexes();
@@ -34,4 +35,5 @@ private:
 
 	VulkanRenderDevice* renderer = nullptr;
 	std::unordered_map<uint64_t, std::unique_ptr<CachedTexture>> TextureCache[2];
+	std::unordered_map<uint64_t, std::unique_ptr<CachedTexture>> ReliefCache;
 };

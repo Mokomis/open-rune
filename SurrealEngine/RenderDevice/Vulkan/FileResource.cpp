@@ -39,12 +39,14 @@ std::string FileResource::readAllText(const std::string& filename)
 			layout(location = 6) flat out uint hitIndex;
 			#endif
 			layout(location = 7) flat out ivec4 textureBinds;
+            layout(location = 8) out vec3 reliefViewPosition;
 
 			void main()
 			{
 				gl_Position = objectToProjection * vec4(aPosition, 1.0);
 				gl_ClipDistance[0] = dot(nearClip, objectToView * vec4(aPosition, 1.0));
 				flags = aFlags;
+                reliefViewPosition = (objectToView * vec4(aPosition,1.0)).xyz;
 				texCoord = aTexCoord;
 				texCoord2 = aTexCoord2;
 				texCoord3 = aTexCoord3;
@@ -72,6 +74,7 @@ std::string FileResource::readAllText(const std::string& filename)
 			layout(location = 6) flat in uint hitIndex;
 			#endif
 			layout(location = 7) flat in ivec4 textureBinds;
+            layout(location = 8) in vec3 reliefViewPosition;
 
 			layout(location = 0) out vec4 outColor;
 			#ifndef NO_HIT_OUTPUT
@@ -95,7 +98,51 @@ std::string FileResource::readAllText(const std::string& filename)
 				float actorXBlending = (flags & 32) != 0 ? 1.5 : 1.0;
 				float oneXBlending = (flags & 64) != 0 ? 1.0 : 2.0;
 
-				outColor = darkClamp(textureTex(texCoord)) * color;
+				vec2 materialUV=texCoord;
+                float reliefShade=1.0;
+                if ((flags & 512) != 0)
+                {
+                    vec2 du=dFdx(texCoord),dv=dFdy(texCoord);
+                    float fade=1.0-smoothstep(220.0,650.0,length(reliefViewPosition));
+                    if((flags & 2048)!=0 && fade>0.0)
+                    {
+                        vec3 px=dFdx(reliefViewPosition),py=dFdy(reliefViewPosition);
+                        float determinant=du.x*dv.y-du.y*dv.x;
+                        if(abs(determinant)>1e-10)
+                        {
+                            vec3 T=(px*dv.y-py*du.y)/determinant;
+                            vec3 B=(py*du.x-px*dv.x)/determinant;
+                            float tl=length(T),bl=length(B);
+                            T/=max(tl,0.0001); B/=max(bl,0.0001);
+                            vec3 N=normalize(cross(T,B));
+                            vec3 V=normalize(-reliefViewPosition);
+                            if(dot(N,V)<0.0) N=-N;
+                            vec3 tangentView=vec3(dot(V,T),dot(V,B),dot(V,N));
+                            // Bounded 8-step height intersection; world depth < 1 unit.
+                            // Explicit gradients keep mip choice stable through the loop.
+                            vec2 stepUV=tangentView.xy/max(tangentView.z,0.3)*vec2(0.7/max(tl,1.0),0.7/max(bl,1.0))*fade/8.0;
+                            vec2 cursor=texCoord;
+                            float layer=0.0;
+                            for(int i=0;i<8;i++)
+                            {
+                                float depth=1.0-textureGrad(textures[nonuniformEXT(textureBinds.y)],cursor,du,dv).a;
+                                if(layer>=depth) break;
+                                cursor-=stepUV;layer+=0.125;
+                            }
+                            materialUV=cursor;
+                        }
+                    }
+                    // Tangent-space lighting is constant per surface: compute it
+                    // on the CPU, avoiding a derivative basis at every normal-only pixel.
+                    if((flags & 1024)!=0 && fade>0.0 && dot(color.rgb,color.rgb)>0.1)
+                    {
+                        vec3 packed=normalize(textureGrad(textures[nonuniformEXT(textureBinds.y)],materialUV,du,dv).rgb*2.0-1.0);
+                        vec3 L=normalize(color.rgb);
+                        reliefShade=1.0+0.45*fade*(max(dot(packed,L),0.0)-max(L.z,0.0));
+                    }
+                }
+                outColor = darkClamp(textureTex(materialUV)) * ((flags & 512)!=0 ? vec4(1.0) : color);
+                outColor.rgb *= reliefShade;
 				outColor.rgb *= actorXBlending;
 
 				if ((flags & 2) != 0) // Macro texture

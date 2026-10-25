@@ -202,6 +202,7 @@ void Engine::Run()
 	int appliedVisualMode = -1;
 	int clarity = commandline->GetArgInt("", "--clarity", 0);
 	int appliedClarity = -1;
+	int worldFeatures = commandline->GetArgInt("", "--world-features", 0) & 15;
 	bool upscaled = commandline->GetArgInt("", "--upscale", 0) != 0;
 	int appliedUpscale = -1;
 	const float originalScale = window->GetRenderDevice()->ResolutionScale;
@@ -284,6 +285,11 @@ void Engine::Run()
 			LogMessage(std::string("RUNE_UPSCALE mode=") + (upscaled ? "sgsr75" : "native") + " scale=" + std::to_string(window->GetRenderDevice()->ResolutionScale));
 		}
 		int requestedVisualMode = VisualComparison::RequestedMode.exchange(-1);
+		int requestedWorld = VisualComparison::RequestedWorldFeatures.exchange(-1);
+		if (requestedWorld >= 0) worldFeatures = requestedWorld & 15;
+		window->GetRenderDevice()->WorldFeatures = worldFeatures;
+		if (VisualComparison::AppliedWorldFeatures.exchange(worldFeatures) != worldFeatures)
+			LogMessage("RUNE_WORLD_FEATURES code=" + std::to_string(worldFeatures));
 		int requestedClarity = VisualComparison::RequestedClarity.exchange(-1);
 		if (requestedClarity >= 0) clarity = requestedClarity;
 		// Clamp each field independently; 0 remains the exact pre-clarity path.

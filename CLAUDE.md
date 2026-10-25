@@ -4,6 +4,17 @@ Updated October 24, 2026. Read this before continuing. The user wants a native A
 
 ## Latest playability checkpoint
 
+Latest requested additions: [WORLD-FEATURES.md](Docs/RunePort/WORLD-FEATURES.md).
+Environmental audio, optional headphone HRTF, generated normal relief and optional
+parallax are available under Clarity → World detail / sound. All new integration
+and shaders are our own code; no mod code or mod assets were imported. Existing
+OpenAL handles the audio DSP. Maps are generated in memory from the user's game
+textures, limited to static Wood/Rock/Brckston surfaces. The ledger records
+provenance, comparison controls, performance, evidence and limitations. Parallax
+showed a material cost in DeepUnder3 and should remain optional/off. Continue
+campaign work with native4x FPS checks; these effects do not establish full
+campaign parity or sustained120FPS.
+
 Latest fix: [CAMERA-OCCLUSION.md](Docs/RunePort/CAMERA-OCCLUSION.md). Close-camera
 fading now preserves surface depth, hides the body when the camera enters it,
 and respects hidden attachment parents. Actual wall movement and native4x GPU

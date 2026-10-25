@@ -24,6 +24,8 @@ struct PlayingSound
 	float Radius = 1.0f;
 	float Pitch = 1.0f;
 	float StartTime = 0.0f;
+	float Obstruction = 0.0f;
+	bool Occluded = false;
 };
 
 class USurrealAudioDevice : public UAudioSubsystem
@@ -77,6 +79,10 @@ private:
 	friend struct RuneAudioProbe;
 	void StartAmbience();
 	void UpdateAmbience();
+	void UpdateEnvironment();
+	float NextEnvironmentUpdate = -1.0f;
+	bool EnvironmentEnabled = false;
+	bool ProbeObstruction = false;
 	void UpdateSounds(const mat4& listener);
 
 	void UpdateLipSync(PlayingSound& Playing);

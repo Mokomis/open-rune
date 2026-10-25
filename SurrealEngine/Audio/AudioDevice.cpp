@@ -1,5 +1,6 @@
 
 #include "Precomp.h"
+#include "EnvironmentalEffects.h"
 #include "AudioDevice.h"
 #include "AudioSource.h"
 #include "Engine.h"
@@ -238,6 +239,7 @@ public:
 
 		// TODO: how do we prioritize mono vs stereo source count?
 		sources.resize(monoSources);
+		LogMessage("RUNE_AUDIO_EFX available=" + std::to_string(environment.Init(alDevice, sources.size())));
 
 		// init music source/buffer
 		alGenSources(1, &alMusicSource);
@@ -263,6 +265,7 @@ public:
 		alDeleteBuffers((ALsizei)alMusicBuffers.size(), &alMusicBuffers[0]);
 
 		sources.clear();
+		environment.Clear();
 
 		for (USound* sound : sounds)
 		{
@@ -337,6 +340,7 @@ public:
 		}
 
 		source.SetSound(sound);
+		environment.Route(source.id, channel, 0.0f, environmentEnabled);
 		source.SetPosition(location);
 		source.SetVolume(volume);
 		source.SetGlobalVolume(globalSoundVolume);
@@ -458,6 +462,29 @@ public:
 		for (auto& soundSource : sources)
 			soundSource.SetGlobalVolume(globalSoundVolume);
 	}
+
+    void SetEnvironment(float wet, float decay, float highFrequencyGain) override
+    {
+        environmentEnabled = wet >= 0.0f;
+        environment.SetRoom(std::max(wet, 0.0f), decay, highFrequencyGain);
+    }
+    void SetObstruction(int channel, float amount) override
+    {
+        if (channel >= 0 && channel < (int)sources.size())
+            environment.Route(sources[channel].id, channel, amount, environmentEnabled);
+    }
+    void SetHeadphones(bool enabled) override
+    {
+        if (headphones == (int)enabled) return;
+        headphones = enabled;
+        auto reset = (LPALCRESETDEVICESOFT)alcGetProcAddress(alDevice, "alcResetDeviceSOFT");
+        if (!reset || !alcIsExtensionPresent(alDevice, "ALC_SOFT_HRTF")) return;
+        ALCint attribs[] = { ALC_HRTF_SOFT, enabled ? ALC_TRUE : ALC_FALSE, 0 };
+        bool success = reset(alDevice, attribs) == ALC_TRUE;
+        ALCint active = 0;
+        alcGetIntegerv(alDevice, ALC_HRTF_SOFT, 1, &active);
+        LogMessage("RUNE_AUDIO_HRTF requested=" + std::to_string(enabled) + " active=" + std::to_string(active) + " reset=" + std::to_string(success));
+    }
 
 	void Update() override
 	{
@@ -661,6 +688,9 @@ public:
 		size_t Num = 0;
 	};
 
+	EnvironmentalEffects environment;
+	bool environmentEnabled = false;
+	int headphones = -1;
 	int frequency = 48000;
 	Array<USound*> sounds;
 

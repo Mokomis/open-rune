@@ -4,6 +4,12 @@ This is the native ARM64 prototype documented in `../CLAUDE.md`. Commands below 
 
 ## Dependencies and provenance
 
+**Clarity → World detail / sound** controls environmental reverb/muffling,
+normal-map surface detail, optional parallax and headphone HRTF. Intent extra
+`worldFeatures` uses bits 1/2/4/8 respectively and does not save an override.
+See [WORLD-FEATURES.md](../Docs/RunePort/WORLD-FEATURES.md) for original-code
+provenance, the limited material selection and measured performance costs.
+
 The **Clarity** menu defaults to Low adaptive sharpening, 16x filtering and Low
 shadow/midtone lift. It has independent settings and an Original comparison.
 See [CLARITY.md](../Docs/RunePort/CLARITY.md) for rendering details and evidence.

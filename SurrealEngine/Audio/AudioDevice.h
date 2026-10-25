@@ -28,4 +28,7 @@ public:
 	virtual void SetMusicVolume(float volume) = 0;
 	virtual void SetSoundVolume(float volume) = 0;
 	virtual void Update() = 0;
+    virtual void SetEnvironment(float wet, float decay, float highFrequencyGain) { }
+    virtual void SetObstruction(int channel, float amount) { }
+    virtual void SetHeadphones(bool enabled) { }
 };

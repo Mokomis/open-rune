@@ -14,6 +14,7 @@ p.add_argument('--discard-hit', type=int, choices=[0, 1], default=0)
 p.add_argument('--omit-hit', type=int, choices=[0, 1], default=1)
 p.add_argument('--resolve', type=int, choices=[0, 1], default=0)
 p.add_argument('--map', default='Hel3a')
+p.add_argument('--world-features', type=int, default=0)
 a = p.parse_args()
 a.output.mkdir(parents=True, exist_ok=True)
 lock = open(a.output.parent / 'android-case.lock', 'w')
@@ -28,7 +29,7 @@ adb('shell', 'run-as', package, 'rm', '-f', 'files/native-run.log')
 adb('shell', 'am', 'start', '-n', package + '/.MainActivity',
     '--es', 'map', a.map + '.run', '--es', 'saveTest', 'renderer-validation',
     '--ez', 'upscale', 'false', '--ez', 'enhanced', 'false', '--ei', 'msaa', '2',
-    '--ei', 'clarity', '0',
+    '--ei', 'clarity', '0', '--ei', 'worldFeatures', str(a.world_features),
     '--ei', 'seed', '1', '--ei', 'frames', '240', '--ez', 'validation', 'true',
     '--ez', 'vulkanProbe', 'true', '--ei', 'discardHit', str(a.discard_hit),
     '--ei', 'inpassResolve', str(a.resolve), '--ei', 'omitHit', str(a.omit_hit))
@@ -51,7 +52,7 @@ passed = ('RUNE_VULKAN_VALIDATION active=1 synchronization=1' in log
           and not errors)
 result = {'passed': passed, 'validation_messages': errors,
           'discard_hit': a.discard_hit, 'omit_hit': a.omit_hit, 'inpass_resolve': a.resolve,
-          'map': a.map, 'native': True, 'msaa_samples': 4,
+          'map': a.map, 'world_features': a.world_features, 'native': True, 'msaa_samples': 4,
           'clarity_pixels': 'RUNE_CLARITY_PROBE_OK' in log}
 result['camera_coverage_pixels'] = 'RUNE_CAMERA_COVERAGE_OK' in log
 (a.output / 'result.json').write_text(json.dumps(result, indent=2) + '\n')

@@ -1,0 +1,16 @@
+{
+  "package": "org.runeclassic.port",
+  "apk_sha256": "f185bb016306884b1ed801ee0f892f0ecde9c0212dae48976e01eaba91038f02",
+  "installed_sha256": "f185bb016306884b1ed801ee0f892f0ecde9c0212dae48976e01eaba91038f02",
+  "validation_layer_packaged": false,
+  "normal_saves_unchanged": true,
+  "existing_preferences_unchanged": true,
+  "world_features_selected": 3,
+  "oppo_refresh_rule": "3",
+  "normal_save_hashes": [
+    "ef85b744793090fd1a74cc1f240c46b1fc66fb119f803f8b7bff9cd340916539  files/game/Save/Save0.rsa",
+    "b3967056bcad8c32aaf66f9e8c134c6077667d9cb374d34226c70abbd44743d2  files/game/Save/Save0.rsa.old",
+    "912031c8d0511bdeac133f8bd3fb0336d20e26fc0edeff14b6b09d897977697b  files/game/Save/Save10.rsa",
+    "a33b5c07c3804cbe35971b290e6830fff45699ec681a92f56940b8993a1657ea  files/game/Save/Save10.rsa.old"
+  ]
+}

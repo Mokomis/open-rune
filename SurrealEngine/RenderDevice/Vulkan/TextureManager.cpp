@@ -3,6 +3,9 @@
 #include "TextureManager.h"
 #include "VulkanRenderDevice.h"
 #include "CachedTexture.h"
+#include "MaterialRelief.h"
+#include "Package/Package.h"
+#include "Engine.h"
 #include "Packages/Engine/Resources/Level/UModel.h"
 #include <surrealgpu/vulkanbuilders.h>
 
@@ -51,8 +54,49 @@ CachedTexture* TextureManager::GetTexture(TextureInfo* info, bool masked)
 	return tex.get();
 }
 
+CachedTexture* TextureManager::GetRelief(TextureInfo* info)
+{
+    if (!info || !info->Texture || !info->Texture->package || info->Format != TextureFormat::P8 ||
+        !info->Palette || info->NumMips < 1 || info->USize < 4 || info->VSize < 4 ||
+        info->USize > 1024 || info->VSize > 1024 || info->Texture->bRealtime() || info->Texture->AnimNext()) return nullptr;
+    auto package = info->Texture->package->GetPackageName();
+    if (package != "Wood" && package != "Rock" && package != "Brckston") return nullptr;
+    auto& cached = ReliefCache[info->CacheID];
+    if (cached) return cached.get();
+    if (info->Mips[0].Data.size() < (size_t)info->USize * info->VSize) return nullptr;
+    std::vector<float> heights((size_t)info->USize*info->VSize);
+    for(size_t i=0;i<heights.size();i++)
+    {
+        const auto& c = info->Palette[info->Mips[0].Data[i]];
+        heights[i]=(0.2126f*c.R+0.7152f*c.G+0.0722f*c.B)/255.0f;
+    }
+    Array<UnrealMipmap> mips;
+    int w=info->USize,h=info->VSize;
+    while(true)
+    {
+        UnrealMipmap mip; mip.Width=w;mip.Height=h;
+        auto pixels=MaterialRelief::Pack(heights,w,h,1.3f);
+        mip.Data.resize(pixels.size());std::copy(pixels.begin(),pixels.end(),mip.Data.begin());
+        mips.push_back(std::move(mip));
+        if(w==1 && h==1) break;
+        int nw=std::max(w/2,1),nh=std::max(h/2,1);
+        std::vector<float> small((size_t)nw*nh);
+        for(int y=0;y<nh;y++) for(int x=0;x<nw;x++)
+            small[y*nw+x]=0.25f*(heights[(2*y%h)*w+2*x%w]+heights[(2*y%h)*w+(2*x+1)%w]+
+                heights[((2*y+1)%h)*w+2*x%w]+heights[((2*y+1)%h)*w+(2*x+1)%w]);
+        heights=std::move(small);w=nw;h=nh;
+    }
+    TextureInfo generated;generated.Format=TextureFormat::RGBA8_;generated.USize=info->USize;generated.VSize=info->VSize;
+    generated.NumMips=(int)mips.size();generated.Mips=mips.data();
+    cached=std::make_unique<CachedTexture>();
+    renderer->Uploads->UploadTexture(cached.get(),generated,false);
+    LogMessage("RUNE_MATERIAL_GENERATED package="+package.ToString()+" texture="+info->Texture->Name.ToString()+" size="+std::to_string(info->USize)+"x"+std::to_string(info->VSize));
+    return cached.get();
+}
+
 void TextureManager::ClearCache()
 {
+	ReliefCache.clear();
 	for (auto& cache : TextureCache)
 	{
 		cache.clear();
@@ -61,6 +105,7 @@ void TextureManager::ClearCache()
 
 void TextureManager::ClearAllBindlessIndexes()
 {
+	for (auto& it : ReliefCache) for (int& index : it.second->BindlessIndex) index = -1;
 	for (auto& cache : TextureCache)
 	{
 		for (auto& it : cache)
