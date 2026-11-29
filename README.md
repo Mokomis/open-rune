@@ -30,7 +30,7 @@ Open Rune grew into native macOS Apple Silicon and Windows clients, a Windows de
 
 ## Start playing
 
-**Current release — Open Rune 1.0.4, build 40**
+**Current release: Open Rune 1.0.4, build 40**
 
 | Platform | Download | First launch |
 | --- | --- | --- |
@@ -53,7 +53,7 @@ The published clients are macOS Apple Silicon (ARM64), Windows x64 and Android A
 
 ## What Open Rune adds over original Rune Classic
 
-Open Rune isn't just a compatibility wrapper — it rebuilds *Rune Classic* on a modern native engine while preserving the original campaign, maps, weapons, and UnrealScript gameplay.
+Open Rune rebuilds *Rune Classic* on a modern native engine while preserving the original campaign, maps, weapons, and UnrealScript gameplay.
 
 ### Engine & Platforms
 - **Modern 64-bit C++20 Engine (SurrealEngine Fork):** Replaces the 2000-era 32-bit Direct3D/OpenGL Unreal Engine 1 binary with a native C++20 engine that runs your original Rune Classic game files directly.
@@ -89,8 +89,8 @@ Open Rune isn't just a compatibility wrapper — it rebuilds *Rune Classic* on a
 
 ### Multiplayer, Networking & Smarter Bots
 - **Rewritten C++ Multiplayer & Encrypted Transport:** Authoritative-host networking over **Mbed TLS DTLS** encryption, with local movement prediction, adaptive interpolation, ~33 ms late-block forgiveness, and connection recovery.
-- **Serverless Public Discovery (HyperDHT):** Built-in **Find games** browser and **Host & Play** with no central master server — host from macOS, Windows, Android, or the Windows dedicated server, or share private invitation files.
-- **Up to 16 Players & Automatic Bot Bumping:** Matches support up to 16 participants (humans + bots), and connecting human players automatically replace a bot when joining a full match — with **Find games** showing bumpable bot slots as open.
+- **Serverless Public Discovery (HyperDHT):** Built-in **Find games** browser and **Host & Play** with no central master server. Host from macOS, Windows, Android, or the Windows dedicated server, or share private invitation files.
+- **Up to 16 Players & Automatic Bot Bumping:** Matches support up to 16 participants (humans + bots), and connecting human players automatically replace a bot when joining a full match, with **Find games** showing bumpable bot slots as open.
 - **Overhauled Tactical Bots:** Weapon-measured reach, whiff punishes, 1v1 blocking/defense, third-partying and wounded-target selection, closing-velocity swing timing, lift/map traversal, and randomized Nordic names and appearances.
 - **Custom Deathmatch Map (`DM-JarlsHall`):** Original octagonal three-level Viking great hall designed for Open Rune with a sunken lever-triggered fire-trap pit, balcony sightlines, jump tarps, side rooms (Mead Hall, Armoury, Shrine, Courtyard), and a hidden well tunnel.
 
@@ -102,7 +102,7 @@ Open Rune isn't just a compatibility wrapper — it rebuilds *Rune Classic* on a
 
 ## Play the campaign or host a match
 
-**The single-player campaign should be playable and finishable from start to finish, though it has not been 100% manually vetted end-to-end** — it has been verified primarily through automated testing, representative level checks, transitions, and save/load checkpoints. Full playthrough feedback is welcome.
+**The single-player campaign should be playable and finishable from start to finish, though it has not been 100% manually vetted end-to-end.** It has been verified primarily through automated testing, representative level checks, transitions, and save/load checkpoints. Full playthrough feedback is welcome.
 
 Choose the original story character or select from **36 original character entries and 37 character/skin combinations**. The browser has animated cards, larger previews and skin selection. Campaign character choice applies when starting a new campaign; existing saves retain their character.
 
