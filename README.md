@@ -51,9 +51,58 @@ Install Android updates over the existing app to retain its data. The in-game up
 
 The published clients are macOS Apple Silicon (ARM64), Windows x64 and Android ARM64. Linux client/server releases are future work.
 
+## What Open Rune adds over original Rune Classic
+
+Open Rune isn't just a compatibility wrapper — it rebuilds *Rune Classic* on a modern native engine while preserving the original campaign, maps, weapons, and UnrealScript gameplay.
+
+### Engine & Platforms
+- **Modern 64-bit C++20 Engine (SurrealEngine Fork):** Replaces the 2000-era 32-bit Direct3D/OpenGL Unreal Engine 1 binary with a native C++20 engine that runs your original Rune Classic game files directly.
+- **Native Vulkan Renderer (Metal via MoltenVK on macOS):** Overlapped frame submission, triple-buffered Metal VSync on macOS, Swappy frame pacing on Android, and native high-DPI, widescreen, and FOV support.
+- **Cross-Platform Native Clients & Cross-Play:** Native clients for **macOS Apple Silicon (ARM64)**, **Windows x64** (client + dedicated server), and **Android ARM64**, all able to play together in the same match.
+- **Stability & Camera Polish:** Close-camera occlusion fading, smoother stair/ceiling recovery, and upstream SurrealEngine stability, physics, and lighting fixes.
+
+### Graphics, Lighting & Atmosphere
+- **Remastered Lighting & Dynamic Shadows:** Modern lighting pipeline with up to **8 dynamic shadow-casting lights** (3 nearby by default), **Physical GGX** material response, and baked **local environment probes**.
+- **Native Crest 3D FFT Water:** Real-time 16-cascade FFT wave simulation adapted from Crest 4.23.0 to Vulkan compute shaders, with surface refraction and underwater distortion across macOS, Windows, and Android.
+- **Dynamic Outdoor Snowfall:** Automated Clear, Light, and Heavy snowfall in outdoor areas (with per-client override).
+- **Surface Detail & Post-Processing:** Procedural material maps, normal/bump detail, parallax depth, adaptive sharpening, up to 16× anisotropic filtering, shadow/midtone clarity tuning, Enhanced bloom, and optional SSAO ambient occlusion.
+- **Upgraded Fire, Gore & Effects:** Fuller fire and embers, sharper combat impacts, enhanced gore, and persistent blood stains.
+- **Optional 2× / 4× Remastered Texture Pack:** In-app downloader with **542 approved remasters** (698 texture entries) at both resolutions, explicit download consent, and instant tier switching.
+- **Scaling & Anti-Aliasing by Platform:**
+  - **macOS (ARM64) & Windows (x64):** Native (100%), 75%, 50%, and 25% scene resolution with GPU GSR upscaling (menus stay full native resolution), plus Off / 2× / 4× MSAA.
+  - **Android (ARM64):** Native (100%), 75%, 50%, and 25% scene resolution with **Hardware Scaling** or **Snapdragon GSR** upscaling, plus Off / 2× / 4× MSAA, refresh-rate requests, and Swappy frame pacing.
+
+### New Combat Moves & "Laws of Battle" *(all optional & host-configurable)*
+- **Dual Wielding & Crossed-Weapon Blocking:** Wield two compatible one-handed weapons with alternating strikes, dual-wield chest impale finishers, and crossed-blade blocking.
+- **Combat Kick (with Leg Severing):** Close-range shove to break turtles; catching an exposed kicking leg with a sword severs it, leaving the fighter hopping and bleeding.
+- **Shield Bash & Shield Rush:** Double-tap Block for a stunning shield swipe with head recoil, or hold Block + Attack to bull-rush enemies.
+- **Two-Handed Aerial Slam:** Double-jump and Attack with a heavy two-handed weapon for a plunging ground slam.
+- **Giant Leap (Multiplayer):** Directional double-tap Jump for high-mobility arena combat (plus optional **Special Moves Without Rage**).
+- **Spider Monkeys (Wall Climbing):** Jump onto walls and hold Use to grab, climb, and traverse vertically.
+- **Corpse & Loose Prop Throwing:** Pick up and hurl finished corpses or loose stools, kegs, and buckets as physics projectiles.
+
+### Physics, Animation & Characters
+- **Jolt Rigid-Body Physics & Ragdolls:** Recoverable physical knockdowns, articulated ragdoll corpses, wall-slam damage/stuns, sword impale pinning, and breakable loose props (**Standard**, **Cinematic**, and **Legacy** modes).
+- **Character IK & Active Physics:** Foot placement IK on uneven ground, smoothed airborne jump IK, dynamic joints, physical hit-reaction recoil, outdoor visible breath on living Vikings, and distinct idle gestures for undead rosters.
+- **Upgraded Animation & Combat Interpolation:** Smooth sub-tick animation interpolation, immediate attack/block anticipation, and cleaner dual-wield and combat playback.
+- **36 Characters / 37 Character-Skin Combinations:** Full animated character and skin browser usable in both Multiplayer and new Campaigns.
+
+### Multiplayer, Networking & Smarter Bots
+- **Rewritten C++ Multiplayer & Encrypted Transport:** Authoritative-host networking over **Mbed TLS DTLS** encryption, with local movement prediction, adaptive interpolation, ~33 ms late-block forgiveness, and connection recovery.
+- **Serverless Public Discovery (HyperDHT):** Built-in **Find games** browser and **Host & Play** with no central master server — host from macOS, Windows, Android, or the Windows dedicated server, or share private invitation files.
+- **Up to 16 Players & Automatic Bot Bumping:** Matches support up to 16 participants (humans + bots), and connecting human players automatically replace a bot when joining a full match — with **Find games** showing bumpable bot slots as open.
+- **Overhauled Tactical Bots:** Weapon-measured reach, whiff punishes, 1v1 blocking/defense, third-partying and wounded-target selection, closing-velocity swing timing, lift/map traversal, and randomized Nordic names and appearances.
+- **Custom Deathmatch Map (`DM-JarlsHall`):** Original octagonal three-level Viking great hall designed for Open Rune with a sunken lever-triggered fire-trap pit, balcony sightlines, jump tarps, side rooms (Mead Hall, Armoury, Shrine, Courtyard), and a hidden well tunnel.
+
+### UI, HUD, Audio & Controls
+- **Unified Norse Knotwork UI & Animated Main Menu:** Braided iron knotwork interface across macOS, Windows, and Android, featuring live additive flickering main-menu flames, wet-stone puddle reflections, and solid opaque confirmation dialogs.
+- **Native Platform HUD & In-World Respawn:** CoreGraphics/CoreText HUD on macOS, GDI+ HUD on Windows, customizable View HUD on Android, and an in-world multiplayer **Respawn** button instead of a full-screen menu interruption.
+- **Remastered Audio:** Environmental EFX reverb, sound muffling, and optional HRTF headphone spatial audio.
+- **Full Controller, Mouse & Touch Support:** Lossless sub-pixel mouse input, gamepad support with rumble, and customizable dual-stick touch controls on Android.
+
 ## Play the campaign or host a match
 
-**The original Rune Classic campaign should be playable from start to finish.** Release testing covered representative levels, transitions and save/load checkpoints. Broader playthrough feedback is welcome.
+**The single-player campaign should be playable and finishable from start to finish, though it has not been 100% manually vetted end-to-end** — it has been verified primarily through automated testing, representative level checks, transitions, and save/load checkpoints. Full playthrough feedback is welcome.
 
 Choose the original story character or select from **36 original character entries and 37 character/skin combinations**. The browser has animated cards, larger previews and skin selection. Campaign character choice applies when starting a new campaign; existing saves retain their character.
 
@@ -64,7 +113,7 @@ Multiplayer supports **Deathmatch, Team Deathmatch, Arena and HeadBall**, using 
 - Add or remove bots during a hosted match; bots are automatically bumped to make room when human players join a full match. Tactical bots use weapon-measured reach, whiff punishes, one-on-one defense, target selection and closing-velocity swing timing, with random character appearances and Nordic-flavored names.
 - Use **Find games** for public HyperDHT discovery, or join with a shared invitation.
 - Keep a player name across matches. Team-colored overhead names identify allies and opponents. Hiding names keeps the team markers; **[BOT]** appears in the scoreboard.
-- Jump tarp bounce pads (`JointTouchedBy`), an in-world **Respawn** button on death, connection recovery, movement prediction and adaptive smoothing keep matches responsive.
+- An in-world **Respawn** button on death, connection recovery, movement prediction and adaptive smoothing keep matches responsive.
 
 The current participant limit is **16, including bots**. Host and client must have compatible gameplay and network versions. Original Rune servers use a different networking protocol.
 
@@ -141,7 +190,7 @@ The themed settings menus group each feature under Video, Audio, Controls, Inter
 | Effects | Fuller fire, embers, combat impacts, gore and persistent blood stains, plus animated additive main-menu flames and wet-stone reflections. |
 | Weather | Changing Clear, Light and Heavy snowfall in outdoor areas. Each client can follow automatic weather or force Off, Light or Heavy. |
 | Display & pacing | Widescreen framing, a field-of-view slider, selectable frame-rate targets, Off/2×/4× MSAA, and frame pacing. macOS uses overlapped submission, triple-buffered Metal VSync and lossless sub-pixel mouse accumulation; Android adds refresh-rate requests and Swappy frame pacing. |
-| Scaling | Native, 75%, 50% or 25% rendering with Hardware Scaling or Snapdragon GSR. The settings show the active resolution and scaling method. |
+| Scaling | **macOS & Windows:** Native, 75%, 50% or 25% scene resolution with GPU GSR upscaling (menus stay full resolution). **Android:** Native, 75%, 50% or 25% rendering with Hardware Scaling or Snapdragon GSR. Settings show the active resolution and scaling method. |
 | Audio | Environmental reverb, sound muffling and optional headphone spatial audio. |
 | Input and HUD | Unified Norse knotwork iron menus with solid opaque confirmation dialogs, native HUD rendering (CoreGraphics/CoreText on macOS, GDI+ on Windows, Android View HUD), an in-world multiplayer **Respawn** button, keyboard/mouse navigation, controller support and device-dependent rumble. Android adds movable/resizable HUD elements, horizontal or vertical meters, two touch sticks and movable/resizable touch buttons. |
 
@@ -198,7 +247,7 @@ AI-assisted work was checked through builds, native gameplay tests, repeatable i
 | --- | --- |
 | **1.0.4 · build 40** | Automatic bot bumping: connecting human players automatically replace a bot when joining a full match across macOS, Windows, Android and dedicated servers, and **Find games** counts bumpable bot slots as open for humans. |
 | **1.0.3 · build 39** | Native macOS Apple Silicon (ARM64) client with CoreGraphics/CoreText HUD and bundled MoltenVK/OpenAL/HyperDHT; unified Norse knotwork UI, animated additive main-menu flames with puddle reflections, in-world multiplayer Respawn button and solid opaque modals; desktop Crest 3D FFT water and raised visual defaults; macOS triple-buffered Metal VSync, overlapped frame submission, persistent multiplayer frame pacing and smoothed jump IK; and six upstream SurrealEngine stability backports. |
-| **1.0.2 · build 38** | Fixed jump tarp bounce pads (`JointTouchedBy`); stronger tactical multiplayer bots (weapon-measured reach, whiff punishes, one-on-one defense, target selection and closing-velocity swing timing); slow-peer isolation and leg-sever disconnect fix; and Android in-game multiplayer Respawn button. |
+| **1.0.2 · build 38** | Stronger tactical multiplayer bots (weapon-measured reach, whiff punishes, one-on-one defense, target selection and closing-velocity swing timing); slow-peer isolation and leg-sever disconnect fix; and Android in-game multiplayer Respawn button. |
 | **1.0.1 · build 27** | Permission before a WIP texture download, a displayed download size, Cancel retaining the current artwork, and automatic application of the selected tier when installation finishes. |
 | **1.0.0 · build 26** | Consolidated combat, character, physics, rendering and multiplayer updates; first-run game-file import; all approved 2×/4× remasters; and a host-join fix for intermission and map rotation. |
 
