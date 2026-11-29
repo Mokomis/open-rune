@@ -1,0 +1,358 @@
+Game: Rune Classic (Version: 1.11)
+Loaded Engine settings
+Loaded key bindings
+SHA1Sums of some system files:
+Core.u: 855ddda943e614473ad4d07707745eededf61e16
+Engine.u: 068b818ffbbfa7d698715c1fb727ea521285b3f5
+ANDROID_PACING extension=VK_GOOGLE_display_timing
+RUNE_TEXTURE_FILTER requested=8.000000 applied=8.000000
+RUNE_SHADOW_RECEIVERS enabled=1
+RUNE_SHADOW_GROUPING enabled=0
+RUNE_VULKAN_INPASS_RESOLVE enabled=0
+RUNE_VULKAN_OMIT_HIT enabled=1
+RUNE_VULKAN_DISCARD_HIT enabled=0
+RUNE_VULKAN_OVERLAP enabled=1
+RUNE_LIGHTING_CULL enabled=1
+RUNE_OPAQUE_EARLY_DEPTH enabled=1
+RUNE_LIGHTING_PRECISION relaxed=1
+Vulkan device: Adreno (TM) 829
+Vulkan device type: integrated gpu
+Vulkan version: 1.4.295 (api) 512.842.44 (driver)
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+RUNE_AUDIO_EFX available=1
+Audio device initialized
+Loaded level Entry.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Entry.Mutator0
+Loaded level DM-Hildir.run with game class RuneMultiPlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is DM-Hildir.Mutator1
+Login: Ragnar
+Logged in pawn Ragnar
+RUNE_UPSCALE mode=native scale=1.000000
+RUNE_TEXTURE_PACK quality=2
+RUNE_WORLD_FEATURES code=8103
+RUNE_CLARITY code=7 sharp=3 shadows=0 anisotropy=16.000000
+RUNE_VISUAL mode=enhanced
+RUNE_MENU msaa=2
+RUNE_MENU pacing=1 target_fps=144
+RUNE_AUDIO_HRTF requested=0 active=0 reset=1
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+RUNE_AUDIO_ENV enabled=1 zone=12 wet=0.240000 decay=1.200000
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_MENU_AUDIO master=100 music=63 effects=75
+ANDROID_RENDER_TARGET size=1260x840 scale=1.000000 samples=4
+Unknown command: LANGUAGE
+RUNE_TEXTURE_PACK_INDEX entries=151
+RUNE_TEXTURE_PACK_LOADED id=gothicdwarf.loki09 channel=color format=astc size=1024x1024 mips=11 budget_bytes=691824
+RUNE_TEXTURE_PACK_LOADED id=village.vwall_03 channel=color format=astc size=1024x1024 mips=11 budget_bytes=1383648
+RUNE_TEXTURE_PACK_LOADED id=hell.hwall_54 channel=color format=astc size=1024x1024 mips=11 budget_bytes=2075472
+RUNE_TEXTURE_PACK_LOADED id=gothicdwarf.stonewallapcx channel=color format=astc size=1024x1024 mips=11 budget_bytes=2767296
+RUNE_TEXTURE_PACK_LOADED id=village.varchdoor channel=color format=astc size=1024x1024 mips=11 budget_bytes=3459120
+RUNE_TEXTURE_PACK_LOADED id=players.ragnarragd_torso channel=masked format=astc size=1024x1024 mips=11 budget_bytes=4150944
+RUNE_TEXTURE_PACK_LOADED id=players.ragnarragd_legs channel=masked format=astc size=1024x1024 mips=11 budget_bytes=4842768
+RUNE_TEXTURE_PACK_LOADED id=players.ragnarragd_arms channel=masked format=astc size=1024x1024 mips=11 budget_bytes=5534592
+RUNE_TEXTURE_PACK_LOADED id=weapons.handaxehandaxe channel=masked format=astc size=1024x512 mips=11 budget_bytes=5915120
+RUNE_TEXTURE_PACK_LOADED id=village.mblm4_d channel=color format=astc size=1024x1024 mips=11 budget_bytes=6606944
+RUNE_TEXTURE_PACK_LOADED id=village.vwall_04 channel=color format=astc size=1024x1024 mips=11 budget_bytes=7298768
+RUNE_TEXTURE_PACK_LOADED id=gothicdwarf.gothceiling channel=color format=astc size=1024x1024 mips=11 budget_bytes=7990592
+RUNE_TEXTURE_PACK_LOADED id=village.wdwall_15 channel=color format=astc size=1024x512 mips=11 budget_bytes=8371120
+RUNE_MATERIAL_MAP texture=GothicDwarf.wallbase profile=4 size=256x256
+RUNE_TEXTURE_PACK_LOADED id=village.mblm4_d channel=normal format=astc size=1024x1024 mips=11 budget_bytes=9834784
+RUNE_TEXTURE_PACK_LOADED id=village.mblm4_d channel=response format=astc size=1024x1024 mips=11 budget_bytes=11298448
+RUNE_TEXTURE_PACK_LOADED id=village.vwall_03 channel=normal format=astc size=1024x1024 mips=11 budget_bytes=12762112
+RUNE_TEXTURE_PACK_LOADED id=village.vwall_03 channel=response format=astc size=1024x1024 mips=11 budget_bytes=14225776
+RUNE_MATERIAL_GENERATED package=Wood texture=Wd27_c size=128x128
+RUNE_MATERIAL_MAP texture=Wood.Wd27_c profile=2 size=128x128
+RUNE_TEXTURE_PACK_LOADED id=village.varchdoor channel=normal format=astc size=1024x1024 mips=11 budget_bytes=15689440
+RUNE_TEXTURE_PACK_LOADED id=village.varchdoor channel=response format=astc size=1024x1024 mips=11 budget_bytes=17153104
+RUNE_TEXTURE_PACK_LOADED id=gothicdwarf.loki09 channel=normal format=astc size=1024x1024 mips=11 budget_bytes=18616768
+RUNE_TEXTURE_PACK_LOADED id=gothicdwarf.loki09 channel=response format=astc size=1024x1024 mips=11 budget_bytes=20080432
+RUNE_TEXTURE_PACK_LOADED id=village.vwall_04 channel=normal format=astc size=1024x1024 mips=11 budget_bytes=21544096
+RUNE_TEXTURE_PACK_LOADED id=village.vwall_04 channel=response format=astc size=1024x1024 mips=11 budget_bytes=23007760
+RUNE_TEXTURE_PACK_LOADED id=village.wdwall_15 channel=normal format=astc size=1024x512 mips=11 budget_bytes=23772384
+RUNE_TEXTURE_PACK_LOADED id=village.wdwall_15 channel=response format=astc size=1024x512 mips=11 budget_bytes=24537008
+RUNE_TEXTURE_PACK_LOADED id=hell.hwall_54 channel=normal format=astc size=1024x1024 mips=11 budget_bytes=26000672
+RUNE_TEXTURE_PACK_LOADED id=hell.hwall_54 channel=response format=astc size=1024x1024 mips=11 budget_bytes=27464336
+RUNE_TEXTURE_PACK_LOADED id=gothicdwarf.stonewallapcx channel=normal format=astc size=1024x1024 mips=11 budget_bytes=28928000
+RUNE_TEXTURE_PACK_LOADED id=gothicdwarf.stonewallapcx channel=response format=astc size=1024x1024 mips=11 budget_bytes=30391664
+RUNE_MATERIAL_MAP texture=GothicDwarf.gridtestingB profile=4 size=256x256
+RUNE_TEXTURE_PACK_LOADED id=gothicdwarf.gothceiling channel=normal format=astc size=1024x1024 mips=11 budget_bytes=31855328
+RUNE_TEXTURE_PACK_LOADED id=gothicdwarf.gothceiling channel=response format=astc size=1024x1024 mips=11 budget_bytes=33318992
+RUNE_MATERIAL_GENERATED package=Wood texture=PLNK1a_c size=128x128
+RUNE_MATERIAL_MAP texture=Wood.PLNK1a_c profile=2 size=128x128
+RUNE_TEXTURE_PACK_LOADED id=players.ragnarragd_torso channel=normal format=astc size=1024x1024 mips=11 budget_bytes=34782656
+RUNE_TEXTURE_PACK_LOADED id=players.ragnarragd_torso channel=response format=astc size=1024x1024 mips=11 budget_bytes=36246320
+RUNE_TEXTURE_PACK_LOADED id=players.ragnarragd_legs channel=normal format=astc size=1024x1024 mips=11 budget_bytes=37709984
+RUNE_TEXTURE_PACK_LOADED id=players.ragnarragd_legs channel=response format=astc size=1024x1024 mips=11 budget_bytes=39173648
+RUNE_TEXTURE_PACK_LOADED id=players.ragnarragd_arms channel=normal format=astc size=1024x1024 mips=11 budget_bytes=40637312
+RUNE_TEXTURE_PACK_LOADED id=players.ragnarragd_arms channel=response format=astc size=1024x1024 mips=11 budget_bytes=42100976
+RUNE_MATERIAL_MAP texture=Players.RagnarRagd_head profile=4 size=256x256
+RUNE_TEXTURE_PACK_LOADED id=weapons.workhammerd_work_hammer channel=masked format=astc size=1024x1024 mips=11 budget_bytes=42792800
+RUNE_TEXTURE_PACK_LOADED id=weapons.workhammerd_work_hammer channel=normal format=astc size=1024x1024 mips=11 budget_bytes=44256464
+RUNE_TEXTURE_PACK_LOADED id=weapons.workhammerd_work_hammer channel=response format=astc size=1024x1024 mips=11 budget_bytes=45720128
+RUNE_TEXTURE_PACK_LOADED id=wood.wd25_d channel=color format=astc size=1024x1024 mips=11 budget_bytes=46411952
+RUNE_MATERIAL_GENERATED package=Wood texture=Wd25_d size=256x256
+RUNE_TEXTURE_PACK_LOADED id=wood.wd25_d channel=normal format=astc size=1024x1024 mips=11 budget_bytes=47875616
+RUNE_TEXTURE_PACK_LOADED id=wood.wd25_d channel=response format=astc size=1024x1024 mips=11 budget_bytes=49339280
+RUNE_MATERIAL_MAP texture=objects.LegOMeatleg_o_meat profile=0 size=64x64
+Unknown command: LANGUAGE
+Unknown command: ISADDON
+RUNE_READABLE_FONT name=MedFont height=22 glyphs=198
+ANDROID_SWAPCHAIN requested=1260x840 current=1260x840 buffer=840x1260 transform=2
+ANDROID_PACING active=1 initialized=1 target_fps=144 refresh_ns=6944443 library=androidx-2.1.3
+ANDROID_PRESENT images=5 mode=1
+RUNE_TEXTURE_FILTER requested=16.000000 applied=16.000000
+RUNE_MENU paused=1 level_time=0.000000 x=-178.519501 y=-790.986389 z=82.099182
+RUNE_READABLE_FONT name=RuneLarge height=48 glyphs=198
+RUNE_CAMERA frame=60 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=120 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=180 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=240 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=300 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=360 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_TEXTURE_PACK quality=0
+RUNE_MATERIAL_MAP texture=GothicDwarf.wallbase profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Village.Mblm4_d profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=Village.vwall_03 profile=0 size=256x256
+RUNE_MATERIAL_GENERATED package=Wood texture=Wd27_c size=128x128
+RUNE_MATERIAL_MAP texture=Wood.Wd27_c profile=2 size=128x128
+RUNE_MATERIAL_MAP texture=Village.VArchDoor profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=GothicDwarf.Loki09 profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Village.vwall_04 profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=Village.wdwall_15 profile=0 size=256x128
+RUNE_MATERIAL_MAP texture=Hell.Hwall_54 profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=GothicDwarf.STONEWALLApcx profile=1 size=256x256
+RUNE_MATERIAL_MAP texture=GothicDwarf.gridtestingB profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=GothicDwarf.GOTHCEILING profile=4 size=256x256
+RUNE_MATERIAL_GENERATED package=Wood texture=PLNK1a_c size=128x128
+RUNE_MATERIAL_MAP texture=Wood.PLNK1a_c profile=2 size=128x128
+RUNE_MATERIAL_MAP texture=Players.Ragnarragd_torso profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Players.Ragnarragd_legs profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Players.Ragnarragd_arms profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Players.RagnarRagd_head profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=weapons.WorkHammerd_work_hammer profile=3 size=256x256
+RUNE_MATERIAL_GENERATED package=Wood texture=Wd25_d size=256x256
+RUNE_MATERIAL_MAP texture=Wood.Wd25_d profile=2 size=256x256
+RUNE_MATERIAL_MAP texture=objects.LegOMeatleg_o_meat profile=0 size=64x64
+RUNE_CAMERA frame=420 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=480 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=540 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=600 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=660 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=720 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=780 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=840 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=900 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=960 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1020 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1080 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1140 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1200 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_TEXTURE_PACK quality=2
+RUNE_TEXTURE_PACK_INDEX entries=151
+RUNE_TEXTURE_PACK_LOADED id=gothicdwarf.loki09 channel=color format=astc size=1024x1024 mips=11 budget_bytes=691824
+RUNE_TEXTURE_PACK_LOADED id=village.vwall_03 channel=color format=astc size=1024x1024 mips=11 budget_bytes=1383648
+RUNE_TEXTURE_PACK_LOADED id=hell.hwall_54 channel=color format=astc size=1024x1024 mips=11 budget_bytes=2075472
+RUNE_TEXTURE_PACK_LOADED id=gothicdwarf.stonewallapcx channel=color format=astc size=1024x1024 mips=11 budget_bytes=2767296
+RUNE_TEXTURE_PACK_LOADED id=village.varchdoor channel=color format=astc size=1024x1024 mips=11 budget_bytes=3459120
+RUNE_TEXTURE_PACK_LOADED id=players.ragnarragd_torso channel=masked format=astc size=1024x1024 mips=11 budget_bytes=4150944
+RUNE_TEXTURE_PACK_LOADED id=players.ragnarragd_legs channel=masked format=astc size=1024x1024 mips=11 budget_bytes=4842768
+RUNE_TEXTURE_PACK_LOADED id=players.ragnarragd_arms channel=masked format=astc size=1024x1024 mips=11 budget_bytes=5534592
+RUNE_TEXTURE_PACK_LOADED id=weapons.handaxehandaxe channel=masked format=astc size=1024x512 mips=11 budget_bytes=5915120
+RUNE_TEXTURE_PACK_LOADED id=village.mblm4_d channel=color format=astc size=1024x1024 mips=11 budget_bytes=6606944
+RUNE_TEXTURE_PACK_LOADED id=village.vwall_04 channel=color format=astc size=1024x1024 mips=11 budget_bytes=7298768
+RUNE_TEXTURE_PACK_LOADED id=gothicdwarf.gothceiling channel=color format=astc size=1024x1024 mips=11 budget_bytes=7990592
+RUNE_TEXTURE_PACK_LOADED id=village.wdwall_15 channel=color format=astc size=1024x512 mips=11 budget_bytes=8371120
+RUNE_MATERIAL_MAP texture=GothicDwarf.wallbase profile=4 size=256x256
+RUNE_TEXTURE_PACK_LOADED id=village.mblm4_d channel=normal format=astc size=1024x1024 mips=11 budget_bytes=9834784
+RUNE_TEXTURE_PACK_LOADED id=village.mblm4_d channel=response format=astc size=1024x1024 mips=11 budget_bytes=11298448
+RUNE_TEXTURE_PACK_LOADED id=village.vwall_03 channel=normal format=astc size=1024x1024 mips=11 budget_bytes=12762112
+RUNE_TEXTURE_PACK_LOADED id=village.vwall_03 channel=response format=astc size=1024x1024 mips=11 budget_bytes=14225776
+RUNE_MATERIAL_GENERATED package=Wood texture=Wd27_c size=128x128
+RUNE_MATERIAL_MAP texture=Wood.Wd27_c profile=2 size=128x128
+RUNE_TEXTURE_PACK_LOADED id=village.varchdoor channel=normal format=astc size=1024x1024 mips=11 budget_bytes=15689440
+RUNE_TEXTURE_PACK_LOADED id=village.varchdoor channel=response format=astc size=1024x1024 mips=11 budget_bytes=17153104
+RUNE_TEXTURE_PACK_LOADED id=gothicdwarf.loki09 channel=normal format=astc size=1024x1024 mips=11 budget_bytes=18616768
+RUNE_TEXTURE_PACK_LOADED id=gothicdwarf.loki09 channel=response format=astc size=1024x1024 mips=11 budget_bytes=20080432
+RUNE_TEXTURE_PACK_LOADED id=village.vwall_04 channel=normal format=astc size=1024x1024 mips=11 budget_bytes=21544096
+RUNE_TEXTURE_PACK_LOADED id=village.vwall_04 channel=response format=astc size=1024x1024 mips=11 budget_bytes=23007760
+RUNE_TEXTURE_PACK_LOADED id=village.wdwall_15 channel=normal format=astc size=1024x512 mips=11 budget_bytes=23772384
+RUNE_TEXTURE_PACK_LOADED id=village.wdwall_15 channel=response format=astc size=1024x512 mips=11 budget_bytes=24537008
+RUNE_TEXTURE_PACK_LOADED id=hell.hwall_54 channel=normal format=astc size=1024x1024 mips=11 budget_bytes=26000672
+RUNE_TEXTURE_PACK_LOADED id=hell.hwall_54 channel=response format=astc size=1024x1024 mips=11 budget_bytes=27464336
+RUNE_TEXTURE_PACK_LOADED id=gothicdwarf.stonewallapcx channel=normal format=astc size=1024x1024 mips=11 budget_bytes=28928000
+RUNE_TEXTURE_PACK_LOADED id=gothicdwarf.stonewallapcx channel=response format=astc size=1024x1024 mips=11 budget_bytes=30391664
+RUNE_MATERIAL_MAP texture=GothicDwarf.gridtestingB profile=4 size=256x256
+RUNE_TEXTURE_PACK_LOADED id=gothicdwarf.gothceiling channel=normal format=astc size=1024x1024 mips=11 budget_bytes=31855328
+RUNE_TEXTURE_PACK_LOADED id=gothicdwarf.gothceiling channel=response format=astc size=1024x1024 mips=11 budget_bytes=33318992
+RUNE_MATERIAL_GENERATED package=Wood texture=PLNK1a_c size=128x128
+RUNE_MATERIAL_MAP texture=Wood.PLNK1a_c profile=2 size=128x128
+RUNE_TEXTURE_PACK_LOADED id=players.ragnarragd_torso channel=normal format=astc size=1024x1024 mips=11 budget_bytes=34782656
+RUNE_TEXTURE_PACK_LOADED id=players.ragnarragd_torso channel=response format=astc size=1024x1024 mips=11 budget_bytes=36246320
+RUNE_TEXTURE_PACK_LOADED id=players.ragnarragd_legs channel=normal format=astc size=1024x1024 mips=11 budget_bytes=37709984
+RUNE_TEXTURE_PACK_LOADED id=players.ragnarragd_legs channel=response format=astc size=1024x1024 mips=11 budget_bytes=39173648
+RUNE_TEXTURE_PACK_LOADED id=players.ragnarragd_arms channel=normal format=astc size=1024x1024 mips=11 budget_bytes=40637312
+RUNE_TEXTURE_PACK_LOADED id=players.ragnarragd_arms channel=response format=astc size=1024x1024 mips=11 budget_bytes=42100976
+RUNE_MATERIAL_MAP texture=Players.RagnarRagd_head profile=4 size=256x256
+RUNE_TEXTURE_PACK_LOADED id=weapons.workhammerd_work_hammer channel=masked format=astc size=1024x1024 mips=11 budget_bytes=42792800
+RUNE_TEXTURE_PACK_LOADED id=weapons.workhammerd_work_hammer channel=normal format=astc size=1024x1024 mips=11 budget_bytes=44256464
+RUNE_TEXTURE_PACK_LOADED id=weapons.workhammerd_work_hammer channel=response format=astc size=1024x1024 mips=11 budget_bytes=45720128
+RUNE_TEXTURE_PACK_LOADED id=wood.wd25_d channel=color format=astc size=1024x1024 mips=11 budget_bytes=46411952
+RUNE_MATERIAL_GENERATED package=Wood texture=Wd25_d size=256x256
+RUNE_TEXTURE_PACK_LOADED id=wood.wd25_d channel=normal format=astc size=1024x1024 mips=11 budget_bytes=47875616
+RUNE_TEXTURE_PACK_LOADED id=wood.wd25_d channel=response format=astc size=1024x1024 mips=11 budget_bytes=49339280
+RUNE_MATERIAL_MAP texture=objects.LegOMeatleg_o_meat profile=0 size=64x64
+RUNE_CAMERA frame=1260 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1320 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1380 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1440 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1500 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1560 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1620 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1680 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1740 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1800 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1860 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1920 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1980 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=2040 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=2100 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=2160 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=2220 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=2280 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=2340 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=2400 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=2460 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=2520 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=2580 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=2640 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=2700 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_TEXTURE_PACK quality=0
+RUNE_MATERIAL_MAP texture=GothicDwarf.wallbase profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Village.Mblm4_d profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=Village.vwall_03 profile=0 size=256x256
+RUNE_MATERIAL_GENERATED package=Wood texture=Wd27_c size=128x128
+RUNE_MATERIAL_MAP texture=Wood.Wd27_c profile=2 size=128x128
+RUNE_MATERIAL_MAP texture=Village.VArchDoor profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=GothicDwarf.Loki09 profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Village.vwall_04 profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=Village.wdwall_15 profile=0 size=256x128
+RUNE_MATERIAL_MAP texture=Hell.Hwall_54 profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=GothicDwarf.STONEWALLApcx profile=1 size=256x256
+RUNE_MATERIAL_MAP texture=GothicDwarf.gridtestingB profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=GothicDwarf.GOTHCEILING profile=4 size=256x256
+RUNE_MATERIAL_GENERATED package=Wood texture=PLNK1a_c size=128x128
+RUNE_MATERIAL_MAP texture=Wood.PLNK1a_c profile=2 size=128x128
+RUNE_MATERIAL_MAP texture=Players.Ragnarragd_torso profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Players.Ragnarragd_legs profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Players.Ragnarragd_arms profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Players.RagnarRagd_head profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=weapons.WorkHammerd_work_hammer profile=3 size=256x256
+RUNE_MATERIAL_GENERATED package=Wood texture=Wd25_d size=256x256
+RUNE_MATERIAL_MAP texture=Wood.Wd25_d profile=2 size=256x256
+RUNE_MATERIAL_MAP texture=objects.LegOMeatleg_o_meat profile=0 size=64x64
+RUNE_CAMERA frame=2760 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=2820 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=2880 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=2940 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=3000 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=3060 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=3120 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=3180 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=3240 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=3300 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=3360 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_TEXTURE_PACK quality=2
+RUNE_TEXTURE_PACK_INDEX entries=151
+RUNE_TEXTURE_PACK_LOADED id=gothicdwarf.loki09 channel=color format=astc size=1024x1024 mips=11 budget_bytes=691824
+RUNE_TEXTURE_PACK_LOADED id=village.vwall_03 channel=color format=astc size=1024x1024 mips=11 budget_bytes=1383648
+RUNE_TEXTURE_PACK_LOADED id=hell.hwall_54 channel=color format=astc size=1024x1024 mips=11 budget_bytes=2075472
+RUNE_TEXTURE_PACK_LOADED id=gothicdwarf.stonewallapcx channel=color format=astc size=1024x1024 mips=11 budget_bytes=2767296
+RUNE_TEXTURE_PACK_LOADED id=village.varchdoor channel=color format=astc size=1024x1024 mips=11 budget_bytes=3459120
+RUNE_TEXTURE_PACK_LOADED id=players.ragnarragd_torso channel=masked format=astc size=1024x1024 mips=11 budget_bytes=4150944
+RUNE_TEXTURE_PACK_LOADED id=players.ragnarragd_legs channel=masked format=astc size=1024x1024 mips=11 budget_bytes=4842768
+RUNE_TEXTURE_PACK_LOADED id=players.ragnarragd_arms channel=masked format=astc size=1024x1024 mips=11 budget_bytes=5534592
+RUNE_TEXTURE_PACK_LOADED id=weapons.handaxehandaxe channel=masked format=astc size=1024x512 mips=11 budget_bytes=5915120
+RUNE_TEXTURE_PACK_LOADED id=village.mblm4_d channel=color format=astc size=1024x1024 mips=11 budget_bytes=6606944
+RUNE_TEXTURE_PACK_LOADED id=village.vwall_04 channel=color format=astc size=1024x1024 mips=11 budget_bytes=7298768
+RUNE_TEXTURE_PACK_LOADED id=gothicdwarf.gothceiling channel=color format=astc size=1024x1024 mips=11 budget_bytes=7990592
+RUNE_TEXTURE_PACK_LOADED id=village.wdwall_15 channel=color format=astc size=1024x512 mips=11 budget_bytes=8371120
+RUNE_MATERIAL_MAP texture=GothicDwarf.wallbase profile=4 size=256x256
+RUNE_TEXTURE_PACK_LOADED id=village.mblm4_d channel=normal format=astc size=1024x1024 mips=11 budget_bytes=9834784
+RUNE_TEXTURE_PACK_LOADED id=village.mblm4_d channel=response format=astc size=1024x1024 mips=11 budget_bytes=11298448
+RUNE_TEXTURE_PACK_LOADED id=village.vwall_03 channel=normal format=astc size=1024x1024 mips=11 budget_bytes=12762112
+RUNE_TEXTURE_PACK_LOADED id=village.vwall_03 channel=response format=astc size=1024x1024 mips=11 budget_bytes=14225776
+RUNE_MATERIAL_GENERATED package=Wood texture=Wd27_c size=128x128
+RUNE_MATERIAL_MAP texture=Wood.Wd27_c profile=2 size=128x128
+RUNE_TEXTURE_PACK_LOADED id=village.varchdoor channel=normal format=astc size=1024x1024 mips=11 budget_bytes=15689440
+RUNE_TEXTURE_PACK_LOADED id=village.varchdoor channel=response format=astc size=1024x1024 mips=11 budget_bytes=17153104
+RUNE_TEXTURE_PACK_LOADED id=gothicdwarf.loki09 channel=normal format=astc size=1024x1024 mips=11 budget_bytes=18616768
+RUNE_TEXTURE_PACK_LOADED id=gothicdwarf.loki09 channel=response format=astc size=1024x1024 mips=11 budget_bytes=20080432
+RUNE_TEXTURE_PACK_LOADED id=village.vwall_04 channel=normal format=astc size=1024x1024 mips=11 budget_bytes=21544096
+RUNE_TEXTURE_PACK_LOADED id=village.vwall_04 channel=response format=astc size=1024x1024 mips=11 budget_bytes=23007760
+RUNE_TEXTURE_PACK_LOADED id=village.wdwall_15 channel=normal format=astc size=1024x512 mips=11 budget_bytes=23772384
+RUNE_TEXTURE_PACK_LOADED id=village.wdwall_15 channel=response format=astc size=1024x512 mips=11 budget_bytes=24537008
+RUNE_TEXTURE_PACK_LOADED id=hell.hwall_54 channel=normal format=astc size=1024x1024 mips=11 budget_bytes=26000672
+RUNE_TEXTURE_PACK_LOADED id=hell.hwall_54 channel=response format=astc size=1024x1024 mips=11 budget_bytes=27464336
+RUNE_TEXTURE_PACK_LOADED id=gothicdwarf.stonewallapcx channel=normal format=astc size=1024x1024 mips=11 budget_bytes=28928000
+RUNE_TEXTURE_PACK_LOADED id=gothicdwarf.stonewallapcx channel=response format=astc size=1024x1024 mips=11 budget_bytes=30391664
+RUNE_MATERIAL_MAP texture=GothicDwarf.gridtestingB profile=4 size=256x256
+RUNE_TEXTURE_PACK_LOADED id=gothicdwarf.gothceiling channel=normal format=astc size=1024x1024 mips=11 budget_bytes=31855328
+RUNE_TEXTURE_PACK_LOADED id=gothicdwarf.gothceiling channel=response format=astc size=1024x1024 mips=11 budget_bytes=33318992
+RUNE_MATERIAL_GENERATED package=Wood texture=PLNK1a_c size=128x128
+RUNE_MATERIAL_MAP texture=Wood.PLNK1a_c profile=2 size=128x128
+RUNE_TEXTURE_PACK_LOADED id=players.ragnarragd_torso channel=normal format=astc size=1024x1024 mips=11 budget_bytes=34782656
+RUNE_TEXTURE_PACK_LOADED id=players.ragnarragd_torso channel=response format=astc size=1024x1024 mips=11 budget_bytes=36246320
+RUNE_TEXTURE_PACK_LOADED id=players.ragnarragd_legs channel=normal format=astc size=1024x1024 mips=11 budget_bytes=37709984
+RUNE_TEXTURE_PACK_LOADED id=players.ragnarragd_legs channel=response format=astc size=1024x1024 mips=11 budget_bytes=39173648
+RUNE_TEXTURE_PACK_LOADED id=players.ragnarragd_arms channel=normal format=astc size=1024x1024 mips=11 budget_bytes=40637312
+RUNE_TEXTURE_PACK_LOADED id=players.ragnarragd_arms channel=response format=astc size=1024x1024 mips=11 budget_bytes=42100976
+RUNE_MATERIAL_MAP texture=Players.RagnarRagd_head profile=4 size=256x256
+RUNE_TEXTURE_PACK_LOADED id=weapons.workhammerd_work_hammer channel=masked format=astc size=1024x1024 mips=11 budget_bytes=42792800
+RUNE_TEXTURE_PACK_LOADED id=weapons.workhammerd_work_hammer channel=normal format=astc size=1024x1024 mips=11 budget_bytes=44256464
+RUNE_TEXTURE_PACK_LOADED id=weapons.workhammerd_work_hammer channel=response format=astc size=1024x1024 mips=11 budget_bytes=45720128
+RUNE_TEXTURE_PACK_LOADED id=wood.wd25_d channel=color format=astc size=1024x1024 mips=11 budget_bytes=46411952
+RUNE_MATERIAL_GENERATED package=Wood texture=Wd25_d size=256x256
+RUNE_TEXTURE_PACK_LOADED id=wood.wd25_d channel=normal format=astc size=1024x1024 mips=11 budget_bytes=47875616
+RUNE_TEXTURE_PACK_LOADED id=wood.wd25_d channel=response format=astc size=1024x1024 mips=11 budget_bytes=49339280
+RUNE_MATERIAL_MAP texture=objects.LegOMeatleg_o_meat profile=0 size=64x64
+RUNE_CAMERA frame=3420 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=3480 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=3540 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=3600 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=3660 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=3720 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=3780 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=3840 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=3900 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=3960 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=4020 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=4080 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=4140 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=4200 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=4260 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=4320 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=4380 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=4440 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=4500 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=4560 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=4620 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=4680 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=4740 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=4800 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=82.099182 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_MENU paused=0 level_time=0.000000 x=-178.519501 y=-790.986389 z=82.099182
+RUNE_MATERIAL_MAP texture=GothicDwarf.DSTONEFLOOR_151 profile=1 size=256x256
+RUNE_CAMERA frame=4860 map=DM-Hildir.run state=PlayerWalking physics=2 distance=30.827326 alpha=0.268064 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=72.065109 health=100 view_pitch=0 velocity=0.000000,0.000000,-147.373657 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_TEXTURE_PACK_LOADED id=weapons.handaxehandaxe channel=normal format=astc size=1024x512 mips=11 budget_bytes=50103904
+RUNE_TEXTURE_PACK_LOADED id=weapons.handaxehandaxe channel=response format=astc size=1024x512 mips=11 budget_bytes=50868528
+RUNE_CAMERA frame=4920 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=43.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=4980 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572899 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=43.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=5040 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572899 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=43.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=5100 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=43.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=5160 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572922 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=43.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=5220 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572922 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=43.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=5280 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=43.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=5340 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=43.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0

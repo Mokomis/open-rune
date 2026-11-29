@@ -1,0 +1,17 @@
+{
+  "cases": 24,
+  "repeat_identical": true,
+  "all_settled": true,
+  "all_limb_cases_reached_pickup": true,
+  "physics_changed": false,
+  "controlled_timesteps": [
+    30,
+    60,
+    120
+  ],
+  "display_fps_benchmark": false,
+  "actor_contacts_tested": false,
+  "original_windows_parity_tested": false,
+  "android_arm64_build": true,
+  "desktop_build": true
+}

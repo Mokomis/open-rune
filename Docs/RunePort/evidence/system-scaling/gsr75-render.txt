@@ -1,0 +1,4 @@
+RUNE_UPSCALE mode=sgsr75 scale=0.750000
+RUNE_WORLD_FEATURES code=8103
+ANDROID_RENDER_TARGET size=1890x1260 scale=0.750000 samples=4
+ANDROID_PACING active=1 initialized=1 target_fps=120 refresh_ns=8333333 library=androidx-2.1.3

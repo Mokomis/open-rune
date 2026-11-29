@@ -1,0 +1,150 @@
+Game: Rune Classic (Version: 1.11)
+Loaded Engine settings
+Loaded key bindings
+SHA1Sums of some system files:
+Core.u: 855ddda943e614473ad4d07707745eededf61e16
+Engine.u: 068b818ffbbfa7d698715c1fb727ea521285b3f5
+ANDROID_PACING extension=VK_GOOGLE_display_timing
+RUNE_TEXTURE_FILTER requested=8.000000 applied=8.000000
+RUNE_SHADOW_RECEIVERS enabled=1
+RUNE_SHADOW_GROUPING enabled=0
+RUNE_VULKAN_INPASS_RESOLVE enabled=0
+RUNE_VULKAN_OMIT_HIT enabled=1
+RUNE_VULKAN_DISCARD_HIT enabled=0
+RUNE_VULKAN_OVERLAP enabled=1
+RUNE_LIGHTING_CULL enabled=1
+RUNE_OPAQUE_EARLY_DEPTH enabled=1
+RUNE_LIGHTING_PRECISION relaxed=1
+Vulkan device: Adreno (TM) 829
+Vulkan device type: integrated gpu
+Vulkan version: 1.4.295 (api) 512.842.44 (driver)
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+RUNE_AUDIO_EFX available=1
+Audio device initialized
+Loaded level Entry.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Entry.Mutator0
+Loaded level DM-Hildir.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=?game=RuneI.RuneSinglePlayer
+Base Mutator is DM-Hildir.Mutator1
+Team 0
+Login: Ragnar
+Logged in pawn Ragnar
+All inventory from Ragnar is accepted
+AutoSave Checkpoint at Level Start
+RUNE_UPSCALE mode=native scale=1.000000
+RUNE_TEXTURE_PACK quality=2
+RUNE_WORLD_FEATURES code=8103
+RUNE_CLARITY code=7 sharp=3 shadows=0 anisotropy=16.000000
+RUNE_VISUAL mode=enhanced
+RUNE_MENU msaa=2
+RUNE_MENU pacing=1 target_fps=144
+RUNE_AUDIO_HRTF requested=0 active=0 reset=1
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+RUNE_AUDIO_ENV enabled=1 zone=1 wet=0.280000 decay=1.200000
+[ALSOFT] (WW) D-Bus not supported
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_MENU_AUDIO master=100 music=63 effects=75
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000 samples=4
+Unknown command: LANGUAGE
+RUNE_TEXTURE_PACK_INDEX entries=4
+RUNE_MATERIAL_MAP texture=GothicDwarf.wallbase profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Village.vwall_03 profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=GothicDwarf.DSTONEFLOOR_151 profile=1 size=256x256
+RUNE_MATERIAL_MAP texture=GothicDwarf.STONEWALLApcx profile=1 size=256x256
+RUNE_MATERIAL_MAP texture=Hell.Hwall_54 profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=GothicDwarf.LOKIALCOVE profile=4 size=128x128
+RUNE_MATERIAL_MAP texture=GothicDwarf.Loki09 profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Village.VWALL20 profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=Village.Mblm4_d profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=GothicDwarf.gridtestingB profile=4 size=256x256
+RUNE_TEXTURE_PACK_LOADED id=village.varchdoor channel=color format=astc size=1024x1024 mips=11 budget_bytes=691824
+RUNE_TEXTURE_PACK_LOADED id=village.varchdoor channel=normal format=astc size=1024x1024 mips=11 budget_bytes=2155488
+RUNE_TEXTURE_PACK_LOADED id=village.varchdoor channel=response format=astc size=1024x1024 mips=11 budget_bytes=3619152
+RUNE_MATERIAL_GENERATED package=Wood texture=Wd27_c size=128x128
+RUNE_MATERIAL_MAP texture=Wood.Wd27_c profile=2 size=128x128
+RUNE_MATERIAL_MAP texture=Players.Ragnarragd_torso profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Players.Ragnarragd_legs profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Players.Ragnarragd_arms profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Players.RagnarRagd_head profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=weapons.romanswordroman_sword profile=3 size=128x256
+RUNE_MATERIAL_MAP texture=objects.Steinstein profile=0 size=128x128
+RUNE_MATERIAL_MAP texture=objects.LegOMeatleg_o_meat profile=0 size=64x64
+Unknown command: LANGUAGE
+Unknown command: ISADDON
+RUNE_READABLE_FONT name=MedFont height=22 glyphs=198
+ANDROID_SWAPCHAIN requested=2520x1680 current=2520x1680 buffer=1680x2520 transform=2
+ANDROID_PACING active=1 initialized=1 target_fps=144 refresh_ns=6944443 library=androidx-2.1.3
+ANDROID_PRESENT images=5 mode=1
+RUNE_TEXTURE_FILTER requested=16.000000 applied=16.000000
+RUNE_MATERIAL_MAP texture=GothicDwarf.GOTHCEILING profile=4 size=256x256
+RUNE_ENEMY_CLEAR_LANE yaw=0
+RUNE_ENEMY_SPAWN class=GoblinWarrior health=70
+RUNE_ENEMY_GEOMETRY radius=16.000000 height=32.000000 prepivot_z=0.000000 frame_notifies=1
+RUNE_ENDURANCE_BEGIN synthetic=1 health_and_durability_replenished=1
+RUNE_MATERIAL_MAP texture=creatures.goblinpaintedarmleg profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=creatures.goblinarmleg profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=creatures.goblinpaintedbody2 profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=creatures.goblinpaintedhead3 profile=4 size=256x256
+RUNE_MATERIAL_GENERATED package=Wood texture=Wd25_d size=256x256
+RUNE_MATERIAL_MAP texture=Wood.Wd25_d profile=2 size=256x256
+RUNE_MATERIAL_MAP texture=weapons.GoblinShieldgoblin_shield profile=3 size=256x256
+RUNE_MATERIAL_MAP texture=Engine.S_Inventory profile=0 size=32x32
+RUNE_MATERIAL_MAP texture=weapons.goblinaxegoblin_axe profile=3 size=256x256
+RUNE_ENCOUNTER frame=60 enemy_health=70 enemy_state=Waiting enemy_anim=w_idleA enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Active player_xyz=-1625.251343,1622.653076,-213.000015 enemy_xyz=-1485.251343,1622.653076,-223.000000 distance=140.356689 tactical=0 decisions=0 attacks=0 kicks=0 bashes=0
+RUNE_ENCOUNTER frame=120 enemy_health=70 enemy_state=Charging enemy_anim=w_gallopB_weapon enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Active player_xyz=-1625.251343,1622.653076,-213.000015 enemy_xyz=-1550.280151,1622.653076,-223.000000 distance=75.635170 tactical=0 decisions=0 attacks=0 kicks=0 bashes=0
+RUNE_PARTICLE_UNSUPPORTED class=WeaponSwipeBlue feature=generic-particle-update
+RUNE_ENCOUNTER frame=180 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Swinging player_xyz=-1625.251343,1622.653076,-213.000015 enemy_xyz=-1582.691650,1622.653076,-223.000000 distance=43.718727 tactical=0 decisions=0 attacks=0 kicks=0 bashes=0
+RUNE_MATERIAL_MAP texture=weapons.goblinaxegoblin_axeBLOOD profile=3 size=256x256
+RUNE_MATERIAL_MAP texture=objects.Chunksflesh profile=0 size=64x64
+RUNE_MATERIAL_MAP texture=Players.Ragnarragd_legspain profile=4 size=256x256
+RUNE_ENCOUNTER frame=240 enemy_health=70 enemy_state=Fighting enemy_anim=attackb enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Active player_xyz=-1625.919189,1622.913696,-213.101044 enemy_xyz=-1582.695435,1622.653076,-223.000000 distance=44.343548 tactical=1 decisions=3 attacks=1 kicks=0 bashes=0
+RUNE_ENCOUNTER frame=300 enemy_health=70 enemy_state=Fighting enemy_anim=attackb enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Swinging player_xyz=-1625.933838,1622.928345,-213.101044 enemy_xyz=-1582.695435,1622.653076,-223.000000 distance=44.357914 tactical=1 decisions=3 attacks=1 kicks=0 bashes=0
+RUNE_ENCOUNTER frame=360 enemy_health=70 enemy_state=Fighting enemy_anim=w_idleA enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Active player_xyz=-1626.645020,1623.212036,-213.223007 enemy_xyz=-1582.695435,1622.653076,-223.000000 distance=45.027412 tactical=1 decisions=6 attacks=1 kicks=0 bashes=0
+RUNE_ENCOUNTER frame=420 enemy_health=70 enemy_state=Fighting enemy_anim=attackb enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Swinging player_xyz=-1626.653076,1623.220093,-213.223007 enemy_xyz=-1582.695435,1622.653076,-223.000000 distance=45.035378 tactical=1 decisions=8 attacks=2 kicks=0 bashes=0
+RUNE_ENCOUNTER frame=480 enemy_health=70 enemy_state=Fighting enemy_anim=w_idleA enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Active player_xyz=-1627.250854,1623.463135,-213.223007 enemy_xyz=-1582.619629,1626.931763,-223.000000 distance=45.821033 tactical=1 decisions=11 attacks=2 kicks=0 bashes=0
+RUNE_ENCOUNTER frame=540 enemy_health=70 enemy_state=Fighting enemy_anim=attackb enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Active player_xyz=-1627.261719,1623.473999,-213.223007 enemy_xyz=-1582.619629,1626.931763,-223.000000 distance=45.830795 tactical=1 decisions=13 attacks=3 kicks=0 bashes=0
+RUNE_ENCOUNTER frame=600 enemy_health=70 enemy_state=Fighting enemy_anim=w_idleA enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Active player_xyz=-1627.895996,1623.668579,-213.223007 enemy_xyz=-1582.619629,1626.931763,-223.000000 distance=46.434765 tactical=1 decisions=15 attacks=3 kicks=0 bashes=0
+RUNE_ENDURANCE_ACTIVE frame=600 player_damage=56 enemy_damage=0
+RUNE_ENCOUNTER frame=660 enemy_health=70 enemy_state=Fighting enemy_anim=attackb enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Active player_xyz=-1627.904419,1623.677002,-213.223007 enemy_xyz=-1582.619629,1626.931763,-223.000000 distance=46.442387 tactical=1 decisions=19 attacks=4 kicks=0 bashes=0
+RUNE_ENCOUNTER frame=720 enemy_health=70 enemy_state=Fighting enemy_anim=w_gallopB_weapon enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Pain player_shield=None shield_health=0 weapon_state=Active player_xyz=-1628.532227,1623.873779,-213.223007 enemy_xyz=-1582.880615,1630.826660,-223.000000 distance=47.201714 tactical=1 decisions=20 attacks=4 kicks=0 bashes=0
+RUNE_ENCOUNTER frame=780 enemy_health=70 enemy_state=Fighting enemy_anim=attackb enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Active player_xyz=-1628.546753,1623.885742,-213.223007 enemy_xyz=-1582.923828,1631.472412,-223.000000 distance=47.271538 tactical=1 decisions=25 attacks=5 kicks=0 bashes=0
+RUNE_ENCOUNTER frame=840 enemy_health=70 enemy_state=Fighting enemy_anim=attackb enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Pain player_shield=None shield_health=0 weapon_state=Active player_xyz=-1629.126953,1624.011597,-213.223007 enemy_xyz=-1582.923828,1631.472412,-223.000000 distance=47.811947 tactical=1 decisions=25 attacks=5 kicks=0 bashes=0
+RUNE_ENCOUNTER frame=900 enemy_health=70 enemy_state=Fighting enemy_anim=attackb enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Active player_xyz=-1629.199219,1624.031982,-213.223007 enemy_xyz=-1582.923828,1631.472412,-223.000000 distance=47.878609 tactical=1 decisions=31 attacks=6 kicks=0 bashes=0
+RUNE_ENCOUNTER frame=960 enemy_health=70 enemy_state=Fighting enemy_anim=attackb enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Swinging player_xyz=-1629.206543,1624.039307,-213.223007 enemy_xyz=-1582.923828,1631.472412,-223.000000 distance=47.884552 tactical=1 decisions=31 attacks=6 kicks=0 bashes=0
+RUNE_ENCOUNTER frame=1020 enemy_health=70 enemy_state=Fighting enemy_anim=w_idleA enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Active player_xyz=-1629.852783,1624.180054,-213.223007 enemy_xyz=-1583.609253,1635.864868,-223.000000 distance=48.688690 tactical=1 decisions=35 attacks=6 kicks=0 bashes=0
+RUNE_ENCOUNTER frame=1080 enemy_health=70 enemy_state=Fighting enemy_anim=attackb enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Swinging player_xyz=-1629.854858,1624.182129,-213.223007 enemy_xyz=-1583.609253,1635.864868,-223.000000 distance=48.690163 tactical=1 decisions=36 attacks=7 kicks=0 bashes=0
+RUNE_ENCOUNTER frame=1140 enemy_health=70 enemy_state=Fighting enemy_anim=w_idleA enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Active player_xyz=-1630.505493,1624.268433,-213.223007 enemy_xyz=-1583.609253,1635.864868,-223.000000 distance=49.288174 tactical=1 decisions=40 attacks=7 kicks=0 bashes=0
+RUNE_ENCOUNTER frame=1200 enemy_health=70 enemy_state=Fighting enemy_anim=attackb enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Swinging player_xyz=-1630.515625,1624.278564,-213.223007 enemy_xyz=-1583.609253,1635.864868,-223.000000 distance=49.295433 tactical=1 decisions=41 attacks=8 kicks=0 bashes=0
+RUNE_ENDURANCE_ACTIVE frame=1200 player_damage=112 enemy_damage=0
+RUNE_ENCOUNTER frame=1260 enemy_health=70 enemy_state=Fighting enemy_anim=w_idleA enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Active player_xyz=-1631.165649,1624.370239,-213.223007 enemy_xyz=-1584.695312,1640.346680,-223.000000 distance=50.103176 tactical=1 decisions=45 attacks=8 kicks=0 bashes=0
+RUNE_ENCOUNTER frame=1320 enemy_health=70 enemy_state=Fighting enemy_anim=attackb enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Swinging player_xyz=-1631.174194,1624.378784,-213.223007 enemy_xyz=-1584.695312,1640.346680,-223.000000 distance=50.108379 tactical=1 decisions=46 attacks=9 kicks=0 bashes=0
+RUNE_ENCOUNTER frame=1380 enemy_health=70 enemy_state=Fighting enemy_anim=w_idleA enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Active player_xyz=-1631.826660,1624.409424,-213.223007 enemy_xyz=-1584.695312,1640.346680,-223.000000 distance=50.704533 tactical=1 decisions=50 attacks=9 kicks=0 bashes=0
+RUNE_ENCOUNTER frame=1440 enemy_health=70 enemy_state=Fighting enemy_anim=attackb enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Swinging player_xyz=-1631.836548,1624.416748,-213.223007 enemy_xyz=-1584.695312,1640.346680,-223.000000 distance=50.711422 tactical=1 decisions=51 attacks=10 kicks=0 bashes=0
+RUNE_ENCOUNTER frame=1500 enemy_health=70 enemy_state=Fighting enemy_anim=w_idleA enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Active player_xyz=-1632.492065,1624.453003,-213.223007 enemy_xyz=-1586.167969,1644.771118,-223.000000 distance=51.520264 tactical=1 decisions=54 attacks=10 kicks=0 bashes=0
+RUNE_ENCOUNTER frame=1560 enemy_health=70 enemy_state=Fighting enemy_anim=attackb enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Swinging player_xyz=-1632.499390,1624.460327,-213.223007 enemy_xyz=-1586.167969,1644.771118,-223.000000 distance=51.523960 tactical=1 decisions=56 attacks=11 kicks=0 bashes=0
+RUNE_ENCOUNTER frame=1620 enemy_health=70 enemy_state=Fighting enemy_anim=w_idleA enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Active player_xyz=-1633.153320,1624.428345,-213.223007 enemy_xyz=-1586.167969,1644.771118,-223.000000 distance=52.125244 tactical=1 decisions=59 attacks=11 kicks=0 bashes=0
+RUNE_ENCOUNTER frame=1680 enemy_health=70 enemy_state=Fighting enemy_anim=attackb enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Swinging player_xyz=-1633.161499,1624.420166,-213.223007 enemy_xyz=-1586.167969,1644.771118,-223.000000 distance=52.135811 tactical=1 decisions=61 attacks=12 kicks=0 bashes=0
+RUNE_ENCOUNTER frame=1740 enemy_health=70 enemy_state=Fighting enemy_anim=w_idleA enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Active player_xyz=-1633.812500,1624.387695,-213.223007 enemy_xyz=-1587.990723,1649.031494,-223.000000 distance=52.939037 tactical=1 decisions=64 attacks=12 kicks=0 bashes=0
+RUNE_ENCOUNTER frame=1800 enemy_health=70 enemy_state=Fighting enemy_anim=attackb enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Swinging player_xyz=-1633.826050,1624.374146,-213.223007 enemy_xyz=-1587.990723,1649.031494,-223.000000 distance=52.957073 tactical=1 decisions=66 attacks=13 kicks=0 bashes=0
+RUNE_ENDURANCE_ACTIVE frame=1800 player_damage=182 enemy_damage=0
+RUNE_ENCOUNTER frame=1860 enemy_health=70 enemy_state=Fighting enemy_anim=w_idleA enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Active player_xyz=-1634.474121,1624.290649,-213.223007 enemy_xyz=-1587.990723,1649.031494,-223.000000 distance=53.557495 tactical=1 decisions=69 attacks=13 kicks=0 bashes=0
+RUNE_ENCOUNTER frame=1920 enemy_health=70 enemy_state=Fighting enemy_anim=attackb enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Swinging player_xyz=-1634.487793,1624.283325,-213.223007 enemy_xyz=-1587.990723,1649.031494,-223.000000 distance=53.572746 tactical=1 decisions=71 attacks=14 kicks=0 bashes=0
+RUNE_ENCOUNTER frame=1980 enemy_health=70 enemy_state=Fighting enemy_anim=w_idleA enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Active player_xyz=-1635.135498,1624.200684,-213.223007 enemy_xyz=-1589.900879,1652.656494,-223.000000 distance=54.327648 tactical=1 decisions=74 attacks=14 kicks=0 bashes=0
+RUNE_ENCOUNTER frame=2040 enemy_health=70 enemy_state=Fighting enemy_anim=attackb enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Swinging player_xyz=-1635.142822,1624.193359,-213.223007 enemy_xyz=-1589.900879,1652.656494,-223.000000 distance=54.337585 tactical=1 decisions=76 attacks=15 kicks=0 bashes=0
+RUNE_ENCOUNTER frame=2100 enemy_health=70 enemy_state=Fighting enemy_anim=w_idleA enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Active player_xyz=-1635.786865,1624.064331,-213.223007 enemy_xyz=-1589.900879,1652.656494,-223.000000 distance=54.942017 tactical=1 decisions=79 attacks=15 kicks=0 bashes=0
+RUNE_ENCOUNTER frame=2160 enemy_health=70 enemy_state=Fighting enemy_anim=attackb enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Swinging player_xyz=-1635.801514,1624.049683,-213.223007 enemy_xyz=-1589.900879,1652.656494,-223.000000 distance=54.961876 tactical=1 decisions=81 attacks=16 kicks=0 bashes=0
+RUNE_ENCOUNTER frame=2220 enemy_health=70 enemy_state=Fighting enemy_anim=w_idleA enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Active player_xyz=-1636.442505,1623.922607,-213.223007 enemy_xyz=-1592.039673,1656.119385,-223.000000 distance=55.712059 tactical=1 decisions=84 attacks=16 kicks=0 bashes=0
+RUNE_ENCOUNTER frame=2280 enemy_health=70 enemy_state=Fighting enemy_anim=attackb enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Swinging player_xyz=-1636.449829,1623.915283,-213.223007 enemy_xyz=-1592.039673,1656.119385,-223.000000 distance=55.722130 tactical=1 decisions=86 attacks=17 kicks=0 bashes=0
+RUNE_ENCOUNTER frame=2340 enemy_health=70 enemy_state=Fighting enemy_anim=w_idleA enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Active player_xyz=-1637.082275,1623.745605,-213.223007 enemy_xyz=-1592.039673,1656.119385,-223.000000 distance=56.324837 tactical=1 decisions=89 attacks=17 kicks=0 bashes=0
+RUNE_ENCOUNTER frame=2400 enemy_health=70 enemy_state=Fighting enemy_anim=attackb enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Swinging player_xyz=-1637.083496,1623.744385,-213.223007 enemy_xyz=-1592.039673,1656.119385,-223.000000 distance=56.326515 tactical=1 decisions=91 attacks=18 kicks=0 bashes=0
+RUNE_ENDURANCE_ACTIVE frame=2400 player_damage=252 enemy_damage=0
+RUNE_ENCOUNTER frame=2460 enemy_health=70 enemy_state=Fighting enemy_anim=w_idleA enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Active player_xyz=-1637.714233,1623.578613,-213.223007 enemy_xyz=-1594.347290,1659.357544,-223.000000 distance=57.064991 tactical=1 decisions=94 attacks=18 kicks=0 bashes=0
+RUNE_ENCOUNTER frame=2520 enemy_health=70 enemy_state=Fighting enemy_anim=attackb enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Swinging player_xyz=-1637.721558,1623.571289,-213.223007 enemy_xyz=-1594.347290,1659.357544,-223.000000 distance=57.075150 tactical=1 decisions=96 attacks=19 kicks=0 bashes=0
+RUNE_ENCOUNTER frame=2580 enemy_health=70 enemy_state=Fighting enemy_anim=w_idleA enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Active player_xyz=-1638.340942,1623.360107,-213.223007 enemy_xyz=-1594.347290,1659.357544,-223.000000 distance=57.678822 tactical=1 decisions=99 attacks=19 kicks=0 bashes=0
+RUNE_ENCOUNTER frame=2640 enemy_health=70 enemy_state=Fighting enemy_anim=attackb enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Swinging player_xyz=-1638.353882,1623.347168,-213.223007 enemy_xyz=-1594.347290,1659.357544,-223.000000 distance=57.696766 tactical=1 decisions=101 attacks=20 kicks=0 bashes=0
+RUNE_ENCOUNTER frame=2700 enemy_health=70 enemy_state=Fighting enemy_anim=w_idleA enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Active player_xyz=-1638.968262,1623.143188,-213.223007 enemy_xyz=-1596.881714,1662.479980,-223.000000 distance=58.431587 tactical=1 decisions=104 attacks=20 kicks=0 bashes=0
+RUNE_ENCOUNTER frame=2760 enemy_health=70 enemy_state=Fighting enemy_anim=attackb enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Active player_xyz=-1638.969116,1623.142334,-213.223007 enemy_xyz=-1599.228149,1660.288452,-223.000000 distance=55.269955 tactical=1 decisions=107 attacks=21 kicks=0 bashes=0
+RUNE_ENCOUNTER frame=2820 enemy_health=70 enemy_state=Fighting enemy_anim=w_idleA enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Active player_xyz=-1639.567383,1622.901978,-213.223007 enemy_xyz=-1599.228149,1660.288452,-223.000000 distance=55.862259 tactical=1 decisions=109 attacks=21 kicks=0 bashes=0
+RUNE_ENCOUNTER frame=2880 enemy_health=70 enemy_state=Fighting enemy_anim=attackb enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Swinging player_xyz=-1639.575684,1622.893677,-213.223007 enemy_xyz=-1599.228149,1660.288452,-223.000000 distance=55.873806 tactical=1 decisions=112 attacks=22 kicks=0 bashes=0

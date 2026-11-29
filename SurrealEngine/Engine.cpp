@@ -291,9 +291,8 @@ void Engine::Run()
 	int sessionSaveSlot=9;
 	bool menuWasOpen=false, coveredWasOpen=false;
 	bool titleIdle=commandline->HasArg("", "--menu-title");
-    #if defined(_WIN32) && defined(OPENRUNE_ENABLE_NETWORK)
-    const auto desktopArgs=std::wstring(GetCommandLineW());
-    const bool desktopDiagnostic=desktopArgs.find(L"--probe")!=std::wstring::npos || desktopArgs.find(L"--rune-")!=std::wstring::npos || commandline->HasArg("","--maxframes") || commandline->HasArg("","--profile-frames") || commandline->HasArg("","--capture-frame");
+    #if (defined(_WIN32) || defined(__APPLE__)) && defined(OPENRUNE_ENABLE_NETWORK)
+    const bool desktopDiagnostic=commandline->HasArgPrefix("--probe") || commandline->HasArgPrefix("--rune-") || commandline->HasArg("","--maxframes") || commandline->HasArg("","--profile-frames") || commandline->HasArg("","--capture-frame");
     const bool desktopRequested=commandline->HasArg("","--desktop-menu");
     if(desktopRequested || (!desktopDiagnostic && !commandline->HasArg("","--no-desktop-menu"))) {
         if(!desktopRequested)titleIdle=true;
@@ -532,8 +531,8 @@ void Engine::Run()
         if(RuneDesktopMenu::Enabled(*this) && (requestedTarget>=0 || requestedPacing>=0)) {
             if(requestedTarget>=0)menuTargetFps=std::clamp(requestedTarget,30,1000);
             if(requestedPacing>=0)menuPacing=requestedPacing!=0;
-            maxFps=menuTargetFps;window->GetRenderDevice()->UseVSync=menuPacing;
-            frameInterval=std::chrono::duration_cast<std::chrono::steady_clock::duration>(std::chrono::duration<double>(1.0/maxFps));
+            maxFps=menuPacing?0:menuTargetFps;window->GetRenderDevice()->UseVSync=menuPacing;
+            frameInterval=std::chrono::duration_cast<std::chrono::steady_clock::duration>(std::chrono::duration<double>(maxFps?1.0/maxFps:0.0));
             nextFrame=std::chrono::steady_clock::now();
         }
 #endif
@@ -3022,10 +3021,16 @@ void Engine::InputCommand(const std::string& commands, EInputKey key, int delta)
 			std::string command = args[0];
 			for (char& c : command) c = std::tolower(c);
 
-			if(command=="fire" && LaunchInfo.IsRune() && !activeInputButtons.count("bFire") && RunePhysics::ReleaseImpale(viewport->Actor()))return;
+			if(command=="fire" && LaunchInfo.IsRune() && !activeInputButtons.count("bFire") && viewport->Actor() && viewport->Actor()->finisherHeld) {
+				if(TotalTime-viewport->Actor()->finisherPoseStart>=.50)RunePhysics::ReleaseImpale(viewport->Actor());
+				return;
+			}
             if (command == "button" && args.size() == 2)
 			{
-				if(LaunchInfo.IsRune() && args[1]=="bFire" && !activeInputButtons.count(args[1]) && RunePhysics::ReleaseImpale(viewport->Actor()))return;
+				if(LaunchInfo.IsRune() && args[1]=="bFire" && !activeInputButtons.count(args[1]) && viewport->Actor() && viewport->Actor()->finisherHeld) {
+					if(TotalTime-viewport->Actor()->finisherPoseStart>=.50)RunePhysics::ReleaseImpale(viewport->Actor());
+					return;
+				}
                 if(LaunchInfo.IsRune() && args[1]=="bFire" && !activeInputButtons.count(args[1]) && activeInputButtons.count("bAltFire") && RuneBloodlust::Charge(viewport->Actor()))continue;
                 if(LaunchInfo.IsRune() && !activeInputButtons.count(args[1]))runePendingButtons.insert(args[1]);
 				if(LaunchInfo.IsRune() && args[1]=="bAltFire" && activeInputButtons.find(args[1])==activeInputButtons.end())

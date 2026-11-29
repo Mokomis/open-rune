@@ -77,7 +77,7 @@ void Finish(UPawn* p){
     CallEvent(p,"ActivateShield",{ExpressionValue::BoolValue(false)});
     if(Alive(p) && p->GetStateName()=="Uninterrupted") {
         p->GotoState(Player(p)?"PlayerWalking":"Fighting","Begin");
-        if(auto* proxy=p->GetUObject("AnimProxy"))proxy->GotoState("Idle","Begin");
+        if(auto* proxy=p->GetUObject("AnimProxy");proxy && proxy->GetStateName()!="Attacking")proxy->GotoState("Idle","Begin");
     }
 }
 void Recover(UPawn* p){p->Bloodlust.phase=Recovery;p->Bloodlust.age=0;p->Velocity().x=p->Velocity().y=0;CallEvent(p,"ActivateShield",{ExpressionValue::BoolValue(false)});}
@@ -131,16 +131,16 @@ void Launch(UPawn* p){
     const float gravity=-p->Region().Zone->ZoneGravity().z;
     const auto wall=s.limit>0?p->TryMove(s.direction*(s.limit+4.f),true):CollisionHit{};
     const bool ledgeApproach=s.limit>0 && wall.Fraction<1.f && std::abs(wall.Normal.z)<.2f &&
-        std::abs((s.limit+4.f)*wall.Fraction-s.limit)<5.f;
+        std::abs((s.limit+4.f)*wall.Fraction-s.limit)<5.f &&
+        !p->FastTrace(p->Location()+s.direction*(s.limit+16.f)+vec3(0,0,64.f),p->Location()+vec3(0,0,64.f));
     s.leapToLedge=ledgeApproach;
     // A wall/ledge approach needs the original quick arrival while rising so
-    // the existing grab can catch it. Solid collision already limits that path.
-    if(!ledgeApproach && s.limit>0 && gravity>1.f && std::isfinite(gravity) && Landing(p,s.direction,s.limit,&landingZ)) {
-        const float discriminant=650.f*650.f+2.f*gravity*(p->Location().z-landingZ);
-        if(discriminant>0 && std::isfinite(discriminant)) {
-            const float flight=(650.f+std::sqrt(discriminant))/gravity;
-            if(flight>.05f && flight<2.f)speed=std::min(800.f,s.limit/(flight*1.02f));
-        }
+    // the existing grab can catch it. Otherwise use a consistent zone-gravity
+    // parabolic arc speed so leaps behave identically across slopes, gaps,
+    // balconies, water, and every map without mid-air range stops.
+    if(!ledgeApproach && s.limit>0 && gravity>1.f && std::isfinite(gravity)) {
+        const float flatFlight=(2.f*650.f)/gravity;
+        if(flatFlight>.05f && flatFlight<2.f)speed=std::min(800.f,s.limit/(flatFlight*1.02f));
     }
     p->SetPhysics(PHYS_Falling);p->Velocity()=s.direction*speed+vec3(0,0,650);p->Acceleration()=vec3(0);
     if(!Player(p))CallEvent(p,"PlayJumping",{ExpressionValue::FloatValue(.1f)});
@@ -181,20 +181,14 @@ bool Leap(UPawn* p,vec3 direction){
     float distance=600.f;
     if(!Player(p) && p->Enemy()){auto d=p->Enemy()->Location()-p->Location();d.z=0;distance=std::clamp(length(d)-60.f,160.f,600.f);}
     if(Player(p)) {
-        // Include the actual swept approach to a wall before trying coarse
-        // fallback distances. Rounding that approach down to 150/300 units
-        // stops outside grab reach even when the ledge is climbable.
+        // Keep a tall climbable wall/ledge approach snappy for ledge grabs;
+        // otherwise always allow a full 600-unit parabolic arc across any map
+        // (slopes, bridges, balconies, water, chasms) without artificial shortening.
         const auto wall=p->TryMove(direction*distance,true);
         const float approach=distance*wall.Fraction;
-        bool supported=wall.Fraction<1 && std::abs(wall.Normal.z)<.2f &&
-            approach>0 && Landing(p,direction,approach);
-        if(supported)distance=approach;
-        else for(float candidate:{600.f,450.f,300.f,150.f,60.f,0.f}) {
-            if((candidate==0 || p->FastTrace(p->Location()+direction*candidate,p->Location())) && Landing(p,direction,candidate)) {
-                distance=candidate;supported=true;break;
-            }
-        }
-        if(!supported)return false;
+        const bool tallWall=wall.Fraction<1 && std::abs(wall.Normal.z)<.2f && approach>0 &&
+            !p->FastTrace(p->Location()+direction*(approach+16.f)+vec3(0,0,64.f),p->Location()+vec3(0,0,64.f));
+        if(tallWall)distance=approach;
     } else if(!Landing(p,direction,distance))return false;
     auto& s=p->Bloodlust;Spend(p);Cold(p);s.rushing=false;s.direction=direction;s.limit=distance;s.age=0;s.origin=p->Location();
     if(Player(p))Launch(p);
@@ -264,10 +258,8 @@ void Move(UPawn* p,float elapsed){
     if(s.phase==Leaping){
         if(commandline->HasArg("","--rune-leap-trace"))LogMessage("RUNE_LEAP_FLIGHT age="+std::to_string(s.age)+" z="+std::to_string(p->Location().z)+" vz="+std::to_string(p->Velocity().z)+" speed="+std::to_string(length(p->Velocity().xy()))+" gravity="+std::to_string(p->Region().Zone->ZoneGravity().z));
         auto d=p->Location()-s.origin;d.z=0;s.travel=length(d);
-        if(s.travel>=(s.leapToLedge?600.f:s.limit)){
-            if(length(p->Velocity().xy())>1.f)LogMessage("RUNE_BLOOD_LEAP_RANGE_STOP actor="+p->Name.ToString()+" limit="+std::to_string(s.limit)+" travel="+std::to_string(s.travel)+" age="+std::to_string(s.age)+" vz="+std::to_string(p->Velocity().z));
-            p->Velocity().x=p->Velocity().y=0;
-        }
+        // Let gravity and real world collision finish the parabolic arc naturally
+        // instead of zeroing horizontal velocity in midair at an invisible distance cap.
         return;
     }
     if(s.phase!=Charging)return;
@@ -323,12 +315,12 @@ bool ScriptCall(UFunction* f,UObject* object,const ArrayView<ExpressionValue>& a
 #endif
         return JumpPressed(p);
     }
-    if(name=="Attack" && object!=p){if(Busy(p)){result=ExpressionValue::BoolValue(false);return true;}if(p->GetByte("bAltFire") &&
+    if(name=="Attack" && object!=p){if(Busy(p) && p->Bloodlust.phase!=Leaping){result=ExpressionValue::BoolValue(false);return true;}if(p->GetByte("bAltFire") &&
 #ifdef OPENRUNE_ENABLE_NETWORK
         !engine->NetworkCombatAuthority &&
 #endif
         Charge(p)){result=ExpressionValue::BoolValue(true);return true;}}
-    if(Busy(p) && (name=="WeaponActivate" || name=="SwipeEffectStart" || name=="UseNotify" || (name=="PlayerMove" && p->Bloodlust.phase!=Leaping)))return true;
+    if(Busy(p) && p->Bloodlust.phase!=Leaping && (name=="WeaponActivate" || name=="SwipeEffectStart" || name=="UseNotify" || name=="PlayerMove"))return true;
     if(name=="JointDamaged" && args.size()>=6 && !p->Bloodlust.damageHook) {
         auto type=args[4].ToName();if(type!="blunt" && type!="sever" && type!="bluntsever")return false;
         int health=p->Health();auto* attacker=UObject::TryCast<UPawn>(args[1].ToObject());

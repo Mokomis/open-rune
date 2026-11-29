@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "android_throw_taps": 1,
+  "android_use_taps": 2,
+  "android_l3_injections": 0,
+  "weapon_recovered": true,
+  "food_consumed": true,
+  "native_resolution": true,
+  "positioning": "fixture positions player beside landed weapon; no engine Use injection"
+}

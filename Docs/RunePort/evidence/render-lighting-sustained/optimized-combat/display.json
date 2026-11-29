@@ -1,0 +1,1603 @@
+{
+  "layer": "29e4fe7 SurfaceView[org.runeclassic.port/org.runeclassic.port.MainActivity](BLAST)#3557",
+  "frames": 29525,
+  "seconds": 340.166941796,
+  "presented_fps": 86.79267845405656,
+  "median_ms": 13.890417,
+  "p95_ms": 20.838437,
+  "p99_ms": 20.839844,
+  "max_ms": 27.787083,
+  "intervals_over_50ms": 0,
+  "surface_refresh_period_ns": "6944444",
+  "clock_samples": [
+    {
+      "sample": 0,
+      "gpu_hz": "1225000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "94 %",
+      "cpu0_khz": "2361600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1017600",
+      "cpu6_max_khz": "3724800"
+    },
+    {
+      "sample": 4,
+      "gpu_hz": "1225000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "95 %",
+      "cpu0_khz": "3033600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1017600",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 8,
+      "gpu_hz": "1150000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "94 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1651200",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 12,
+      "gpu_hz": "1150000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "94 %",
+      "cpu0_khz": "2611200",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 16,
+      "gpu_hz": "1150000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "93 %",
+      "cpu0_khz": "2188800",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1497600",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 20,
+      "gpu_hz": "1150000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "93 %",
+      "cpu0_khz": "2016000",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1651200",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 24,
+      "gpu_hz": "1150000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "93 %",
+      "cpu0_khz": "2476800",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1382400",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 28,
+      "gpu_hz": "1075000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "94 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 32,
+      "gpu_hz": "1075000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "95 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1497600",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 36,
+      "gpu_hz": "1150000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "92 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 40,
+      "gpu_hz": "1150000000",
+      "gpu_max_hz": "1150000000",
+      "gpu_busy": "95 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1862400",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 44,
+      "gpu_hz": "1150000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "95 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 48,
+      "gpu_hz": "1025000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "95 %",
+      "cpu0_khz": "1401600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "3244800",
+      "cpu6_max_khz": "3436800"
+    },
+    {
+      "sample": 52,
+      "gpu_hz": "1150000000",
+      "gpu_max_hz": "1075000000",
+      "gpu_busy": "96 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "3244800"
+    },
+    {
+      "sample": 56,
+      "gpu_hz": "1150000000",
+      "gpu_max_hz": "1150000000",
+      "gpu_busy": "96 %",
+      "cpu0_khz": "1036800",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "2476800",
+      "cpu6_max_khz": "2688000"
+    },
+    {
+      "sample": 60,
+      "gpu_hz": "1150000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "96 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "2112000",
+      "cpu6_max_khz": "2841600"
+    },
+    {
+      "sample": 64,
+      "gpu_hz": "1075000000",
+      "gpu_max_hz": "1150000000",
+      "gpu_busy": "96 %",
+      "cpu0_khz": "2841600",
+      "cpu0_max_khz": "2841600",
+      "cpu6_khz": "1017600",
+      "cpu6_max_khz": "3532800"
+    },
+    {
+      "sample": 68,
+      "gpu_hz": "1075000000",
+      "gpu_max_hz": "1150000000",
+      "gpu_busy": "95 %",
+      "cpu0_khz": "3033600",
+      "cpu0_max_khz": "3033600",
+      "cpu6_khz": "1862400",
+      "cpu6_max_khz": "3436800"
+    },
+    {
+      "sample": 72,
+      "gpu_hz": "1075000000",
+      "gpu_max_hz": "1150000000",
+      "gpu_busy": "95 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1651200",
+      "cpu6_max_khz": "3244800"
+    },
+    {
+      "sample": 76,
+      "gpu_hz": "1150000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "83 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "3244800"
+    },
+    {
+      "sample": 80,
+      "gpu_hz": "1225000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "85 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1862400",
+      "cpu6_max_khz": "1996800"
+    },
+    {
+      "sample": 84,
+      "gpu_hz": "1075000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "87 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1996800",
+      "cpu6_max_khz": "1996800"
+    },
+    {
+      "sample": 88,
+      "gpu_hz": "1075000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "77 %",
+      "cpu0_khz": "1555200",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1996800",
+      "cpu6_max_khz": "1996800"
+    },
+    {
+      "sample": 92,
+      "gpu_hz": "1150000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "79 %",
+      "cpu0_khz": "1900800",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "2112000",
+      "cpu6_max_khz": "2112000"
+    },
+    {
+      "sample": 96,
+      "gpu_hz": "1150000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "80 %",
+      "cpu0_khz": "2016000",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "2688000",
+      "cpu6_max_khz": "2688000"
+    },
+    {
+      "sample": 100,
+      "gpu_hz": "1075000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "88 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "2476800",
+      "cpu6_max_khz": "3091200"
+    },
+    {
+      "sample": 104,
+      "gpu_hz": "1150000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "91 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1862400",
+      "cpu6_max_khz": "1996800"
+    },
+    {
+      "sample": 108,
+      "gpu_hz": "1025000000",
+      "gpu_max_hz": "1150000000",
+      "gpu_busy": "92 %",
+      "cpu0_khz": "2611200",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "2112000"
+    },
+    {
+      "sample": 112,
+      "gpu_hz": "1075000000",
+      "gpu_max_hz": "1075000000",
+      "gpu_busy": "95 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1382400",
+      "cpu6_max_khz": "2688000"
+    },
+    {
+      "sample": 116,
+      "gpu_hz": "1025000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "0 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "2112000",
+      "cpu6_max_khz": "3091200"
+    },
+    {
+      "sample": 120,
+      "gpu_hz": "1075000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "87 %",
+      "cpu0_khz": "556800",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1651200",
+      "cpu6_max_khz": "1996800"
+    },
+    {
+      "sample": 124,
+      "gpu_hz": "1150000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "90 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1651200",
+      "cpu6_max_khz": "1996800"
+    },
+    {
+      "sample": 128,
+      "gpu_hz": "1075000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "92 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "2112000",
+      "cpu6_max_khz": "2227200"
+    },
+    {
+      "sample": 132,
+      "gpu_hz": "1075000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "91 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "3091200",
+      "cpu6_max_khz": "3091200"
+    },
+    {
+      "sample": 136,
+      "gpu_hz": "1150000000",
+      "gpu_max_hz": "1150000000",
+      "gpu_busy": "86 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1996800",
+      "cpu6_max_khz": "2227200"
+    },
+    {
+      "sample": 140,
+      "gpu_hz": "1075000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "94 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "2112000",
+      "cpu6_max_khz": "2112000"
+    },
+    {
+      "sample": 144,
+      "gpu_hz": "1150000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "86 %",
+      "cpu0_khz": "2188800",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1651200",
+      "cpu6_max_khz": "1996800"
+    },
+    {
+      "sample": 148,
+      "gpu_hz": "1025000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "95 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1651200",
+      "cpu6_max_khz": "1996800"
+    },
+    {
+      "sample": 152,
+      "gpu_hz": "1150000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "91 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1862400",
+      "cpu6_max_khz": "1996800"
+    },
+    {
+      "sample": 156,
+      "gpu_hz": "1075000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "88 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "3091200"
+    },
+    {
+      "sample": 160,
+      "gpu_hz": "1075000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "83 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "2476800",
+      "cpu6_max_khz": "2995200"
+    },
+    {
+      "sample": 164,
+      "gpu_hz": "1025000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "94 %",
+      "cpu0_khz": "1555200",
+      "cpu0_max_khz": "2841600",
+      "cpu6_khz": "2227200",
+      "cpu6_max_khz": "2227200"
+    },
+    {
+      "sample": 168,
+      "gpu_hz": "1150000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "91 %",
+      "cpu0_khz": "1747200",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "2476800",
+      "cpu6_max_khz": "3091200"
+    },
+    {
+      "sample": 172,
+      "gpu_hz": "1075000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "93 %",
+      "cpu0_khz": "1651200",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "2227200",
+      "cpu6_max_khz": "2227200"
+    },
+    {
+      "sample": 176,
+      "gpu_hz": "1025000000",
+      "gpu_max_hz": "1150000000",
+      "gpu_busy": "85 %",
+      "cpu0_khz": "2188800",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1862400",
+      "cpu6_max_khz": "2112000"
+    },
+    {
+      "sample": 180,
+      "gpu_hz": "1075000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "82 %",
+      "cpu0_khz": "3033600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1996800",
+      "cpu6_max_khz": "1996800"
+    },
+    {
+      "sample": 184,
+      "gpu_hz": "1075000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "83 %",
+      "cpu0_khz": "2611200",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "2227200",
+      "cpu6_max_khz": "2476800"
+    },
+    {
+      "sample": 188,
+      "gpu_hz": "1075000000",
+      "gpu_max_hz": "1075000000",
+      "gpu_busy": "96 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3129600",
+      "cpu6_khz": "1862400",
+      "cpu6_max_khz": "2995200"
+    },
+    {
+      "sample": 192,
+      "gpu_hz": "1025000000",
+      "gpu_max_hz": "1150000000",
+      "gpu_busy": "94 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1651200",
+      "cpu6_max_khz": "2227200"
+    },
+    {
+      "sample": 196,
+      "gpu_hz": "1150000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "96 %",
+      "cpu0_khz": "2476800",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "3532800"
+    },
+    {
+      "sample": 200,
+      "gpu_hz": "1025000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "96 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3129600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "3436800"
+    },
+    {
+      "sample": 204,
+      "gpu_hz": "1150000000",
+      "gpu_max_hz": "1150000000",
+      "gpu_busy": "96 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "3532800"
+    },
+    {
+      "sample": 208,
+      "gpu_hz": "1075000000",
+      "gpu_max_hz": "1150000000",
+      "gpu_busy": "96 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1651200",
+      "cpu6_max_khz": "3436800"
+    },
+    {
+      "sample": 212,
+      "gpu_hz": "1025000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "96 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "3532800"
+    },
+    {
+      "sample": 216,
+      "gpu_hz": "975000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "96 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1017600",
+      "cpu6_max_khz": "3532800"
+    },
+    {
+      "sample": 220,
+      "gpu_hz": "1150000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "95 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1382400",
+      "cpu6_max_khz": "2995200"
+    },
+    {
+      "sample": 224,
+      "gpu_hz": "1075000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "96 %",
+      "cpu0_khz": "3033600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "3436800"
+    },
+    {
+      "sample": 228,
+      "gpu_hz": "1075000000",
+      "gpu_max_hz": "1150000000",
+      "gpu_busy": "95 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1996800",
+      "cpu6_max_khz": "1996800"
+    },
+    {
+      "sample": 232,
+      "gpu_hz": "1075000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "95 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "3648000"
+    },
+    {
+      "sample": 236,
+      "gpu_hz": "1075000000",
+      "gpu_max_hz": "1150000000",
+      "gpu_busy": "95 %",
+      "cpu0_khz": "2476800",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "3436800"
+    },
+    {
+      "sample": 240,
+      "gpu_hz": "1075000000",
+      "gpu_max_hz": "1150000000",
+      "gpu_busy": "96 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "3648000"
+    },
+    {
+      "sample": 244,
+      "gpu_hz": "1075000000",
+      "gpu_max_hz": "1150000000",
+      "gpu_busy": "95 %",
+      "cpu0_khz": "2188800",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1017600",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 248,
+      "gpu_hz": "1075000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "94 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "3724800"
+    },
+    {
+      "sample": 252,
+      "gpu_hz": "1075000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "95 %",
+      "cpu0_khz": "1900800",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1248000",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 256,
+      "gpu_hz": "1075000000",
+      "gpu_max_hz": "1150000000",
+      "gpu_busy": "95 %",
+      "cpu0_khz": "2361600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 260,
+      "gpu_hz": "1075000000",
+      "gpu_max_hz": "1150000000",
+      "gpu_busy": "96 %",
+      "cpu0_khz": "2841600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 264,
+      "gpu_hz": "1025000000",
+      "gpu_max_hz": "1150000000",
+      "gpu_busy": "95 %",
+      "cpu0_khz": "2841600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "3724800"
+    },
+    {
+      "sample": 268,
+      "gpu_hz": "1025000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "94 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1651200",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 272,
+      "gpu_hz": "1025000000",
+      "gpu_max_hz": "1150000000",
+      "gpu_busy": "96 %",
+      "cpu0_khz": "2841600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 276,
+      "gpu_hz": "1075000000",
+      "gpu_max_hz": "1150000000",
+      "gpu_busy": "96 %",
+      "cpu0_khz": "1651200",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "2688000",
+      "cpu6_max_khz": "2688000"
+    },
+    {
+      "sample": 280,
+      "gpu_hz": "1150000000",
+      "gpu_max_hz": "1150000000",
+      "gpu_busy": "95 %",
+      "cpu0_khz": "2611200",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "3724800"
+    },
+    {
+      "sample": 284,
+      "gpu_hz": "1025000000",
+      "gpu_max_hz": "1150000000",
+      "gpu_busy": "96 %",
+      "cpu0_khz": "2361600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "3724800"
+    },
+    {
+      "sample": 288,
+      "gpu_hz": "1075000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "96 %",
+      "cpu0_khz": "1900800",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1382400",
+      "cpu6_max_khz": "2995200"
+    },
+    {
+      "sample": 292,
+      "gpu_hz": "975000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "95 %",
+      "cpu0_khz": "2611200",
+      "cpu0_max_khz": "3033600",
+      "cpu6_khz": "1651200",
+      "cpu6_max_khz": "3244800"
+    },
+    {
+      "sample": 296,
+      "gpu_hz": "925000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "96 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "3648000"
+    },
+    {
+      "sample": 300,
+      "gpu_hz": "1025000000",
+      "gpu_max_hz": "1150000000",
+      "gpu_busy": "96 %",
+      "cpu0_khz": "2265600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1382400",
+      "cpu6_max_khz": "3091200"
+    },
+    {
+      "sample": 304,
+      "gpu_hz": "975000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "96 %",
+      "cpu0_khz": "2841600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "3648000"
+    },
+    {
+      "sample": 308,
+      "gpu_hz": "646000000",
+      "gpu_max_hz": "646000000",
+      "gpu_busy": "95 %",
+      "cpu0_khz": "2476800",
+      "cpu0_max_khz": "3033600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "3436800"
+    },
+    {
+      "sample": 312,
+      "gpu_hz": "646000000",
+      "gpu_max_hz": "646000000",
+      "gpu_busy": "95 %",
+      "cpu0_khz": "2841600",
+      "cpu0_max_khz": "3033600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "3436800"
+    },
+    {
+      "sample": 316,
+      "gpu_hz": "646000000",
+      "gpu_max_hz": "646000000",
+      "gpu_busy": "94 %",
+      "cpu0_khz": "2841600",
+      "cpu0_max_khz": "2841600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "2995200"
+    },
+    {
+      "sample": 320,
+      "gpu_hz": "646000000",
+      "gpu_max_hz": "646000000",
+      "gpu_busy": "94 %",
+      "cpu0_khz": "1900800",
+      "cpu0_max_khz": "2841600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "2995200"
+    },
+    {
+      "sample": 324,
+      "gpu_hz": "646000000",
+      "gpu_max_hz": "646000000",
+      "gpu_busy": "93 %",
+      "cpu0_khz": "2707200",
+      "cpu0_max_khz": "2707200",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "2227200"
+    },
+    {
+      "sample": 328,
+      "gpu_hz": "646000000",
+      "gpu_max_hz": "646000000",
+      "gpu_busy": "94 %",
+      "cpu0_khz": "2707200",
+      "cpu0_max_khz": "2707200",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "2227200"
+    },
+    {
+      "sample": 332,
+      "gpu_hz": "646000000",
+      "gpu_max_hz": "646000000",
+      "gpu_busy": "95 %",
+      "cpu0_khz": "2707200",
+      "cpu0_max_khz": "2707200",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "2227200"
+    },
+    {
+      "sample": 336,
+      "gpu_hz": "646000000",
+      "gpu_max_hz": "646000000",
+      "gpu_busy": "93 %",
+      "cpu0_khz": "2188800",
+      "cpu0_max_khz": "2707200",
+      "cpu6_khz": "1862400",
+      "cpu6_max_khz": "2227200"
+    },
+    {
+      "sample": 340,
+      "gpu_hz": "646000000",
+      "gpu_max_hz": "646000000",
+      "gpu_busy": "96 %",
+      "cpu0_khz": "2707200",
+      "cpu0_max_khz": "2707200",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "2227200"
+    },
+    {
+      "sample": 344,
+      "gpu_hz": "1225000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "92 %",
+      "cpu0_khz": "2841600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 348,
+      "gpu_hz": "1150000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "94 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "2995200"
+    },
+    {
+      "sample": 352,
+      "gpu_hz": "1025000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "94 %",
+      "cpu0_khz": "2361600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1862400",
+      "cpu6_max_khz": "2688000"
+    },
+    {
+      "sample": 356,
+      "gpu_hz": "1150000000",
+      "gpu_max_hz": "1025000000",
+      "gpu_busy": "95 %",
+      "cpu0_khz": "2611200",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "2112000",
+      "cpu6_max_khz": "3436800"
+    },
+    {
+      "sample": 360,
+      "gpu_hz": "1150000000",
+      "gpu_max_hz": "1150000000",
+      "gpu_busy": "95 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1497600",
+      "cpu6_max_khz": "3244800"
+    },
+    {
+      "sample": 364,
+      "gpu_hz": "1025000000",
+      "gpu_max_hz": "1075000000",
+      "gpu_busy": "95 %",
+      "cpu0_khz": "2841600",
+      "cpu0_max_khz": "3033600",
+      "cpu6_khz": "1996800",
+      "cpu6_max_khz": "2227200"
+    },
+    {
+      "sample": 368,
+      "gpu_hz": "1025000000",
+      "gpu_max_hz": "1150000000",
+      "gpu_busy": "95 %",
+      "cpu0_khz": "3033600",
+      "cpu0_max_khz": "3033600",
+      "cpu6_khz": "1382400",
+      "cpu6_max_khz": "2227200"
+    },
+    {
+      "sample": 372,
+      "gpu_hz": "1025000000",
+      "gpu_max_hz": "1075000000",
+      "gpu_busy": "90 %",
+      "cpu0_khz": "2707200",
+      "cpu0_max_khz": "3033600",
+      "cpu6_khz": "1862400",
+      "cpu6_max_khz": "2112000"
+    },
+    {
+      "sample": 376,
+      "gpu_hz": "975000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "93 %",
+      "cpu0_khz": "2016000",
+      "cpu0_max_khz": "3129600",
+      "cpu6_khz": "1996800",
+      "cpu6_max_khz": "1996800"
+    },
+    {
+      "sample": 380,
+      "gpu_hz": "1075000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "87 %",
+      "cpu0_khz": "2841600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1862400",
+      "cpu6_max_khz": "2841600"
+    },
+    {
+      "sample": 384,
+      "gpu_hz": "1025000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "92 %",
+      "cpu0_khz": "2611200",
+      "cpu0_max_khz": "3129600",
+      "cpu6_khz": "1862400",
+      "cpu6_max_khz": "2112000"
+    },
+    {
+      "sample": 388,
+      "gpu_hz": "1025000000",
+      "gpu_max_hz": "1150000000",
+      "gpu_busy": "93 %",
+      "cpu0_khz": "2841600",
+      "cpu0_max_khz": "2841600",
+      "cpu6_khz": "1862400",
+      "cpu6_max_khz": "2112000"
+    },
+    {
+      "sample": 392,
+      "gpu_hz": "1075000000",
+      "gpu_max_hz": "1150000000",
+      "gpu_busy": "93 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "2112000",
+      "cpu6_max_khz": "2112000"
+    },
+    {
+      "sample": 396,
+      "gpu_hz": "646000000",
+      "gpu_max_hz": "646000000",
+      "gpu_busy": "93 %",
+      "cpu0_khz": "3033600",
+      "cpu0_max_khz": "3033600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "3436800"
+    },
+    {
+      "sample": 400,
+      "gpu_hz": "646000000",
+      "gpu_max_hz": "646000000",
+      "gpu_busy": "94 %",
+      "cpu0_khz": "3033600",
+      "cpu0_max_khz": "3033600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "3436800"
+    },
+    {
+      "sample": 404,
+      "gpu_hz": "646000000",
+      "gpu_max_hz": "646000000",
+      "gpu_busy": "95 %",
+      "cpu0_khz": "1651200",
+      "cpu0_max_khz": "2841600",
+      "cpu6_khz": "1017600",
+      "cpu6_max_khz": "2995200"
+    },
+    {
+      "sample": 408,
+      "gpu_hz": "646000000",
+      "gpu_max_hz": "646000000",
+      "gpu_busy": "94 %",
+      "cpu0_khz": "2265600",
+      "cpu0_max_khz": "2841600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "2995200"
+    },
+    {
+      "sample": 412,
+      "gpu_hz": "646000000",
+      "gpu_max_hz": "646000000",
+      "gpu_busy": "95 %",
+      "cpu0_khz": "2841600",
+      "cpu0_max_khz": "2841600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "2995200"
+    },
+    {
+      "sample": 416,
+      "gpu_hz": "646000000",
+      "gpu_max_hz": "646000000",
+      "gpu_busy": "95 %",
+      "cpu0_khz": "556800",
+      "cpu0_max_khz": "2707200",
+      "cpu6_khz": "2227200",
+      "cpu6_max_khz": "2227200"
+    },
+    {
+      "sample": 420,
+      "gpu_hz": "646000000",
+      "gpu_max_hz": "646000000",
+      "gpu_busy": "95 %",
+      "cpu0_khz": "902400",
+      "cpu0_max_khz": "2707200",
+      "cpu6_khz": "2227200",
+      "cpu6_max_khz": "2227200"
+    },
+    {
+      "sample": 424,
+      "gpu_hz": "646000000",
+      "gpu_max_hz": "646000000",
+      "gpu_busy": "94 %",
+      "cpu0_khz": "2707200",
+      "cpu0_max_khz": "2707200",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "2227200"
+    },
+    {
+      "sample": 428,
+      "gpu_hz": "646000000",
+      "gpu_max_hz": "646000000",
+      "gpu_busy": "94 %",
+      "cpu0_khz": "2016000",
+      "cpu0_max_khz": "2707200",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "2227200"
+    },
+    {
+      "sample": 432,
+      "gpu_hz": "646000000",
+      "gpu_max_hz": "646000000",
+      "gpu_busy": "95 %",
+      "cpu0_khz": "2611200",
+      "cpu0_max_khz": "2707200",
+      "cpu6_khz": "2227200",
+      "cpu6_max_khz": "2227200"
+    },
+    {
+      "sample": 436,
+      "gpu_hz": "646000000",
+      "gpu_max_hz": "646000000",
+      "gpu_busy": "94 %",
+      "cpu0_khz": "2611200",
+      "cpu0_max_khz": "2707200",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "2227200"
+    },
+    {
+      "sample": 440,
+      "gpu_hz": "1225000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "95 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 444,
+      "gpu_hz": "1225000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "94 %",
+      "cpu0_khz": "2361600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "2227200",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 448,
+      "gpu_hz": "1225000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "95 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1651200",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 452,
+      "gpu_hz": "1150000000",
+      "gpu_max_hz": "1150000000",
+      "gpu_busy": "95 %",
+      "cpu0_khz": "3033600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1651200",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 456,
+      "gpu_hz": "1075000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "93 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1497600",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 460,
+      "gpu_hz": "1150000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "95 %",
+      "cpu0_khz": "3033600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 464,
+      "gpu_hz": "1075000000",
+      "gpu_max_hz": "1150000000",
+      "gpu_busy": "96 %",
+      "cpu0_khz": "1651200",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1382400",
+      "cpu6_max_khz": "3436800"
+    },
+    {
+      "sample": 468,
+      "gpu_hz": "1150000000",
+      "gpu_max_hz": "1150000000",
+      "gpu_busy": "96 %",
+      "cpu0_khz": "2841600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1497600",
+      "cpu6_max_khz": "2995200"
+    },
+    {
+      "sample": 472,
+      "gpu_hz": "1150000000",
+      "gpu_max_hz": "1150000000",
+      "gpu_busy": "96 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1382400",
+      "cpu6_max_khz": "2841600"
+    },
+    {
+      "sample": 476,
+      "gpu_hz": "1025000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "96 %",
+      "cpu0_khz": "2016000",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "3532800"
+    },
+    {
+      "sample": 480,
+      "gpu_hz": "1075000000",
+      "gpu_max_hz": "1150000000",
+      "gpu_busy": "96 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1996800",
+      "cpu6_max_khz": "2841600"
+    },
+    {
+      "sample": 484,
+      "gpu_hz": "1075000000",
+      "gpu_max_hz": "1150000000",
+      "gpu_busy": "95 %",
+      "cpu0_khz": "1900800",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "2112000",
+      "cpu6_max_khz": "2476800"
+    },
+    {
+      "sample": 488,
+      "gpu_hz": "1075000000",
+      "gpu_max_hz": "1150000000",
+      "gpu_busy": "96 %",
+      "cpu0_khz": "3033600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1862400",
+      "cpu6_max_khz": "2841600"
+    },
+    {
+      "sample": 492,
+      "gpu_hz": "1075000000",
+      "gpu_max_hz": "1150000000",
+      "gpu_busy": "96 %",
+      "cpu0_khz": "2188800",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "2112000",
+      "cpu6_max_khz": "2112000"
+    },
+    {
+      "sample": 496,
+      "gpu_hz": "1025000000",
+      "gpu_max_hz": "1150000000",
+      "gpu_busy": "96 %",
+      "cpu0_khz": "2361600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1651200",
+      "cpu6_max_khz": "3244800"
+    },
+    {
+      "sample": 500,
+      "gpu_hz": "1075000000",
+      "gpu_max_hz": "1150000000",
+      "gpu_busy": "96 %",
+      "cpu0_khz": "2476800",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1862400",
+      "cpu6_max_khz": "3244800"
+    },
+    {
+      "sample": 504,
+      "gpu_hz": "646000000",
+      "gpu_max_hz": "646000000",
+      "gpu_busy": "95 %",
+      "cpu0_khz": "3033600",
+      "cpu0_max_khz": "3033600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "3436800"
+    },
+    {
+      "sample": 508,
+      "gpu_hz": "646000000",
+      "gpu_max_hz": "646000000",
+      "gpu_busy": "95 %",
+      "cpu0_khz": "2476800",
+      "cpu0_max_khz": "3033600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "3436800"
+    },
+    {
+      "sample": 512,
+      "gpu_hz": "646000000",
+      "gpu_max_hz": "646000000",
+      "gpu_busy": "95 %",
+      "cpu0_khz": "2707200",
+      "cpu0_max_khz": "2841600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "2995200"
+    },
+    {
+      "sample": 516,
+      "gpu_hz": "646000000",
+      "gpu_max_hz": "646000000",
+      "gpu_busy": "95 %",
+      "cpu0_khz": "2611200",
+      "cpu0_max_khz": "2841600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "2995200"
+    },
+    {
+      "sample": 520,
+      "gpu_hz": "646000000",
+      "gpu_max_hz": "646000000",
+      "gpu_busy": "95 %",
+      "cpu0_khz": "2707200",
+      "cpu0_max_khz": "2707200",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "2227200"
+    },
+    {
+      "sample": 524,
+      "gpu_hz": "646000000",
+      "gpu_max_hz": "646000000",
+      "gpu_busy": "93 %",
+      "cpu0_khz": "2265600",
+      "cpu0_max_khz": "2707200",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "2227200"
+    },
+    {
+      "sample": 528,
+      "gpu_hz": "646000000",
+      "gpu_max_hz": "646000000",
+      "gpu_busy": "95 %",
+      "cpu0_khz": "1401600",
+      "cpu0_max_khz": "2707200",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "2227200"
+    },
+    {
+      "sample": 532,
+      "gpu_hz": "646000000",
+      "gpu_max_hz": "646000000",
+      "gpu_busy": "94 %",
+      "cpu0_khz": "2707200",
+      "cpu0_max_khz": "2707200",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "2227200"
+    },
+    {
+      "sample": 536,
+      "gpu_hz": "646000000",
+      "gpu_max_hz": "646000000",
+      "gpu_busy": "95 %",
+      "cpu0_khz": "2361600",
+      "cpu0_max_khz": "2707200",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "2227200"
+    },
+    {
+      "sample": 540,
+      "gpu_hz": "646000000",
+      "gpu_max_hz": "646000000",
+      "gpu_busy": "94 %",
+      "cpu0_khz": "2707200",
+      "cpu0_max_khz": "2707200",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "2227200"
+    },
+    {
+      "sample": 544,
+      "gpu_hz": "1225000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "95 %",
+      "cpu0_khz": "2611200",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1862400",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 548,
+      "gpu_hz": "1225000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "94 %",
+      "cpu0_khz": "3033600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "2112000",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 552,
+      "gpu_hz": "1225000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "94 %",
+      "cpu0_khz": "3033600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1996800",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 556,
+      "gpu_hz": "1150000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "94 %",
+      "cpu0_khz": "2707200",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 560,
+      "gpu_hz": "1150000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "94 %",
+      "cpu0_khz": "2476800",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 564,
+      "gpu_hz": "1150000000",
+      "gpu_max_hz": "1075000000",
+      "gpu_busy": "95 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 568,
+      "gpu_hz": "1075000000",
+      "gpu_max_hz": "1150000000",
+      "gpu_busy": "95 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "3648000"
+    },
+    {
+      "sample": 572,
+      "gpu_hz": "1075000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "96 %",
+      "cpu0_khz": "2361600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1497600",
+      "cpu6_max_khz": "3436800"
+    },
+    {
+      "sample": 576,
+      "gpu_hz": "1150000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "96 %",
+      "cpu0_khz": "2188800",
+      "cpu0_max_khz": "2841600",
+      "cpu6_khz": "2112000",
+      "cpu6_max_khz": "2995200"
+    },
+    {
+      "sample": 580,
+      "gpu_hz": "1150000000",
+      "gpu_max_hz": "1075000000",
+      "gpu_busy": "96 %",
+      "cpu0_khz": "1900800",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "2476800",
+      "cpu6_max_khz": "2841600"
+    },
+    {
+      "sample": 584,
+      "gpu_hz": "1075000000",
+      "gpu_max_hz": "1150000000",
+      "gpu_busy": "96 %",
+      "cpu0_khz": "2611200",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1651200",
+      "cpu6_max_khz": "2841600"
+    },
+    {
+      "sample": 588,
+      "gpu_hz": "1075000000",
+      "gpu_max_hz": "1150000000",
+      "gpu_busy": "96 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1651200",
+      "cpu6_max_khz": "3244800"
+    },
+    {
+      "sample": 592,
+      "gpu_hz": "1075000000",
+      "gpu_max_hz": "1150000000",
+      "gpu_busy": "96 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1382400",
+      "cpu6_max_khz": "2995200"
+    },
+    {
+      "sample": 596,
+      "gpu_hz": "1025000000",
+      "gpu_max_hz": "1150000000",
+      "gpu_busy": "96 %",
+      "cpu0_khz": "1555200",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "2227200",
+      "cpu6_max_khz": "2995200"
+    }
+  ],
+  "hwc_fps_lines": [
+    "FPS min:144 max:144 cur:144 TransferTime: 5963us Min TransferTime: 5963us Max TransferTime: 0us AllowedModeSwitch: 15 PanelModeCaps: 0x2 MaxBrightness:4094"
+  ],
+  "windows_30s": [
+    {
+      "start_seconds": 0,
+      "seconds": 29.989709727,
+      "presented_fps": 93.93221960610809,
+      "p95_ms": 13.891094,
+      "max_ms": 20.836511
+    },
+    {
+      "start_seconds": 30,
+      "seconds": 29.983085718,
+      "presented_fps": 90.55105353516302,
+      "p95_ms": 13.891302,
+      "max_ms": 27.781354
+    },
+    {
+      "start_seconds": 60,
+      "seconds": 29.988754572,
+      "presented_fps": 99.97080715046374,
+      "p95_ms": 13.890625,
+      "max_ms": 27.780417
+    },
+    {
+      "start_seconds": 90,
+      "seconds": 29.983001447,
+      "presented_fps": 94.35346241105093,
+      "p95_ms": 13.891719,
+      "max_ms": 20.837188
+    },
+    {
+      "start_seconds": 120,
+      "seconds": 29.998253062,
+      "presented_fps": 89.6718883743111,
+      "p95_ms": 13.891823,
+      "max_ms": 20.837241
+    },
+    {
+      "start_seconds": 150,
+      "seconds": 29.978289155,
+      "presented_fps": 84.32769418325401,
+      "p95_ms": 20.837656,
+      "max_ms": 20.839115
+    },
+    {
+      "start_seconds": 180,
+      "seconds": 29.993000249,
+      "presented_fps": 82.9526882720895,
+      "p95_ms": 20.838177,
+      "max_ms": 27.785521
+    },
+    {
+      "start_seconds": 210,
+      "seconds": 29.97998176,
+      "presented_fps": 74.54974515634929,
+      "p95_ms": 20.839114,
+      "max_ms": 27.785156
+    },
+    {
+      "start_seconds": 240,
+      "seconds": 29.994437385,
+      "presented_fps": 85.14912172605834,
+      "p95_ms": 20.83875,
+      "max_ms": 27.785053
+    },
+    {
+      "start_seconds": 270,
+      "seconds": 29.97430202,
+      "presented_fps": 72.46207096167772,
+      "p95_ms": 20.840156,
+      "max_ms": 27.787083
+    },
+    {
+      "start_seconds": 300,
+      "seconds": 29.988184885,
+      "presented_fps": 86.86754500113187,
+      "p95_ms": 20.839323,
+      "max_ms": 27.786301
+    },
+    {
+      "start_seconds": 330,
+      "seconds": 10.163131246,
+      "presented_fps": 86.78427727154828,
+      "p95_ms": 20.840208,
+      "max_ms": 20.841667
+    }
+  ]
+}

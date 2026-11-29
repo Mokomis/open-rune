@@ -23,6 +23,30 @@
 #include <cctype>
 #include <bit>
 #include "CrestWater.h"
+#include "Utils/File.h"
+#include "Utils/JsonValue.h"
+
+static bool WantsCrestWaterInit()
+{
+	if (commandline->HasArg("", "--water-model"))
+		return commandline->GetArgInt("", "--water-model", 1) == 3;
+#if defined(_WIN32) || defined(__APPLE__)
+	static const bool saved = []() {
+		try {
+			auto cfg = Directory::localAppData() / "SurrealEngine/DesktopMenu.json";
+			if (std::filesystem::is_regular_file(cfg)) {
+				auto j = JsonValue::parse(File::read_all_text(cfg.string()));
+				if (j["water"].type() == JsonType::number)
+					return j["water"].to_int() == 3;
+			}
+		} catch (...) {}
+		return true; // Default to Crest 3D water on fresh desktop installs.
+	}();
+	return saved;
+#else
+	return false;
+#endif
+}
 #include <fstream>
 #include "TextureUploader.h"
 #include "Packages/Engine/Resources/Textures/UTexture.h"
@@ -118,7 +142,7 @@ VulkanRenderDevice::VulkanRenderDevice(Widget* InViewport)
 		Textures.reset(new TextureManager(this));
 		Buffers.reset(new BufferManager(this));
 		int defaultOverlap = 0;
-#ifdef __ANDROID__
+#if defined(__ANDROID__) || defined(__APPLE__)
 		defaultOverlap = 1;
 #endif
 		PreferMailbox = commandline->GetArgInt("", "--render-mailbox", defaultOverlap) != 0;
@@ -139,14 +163,14 @@ VulkanRenderDevice::VulkanRenderDevice(Widget* InViewport)
 		if (OverlapFrames)
 			AlternateBuffers = std::make_unique<BufferManager>(this);
 		LogMessage("RUNE_VULKAN_OVERLAP enabled=" + std::to_string(OverlapFrames));
+        if(WantsCrestWaterInit()) {
+            Crest=std::make_unique<CrestWater>(Device.get());
+            LogMessage("RUNE_CREST_NATIVE initialized=1 version=4.23.0 fft=128 cascades=16 unity_runtime=0");
+        }
 		Shaders.reset(new ShaderManager(this));
 		Uploads.reset(new UploadManager(this));
 		CreateShadowImage();
         CreateWaterImage();
-        if(commandline->GetArgInt("","--water-model",1)==3) {
-            Crest=std::make_unique<CrestWater>(Device.get());
-            LogMessage("RUNE_CREST_NATIVE initialized=1 version=4.23.0 fft=128 cascades=16 unity_runtime=0");
-        }
 		DescriptorSets.reset(new DescriptorSetManager(this));
 		SceneStoreOverride = clamp(commandline->GetArgInt("", "--render-scene-stores", -1), -1, 2);
 #ifdef __ANDROID__

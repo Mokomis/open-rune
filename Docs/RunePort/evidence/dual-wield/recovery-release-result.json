@@ -1,0 +1,8 @@
+{
+  "actual_touch_throw": true,
+  "automatic_spare_draw": true,
+  "actual_touch_attack_with_drawn_spare": true,
+  "native_resolution": "2520x1680",
+  "msaa": 4,
+  "paused": true
+}

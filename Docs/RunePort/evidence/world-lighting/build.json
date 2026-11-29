@@ -1,0 +1,7 @@
+{
+  "apk_sha256": "8827104f0c3205c43494dd68736e48ddf1631c11752bceae6091486a9817be11",
+  "validation_layer_packaged": false,
+  "android_build": true,
+  "desktop_build": true,
+  "desktop_rune_probe": true
+}

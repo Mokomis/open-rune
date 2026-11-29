@@ -1,0 +1,10 @@
+{
+  "weapon": "Handaxe",
+  "baseline": false,
+  "player_moved": 273.829376,
+  "weapon_moved": 0.0,
+  "base": "None",
+  "passed": true,
+  "native_resolution": true,
+  "msaa": 4
+}

@@ -1,0 +1,9 @@
+{
+  "grabbed": true,
+  "expect_blocked": false,
+  "errors": [],
+  "last_state": "RUNE_CAMERA frame=2880 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=18432 view_yaw=18432 x=-1375.925415 y=705.741760 z=-213.288467 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0",
+  "native_4x_verified": true,
+  "input": "actual Android arrow holds from original start; no fixture teleport",
+  "coverage": "village water-edge traversal only, not full village completion"
+}

@@ -1,0 +1,70 @@
+RUNE_WEAPON_BEGIN action=throw class=handaxe
+RUNE_WEAPON_STATE frame=120 state=Active carried=1 attached=1 physics=0 distance=0.000000 equipped=1 base=None owner=Ragnar0 x=-178.519501 y=-790.986389 z=43.000000
+RUNE_WEAPON_STATE frame=180 state=Active carried=1 attached=1 physics=0 distance=0.000000 equipped=1 base=None owner=Ragnar0 x=-178.519501 y=-790.986389 z=43.000000
+RUNE_WEAPON_STATE frame=240 state=Active carried=1 attached=1 physics=0 distance=0.000000 equipped=1 base=None owner=Ragnar0 x=-178.519501 y=-790.986389 z=43.000000
+RUNE_WEAPON_STATE frame=300 state=Active carried=1 attached=1 physics=0 distance=0.000000 equipped=1 base=None owner=Ragnar0 x=-178.519501 y=-790.986389 z=43.000000
+RUNE_WEAPON_STATE frame=360 state=Active carried=1 attached=1 physics=0 distance=0.000000 equipped=1 base=None owner=Ragnar0 x=-178.519501 y=-790.986389 z=43.000000
+RUNE_WEAPON_STATE frame=420 state=Active carried=1 attached=1 physics=0 distance=0.000000 equipped=1 base=None owner=Ragnar0 x=-178.519501 y=-790.986389 z=43.000000
+RUNE_WEAPON_STATE frame=480 state=Active carried=1 attached=1 physics=0 distance=0.000000 equipped=1 base=None owner=Ragnar0 x=-178.519501 y=-790.986389 z=43.000000
+RUNE_WEAPON_STATE frame=540 state=Active carried=1 attached=1 physics=0 distance=0.000000 equipped=1 base=None owner=Ragnar0 x=-178.519501 y=-790.986389 z=43.000000
+RUNE_WEAPON_STATE frame=600 state=Active carried=1 attached=1 physics=0 distance=0.000000 equipped=1 base=None owner=Ragnar0 x=-178.519501 y=-790.986389 z=43.000000
+RUNE_WEAPON_STATE frame=660 state=Active carried=1 attached=1 physics=0 distance=0.000000 equipped=1 base=None owner=Ragnar0 x=-178.519501 y=-790.986389 z=43.000000
+RUNE_WEAPON_STATE frame=720 state=Active carried=1 attached=1 physics=0 distance=0.000000 equipped=1 base=None owner=Ragnar0 x=-178.519501 y=-790.986389 z=43.000000
+RUNE_INPUT key=Q binding=Throw
+RUNE_WEAPON_STATE frame=780 state=Active carried=1 attached=1 physics=0 distance=0.000000 equipped=1 base=None owner=Ragnar0 x=-178.519501 y=-790.986389 z=43.000000
+RUNE_WEAPON_STATE frame=840 state=Throw carried=0 attached=0 physics=2 distance=142.357910 equipped=0 base=None owner=Ragnar0 x=-287.566589 y=-711.394958 z=88.163185
+RUNE_WEAPON_STATE frame=900 state=Settling carried=0 attached=0 physics=2 distance=323.695709 equipped=0 base=None owner=None x=-487.002228 y=-758.697388 z=-49.599907
+RUNE_WEAPON_STATE frame=960 state=Settling carried=0 attached=0 physics=2 distance=481.899750 equipped=0 base=None owner=None x=-612.578857 y=-864.525513 z=-152.989349
+RUNE_WEAPON_STATE frame=1020 state=Settling carried=0 attached=0 physics=2 distance=556.255859 equipped=0 base=None owner=None x=-670.809204 y=-849.538086 z=-209.275894
+RUNE_WEAPON_STATE frame=1080 state=Settling carried=0 attached=0 physics=2 distance=560.693848 equipped=0 base=None owner=None x=-671.321350 y=-832.532715 z=-221.192810
+RUNE_WEAPON_STATE frame=1140 state=Pickup carried=0 attached=0 physics=0 distance=560.846802 equipped=0 base=None owner=None x=-667.488525 y=-829.302673 z=-229.011627
+RUNE_WEAPON_STATE frame=1200 state=Pickup carried=0 attached=0 physics=0 distance=560.846802 equipped=0 base=None owner=None x=-667.488525 y=-829.302673 z=-229.011627
+RUNE_WEAPON_STATE frame=1260 state=Pickup carried=0 attached=0 physics=0 distance=560.846802 equipped=0 base=None owner=None x=-667.488525 y=-829.302673 z=-229.011627
+RUNE_WEAPON_STATE frame=1320 state=Pickup carried=0 attached=0 physics=0 distance=560.846802 equipped=0 base=None owner=None x=-667.488525 y=-829.302673 z=-229.011627
+RUNE_WEAPON_TOUCH_READY
+RUNE_INPUT key=LControl binding=Use
+RUNE_WEAPON_STATE frame=1380 state=Pickup carried=0 attached=0 physics=0 distance=560.846802 equipped=0 base=None owner=None x=-667.488525 y=-829.302673 z=-229.011627
+RUNE_WEAPON_STATE frame=1440 state=Sleeping carried=0 attached=0 physics=0 distance=560.846802 equipped=1 base=None owner=None x=-667.488525 y=-829.302673 z=-229.011627
+RUNE_WEAPON_STATE frame=1500 state=Sleeping carried=0 attached=0 physics=0 distance=560.846802 equipped=1 base=None owner=None x=-667.488525 y=-829.302673 z=-229.011627
+RUNE_WEAPON_STATE frame=1560 state=Sleeping carried=0 attached=0 physics=0 distance=560.846802 equipped=1 base=None owner=None x=-667.488525 y=-829.302673 z=-229.011627
+RUNE_WEAPON_STATE frame=1620 state=Sleeping carried=0 attached=0 physics=0 distance=560.846802 equipped=1 base=None owner=None x=-667.488525 y=-829.302673 z=-229.011627
+RUNE_WEAPON_STATE frame=1680 state=Sleeping carried=0 attached=0 physics=0 distance=560.846802 equipped=1 base=None owner=None x=-667.488525 y=-829.302673 z=-229.011627
+RUNE_WEAPON_STATE frame=1740 state=Sleeping carried=0 attached=0 physics=0 distance=560.846802 equipped=1 base=None owner=None x=-667.488525 y=-829.302673 z=-229.011627
+RUNE_WEAPON_STATE frame=1800 state=Sleeping carried=0 attached=0 physics=0 distance=560.846802 equipped=1 base=None owner=None x=-667.488525 y=-829.302673 z=-229.011627
+RUNE_WEAPON_STATE frame=1860 state=Sleeping carried=0 attached=0 physics=0 distance=560.846802 equipped=1 base=None owner=None x=-667.488525 y=-829.302673 z=-229.011627
+RUNE_WEAPON_STATE frame=1920 state=Sleeping carried=0 attached=0 physics=0 distance=560.846802 equipped=1 base=None owner=None x=-667.488525 y=-829.302673 z=-229.011627
+RUNE_WEAPON_STATE frame=1980 state=Sleeping carried=0 attached=0 physics=0 distance=560.846802 equipped=1 base=None owner=None x=-667.488525 y=-829.302673 z=-229.011627
+RUNE_WEAPON_STATE frame=2040 state=Sleeping carried=0 attached=0 physics=0 distance=560.846802 equipped=1 base=None owner=None x=-667.488525 y=-829.302673 z=-229.011627
+RUNE_WEAPON_STATE frame=2100 state=Sleeping carried=0 attached=0 physics=0 distance=560.846802 equipped=1 base=None owner=None x=-667.488525 y=-829.302673 z=-229.011627
+RUNE_WEAPON_STATE frame=2160 state=Sleeping carried=0 attached=0 physics=0 distance=560.846802 equipped=1 base=None owner=None x=-667.488525 y=-829.302673 z=-229.011627
+RUNE_WEAPON_OK action=throw moved=560.846802 picked_up=1 attached=1 touch=1
+RUNE_WEAPON_STATE frame=2220 state=Sleeping carried=0 attached=0 physics=0 distance=560.846802 equipped=1 base=None owner=None x=-667.488525 y=-829.302673 z=-229.011627
+RUNE_WEAPON_STATE frame=2280 state=Sleeping carried=0 attached=0 physics=0 distance=560.846802 equipped=1 base=None owner=None x=-667.488525 y=-829.302673 z=-229.011627
+RUNE_WEAPON_STATE frame=2340 state=Sleeping carried=0 attached=0 physics=0 distance=560.846802 equipped=1 base=None owner=None x=-667.488525 y=-829.302673 z=-229.011627
+RUNE_WEAPON_STATE frame=2400 state=Sleeping carried=0 attached=0 physics=0 distance=560.846802 equipped=1 base=None owner=None x=-667.488525 y=-829.302673 z=-229.011627
+RUNE_FOOD_TOUCH_BEGIN health=50 class=HealthFruit1
+RUNE_WEAPON_STATE frame=2460 state=Sleeping carried=0 attached=0 physics=0 distance=560.846802 equipped=1 base=None owner=None x=-667.488525 y=-829.302673 z=-229.011627
+RUNE_WEAPON_STATE frame=2520 state=Sleeping carried=0 attached=0 physics=0 distance=560.846802 equipped=1 base=None owner=None x=-667.488525 y=-829.302673 z=-229.011627
+RUNE_WEAPON_STATE frame=2580 state=Sleeping carried=0 attached=0 physics=0 distance=560.846802 equipped=1 base=None owner=None x=-667.488525 y=-829.302673 z=-229.011627
+RUNE_FOOD_TOUCH_READY
+RUNE_INPUT key=LControl binding=Use
+RUNE_WEAPON_STATE frame=2640 state=Sleeping carried=0 attached=0 physics=0 distance=560.846802 equipped=1 base=None owner=None x=-667.488525 y=-829.302673 z=-229.011627
+RUNE_WEAPON_STATE frame=2700 state=Sleeping carried=0 attached=0 physics=0 distance=560.846802 equipped=0 base=None owner=None x=-667.488525 y=-829.302673 z=-229.011627
+RUNE_WEAPON_STATE frame=2760 state=Sleeping carried=0 attached=0 physics=0 distance=560.846802 equipped=0 base=None owner=None x=-667.488525 y=-829.302673 z=-229.011627
+RUNE_WEAPON_STATE frame=2820 state=Sleeping carried=0 attached=0 physics=0 distance=560.846802 equipped=0 base=None owner=None x=-667.488525 y=-829.302673 z=-229.011627
+RUNE_WEAPON_STATE frame=2880 state=Sleeping carried=0 attached=0 physics=0 distance=560.846802 equipped=0 base=None owner=None x=-667.488525 y=-829.302673 z=-229.011627
+RUNE_WEAPON_STATE frame=2940 state=Sleeping carried=0 attached=0 physics=0 distance=560.846802 equipped=1 base=None owner=None x=-667.488525 y=-829.302673 z=-229.011627
+RUNE_WEAPON_STATE frame=3000 state=Sleeping carried=0 attached=0 physics=0 distance=560.846802 equipped=1 base=None owner=None x=-667.488525 y=-829.302673 z=-229.011627
+RUNE_WEAPON_STATE frame=3060 state=Sleeping carried=0 attached=0 physics=0 distance=560.846802 equipped=1 base=None owner=None x=-667.488525 y=-829.302673 z=-229.011627
+RUNE_WEAPON_STATE frame=3120 state=Sleeping carried=0 attached=0 physics=0 distance=560.846802 equipped=1 base=None owner=None x=-667.488525 y=-829.302673 z=-229.011627
+RUNE_WEAPON_STATE frame=3180 state=Sleeping carried=0 attached=0 physics=0 distance=560.846802 equipped=1 base=None owner=None x=-667.488525 y=-829.302673 z=-229.011627
+RUNE_WEAPON_STATE frame=3240 state=Sleeping carried=0 attached=0 physics=0 distance=560.846802 equipped=1 base=None owner=None x=-667.488525 y=-829.302673 z=-229.011627
+RUNE_WEAPON_STATE frame=3300 state=Sleeping carried=0 attached=0 physics=0 distance=560.846802 equipped=1 base=None owner=None x=-667.488525 y=-829.302673 z=-229.011627
+RUNE_WEAPON_STATE frame=3360 state=Sleeping carried=0 attached=0 physics=0 distance=560.846802 equipped=1 base=None owner=None x=-667.488525 y=-829.302673 z=-229.011627
+RUNE_FOOD_TOUCH_OK health_before=50 health_after=65
+RUNE_WEAPON_STATE frame=3420 state=Sleeping carried=0 attached=0 physics=0 distance=560.846802 equipped=1 base=None owner=None x=-667.488525 y=-829.302673 z=-229.011627
+RUNE_WEAPON_STATE frame=3480 state=Sleeping carried=0 attached=0 physics=0 distance=560.846802 equipped=1 base=None owner=None x=-667.488525 y=-829.302673 z=-229.011627
+RUNE_WEAPON_STATE frame=3540 state=Sleeping carried=0 attached=0 physics=0 distance=560.846802 equipped=1 base=None owner=None x=-667.488525 y=-829.302673 z=-229.011627
+RUNE_WEAPON_STATE frame=3600 state=Sleeping carried=0 attached=0 physics=0 distance=560.846802 equipped=1 base=None owner=None x=-667.488525 y=-829.302673 z=-229.011627
+RUNE_WEAPON_STATE frame=3660 state=Sleeping carried=0 attached=0 physics=0 distance=560.846802 equipped=1 base=None owner=None x=-667.488525 y=-829.302673 z=-229.011627
+BOUNDED_RUN_COMPLETE

@@ -1,0 +1,38 @@
+[  1%] Built target SurrealVideo
+[  2%] Built target common
+[  4%] Built target zipdir
+[  4%] Built target Resources
+[ 14%] Built target OpenAL
+[ 21%] Built target surrealwidgets
+[ 21%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/vulkanbuilders.cpp.o
+[ 22%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/vulkanswapchain.cpp.o
+[ 43%] Built target openmpt
+[ 43%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Engine.cpp.o
+[ 43%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/Vulkan/BufferManager.cpp.o
+[ 43%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/Vulkan/CommandBufferManager.cpp.o
+[ 43%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/RenderDevice.cpp.o
+[ 43%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/Vulkan/DescriptorSetManager.cpp.o
+[ 43%] Linking CXX static library libsurrealgpu.a
+[ 43%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/Vulkan/FramebufferManager.cpp.o
+ranlib: warning: 'libsurrealgpu.a(SpvTools.cpp.o)' has no symbols
+[ 43%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/Vulkan/RenderPassManager.cpp.o
+ranlib: warning: 'libsurrealgpu.a(SpvTools.cpp.o)' has no symbols
+[ 43%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/Vulkan/SamplerManager.cpp.o
+[ 50%] Built target surrealgpu
+[ 50%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/Vulkan/SceneTextures.cpp.o
+/Users/rwillmore/Documents/Codex/2026-10-23/rune/work/SurrealEngine/SurrealEngine/Engine.cpp:1926:90: warning: result of comparison of constant 256 with expression of type 'EInputKey' is always true [-Wtautological-constant-out-of-range-compare]
+ 1926 |                 if ((type == EInputType::IST_Press || type == EInputType::IST_Axis) && key >= 0 && key < 256)
+      |                                                                                                    ~~~ ^ ~~~
+[ 50%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/Vulkan/ShaderManager.cpp.o
+[ 50%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/Vulkan/TextureManager.cpp.o
+[ 50%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/Vulkan/UploadManager.cpp.o
+[ 50%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/Vulkan/VulkanRenderDevice.cpp.o
+1 warning generated.
+[ 50%] Linking CXX static library libSurrealCommon.a
+ranlib: warning: 'libSurrealCommon.a(Precomp.cpp.o)' has no symbols
+ranlib: warning: 'libSurrealCommon.a(VisiblePortal.cpp.o)' has no symbols
+ranlib: warning: 'libSurrealCommon.a(Precomp.cpp.o)' has no symbols
+ranlib: warning: 'libSurrealCommon.a(VisiblePortal.cpp.o)' has no symbols
+[100%] Built target SurrealCommon
+[100%] Linking CXX executable SurrealEngine.app/Contents/MacOS/SurrealEngine
+[100%] Built target SurrealEngine

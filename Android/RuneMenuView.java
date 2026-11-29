@@ -87,7 +87,7 @@ final class RuneMenuView extends FrameLayout {
 
     RuneMenuView(Context context,Host host) {
         super(context); this.host=host;settings=host.settings();
-        hostConfig.laws=settings.prefs.getInt("laws.host",RuneBattleLaws.ALL)&RuneBattleLaws.ALL;hostConfig.normalBloodlust=(hostConfig.laws&RuneBattleLaws.NORMAL)!=0;hostConfig.physics=Math.max(0,Math.min(2,settings.prefs.getInt("laws.hostPhysics",RuneSettings.PHYSICS_DEFAULT)));
+        hostConfig.laws=settings.prefs.getInt("laws.host",RuneBattleLaws.HOST_DEFAULT)&RuneBattleLaws.ALL;hostConfig.normalBloodlust=(hostConfig.laws&RuneBattleLaws.NORMAL)!=0;hostConfig.physics=Math.max(0,Math.min(2,settings.prefs.getInt("laws.hostPhysics",RuneSettings.PHYSICS_DEFAULT)));
         Bitmap bitmap=null;
         try(InputStream in=context.getAssets().open("menu-background.png")) { bitmap=BitmapFactory.decodeStream(in); }
         catch(IOException ignored) {}
@@ -585,13 +585,13 @@ final class RuneMenuView extends FrameLayout {
         scroll.addView(list,new ScrollView.LayoutParams(-1,-2));
         for(int row=0;row<RuneBattleLaws.NAMES.length;row++){
             final int index=row,bit=1<<index;
-            boolean locked=readOnly||(!multi&&bit==RuneBattleLaws.LEAP)||(multi&&bit==1024)||(bit==RuneBattleLaws.CROSS&&(mask&RuneBattleLaws.DUAL)==0);
+            boolean locked=readOnly||(!multi&&(bit&RuneBattleLaws.CAMPAIGN_LOCKED)!=0)||(multi&&bit==1024)||((bit==RuneBattleLaws.CROSS||bit==RuneBattleLaws.DUAL_SWORDS)&&(mask&RuneBattleLaws.DUAL)==0);
             boolean checked=(RuneBattleLaws.effective(mask)&bit)!=0;
             FrameLayout card=new FrameLayout(getContext());card.setBackground(new Iron(false,false,checked,false));
             LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,166);lp.bottomMargin=12;list.addView(card,lp);
             place(card,new BattleLawIcon(getContext(),index,locked),20,36,78,78);
             label(card,RuneBattleLaws.NAMES[index],116,15,1010,40,28,locked?MUTED:IVORY,false);
-            String constraint=!multi&&bit==RuneBattleLaws.LEAP?"Disabled in campaign":multi&&bit==1024?"Campaign only":bit==RuneBattleLaws.CROSS&&(mask&RuneBattleLaws.DUAL)==0?"Requires dual wield":readOnly?"Host rule":"";
+            String constraint=!multi&&(bit&RuneBattleLaws.CAMPAIGN_LOCKED)!=0?"Disabled in campaign":multi&&bit==1024?"Campaign only":(bit==RuneBattleLaws.CROSS||bit==RuneBattleLaws.DUAL_SWORDS)&&(mask&RuneBattleLaws.DUAL)==0?"Requires dual wield":readOnly?"Host rule":"";
             TextView help=label(card,(constraint.isEmpty()?"":constraint+" · ")+RuneBattleLaws.HELP[index],116,63,1050,90,23,MUTED,false);
             help.setGravity(Gravity.TOP);help.setLineSpacing(2,1);
             ToggleButton switchView=place(card,new ToggleButton(getContext()),1190,53,80,54);
@@ -752,7 +752,7 @@ final class RuneMenuView extends FrameLayout {
         if(section.equals("combat")||section.equals("enemies"))status.setText(host.multiplayer()?"Host-controlled during multiplayer":"Campaign preference · multiplayer uses host rules");
     }
     private boolean hostControlled(String key){return host.multiplayer()&&Arrays.asList("difficulty","tactics","kick","bash","dualWield","bloodlustMoves","normalBloodlust","physics").contains(key);}
-    private String dependency(String key){if(key.equals("soundRemaster")&&!new File(getContext().getFilesDir(),"game/SoundPacks/OpenRune-Layered-v1/runtime.json").isFile())return "Optional sound pack is not installed. Original sounds will be used.";if((key.equals("materialMaps")||key.equals("shadowLights")||key.equals("materialLighting")||key.equals("environmentProbes"))&&settings.get("pixelLighting")!=2)return "Requires Remastered lighting. Your saved choice is kept.";if(key.equals("scalingMethod")&&settings.get("resolution")==0)return "Native resolution bypasses upscaling. Your saved method is kept.";return "";}
+    private String dependency(String key){if(key.equals("soundRemaster")&&!new File(getContext().getFilesDir(),"game/SoundPacks/OpenRune-Layered-v1/runtime.json").isFile())return "Optional sound pack is not installed. Original sounds will be used.";if((key.equals("materialMaps")||key.equals("shadowLights")||key.equals("materialLighting")||key.equals("environmentProbes"))&&settings.get("pixelLighting")!=1)return "Requires Remastered lighting. Your saved choice is kept.";if(key.equals("scalingMethod")&&settings.get("resolution")==0)return "Native resolution bypasses upscaling. Your saved method is kept.";return "";}
     private void updateHelp(String key){if(settingHelp==null)return;RuneSettings.Item i=settings.items.get(key);String note=hostControlled(key)?"Host-controlled in this match.":dependency(key);settingHelp.setText(i.name+"\n\n"+i.hint+(note.isEmpty()?"":"\n\n"+note));}
     private void customRate(String key){
         boolean refreshRate=key.equals("refresh");
@@ -967,6 +967,8 @@ final class RuneMenuView extends FrameLayout {
             case 9:glyph(c,RuneTouchLayout.DIVE,39,39,.88f,0);break;
             case 10:glyph(c,RuneTouchLayout.ATTACK,39,39,.88f,0);break;
             case 13:glyph(c,RuneTouchLayout.ATTACK,39,39,.92f,0);break;
+            case 14:glyph(c,RuneTouchLayout.ATTACK,27,39,.72f,-20);mirrored(c,RuneTouchLayout.ATTACK,51,39,.72f);break;
+            case 15:glyph(c,RuneControlIcons.CORPSE_LIFT,39,39,.85f,0);break;
             case 12:glyph(c,RuneTouchLayout.USE,30,32,.65f,0);glyph(c,RuneTouchLayout.JUMP,57,54,.45f,0);break;
             default:glyph(c,RuneTouchLayout.POWER,39,39,.88f,0);break;
             }
@@ -1011,11 +1013,66 @@ final class RuneMenuView extends FrameLayout {
             boolean home=screen.equals("pause")||screen.equals("title");
             Bitmap background=home||settingsArt==null?art:settingsArt;
             if(background!=null)c.drawBitmap(background,null,new Rect(0,0,1536,1024),p);
+            if(home){
+                double t=android.os.SystemClock.uptimeMillis()*0.001;
+                final float[][] fires={
+                    {1403,582,92,0.0f,5,8},{770,478,66,1.3f,4,5},{1263,562,56,2.7f,4,4},
+                    {1009,549,40,4.1f,3,3},{1148,566,38,5.4f,3,3},{921,495,22,3.2f,2,1},{1106,520,22,6.1f,2,1}
+                };
+                p.setStyle(Paint.Style.FILL);
+                p.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.ADD));
+                for(float[] f:fires){
+                    float fx=f[0],fy=f[1],fr=f[2],ph=f[3];int tongues=(int)f[4],embers=(int)f[5];
+                    float flick=(float)(0.72+0.15*Math.sin(t*3.4+ph)+0.08*Math.sin(t*6.3+ph*2.1)+0.05*Math.sin(t*10.7+ph*3.7));
+                    float sway=(float)(Math.sin(t*2.3+ph*1.7)*fr*0.065);
+                    float hr=fr*(1.6f+0.22f*flick);
+                    int a1=Math.min(255,(int)(72*flick));
+                    p.setShader(new RadialGradient(fx+sway*0.5f,fy-fr*0.55f,Math.max(1f,hr),(a1<<24)|0xff6610,0x00ff6610,Shader.TileMode.CLAMP));
+                    c.drawCircle(fx+sway*0.5f,fy-fr*0.55f,hr,p);
+                    for(int k=0;k<tongues;++k){
+                        double kp=ph+k*1.93;
+                        float kf=(float)(0.66+0.21*Math.sin(t*(3.1+k*0.75)+kp)+0.13*Math.sin(t*(6.8+k*1.3)+kp*1.7));
+                        float spread=tongues>1?(((float)k/(tongues-1))-0.5f)*fr*0.52f:0f;
+                        float lean=sway+(float)(Math.sin(t*(2.7+k*0.6)+kp)*fr*0.09);
+                        float tw=fr*(0.42f+0.13f*kf)*(1f-0.18f*Math.abs(spread/(fr*0.3f+1f)));
+                        float th=fr*(1.15f+0.50f*kf)*(1f-0.25f*Math.abs(spread/(fr*0.3f+1f)));
+                        float tx=fx+spread+lean,ty=fy-th*0.48f;
+                        int ao=Math.min(255,(int)(128*kf)),ai=Math.min(255,(int)(160*kf));
+                        p.setShader(new RadialGradient(tx,ty,Math.max(1f,th*0.6f),(ao<<24)|0xff7a14,0x00ff4808,Shader.TileMode.CLAMP));
+                        c.drawOval(new RectF(tx-tw*0.62f,fy-th*1.08f,tx+tw*0.62f,fy+fr*0.06f),p);
+                        p.setShader(new RadialGradient(tx,ty+th*0.12f,Math.max(1f,th*0.42f),(ai<<24)|0xffe072,0x00ff8c18,Shader.TileMode.CLAMP));
+                        c.drawOval(new RectF(tx-tw*0.36f,fy-th*0.78f,tx+tw*0.36f,fy+fr*0.02f),p);
+                    }
+                    p.setShader(null);
+                    for(int e=0;e<embers;++e){
+                        double period=2.4+0.55*e;
+                        double life=((t*0.45+ph*0.37+e*0.29)%period)/period;
+                        float ex=(float)(fx+Math.sin(t*1.8+e*2.3+ph)*(fr*0.36*(0.25+life))+(e%2==0?1:-1)*life*fr*0.20);
+                        float ey=(float)(fy-fr*0.35-life*fr*2.5);
+                        float fade=(float)Math.sin(life*Math.PI);
+                        float er=(float)Math.max(1.8,fr*0.036*(1.0-0.55*life));
+                        p.setColor((((int)(215*fade))<<24)|0xffc646);
+                        c.drawCircle(ex,ey,er,p);
+                    }
+                }
+                float pf1=(float)(0.38+0.36*(0.5+0.5*Math.sin(t*3.1+0.8))+0.26*(0.5+0.5*Math.sin(t*6.5+2.4)));
+                float pf2=(float)(0.30+0.42*(0.5+0.5*Math.sin(t*3.9+2.1))+0.28*(0.5+0.5*Math.sin(t*7.8+0.5)));
+                float psway=(float)(Math.sin(t*2.4+1.1)*6.0);
+                p.setShader(new RadialGradient(805+psway,896,Math.max(1f,135*(0.82f+0.24f*pf1)),(((int)(172*pf1))<<24)|0xff7514,0x00ff7514,Shader.TileMode.CLAMP));
+                c.drawOval(new RectF(805+psway-135*(0.82f+0.24f*pf1),896-38*(0.82f+0.22f*pf1),805+psway+135*(0.82f+0.24f*pf1),896+38*(0.82f+0.22f*pf1)),p);
+                p.setShader(new RadialGradient(802-psway*0.6f,912,Math.max(1f,82*(0.80f+0.28f*pf2)),(((int)(205*pf2))<<24)|0xffdb60,0x00ff9620,Shader.TileMode.CLAMP));
+                c.drawOval(new RectF(802-psway*0.6f-82*(0.80f+0.28f*pf2),912-20*(0.80f+0.25f*pf2),802-psway*0.6f+82*(0.80f+0.28f*pf2),912+20*(0.80f+0.25f*pf2)),p);
+                p.setShader(new RadialGradient(824+psway*0.8f,948,Math.max(1f,62*(0.82f+0.24f*pf1)),(((int)(138*pf1))<<24)|0xff9424,0x00ff9424,Shader.TileMode.CLAMP));
+                c.drawOval(new RectF(824+psway*0.8f-62*(0.82f+0.24f*pf1),948-16*(0.82f+0.22f*pf1),824+psway*0.8f+62*(0.82f+0.24f*pf1),948+16*(0.82f+0.22f*pf1)),p);
+                p.setShader(null);
+                p.setXfermode(null);
+                postInvalidateOnAnimation();
+            }
             if(!home){p.setColor(0x2505090a);c.drawRect(0,0,1536,1024,p);}
             p.setShader(new LinearGradient(0,0,home?700:1100,0,new int[]{0xe5000405,0x50030708,0x00000000},new float[]{0,.65f,1},Shader.TileMode.CLAMP));c.drawRect(0,0,1536,1024,p);p.setShader(null);
             p.setColor(0xff443a2b);p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(2);
-            c.drawLine(10,0,10,938,p);c.drawLine(39,0,39,938,p);
-            for(int y=-50;y<930;y+=96){
+            c.drawLine(10,0,10,1024,p);c.drawLine(39,0,39,1024,p);
+            for(int y=-50;y<1024;y+=96){
                 Path knot=new Path();knot.moveTo(15,y);knot.lineTo(32,y+18);knot.lineTo(15,y+37);knot.lineTo(32,y+56);knot.lineTo(15,y+75);knot.lineTo(32,y+94);c.drawPath(knot,p);
                 Path over=new Path();over.moveTo(31,y);over.lineTo(16,y+17);over.lineTo(31,y+34);over.lineTo(16,y+51);over.lineTo(31,y+68);over.lineTo(16,y+85);c.drawPath(over,p);
             }

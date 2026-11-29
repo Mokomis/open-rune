@@ -1,0 +1,37 @@
+[
+  {
+    "enemy": "DwarfMech",
+    "seed": 1,
+    "start": "PlayerStart2",
+    "forward_frames": 180,
+    "completed": true,
+    "runtime_errors": [],
+    "states": [
+      "Fighting",
+      "FightingHigh"
+    ],
+    "enemy_initial_health": 150,
+    "enemy_min_health": 150,
+    "player_min_health": 100,
+    "native_4x": true,
+    "coverage": "spawned arena encounter with ordinary attack input; not campaign or every attack",
+    "damage_both_directions": false
+  },
+  {
+    "enemy": "StoneGuard",
+    "seed": 1,
+    "start": "PlayerStart2",
+    "forward_frames": 180,
+    "completed": true,
+    "runtime_errors": [],
+    "states": [
+      "Hunting"
+    ],
+    "enemy_initial_health": 9999,
+    "enemy_min_health": 9999,
+    "player_min_health": 100,
+    "native_4x": true,
+    "coverage": "spawned arena encounter with ordinary attack input; not campaign or every attack",
+    "damage_both_directions": false
+  }
+]

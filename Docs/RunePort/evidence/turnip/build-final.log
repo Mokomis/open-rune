@@ -1,0 +1,27 @@
+[  0%] Built target Resources
+[  0%] Built target everest
+[  6%] Built target sdl_headers_copy
+[  7%] Built target p256m
+[  7%] Built target linkernsbypass
+[  7%] Built target SurrealVideo
+[  8%] Built target hook_impl
+[  9%] Built target adrenotools
+[ 10%] Built target common
+[ 17%] Built target mbedcrypto
+[ 17%] Built target gsl_alloc_hook
+[ 17%] Built target main_hook
+[ 17%] Built target file_redirect_hook
+[ 17%] Built target mbedx509
+[ 34%] Built target SDL2
+[ 34%] Building CXX object CMakeFiles/openrune_vulkan.dir/Android/VulkanDriver.cpp.o
+[ 36%] Built target mbedtls
+[ 37%] Built target openrune_net
+[ 42%] Built target surrealwidgets
+[ 48%] Built target OpenAL
+[ 61%] Built target openmpt
+[ 61%] Linking CXX shared library libopenrune_vulkan.so
+[ 61%] Built target openrune_vulkan
+[ 66%] Built target surrealgpu
+[100%] Built target SurrealCommon
+[100%] Linking CXX shared library libruneclassic.so
+[100%] Built target runeclassic

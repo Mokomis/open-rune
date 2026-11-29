@@ -1,0 +1,16 @@
+{
+  "video_to_enhancements_original": true,
+  "enhancements_to_video_enhanced": true,
+  "changed_preferences": {
+    "menu.fireEffects": {
+      "before": null,
+      "after": 1
+    }
+  },
+  "final_saved_resolution_percent": 50,
+  "final_saved_scaling_method": "hardware",
+  "final_msaa": 4,
+  "oppo_refresh_policy": 4,
+  "menu_selector_text_visually_checked": true,
+  "automated_controls_stopped": true
+}

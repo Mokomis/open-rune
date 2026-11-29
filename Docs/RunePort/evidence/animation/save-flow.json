@@ -1,0 +1,6 @@
+{
+  "case": "save-flow",
+  "passed": true,
+  "frames": 1500,
+  "assertion": "RUNE_SAVE_FLOW_OK"
+}

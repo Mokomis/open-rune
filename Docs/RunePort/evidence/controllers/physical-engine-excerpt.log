@@ -1,0 +1,72 @@
+RUNE_MENU msaa=2
+RUNE_MENU pacing=1 target_fps=120
+RUNE_INPUT key=Space binding=Jump
+RUNE_INPUT key=Enter binding=Fire
+RUNE_INPUT key=Enter binding=Fire
+RUNE_INPUT key=Q binding=Throw
+RUNE_INPUT key=Enter binding=Fire
+RUNE_INPUT key=RControl binding=AltFire
+RUNE_INPUT key=RControl binding=AltFire
+RUNE_INPUT key=RControl binding=AltFire
+RUNE_INPUT key=RControl binding=AltFire
+RUNE_INPUT key=RControl binding=AltFire
+RUNE_INPUT key=RControl binding=AltFire
+RUNE_INPUT key=Space binding=Jump
+RUNE_INPUT key=Space binding=Jump
+RUNE_INPUT key=Enter binding=Fire
+RUNE_INPUT key=Space binding=Jump
+RUNE_INPUT key=RControl binding=AltFire
+RUNE_INPUT key=Q binding=Throw
+RUNE_INPUT key=Enter binding=Fire
+RUNE_INPUT key=RControl binding=AltFire
+RUNE_INPUT key=Enter binding=Fire
+RUNE_INPUT key=Enter binding=Fire
+RUNE_INPUT key=Enter binding=Fire
+RUNE_INPUT key=Enter binding=Fire
+RUNE_INPUT key=Enter binding=Fire
+RUNE_INPUT key=LControl binding=Use
+RUNE_INPUT key=Enter binding=Fire
+RUNE_INPUT key=Enter binding=Fire
+RUNE_INPUT key=Q binding=Throw
+RUNE_INPUT key=LControl binding=Use
+RUNE_KICK_START actor=Ragnar player=1
+RUNE_KICK_MISS actor=Ragnar
+RUNE_INPUT key=RControl binding=AltFire
+RUNE_INPUT key=RControl binding=AltFire
+RUNE_INPUT key=RControl binding=AltFire
+RUNE_INPUT key=Space binding=Jump
+RUNE_INPUT key=Space binding=Jump
+RUNE_KICK_START actor=Ragnar player=1
+RUNE_KICK_MISS actor=Ragnar
+RUNE_INPUT key=LControl binding=Use
+RUNE_INPUT key=LControl binding=Use
+RUNE_INPUT key=LControl binding=Use
+RUNE_INPUT key=LControl binding=Use
+RUNE_INPUT key=LControl binding=Use
+RUNE_INPUT key=LControl binding=Use
+RUNE_INPUT key=LControl binding=Use
+RUNE_INPUT key=LControl binding=Use
+RUNE_INPUT key=LControl binding=Use
+RUNE_INPUT key=Q binding=Throw
+RUNE_INPUT key=Q binding=Throw
+RUNE_INPUT key=Q binding=Throw
+RUNE_INPUT key=LControl binding=Use
+RUNE_INPUT key=Q binding=Throw
+RUNE_INPUT key=LControl binding=Use
+RUNE_INPUT key=RControl binding=AltFire
+RUNE_CAMERA frame=60 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572899 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=43.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1260 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572899 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=43.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=2460 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572899 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=43.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=3660 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572899 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=43.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=4860 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572910 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=43.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=6060 map=DM-Hildir.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=27275 view_yaw=27275 x=-245.315933 y=-351.846954 z=43.000000 health=100 view_pitch=62504 velocity=-0.777262,0.452491,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=7260 map=DM-Hildir.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=87966 view_yaw=87966 x=-305.739044 y=0.317712 z=59.000000 health=100 view_pitch=61135 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=8460 map=DM-Hildir.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=105792 view_yaw=105792 x=-316.964508 y=17.159479 z=59.000000 health=100 view_pitch=61568 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=9660 map=DM-Hildir.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=105792 view_yaw=105792 x=-307.601807 y=33.727123 z=59.000000 health=100 view_pitch=61568 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=10860 map=DM-Hildir.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=105792 view_yaw=105792 x=-695.077820 y=-304.860046 z=43.000000 health=100 view_pitch=61568 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=12060 map=DM-Hildir.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=138509 view_yaw=138509 x=-353.475586 y=-43.045006 z=59.000000 health=100 view_pitch=63289 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=13260 map=DM-Hildir.run state=PlayerWalking physics=2 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=96405 view_yaw=96405 x=-449.005585 y=-707.470215 z=-13.056388 health=100 view_pitch=64606 velocity=-306.630768,-85.022926,-354.308105 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=14460 map=DM-Hildir.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=131911 view_yaw=131911 x=-490.857605 y=385.002686 z=-277.000000 health=100 view_pitch=63447 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=15660 map=DM-Hildir.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=130770 view_yaw=130770 x=-490.095337 y=393.021942 z=-277.000000 health=100 view_pitch=62465 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=16860 map=DM-Hildir.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=118483 view_yaw=118483 x=-639.808899 y=283.881012 z=-277.000000 health=100 view_pitch=61981 velocity=-0.014784,-0.011088,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=18060 map=DM-Hildir.run state=PlayerWalking physics=1 distance=157.461624 alpha=1.000000 fading=0 actor_yaw=129855 view_yaw=129855 x=-540.762329 y=231.307129 z=-277.000000 health=100 view_pitch=64462 velocity=48.037407,194.315918,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0

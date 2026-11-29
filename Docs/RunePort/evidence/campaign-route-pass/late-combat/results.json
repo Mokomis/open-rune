@@ -1,0 +1,45 @@
+[
+  {
+    "enemy": "DwarfBlack",
+    "seed": 1,
+    "start": "PlayerStart2",
+    "forward_frames": 180,
+    "completed": true,
+    "runtime_errors": [],
+    "states": [
+      "Fighting",
+      "Startup"
+    ],
+    "enemy_initial_health": 1000,
+    "enemy_min_health": 1000,
+    "player_min_health": 30,
+    "presented_fps": 119.58970588815261,
+    "native_4x": true,
+    "clarity_settings": 0,
+    "coverage": "spawned arena encounter with ordinary attack input; not campaign or every attack",
+    "damage_both_directions": false
+  },
+  {
+    "enemy": "StoneGuard",
+    "seed": 1,
+    "start": "PlayerStart2",
+    "forward_frames": 180,
+    "completed": true,
+    "runtime_errors": [],
+    "states": [
+      "Acquisition",
+      "Charging",
+      "GoingHome",
+      "Hunting",
+      "Waiting"
+    ],
+    "enemy_initial_health": 9999,
+    "enemy_min_health": 9999,
+    "player_min_health": 100,
+    "presented_fps": 119.94046427650584,
+    "native_4x": true,
+    "clarity_settings": 0,
+    "coverage": "spawned arena encounter with ordinary attack input; not campaign or every attack",
+    "damage_both_directions": false
+  }
+]

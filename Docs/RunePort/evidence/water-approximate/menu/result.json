@@ -1,0 +1,7 @@
+{
+  "video_enhancements_shared": true,
+  "water_roundtrip": true,
+  "comparison_restores": true,
+  "restart_persists": true,
+  "unrelated_preferences_preserved": true
+}

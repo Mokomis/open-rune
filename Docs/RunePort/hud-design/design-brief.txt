@@ -1,0 +1,23 @@
+Rune gameplay HUD mockups — design proposal, October 25, 2026
+
+Match the approved menu family: charcoal iron/slate, thin aged gold borders, restrained Norse detailing, ivory text.
+Three views: vertical bars, horizontal bars, and Edit HUD mode.
+The gameplay reference is an existing capture. These are generated concepts, not implementation or measured performance.
+Movement/combat controls are omitted, with their lower-corner zones reserved. Controls are outside this redesign.
+
+Existing indicators verified against RuneHUD.uc: Health, Rune power, Shield, Bloodlust and Air.
+Air appears underwater; layout editing can preview it while it is otherwise hidden.
+All informational HUD modules should be independently movable AND resizable, including optional engine FPS and the transient message anchor.
+User approved the theme and requested smaller horizontal widgets. Revised horizontal defaults use roughly 60% of the first concept's footprint, retaining readable labels/numbers.
+Every widget has its own saved size, not just a global HUD scale. This includes vertical and horizontal meters, icons/status panels, messages and the optional FPS display.
+Pause simulation in Edit HUD mode to avoid accidental gameplay input.
+Touch: hold a HUD module and drag; release to place.
+Controller: use a HUD cursor, hold L3 and move the stick to drag; release to place. Grab a corner handle to resize instead of moving.
+Selected widgets expose corner resize handles and an explicit Size slider with minus/plus controls; all input methods can adjust the same size value.
+Keep the editing controls comfortably touch-sized even when the selected gameplay widget is small.
+Vertical/horizontal orientation applies to the selected meter; labels and numbers stay upright.
+Save layout commits positions, orientations and individual sizes; Cancel restores the prior arrangement. Reset element restores just the selected widget; the overall layout can also return to defaults.
+No new gameplay statistics, combat actions, radar or inventory system proposed.
+Implementation awaits approval of the look.
+
+Generated with the built-in image generation tool. Exact prompts are in prompts.txt.

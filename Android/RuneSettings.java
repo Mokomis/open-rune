@@ -32,20 +32,20 @@ final class RuneSettings {
         add("pacing","Frame pacing","Synchronizes presentation with the display.",SWITCH,1);
         add("fov","Field of view","Base horizontal view at 4:3. Wider screens expand the sides automatically.",null,90);
         add("wideView","Widescreen framing","Automatic preserves vertical visibility as the screen gets wider.",new String[]{"Original","Automatic"},1);
-        add("bloom","Bloom & color","Subtle highlight glow and warmer color tuning.",new String[]{"Original","Enhanced"},0);
+        add("bloom","Bloom & color","Subtle highlight glow and warmer color tuning.",new String[]{"Original","Enhanced"},1);
         add("fireEffects","Fire & combat effects","Fuller flames, rising embers and motion-aligned sparks, debris and blood droplets. Includes outdoor breath for living characters. Cosmetic only, with a shared particle budget.",new String[]{"Original","Enhanced"},1);
         add("gore","Gore presentation","Enhanced adds cosmetic tumbling fragments, wound shading, impact blood and corpse settling. Pickupable limbs and match rules stay unchanged.",new String[]{"Original","Enhanced"},1);
         add("snow","Snowfall override","Automatic follows changing outdoor weather; multiplayer follows the host. Always Off disables snowfall. Other choices force a local snow level without changing anyone else. Roofs provide shelter.",new String[]{"Automatic","Always Off","Always Light","Always Heavy"},0);
         add("sharp","Adaptive sharpening","Restores fine contrast while limiting bright edge halos.",LEVELS,1);
         add("filter","Texture filtering","Keeps angled textures clear; limited by GPU support.",new String[]{"8×","16×"},1);
         add("shadow","Shadow / midtone lift","Reveals dark detail while preserving deep blacks.",LEVELS,1);
-        add("pixelLighting","Lighting mode","Remastered adds nearby moving shadows, stronger light and material highlights.",new String[]{"Original","Per-pixel","Remastered"},0);
-        add("materialLighting","Material lighting","Physical adds roughness-aware GGX highlights and metal response. Requires Remastered lighting.",new String[]{"Classic","Physical"},0);
-        add("environmentProbes","Local environment lighting","Baked room color and broad reflections. Static scenery only; prepared when first enabled. Requires Remastered lighting.",SWITCH,0);
+        add("pixelLighting","Lighting mode","Remastered adds nearby moving shadows, stronger light and material highlights.",new String[]{"Original","Remastered"},1);
+        add("materialLighting","Material lighting","Physical adds roughness-aware GGX highlights and metal response. Requires Remastered lighting.",new String[]{"Classic","Physical"},1);
+        add("environmentProbes","Local environment lighting","Baked room color and broad reflections. Static scenery only; prepared when first enabled. Requires Remastered lighting.",SWITCH,1);
         add("materialMaps","Material maps","Generated normal and roughness detail for Remastered lighting.",new String[]{"Original","Enhanced"},0);
         add("texturePack","Texture artwork","Work-in-progress remastered artwork. Unfinished or unavailable textures keep their original artwork.",new String[]{"Original","WIP 2×","WIP 4×"},0);
-        add("water","Water rendering","Enhanced adds animated water and underwater distortion. Full scene uses the older scene reflection. Crest adds simulated waves, foam and refraction (experimental). Restart Open Rune after switching to or from Crest.",new String[]{"Original","Enhanced","Full scene (legacy)","Crest (experimental)"},0);
-        add("shadowLights","Shadow-casting lights","Maximum nearby shadow-casting lights. Higher counts cost more rendering time. Requires Remastered lighting.",new String[]{"One nearby","Three nearby","Four nearby","Six nearby","Eight nearby"},0);
+        add("water","Water rendering","Enhanced adds animated water and underwater distortion. Full scene uses the older scene reflection. Crest adds simulated waves, foam and refraction (experimental). Restart Open Rune after switching to or from Crest.",new String[]{"Original","Enhanced","Full scene (legacy)","Crest (experimental)"},3);
+        add("shadowLights","Shadow-casting lights","Maximum nearby shadow-casting lights. Higher counts cost more rendering time. Requires Remastered lighting.",new String[]{"One nearby","Three nearby","Four nearby","Six nearby","Eight nearby"},1);
         add("ambientOcclusion","Ambient occlusion","Experimental contact shading around corners and objects. Off is recommended at native resolution until this effect is faster.",LEVELS,0);
         add("detail","Surface detail","Generated relief on stone and wood. High strengthens shading.",LEVELS,0);
         add("depth","Surface depth","Parallax on stone and wood. High uses 16 steps and costs more GPU time.",LEVELS,0);
@@ -89,11 +89,11 @@ final class RuneSettings {
         items.get("sharp").value=clarity&3;
         items.get("filter").value=(clarity&4)!=0?1:0;
         items.get("shadow").value=(clarity>>3)&3;
-        items.get("pixelLighting").value=(world&512)!=0?2:(world>>8)&1;
+        items.get("pixelLighting").value=(world&768)!=0?1:0;
         items.get("materialMaps").value=(world>>10)&1;
         items.get("materialLighting").value=(world>>16)&1;
         items.get("environmentProbes").value=(world>>17)&1;
-        items.get("water").value=(world&2048)==0?0:(world&8192)!=0?2:prefs.getInt("menu.water",1)==3?3:1;
+        items.get("water").value=(world&2048)==0?0:(world&8192)!=0?2:prefs.getInt("menu.water",3)==3?3:1;
         Item shadowLights=items.get("shadowLights");
         shadowLights.value=bounded(shadowLights,prefs.getInt("menu.shadowLights",(world>>12)&1));
         items.get("ambientOcclusion").value=(world>>14)&3;
@@ -182,7 +182,7 @@ final class RuneSettings {
         if(listener!=null) listener.changed(key);
     }
     int clarity() { return get("sharp")|(get("filter")<<2)|(get("shadow")<<3); }
-    int lightingBits() { return get("pixelLighting")==2?768:get("pixelLighting")<<8; }
+    int lightingBits() { return get("pixelLighting")!=0?768:0; }
     int waterBits() { return get("water")==0?0:2048|(get("water")==2?8192:0); }
     int shadowBudget() { return new int[]{1,3,4,6,8}[get("shadowLights")]; }
     int world() { return get("environment")|(get("hrtf")<<3)|(get("detail")>0?2:0)|(get("depth")>0?4:0)|(get("detail")<<4)|(get("depth")<<6)|lightingBits()|(get("materialMaps")<<10)|waterBits()|(get("shadowLights")>0?4096:0)|(get("ambientOcclusion")<<14)|(get("materialLighting")<<16)|(get("environmentProbes")<<17); }

@@ -1,0 +1,12 @@
+{
+  "leap": {
+    "passed": true,
+    "input": "real visible Android touch view dispatch",
+    "full_meter_once": true
+  },
+  "charge": {
+    "passed": true,
+    "input": "real visible Android touch view dispatch",
+    "full_meter_once": true
+  }
+}

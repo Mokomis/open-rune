@@ -207,6 +207,9 @@ void UActor::PhysLanded(UActor* hitActor, const vec3& hitNormal)
     // BaseChange/JumpOffPawn scripts can bounce the attacker away.
     if(auto* pawn=UObject::TryCast<UPawn>(this))RuneSlam::Landed(pawn,hitActor);
 
+	// Set the new base before calling the Landed event so actors still have a base if Landed changes physics mode
+	SetBase(hitActor, true);
+
 	// landed on the floor
 	if (engine->LaunchInfo.IsRune())
 		CallEvent(this, EventName::Landed, { ExpressionValue::VectorValue(hitNormal), ExpressionValue::ObjectValue(hitActor) });
@@ -217,12 +220,10 @@ void UActor::PhysLanded(UActor* hitActor, const vec3& hitNormal)
 		if (UObject::TryCast<UPawn>(this))
 		{
 			SetPhysics(PHYS_Walking);
-			SetBase(hitActor, true);
 		}
 		else
 		{
 			SetPhysics(PHYS_None);
-			SetBase(hitActor, true);
 			Velocity() = vec3(0.0f);
 		}
 	}

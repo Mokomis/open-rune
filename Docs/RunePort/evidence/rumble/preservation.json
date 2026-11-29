@@ -1,0 +1,10 @@
+{
+  "protected_files": 10,
+  "unchanged_since_initial_snapshot": 8,
+  "checkpoint_updated_before_first_rumble_install": "2026-10-25 15:56:52 -0500",
+  "previous_checkpoint_retained_as_old": true,
+  "latest_checkpoint_preserved": true,
+  "unrelated_preferences_unchanged": true,
+  "rumble_intensity": 100,
+  "refresh_rule": "3"
+}

@@ -1,0 +1,5 @@
+{
+  "passed": true,
+  "edit_pause_cycles": 3,
+  "comparison": "world time and position identical; load itself excluded"
+}

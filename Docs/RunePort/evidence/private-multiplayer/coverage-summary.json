@@ -1,0 +1,8 @@
+{
+  "unique_maps": 44,
+  "map_variant_combinations": 157,
+  "rulesets": 14,
+  "passed": true,
+  "coverage": "Automated original-script objective fixtures and authenticated headless clients; not human playthroughs.",
+  "build_policy": "Matrix accumulated across milestone builds. Each row records the exact executable hash. Final network/lifecycle regression runs are separate."
+}

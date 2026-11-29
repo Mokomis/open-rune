@@ -1,0 +1,8 @@
+{"level":30,"time":1792813051890,"application":"rea","mode":"mcp","layer":"server","tool":"open_binary","durationMs":224.66,"status":"ok","msg":"MCP tool execution completed"}
+{"level":30,"time":1792813146987,"application":"rea","mode":"mcp","layer":"server","tool":"analyze_function","durationMs":95094.12,"status":"ok","msg":"MCP tool execution completed"}
+{"level":30,"time":1792813147162,"application":"rea","mode":"mcp","layer":"server","tool":"analyze_function","durationMs":88.61,"status":"ok","msg":"MCP tool execution completed"}
+{"level":30,"time":1792813147317,"application":"rea","mode":"mcp","layer":"server","tool":"analyze_function","durationMs":113.64,"status":"ok","msg":"MCP tool execution completed"}
+{"level":30,"time":1792813147414,"application":"rea","mode":"mcp","layer":"server","tool":"analyze_function","durationMs":53.94,"status":"ok","msg":"MCP tool execution completed"}
+{"level":30,"time":1792813147600,"application":"rea","mode":"mcp","layer":"server","tool":"analyze_function","durationMs":141.1,"status":"ok","msg":"MCP tool execution completed"}
+{"level":40,"time":1792813148592,"application":"rea","mode":"mcp","layer":"ghidra-bridge","reason":"process ownership token could not be read for 1 live process(es): sysctl_errno_22=1; live candidates 90437=sysctl_errno_22","msg":"Ghidra process cleanup failed closed"}
+{"level":40,"time":1792813148594,"application":"rea","mode":"mcp","layer":"server","tool":"close_binary","durationMs":975.09,"status":"error","msg":"MCP tool execution completed"}

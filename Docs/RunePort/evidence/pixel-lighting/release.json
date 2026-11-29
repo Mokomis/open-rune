@@ -1,0 +1,10 @@
+{
+  "protected_saves_identical": true,
+  "protected_file_count": 10,
+  "unrelated_preferences_identical": true,
+  "pixel_lighting_enabled": true,
+  "legacy_world_before": 7,
+  "world_after": 263,
+  "apk_sha256": "7cc393130ec0234825f9868547e7d2b15623ef7bbe0d39d3ef7b994f9664438f",
+  "validation_layer_packaged": false
+}

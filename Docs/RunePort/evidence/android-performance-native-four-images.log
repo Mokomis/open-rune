@@ -1,0 +1,37 @@
+Game: Rune Classic (Version: 1.11)
+Loaded Engine settings
+Loaded key bindings
+SHA1Sums of some system files:
+Core.u: 855ddda943e614473ad4d07707745eededf61e16
+Engine.u: 068b818ffbbfa7d698715c1fb727ea521285b3f5
+Vulkan device: Adreno (TM) 829
+Vulkan device type: integrated gpu
+Vulkan version: 1.4.295 (api) 512.842.44 (driver)
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+Audio device initialized
+Loaded level Entry.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Entry.Mutator0
+Loaded level DM-Hildir.run with game class RuneMultiPlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is DM-Hildir.Mutator1
+Login: Ragnar
+Logged in pawn Ragnar
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000
+Unknown command: LANGUAGE
+Unknown command: LANGUAGE
+Unknown command: ISADDON
+ANDROID_SWAPCHAIN requested=2520x1680 current=2520x1680 buffer=1680x2520 transform=2
+ANDROID_PRESENT images=4 mode=2
+RUNE_INPUT_BEGIN binding=MoveForward state=PlayerWalking activeAxes=1
+RUNE_VULKAN_PROFILE uploads_ms=0.000531 acquire_ms=0.054560 encode_ms=0.028356 submit_ms=0.176718 present_ms=0.516287 fence_ms=9.165320 gpu_interval_ms=9.050614 gpu_samples=480
+RUNE_RENDER_PROFILE scene_ms=5.744439 unlock_ms=10.051143
+RUNE_PROFILE frames=480 fps=55.170221 mean_ms=18.125720 p50_ms=18.536615 p95_ms=21.684219 tick_ms=2.328108 render_ms=15.797612
+RUNE_INPUT_END state=PlayerWalking paused=0
+RUNE_INPUT_MOVEMENT start=-178.519501,-790.986389,82.099182 end=-421.868896,-657.906799,14.563603 distance=285.464813
+BOUNDED_RUN_COMPLETE
+Shutting down...
+Saving configurations...
+Closing window...
+Audio device has been shut down

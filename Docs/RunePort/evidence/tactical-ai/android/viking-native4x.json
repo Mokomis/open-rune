@@ -1,0 +1,46 @@
+{
+  "layer": "cb2915a SurfaceView[org.runeclassic.port/org.runeclassic.port.MainActivity](BLAST)#219",
+  "frames": 9286,
+  "seconds": 99.840379494,
+  "presented_fps": 92.99844458782322,
+  "median_ms": 13.883959,
+  "p95_ms": 13.885886,
+  "p99_ms": 13.886302,
+  "max_ms": 27.767708,
+  "intervals_over_50ms": 0,
+  "surface_refresh_period_ns": "6944444",
+  "clock_samples": [],
+  "hwc_fps_lines": [
+    "FPS min:144 max:144 cur:144 TransferTime: 5963us Min TransferTime: 5963us Max TransferTime: 0us AllowedModeSwitch: 15 PanelModeCaps: 0x2 MaxBrightness:4094"
+  ],
+  "windows_30s": [
+    {
+      "start_seconds": 0,
+      "seconds": 29.996967854,
+      "presented_fps": 91.37590216920862,
+      "p95_ms": 13.884948,
+      "max_ms": 27.767708
+    },
+    {
+      "start_seconds": 30,
+      "seconds": 29.991737802,
+      "presented_fps": 94.09258038431554,
+      "p95_ms": 13.885626,
+      "max_ms": 20.828698
+    },
+    {
+      "start_seconds": 60,
+      "seconds": 29.992776395,
+      "presented_fps": 93.48917762969906,
+      "p95_ms": 13.88599,
+      "max_ms": 20.829166
+    },
+    {
+      "start_seconds": 90,
+      "seconds": 9.838069319,
+      "presented_fps": 93.0060533557011,
+      "p95_ms": 13.88625,
+      "max_ms": 20.829584
+    }
+  ]
+}

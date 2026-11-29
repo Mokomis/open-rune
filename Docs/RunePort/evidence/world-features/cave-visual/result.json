@@ -1,0 +1,16 @@
+[
+  {
+    "map": "DeepUnder3",
+    "mode": 0,
+    "passed": true,
+    "bounded": true,
+    "generated_materials": 0
+  },
+  {
+    "map": "DeepUnder3",
+    "mode": 7,
+    "passed": true,
+    "bounded": true,
+    "generated_materials": 6
+  }
+]

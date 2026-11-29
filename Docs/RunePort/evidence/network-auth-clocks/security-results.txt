@@ -1,0 +1,2 @@
+secure impaired session: 100 records, offset=-400020ms uncertainty=29ms
+PASS authentication/clocks checks=16238

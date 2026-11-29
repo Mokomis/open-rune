@@ -1,0 +1,6 @@
+{
+  "case": "endurance",
+  "passed": true,
+  "frames": 2400,
+  "assertion": "RUNE_ENDURANCE_ACTIVE"
+}

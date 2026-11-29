@@ -1,0 +1,26 @@
+{
+  "recorded_utc": "2026-10-27T14:07:07.683480+00:00",
+  "sha256": {
+    "build/SurrealEngine.app/Contents/MacOS/SurrealEngine": "7d85ebeec9edcc2e1d06206a9ad78b8287d8de48bea6565a9f1522d6f1cd45dc",
+    "build-android/libruneclassic.so": "f7f43e6b86ddc0668ef79d738c08d2483ab3a47f163356e9aafca23d951c564a",
+    "build-android/SurrealEngine": "0e5d85f54e8f7f535170e3acae8447785fc5bf4af7f1c29653d8494093d5dafe",
+    "build-android/apk/open-rune.apk": "ccbd63125e5e35ee1a8504ee7a22f8143a4379c0b0c3fa387e5ae5d046d96a1e"
+  },
+  "runtime_cases_passed": 6,
+  "runtime_cases_total": 6,
+  "policy_sanitizers": "passed",
+  "menu_settings": "passed",
+  "network_disabled_syntax": "passed",
+  "apk_signature_v3_verified": true,
+  "rendered_laptop_check": {
+    "width": 2048,
+    "height": 1492,
+    "native_scale": 1.0,
+    "msaa_samples": 4,
+    "simulation_hz": 120,
+    "display_fps_measured": false,
+    "visual_review": "Actors and environment render; enemy weapon swing visible."
+  },
+  "installed_on_tablet": false,
+  "android_fps_measured": false
+}

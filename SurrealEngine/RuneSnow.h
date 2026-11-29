@@ -18,9 +18,9 @@ inline float Height(float time,uint32_t seed,float cameraZ) {
     return z+std::floor((cameraZ-z+384.f)/768.f)*768.f;
 }
 
-inline int FlakesPerCell(int mode){return mode<=0?0:mode==1?4:10;}
-inline int MaxFlakes(int mode){return mode<=0?0:mode==1?700:1800;}
-inline float CoverageLimit(int mode){return mode<=0?0.f:mode==1?.025f:.06f;}
+inline int FlakesPerCell(int mode){return mode<=0?0:mode==1?5:18;}
+inline int MaxFlakes(int mode){return mode<=0?0:mode==1?850:2800;}
+inline float CoverageLimit(int mode){return mode<=0?0.f:mode==1?.032f:.10f;}
 
 // Stateless schedule: a map has a seeded 3–7 minute interval, clear/light/heavy
 // weights of40/35/25, and20-second fades. Random access is O(1), so

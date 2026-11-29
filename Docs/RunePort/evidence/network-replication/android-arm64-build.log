@@ -1,0 +1,8 @@
+[1/8] Building CXX object CMakeFiles/openrune_net.dir/src/Transport.cpp.o
+[2/8] Building CXX object CMakeFiles/net_replication_tests.dir/tests/ReplicationTests.cpp.o
+[3/8] Building CXX object CMakeFiles/openrune_net.dir/src/Replication.cpp.o
+[4/8] Linking CXX static library libopenrune_net.a
+[5/8] Linking CXX executable net_tests
+[6/8] Linking CXX executable net_security_tests
+[7/8] Linking CXX executable net_replication_tests
+[8/8] Linking CXX executable net_udp_peer

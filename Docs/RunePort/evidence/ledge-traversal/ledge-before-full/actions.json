@@ -1,0 +1,32 @@
+[
+  {
+    "button": "\u2192",
+    "hold_ms": 1400,
+    "last_state": "RUNE_CAMERA frame=540 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=23.251694 alpha=0.202189 fading=1 actor_yaw=16304 view_yaw=16304 x=-309.738739 y=-1757.125366 z=-277.165680 health=50 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0"
+  },
+  {
+    "button": "\u2191",
+    "hold_ms": 6000,
+    "last_state": "RUNE_CAMERA frame=1200 map=RagnarVillage2.run state=PlayerWalking physics=2 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-300.168091 y=-1223.745239 z=-274.607544 health=50 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0"
+  },
+  {
+    "button": "\u2192",
+    "hold_ms": 600,
+    "last_state": "RUNE_CAMERA frame=1260 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-340.955811 y=-1223.956787 z=-277.004089 health=50 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0"
+  },
+  {
+    "button": "\u2191",
+    "hold_ms": 5000,
+    "last_state": "RUNE_CAMERA frame=1680 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-926.484924 y=-501.796539 z=-277.000000 health=50 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0"
+  },
+  {
+    "button": "\u2192",
+    "hold_ms": 600,
+    "last_state": "RUNE_CAMERA frame=1740 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-926.484924 y=-501.796539 z=-277.000000 health=50 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0"
+  },
+  {
+    "button": "\u2191",
+    "hold_ms": 5000,
+    "last_state": "RUNE_CAMERA frame=2220 map=RagnarVillage2.run state=PlayerWalking physics=2 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-1085.065430 y=-306.303497 z=-337.660126 health=50 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0"
+  }
+]

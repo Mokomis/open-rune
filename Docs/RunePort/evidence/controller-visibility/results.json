@@ -1,0 +1,34 @@
+{
+  "connected_gamepad_hides_touch_buttons": true,
+  "themed_menu_touch_opens_pause": true,
+  "injected_start_resumes": true,
+  "hud_visible": true,
+  "native_resolution": true,
+  "msaa": "4x",
+  "controller_math_test": "passed",
+  "menu_settings_test": "passed",
+  "menu_routing": {
+    "passes": [
+      "Cold title launch: D-pad focus and A selection",
+      "Touch-to-controller choice dialog, focus containment and B return",
+      "Menu focus recovers after background/foreground",
+      "Gameplay Start opens pause menu; A resumes"
+    ],
+    "preferences_identical": true
+  },
+  "preferences_preserved": true,
+  "protected_save_hashes_preserved": true,
+  "physical_disconnect_restores_touch": true,
+  "physical_reconnect": "passed",
+  "real_touch_pickup": {
+    "passed": true,
+    "android_throw_taps": 1,
+    "android_use_taps": 2,
+    "android_l3_injections": 0,
+    "weapon_recovered": true,
+    "food_consumed": true,
+    "native_resolution": true,
+    "positioning": "fixture positions player beside landed weapon; no engine Use injection"
+  },
+  "menu_touch_after_reconnect": "passed"
+}

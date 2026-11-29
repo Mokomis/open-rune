@@ -171,4 +171,38 @@ inline void draw(RenderSubsystem& render,int width,int height,const std::array<f
                         Width[i]*rasterScale,tile.paintedHeight*rasterScale,1,vec4(1),vec4(0),PF_Highlighted);
     }
 }
+inline void drawDeathOverlay(RenderSubsystem& render,int width,int height,bool multiplayer,bool hovered) {
+    static Runtime gdiplus;
+    static Tile tile;
+    if(!gdiplus.token || width<=0 || height<=0)return;
+    // Matches Android's centered Respawn button (MainActivity.java: 240x64, 0xdd101314 fill, 2dp gold stroke, 6dp radius, 22sp gold text).
+    const int w=240,h=64;
+    float scale=std::min(width/1536.f,height/1024.f);
+    float rasterScale=std::min(scale,2.f);
+    std::string key=std::string(multiplayer?"mp:":"sp:")+(hovered?"1":"0");
+    bool changed=tile.caption!=key || tile.rasterScale!=rasterScale;
+    if(changed) {
+        tile.mip.Width=w*2;tile.mip.Height=h*2;
+        tile.mip.Data.assign(size_t(tile.mip.Width)*tile.mip.Height*4,0);
+        gd::Bitmap image(tile.mip.Width,tile.mip.Height,tile.mip.Width*4,PixelFormat32bppPARGB,tile.mip.Data.data());
+        gd::Graphics g(&image);
+        g.Clear(gd::Color(0,0,0,0));g.ScaleTransform(rasterScale,rasterScale);
+        g.SetSmoothingMode(gd::SmoothingModeAntiAlias);g.SetTextRenderingHint(gd::TextRenderingHintAntiAliasGridFit);
+        gd::GraphicsPath box;rounded(box,2,2,w-4,h-4,12);
+        gd::SolidBrush btnBg{gd::Color(hovered?0xee1c2224:0xdd101314)};
+        g.FillPath(&btnBg,&box);
+        gd::Pen btnBorder{gd::Color(hovered?0xffe8c27a:Gold),2.f};
+        g.DrawPath(&btnBorder,&box);
+        gd::SolidBrush goldBrush{gd::Color(hovered?0xffe8c27a:Gold)};
+        gd::StringFormat fmt;fmt.SetAlignment(gd::StringAlignmentCenter);fmt.SetLineAlignment(gd::StringAlignmentCenter);
+        gd::Font btnFont(L"Segoe UI",22.f,gd::FontStyleRegular,gd::UnitPixel);
+        const wchar_t* btnText=multiplayer?L"Respawn":L"Retry checkpoint";
+        g.DrawString(btnText,int(wcslen(btnText)),&btnFont,gd::RectF(8,0,float(w-16),float(h)),&fmt,&goldBrush);
+        tile.caption=key;tile.paintedHeight=h;tile.rasterScale=rasterScale;
+    }
+    TextureInfo tex;tex.CacheID=uint64_t(uintptr_t(&tile));tex.Format=TextureFormat::BGRA8;
+    tex.Mips=&tile.mip;tex.NumMips=1;tex.USize=tile.mip.Width;tex.VSize=tile.mip.Height;tex.bRealtimeChanged=changed;
+    float x=(width-w*scale)*.5f,y=(height-h*scale)*.5f;
+    render.DrawTile(tex,std::round(x),std::round(y),w*scale,h*scale,0,0,w*rasterScale,h*rasterScale,1,vec4(1),vec4(0),PF_Highlighted);
+}
 }

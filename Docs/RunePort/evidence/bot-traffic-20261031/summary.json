@@ -1,0 +1,272 @@
+{
+  "date": "2026-10-31",
+  "platform": "Windows x64",
+  "map": "DM-Hildir",
+  "binary_sha256": "fb3c30604e3ba832ab0d09cca89879c0e41f376b8bbfce34d956de687b0ee2f1",
+  "crossing": {
+    "exit": 0,
+    "binary_sha256": "fb3c30604e3ba832ab0d09cca89879c0e41f376b8bbfce34d956de687b0ee2f1",
+    "markers": [
+      "BOT_CROWD_CASE grouped=0 seed=1 swapped=0 completed=1 seconds=7.08333 crossed=111 travel=216.885,557.963,320.233 times=3.1,7.08333,5.03333",
+      "BOT_CROWD_CASE grouped=0 seed=1 swapped=1 completed=1 seconds=7.08333 crossed=111 travel=216.885,557.963,320.233 times=3.1,7.08333,5.03333",
+      "BOT_CROWD_CASE grouped=0 seed=2 swapped=0 completed=1 seconds=7.08333 crossed=111 travel=216.885,557.963,320.233 times=3.1,7.08333,5.03333",
+      "BOT_CROWD_CASE grouped=0 seed=2 swapped=1 completed=1 seconds=7.08333 crossed=111 travel=216.885,557.963,320.233 times=3.1,7.08333,5.03333",
+      "BOT_CROWD_CASE grouped=0 seed=3 swapped=0 completed=1 seconds=7.08333 crossed=111 travel=216.885,557.963,320.233 times=3.1,7.08333,5.03333",
+      "BOT_CROWD_CASE grouped=0 seed=3 swapped=1 completed=1 seconds=7.08333 crossed=111 travel=216.885,557.963,320.233 times=3.1,7.08333,5.03333",
+      "BOT_CROWD_CASE grouped=0 seed=4 swapped=0 completed=1 seconds=7.08333 crossed=111 travel=216.885,557.963,320.233 times=3.1,7.08333,5.03333",
+      "BOT_CROWD_CASE grouped=0 seed=4 swapped=1 completed=1 seconds=7.08333 crossed=111 travel=216.885,557.963,320.233 times=3.1,7.08333,5.03333",
+      "BOT_CROWD_CASE grouped=0 seed=5 swapped=0 completed=1 seconds=7.08333 crossed=111 travel=216.885,557.963,320.233 times=3.1,7.08333,5.03333",
+      "BOT_CROWD_CASE grouped=0 seed=5 swapped=1 completed=1 seconds=7.08333 crossed=111 travel=216.885,557.963,320.233 times=3.1,7.08333,5.03333",
+      "BOT_CROWD_CASE grouped=0 seed=6 swapped=0 completed=1 seconds=7.08333 crossed=111 travel=216.885,557.963,320.233 times=3.1,7.08333,5.03333",
+      "BOT_CROWD_CASE grouped=0 seed=6 swapped=1 completed=1 seconds=7.08333 crossed=111 travel=216.885,557.963,320.233 times=3.1,7.08333,5.03333",
+      "BOT_CROWD_CASE grouped=0 seed=7 swapped=0 completed=1 seconds=7.08333 crossed=111 travel=216.885,557.963,320.233 times=3.1,7.08333,5.03333",
+      "BOT_CROWD_CASE grouped=0 seed=7 swapped=1 completed=1 seconds=7.08333 crossed=111 travel=216.885,557.963,320.233 times=3.1,7.08333,5.03333",
+      "BOT_CROWD_CASE grouped=0 seed=8 swapped=0 completed=1 seconds=7.08333 crossed=111 travel=216.885,557.963,320.233 times=3.1,7.08333,5.03333",
+      "BOT_CROWD_CASE grouped=0 seed=8 swapped=1 completed=1 seconds=7.08333 crossed=111 travel=216.885,557.963,320.233 times=3.1,7.08333,5.03333",
+      "BOT_CROWD_RESULT passed=16 cases=16 worst_seconds=7.08333 max_travel=557.963"
+    ]
+  },
+  "crowded_attack": [
+    {
+      "exit": 0,
+      "binary_sha256": "fb3c30604e3ba832ab0d09cca89879c0e41f376b8bbfce34d956de687b0ee2f1",
+      "markers": [
+        "BOT_CROWD_CASE grouped=1 seed=1 swapped=0 completed=1 seconds=18.8167 crossed=111 travel=940.932,491.631,1025.66 times=11.5167,10.8167,18.8167",
+        "BOT_CROWD_RESULT passed=1 cases=1 worst_seconds=18.8167 max_travel=1025.66"
+      ]
+    },
+    {
+      "exit": 0,
+      "binary_sha256": "fb3c30604e3ba832ab0d09cca89879c0e41f376b8bbfce34d956de687b0ee2f1",
+      "markers": [
+        "BOT_CROWD_CASE grouped=1 seed=1 swapped=1 completed=1 seconds=18.8167 crossed=111 travel=940.932,491.631,1025.66 times=11.5167,10.8167,18.8167",
+        "BOT_CROWD_RESULT passed=1 cases=1 worst_seconds=18.8167 max_travel=1025.66"
+      ]
+    },
+    {
+      "exit": 0,
+      "binary_sha256": "fb3c30604e3ba832ab0d09cca89879c0e41f376b8bbfce34d956de687b0ee2f1",
+      "markers": [
+        "BOT_CROWD_CASE grouped=1 seed=2 swapped=0 completed=1 seconds=16.1167 crossed=111 travel=940.932,491.631,987.965 times=11.5167,10.8167,16.1167",
+        "BOT_CROWD_RESULT passed=1 cases=1 worst_seconds=16.1167 max_travel=987.965"
+      ]
+    },
+    {
+      "exit": 0,
+      "binary_sha256": "fb3c30604e3ba832ab0d09cca89879c0e41f376b8bbfce34d956de687b0ee2f1",
+      "markers": [
+        "BOT_CROWD_CASE grouped=1 seed=2 swapped=1 completed=1 seconds=16.1167 crossed=111 travel=940.932,491.631,987.965 times=11.5167,10.8167,16.1167",
+        "BOT_CROWD_RESULT passed=1 cases=1 worst_seconds=16.1167 max_travel=987.965"
+      ]
+    },
+    {
+      "exit": 0,
+      "binary_sha256": "fb3c30604e3ba832ab0d09cca89879c0e41f376b8bbfce34d956de687b0ee2f1",
+      "markers": [
+        "BOT_CROWD_CASE grouped=1 seed=3 swapped=0 completed=1 seconds=14.4167 crossed=111 travel=940.932,491.631,959.363 times=11.5167,10.8167,14.4167",
+        "BOT_CROWD_RESULT passed=1 cases=1 worst_seconds=14.4167 max_travel=959.363"
+      ]
+    },
+    {
+      "exit": 0,
+      "binary_sha256": "fb3c30604e3ba832ab0d09cca89879c0e41f376b8bbfce34d956de687b0ee2f1",
+      "markers": [
+        "BOT_CROWD_CASE grouped=1 seed=3 swapped=1 completed=1 seconds=14.4167 crossed=111 travel=940.932,491.631,959.363 times=11.5167,10.8167,14.4167",
+        "BOT_CROWD_RESULT passed=1 cases=1 worst_seconds=14.4167 max_travel=959.363"
+      ]
+    },
+    {
+      "exit": 0,
+      "binary_sha256": "fb3c30604e3ba832ab0d09cca89879c0e41f376b8bbfce34d956de687b0ee2f1",
+      "markers": [
+        "BOT_CROWD_CASE grouped=1 seed=4 swapped=0 completed=1 seconds=14.4167 crossed=111 travel=940.932,491.631,959.358 times=11.5167,10.8167,14.4167",
+        "BOT_CROWD_RESULT passed=1 cases=1 worst_seconds=14.4167 max_travel=959.358"
+      ]
+    },
+    {
+      "exit": 0,
+      "binary_sha256": "fb3c30604e3ba832ab0d09cca89879c0e41f376b8bbfce34d956de687b0ee2f1",
+      "markers": [
+        "BOT_CROWD_CASE grouped=1 seed=4 swapped=1 completed=1 seconds=14.4167 crossed=111 travel=940.932,491.631,959.358 times=11.5167,10.8167,14.4167",
+        "BOT_CROWD_RESULT passed=1 cases=1 worst_seconds=14.4167 max_travel=959.358"
+      ]
+    }
+  ],
+  "native": {
+    "exit": 0,
+    "binary_sha256": "fb3c30604e3ba832ab0d09cca89879c0e41f376b8bbfce34d956de687b0ee2f1",
+    "markers": [
+      "RUNE_NETWORK_NATIVE_OK snapshots=430 ticks=4093"
+    ]
+  },
+  "team": {
+    "exit": 0,
+    "binary_sha256": "fb3c30604e3ba832ab0d09cca89879c0e41f376b8bbfce34d956de687b0ee2f1",
+    "markers": [
+      "BOT_TEAM_LANE forward=843 strafe=93 action=0",
+      "BOT_TEAM_RECOVERY forward=844 strafe=93 action=0",
+      "BOT_TEAM_SUPPORT decisions=8",
+      "BOT_TEAM_OK team symmetry and recovery/lane observations"
+    ]
+  },
+  "full_match": {
+    "mode": "tdm",
+    "maps": [
+      "DM-Hildir"
+    ],
+    "players": 8,
+    "audit_only": false,
+    "abrupt": false,
+    "late_join_seconds": 0,
+    "outage_seconds": 0,
+    "passed": true,
+    "binary_sha256": "fb3c30604e3ba832ab0d09cca89879c0e41f376b8bbfce34d956de687b0ee2f1",
+    "server_options": [
+      "--rune-normal-bloodlust-moves"
+    ],
+    "characters": null,
+    "client_seconds": 90,
+    "time_limit_seconds": 200,
+    "stress": false,
+    "tactical_bots": true,
+    "bot_options": [
+      "--probe-seed=73",
+      "--rune-bot-debug"
+    ],
+    "require_markers": [],
+    "impairment": null,
+    "map_checks": [
+      "OPEN_RUNE_MAP_CHECK map=DM-Hildir entities=48 starts=10,0,0,0 rune_pickups=2 arena_capacity=0 queues=0 goals=0 pumps=0 arena_size=0"
+    ],
+    "matches": [],
+    "elapsed_seconds": 101.73,
+    "returncodes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "links": [],
+    "bot_metrics": [
+      {
+        "decisions": 862,
+        "attacks": 7,
+        "defenses": 5,
+        "specials": 10,
+        "objectives": 44,
+        "routes": 11,
+        "bashes": 0,
+        "crossed_blocks": 0,
+        "leaps": 2,
+        "charges": 1,
+        "powers": 1,
+        "max_think_us": 20957
+      },
+      {
+        "decisions": 863,
+        "attacks": 15,
+        "defenses": 12,
+        "specials": 16,
+        "objectives": 8,
+        "routes": 31,
+        "bashes": 0,
+        "crossed_blocks": 0,
+        "leaps": 5,
+        "charges": 1,
+        "powers": 1,
+        "max_think_us": 40037
+      },
+      {
+        "decisions": 863,
+        "attacks": 8,
+        "defenses": 8,
+        "specials": 12,
+        "objectives": 5,
+        "routes": 24,
+        "bashes": 0,
+        "crossed_blocks": 5,
+        "leaps": 3,
+        "charges": 3,
+        "powers": 0,
+        "max_think_us": 43034
+      },
+      {
+        "decisions": 863,
+        "attacks": 3,
+        "defenses": 4,
+        "specials": 8,
+        "objectives": 5,
+        "routes": 27,
+        "bashes": 0,
+        "crossed_blocks": 2,
+        "leaps": 3,
+        "charges": 0,
+        "powers": 0,
+        "max_think_us": 27838
+      },
+      {
+        "decisions": 863,
+        "attacks": 8,
+        "defenses": 16,
+        "specials": 17,
+        "objectives": 4,
+        "routes": 28,
+        "bashes": 0,
+        "crossed_blocks": 0,
+        "leaps": 5,
+        "charges": 3,
+        "powers": 0,
+        "max_think_us": 43286
+      },
+      {
+        "decisions": 862,
+        "attacks": 7,
+        "defenses": 1,
+        "specials": 11,
+        "objectives": 3,
+        "routes": 22,
+        "bashes": 1,
+        "crossed_blocks": 0,
+        "leaps": 2,
+        "charges": 1,
+        "powers": 0,
+        "max_think_us": 44031
+      },
+      {
+        "decisions": 862,
+        "attacks": 4,
+        "defenses": 2,
+        "specials": 9,
+        "objectives": 4,
+        "routes": 29,
+        "bashes": 2,
+        "crossed_blocks": 0,
+        "leaps": 1,
+        "charges": 1,
+        "powers": 1,
+        "max_think_us": 39485
+      },
+      {
+        "decisions": 855,
+        "attacks": 5,
+        "defenses": 5,
+        "specials": 8,
+        "objectives": 44,
+        "routes": 19,
+        "bashes": 0,
+        "crossed_blocks": 2,
+        "leaps": 4,
+        "charges": 0,
+        "powers": 0,
+        "max_think_us": 44782
+      }
+    ],
+    "all_eight_fought": true
+  },
+  "scope": "Controlled moving collision cases and a 90-second eight-bot match; not all-map or endurance proof. Source/runtime physics and protocol unchanged."
+}

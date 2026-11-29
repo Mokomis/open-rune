@@ -1,0 +1,28 @@
+[  8%] Built target sdl_headers_copy
+[  8%] Generating SurrealEngine.pk3
+[  9%] Built target SurrealVideo
+Zipping /Users/rwillmore/Documents/Codex/2026-10-23/rune/work/SurrealEngine/build-android/SurrealEngine.pk3
+[ 10%] Built target common
+[ 10%] Built target Resources
+[ 28%] Built target SDL2
+[ 28%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/vulkanswapchain.cpp.o
+[ 36%] Built target OpenAL
+[ 42%] Built target surrealwidgets
+[ 58%] Built target openmpt
+[ 94%] Built target SurrealCommon
+[ 94%] Linking CXX static library libsurrealgpu.a
+[100%] Built target surrealgpu
+[100%] Linking CXX shared library libruneclassic.so
+[100%] Built target runeclassic
+[  0%] Built target Resources
+[  8%] Built target sdl_headers_copy
+[  9%] Built target SurrealVideo
+[ 10%] Built target common
+[ 28%] Built target SDL2
+[ 36%] Built target OpenAL
+[ 42%] Built target surrealwidgets
+[ 47%] Built target surrealgpu
+[ 62%] Built target openmpt
+[ 98%] Built target SurrealCommon
+[100%] Linking CXX executable SurrealEngine
+[100%] Built target SurrealEngine

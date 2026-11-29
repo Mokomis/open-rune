@@ -97,6 +97,11 @@ public:
     UTexture* WaterSkyTexture=nullptr;
     std::map<std::array<int,3>,float> WaterDepthSamples;
     std::map<std::pair<const void*,bool>,std::vector<float>> WaterFaceDepth;
+    struct WaterRippleState { vec2 Pos = vec2(0); float Time = -10.f; float Strength = 0.f; };
+    WaterRippleState WaterRipples[8];
+    int NextWaterRipple = 0;
+    std::unordered_map<UActor*, vec3> LastWaterPawnPos;
+    std::unordered_map<UActor*, float> LastWaterRippleTime;
 
 private:
 	void DrawScene();

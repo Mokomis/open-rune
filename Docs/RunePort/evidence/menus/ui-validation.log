@@ -1,0 +1,60 @@
+RUNE_VULKAN_VALIDATION active=1 synchronization=1
+RUNE_UPSCALE mode=native scale=1.000000
+RUNE_WORLD_FEATURES code=183
+RUNE_CLARITY code=0 sharp=0 shadows=0 anisotropy=8.000000
+RUNE_VISUAL mode=enhanced
+RUNE_MENU msaa=2
+RUNE_MENU pacing=1 target_fps=120
+RUNE_MENU_AUDIO master=100 music=63 effects=75
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000 samples=4
+RUNE_MENU paused=1 level_time=0.000000 x=-787.524902 y=-4056.164062 z=-782.663696
+RUNE_CLARITY code=3 sharp=3 shadows=0 anisotropy=8.000000
+RUNE_CLARITY code=27 sharp=3 shadows=3 anisotropy=8.000000
+RUNE_WORLD_FEATURES code=247
+RUNE_CLARITY code=31 sharp=3 shadows=3 anisotropy=16.000000
+RUNE_WORLD_FEATURES code=0
+RUNE_CLARITY code=0 sharp=0 shadows=0 anisotropy=8.000000
+RUNE_VISUAL mode=original
+RUNE_WORLD_FEATURES code=247
+RUNE_CLARITY code=31 sharp=3 shadows=3 anisotropy=16.000000
+RUNE_VISUAL mode=enhanced
+RUNE_WORLD_FEATURES code=255
+RUNE_WORLD_FEATURES code=247
+RUNE_MENU_AUDIO master=50 music=63 effects=75
+RUNE_MENU_AUDIO master=47 music=63 effects=75
+RUNE_MENU_AUDIO master=44 music=63 effects=75
+RUNE_MENU_AUDIO master=41 music=63 effects=75
+RUNE_MENU_AUDIO master=39 music=63 effects=75
+RUNE_MENU_AUDIO master=35 music=63 effects=75
+RUNE_MENU_AUDIO master=32 music=63 effects=75
+RUNE_MENU_AUDIO master=30 music=63 effects=75
+RUNE_MENU_AUDIO master=27 music=63 effects=75
+RUNE_MENU_AUDIO master=24 music=63 effects=75
+RUNE_MENU_AUDIO master=21 music=63 effects=75
+RUNE_MENU_AUDIO master=18 music=63 effects=75
+RUNE_MENU_AUDIO master=15 music=63 effects=75
+RUNE_MENU_AUDIO master=12 music=63 effects=75
+RUNE_MENU_AUDIO master=9 music=63 effects=75
+RUNE_MENU_AUDIO master=6 music=63 effects=75
+RUNE_MENU_AUDIO master=3 music=63 effects=75
+RUNE_MENU_AUDIO master=0 music=63 effects=75
+RUNE_MENU pacing=1 target_fps=60
+RUNE_MENU pacing=0 target_fps=60
+RUNE_MENU pacing=1 target_fps=60
+RUNE_MENU pacing=1 target_fps=120
+RUNE_MENU msaa=1
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000 samples=2
+RUNE_MENU msaa=2
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000 samples=4
+RUNE_MENU paused=0 level_time=0.000000 x=-787.524902 y=-4056.164062 z=-782.663696
+RUNE_MENU paused=1 level_time=6.026761 x=-787.524902 y=-4056.164062 z=-809.297546
+RUNE_MENU paused=0 level_time=6.026761 x=-787.524902 y=-4056.164062 z=-809.297546
+RUNE_MENU paused=1 level_time=8.916773 x=-787.524902 y=-4056.164062 z=-823.112000
+RUNE_MENU paused=0 level_time=8.916773 x=-787.524902 y=-4056.164062 z=-823.112000
+RUNE_SESSION_SAVE_OK slot=2 map=SinkingShip2.run
+RUNE_MENU paused=1 level_time=13.899274 x=-787.524902 y=-4056.164062 z=-847.004211
+RUNE_SESSION_ACTION action=7 map=SinkingShip2.run
+RUNE_MENU paused=0 level_time=8.931222 x=-787.524902 y=-4056.164062 z=-823.181213
+RUNE_MENU paused=1 level_time=12.086848 x=-787.524902 y=-4056.164062 z=-838.321167
+RUNE_MENU paused=0 level_time=12.086848 x=-787.524902 y=-4056.164062 z=-838.321167
+RUNE_SESSION_SAVE_OK slot=9 map=SinkingShip2.run

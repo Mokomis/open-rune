@@ -1,0 +1,14 @@
+{
+  "mode": "player-resistant",
+  "hits": "1",
+  "blocks": "0",
+  "health_before": "100",
+  "health_after": "98",
+  "max_distance": "6.00006",
+  "stuns": "0",
+  "stun_seconds": "0",
+  "cooldown": "2.38383",
+  "state": "PlayerWalking",
+  "keyboard": false,
+  "passed": true
+}

@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "validation_messages": [],
+  "discard_hit": 0,
+  "omit_hit": 1,
+  "inpass_resolve": 0,
+  "map": "Hel3a",
+  "native": true,
+  "msaa_samples": 4,
+  "clarity_pixels": true,
+  "camera_coverage_pixels": true
+}

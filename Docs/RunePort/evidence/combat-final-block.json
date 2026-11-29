@@ -1,0 +1,11 @@
+{
+  "case": "block",
+  "seed": 1,
+  "frames": 1800,
+  "samples": 27,
+  "player_min_health": 0,
+  "enemy_min_health": 70,
+  "player_died": true,
+  "enemy_died": false,
+  "passed": true
+}

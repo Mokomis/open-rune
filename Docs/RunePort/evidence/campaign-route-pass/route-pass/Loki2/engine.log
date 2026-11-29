@@ -1,0 +1,437 @@
+Game: Rune Classic (Version: 1.11)
+Loaded Engine settings
+Loaded key bindings
+SHA1Sums of some system files:
+Core.u: 855ddda943e614473ad4d07707745eededf61e16
+Engine.u: 068b818ffbbfa7d698715c1fb727ea521285b3f5
+ANDROID_PACING extension=VK_GOOGLE_display_timing
+RUNE_TEXTURE_FILTER requested=8.000000 applied=8.000000
+RUNE_VULKAN_INPASS_RESOLVE enabled=0
+RUNE_VULKAN_OMIT_HIT enabled=1
+RUNE_VULKAN_DISCARD_HIT enabled=0
+RUNE_VULKAN_OVERLAP enabled=1
+Vulkan device: Adreno (TM) 829
+Vulkan device type: integrated gpu
+Vulkan version: 1.4.295 (api) 512.842.44 (driver)
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+RUNE_AUDIO_EFX available=1
+Audio device initialized
+Loaded level Entry.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Entry.Mutator0
+Skipping unknown property ZombieSarkClass
+Skipping unknown property ZombieSarkClass
+Skipping unknown property ZombieSarkClass
+Loaded level Loki2.run with game class SinglePlayerLeather
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Loki2.Mutator1
+Team 0
+Login: Ragnar
+Logged in pawn Ragnar
+All inventory from Ragnar is accepted
+AutoSave Checkpoint at Level Start
+RUNE_UPSCALE mode=native scale=1.000000
+RUNE_WORLD_FEATURES code=3
+RUNE_CLARITY code=22 sharp=2 shadows=2 anisotropy=16.000000
+RUNE_VISUAL mode=original
+RUNE_AUDIO_HRTF requested=0 active=0 reset=1
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+RUNE_AUDIO_ENV enabled=1 zone=13 wet=0.240000 decay=1.200000
+[ALSOFT] (WW) D-Bus not supported
+RUNE_AUDIO_OCCLUSION channel=14 blocked=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000 samples=4
+Unknown command: LANGUAGE
+RUNE_MATERIAL_GENERATED package=Brckston texture=Brck23_d size=256x256
+RUNE_MATERIAL_GENERATED package=rock texture=Rock14b_d size=256x256
+Unknown command: LANGUAGE
+Unknown command: ISADDON
+ANDROID_SWAPCHAIN requested=2520x1680 current=2520x1680 buffer=1680x2520 transform=2
+ANDROID_PACING active=1 initialized=1 target_fps=120 refresh_ns=8333333 library=androidx-2.1.3
+ANDROID_PRESENT images=5 mode=1
+RUNE_TEXTURE_FILTER requested=16.000000 applied=16.000000
+RUNE_AUDIO_OCCLUSION channel=8 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_MATERIAL_GENERATED package=rock texture=Rock29_d size=256x256
+RUNE_AUDIO_OCCLUSION channel=14 blocked=1
+RUNE_AUDIO_OCCLUSION channel=13 blocked=1
+RUNE_CAMERA frame=60 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint66 path_alpha=0.105166 path_active=1
+RUNE_CAMERA frame=120 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint66 path_alpha=0.332174 path_active=1
+RUNE_CAMERA frame=180 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint66 path_alpha=0.520948 path_active=1
+RUNE_CAMERA frame=240 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint66 path_alpha=0.664120 path_active=1
+RUNE_CAMERA frame=300 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint66 path_alpha=0.780908 path_active=1
+RUNE_CAMERA frame=360 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint66 path_alpha=0.870443 path_active=1
+RUNE_CAMERA frame=420 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint66 path_alpha=0.945904 path_active=1
+RUNE_CAMERA frame=480 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint72 path_alpha=0.005818 path_active=1
+RUNE_CAMERA frame=540 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint72 path_alpha=0.060328 path_active=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_CAMERA frame=600 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint72 path_alpha=0.114770 path_active=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_CAMERA frame=660 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint72 path_alpha=0.168678 path_active=1
+RUNE_CAMERA frame=720 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint72 path_alpha=0.223083 path_active=1
+RUNE_CAMERA frame=780 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint72 path_alpha=0.276583 path_active=1
+RUNE_CAMERA frame=840 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint72 path_alpha=0.329381 path_active=1
+RUNE_CAMERA frame=900 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint72 path_alpha=0.384365 path_active=1
+RUNE_CAMERA frame=960 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint72 path_alpha=0.437386 path_active=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_CAMERA frame=1020 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint72 path_alpha=0.492365 path_active=1
+RUNE_CAMERA frame=1080 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint72 path_alpha=0.545158 path_active=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_CAMERA frame=1140 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint72 path_alpha=0.599318 path_active=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_CAMERA frame=1200 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint72 path_alpha=0.650879 path_active=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_CAMERA frame=1260 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint72 path_alpha=0.702893 path_active=1
+RUNE_CAMERA frame=1320 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint72 path_alpha=0.755972 path_active=1
+RUNE_CAMERA frame=1380 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint72 path_alpha=0.808773 path_active=1
+RUNE_CAMERA frame=1440 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint72 path_alpha=0.861262 path_active=1
+RUNE_CAMERA frame=1500 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint72 path_alpha=0.912486 path_active=1
+RUNE_CAMERA frame=1560 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint72 path_alpha=0.963982 path_active=1
+RUNE_CAMERA frame=1620 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint90 path_alpha=0.016225 path_active=1
+RUNE_CAMERA frame=1680 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint90 path_alpha=0.089584 path_active=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_CAMERA frame=1740 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint90 path_alpha=0.206252 path_active=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=13 blocked=0
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_CAMERA frame=1800 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint90 path_alpha=0.385773 path_active=1
+RUNE_CAMERA frame=1860 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint90 path_alpha=0.664560 path_active=1
+RUNE_AUDIO_OCCLUSION channel=13 blocked=1
+RUNE_CAMERA frame=1920 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint67 path_alpha=0.122481 path_active=1
+RUNE_CAMERA frame=1980 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint67 path_alpha=0.877685 path_active=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=14 blocked=0
+RUNE_CAMERA frame=2040 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint69 path_alpha=0.428583 path_active=1
+RUNE_CAMERA frame=2100 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint69 path_alpha=0.939795 path_active=1
+RUNE_AUDIO_OCCLUSION channel=14 blocked=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_CAMERA frame=2160 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint70 path_alpha=0.368297 path_active=1
+RUNE_CAMERA frame=2220 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint70 path_alpha=0.649767 path_active=1
+RUNE_AUDIO_OCCLUSION channel=7 blocked=1
+RUNE_AUDIO_OCCLUSION channel=6 blocked=1
+RUNE_CAMERA frame=2280 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint70 path_alpha=0.831492 path_active=1
+RUNE_AUDIO_OCCLUSION channel=6 blocked=1
+RUNE_AUDIO_OCCLUSION channel=6 blocked=1
+RUNE_AUDIO_OCCLUSION channel=6 blocked=1
+RUNE_AUDIO_OCCLUSION channel=6 blocked=1
+RUNE_AUDIO_OCCLUSION channel=6 blocked=1
+RUNE_CAMERA frame=2340 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint70 path_alpha=0.952898 path_active=1
+RUNE_AUDIO_OCCLUSION channel=6 blocked=1
+RUNE_AUDIO_OCCLUSION channel=6 blocked=1
+RUNE_AUDIO_OCCLUSION channel=6 blocked=1
+RUNE_AUDIO_OCCLUSION channel=6 blocked=1
+RUNE_AUDIO_OCCLUSION channel=6 blocked=1
+RUNE_AUDIO_OCCLUSION channel=6 blocked=1
+RUNE_CAMERA frame=2400 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint91 path_alpha=0.034895 path_active=1
+RUNE_CAMERA frame=2460 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint91 path_alpha=0.111859 path_active=1
+RUNE_AUDIO_OCCLUSION channel=6 blocked=1
+RUNE_CAMERA frame=2520 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint91 path_alpha=0.193176 path_active=1
+RUNE_CAMERA frame=2580 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint91 path_alpha=0.275614 path_active=1
+RUNE_CAMERA frame=2640 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint91 path_alpha=0.362528 path_active=1
+RUNE_CAMERA frame=2700 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint91 path_alpha=0.450605 path_active=1
+RUNE_CAMERA frame=2760 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint91 path_alpha=0.537964 path_active=1
+RUNE_CAMERA frame=2820 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint91 path_alpha=0.628274 path_active=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_CAMERA frame=2880 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint91 path_alpha=0.722538 path_active=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_CAMERA frame=2940 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint91 path_alpha=0.821450 path_active=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_CAMERA frame=3000 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint91 path_alpha=0.919191 path_active=1
+RUNE_CAMERA frame=3060 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint92 path_alpha=0.023101 path_active=1
+RUNE_CAMERA frame=3120 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint92 path_alpha=0.235897 path_active=1
+RUNE_AUDIO_OCCLUSION channel=7 blocked=0
+RUNE_CAMERA frame=3180 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint92 path_alpha=0.776016 path_active=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_CAMERA frame=3240 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint74 path_alpha=0.027042 path_active=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_CAMERA frame=3300 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint74 path_alpha=0.564976 path_active=1
+RUNE_CAMERA frame=3360 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint75 path_alpha=0.123203 path_active=1
+RUNE_CAMERA frame=3420 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint75 path_alpha=0.569693 path_active=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_CAMERA frame=3480 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint75 path_alpha=0.908780 path_active=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_AUDIO_OCCLUSION channel=7 blocked=1
+RUNE_CAMERA frame=3540 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint93 path_alpha=0.169442 path_active=1
+RUNE_CAMERA frame=3600 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint93 path_alpha=0.388125 path_active=1
+RUNE_CAMERA frame=3660 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint93 path_alpha=0.574641 path_active=1
+RUNE_AUDIO_OCCLUSION channel=7 blocked=1
+RUNE_CAMERA frame=3720 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint93 path_alpha=0.733744 path_active=1
+RUNE_CAMERA frame=3780 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint93 path_alpha=0.874008 path_active=1
+RUNE_MATERIAL_GENERATED package=rock texture=Rock62_d size=256x256
+RUNE_CAMERA frame=3840 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint93 path_alpha=0.992405 path_active=1
+RUNE_CAMERA frame=3900 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint94 path_alpha=0.118023 path_active=1
+RUNE_CAMERA frame=3960 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint94 path_alpha=0.317431 path_active=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_CAMERA frame=4020 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint94 path_alpha=0.612163 path_active=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_CAMERA frame=4080 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint76 path_alpha=0.052046 path_active=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_CAMERA frame=4140 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint76 path_alpha=0.614348 path_active=1
+RUNE_AUDIO_ENV enabled=1 zone=17 wet=0.200000 decay=1.200000
+RUNE_AUDIO_OCCLUSION channel=7 blocked=0
+RUNE_AUDIO_OCCLUSION channel=13 blocked=0
+RUNE_AUDIO_OCCLUSION channel=14 blocked=0
+RUNE_CAMERA frame=4200 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint78 path_alpha=0.133247 path_active=1
+RUNE_CAMERA frame=4260 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint78 path_alpha=0.595184 path_active=1
+RUNE_CAMERA frame=4320 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint78 path_alpha=0.994349 path_active=1
+RUNE_CAMERA frame=4380 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint79 path_alpha=0.354491 path_active=1
+RUNE_CAMERA frame=4440 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint79 path_alpha=0.666172 path_active=1
+RUNE_CAMERA frame=4500 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint79 path_alpha=0.940948 path_active=1
+RUNE_CAMERA frame=4560 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint80 path_alpha=0.180261 path_active=1
+RUNE_AUDIO_OCCLUSION channel=7 blocked=1
+RUNE_AUDIO_OCCLUSION channel=7 blocked=1
+RUNE_AUDIO_OCCLUSION channel=7 blocked=1
+RUNE_CAMERA frame=4620 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint80 path_alpha=0.415555 path_active=1
+RUNE_AUDIO_OCCLUSION channel=7 blocked=1
+RUNE_AUDIO_OCCLUSION channel=7 blocked=1
+RUNE_AUDIO_OCCLUSION channel=7 blocked=1
+RUNE_AUDIO_OCCLUSION channel=7 blocked=1
+RUNE_AUDIO_OCCLUSION channel=7 blocked=1
+RUNE_CAMERA frame=4680 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint80 path_alpha=0.635710 path_active=1
+RUNE_AUDIO_OCCLUSION channel=7 blocked=1
+RUNE_CAMERA frame=4740 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint80 path_alpha=0.845338 path_active=1
+RUNE_AUDIO_OCCLUSION channel=7 blocked=0
+RUNE_CAMERA frame=4800 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint81 path_alpha=0.056931 path_active=1
+RUNE_AUDIO_OCCLUSION channel=3 blocked=1
+RUNE_CAMERA frame=4860 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint81 path_alpha=0.255224 path_active=1
+RUNE_CAMERA frame=4920 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint81 path_alpha=0.455264 path_active=1
+RUNE_CAMERA frame=4980 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint81 path_alpha=0.658505 path_active=1
+RUNE_CAMERA frame=5040 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint81 path_alpha=0.865501 path_active=1
+RUNE_CAMERA frame=5100 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint82 path_alpha=0.065234 path_active=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_CAMERA frame=5160 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint82 path_alpha=0.257230 path_active=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_CAMERA frame=5220 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint82 path_alpha=0.443189 path_active=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_CAMERA frame=5280 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint82 path_alpha=0.616609 path_active=1
+RUNE_CAMERA frame=5340 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint82 path_alpha=0.780996 path_active=1
+RUNE_CAMERA frame=5400 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint82 path_alpha=0.936251 path_active=1
+RUNE_CAMERA frame=5460 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint83 path_alpha=0.081542 path_active=1
+RUNE_CAMERA frame=5520 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint83 path_alpha=0.234641 path_active=1
+RUNE_CAMERA frame=5580 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint83 path_alpha=0.389631 path_active=1
+RUNE_CAMERA frame=5640 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint83 path_alpha=0.542271 path_active=1
+RUNE_CAMERA frame=5700 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint83 path_alpha=0.694857 path_active=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_CAMERA frame=5760 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint83 path_alpha=0.847520 path_active=1
+RUNE_AUDIO_OCCLUSION channel=7 blocked=1
+RUNE_AUDIO_OCCLUSION channel=6 blocked=1
+RUNE_AUDIO_OCCLUSION channel=6 blocked=1
+RUNE_AUDIO_OCCLUSION channel=6 blocked=1
+RUNE_CAMERA frame=5820 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint83 path_alpha=0.996176 path_active=1
+RUNE_AUDIO_OCCLUSION channel=6 blocked=1
+RUNE_AUDIO_OCCLUSION channel=6 blocked=1
+RUNE_AUDIO_OCCLUSION channel=6 blocked=1
+RUNE_AUDIO_OCCLUSION channel=6 blocked=1
+RUNE_AUDIO_OCCLUSION channel=6 blocked=1
+RUNE_CAMERA frame=5880 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint84 path_alpha=0.150379 path_active=1
+RUNE_CAMERA frame=5940 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint84 path_alpha=0.300140 path_active=1
+RUNE_CAMERA frame=6000 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint84 path_alpha=0.455249 path_active=1
+RUNE_CAMERA frame=6060 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint84 path_alpha=0.605367 path_active=1
+RUNE_CAMERA frame=6120 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint84 path_alpha=0.755400 path_active=1
+RUNE_CAMERA frame=6180 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint84 path_alpha=0.907948 path_active=1
+RUNE_CAMERA frame=6240 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint85 path_alpha=0.064875 path_active=1
+RUNE_CAMERA frame=6300 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint85 path_alpha=0.208173 path_active=1
+RUNE_CAMERA frame=6360 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint85 path_alpha=0.346620 path_active=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_CAMERA frame=6420 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint85 path_alpha=0.476818 path_active=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_CAMERA frame=6480 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint85 path_alpha=0.599404 path_active=1
+RUNE_CAMERA frame=6540 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint85 path_alpha=0.716533 path_active=1
+RUNE_CAMERA frame=6600 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint85 path_alpha=0.828033 path_active=1
+RUNE_CAMERA frame=6660 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint85 path_alpha=0.934089 path_active=1
+RUNE_CAMERA frame=6720 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint86 path_alpha=0.035215 path_active=1
+RUNE_CAMERA frame=6780 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint86 path_alpha=0.135265 path_active=1
+RUNE_CAMERA frame=6840 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint86 path_alpha=0.237046 path_active=1
+RUNE_CAMERA frame=6900 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint86 path_alpha=0.337024 path_active=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_CAMERA frame=6960 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint86 path_alpha=0.437705 path_active=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_CAMERA frame=7020 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint86 path_alpha=0.537128 path_active=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_CAMERA frame=7080 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint86 path_alpha=0.637390 path_active=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_CAMERA frame=7140 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint86 path_alpha=0.737549 path_active=1
+RUNE_CAMERA frame=7200 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint86 path_alpha=0.837336 path_active=1
+RUNE_CAMERA frame=7260 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint86 path_alpha=0.935667 path_active=1
+RUNE_CAMERA frame=7320 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint87 path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=7380 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint87 path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=7440 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint87 path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=7500 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint87 path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=7560 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint87 path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=14 blocked=1
+RUNE_AUDIO_OCCLUSION channel=14 blocked=1
+RUNE_AUDIO_OCCLUSION channel=14 blocked=1
+RUNE_CAMERA frame=7620 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint87 path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=14 blocked=1
+RUNE_AUDIO_OCCLUSION channel=14 blocked=1
+RUNE_AUDIO_OCCLUSION channel=14 blocked=1
+RUNE_AUDIO_OCCLUSION channel=14 blocked=1
+RUNE_AUDIO_OCCLUSION channel=14 blocked=1
+RUNE_CAMERA frame=7680 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint87 path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=7740 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint87 path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=7800 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint87 path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=7860 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint87 path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=7920 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint87 path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=7980 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint87 path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=8040 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint87 path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=8100 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint87 path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=8160 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint87 path_alpha=0.040376 path_active=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_CAMERA frame=8220 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint87 path_alpha=0.150346 path_active=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_CAMERA frame=8280 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint87 path_alpha=0.260628 path_active=1
+RUNE_CAMERA frame=8340 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint87 path_alpha=0.376523 path_active=1
+RUNE_CAMERA frame=8400 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint87 path_alpha=0.500473 path_active=1
+RUNE_CAMERA frame=8460 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint87 path_alpha=0.626591 path_active=1
+RUNE_CAMERA frame=8520 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint87 path_alpha=0.761211 path_active=1
+RUNE_CAMERA frame=8580 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint87 path_alpha=0.903586 path_active=1
+RUNE_CAMERA frame=8640 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint88 path_alpha=0.056773 path_active=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_CAMERA frame=8700 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint88 path_alpha=0.210802 path_active=1
+RUNE_CAMERA frame=8760 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint88 path_alpha=0.372640 path_active=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_CAMERA frame=8820 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint88 path_alpha=0.542647 path_active=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_CAMERA frame=8880 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint88 path_alpha=0.724325 path_active=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_CAMERA frame=8940 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint88 path_alpha=0.915255 path_active=1
+RUNE_CAMERA frame=9000 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint95 path_alpha=0.116041 path_active=1
+RUNE_CAMERA frame=9060 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint95 path_alpha=0.323655 path_active=1
+RUNE_CAMERA frame=9120 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint95 path_alpha=0.545276 path_active=1
+RUNE_CAMERA frame=9180 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint95 path_alpha=0.782282 path_active=1
+RUNE_CAMERA frame=9240 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint89 path_alpha=0.027400 path_active=1
+RUNE_CAMERA frame=9300 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint89 path_alpha=0.277489 path_active=1
+RUNE_CAMERA frame=9360 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint89 path_alpha=0.526419 path_active=1
+RUNE_AUDIO_OCCLUSION channel=14 blocked=1
+RUNE_AUDIO_OCCLUSION channel=14 blocked=1
+RUNE_AUDIO_OCCLUSION channel=14 blocked=1
+RUNE_CAMERA frame=9420 map=Loki2.run state=Scripting physics=1 distance=68.213707 alpha=1.000000 fading=0 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint89 path_alpha=0.773597 path_active=1
+RUNE_AUDIO_OCCLUSION channel=14 blocked=1
+RUNE_AUDIO_OCCLUSION channel=14 blocked=1
+RUNE_AUDIO_OCCLUSION channel=14 blocked=1
+RUNE_AUDIO_OCCLUSION channel=14 blocked=1
+RUNE_AUDIO_OCCLUSION channel=14 blocked=1
+RUNE_AUDIO_OCCLUSION channel=13 blocked=1
+RUNE_AUDIO_OCCLUSION channel=14 blocked=1
+RUNE_SAVE_FIXTURE_PICKUP class=HandAxe placement=equipped player_state=PlayerWalking
+RUNE_SAVE_FIXTURE_PICKUP class=VikingShield placement=equipped player_state=PlayerWalking
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_CAMERA frame=9480 map=Loki2.run state=PlayerWalking physics=1 distance=68.213707 alpha=0.593163 fading=1 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_ENV enabled=1 zone=13 wet=0.240000 decay=1.200000
+RUNE_CAMERA frame=9540 map=Loki2.run state=PlayerWalking physics=1 distance=68.213707 alpha=0.593163 fading=1 actor_yaw=32752 view_yaw=32752 x=2221.850830 y=-2895.727051 z=171.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_SAVE_BEGIN slot=90 map=Loki2
+RUNE_SAVE_VERIFY stage=roundtrip map=Loki2 health=100 weapon=RuneI.handaxe shield=RuneI.VikingShield shield_health=70
+RUNE_SAVE_SLEEP_OK actor=Loki3 remaining=50000000.000000
+RUNE_SAVE_ROUNDTRIP_OK slot=90 map=Loki2
+RUNE_TRAVEL_POLICY shield_health=class_default expected=70
+RUNE_SAVE_PROBE_FAIL reason=original exit absent/disabled: Teleporter2
+Audio device has been shut down
+DIRECT_LAUNCH_FAILED: Rune save probe: original exit absent/disabled: Teleporter2
+at _ZN9Exception18CaptureStackFramesERNSt6__ndk119basic_ostringstreamIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEi [0x6eef0ab37c]
+at _ZN9Exception5ThrowERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE [0x6eef0ab618]
+at _ZN13RuneSaveProbe7RequireEbRKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE [0x6eef090784]
+at _ZN13RuneSaveProbe11TriggerExitER6EnginePKcS3_ [0x6eef098434]
+at _ZN13RuneSaveProbe9TickRouteER6Enginei [0x6eef093f7c]
+at _ZN13RuneSaveProbe4TickER6Enginei [0x6eef085b38]
+at _ZN6Engine3RunEv [0x6eef06fe60]
+at _ZN7GameApp4mainE5ArrayINSt6__ndk112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEE [0x6eef027444]
+at SDL_main [0x6eef024ddc]
+at Java_org_libsdl_app_SDLActivity_nativeRunMain [0x6ef6551bbc]
+at <native> [0x7039f36504]
+at <native> [0x7039f1ac64]
+at _ZN3art11interpreter6DoCallILb0EEEbPNS_9ArtMethodEPNS_6ThreadERNS_11ShadowFrameEPKNS_11InstructionEtbPNS_6JValueE [0x703a10576c]
+at <native> [0x703a0f6c1c]
+at <native> [0x7039f0624c]
+at <native> [0x7039f0547c]
+at <native> [0x7039f04b6c]
+at <native> [0x7039f3663c]
+

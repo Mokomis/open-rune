@@ -11,6 +11,7 @@ inline std::atomic<bool> Open{false};
 inline std::atomic<bool> Covered{false};
 inline std::atomic<bool> PlayerDead{false};
 inline std::atomic<int> Antialias{-1}, TargetFps{-1}, Pacing{-1};
+inline std::atomic<int> CurrentTargetFps{120}, CurrentPacing{1};
 inline std::atomic<int> Master{100}, Music{-1}, Effects{-1};
 inline std::atomic<int> ActualMusic{100}, ActualEffects{100};
 inline std::atomic<int> Slot{9}, Difficulty{1};

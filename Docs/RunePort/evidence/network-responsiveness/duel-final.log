@@ -1,0 +1,12 @@
+PORT 63764
+PORT2 55911
+SERVER_HIT move=1 health=93 id=1
+SERVER_HIT move=2 health=90 id=2
+PASS ENGINE_DUEL_SERVER kick=1 bash=1 final_health=90
+OPEN_RUNE_MELEE_WINDOW committed=2 late_blocks=0 cancelled=0 pending=0 mean_wait_ms=33.5 max_wait_ms=34
+CLIENT_HIT move=1 health=93 id=1
+CLIENT_HIT move=2 health=90 id=2
+PASS ENGINE_DUEL_CLIENT kick=1 bash=1 final_health=90 actors=28 shield=1 presented=1097 interpolated=124
+CLIENT_HIT move=1 health=93 id=1
+CLIENT_HIT move=2 health=90 id=2
+PASS ENGINE_DUEL_CLIENT kick=1 bash=1 final_health=90 actors=28 shield=1 presented=1098 interpolated=206

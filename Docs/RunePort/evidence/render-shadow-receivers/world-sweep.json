@@ -1,0 +1,32 @@
+[
+  {
+    "case": "world_reference",
+    "world": 8103,
+    "enhanced": true,
+    "clarity": 7,
+    "clocks": [
+      "500000000",
+      "1225000000"
+    ],
+    "profiles": [
+      "RUNE_VULKAN_PROFILE uploads_ms=0.005610 acquire_ms=0.025393 encode_ms=0.016327 submit_ms=0.142856 present_ms=0.200901 fence_ms=2.736574 gpu_interval_ms=9.495283 gpu_wait_ms=0.000346 gpu_scene_ms=8.804018 gpu_present_ms=0.690919 gpu_samples=600",
+      "RUNE_PROFILE frames=600 fps=99.241382 mean_ms=10.076442 p50_ms=9.974739 p95_ms=10.635729 pacing_ms=0.000064 tick_ms=1.333841 render_ms=8.742536"
+    ],
+    "experiment": 0
+  },
+  {
+    "case": "world_specialized",
+    "world": 8103,
+    "enhanced": true,
+    "clarity": 7,
+    "clocks": [
+      "500000000",
+      "1225000000"
+    ],
+    "profiles": [
+      "RUNE_VULKAN_PROFILE uploads_ms=0.005647 acquire_ms=0.027234 encode_ms=0.016776 submit_ms=0.144162 present_ms=0.218071 fence_ms=2.830665 gpu_interval_ms=9.689551 gpu_wait_ms=0.000345 gpu_scene_ms=8.997886 gpu_present_ms=0.691321 gpu_samples=600",
+      "RUNE_PROFILE frames=600 fps=97.274181 mean_ms=10.280220 p50_ms=10.179791 p95_ms=10.702396 pacing_ms=0.000075 tick_ms=1.348913 render_ms=8.931232"
+    ],
+    "experiment": 1
+  }
+]

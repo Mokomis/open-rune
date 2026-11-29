@@ -1,0 +1,72 @@
+Loaded level DM-Hildir.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=?game=RuneI.RuneSinglePlayer
+Base Mutator is DM-Hildir.Mutator0
+Team 0
+Login: Ragnar
+Logged in pawn Ragnar
+All inventory from Ragnar is accepted
+AutoSave Checkpoint at Level Start
+BLOOD_LANE -1625.25,1622.65,-213 jumpZ=425 groundSpeed=315 dir=1,0
+RUNE_BLOOD_LEAP actor=Ragnar0
+BLOOD_LEAP_OK distance=554.564 height=171.073
+RUNE_BLOOD_LEAP actor=Ragnar0
+RUNE_BLOOD_LEAP actor=Ragnar0
+BLOOD_REPEAT_AUDIO_OK three leaps, berserk-only sound filter
+RUNE_BLOOD_CHARGE_WINDUP actor=Ragnar0
+RUSH_POSE chest -3.43589,0.248826,14.7236
+RUSH_POSE neck -0.998671,0.252591,29.1839
+RUSH_POSE head 1.15783,0.281913,31.7921
+RUSH_POSE lshouldb -2.17083,-12.0904,21.5673
+RUSH_POSE rshouldb -3.46913,12.5324,21.7035
+RUSH_POSE lwrist 13.4859,2.47915,14.8992
+RUSH_POSE rwrist 13.4101,8.81006,15.1117
+RUSH_POSE attach_hand 0.575401,-8.46214,4.42724
+RUSH_POSE attatch_sword 0.5754,-8.46214,4.42724
+RUSH_POSE attach_shielda 16.5596,0.154827,15.3576
+RUNE_BLOOD_CANCEL actor=Ragnar0 phase=3 state=Uninterrupted physics=1 health=1000 hidden=0 index=168 eligible=1 enabled=0 walking=1
+BLOOD_RUSH_POSE_OK stow, two-hand brace, cancellation restore
+CHARGE_GATE state=PlayerWalking physics=1 ready=3 strength=100 active=1 proxy=Idle shield=1 kick=0 bash=0
+RUNE_BLOOD_CHARGE_WINDUP actor=Ragnar0
+RUNE_BLOOD_CHARGE actor=Ragnar0
+RUNE_BLOOD_CHARGE_HIT target=DarkViking0 blocked=0 resistant=0
+CHARGE_RESULT phase=0 state=PlayerWalking physics=1 hits=1 damage=15 travel=187
+BLOOD_CHARGE_OK hits=1 damage=15 travel=187
+RUNE_BLOOD_CHARGE_WINDUP actor=Ragnar0
+RUNE_BLOOD_CHARGE actor=Ragnar0
+RUNE_BLOOD_CHARGE_HIT target=DarkViking0 blocked=1 resistant=0
+BLOOD_BLOCK_OK travel=87
+RUNE_BLOOD_CHARGE_WINDUP actor=Ragnar0
+RUNE_BLOOD_CHARGE actor=Ragnar0
+Could not find usable location when trying to spawn: DebrisWood
+Could not find usable location when trying to spawn: DebrisWood
+Could not find usable location when trying to spawn: DebrisWood
+BLOOD_WALL_OK travel=76
+RUNE_BLOOD_CHARGE_WINDUP actor=Ragnar0
+RUNE_BLOOD_CHARGE actor=Ragnar0
+BLOOD_RUSH_RANGE_OK travel=560
+RUNE_BLOOD_CHARGE_WINDUP actor=Ragnar0
+RUNE_BLOOD_CHARGE actor=Ragnar0
+BLOOD_RUSH_GRATE_OK travel=560 climb=9.2
+RUNE_BLOOD_CHARGE_WINDUP actor=Ragnar0
+RUNE_BLOOD_CHARGE actor=Ragnar0
+RUNE_BLOOD_CANCEL actor=Ragnar0 phase=5 state=Uninterrupted physics=2 health=1000 hidden=0 index=168 eligible=1 enabled=1 walking=1
+BLOOD_RUSH_STAIRS_UP_OK travel=285 climb=37.2
+RUNE_BLOOD_CHARGE_WINDUP actor=Ragnar0
+RUNE_BLOOD_CHARGE actor=Ragnar0
+BLOOD_RUSH_STAIRS_DOWN_OK travel=311.749
+RUNE_ENEMY_BLOODLUST actor=DarkViking1
+ENEMY_RAGE health=850 rage=100 hidden=0 eligible=1
+RUNE_BLOOD_CHARGE_WINDUP actor=DarkViking1
+RUNE_BLOOD_CHARGE actor=DarkViking1
+RUNE_BLOOD_CHARGE_HIT target=Ragnar0 blocked=0 resistant=0
+RUNE_BLOOD_LEAP_WINDUP actor=DarkViking1
+RUNE_BLOOD_LEAP actor=DarkViking1
+RUNE_PARTICLE_UNSUPPORTED class=WeaponSwipeBlue feature=generic-particle-update
+RUNE_BLOOD_CHARGE_WINDUP actor=DarkViking1
+RUNE_BLOOD_CHARGE actor=DarkViking1
+RUNE_BLOOD_CHARGE_HIT target=Ragnar0 blocked=0 resistant=0
+BLOOD_AI_DECISION_OK
+BLOOD_ENEMY_OK rage gain, charge windup, charge and leap completion
+RUNE_BLOOD_CHARGE_WINDUP actor=Ragnar0
+BLOOD_RUNTIME_OK gates, leap, charge, shield stop, enemy rage, save cancellation
+Audio device has been shut down

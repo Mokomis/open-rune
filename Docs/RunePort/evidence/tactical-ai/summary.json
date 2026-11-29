@@ -1,0 +1,84 @@
+{
+  "binary_sha256": "7d85ebeec9edcc2e1d06206a9ad78b8287d8de48bea6565a9f1522d6f1cd45dc",
+  "map": "DM-Hildir",
+  "simulation_hz": 120,
+  "display_fps_measured": false,
+  "cases": [
+    {
+      "name": "DarkViking-73",
+      "passed": true,
+      "wall_seconds": 6.505,
+      "results": [
+        "TACTICS_ENCOUNTER class=DarkViking decisions=58 attacks=10 moves=10 distance=87.6512 reach=60 player_health=9800 state=Fighting",
+        "TACTICS_KICK choices=1 hits=1",
+        "TACTICS_BASH choices=1 hits=1 blocked=1 target_block=1 attacks=0 distance=83.6789 visible=2.4 state=Fighting phase=0 pending=0 anim=StrafeRight frame=0.133333 rate=1.33333 age=0.666666 blocking_for=2.3",
+        "TACTICS_DEFENSE first_block_seconds=0.391667 visible=0.8 threat=0.7 active=1 attacks=0",
+        "TACTICS_DISARM_OK",
+        "TACTICS_KNOCKBACK_OK horizontal_velocity=440",
+        "TACTICS_SAVE restored_attacks=10 state=Fighting",
+        "TACTICS_GROUP_MEMBER name=DarkViking0 attacks=34 decisions=170 moves=17 visible=17 can_see=1 reach=60 xyz=-1542.06,1609.64,-209 state=Fighting distance=87.1717",
+        "TACTICS_GROUP_MEMBER name=DarkViking1 attacks=21 decisions=104 moves=0 visible=10.4 can_see=1 reach=60 xyz=-1683.68,1679.53,-209 state=Fighting distance=78.5371",
+        "TACTICS_GROUP_MEMBER name=DarkViking2 attacks=23 decisions=117 moves=15 visible=11.7 can_see=1 reach=60 xyz=-1589.12,1542.55,-209 state=Fighting distance=90.6917",
+        "TACTICS_GROUP participants=3 attacks=78 max_committed=2",
+        "TACTICS_RUNTIME_OK class=DarkViking authority, original toggle, boss and scripted-state guards"
+      ]
+    },
+    {
+      "name": "GoblinWarrior-73",
+      "passed": true,
+      "wall_seconds": 1.005,
+      "results": [
+        "TACTICS_ENCOUNTER class=GoblinWarrior decisions=41 attacks=7 moves=11 distance=56.7965 reach=30 player_health=9916 state=Fighting",
+        "TACTICS_RUNTIME_OK class=GoblinWarrior authority, original toggle, boss and scripted-state guards"
+      ]
+    },
+    {
+      "name": "Dwarf-73",
+      "passed": true,
+      "wall_seconds": 1.1,
+      "results": [
+        "TACTICS_ENCOUNTER class=Dwarf decisions=32 attacks=5 moves=7 distance=83.9483 reach=40 player_health=9875 state=Fighting",
+        "TACTICS_DISARM_OK",
+        "TACTICS_RUNTIME_OK class=Dwarf authority, original toggle, boss and scripted-state guards"
+      ]
+    },
+    {
+      "name": "DarkViking-17",
+      "passed": true,
+      "wall_seconds": 7.375,
+      "results": [
+        "TACTICS_ENCOUNTER class=DarkViking decisions=57 attacks=10 moves=10 distance=87.505 reach=60 player_health=9800 state=Fighting",
+        "TACTICS_KICK choices=1 hits=1",
+        "TACTICS_BASH choices=1 hits=1 blocked=1 target_block=1 attacks=0 distance=91.6137 visible=1.8 state=Fighting phase=0 pending=0 anim=StrafeRight frame=0.333335 rate=1.33333 age=0.666666 blocking_for=1.8",
+        "TACTICS_DEFENSE first_block_seconds=0.391667 visible=0.8 threat=0.7 active=1 attacks=0",
+        "TACTICS_DISARM_OK",
+        "TACTICS_KNOCKBACK_OK horizontal_velocity=440",
+        "TACTICS_SAVE restored_attacks=10 state=Fighting",
+        "TACTICS_GROUP_MEMBER name=DarkViking0 attacks=33 decisions=164 moves=16 visible=16.4 can_see=1 reach=60 xyz=-1536.49,1607.87,-209 state=Fighting distance=91.0558",
+        "TACTICS_GROUP_MEMBER name=DarkViking1 attacks=21 decisions=109 moves=0 visible=10.9 can_see=1 reach=60 xyz=-1683.96,1680,-209 state=Fighting distance=80.5395",
+        "TACTICS_GROUP_MEMBER name=DarkViking2 attacks=23 decisions=117 moves=15 visible=11.7 can_see=1 reach=60 xyz=-1589.35,1541.38,-209 state=Fighting distance=90.7044",
+        "TACTICS_GROUP participants=3 attacks=77 max_committed=2",
+        "TACTICS_RUNTIME_OK class=DarkViking authority, original toggle, boss and scripted-state guards"
+      ]
+    },
+    {
+      "name": "GoblinWarrior-17",
+      "passed": true,
+      "wall_seconds": 1.013,
+      "results": [
+        "TACTICS_ENCOUNTER class=GoblinWarrior decisions=41 attacks=7 moves=11 distance=56.7965 reach=30 player_health=9916 state=Fighting",
+        "TACTICS_RUNTIME_OK class=GoblinWarrior authority, original toggle, boss and scripted-state guards"
+      ]
+    },
+    {
+      "name": "Dwarf-17",
+      "passed": true,
+      "wall_seconds": 0.843,
+      "results": [
+        "TACTICS_ENCOUNTER class=Dwarf decisions=32 attacks=5 moves=7 distance=83.9483 reach=40 player_health=9875 state=Fighting",
+        "TACTICS_DISARM_OK",
+        "TACTICS_RUNTIME_OK class=Dwarf authority, original toggle, boss and scripted-state guards"
+      ]
+    }
+  ]
+}

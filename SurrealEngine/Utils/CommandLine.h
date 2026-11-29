@@ -6,6 +6,13 @@ public:
 	CommandLine(const Array<std::string>& args);
 
 	bool HasArg(const std::string& shortform, const std::string& longform) const;
+	bool HasArgPrefix(const std::string& prefix) const
+	{
+		for (const auto& kv : Args)
+			if (kv.first.rfind(prefix, 0) == 0)
+				return true;
+		return false;
+	}
 	std::string GetArg(const std::string& shortform, const std::string& longform, const std::string& defaultValue = {}) const;
 
 	int GetArgInt(const std::string& shortform, const std::string& longform, int defaultValue = 0) const

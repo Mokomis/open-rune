@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "touch_restarts": 2,
+  "same_map_and_enemy": true,
+  "campaign_checkpoint_not_loaded": true,
+  "preferences_unchanged": true,
+  "touch_inputs_after_restart": true,
+  "quick_attack_taps_started_swings": true,
+  "native_resolution": true,
+  "msaa_samples": 4
+}

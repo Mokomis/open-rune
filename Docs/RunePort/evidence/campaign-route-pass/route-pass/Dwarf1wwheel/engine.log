@@ -1,0 +1,253 @@
+Game: Rune Classic (Version: 1.11)
+Loaded Engine settings
+Loaded key bindings
+SHA1Sums of some system files:
+Core.u: 855ddda943e614473ad4d07707745eededf61e16
+Engine.u: 068b818ffbbfa7d698715c1fb727ea521285b3f5
+ANDROID_PACING extension=VK_GOOGLE_display_timing
+RUNE_TEXTURE_FILTER requested=8.000000 applied=8.000000
+RUNE_VULKAN_INPASS_RESOLVE enabled=0
+RUNE_VULKAN_OMIT_HIT enabled=1
+RUNE_VULKAN_DISCARD_HIT enabled=0
+RUNE_VULKAN_OVERLAP enabled=1
+Vulkan device: Adreno (TM) 829
+Vulkan device type: integrated gpu
+Vulkan version: 1.4.295 (api) 512.842.44 (driver)
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+RUNE_AUDIO_EFX available=1
+Audio device initialized
+Loaded level Entry.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Entry.Mutator0
+Loaded level Dwarf1wwheel.run with game class SinglePlayerLeather
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Dwarf1wwheel.Mutator1
+Team 0
+Login: Ragnar
+Logged in pawn Ragnar
+All inventory from Ragnar is accepted
+AutoSave Checkpoint at Level Start
+RUNE_UPSCALE mode=native scale=1.000000
+RUNE_WORLD_FEATURES code=3
+RUNE_CLARITY code=22 sharp=2 shadows=2 anisotropy=16.000000
+RUNE_VISUAL mode=original
+RUNE_AUDIO_HRTF requested=0 active=0 reset=1
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+RUNE_AUDIO_ENV enabled=1 zone=8 wet=0.000000 decay=0.700000
+[ALSOFT] (WW) D-Bus not supported
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000 samples=4
+Unknown command: LANGUAGE
+RUNE_MATERIAL_GENERATED package=rock texture=stag2 size=256x256
+RUNE_MATERIAL_GENERATED package=rock texture=Rockx7 size=256x256
+RUNE_MATERIAL_GENERATED package=rock texture=Rock54_d size=256x256
+RUNE_MATERIAL_GENERATED package=rock texture=Rock60_d size=256x256
+RUNE_MATERIAL_GENERATED package=rock texture=WRCK2_d size=256x256
+Unknown command: LANGUAGE
+Unknown command: ISADDON
+ANDROID_SWAPCHAIN requested=2520x1680 current=2520x1680 buffer=1680x2520 transform=2
+ANDROID_PACING active=1 initialized=1 target_fps=120 refresh_ns=8333333 library=androidx-2.1.3
+ANDROID_PRESENT images=5 mode=1
+RUNE_TEXTURE_FILTER requested=16.000000 applied=16.000000
+RUNE_PARTICLE_UNSUPPORTED class=BubbleSystemOneShot feature=relative-emitter-transform
+RUNE_AUDIO_ENV enabled=1 zone=13 wet=0.250000 decay=0.600000
+RUNE_AUDIO_OCCLUSION channel=15 blocked=0
+RUNE_MATERIAL_GENERATED package=rock texture=Rock15_d size=256x256
+RUNE_MATERIAL_GENERATED package=rock texture=Rock6_d size=256x256
+RUNE_MATERIAL_GENERATED package=rock texture=Rock8x size=256x256
+RUNE_MATERIAL_GENERATED package=rock texture=Rock46_d size=256x256
+RUNE_MATERIAL_GENERATED package=rock texture=ROCK43_d size=256x256
+RUNE_CAMERA frame=60 map=Dwarf1wwheel.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16224 view_yaw=-16224 x=-1914.564209 y=1715.595947 z=-1088.889771 health=100 view_pitch=0 velocity=0.000000,0.000000,-3.933551 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=120 map=Dwarf1wwheel.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16224 view_yaw=-16224 x=-1914.564209 y=1715.595947 z=-1091.440063 health=100 view_pitch=0 velocity=0.000000,0.000000,-4.584212 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=180 map=Dwarf1wwheel.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16224 view_yaw=-16224 x=-1914.564209 y=1715.595947 z=-1094.344971 health=100 view_pitch=0 velocity=0.000000,0.000000,-4.754196 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_CAMERA frame=240 map=Dwarf1wwheel.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16224 view_yaw=-16224 x=-1914.564209 y=1715.595947 z=-1097.490356 health=100 view_pitch=0 velocity=0.000000,0.000000,-4.797721 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_SAVE_FIXTURE_PICKUP class=HandAxe placement=stowed player_state=PlayerSwimming
+RUNE_SAVE_FIXTURE_PICKUP class=VikingShield placement=equipped player_state=PlayerSwimming
+RUNE_CAMERA frame=300 map=Dwarf1wwheel.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16224 view_yaw=-16224 x=-1914.564209 y=1715.595947 z=-1100.791870 health=100 view_pitch=0 velocity=0.000000,0.000000,-4.782523 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=4 blocked=1
+RUNE_CAMERA frame=360 map=Dwarf1wwheel.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-16224 view_yaw=-16224 x=-1914.564209 y=1715.595947 z=-1103.996338 health=100 view_pitch=0 velocity=0.000000,0.000000,-4.769736 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_SAVE_BEGIN slot=90 map=Dwarf1wwheel
+RUNE_SAVE_VERIFY stage=roundtrip map=Dwarf1wwheel health=100 weapon=None shield=RuneI.VikingShield shield_health=70
+RUNE_SAVE_SLEEP_OK actor=Goblin0 remaining=4.777893
+RUNE_SAVE_ROUNDTRIP_OK slot=90 map=Dwarf1wwheel
+RUNE_TRAVEL_POLICY shield_health=class_default expected=70
+RUNE_TRAVEL_BEGIN map=Dwarf1wwheel exit=Teleporter1 url=DwarfMap2/Start fixture=original_touch_event
+RUNE_MATERIAL_GENERATED package=rock texture=Rockx7 size=256x256
+RUNE_MATERIAL_GENERATED package=rock texture=Rock60_d size=256x256
+RUNE_MATERIAL_GENERATED package=rock texture=Rock54_d size=256x256
+RUNE_MATERIAL_GENERATED package=rock texture=ROCK43_d size=256x256
+RUNE_MATERIAL_GENERATED package=rock texture=Rock15_d size=256x256
+RUNE_MATERIAL_GENERATED package=rock texture=Rock6_d size=256x256
+RUNE_MATERIAL_GENERATED package=rock texture=WRCK2_d size=256x256
+RUNE_MATERIAL_GENERATED package=rock texture=stag2 size=256x256
+RUNE_MATERIAL_GENERATED package=rock texture=Rock8x size=256x256
+RUNE_MATERIAL_GENERATED package=rock texture=Rock46_d size=256x256
+Client travel to DwarfMap2?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=?Difficulty=1Start
+Loaded level DwarfMap2 with game class SinglePlayerLeather
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=?Difficulty=1
+Base Mutator is DwarfMap2.Mutator2
+Team 0
+Login: Ragnar
+Logged in pawn Ragnar
+All inventory from Ragnar is accepted
+AutoSave Checkpoint at Level Start
+AutoSave Checkpoint at Level Start
+RUNE_SAVE_BEGIN slot=91 map=DwarfMap2
+RUNE_SAVE_VERIFY stage=roundtrip map=DwarfMap2 health=100 weapon=None shield=RuneI.VikingShield shield_health=70
+RUNE_SAVE_SLEEP_SKIPPED reason=no_active_sleeping_actor
+RUNE_SAVE_ROUNDTRIP_OK slot=91 map=DwarfMap2
+RUNE_ROUTE_TRAVEL_OK from=Dwarf1wwheel to=DwarfMap2 inventory_preserved=1 source_save=90 destination_save=91
+RUNE_AUDIO_ENV enabled=1 zone=2 wet=0.240000 decay=1.200000
+Unknown command: LANGUAGE
+RUNE_MATERIAL_GENERATED package=Wood texture=WD1_dc size=256x128
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_MATERIAL_GENERATED package=rock texture=ROCK51_e size=512x512
+RUNE_CAMERA frame=420 map=DwarfMap2 state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=32688 view_yaw=32688 x=2530.593750 y=-86.863075 z=330.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=480 map=DwarfMap2 state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=32688 view_yaw=32688 x=2530.593750 y=-86.863075 z=330.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=540 map=DwarfMap2 state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=32688 view_yaw=32688 x=2530.593750 y=-86.863075 z=330.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_CAMERA frame=600 map=DwarfMap2 state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=32688 view_yaw=32688 x=2530.593750 y=-86.863075 z=330.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_ROUTE_FLOW_OK from=Dwarf1wwheel to=DwarfMap2 continued_frames=240 coverage=exit_and_save_fixture_not_traversal
+RUNE_CAMERA frame=660 map=DwarfMap2 state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=32688 view_yaw=32688 x=2530.593750 y=-86.863075 z=330.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_CAMERA frame=720 map=DwarfMap2 state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=32688 view_yaw=32688 x=2530.593750 y=-86.863075 z=330.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_CAMERA frame=780 map=DwarfMap2 state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=32688 view_yaw=32688 x=2530.593750 y=-86.863075 z=330.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_CAMERA frame=840 map=DwarfMap2 state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=32688 view_yaw=32688 x=2530.593750 y=-86.863075 z=330.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_CAMERA frame=900 map=DwarfMap2 state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=32688 view_yaw=32688 x=2530.593750 y=-86.863075 z=330.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_CAMERA frame=960 map=DwarfMap2 state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=32688 view_yaw=32688 x=2530.593750 y=-86.863075 z=330.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_CAMERA frame=1020 map=DwarfMap2 state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=32688 view_yaw=32688 x=2530.593750 y=-86.863075 z=330.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_CAMERA frame=1080 map=DwarfMap2 state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=32688 view_yaw=32688 x=2530.593750 y=-86.863075 z=330.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_CAMERA frame=1140 map=DwarfMap2 state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=32688 view_yaw=32688 x=2530.593750 y=-86.863075 z=330.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_CAMERA frame=1200 map=DwarfMap2 state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=32688 view_yaw=32688 x=2530.593750 y=-86.863075 z=330.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_CAMERA frame=1260 map=DwarfMap2 state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=32688 view_yaw=32688 x=2530.593750 y=-86.863075 z=330.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_CAMERA frame=1320 map=DwarfMap2 state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=32688 view_yaw=32688 x=2530.593750 y=-86.863075 z=330.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_CAMERA frame=1380 map=DwarfMap2 state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=32688 view_yaw=32688 x=2530.593750 y=-86.863075 z=330.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1440 map=DwarfMap2 state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=32688 view_yaw=32688 x=2530.593750 y=-86.863075 z=330.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_CAMERA frame=1500 map=DwarfMap2 state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=32688 view_yaw=32688 x=2530.593750 y=-86.863075 z=330.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_CAMERA frame=1560 map=DwarfMap2 state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=32688 view_yaw=32688 x=2530.593750 y=-86.863075 z=330.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_CAMERA frame=1620 map=DwarfMap2 state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=32688 view_yaw=32688 x=2530.593750 y=-86.863075 z=330.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_CAMERA frame=1680 map=DwarfMap2 state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=32688 view_yaw=32688 x=2530.593750 y=-86.863075 z=330.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_CAMERA frame=1740 map=DwarfMap2 state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=32688 view_yaw=32688 x=2530.593750 y=-86.863075 z=330.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_CAMERA frame=1800 map=DwarfMap2 state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=32688 view_yaw=32688 x=2530.593750 y=-86.863075 z=330.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_CAMERA frame=1860 map=DwarfMap2 state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=32688 view_yaw=32688 x=2530.593750 y=-86.863075 z=330.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_CAMERA frame=1920 map=DwarfMap2 state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=32688 view_yaw=32688 x=2530.593750 y=-86.863075 z=330.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_CAMERA frame=1980 map=DwarfMap2 state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=32688 view_yaw=32688 x=2530.593750 y=-86.863075 z=330.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1

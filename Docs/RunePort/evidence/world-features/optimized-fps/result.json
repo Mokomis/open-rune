@@ -1,0 +1,34 @@
+[
+  {
+    "map": "DeepUnder3",
+    "mode": 0,
+    "passed": true,
+    "bounded": false,
+    "generated_materials": 0,
+    "fps": 117.84047085136623
+  },
+  {
+    "map": "DeepUnder3",
+    "mode": 1,
+    "passed": true,
+    "bounded": false,
+    "generated_materials": 0,
+    "fps": 114.4204403516933
+  },
+  {
+    "map": "DeepUnder3",
+    "mode": 3,
+    "passed": true,
+    "bounded": false,
+    "generated_materials": 8,
+    "fps": 110.11308451556292
+  },
+  {
+    "map": "DeepUnder3",
+    "mode": 0,
+    "passed": true,
+    "bounded": false,
+    "generated_materials": 0,
+    "fps": 111.2167022854241
+  }
+]

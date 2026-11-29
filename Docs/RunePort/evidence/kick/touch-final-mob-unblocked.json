@@ -1,0 +1,12 @@
+{
+  "mode": "mob-unblocked",
+  "hits": "1",
+  "blocks": "0",
+  "health_before": "100",
+  "health_after": "93",
+  "max_distance": "99.5333",
+  "cooldown": "2.89201",
+  "state": "Fighting",
+  "controller": false,
+  "passed": true
+}

@@ -1,0 +1,26 @@
+{
+  "hildir": {
+    "mean_absolute_8bit": 0.02702790375409423,
+    "p99_absolute_8bit": 1.0,
+    "max_absolute_8bit": 17,
+    "pixels_any_gt3": 17,
+    "pixels_any_gt10": 3,
+    "pixel_count": 4233600
+  },
+  "water": {
+    "mean_absolute_8bit": 0.07157753842277652,
+    "p99_absolute_8bit": 2.0,
+    "max_absolute_8bit": 10,
+    "pixels_any_gt3": 18436,
+    "pixels_any_gt10": 0,
+    "pixel_count": 4233600
+  },
+  "combat": {
+    "mean_absolute_8bit": 0.03551610922146636,
+    "p99_absolute_8bit": 1.0,
+    "max_absolute_8bit": 61,
+    "pixels_any_gt3": 31,
+    "pixels_any_gt10": 12,
+    "pixel_count": 4233600
+  }
+}

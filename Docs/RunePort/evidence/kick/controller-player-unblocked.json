@@ -1,0 +1,12 @@
+{
+  "mode": "player-unblocked",
+  "hits": "1",
+  "blocks": "0",
+  "health_before": "100",
+  "health_after": "95",
+  "max_distance": "83.3285",
+  "cooldown": "0.583625",
+  "state": "PlayerWalking",
+  "controller": true,
+  "passed": true
+}

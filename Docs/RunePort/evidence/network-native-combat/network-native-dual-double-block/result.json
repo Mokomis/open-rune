@@ -1,0 +1,15 @@
+{
+  "fixture": "dual",
+  "touch_gesture": null,
+  "platform": "macOS x2",
+  "latency_each_way_ms": 60,
+  "expected_observed_mask": 7,
+  "profiles": [
+    [
+      "OPEN_RUNE_CLIENT_PROFILE frames=900 fps=57.741999 mean_ms=17.318417 p95_ms=20.146500 input_ms=0.104832 network_ms=0.367098 presentation_ms=0.357902 render_ms=16.332734 pacing_ms=0.155851 entities=40 camera=443.625000,297.375000,78.000000,49152,0 world_features=0 msaa=2 scale=1.000000"
+    ],
+    [
+      "OPEN_RUNE_CLIENT_PROFILE frames=900 fps=57.356340 mean_ms=17.434864 p95_ms=20.347459 input_ms=0.068855 network_ms=0.391448 presentation_ms=0.363966 render_ms=16.430830 pacing_ms=0.179765 entities=40 camera=443.625000,-147.625000,78.000000,16384,0 world_features=0 msaa=2 scale=1.000000"
+    ]
+  ]
+}

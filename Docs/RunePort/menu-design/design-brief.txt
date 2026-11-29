@@ -1,0 +1,10 @@
+Rune menu mockups — design proposal
+
+Direction: modern dark iron, subtle Norse carving, amber focus, ivory readable text.
+Screens: pause menu, Video, Audio, Enhancements.
+Enhancements duplicates the same underlying Video/Audio/performance settings, not separate copies of their saved values.
+Current features: bloom/color, adaptive sharpening, 16x filtering, shadow/midtone lift, generated surface detail, optional surface depth, environmental reverb/muffling, headphone spatial audio, 75% upscaling, 120 FPS frame pacing, Dive control, campaign save/load.
+Dive belongs in Controls alongside movement, attack, jump, block, throw and use. Save/load belongs in the pause menu. Test-arena and profiling controls belong in a separate developer area.
+Proposed menu controls such as volume sliders and a visible frame-rate selector still need wiring and validation; these images do not claim an implemented UI.
+Original-effects comparison should preserve resolution and frame-rate choices. Mockup values are examples, not a readback of tablet preferences.
+Generated with the built-in Image Generation tool. No engine or device changes made for these concepts.

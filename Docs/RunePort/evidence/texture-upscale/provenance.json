@@ -1,0 +1,32 @@
+{
+  "source_files": {
+    "SurrealEngine/RuneTextureExport.h": "66eb28421e7a574dd3a5a9e37c2b16704ea291d7373e36e0ca98bef161f9a246",
+    "Tools/RuneTextures/export_all.py": "9006f45fada6d33620f6ae5322c331e8672b9f329029ca9ce2ccecd7b6a60d53",
+    "Tools/RuneTextures/preview.py": "d06efa36515a9ecc2d4338b933c2d3ead4b08ea86b29e2b3105cc29d186b29b0",
+    "Tools/RuneTextures/test_tiling.py": "621391bd5edbfaed4357a7b3d5590b210c99a8b7f626688ba854d505b2d6bb84",
+    "Tools/RuneTextures/upscale.py": "1a79dd3de21e714868af51dd4330532083372d61867bc1b23281a4a75178d56a",
+    "Tools/RuneTextures/verify_pack.py": "09a3a42e5a27e060c9e428dc7eb7e7a3718551c16b49312f37b27aabbf582d41"
+  },
+  "recipe": {
+    "version": 2,
+    "model": "realesr-general-x4v3",
+    "denoise": 0.25,
+    "weights": {
+      "realesr-general-x4v3.pth": "8dc7edb9ac80ccdc30c3a5dca6616509367f05fbc184ad95b731f05bece96292",
+      "realesr-general-wdn-x4v3.pth": "1641f8c4464b9f097c9fdda5589273713f67cf59f3d909e0bd688f0cee269dca"
+    },
+    "tile": 256,
+    "halo": 40,
+    "scales": [
+      2,
+      4
+    ],
+    "alpha": "original palette-zero nearest sidecar; masked RGBA uses bilinear original coverage and nearest opaque RGB dilation",
+    "selection": null,
+    "torch": "2.14.1"
+  },
+  "original_packages_unchanged_after_export": true,
+  "source_package_count": 171,
+  "runtime_integrated": false,
+  "android_tested": false
+}

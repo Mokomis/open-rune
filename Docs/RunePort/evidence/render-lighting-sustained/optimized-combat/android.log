@@ -1,0 +1,348 @@
+Game: Rune Classic (Version: 1.11)
+Loaded Engine settings
+Loaded key bindings
+SHA1Sums of some system files:
+Core.u: 855ddda943e614473ad4d07707745eededf61e16
+Engine.u: 068b818ffbbfa7d698715c1fb727ea521285b3f5
+ANDROID_PACING extension=VK_GOOGLE_display_timing
+RUNE_TEXTURE_FILTER requested=8.000000 applied=8.000000
+RUNE_SHADOW_GROUPING enabled=0
+RUNE_VULKAN_INPASS_RESOLVE enabled=0
+RUNE_VULKAN_OMIT_HIT enabled=1
+RUNE_VULKAN_DISCARD_HIT enabled=0
+RUNE_VULKAN_OVERLAP enabled=1
+RUNE_LIGHTING_CULL enabled=1
+RUNE_OPAQUE_EARLY_DEPTH enabled=1
+RUNE_LIGHTING_PRECISION relaxed=1
+Vulkan device: Adreno (TM) 829
+Vulkan device type: integrated gpu
+Vulkan version: 1.4.295 (api) 512.842.44 (driver)
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+RUNE_AUDIO_EFX available=1
+Audio device initialized
+Loaded level Entry.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Entry.Mutator0
+Loaded level DM-Hildir.run with game class RuneMultiPlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is DM-Hildir.Mutator1
+Login: Ragnar
+Logged in pawn Ragnar
+RUNE_UPSCALE mode=native scale=1.000000
+RUNE_TEXTURE_PACK quality=2
+RUNE_WORLD_FEATURES code=8103
+RUNE_CLARITY code=7 sharp=3 shadows=0 anisotropy=16.000000
+RUNE_VISUAL mode=enhanced
+RUNE_MENU msaa=2
+RUNE_MENU pacing=1 target_fps=144
+Accessed None
+at WindowConsole.CloseUWindow line 265: Root.GetPlayerOwner().Typing(false)
+at RuneConsole.CloseUWindow line 34: CloseUWindow()
+RUNE_MENU paused=1 level_time=0.000000 x=-178.519501 y=-790.986389 z=82.099182
+RUNE_AUDIO_HRTF requested=0 active=0 reset=1
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+RUNE_AUDIO_ENV enabled=1 zone=12 wet=0.240000 decay=1.200000
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_MENU_AUDIO master=100 music=63 effects=75
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000 samples=4
+Unknown command: LANGUAGE
+RUNE_TEXTURE_PACK_INDEX entries=4
+RUNE_TEXTURE_PACK_LOADED id=village.varchdoor channel=color format=astc size=1024x1024 mips=11 budget_bytes=691824
+RUNE_TEXTURE_PACK_LOADED id=weapons.handaxehandaxe channel=masked format=astc size=1024x512 mips=11 budget_bytes=1072352
+RUNE_MATERIAL_MAP texture=GothicDwarf.wallbase profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Village.Mblm4_d profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=Village.vwall_03 profile=0 size=256x256
+RUNE_MATERIAL_GENERATED package=Wood texture=Wd27_c size=128x128
+RUNE_MATERIAL_MAP texture=Wood.Wd27_c profile=2 size=128x128
+RUNE_TEXTURE_PACK_LOADED id=village.varchdoor channel=normal format=astc size=1024x1024 mips=11 budget_bytes=2536016
+RUNE_TEXTURE_PACK_LOADED id=village.varchdoor channel=response format=astc size=1024x1024 mips=11 budget_bytes=3999680
+RUNE_MATERIAL_MAP texture=GothicDwarf.Loki09 profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Village.vwall_04 profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=Village.wdwall_15 profile=0 size=256x128
+RUNE_MATERIAL_MAP texture=Hell.Hwall_54 profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=GothicDwarf.STONEWALLApcx profile=1 size=256x256
+RUNE_MATERIAL_MAP texture=GothicDwarf.gridtestingB profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=GothicDwarf.GOTHCEILING profile=4 size=256x256
+RUNE_MATERIAL_GENERATED package=Wood texture=PLNK1a_c size=128x128
+RUNE_MATERIAL_MAP texture=Wood.PLNK1a_c profile=2 size=128x128
+RUNE_MATERIAL_MAP texture=Players.Ragnarragd_torso profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Players.Ragnarragd_legs profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Players.Ragnarragd_arms profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Players.RagnarRagd_head profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=weapons.WorkHammerd_work_hammer profile=3 size=256x256
+RUNE_MATERIAL_GENERATED package=Wood texture=Wd25_d size=256x256
+RUNE_MATERIAL_MAP texture=Wood.Wd25_d profile=2 size=256x256
+RUNE_MATERIAL_MAP texture=objects.LegOMeatleg_o_meat profile=0 size=64x64
+Unknown command: LANGUAGE
+Unknown command: ISADDON
+ANDROID_SWAPCHAIN requested=2520x1680 current=2520x1680 buffer=1680x2520 transform=2
+ANDROID_PACING active=1 initialized=1 target_fps=144 refresh_ns=6944443 library=androidx-2.1.3
+ANDROID_PRESENT images=5 mode=1
+RUNE_TEXTURE_FILTER requested=16.000000 applied=16.000000
+Loaded level DM-Hildir.run with game class RuneMultiPlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=?game=RuneI.RuneMultiPlayer
+Base Mutator is DM-Hildir.Mutator2
+RUNE_MENU pacing=1 target_fps=144
+OPEN_RUNE_CLIENT_JOINED owned=1 actors=29
+RUNE_AUDIO_ENV enabled=1 zone=3 wet=0.240000 decay=1.200000
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_TEXTURE_PACK_INDEX entries=4
+RUNE_TEXTURE_PACK_LOADED id=village.varchdoor channel=color format=astc size=1024x1024 mips=11 budget_bytes=691824
+RUNE_MATERIAL_MAP texture=GothicDwarf.Loki09 profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=GothicDwarf.wallbase profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=GothicDwarf.GOTHCEILING profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Village.vwall_03 profile=0 size=256x256
+RUNE_TEXTURE_PACK_LOADED id=village.varchdoor channel=normal format=astc size=1024x1024 mips=11 budget_bytes=2155488
+RUNE_TEXTURE_PACK_LOADED id=village.varchdoor channel=response format=astc size=1024x1024 mips=11 budget_bytes=3619152
+RUNE_MATERIAL_MAP texture=GothicDwarf.gridtestingB profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=GothicDwarf.STONEWALLApcx profile=1 size=256x256
+RUNE_MATERIAL_MAP texture=Hell.Hwall_54 profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=Village.vwall_04 profile=0 size=256x256
+RUNE_MATERIAL_GENERATED package=Wood texture=Wd27_c size=128x128
+RUNE_MATERIAL_MAP texture=Wood.Wd27_c profile=2 size=128x128
+RUNE_MATERIAL_MAP texture=objects.Levertrigger_pull profile=0 size=128x128
+RUNE_MATERIAL_MAP texture=objects.LegOMeatleg_o_meat profile=0 size=64x64
+RUNE_MATERIAL_MAP texture=weapons.VikingShieldviking_shield profile=3 size=128x128
+RUNE_TEXTURE_PACK_LOADED id=weapons.handaxehandaxe channel=masked format=astc size=1024x512 mips=11 budget_bytes=3999680
+RUNE_TEXTURE_PACK_LOADED id=weapons.handaxehandaxe channel=normal format=astc size=1024x512 mips=11 budget_bytes=4764304
+RUNE_TEXTURE_PACK_LOADED id=weapons.handaxehandaxe channel=response format=astc size=1024x512 mips=11 budget_bytes=5528928
+RUNE_MATERIAL_MAP texture=Players.Ragnarragd_torso profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Players.Ragnarragd_legs profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Players.Ragnarragd_arms profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Players.RagnarRagd_head profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=weapons.broadswordv_broad profile=3 size=128x256
+OPEN_RUNE_CLIENT_ACTION id=1 status=1
+OPEN_RUNE_CLIENT_ACTION id=1 status=8
+RUNE_MATERIAL_MAP texture=weapons.RustyMacerusty_mace profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=Village.Vwall_07 profile=0 size=256x256
+RUNE_VULKAN_PROFILE uploads_ms=0.003871 acquire_ms=0.038062 encode_ms=0.026511 submit_ms=0.221348 present_ms=2.813503 fence_ms=1.623308 gpu_interval_ms=7.106083 gpu_wait_ms=0.000819 gpu_scene_ms=5.554098 gpu_present_ms=1.551166 gpu_samples=600
+RUNE_RENDER_PROFILE scene_ms=3.264663 unlock_ms=4.974047
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=99.664236 mean_ms=10.033689 p95_ms=10.957552 input_ms=0.006600 network_ms=0.156109 presentation_ms=0.290047 render_ms=9.580707 pacing_ms=0.000226 entities=29 camera=443.625000,297.375000,78.000000,49152,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_ACTION id=2 status=8
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=100.326928 mean_ms=9.967414 p95_ms=10.645885 input_ms=0.006174 network_ms=0.155787 presentation_ms=0.290848 render_ms=9.514421 pacing_ms=0.000184 entities=29 camera=443.625000,297.375000,78.000000,49152,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_ACTION id=3 status=1
+OPEN_RUNE_CLIENT_ACTION id=3 status=8
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=99.989799 mean_ms=10.001020 p95_ms=11.176250 input_ms=0.006683 network_ms=0.156783 presentation_ms=0.286549 render_ms=9.550824 pacing_ms=0.000181 entities=29 camera=443.625000,297.375000,78.000000,49152,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=98.719790 mean_ms=10.129681 p95_ms=10.814740 input_ms=0.007041 network_ms=0.169106 presentation_ms=0.304754 render_ms=9.648592 pacing_ms=0.000188 entities=29 camera=443.625000,297.375000,78.000000,49152,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_ACTION id=4 status=8
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=95.838382 mean_ms=10.434233 p95_ms=11.134688 input_ms=0.007148 network_ms=0.181527 presentation_ms=0.319097 render_ms=9.926274 pacing_ms=0.000187 entities=31 camera=443.180756,297.249756,78.000000,49170,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_ACTION id=5 status=8
+OPEN_RUNE_CLIENT_CONTACT move=1 health=56
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=93.986369 mean_ms=10.639841 p95_ms=11.240052 input_ms=0.007825 network_ms=0.177963 presentation_ms=0.304513 render_ms=10.149355 pacing_ms=0.000185 entities=31 camera=443.198486,303.249756,78.000000,49169,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_CONTACT move=2 health=56
+OPEN_RUNE_CLIENT_ACTION id=6 status=8
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=92.196741 mean_ms=10.846370 p95_ms=11.673907 input_ms=0.008403 network_ms=0.175533 presentation_ms=0.304030 render_ms=10.358213 pacing_ms=0.000191 entities=31 camera=442.878357,309.374329,78.000000,49180,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_CONTACT move=1 health=5
+RUNE_MATERIAL_MAP texture=Village.wdwall_15 profile=0 size=256x128
+OPEN_RUNE_CLIENT_ACTION id=7 status=8
+OPEN_RUNE_CLIENT_CONTACT move=2 health=5
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=91.413358 mean_ms=10.939320 p95_ms=11.466198 input_ms=0.008278 network_ms=0.176681 presentation_ms=0.301291 render_ms=10.452897 pacing_ms=0.000173 entities=31 camera=442.663818,409.374420,77.125000,49178,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=89.695918 mean_ms=11.148779 p95_ms=11.677968 input_ms=0.008494 network_ms=0.161503 presentation_ms=0.274260 render_ms=10.704364 pacing_ms=0.000160 entities=31 camera=442.699280,415.499512,77.125000,49176,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_ACTION id=8 status=1
+OPEN_RUNE_CLIENT_ACTION id=8 status=8
+OPEN_RUNE_CLIENT_CONTACT move=1 health=-2
+OPEN_RUNE_CLIENT_ACTION id=9 status=9
+OPEN_RUNE_CLIENT_ACTION id=10 status=8
+OPEN_RUNE_CLIENT_RESPAWN life=2 health=100
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=13 blocked=1
+RUNE_AUDIO_OCCLUSION channel=14 blocked=1
+RUNE_MATERIAL_MAP texture=Village.VWALL20 profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=Village.VWALL23 profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=weapons.WorkHammerd_work_hammer profile=3 size=256x256
+RUNE_MATERIAL_GENERATED package=Wood texture=Wd25_d size=256x256
+RUNE_MATERIAL_MAP texture=Wood.Wd25_d profile=2 size=256x256
+RUNE_MATERIAL_MAP texture=weapons.workswordDwarf_work_sword profile=3 size=128x256
+RUNE_AUDIO_ENV enabled=1 zone=11 wet=0.280000 decay=1.200000
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=88.730478 mean_ms=11.270085 p95_ms=12.763125 input_ms=0.007818 network_ms=0.100157 presentation_ms=0.190381 render_ms=10.971551 pacing_ms=0.000178 entities=32 camera=-945.084045,-103.032913,78.000069,4104,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_ACTION id=11 status=8
+OPEN_RUNE_CLIENT_CONTACT move=2 health=100
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=85.482966 mean_ms=11.698237 p95_ms=13.528021 input_ms=0.006536 network_ms=0.184309 presentation_ms=0.339498 render_ms=11.167708 pacing_ms=0.000186 entities=32 camera=-945.083618,-102.929947,78.000000,4094,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_ACTION id=12 status=8
+OPEN_RUNE_CLIENT_CONTACT move=1 health=93
+RUNE_MATERIAL_MAP texture=Village.Mblm4_d profile=0 size=256x256
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=90.397071 mean_ms=11.062305 p95_ms=12.722709 input_ms=0.005880 network_ms=0.183328 presentation_ms=0.346237 render_ms=10.526681 pacing_ms=0.000180 entities=32 camera=-945.741638,-156.605515,78.000000,12923,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_ACTION id=13 status=8
+OPEN_RUNE_CLIENT_CONTACT move=2 health=93
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=104.872100 mean_ms=9.535425 p95_ms=11.097500 input_ms=0.008322 network_ms=0.140404 presentation_ms=0.285814 render_ms=9.100711 pacing_ms=0.000173 entities=32 camera=-945.744019,-156.778732,78.000000,12947,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_CONTACT move=1 health=93
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=99.047427 mean_ms=10.096173 p95_ms=12.025364 input_ms=0.008050 network_ms=0.157490 presentation_ms=0.307270 render_ms=9.623186 pacing_ms=0.000178 entities=32 camera=-945.744812,-156.962006,78.000000,12955,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_ACTION id=14 status=8
+OPEN_RUNE_CLIENT_CONTACT move=2 health=90
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=103.699661 mean_ms=9.643233 p95_ms=11.957291 input_ms=0.008077 network_ms=0.137755 presentation_ms=0.292639 render_ms=9.204585 pacing_ms=0.000178 entities=33 camera=-945.744812,-156.962006,78.000000,12955,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_ACTION id=15 status=8
+OPEN_RUNE_CLIENT_CONTACT move=1 health=46
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=98.785811 mean_ms=10.122911 p95_ms=11.905365 input_ms=0.007633 network_ms=0.152581 presentation_ms=0.315713 render_ms=9.646805 pacing_ms=0.000179 entities=33 camera=-945.744812,-156.962006,78.000000,12955,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_CONTACT move=2 health=46
+OPEN_RUNE_CLIENT_ACTION id=16 status=8
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=97.567099 mean_ms=10.249357 p95_ms=12.263178 input_ms=0.007961 network_ms=0.155596 presentation_ms=0.302796 render_ms=9.782818 pacing_ms=0.000185 entities=32 camera=-945.744812,-156.962006,78.000000,12955,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_ACTION id=17 status=8
+OPEN_RUNE_CLIENT_CONTACT move=1 health=2
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=100.853947 mean_ms=9.915328 p95_ms=11.865104 input_ms=0.007115 network_ms=0.149230 presentation_ms=0.300980 render_ms=9.457826 pacing_ms=0.000178 entities=32 camera=-949.713684,-153.058609,78.000000,12964,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_CONTACT move=2 health=2
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=96.667367 mean_ms=10.344753 p95_ms=12.466979 input_ms=0.008602 network_ms=0.157824 presentation_ms=0.300384 render_ms=9.877757 pacing_ms=0.000186 entities=32 camera=-949.713684,-153.058609,78.000000,12964,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_ACTION id=18 status=8
+OPEN_RUNE_CLIENT_CONTACT move=1 health=-5
+OPEN_RUNE_CLIENT_ACTION id=19 status=9
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=98.932966 mean_ms=10.107854 p95_ms=12.583177 input_ms=0.007789 network_ms=0.146416 presentation_ms=0.280216 render_ms=9.673246 pacing_ms=0.000186 entities=31 camera=-949.713684,-153.058609,78.000000,12964,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_ACTION id=20 status=1
+OPEN_RUNE_CLIENT_ACTION id=20 status=8
+OPEN_RUNE_CLIENT_RESPAWN life=3 health=100
+RUNE_AUDIO_OCCLUSION channel=7 blocked=1
+RUNE_AUDIO_OCCLUSION channel=8 blocked=1
+RUNE_MATERIAL_MAP texture=GothicDwarf.LOKIALCOVE profile=4 size=128x128
+RUNE_MATERIAL_MAP texture=GothicDwarf.Wall05 profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=GothicDwarf.DSTONEFLOOR_151 profile=1 size=256x256
+RUNE_MATERIAL_MAP texture=objects.Steinstein profile=0 size=128x128
+RUNE_MATERIAL_GENERATED package=Wood texture=PLNK1a_c size=128x128
+RUNE_MATERIAL_MAP texture=Wood.PLNK1a_c profile=2 size=128x128
+RUNE_AUDIO_ENV enabled=1 zone=1 wet=0.280000 decay=1.200000
+OPEN_RUNE_CLIENT_ACTION id=21 status=8
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=97.017592 mean_ms=10.307409 p95_ms=12.009740 input_ms=0.008249 network_ms=0.112366 presentation_ms=0.206140 render_ms=9.980434 pacing_ms=0.000219 entities=33 camera=497.083435,1581.132446,78.000000,28679,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_CONTACT move=2 health=100
+OPEN_RUNE_CLIENT_ACTION id=22 status=1
+OPEN_RUNE_CLIENT_ACTION id=22 status=8
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=85.919527 mean_ms=11.638798 p95_ms=12.186146 input_ms=0.009047 network_ms=0.202867 presentation_ms=0.328821 render_ms=11.097867 pacing_ms=0.000196 entities=33 camera=497.083069,1581.306641,78.000000,28688,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_CONTACT move=1 health=93
+OPEN_RUNE_CLIENT_ACTION id=23 status=8
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=86.365283 mean_ms=11.578727 p95_ms=12.160365 input_ms=0.008754 network_ms=0.219984 presentation_ms=0.360231 render_ms=10.989559 pacing_ms=0.000200 entities=33 camera=497.086182,1579.950317,78.000000,28611,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_CONTACT move=2 health=93
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=87.420792 mean_ms=11.438926 p95_ms=11.995677 input_ms=0.008832 network_ms=0.219329 presentation_ms=0.358068 render_ms=10.852483 pacing_ms=0.000214 entities=33 camera=497.086182,1579.950317,78.000000,28611,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_ACTION id=24 status=1
+OPEN_RUNE_CLIENT_ACTION id=24 status=8
+OPEN_RUNE_CLIENT_CONTACT move=1 health=86
+OPEN_RUNE_CLIENT_CONTACT move=2 health=83
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=90.656225 mean_ms=11.030682 p95_ms=11.838750 input_ms=0.009151 network_ms=0.238500 presentation_ms=0.388701 render_ms=10.394109 pacing_ms=0.000220 entities=34 camera=497.491302,1532.220337,77.500000,22500,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_ACTION id=25 status=8
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=91.721256 mean_ms=10.902598 p95_ms=11.460313 input_ms=0.008641 network_ms=0.217258 presentation_ms=0.360826 render_ms=10.315667 pacing_ms=0.000206 entities=34 camera=497.491302,1532.220337,78.000000,22500,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_CONTACT move=1 health=83
+OPEN_RUNE_CLIENT_CONTACT move=2 health=83
+OPEN_RUNE_CLIENT_ACTION id=26 status=8
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=91.638294 mean_ms=10.912468 p95_ms=11.560261 input_ms=0.008710 network_ms=0.209385 presentation_ms=0.363984 render_ms=10.330174 pacing_ms=0.000216 entities=33 camera=497.491302,1532.220337,78.000000,22500,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_ACTION id=27 status=8
+OPEN_RUNE_CLIENT_CONTACT move=1 health=39
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=91.780549 mean_ms=10.895555 p95_ms=11.455312 input_ms=0.008195 network_ms=0.233080 presentation_ms=0.382692 render_ms=10.271379 pacing_ms=0.000209 entities=33 camera=497.491302,1532.220337,78.000000,22500,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_CONTACT move=2 health=39
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=91.212349 mean_ms=10.963428 p95_ms=11.564063 input_ms=0.008612 network_ms=0.230994 presentation_ms=0.383922 render_ms=10.339689 pacing_ms=0.000212 entities=33 camera=497.491302,1532.220337,78.000000,22500,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_ACTION id=28 status=8
+OPEN_RUNE_CLIENT_CONTACT move=1 health=32
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=92.173611 mean_ms=10.849092 p95_ms=11.423698 input_ms=0.008486 network_ms=0.244582 presentation_ms=0.423548 render_ms=10.172224 pacing_ms=0.000253 entities=32 camera=497.843048,1426.289673,77.250000,18843,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_CONTACT move=2 health=29
+OPEN_RUNE_CLIENT_ACTION id=29 status=9
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=67.125500 mean_ms=14.897468 p95_ms=18.460260 input_ms=0.013497 network_ms=0.404044 presentation_ms=0.503811 render_ms=13.975756 pacing_ms=0.000360 entities=31 camera=497.841309,1426.823975,77.250000,18860,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_ACTION id=30 status=8
+OPEN_RUNE_CLIENT_RESPAWN life=4 health=100
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=13 blocked=1
+RUNE_AUDIO_ENV enabled=1 zone=3 wet=0.240000 decay=1.200000
+OPEN_RUNE_CLIENT_CONTACT move=1 health=93
+OPEN_RUNE_CLIENT_ACTION id=31 status=8
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=59.402996 mean_ms=16.834168 p95_ms=18.826302 input_ms=0.012143 network_ms=0.313232 presentation_ms=0.408219 render_ms=16.100194 pacing_ms=0.000379 entities=33 camera=-1041.000000,-65.750000,350.000000,0,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_CONTACT move=2 health=93
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=86.955811 mean_ms=11.500094 p95_ms=16.958697 input_ms=0.007072 network_ms=0.179699 presentation_ms=0.293020 render_ms=11.020121 pacing_ms=0.000181 entities=33 camera=-1041.000000,-65.750000,350.000000,0,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_ACTION id=32 status=8
+OPEN_RUNE_CLIENT_CONTACT move=1 health=86
+OPEN_RUNE_CLIENT_CONTACT move=2 health=83
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=102.067734 mean_ms=9.797416 p95_ms=10.599167 input_ms=0.007296 network_ms=0.134978 presentation_ms=0.264632 render_ms=9.390341 pacing_ms=0.000168 entities=33 camera=-1041.000000,-65.901848,350.000000,35,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_ACTION id=33 status=1
+OPEN_RUNE_CLIENT_ACTION id=33 status=8
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=97.034924 mean_ms=10.305568 p95_ms=11.064531 input_ms=0.008530 network_ms=0.170501 presentation_ms=0.307827 render_ms=9.818504 pacing_ms=0.000206 entities=33 camera=-1041.000000,-65.901848,350.000000,35,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_CONTACT move=1 health=83
+OPEN_RUNE_CLIENT_ACTION id=34 status=1
+OPEN_RUNE_CLIENT_ACTION id=34 status=8
+OPEN_RUNE_CLIENT_CONTACT move=2 health=80
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=93.464183 mean_ms=10.699286 p95_ms=12.293177 input_ms=0.008814 network_ms=0.195541 presentation_ms=0.341891 render_ms=10.152843 pacing_ms=0.000197 entities=34 camera=-1041.000000,-65.901848,350.000000,35,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_ACTION id=35 status=8
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=93.838467 mean_ms=10.656611 p95_ms=12.363594 input_ms=0.008947 network_ms=0.193114 presentation_ms=0.339495 render_ms=10.114870 pacing_ms=0.000186 entities=34 camera=-1041.000000,-65.901848,350.000000,35,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_CONTACT move=1 health=36
+OPEN_RUNE_CLIENT_CONTACT move=2 health=36
+OPEN_RUNE_CLIENT_ACTION id=36 status=1
+OPEN_RUNE_CLIENT_ACTION id=36 status=8
+OPEN_RUNE_CLIENT_ACTION id=37 status=9
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=66.589888 mean_ms=15.017295 p95_ms=17.730104 input_ms=0.011347 network_ms=0.304544 presentation_ms=0.397399 render_ms=14.303755 pacing_ms=0.000250 entities=33 camera=-1041.000000,-65.901848,350.000000,35,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_ACTION id=38 status=8
+OPEN_RUNE_CLIENT_RESPAWN life=5 health=100
+RUNE_AUDIO_ENV enabled=1 zone=8 wet=0.280000 decay=1.200000
+RUNE_MATERIAL_MAP texture=weapons.DarkShielddviking_shield profile=3 size=256x256
+OPEN_RUNE_CLIENT_ACTION id=39 status=8
+OPEN_RUNE_CLIENT_CONTACT move=1 health=100
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=57.241107 mean_ms=17.469963 p95_ms=19.282968 input_ms=0.013091 network_ms=0.413863 presentation_ms=0.453011 render_ms=16.589643 pacing_ms=0.000354 entities=35 camera=-1721.000000,326.375000,94.000000,0,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_CONTACT move=2 health=100
+OPEN_RUNE_CLIENT_ACTION id=40 status=8
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=65.955016 mean_ms=15.161849 p95_ms=19.187812 input_ms=0.011121 network_ms=0.457016 presentation_ms=0.514664 render_ms=14.178758 pacing_ms=0.000289 entities=35 camera=-1721.000000,326.375000,94.000000,0,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_ACTION id=41 status=8
+OPEN_RUNE_CLIENT_CONTACT move=1 health=56
+OPEN_RUNE_CLIENT_CONTACT move=2 health=56
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=100.796962 mean_ms=9.920934 p95_ms=10.736562 input_ms=0.007291 network_ms=0.178226 presentation_ms=0.312682 render_ms=9.422550 pacing_ms=0.000185 entities=35 camera=-1721.000000,326.375000,94.000000,0,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_ACTION id=42 status=1
+OPEN_RUNE_CLIENT_ACTION id=42 status=8
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=94.235951 mean_ms=10.611661 p95_ms=11.217865 input_ms=0.008196 network_ms=0.209415 presentation_ms=0.345777 render_ms=10.048085 pacing_ms=0.000187 entities=35 camera=-1721.000000,326.375000,94.000000,0,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_CONTACT move=1 health=49
+OPEN_RUNE_CLIENT_ACTION id=43 status=8
+OPEN_RUNE_CLIENT_CONTACT move=2 health=49
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=94.061077 mean_ms=10.631390 p95_ms=11.172969 input_ms=0.008380 network_ms=0.190861 presentation_ms=0.322115 render_ms=10.109851 pacing_ms=0.000183 entities=36 camera=-1721.000000,326.238861,94.000000,15,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=92.922617 mean_ms=10.761643 p95_ms=11.276041 input_ms=0.008851 network_ms=0.198205 presentation_ms=0.337885 render_ms=10.216513 pacing_ms=0.000188 entities=36 camera=-1721.000000,326.101959,94.000000,31,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_CONTACT move=1 health=49
+OPEN_RUNE_CLIENT_ACTION id=44 status=8
+OPEN_RUNE_CLIENT_CONTACT move=2 health=46
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=92.682849 mean_ms=10.789483 p95_ms=11.257240 input_ms=0.008234 network_ms=0.181024 presentation_ms=0.310183 render_ms=10.289859 pacing_ms=0.000182 entities=35 camera=-1721.000000,326.101959,94.000000,31,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_ACTION id=45 status=8
+OPEN_RUNE_CLIENT_CONTACT move=1 health=46
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=61.285646 mean_ms=16.317034 p95_ms=18.914792 input_ms=0.013569 network_ms=0.515381 presentation_ms=0.561868 render_ms=15.225905 pacing_ms=0.000312 entities=35 camera=-1721.000000,325.965637,94.000000,47,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_CONTACT move=2 health=46
+OPEN_RUNE_CLIENT_ACTION id=46 status=8
+OPEN_RUNE_CLIENT_ACTION id=47 status=8
+OPEN_RUNE_CLIENT_CONTACT move=1 health=46
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=55.921732 mean_ms=17.882136 p95_ms=19.186875 input_ms=0.014295 network_ms=0.591326 presentation_ms=0.619314 render_ms=16.656744 pacing_ms=0.000456 entities=35 camera=-1721.000000,325.965637,94.000000,47,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_CONTACT move=2 health=46
+OPEN_RUNE_CLIENT_ACTION id=48 status=8
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=70.698988 mean_ms=14.144474 p95_ms=18.797292 input_ms=0.011073 network_ms=0.420534 presentation_ms=0.504802 render_ms=13.207788 pacing_ms=0.000277 entities=34 camera=-1721.000000,325.965637,94.000000,47,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_CONTACT move=1 health=39
+OPEN_RUNE_CLIENT_CONTACT move=2 health=36
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=104.284524 mean_ms=9.589151 p95_ms=10.289375 input_ms=0.007289 network_ms=0.159358 presentation_ms=0.296018 render_ms=9.126289 pacing_ms=0.000196 entities=34 camera=-1721.000000,325.419586,94.000000,110,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=97.472536 mean_ms=10.259300 p95_ms=10.872031 input_ms=0.008742 network_ms=0.190596 presentation_ms=0.337818 render_ms=9.721876 pacing_ms=0.000268 entities=34 camera=-1721.000000,325.419586,94.000000,110,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_CONTACT move=1 health=29
+RUNE_MATERIAL_MAP texture=Hell.triggerplate03 profile=0 size=128x128
+OPEN_RUNE_CLIENT_CONTACT move=2 health=26
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=94.101002 mean_ms=10.626879 p95_ms=11.153750 input_ms=0.007937 network_ms=0.191822 presentation_ms=0.324939 render_ms=10.102004 pacing_ms=0.000177 entities=34 camera=-1721.000244,324.190002,94.000000,253,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=92.970402 mean_ms=10.756111 p95_ms=11.260990 input_ms=0.008512 network_ms=0.189967 presentation_ms=0.315859 render_ms=10.241592 pacing_ms=0.000182 entities=34 camera=-1721.000244,324.190002,94.000000,253,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_CONTACT move=1 health=19
+OPEN_RUNE_CLIENT_CONTACT move=2 health=16
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=67.244582 mean_ms=14.871086 p95_ms=18.692240 input_ms=0.012243 network_ms=0.441131 presentation_ms=0.520679 render_ms=13.896702 pacing_ms=0.000331 entities=34 camera=-1721.001465,321.731293,94.000000,538,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_CONTACT move=1 health=9
+OPEN_RUNE_CLIENT_CONTACT move=2 health=6
+OPEN_RUNE_CLIENT_PROFILE frames=600 fps=56.118060 mean_ms=17.819575 p95_ms=19.085989 input_ms=0.014321 network_ms=0.637935 presentation_ms=0.657200 render_ms=16.509701 pacing_ms=0.000419 entities=34 camera=-1721.006836,316.266785,94.000000,1168,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_PREDICTION enabled=1 frames=30340 lead_frames=0 max_lead=15.0915 checkpoints=11294 replay_steps=805170 max_correction=30.9152 resets=822 bounded=5 unsupported=818 missing=0 stale=0 future=0
+OPEN_RUNE_CLIENT_STOP frames=32951 worlds=11298 contacts=54 movement=2171.67 death=1 respawn=1 life=5
+Loaded level DM-Hildir.run with game class RuneMultiPlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is DM-Hildir.Mutator3
+Login: Ragnar
+Logged in pawn Ragnar
+RUNE_AUDIO_ENV enabled=1 zone=1 wet=0.240000 decay=1.200000
+RUNE_AUDIO_OCCLUSION channel=14 blocked=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+Unknown command: LANGUAGE
+RUNE_TEXTURE_PACK_INDEX entries=4
+RUNE_TEXTURE_PACK_LOADED id=village.varchdoor channel=color format=astc size=1024x1024 mips=11 budget_bytes=691824
+RUNE_TEXTURE_PACK_LOADED id=weapons.handaxehandaxe channel=masked format=astc size=1024x512 mips=11 budget_bytes=1072352
+RUNE_MATERIAL_MAP texture=Village.Mblm4_d profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=Village.vwall_03 profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=GothicDwarf.wallbase profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=GothicDwarf.Loki09 profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=GothicDwarf.LOKIALCOVE profile=4 size=128x128
+RUNE_MATERIAL_MAP texture=GothicDwarf.STONEWALLApcx profile=1 size=256x256
+RUNE_MATERIAL_MAP texture=GothicDwarf.dwarfwall01_d profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=GothicDwarf.Wall05 profile=4 size=256x256
+RUNE_TEXTURE_PACK_LOADED id=village.varchdoor channel=normal format=astc size=1024x1024 mips=11 budget_bytes=2536016
+RUNE_TEXTURE_PACK_LOADED id=village.varchdoor channel=response format=astc size=1024x1024 mips=11 budget_bytes=3999680
+RUNE_MATERIAL_MAP texture=GothicDwarf.gridtestingB profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=weapons.TrialMacetrialpit_mace profile=0 size=128x256
+RUNE_TEXTURE_PACK_LOADED id=weapons.handaxehandaxe channel=normal format=astc size=1024x512 mips=11 budget_bytes=4764304
+RUNE_TEXTURE_PACK_LOADED id=weapons.handaxehandaxe channel=response format=astc size=1024x512 mips=11 budget_bytes=5528928
+RUNE_MATERIAL_MAP texture=Players.Ragnarragd_torso profile=4 size=256x256

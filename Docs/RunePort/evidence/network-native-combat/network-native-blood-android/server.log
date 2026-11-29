@@ -1,0 +1,53 @@
+Loaded level DM-Hildir.run with game class RuneMultiPlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=?game=RuneI.RuneMultiPlayer?FragLimit=0?TimeLimit=0
+Base Mutator is DM-Hildir.Mutator0
+FragLimit 0
+TimeLimit 0
+Login: Player 1
+Logged in pawn Ragnar
+Login: Player 2
+Logged in pawn Ragnar
+Getting None, None, None, None
+OPEN_RUNE_SERVER_READY players=2 map=DM-Hildir invitations=/var/folders/xm/35tgq_414yj4b_kl17klqhkm0000gn/T/open-rune-native-net-v20vk_h6/invitations
+OPEN_RUNE_SCORE round=1 phase=1 p1=0,0 p2=0,0
+OPEN_RUNE_PLAYER_JOINED id=1
+OPEN_RUNE_PLAYER_JOINED id=2
+OPEN_RUNE_MATCH_STARTED round=1 map=DM-Hildir
+OPEN_RUNE_SCORE round=1 phase=2 p1=0,0 p2=0,0
+OPEN_RUNE_SCORE round=1 phase=2 p1=0,0 p2=0,0
+OPEN_RUNE_SCORE round=1 phase=2 p1=0,0 p2=0,0
+OPEN_RUNE_ACTION player=1 kind=8 accepted=1
+RUNE_BLOOD_LEAP actor=Ragnar0
+OPEN_RUNE_ACTION player=1 kind=10 accepted=1
+OPEN_RUNE_ACTION player=2 kind=2 accepted=1
+RUNE_BLOOD_CHARGE_WINDUP actor=Ragnar1
+OPEN_RUNE_ACTION player=2 kind=11 accepted=1
+OPEN_RUNE_SCORE round=1 phase=2 p1=0,0 p2=0,0
+RUNE_BLOOD_CHARGE actor=Ragnar1
+RUNE_BLOOD_CHARGE_HIT target=Ragnar0 blocked=0 resistant=0
+OPEN_RUNE_CONTACT move=2 contact=3 health=1000
+OPEN_RUNE_SCORE round=1 phase=2 p1=0,0 p2=0,0
+OPEN_RUNE_ACTION player=2 kind=3 accepted=1
+OPEN_RUNE_SCORE round=1 phase=2 p1=0,0 p2=0,0
+OPEN_RUNE_SCORE round=1 phase=2 p1=0,0 p2=0,0
+OPEN_RUNE_SCORE round=1 phase=2 p1=0,0 p2=0,0
+OPEN_RUNE_SCORE round=1 phase=2 p1=0,0 p2=0,0
+OPEN_RUNE_SCORE round=1 phase=2 p1=0,0 p2=0,0
+OPEN_RUNE_SCORE round=1 phase=2 p1=0,0 p2=0,0
+OPEN_RUNE_SCORE round=1 phase=2 p1=0,0 p2=0,0
+OPEN_RUNE_SCORE round=1 phase=2 p1=0,0 p2=0,0
+OPEN_RUNE_SCORE round=1 phase=2 p1=0,0 p2=0,0
+OPEN_RUNE_SCORE round=1 phase=2 p1=0,0 p2=0,0
+OPEN_RUNE_SCORE round=1 phase=2 p1=0,0 p2=0,0
+OPEN_RUNE_SCORE round=1 phase=2 p1=0,0 p2=0,0
+OPEN_RUNE_SCORE round=1 phase=2 p1=0,0 p2=0,0
+OPEN_RUNE_SCORE round=1 phase=2 p1=0,0 p2=0,0
+OPEN_RUNE_SCORE round=1 phase=2 p1=0,0 p2=0,0
+OPEN_RUNE_SCORE round=1 phase=2 p1=0,0 p2=0,0
+OPEN_RUNE_SCORE round=1 phase=2 p1=0,0 p2=0,0
+OPEN_RUNE_SCORE round=1 phase=2 p1=0,0 p2=0,0
+OPEN_RUNE_SCORE round=1 phase=2 p1=0,0 p2=0,0
+OPEN_RUNE_PLAYER_LEFT id=1
+OPEN_RUNE_SERVER_STOP ticks=1400 snapshots=700 actions=5 contacts=1
+OPEN_RUNE_MELEE_WINDOW committed=1 late_blocks=0 cancelled=0 pending=0 mean_wait_ms=35 max_wait_ms=35
+Audio device has been shut down

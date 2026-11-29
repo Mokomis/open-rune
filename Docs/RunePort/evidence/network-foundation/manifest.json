@@ -1,0 +1,45 @@
+{
+  "date": "2026-10-25",
+  "base_commit": "8d20833c",
+  "host_machine": "arm64",
+  "host_system": "Darwin",
+  "scope": "Standalone protocol/harness. No APK or device changes. Android build only; no Android execution.",
+  "tests": {
+    "ctest_groups": 5,
+    "contract_checks": 1492,
+    "wire_valid": 1001,
+    "wire_invalid": 100,
+    "soak_seeds": 100,
+    "mutation_detections": 4
+  },
+  "fuzz": {
+    "decoder_initial": {
+      "number_of_executed_units": "9666365",
+      "average_exec_per_sec": "210138",
+      "new_units_added": "110",
+      "slowest_unit_time_sec": "0",
+      "peak_rss_mb": "489"
+    },
+    "stateful_final": {
+      "number_of_executed_units": "64564",
+      "average_exec_per_sec": "2082",
+      "new_units_added": "241",
+      "slowest_unit_time_sec": "0",
+      "peak_rss_mb": "495"
+    }
+  },
+  "sources": {
+    "Network/CMakeLists.txt": "76c7ed9abad96ed1df56c3a29590949734052e86036a0e788bf3f7a560564cc1",
+    "Network/README.md": "b0ff6d0fa9d8b30158b994f16ab5b4abb505c99ee9cee8f76b8a386bcb3948ad",
+    "Network/include/openrune/net/Protocol.h": "231a5f6995555c85d148e5cb1514a3f77e6e19b5238efb2b88f51b2ba4619b00",
+    "Network/include/openrune/net/Transport.h": "3c30f49da76b763cb1c4d8f93a8625ef3ec1a87ae47ded696424686767670652",
+    "Network/src/Protocol.cpp": "c123679f6ad4720d680ba0fdb354a6c241f4b08d9ce652af947ba097cc02d955",
+    "Network/src/Transport.cpp": "eaaf89d8a8846d8dc5968e2bc604fb153a49585a2fe23ef8c3ff19d18696ba74",
+    "Network/tests/FuzzDecode.cpp": "99c7bdbc75325805678d782ec88b2bf2507c8335714413edb47aa517f34fe21c",
+    "Network/tests/NetTests.cpp": "f78a1b342bd217e18c208f2e070135c9fbc99de1e929b4c73d82da9ca6a155ab",
+    "Network/tests/UdpPeer.cpp": "9906b2dd220ff1b1919a758f3c9054d8044b4aa3500c7a009bfc44a84c9f9dbe",
+    "Network/tests/mutation_smoke.py": "0e52fed32c77ac3472a1bbb664d4d4cfbbb9fe439709d6c2ac50a12d99af7c01",
+    "Network/tests/udp_loopback.py": "b376ccef55c879d8d1fa774b72d663c92a762387d301c237df57cb387589ef85",
+    "Network/tests/wire_reference.py": "f1f863a8dad42a590b34ab9d657e309bb88df1c8715b7bdd8d1f1782a6ced0f5"
+  }
+}

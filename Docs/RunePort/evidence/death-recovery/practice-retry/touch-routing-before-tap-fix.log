@@ -1,0 +1,477 @@
+Game: Rune Classic (Version: 1.11)
+Loaded Engine settings
+Loaded key bindings
+SHA1Sums of some system files:
+Core.u: 855ddda943e614473ad4d07707745eededf61e16
+Engine.u: 068b818ffbbfa7d698715c1fb727ea521285b3f5
+ANDROID_PACING extension=VK_GOOGLE_display_timing
+RUNE_TEXTURE_FILTER requested=8.000000 applied=8.000000
+RUNE_SHADOW_RECEIVERS enabled=1
+RUNE_SHADOW_GROUPING enabled=0
+RUNE_VULKAN_INPASS_RESOLVE enabled=0
+RUNE_VULKAN_OMIT_HIT enabled=1
+RUNE_VULKAN_DISCARD_HIT enabled=0
+RUNE_VULKAN_OVERLAP enabled=1
+RUNE_LIGHTING_CULL enabled=1
+RUNE_OPAQUE_EARLY_DEPTH enabled=1
+RUNE_LIGHTING_PRECISION relaxed=1
+Vulkan device: Adreno (TM) 829
+Vulkan device type: integrated gpu
+Vulkan version: 1.4.295 (api) 512.842.44 (driver)
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+RUNE_AUDIO_EFX available=1
+Audio device initialized
+Loaded level Entry.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Entry.Mutator0
+Loaded level DM-Hildir.run with game class RuneMultiPlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is DM-Hildir.Mutator1
+Login: Ragnar
+Logged in pawn Ragnar
+RUNE_UPSCALE mode=native scale=1.000000
+RUNE_TEXTURE_PACK quality=2
+RUNE_WORLD_FEATURES code=8103
+RUNE_CLARITY code=7 sharp=3 shadows=0 anisotropy=16.000000
+RUNE_VISUAL mode=enhanced
+RUNE_MENU msaa=2
+RUNE_MENU pacing=1 target_fps=144
+RUNE_AUDIO_HRTF requested=0 active=0 reset=1
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+RUNE_AUDIO_ENV enabled=1 zone=12 wet=0.240000 decay=1.200000
+[ALSOFT] (WW) D-Bus not supported
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_MENU_AUDIO master=100 music=63 effects=75
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000 samples=4
+Unknown command: LANGUAGE
+RUNE_TEXTURE_PACK_INDEX entries=4
+RUNE_TEXTURE_PACK_LOADED id=village.varchdoor channel=color format=astc size=1024x1024 mips=11 budget_bytes=691824
+RUNE_PIXEL_MESH class=Ragnar lights=2
+RUNE_PIXEL_MESH class=handaxe lights=2
+RUNE_TEXTURE_PACK_LOADED id=weapons.handaxehandaxe channel=masked format=astc size=1024x512 mips=11 budget_bytes=1072352
+RUNE_PIXEL_MESH class=LegOMeat3 lights=2
+RUNE_PIXEL_MESH class=VikingBroadSword lights=3
+RUNE_DYNAMIC_SHADOW light=Light7 slot=0 count=2 surfaces=139 actors=8 size=1024
+RUNE_DYNAMIC_SHADOW light=Light8 slot=1 count=2 surfaces=143 actors=3 size=1024
+RUNE_PIXEL_SURFACE kind=baked lights=1
+RUNE_MATERIAL_MAP texture=GothicDwarf.wallbase profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Village.Mblm4_d profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=Village.vwall_03 profile=0 size=256x256
+RUNE_MATERIAL_GENERATED package=Wood texture=Wd27_c size=128x128
+RUNE_MATERIAL_MAP texture=Wood.Wd27_c profile=2 size=128x128
+RUNE_TEXTURE_PACK_LOADED id=village.varchdoor channel=normal format=astc size=1024x1024 mips=11 budget_bytes=2536016
+RUNE_TEXTURE_PACK_LOADED id=village.varchdoor channel=response format=astc size=1024x1024 mips=11 budget_bytes=3999680
+RUNE_MATERIAL_MAP texture=GothicDwarf.Loki09 profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Village.vwall_04 profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=Village.wdwall_15 profile=0 size=256x128
+RUNE_MATERIAL_MAP texture=Hell.Hwall_54 profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=GothicDwarf.STONEWALLApcx profile=1 size=256x256
+RUNE_MATERIAL_MAP texture=GothicDwarf.gridtestingB profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=GothicDwarf.GOTHCEILING profile=4 size=256x256
+RUNE_MATERIAL_GENERATED package=Wood texture=PLNK1a_c size=128x128
+RUNE_MATERIAL_MAP texture=Wood.PLNK1a_c profile=2 size=128x128
+RUNE_MATERIAL_MAP texture=Players.Ragnarragd_torso profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Players.Ragnarragd_legs profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Players.Ragnarragd_arms profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Players.RagnarRagd_head profile=4 size=256x256
+RUNE_PIXEL_MESH class=DwarfWorkHammer lights=5
+RUNE_MATERIAL_MAP texture=weapons.WorkHammerd_work_hammer profile=3 size=256x256
+RUNE_MATERIAL_GENERATED package=Wood texture=Wd25_d size=256x256
+RUNE_MATERIAL_MAP texture=Wood.Wd25_d profile=2 size=256x256
+RUNE_MATERIAL_MAP texture=objects.LegOMeatleg_o_meat profile=0 size=64x64
+Unknown command: LANGUAGE
+Unknown command: ISADDON
+RUNE_READABLE_FONT name=MedFont height=22 glyphs=198
+ANDROID_SWAPCHAIN requested=2520x1680 current=2520x1680 buffer=1680x2520 transform=2
+ANDROID_PACING active=1 initialized=1 target_fps=144 refresh_ns=6944443 library=androidx-2.1.3
+ANDROID_PRESENT images=5 mode=1
+RUNE_TEXTURE_FILTER requested=16.000000 applied=16.000000
+RUNE_INPUT key=Enter binding=Fire
+RUNE_PARTICLE_UNSUPPORTED class=WeaponSwipeBlue feature=generic-particle-update
+RUNE_TEXTURE_PACK_LOADED id=weapons.handaxehandaxe channel=normal format=astc size=1024x512 mips=11 budget_bytes=4764304
+RUNE_TEXTURE_PACK_LOADED id=weapons.handaxehandaxe channel=response format=astc size=1024x512 mips=11 budget_bytes=5528928
+RUNE_READABLE_FONT name=RuneLarge height=48 glyphs=198
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0 caller=handaxe0
+RUNE_INPUT key=Space binding=Jump
+RUNE_MENU paused=1 level_time=1.588358 x=-178.519501 y=-790.986389 z=57.407967
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=60 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=120 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=180 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=240 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=300 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=360 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=420 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=480 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=540 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=600 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=660 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=720 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=780 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=840 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=900 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=960 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=1020 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=1080 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=1140 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=1200 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=1260 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=1320 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=1380 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=1440 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=1500 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=1560 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=1620 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=1680 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=1740 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=1800 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=1860 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=1920 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=1980 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=2040 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=2100 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=2160 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=2220 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=2280 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=2340 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=2400 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=2460 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=2520 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=2580 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=2640 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=2700 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=2760 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=2820 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=2880 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=2940 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=3000 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=3060 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=3120 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=3180 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=3240 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=3300 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=3360 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=3420 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=3480 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=3540 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=3600 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=3660 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=3720 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=3780 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=3840 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=3900 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=3960 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=4020 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=4080 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=4140 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=4200 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=4260 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=4320 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=4380 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=4440 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=4500 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=4560 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=4620 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=4680 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=4740 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=4800 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=4860 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=4920 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=4980 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=5040 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=5100 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=5160 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=5220 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=5280 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=5340 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=5400 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=5460 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=5520 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=5580 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=5640 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=5700 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=5760 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=5820 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=5880 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=5940 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=6000 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=6060 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=6120 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=6180 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=6240 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=6300 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=6360 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=6420 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=6480 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=6540 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=6600 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=6660 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=6720 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=6780 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=6840 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=6900 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=6960 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=7020 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=7080 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=7140 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=7200 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=7260 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=7320 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=7380 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=7440 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=7500 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=7560 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=7620 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=7680 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=7740 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=7800 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=7860 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=7920 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=7980 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=8040 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=8100 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=8160 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=8220 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=8280 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=8340 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=8400 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=8460 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=8520 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=8580 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=8640 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=8700 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=8760 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=8820 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=8880 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=8940 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=9000 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackAreturn frame=0.779030 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=9060 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=57.407967 health=100 view_pitch=0 velocity=0.000000,0.000000,383.478088 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_MENU paused=0 level_time=1.588358 x=-178.519501 y=-790.986389 z=57.407967
+RUNE_PLAYER_ATTACK proxy=Idle anim=X1_Idle frame=0.324293 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=9120 map=DM-Hildir.run state=PlayerWalking physics=2 distance=132.986923 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=107.048859 health=100 view_pitch=0 velocity=0.000000,0.000000,-163.934601 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=X1_Idle frame=0.129009 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=9180 map=DM-Hildir.run state=PlayerWalking physics=1 distance=132.986923 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=43.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=X1_Idle frame=0.601107 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=9240 map=DM-Hildir.run state=PlayerWalking physics=1 distance=132.986923 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=43.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=X1_Idle frame=0.078473 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=9300 map=DM-Hildir.run state=PlayerWalking physics=1 distance=132.986954 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-178.519501 y=-790.986389 z=43.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S1_Walk frame=0.482998 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=9360 map=DM-Hildir.run state=PlayerWalking physics=1 distance=141.413437 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-191.551437 y=-798.873474 z=43.000000 health=100 view_pitch=0 velocity=-90.112022,-54.536758,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S1_Walk frame=0.420605 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=9420 map=DM-Hildir.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-331.616608 y=-877.955994 z=43.000000 health=100 view_pitch=0 velocity=-293.088806,-0.034305,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_MATERIAL_MAP texture=GothicDwarf.DSTONEFLOOR_151 profile=1 size=256x256
+RUNE_PLAYER_ATTACK proxy=Idle anim=S1_Walk frame=0.321472 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=9480 map=DM-Hildir.run state=PlayerWalking physics=2 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-421.798004 y=-878.094910 z=16.734421 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S1_Walk frame=0.208910 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=9540 map=DM-Hildir.run state=PlayerWalking physics=2 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=38445 view_yaw=38445 x=-421.798004 y=-878.094910 z=16.619467 health=100 view_pitch=0 velocity=0.000000,0.000000,-11.497701 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=X1_Idle frame=-0.079490 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=9600 map=DM-Hildir.run state=PlayerWalking physics=1 distance=105.819618 alpha=0.920171 fading=1 actor_yaw=39655 view_yaw=39655 x=-421.798004 y=-878.094910 z=-181.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,-673.742432 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_MATERIAL_MAP texture=GothicDwarf.LOKIALCOVE profile=4 size=128x128
+RUNE_PLAYER_ATTACK proxy=Idle anim=X1_Idle frame=0.311699 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=9660 map=DM-Hildir.run state=PlayerWalking physics=1 distance=176.422562 alpha=1.000000 fading=0 actor_yaw=46533 view_yaw=46533 x=-421.798004 y=-878.094910 z=-137.495514 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_DYNAMIC_SHADOW light=Light7 slot=0 count=1 surfaces=99 actors=3 size=1024
+RUNE_INPUT key=Enter binding=Fire
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0 caller=handaxe0
+RUNE_PLAYER_ATTACK proxy=Attacking anim=X1_StandingAttackA frame=0.328225 weapon=handaxe0 weapon_state=Swinging fire=1
+RUNE_CAMERA frame=9720 map=DM-Hildir.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=54891 view_yaw=54891 x=-421.798004 y=-878.094910 z=-35.487030 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0 caller=handaxe0
+RUNE_INPUT key=Space binding=Jump
+RUNE_PLAYER_ATTACK proxy=Idle anim=MOV_ALL_jump1_AA0S frame=0.009716 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=9780 map=DM-Hildir.run state=PlayerWalking physics=2 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=54891 view_yaw=54891 x=-421.798004 y=-878.094910 z=83.333572 health=100 view_pitch=0 velocity=0.000000,0.000000,375.743408 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=MOV_ALL_jump1_AA0S frame=0.563346 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=9840 map=DM-Hildir.run state=PlayerWalking physics=2 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=54891 view_yaw=54891 x=-421.798004 y=-878.094910 z=105.301079 health=100 view_pitch=0 velocity=0.000000,0.000000,-296.301666 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_MENU paused=1 level_time=9.626921 x=-421.798004 y=-878.094910 z=43.000000

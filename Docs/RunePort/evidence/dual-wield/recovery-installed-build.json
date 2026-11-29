@@ -1,0 +1,6 @@
+{
+  "apk_sha256": "15df6721e0e58995bd07bfea1a8a43abadd410413274925c088a3f9011c06f54",
+  "desktop_runtime_passed": true,
+  "arm_runtime_passed": true,
+  "android_touch_passed": true
+}

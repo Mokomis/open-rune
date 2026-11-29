@@ -193,6 +193,8 @@ public:
     CGImageRef cgImage = nullptr;
     std::map<InputKey, bool> keyState;
     bool cursorLocked = false;
+    double rawMouseAccumX = 0.0;
+    double rawMouseAccumY = 0.0;
     bool resizable = true;
     NSSize minContentSize = NSMakeSize(0.0, 0.0);
     NSSize maxContentSize = NSMakeSize(CGFLOAT_MAX, CGFLOAT_MAX);
@@ -443,7 +445,16 @@ void CocoaDisplayWindowImpl::stopDisplayLink()
     {
         if (impl->cursorLocked)
         {
-            impl->windowHost->OnWindowRawMouseMove((int)[theEvent deltaX], (int)[theEvent deltaY]);
+            impl->rawMouseAccumX += (double)[theEvent deltaX];
+            impl->rawMouseAccumY += (double)[theEvent deltaY];
+            int dx = (int)std::trunc(impl->rawMouseAccumX);
+            int dy = (int)std::trunc(impl->rawMouseAccumY);
+            if (dx != 0 || dy != 0)
+            {
+                impl->rawMouseAccumX -= dx;
+                impl->rawMouseAccumY -= dy;
+                impl->windowHost->OnWindowRawMouseMove(dx, dy);
+            }
         }
         else
         {
@@ -1081,6 +1092,8 @@ void CocoaDisplayWindow::LockCursor()
     if (impl->window && !impl->cursorLocked)
     {
         impl->cursorLocked = true;
+        impl->rawMouseAccumX = 0.0;
+        impl->rawMouseAccumY = 0.0;
         CGAssociateMouseAndMouseCursorPosition(false);
         [NSCursor hide];
     }

@@ -42,6 +42,8 @@ def main():
     p.add_argument('--bots',type=int,default=0,help='Tactical bots with randomized installed characters/skins; reserves invitation slots')
     p.add_argument('--bot-difficulty',type=int,choices=range(4),default=1,help='0 Easy, 1 Medium, 2 Hard, 3 Very Hard')
     p.add_argument('--diagnostics',action='store_true',help='Record host tick/network diagnostics and show the optional client overlay')
+    p.add_argument('--battle-laws',type=int,help='Optional Laws of Battle bitmask for hosted matches')
+    p.add_argument('--law',action='append',default=[],help='Optional individual law override, e.g. dual-swords=1 or undead-roster=1')
     p.add_argument('--client-bot',action='store_true',help=argparse.SUPPRESS)
     a=p.parse_args()
     if a.bots and (a.join or a.join_key):p.error('--bots is for hosting')
@@ -108,7 +110,9 @@ def main():
                 f'--rune-net-mode={a.mode}',f'--rune-net-maps={maps}',f'--rune-net-players={a.players}',
                 f'--rune-net-teams={a.teams}',f'--rune-net-arena-team-size={a.arena_team_size}',
                 *(['--rune-net-discovery'] if a.public else []),*(['--rune-net-limbs-score'] if a.limbs_score else []),f'--rune-net-frag-limit={a.score_limit}',
-                f'--rune-net-time-limit={a.time_limit}',f'--rune-net-intermission={a.intermission}',f'--rune-net-seconds={a.seconds}'])
+                f'--rune-net-time-limit={a.time_limit}',f'--rune-net-intermission={a.intermission}',f'--rune-net-seconds={a.seconds}',
+                *([f'--rune-battle-laws={a.battle_laws}'] if a.battle_laws is not None else []),
+                *[f'--rune-law-{item}' for item in a.law]])
             deadline=time.monotonic()+45
             while not (a.session/'invitations'/f'player{a.players}.rune-invite').exists():
                 if stopping:return 0

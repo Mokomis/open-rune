@@ -1,0 +1,10 @@
+{
+  "weapon": "DwarfBattleHammer",
+  "baseline": true,
+  "player_moved": 271.460602,
+  "weapon_moved": 107.109131,
+  "base": "Ragnar0",
+  "passed": false,
+  "native_resolution": true,
+  "msaa": 4
+}

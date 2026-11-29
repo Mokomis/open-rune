@@ -1,0 +1,6 @@
+{
+  "case": "rope-deepunder3",
+  "passed": true,
+  "frames": 600,
+  "assertion": "RUNE_ROPE_PROBE_OK"
+}

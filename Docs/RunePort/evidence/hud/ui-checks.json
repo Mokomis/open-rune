@@ -1,0 +1,8 @@
+{
+  "touch_move": true,
+  "corner_resize": true,
+  "individual_orientation_size": true,
+  "cancel": true,
+  "presets": true,
+  "controller_L3_dpad": true
+}

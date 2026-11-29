@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <boolean name="enhanced" value="true" />
+    <int name="claritySettings" value="22" />
+    <boolean name="upscale" value="false" />
+    <boolean name="clarityEnabled" value="true" />
+    <int name="worldFeatures" value="3" />
+</map>

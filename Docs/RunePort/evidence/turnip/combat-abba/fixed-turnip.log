@@ -1,0 +1,13 @@
+RUNE_VULKAN_LOADER requested=turnip loaded=1
+ANDROID_PACING extension=VK_GOOGLE_display_timing
+RUNE_VULKAN_DRIVER gpu=Adreno (TM) 829 id=18 name=turnip Mesa driver info=Mesa 27.0.0-devel (git-f28352d117)
+RUNE_FIXED_STEP_PROBE hz=120
+RUNE_WORLD_FEATURES code=8103
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000 samples=4
+ANDROID_PACING active=1 initialized=1 target_fps=144 refresh_ns=6944443 library=androidx-2.1.3
+RUNE_ENDURANCE_BEGIN synthetic=1 health_and_durability_replenished=1
+RUNE_ENDURANCE_ACTIVE frame=600 player_damage=20 enemy_damage=0
+RUNE_VULKAN_PROFILE uploads_ms=0.005364 acquire_ms=0.045692 encode_ms=0.022507 submit_ms=0.080347 present_ms=1.625973 fence_ms=4.168947 gpu_interval_ms=18.723589 gpu_wait_ms=0.000979 gpu_scene_ms=17.840706 gpu_present_ms=0.881904 gpu_samples=600
+RUNE_RENDER_PROFILE scene_ms=14.028596 unlock_ms=6.126546
+RUNE_PROFILE frames=600 fps=42.193177 mean_ms=23.700515 p50_ms=23.654948 p95_ms=30.891458 pacing_ms=0.000110 tick_ms=3.542013 render_ms=20.158392
+BOUNDED_RUN_COMPLETE

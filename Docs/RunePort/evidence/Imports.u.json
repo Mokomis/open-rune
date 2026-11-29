@@ -1,0 +1,224 @@
+{
+  "file": "Imports.u",
+  "sha256": "f6426da6ba2ca342ad43e5dfc7cb9d476ddcf83915c5857da85aca87453a75bf",
+  "version": 69,
+  "licensee": 0,
+  "names": [
+    "None",
+    "Imports",
+    "Engine",
+    "Core",
+    "System",
+    "ObjectImports",
+    "WeaponImports",
+    "CreatureImports",
+    "PlayerImports",
+    "PlantImports",
+    "Package",
+    "TextBuffer",
+    "Class",
+    "ScriptText",
+    "Object",
+    "Actor",
+    "None",
+    "MovieImports"
+  ],
+  "imports": [
+    {
+      "class_package": "Core",
+      "type": "Package",
+      "outer": 0,
+      "name": "Core"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -1,
+      "name": "TextBuffer"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -1,
+      "name": "Class"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -1,
+      "name": "Object"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -6,
+      "name": "Actor"
+    },
+    {
+      "class_package": "Core",
+      "type": "Package",
+      "outer": 0,
+      "name": "Engine"
+    }
+  ],
+  "exports": [
+    {
+      "class_ref": 0,
+      "base_ref": -5,
+      "outer": 0,
+      "name": "Imports",
+      "flags": "0xf0004",
+      "size": 85,
+      "offset": 332,
+      "type": "Class",
+      "base": "Actor"
+    },
+    {
+      "class_ref": 0,
+      "base_ref": 1,
+      "outer": 0,
+      "name": "PlantImports",
+      "flags": "0xf0004",
+      "size": 85,
+      "offset": 417,
+      "type": "Class",
+      "base": "Imports"
+    },
+    {
+      "class_ref": -2,
+      "base_ref": 0,
+      "outer": 7,
+      "name": "ScriptText",
+      "flags": "0x340000",
+      "size": 3937,
+      "offset": 502,
+      "type": "TextBuffer",
+      "base": null
+    },
+    {
+      "class_ref": -2,
+      "base_ref": 0,
+      "outer": 1,
+      "name": "ScriptText",
+      "flags": "0x340000",
+      "size": 230,
+      "offset": 4439,
+      "type": "TextBuffer",
+      "base": null
+    },
+    {
+      "class_ref": 0,
+      "base_ref": 1,
+      "outer": 0,
+      "name": "ObjectImports",
+      "flags": "0xf0004",
+      "size": 85,
+      "offset": 4669,
+      "type": "Class",
+      "base": "Imports"
+    },
+    {
+      "class_ref": -2,
+      "base_ref": 0,
+      "outer": 5,
+      "name": "ScriptText",
+      "flags": "0x340000",
+      "size": 16280,
+      "offset": 4754,
+      "type": "TextBuffer",
+      "base": null
+    },
+    {
+      "class_ref": 0,
+      "base_ref": 1,
+      "outer": 0,
+      "name": "CreatureImports",
+      "flags": "0xf0004",
+      "size": 85,
+      "offset": 21034,
+      "type": "Class",
+      "base": "Imports"
+    },
+    {
+      "class_ref": -2,
+      "base_ref": 0,
+      "outer": 2,
+      "name": "ScriptText",
+      "flags": "0x340000",
+      "size": 2617,
+      "offset": 21119,
+      "type": "TextBuffer",
+      "base": null
+    },
+    {
+      "class_ref": 0,
+      "base_ref": 1,
+      "outer": 0,
+      "name": "PlayerImports",
+      "flags": "0xf0004",
+      "size": 85,
+      "offset": 23736,
+      "type": "Class",
+      "base": "Imports"
+    },
+    {
+      "class_ref": -2,
+      "base_ref": 0,
+      "outer": 9,
+      "name": "ScriptText",
+      "flags": "0x340000",
+      "size": 477,
+      "offset": 23821,
+      "type": "TextBuffer",
+      "base": null
+    },
+    {
+      "class_ref": 0,
+      "base_ref": 1,
+      "outer": 0,
+      "name": "WeaponImports",
+      "flags": "0xf0004",
+      "size": 85,
+      "offset": 24298,
+      "type": "Class",
+      "base": "Imports"
+    },
+    {
+      "class_ref": -2,
+      "base_ref": 0,
+      "outer": 11,
+      "name": "ScriptText",
+      "flags": "0x340000",
+      "size": 5849,
+      "offset": 24383,
+      "type": "TextBuffer",
+      "base": null
+    },
+    {
+      "class_ref": -2,
+      "base_ref": 0,
+      "outer": 14,
+      "name": "ScriptText",
+      "flags": "0x340000",
+      "size": 640,
+      "offset": 30232,
+      "type": "TextBuffer",
+      "base": null
+    },
+    {
+      "class_ref": 0,
+      "base_ref": 1,
+      "outer": 0,
+      "name": "MovieImports",
+      "flags": "0xf0004",
+      "size": 85,
+      "offset": 30872,
+      "type": "Class",
+      "base": "Imports"
+    }
+  ],
+  "types": {
+    "Class": 7,
+    "TextBuffer": 7
+  }
+}

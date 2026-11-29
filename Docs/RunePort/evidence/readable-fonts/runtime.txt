@@ -1,0 +1,59 @@
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000 samples=4
+RUNE_READABLE_FONT name=MedFont height=22 glyphs=198
+ANDROID_SWAPCHAIN requested=2520x1680 current=2520x1680 buffer=1680x2520 transform=2
+RUNE_READABLE_FONT name=RuneLarge height=48 glyphs=198
+OPEN_RUNE_CLIENT_SCORE round=1 phase=1 winner=0 team=255 p1=0,0 p2=0,0 p3=0,0 p4=0,0 red=0 blue=0
+RUNE_READABLE_FONT name=SmallFont height=22 glyphs=198
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=0,0 p2=0,0 p3=0,0 p4=0,0 red=0 blue=0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=0,0 p2=0,0 p3=0,0 p4=0,0 red=0 blue=0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=0,0 p2=0,0 p3=0,0 p4=0,0 red=0 blue=0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=0,0 p2=0,0 p3=0,0 p4=0,0 red=0 blue=0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=-1,1 p2=0,0 p3=0,0 p4=0,0 red=-1 blue=0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=-1,1 p2=0,0 p3=0,0 p4=0,0 red=-1 blue=0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=-1,1 p2=0,1 p3=1,0 p4=0,0 red=0 blue=0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=-1,1 p2=0,1 p3=1,0 p4=0,0 red=0 blue=0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=-1,1 p2=0,1 p3=2,0 p4=0,1 red=1 blue=0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=-1,1 p2=0,1 p3=2,0 p4=0,1 red=1 blue=0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=-1,1 p2=0,1 p3=2,0 p4=0,1 red=1 blue=0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=-1,1 p2=0,1 p3=2,0 p4=0,1 red=1 blue=0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=-1,1 p2=0,1 p3=2,0 p4=0,1 red=1 blue=0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=-1,1 p2=0,1 p3=2,0 p4=0,1 red=1 blue=0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=-1,1 p2=0,1 p3=2,0 p4=0,1 red=1 blue=0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=-1,1 p2=0,1 p3=2,0 p4=0,1 red=1 blue=0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=-1,1 p2=0,1 p3=2,0 p4=0,1 red=1 blue=0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=-1,1 p2=0,1 p3=2,0 p4=0,1 red=1 blue=0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=-1,1 p2=0,1 p3=2,0 p4=0,1 red=1 blue=0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=-1,1 p2=0,1 p3=2,0 p4=0,1 red=1 blue=0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=-1,1 p2=0,1 p3=2,0 p4=0,1 red=1 blue=0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=-1,1 p2=0,1 p3=2,0 p4=0,1 red=1 blue=0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=-1,1 p2=0,1 p3=2,0 p4=0,1 red=1 blue=0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=-1,1 p2=0,1 p3=2,0 p4=0,1 red=1 blue=0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=-1,1 p2=0,1 p3=2,0 p4=0,1 red=1 blue=0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=-1,1 p2=0,1 p3=2,0 p4=0,1 red=1 blue=0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=-1,1 p2=0,1 p3=2,0 p4=0,1 red=1 blue=0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=-1,1 p2=0,1 p3=2,0 p4=0,1 red=1 blue=0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=-1,1 p2=0,1 p3=2,0 p4=0,1 red=1 blue=0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=-1,1 p2=0,1 p3=2,0 p4=0,1 red=1 blue=0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=-1,1 p2=0,1 p3=2,0 p4=0,1 red=1 blue=0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=-1,1 p2=0,1 p3=2,0 p4=0,1 red=1 blue=0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=-1,1 p2=0,1 p3=2,0 p4=0,1 red=1 blue=0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=-1,1 p2=0,1 p3=2,0 p4=0,1 red=1 blue=0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=-1,1 p2=0,1 p3=2,0 p4=0,1 red=1 blue=0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=-1,1 p2=0,1 p3=2,0 p4=0,1 red=1 blue=0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=-1,1 p2=0,1 p3=2,0 p4=0,1 red=1 blue=0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=-1,1 p2=0,1 p3=2,0 p4=0,1 red=1 blue=0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=-1,1 p2=0,1 p3=2,0 p4=0,1 red=1 blue=0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=-1,1 p2=0,1 p3=2,0 p4=0,1 red=1 blue=0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=-1,1 p2=0,1 p3=2,0 p4=0,1 red=1 blue=0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=-1,1 p2=0,1 p3=2,0 p4=0,1 red=1 blue=0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=-1,1 p2=0,1 p3=2,0 p4=0,1 red=1 blue=0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=-1,1 p2=0,1 p3=2,0 p4=0,1 red=1 blue=0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=-1,1 p2=0,1 p3=2,0 p4=0,1 red=1 blue=0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=3 winner=0 team=0 p1=-1,1 p2=0,1 p3=2,0 p4=0,1 red=1 blue=0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=3 winner=0 team=0 p1=-1,1 p2=0,1 p3=2,0 p4=0,1 red=1 blue=0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=3 winner=0 team=0 p1=-1,1 p2=0,1 p3=2,0 p4=0,1 red=1 blue=0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=3 winner=0 team=0 p1=-1,1 p2=0,1 p3=2,0 p4=0,1 red=1 blue=0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=3 winner=0 team=0 p1=-1,1 p2=0,1 p3=2,0 p4=0,1 red=1 blue=0
+OPEN_RUNE_CLIENT_TRAVEL round=2 map=DM-Team_ships session=1387906973146312337
+OPEN_RUNE_CLIENT_SCORE round=2 phase=1 winner=0 team=255 p1=0,0 p2=0,0 p3=0,0 p4=0,0 red=0 blue=0
+OPEN_RUNE_CLIENT_SCORE round=2 phase=2 winner=0 team=255 p1=0,0 p2=0,0 p3=0,0 p4=0,0 red=0 blue=0

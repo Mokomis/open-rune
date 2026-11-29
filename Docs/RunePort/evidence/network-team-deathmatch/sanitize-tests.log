@@ -1,0 +1,29 @@
+Test project /Users/rwillmore/Documents/Codex/2026-10-23/rune/work/SurrealEngine/build-net-secure
+      Start  1: net_melee_timing
+ 1/12 Test  #1: net_melee_timing .................   Passed    0.41 sec
+      Start  2: net_prediction
+ 2/12 Test  #2: net_prediction ...................   Passed    0.36 sec
+      Start  3: net_simulation
+ 3/12 Test  #3: net_simulation ...................   Passed    0.24 sec
+      Start  4: net_replication
+ 4/12 Test  #4: net_replication ..................   Passed    2.84 sec
+      Start  5: net_authentication_clocks
+ 5/12 Test  #5: net_authentication_clocks ........   Passed    0.32 sec
+      Start  6: net_contract
+ 6/12 Test  #6: net_contract .....................   Passed    0.22 sec
+      Start  7: net_impairments
+ 7/12 Test  #7: net_impairments ..................   Passed    1.00 sec
+      Start  8: net_soak
+ 8/12 Test  #8: net_soak .........................   Passed   12.76 sec
+      Start  9: net_replication_wire
+ 9/12 Test  #9: net_replication_wire .............   Passed    1.65 sec
+      Start 10: net_independent_wire
+10/12 Test #10: net_independent_wire .............   Passed    0.34 sec
+      Start 11: net_udp_loopback
+11/12 Test #11: net_udp_loopback .................   Passed    1.75 sec
+      Start 12: net_dtls_loopback
+12/12 Test #12: net_dtls_loopback ................   Passed    2.72 sec
+
+100% tests passed out of 12
+
+Total Test time (real) =  24.61 sec

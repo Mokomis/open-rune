@@ -1,0 +1,280 @@
+[
+  {
+    "source": "DeepUnder3",
+    "destination": "Hel1",
+    "exit": "Teleporter1",
+    "passed": true,
+    "error": "",
+    "roundtrips": [
+      "RUNE_SAVE_ROUNDTRIP_OK slot=90 map=DeepUnder3",
+      "RUNE_SAVE_ROUNDTRIP_OK slot=91 map=Hel1"
+    ],
+    "travel": [
+      "RUNE_ROUTE_TRAVEL_OK from=DeepUnder3 to=Hel1 inventory_preserved=1 source_save=90 destination_save=91",
+      "RUNE_ROUTE_FLOW_OK from=DeepUnder3 to=Hel1 continued_frames=240 coverage=exit_and_save_fixture_not_traversal"
+    ],
+    "native_4x": true,
+    "fps": {
+      "layer": "ef8ce58 SurfaceView[org.runeclassic.port/org.runeclassic.port.MainActivity](BLAST)#17611",
+      "frames": 1434,
+      "seconds": 11.981611454,
+      "presented_fps": 119.59993908178356,
+      "median_ms": 8.337917,
+      "p95_ms": 8.338333,
+      "p99_ms": 8.33849,
+      "max_ms": 16.675833,
+      "intervals_over_50ms": 0,
+      "surface_refresh_period_ns": "8333333",
+      "clock_samples": [],
+      "hwc_fps_lines": [
+        "FPS min:120 max:120 cur:120 TransferTime: 5963us Min TransferTime: 5963us Max TransferTime: 0us AllowedModeSwitch: 15 PanelModeCaps: 0x2 MaxBrightness:4094"
+      ]
+    },
+    "coverage": "direct original exit event and save continuity; not puzzle or traversal completion"
+  },
+  {
+    "source": "Hel1",
+    "destination": "Hel1a",
+    "exit": "Teleporter0",
+    "passed": true,
+    "error": "",
+    "roundtrips": [
+      "RUNE_SAVE_ROUNDTRIP_OK slot=90 map=Hel1",
+      "RUNE_SAVE_ROUNDTRIP_OK slot=91 map=Hel1a"
+    ],
+    "travel": [
+      "RUNE_ROUTE_TRAVEL_OK from=Hel1 to=Hel1a inventory_preserved=1 source_save=90 destination_save=91",
+      "RUNE_ROUTE_FLOW_OK from=Hel1 to=Hel1a continued_frames=240 coverage=exit_and_save_fixture_not_traversal"
+    ],
+    "native_4x": true,
+    "fps": {
+      "layer": "ef8ce58 SurfaceView[org.runeclassic.port/org.runeclassic.port.MainActivity](BLAST)#17647",
+      "frames": 1369,
+      "seconds": 11.814958849,
+      "presented_fps": 115.78542231789368,
+      "median_ms": 8.338021,
+      "p95_ms": 8.338437,
+      "p99_ms": 16.676303,
+      "max_ms": 25.014844,
+      "intervals_over_50ms": 0,
+      "surface_refresh_period_ns": "8333333",
+      "clock_samples": [],
+      "hwc_fps_lines": [
+        "FPS min:120 max:120 cur:120 TransferTime: 5963us Min TransferTime: 5963us Max TransferTime: 0us AllowedModeSwitch: 15 PanelModeCaps: 0x2 MaxBrightness:4094"
+      ]
+    },
+    "coverage": "direct original exit event and save continuity; not puzzle or traversal completion"
+  },
+  {
+    "source": "Hel1a",
+    "destination": "Hel1a2",
+    "exit": "Teleporter1",
+    "passed": true,
+    "error": "",
+    "roundtrips": [
+      "RUNE_SAVE_ROUNDTRIP_OK slot=90 map=Hel1a",
+      "RUNE_SAVE_ROUNDTRIP_OK slot=91 map=Hel1a2"
+    ],
+    "travel": [
+      "RUNE_ROUTE_TRAVEL_OK from=Hel1a to=Hel1a2 inventory_preserved=1 source_save=90 destination_save=91",
+      "RUNE_ROUTE_FLOW_OK from=Hel1a to=Hel1a2 continued_frames=240 coverage=exit_and_save_fixture_not_traversal"
+    ],
+    "native_4x": true,
+    "fps": {
+      "layer": "ef8ce58 SurfaceView[org.runeclassic.port/org.runeclassic.port.MainActivity](BLAST)#17683",
+      "frames": 933,
+      "seconds": 12.006692183,
+      "presented_fps": 77.62337751271723,
+      "median_ms": 16.675312,
+      "p95_ms": 16.676562,
+      "p99_ms": 16.676823,
+      "max_ms": 25.014739,
+      "intervals_over_50ms": 0,
+      "surface_refresh_period_ns": "8333333",
+      "clock_samples": [],
+      "hwc_fps_lines": [
+        "FPS min:120 max:120 cur:120 TransferTime: 5963us Min TransferTime: 5963us Max TransferTime: 0us AllowedModeSwitch: 15 PanelModeCaps: 0x2 MaxBrightness:4094"
+      ]
+    },
+    "coverage": "direct original exit event and save continuity; not puzzle or traversal completion"
+  },
+  {
+    "source": "Hel3a",
+    "destination": "HelLift",
+    "exit": "Teleporter0",
+    "passed": true,
+    "error": "",
+    "roundtrips": [
+      "RUNE_SAVE_ROUNDTRIP_OK slot=90 map=Hel3a",
+      "RUNE_SAVE_ROUNDTRIP_OK slot=91 map=HelLift"
+    ],
+    "travel": [
+      "RUNE_ROUTE_TRAVEL_OK from=Hel3a to=HelLift inventory_preserved=1 source_save=90 destination_save=91",
+      "RUNE_ROUTE_FLOW_OK from=Hel3a to=HelLift continued_frames=240 coverage=exit_and_save_fixture_not_traversal"
+    ],
+    "native_4x": true,
+    "fps": {
+      "layer": "ef8ce58 SurfaceView[org.runeclassic.port/org.runeclassic.port.MainActivity](BLAST)#17719",
+      "frames": 1395,
+      "seconds": 11.756530412,
+      "presented_fps": 118.57239773540084,
+      "median_ms": 8.337969,
+      "p95_ms": 8.338385,
+      "p99_ms": 16.675052,
+      "max_ms": 25.013489,
+      "intervals_over_50ms": 0,
+      "surface_refresh_period_ns": "8333333",
+      "clock_samples": [],
+      "hwc_fps_lines": [
+        "FPS min:120 max:120 cur:120 TransferTime: 5963us Min TransferTime: 5963us Max TransferTime: 0us AllowedModeSwitch: 15 PanelModeCaps: 0x2 MaxBrightness:4094"
+      ]
+    },
+    "coverage": "direct original exit event and save continuity; not puzzle or traversal completion"
+  },
+  {
+    "source": "HelLift",
+    "destination": "Goblin2",
+    "exit": "Teleporter1",
+    "passed": true,
+    "error": "",
+    "roundtrips": [
+      "RUNE_SAVE_ROUNDTRIP_OK slot=90 map=HelLift",
+      "RUNE_SAVE_ROUNDTRIP_OK slot=91 map=Goblin2"
+    ],
+    "travel": [
+      "RUNE_ROUTE_TRAVEL_OK from=HelLift to=Goblin2 inventory_preserved=1 source_save=90 destination_save=91",
+      "RUNE_ROUTE_FLOW_OK from=HelLift to=Goblin2 continued_frames=240 coverage=exit_and_save_fixture_not_traversal"
+    ],
+    "native_4x": true,
+    "fps": {
+      "layer": "ef8ce58 SurfaceView[org.runeclassic.port/org.runeclassic.port.MainActivity](BLAST)#17755",
+      "frames": 676,
+      "seconds": 11.722727703,
+      "presented_fps": 57.58045542824121,
+      "median_ms": 16.675364,
+      "p95_ms": 25.013073,
+      "p99_ms": 25.013646,
+      "max_ms": 25.01401,
+      "intervals_over_50ms": 0,
+      "surface_refresh_period_ns": "8333333",
+      "clock_samples": [],
+      "hwc_fps_lines": [
+        "FPS min:120 max:120 cur:120 TransferTime: 5963us Min TransferTime: 5963us Max TransferTime: 0us AllowedModeSwitch: 15 PanelModeCaps: 0x2 MaxBrightness:4094"
+      ]
+    },
+    "coverage": "direct original exit event and save continuity; not puzzle or traversal completion"
+  },
+  {
+    "source": "DwarfTrans",
+    "destination": "Dwarf1wwheel",
+    "exit": "Teleporter0",
+    "passed": true,
+    "error": "",
+    "roundtrips": [
+      "RUNE_SAVE_ROUNDTRIP_OK slot=90 map=DwarfTrans",
+      "RUNE_SAVE_ROUNDTRIP_OK slot=91 map=Dwarf1wwheel"
+    ],
+    "travel": [
+      "RUNE_ROUTE_TRAVEL_OK from=DwarfTrans to=Dwarf1wwheel inventory_preserved=1 source_save=90 destination_save=91",
+      "RUNE_ROUTE_FLOW_OK from=DwarfTrans to=Dwarf1wwheel continued_frames=240 coverage=exit_and_save_fixture_not_traversal"
+    ],
+    "native_4x": true,
+    "fps": {
+      "layer": "ef8ce58 SurfaceView[org.runeclassic.port/org.runeclassic.port.MainActivity](BLAST)#17791",
+      "frames": 1105,
+      "seconds": 11.806574578,
+      "presented_fps": 93.50722283643208,
+      "median_ms": 8.338074,
+      "p95_ms": 16.676301,
+      "p99_ms": 16.676563,
+      "max_ms": 16.676927,
+      "intervals_over_50ms": 0,
+      "surface_refresh_period_ns": "8333333",
+      "clock_samples": [],
+      "hwc_fps_lines": [
+        "FPS min:120 max:120 cur:120 TransferTime: 5963us Min TransferTime: 5963us Max TransferTime: 0us AllowedModeSwitch: 15 PanelModeCaps: 0x2 MaxBrightness:4094"
+      ]
+    },
+    "coverage": "direct original exit event and save continuity; not puzzle or traversal completion"
+  },
+  {
+    "source": "Dwarf1wwheel",
+    "destination": "DwarfMap2",
+    "exit": "Teleporter1",
+    "passed": true,
+    "error": "",
+    "roundtrips": [
+      "RUNE_SAVE_ROUNDTRIP_OK slot=90 map=Dwarf1wwheel",
+      "RUNE_SAVE_ROUNDTRIP_OK slot=91 map=DwarfMap2"
+    ],
+    "travel": [
+      "RUNE_ROUTE_TRAVEL_OK from=Dwarf1wwheel to=DwarfMap2 inventory_preserved=1 source_save=90 destination_save=91",
+      "RUNE_ROUTE_FLOW_OK from=Dwarf1wwheel to=DwarfMap2 continued_frames=240 coverage=exit_and_save_fixture_not_traversal"
+    ],
+    "native_4x": true,
+    "fps": {
+      "layer": "ef8ce58 SurfaceView[org.runeclassic.port/org.runeclassic.port.MainActivity](BLAST)#17827",
+      "frames": 1289,
+      "seconds": 11.648604891,
+      "presented_fps": 110.5711810171483,
+      "median_ms": 8.338334,
+      "p95_ms": 16.676407,
+      "p99_ms": 16.676927,
+      "max_ms": 16.677292,
+      "intervals_over_50ms": 0,
+      "surface_refresh_period_ns": "8333333",
+      "clock_samples": [],
+      "hwc_fps_lines": [
+        "FPS min:120 max:120 cur:120 TransferTime: 5963us Min TransferTime: 5963us Max TransferTime: 0us AllowedModeSwitch: 15 PanelModeCaps: 0x2 MaxBrightness:4094"
+      ]
+    },
+    "coverage": "direct original exit event and save continuity; not puzzle or traversal completion"
+  },
+  {
+    "source": "Loki1",
+    "destination": "loki1A",
+    "exit": "Teleporter2",
+    "passed": true,
+    "error": "",
+    "roundtrips": [
+      "RUNE_SAVE_ROUNDTRIP_OK slot=90 map=Loki1",
+      "RUNE_SAVE_ROUNDTRIP_OK slot=91 map=loki1A"
+    ],
+    "travel": [
+      "RUNE_ROUTE_TRAVEL_OK from=Loki1 to=loki1A inventory_preserved=1 source_save=90 destination_save=91",
+      "RUNE_ROUTE_FLOW_OK from=Loki1 to=loki1A continued_frames=240 coverage=exit_and_save_fixture_not_traversal"
+    ],
+    "native_4x": true,
+    "fps": {
+      "layer": "ef8ce58 SurfaceView[org.runeclassic.port/org.runeclassic.port.MainActivity](BLAST)#17863",
+      "frames": 1408,
+      "seconds": 11.798291872,
+      "presented_fps": 119.25455102014618,
+      "median_ms": 8.338021,
+      "p95_ms": 8.338593,
+      "p99_ms": 8.338803,
+      "max_ms": 16.676927,
+      "intervals_over_50ms": 0,
+      "surface_refresh_period_ns": "8333333",
+      "clock_samples": [],
+      "hwc_fps_lines": [
+        "FPS min:120 max:120 cur:120 TransferTime: 5963us Min TransferTime: 5963us Max TransferTime: 0us AllowedModeSwitch: 15 PanelModeCaps: 0x2 MaxBrightness:4094"
+      ]
+    },
+    "coverage": "direct original exit event and save continuity; not puzzle or traversal completion"
+  },
+  {
+    "source": "Loki2",
+    "destination": "loki3a",
+    "exit": "Teleporter2",
+    "passed": false,
+    "error": "runtime or assertion failure",
+    "roundtrips": [
+      "RUNE_SAVE_ROUNDTRIP_OK slot=90 map=Loki2"
+    ],
+    "travel": [],
+    "native_4x": true,
+    "fps": null,
+    "coverage": "direct original exit event and save continuity; not puzzle or traversal completion"
+  }
+]

@@ -22,23 +22,35 @@ public:
     {
         if(!s.sequence || !s.snapshot || !std::isfinite(now) ||
            !std::isfinite(s.phase) || !std::isfinite(s.rate) || !std::isfinite(s.end) ||
-           s.looping || s.phase<0 || s.rate<=0 || s.end<=0) {
+           s.phase<0 || s.rate<=0 || s.end<=0) {
             reset();return fallback;
         }
         bool fresh=!valid || s.snapshot!=snapshot;
+        bool backward=!s.looping && s.phase+2.0/32767<authoritative;
         bool changed=!valid || s.life!=life || s.sequence!=sequence || s.model!=model ||
-            now<renderedAt || (fresh && (s.tick<tick || now-receivedAt>RecoveryGap ||
-            s.phase+2.0/32767<authoritative));
+            s.looping!=looping || now<renderedAt || (fresh && (s.tick<tick || now-receivedAt>RecoveryGap || backward));
+        const double limit=s.looping?1.0:s.end;
         if(changed) {
-            phase=std::clamp(s.phase,0.0,s.end);renderedAt=receivedAt=now;
-            valid=true;
+            phase=std::clamp(s.phase,0.0,limit);renderedAt=receivedAt=now;
+            looping=s.looping;valid=true;
         }
         if(fresh || changed) {
             snapshot=s.snapshot;tick=s.tick;life=s.life;sequence=s.sequence;model=s.model;
-            authoritative=std::clamp(s.phase,0.0,s.end);receivedAt=now;
+            authoritative=std::clamp(s.phase,0.0,limit);receivedAt=now;looping=s.looping;
         }
         const double dt=std::clamp(now-renderedAt,0.0,.100);renderedAt=now;
         const double lead=s.rate*std::clamp(now-receivedAt,0.0,MaximumLead);
+        if(s.looping) {
+            double target=std::fmod(authoritative+lead,1.0);
+            if(target<0)target+=1.0;
+            double error=target-std::fmod(phase+s.rate*dt,1.0);
+            if(error>0.5)error-=1.0;
+            if(error<-0.5)error+=1.0;
+            const double speed=s.rate*std::clamp(1+error*10/s.rate,.75,1.25);
+            phase=std::fmod(phase+speed*dt,1.0);
+            if(phase<0)phase+=1.0;
+            return phase;
+        }
         const double target=std::min(s.end,authoritative+lead);
         // Slew the rate rather than replacing the visible phase at each packet.
         // Matching motion remains at its authored speed; corrections are small
@@ -50,7 +62,7 @@ public:
         return phase;
     }
 private:
-    bool valid=false;
+    bool valid=false,looping=false;
     uint64_t snapshot=0,tick=0;
     uint32_t life=0;
     uint16_t sequence=0;

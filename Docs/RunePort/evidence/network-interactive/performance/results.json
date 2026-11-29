@@ -1,0 +1,30 @@
+{
+  "device": "OPPO OPD2515",
+  "panel_hz": 144,
+  "native": [
+    2520,
+    1680
+  ],
+  "msaa": 4,
+  "singleplayer_character_visible_fps": 81.5860277400613,
+  "multiplayer_native_fps": 81.16102597553986,
+  "multiplayer_saved_hardware_50_percent_fps": 143.57736160555652,
+  "multiplayer_network_processing_ms": 0.07992,
+  "multiplayer_native_frame_ms": 12.30801,
+  "limits": [
+    "Same map and fixed camera, comparable visible character; not identical actor poses, counts or positions.",
+    "Sequential short samples; no long-session, every-map or large-player-count guarantee.",
+    "Shader split and lighting skips removed after no material gain. Shadow grouping retained as opt-in diagnostic only.",
+    "120 FPS at native with these effects is not established."
+  ],
+  "tests": [
+    "10 standalone groups pass",
+    "480-tick engine probe pass",
+    "Two rendered clients pass movement, combat, death, respawn with cold-start allowance",
+    "Native 4x GPU fixture passes; grouped and ungrouped shadow pixels match within one 8-bit value"
+  ],
+  "saved_preferences_unchanged": true,
+  "campaign_saves_unchanged": true,
+  "final_apk_sha256": "a5e46dc5f0e20b35d80107244f54fc105663c20509ae83fff8862e26e4dbb4a4",
+  "installed_apk_matches": true
+}

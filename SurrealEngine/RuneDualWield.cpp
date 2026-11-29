@@ -11,6 +11,8 @@
 #include "Packages/Core/UClass.h"
 #include "VM/ScriptCall.h"
 #include "VM/Frame.h"
+#include "Utils/CommandLine.h"
+#include <cstdlib>
 
 namespace RuneDualWield {
 namespace {
@@ -31,8 +33,8 @@ bool Owned(UPawn* p,UWeapon* w) {
     return false;
 }
 bool SafeState(UPawn* p) {
-    if(auto* player=UObject::TryCast<UPlayerPawn>(p))return !player->ViewTarget() && p->GetStateName()=="PlayerWalking";
-    return p->GetStateName()=="Fighting" || p->GetStateName()=="Waiting" || p->GetStateName()=="Charging";
+    if(auto* player=UObject::TryCast<UPlayerPawn>(p))return !player->ViewTarget() && (p->GetStateName()=="PlayerWalking" || p->Bloodlust.phase==RuneBloodlust::Leaping);
+    return p->GetStateName()=="Fighting" || p->GetStateName()=="Waiting" || p->GetStateName()=="Charging" || p->Bloodlust.phase==RuneBloodlust::Leaping;
 }
 bool Busy(UPawn* p) {
     auto* proxy=p->GetUObject("AnimProxy");
@@ -130,6 +132,40 @@ bool Equip(UPawn* p,UWeapon* w) {
     LogMessage("RUNE_DUAL_EQUIP actor="+p->Name.ToString()+" weapon="+w->Class->Name.ToString());
     return true;
 }
+void GrantSpawnOffhand(UPawn* p) {
+    static const bool envEnabled = (commandline && commandline->HasArg("", "--rune-spawn-dual-swords")) ||
+        (std::getenv("OPEN_RUNE_SPAWN_DUAL_SWORDS") && std::string(std::getenv("OPEN_RUNE_SPAWN_DUAL_SWORDS")) == "1");
+    if((!RuneBattleLaws::Allowed(RuneBattleLaws::DualSwords) && !envEnabled) || !engine || !p || p->bDeleteMe() || p->Health()<=0)return;
+    auto* runePkg = engine->packages ? engine->packages->GetPackage("RuneI") : nullptr;
+    auto* swordCls = runePkg ? runePkg->GetClass("VikingShortSword") : nullptr;
+    if(!swordCls)return;
+    // Replace non-sword default weapon (e.g. Rune DM's starting HandAxe) with a Sword.
+    if(!p->Weapon() || !p->Weapon()->IsA("Sword") || !OneHanded(p->Weapon())) {
+        if(auto* oldW = p->Weapon()) {
+            Unequip(p);
+            CallEvent(p, "DeleteInventory", {ExpressionValue::ObjectValue(oldW)});
+            oldW->Destroy();
+            p->Weapon() = nullptr;
+        }
+        if(auto* mainItem = p->Spawn(swordCls, {}, {}, p->Location() + vec3(0,0,64), {})) {
+            mainItem->SetFloat("RespawnTime", 0);
+            if(auto* copy = CallEvent(mainItem, "SpawnCopy", {ExpressionValue::ObjectValue(p)}).ToObject()) {
+                CallEvent(p, "AcquireInventory", {ExpressionValue::ObjectValue(copy)});
+                copy->GotoState("Active", "Begin");
+            }
+        }
+    }
+    if(!p->Weapon() || !p->Weapon()->IsA("Sword") || !OneHanded(p->Weapon()))return;
+    if(Equipped(p) && p->Dual.offhand && p->Dual.offhand->IsA("Sword"))return;
+    if(auto* offItem = p->Spawn(swordCls, {}, {}, p->Location() + vec3(0,0,64), {})) {
+        offItem->SetFloat("RespawnTime", 0);
+        if(auto* copy = CallEvent(offItem, "SpawnCopy", {ExpressionValue::ObjectValue(p)}).ToObject()) {
+            copy->GotoState("Active", "Begin");
+            if(auto* off = UObject::TryCast<UWeapon>(copy))Equip(p, off);
+        }
+    }
+    LogMessage("RUNE_DUAL_SPAWN actor="+p->Name.ToString()+" main="+(p->Weapon()?p->Weapon()->Class->Name.ToString():"none")+" off="+(p->Dual.offhand?p->Dual.offhand->Class->Name.ToString():"none"));
+}
 void Unequip(UPawn* p,bool drop) {
     auto* w=p->Dual.offhand;
     if(w && p->Dual.left)if(auto* proxy=p->GetUObject("AnimProxy");proxy && proxy->GetStateName()=="Attacking")CallEvent(proxy,"StopAttack");
@@ -137,6 +173,7 @@ void Unequip(UPawn* p,bool drop) {
     p->Dual.followAvailable=false;
     p->Dual.followStartFrame=-1;
     p->Dual.lastWholeBody=-1;
+    if(p->Dual.guardCrouch){p->bDuck()=0;p->Dual.guardCrouch=false;}
     p->Dual.offhand=nullptr;p->Dual.guard=false;p->Dual.guardBlend=0;p->Dual.left=false;
     if(!w)return;
     if(auto* shield=UObject::TryCast<UActor>(p->GetUObject("Shield"));shield && !shield->bDeleteMe() && shield->Owner()==p)shield->bHidden()=false;
@@ -258,10 +295,15 @@ void Tick(UPawn* p,float dt) {
             if(w!=p->Weapon() && OneHanded(w) && Equip(p,w))break;
         }
     }
-    if(!Equipped(p))return;
-    if(!SafeState(p)) {s.lastWholeBody=-1;s.guard=false;s.guardBlend=0;s.left=false;s.followAvailable=false;Cold(s.offhand);return;}
+    if(!Equipped(p)){if(s.guardCrouch){p->bDuck()=0;s.guardCrouch=false;}return;}
+    if(!SafeState(p)) {if(s.guardCrouch){p->bDuck()=0;s.guardCrouch=false;}s.lastWholeBody=-1;s.guard=false;s.guardBlend=0;s.left=false;s.followAvailable=false;Cold(s.offhand);return;}
     if(UObject::TryCast<UPlayerPawn>(p))Guard(p,p->GetByte("bAltFire")!=0);
     else if(Busy(p))s.guard=false;
+    if(s.guard && p->IsA("RunePlayer") && p->Physics()==PHYS_Walking) {
+        if(!p->bDuck()){p->bDuck()=1;s.guardCrouch=true;}
+    } else if(s.guardCrouch) {
+        p->bDuck()=0;s.guardCrouch=false;
+    }
     s.guardBlend=std::clamp(s.guardBlend+(s.guard?1.f:-1.f)*dt/0.12f,0.f,1.f);
     if(!Busy(p)) { s.left=false;s.followAvailable=false;Cold(s.offhand); }
     UpdatePoseState(p);
@@ -281,6 +323,19 @@ bool ScriptCall(UFunction* f,UObject* object,const ArrayView<ExpressionValue>& a
         p->Dual.drawAfterRelease=Spare(p);
         if(p->Dual.offhand)Unequip(p);
         return false;
+    }
+    if(name=="PlayAttack" && object!=p && p->Weapon()) {
+        auto anim=object->GetName("TorsoAnim");
+        auto* m=Model(p);
+        auto hasSeq=[&](const NameString& s) {
+            if(s.IsNone() || !m)return false;
+            for(const auto& seq:m->Sequences)if(seq.Info.Name==s)return true;
+            return false;
+        };
+        if(!hasSeq(anim)) {
+            auto fallback=p->Weapon()->GetName("A_AttackA");
+            if(hasSeq(fallback))object->SetName("TorsoAnim",fallback);
+        }
     }
     if(!p->Dual.offhand && name!="PostBeginPlay")return false;
     if(name=="LimbSevered" && args.size() && args[0].ToInt()>=1 && args[0].ToInt()<=4) {Unequip(p,true);return false;}
@@ -450,15 +505,23 @@ void ApplyPose(const USkelModel& model,UActor* actor,Array<RuneJointPose>& pose,
             for(int c=0;c<3;++c) {float scale=length(vec3(local[c*4],local[c*4+1],local[c*4+2]));if(scale>.001f)for(int r=0;r<3;++r)local[c*4+r]/=scale;}
             guard[joint].Rotation=RunePoseEuler(local);
         };
-        // Two-bone arm solve: keep the authored shoulder/arm lengths, raise both
-        // grips ahead of the chest and angle the actual weapons into an X.
+        // Two-bone arm solve: use actor-space axes via RotationOffset so the
+        // guard stays truly overhead even when the chest leans forward in crouch.
+        int head=Joint(&model,"head");if(head<0)head=chest;
+        int ls=Joint(&model,"lshouldb"),rs=Joint(&model,"rshouldb");
+        auto toMesh=InverseAffine(Coords::Rotation(model.RotationOffset).ToMatrix());
+        vec3 up=normalize((toMesh*vec4(0,0,1,0)).xyz());
+        vec3 fwd=normalize((toMesh*vec4(1,0,0,0)).xyz());
+        vec3 right=normalize((toMesh*vec4(0,1,0,0)).xyz());
+        if(ls>=0 && rs>=0 && dot(point(initial[rs])-point(initial[ls]),right)<0.f)right=-right;
+        vec3 headPos=point(initial[head]);
         for(bool left:{false,true}) {
             int shoulder=Joint(&model,left?"lshouldb":"rshouldb"),elbow=Joint(&model,left?"lelbow":"relbow"),wrist=Joint(&model,left?"lwrist":"rwrist");
             if(shoulder<0 || elbow<0 || wrist<0)continue;
-            float side=left?1.f:-1.f;
+            float side=left?-1.f:1.f;
             auto bones=model.JointMatrices(guard);auto start=point(bones[shoulder]);
-            vec3 target=(initial[chest]*vec4(side*6,11,-18,1)).xyz();
-            vec3 pole=(initial[chest]*vec4(side*22,1,-7,1)).xyz()-start;
+            vec3 target=headPos+up*11.f+fwd*12.f+right*(side*8.f);
+            vec3 pole=headPos+up*2.f+fwd*8.f+right*(side*22.f)-start;
             float a=length(guard[elbow].Position),b=length(guard[wrist].Position);
             if(a<.01f || b<.01f || length(target-start)<.01f)continue;
             auto direction=normalize(target-start);float distance=std::clamp(length(target-start),std::abs(a-b)+.01f,a+b-.01f);
@@ -473,7 +536,7 @@ void ApplyPose(const USkelModel& model,UActor* actor,Array<RuneJointPose>& pose,
             auto* weapon=left?p->Dual.offhand:p->Weapon();
             auto grip=Attachment(model,p,weapon,bones);
             auto current=(grip*vec4(weapon->GetVector("SweepVector"),0)).xyz();
-            auto desired=(initial[chest]*vec4(-side*.52f,.85f,0,0)).xyz();
+            auto desired=normalize(right*(-side*.88f)+up*.42f+fwd*.22f);
             if(length(current)>.01f)rotateJoint(wrist,turn(current,desired),bones);
         }
         for(size_t j=0;j<pose.size();++j)pose[j]=BlendRunePose(pose[j],guard[j],visualGuard);

@@ -1,0 +1,10 @@
+RUNE_VULKAN_LOADER requested=system loaded=1
+ANDROID_PACING extension=VK_GOOGLE_display_timing
+RUNE_VULKAN_DRIVER gpu=Adreno (TM) 829 id=8 name=Qualcomm Technologies Inc. Adreno Vulkan Driver info=Driver Build: 718a07726a, Ic95db9d944, 1780021672
+RUNE_WORLD_FEATURES code=8103
+RUNE_FIXED_VIEW value=-1714.423218 1713.299194 -178 57032 0
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000 samples=4
+ANDROID_PACING active=1 initialized=1 target_fps=144 refresh_ns=6944443 library=androidx-2.1.3
+RUNE_VULKAN_PROFILE uploads_ms=0.007093 acquire_ms=0.025829 encode_ms=0.016302 submit_ms=0.150289 present_ms=0.222219 fence_ms=2.889586 gpu_interval_ms=9.802025 gpu_wait_ms=0.000355 gpu_scene_ms=9.100700 gpu_present_ms=0.700971 gpu_samples=600
+RUNE_RENDER_PROFILE scene_ms=5.493725 unlock_ms=3.452247
+RUNE_PROFILE frames=600 fps=95.629465 mean_ms=10.457028 p50_ms=10.271354 p95_ms=11.219323 pacing_ms=0.000067 tick_ms=1.509198 render_ms=8.947763

@@ -1,0 +1,269 @@
+Game: Rune Classic (Version: 1.11)
+Loaded Engine settings
+Loaded key bindings
+SHA1Sums of some system files:
+Core.u: 855ddda943e614473ad4d07707745eededf61e16
+Engine.u: 068b818ffbbfa7d698715c1fb727ea521285b3f5
+ANDROID_PACING extension=VK_GOOGLE_display_timing
+RUNE_TEXTURE_FILTER requested=8.000000 applied=8.000000
+RUNE_SHADOW_RECEIVERS enabled=1
+RUNE_SHADOW_GROUPING enabled=0
+RUNE_VULKAN_INPASS_RESOLVE enabled=0
+RUNE_VULKAN_OMIT_HIT enabled=1
+RUNE_VULKAN_DISCARD_HIT enabled=0
+RUNE_VULKAN_OVERLAP enabled=1
+RUNE_LIGHTING_CULL enabled=1
+RUNE_OPAQUE_EARLY_DEPTH enabled=1
+RUNE_LIGHTING_PRECISION relaxed=1
+Vulkan device: Adreno (TM) 829
+Vulkan device type: integrated gpu
+Vulkan version: 1.4.295 (api) 512.842.44 (driver)
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+RUNE_AUDIO_EFX available=1
+Audio device initialized
+Loaded level Entry.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Entry.Mutator0
+Loaded level DM-Hildir.run with game class RuneMultiPlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is DM-Hildir.Mutator1
+Login: Ragnar
+Logged in pawn Ragnar
+RUNE_UPSCALE mode=native scale=1.000000
+RUNE_TEXTURE_PACK quality=2
+RUNE_WORLD_FEATURES code=8103
+RUNE_CLARITY code=7 sharp=3 shadows=0 anisotropy=16.000000
+RUNE_VISUAL mode=enhanced
+RUNE_MENU msaa=2
+RUNE_MENU pacing=1 target_fps=144
+RUNE_AUDIO_HRTF requested=0 active=0 reset=1
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+RUNE_AUDIO_ENV enabled=1 zone=12 wet=0.240000 decay=1.200000
+[ALSOFT] (WW) D-Bus not supported
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_MENU_AUDIO master=100 music=63 effects=75
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000 samples=4
+Unknown command: LANGUAGE
+RUNE_TEXTURE_PACK_INDEX entries=4
+RUNE_TEXTURE_PACK_LOADED id=village.varchdoor channel=color format=astc size=1024x1024 mips=11 budget_bytes=691824
+RUNE_TEXTURE_PACK_LOADED id=weapons.handaxehandaxe channel=masked format=astc size=1024x512 mips=11 budget_bytes=1072352
+RUNE_MATERIAL_MAP texture=GothicDwarf.wallbase profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Village.Mblm4_d profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=Village.vwall_03 profile=0 size=256x256
+RUNE_MATERIAL_GENERATED package=Wood texture=Wd27_c size=128x128
+RUNE_MATERIAL_MAP texture=Wood.Wd27_c profile=2 size=128x128
+RUNE_TEXTURE_PACK_LOADED id=village.varchdoor channel=normal format=astc size=1024x1024 mips=11 budget_bytes=2536016
+RUNE_TEXTURE_PACK_LOADED id=village.varchdoor channel=response format=astc size=1024x1024 mips=11 budget_bytes=3999680
+RUNE_MATERIAL_MAP texture=GothicDwarf.Loki09 profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Village.vwall_04 profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=Village.wdwall_15 profile=0 size=256x128
+RUNE_MATERIAL_MAP texture=Hell.Hwall_54 profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=GothicDwarf.STONEWALLApcx profile=1 size=256x256
+RUNE_MATERIAL_MAP texture=GothicDwarf.gridtestingB profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=GothicDwarf.GOTHCEILING profile=4 size=256x256
+RUNE_MATERIAL_GENERATED package=Wood texture=PLNK1a_c size=128x128
+RUNE_MATERIAL_MAP texture=Wood.PLNK1a_c profile=2 size=128x128
+RUNE_MATERIAL_MAP texture=Players.Ragnarragd_torso profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Players.Ragnarragd_legs profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Players.Ragnarragd_arms profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Players.RagnarRagd_head profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=weapons.WorkHammerd_work_hammer profile=3 size=256x256
+RUNE_MATERIAL_GENERATED package=Wood texture=Wd25_d size=256x256
+RUNE_MATERIAL_MAP texture=Wood.Wd25_d profile=2 size=256x256
+RUNE_MATERIAL_MAP texture=objects.LegOMeatleg_o_meat profile=0 size=64x64
+Unknown command: LANGUAGE
+Unknown command: ISADDON
+RUNE_READABLE_FONT name=MedFont height=22 glyphs=198
+ANDROID_SWAPCHAIN requested=2520x1680 current=2520x1680 buffer=1680x2520 transform=2
+ANDROID_PACING active=1 initialized=1 target_fps=144 refresh_ns=6944443 library=androidx-2.1.3
+ANDROID_PRESENT images=5 mode=1
+RUNE_TEXTURE_FILTER requested=16.000000 applied=16.000000
+RUNE_TEXTURE_PACK_LOADED id=weapons.handaxehandaxe channel=normal format=astc size=1024x512 mips=11 budget_bytes=4764304
+RUNE_TEXTURE_PACK_LOADED id=weapons.handaxehandaxe channel=response format=astc size=1024x512 mips=11 budget_bytes=5528928
+RUNE_READABLE_FONT name=RuneLarge height=48 glyphs=198
+RUNE_ENEMY_CLEAR_LANE yaw=12288
+RUNE_ENEMY_SPAWN class=DarkViking health=100
+RUNE_ENEMY_GEOMETRY radius=24.000000 height=46.000000 prepivot_z=0.000000 frame_notifies=1
+RUNE_ENDURANCE_BEGIN synthetic=1 health_and_durability_replenished=1
+RUNE_MATERIAL_MAP texture=Village.VWALL20 profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=Players.Ragnardv_armleg profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Players.Ragnardv_body profile=4 size=256x128
+RUNE_MATERIAL_MAP texture=Players.Ragnardv_head profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Players.Ragnardv_hair profile=4 size=64x64
+RUNE_MATERIAL_MAP texture=weapons.VikingShieldviking_shield profile=3 size=128x128
+RUNE_MATERIAL_MAP texture=weapons.VikingAxeAxeskin profile=3 size=128x128
+RUNE_ENCOUNTER frame=60 enemy_health=100 enemy_state=Waiting enemy_anim=S2_idle enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=Active player_xyz=-178.519501,-790.986389,43.000000 enemy_xyz=-124.943817,-661.643250,47.000000 distance=140.057144 tactical=0 decisions=0 attacks=0 kicks=0 bashes=0
+RUNE_SHIELD_PICKUP state=Sleeping equipped=1
+RUNE_ENCOUNTER frame=120 enemy_health=100 enemy_state=Fighting enemy_anim=S1_Walk enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=VikingShield shield_health=70 weapon_state=Active player_xyz=-178.519501,-790.986389,43.000000 enemy_xyz=-130.334534,-674.658752,47.000000 distance=125.975830 tactical=1 decisions=5 attacks=0 kicks=0 bashes=0
+RUNE_PARTICLE_UNSUPPORTED class=WeaponSwipeBlue feature=generic-particle-update
+RUNE_ENCOUNTER frame=180 enemy_health=100 enemy_state=Fighting enemy_anim=X3_StandingAttackA enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=VikingShield shield_health=70 weapon_state=Swinging player_xyz=-178.519501,-790.986389,43.000000 enemy_xyz=-145.303253,-710.796265,47.000000 distance=86.889442 tactical=1 decisions=10 attacks=1 kicks=0 bashes=0
+RUNE_MATERIAL_MAP texture=objects.Chunksflesh profile=0 size=64x64
+RUNE_MATERIAL_MAP texture=weapons.VikingAxeAxeskinblood profile=3 size=128x128
+RUNE_MATERIAL_MAP texture=Players.Ragnarragd_headpain profile=4 size=256x256
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Pain animation=X1_painFront rate=1.800000 frame=-0.033203
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_FIRE_PROXY state=Pain animation=X1_painFront rate=1.800000 frame=0.286403
+RUNE_ENCOUNTER frame=240 enemy_health=100 enemy_state=Fighting enemy_anim=S2_idle enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=VikingShield shield_health=70 weapon_state=Active player_xyz=-178.596085,-791.117859,42.992489 enemy_xyz=-145.303253,-710.796265,47.000000 distance=87.040398 tactical=1 decisions=13 attacks=1 kicks=0 bashes=0
+RUNE_ENCOUNTER frame=300 enemy_health=100 enemy_state=Fighting enemy_anim=StrafeRight enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Pain player_shield=VikingShield shield_health=70 weapon_state=Active player_xyz=-178.671967,-791.248047,42.977695 enemy_xyz=-141.430862,-712.402161,47.000000 distance=87.291191 tactical=1 decisions=15 attacks=2 kicks=0 bashes=0
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=-0.066273
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=360 enemy_health=100 enemy_state=Fighting enemy_anim=X3_StandingAttackA enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=VikingShield shield_health=70 weapon_state=Swinging player_xyz=-178.678238,-791.258606,42.977695 enemy_xyz=-138.286652,-713.706116,47.000000 distance=87.533127 tactical=1 decisions=20 attacks=3 kicks=0 bashes=0
+RUNE_ENCOUNTER frame=420 enemy_health=100 enemy_state=Fighting enemy_anim=S2_idle enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=VikingShield shield_health=70 weapon_state=Active player_xyz=-178.770325,-791.388733,42.977695 enemy_xyz=-138.286652,-713.706116,47.000000 distance=87.690910 tactical=1 decisions=23 attacks=3 kicks=0 bashes=0
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.091657
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=480 enemy_health=100 enemy_state=Fighting enemy_anim=X3_StandingAttackA enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=VikingShield shield_health=70 weapon_state=Swinging player_xyz=-178.770538,-791.389587,42.977695 enemy_xyz=-138.410507,-713.656006,46.976246 distance=87.677994 tactical=0 decisions=25 attacks=4 kicks=0 bashes=0
+RUNE_ENCOUNTER frame=540 enemy_health=100 enemy_state=Fighting enemy_anim=X3_StandingAttackAReturn enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=VikingShield shield_health=70 weapon_state=Active player_xyz=-178.860245,-791.515991,42.977695 enemy_xyz=-138.416824,-713.653564,46.976246 distance=87.830612 tactical=0 decisions=25 attacks=4 kicks=0 bashes=0
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.201791
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=600 enemy_health=100 enemy_state=Fighting enemy_anim=X3_StandingAttackA enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=VikingShield shield_health=70 weapon_state=Swinging player_xyz=-178.860245,-791.515991,42.977695 enemy_xyz=-138.448044,-713.578186,46.976246 distance=87.883080 tactical=0 decisions=28 attacks=5 kicks=0 bashes=0
+RUNE_ENDURANCE_ACTIVE frame=600 player_damage=120 enemy_damage=0
+RUNE_ENCOUNTER frame=660 enemy_health=100 enemy_state=Fighting enemy_anim=X3_StandingAttackB enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Defending player_shield=VikingShield shield_health=70 weapon_state=Swinging player_xyz=-178.950302,-791.643738,42.977695 enemy_xyz=-138.448944,-713.575989,46.976246 distance=88.039314 tactical=0 decisions=28 attacks=5 kicks=0 bashes=0
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Defending animation=X1_DefendIdle rate=0.833333 frame=0.090551
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=720 enemy_health=100 enemy_state=Fighting enemy_anim=X3_StandingAttackBReturn enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Defending player_shield=VikingShield shield_health=70 weapon_state=Active player_xyz=-179.199081,-791.750244,42.944439 enemy_xyz=-138.448944,-713.575989,46.976246 distance=88.249893 tactical=0 decisions=28 attacks=5 kicks=0 bashes=0
+RUNE_BASH_START actor=DarkViking
+RUNE_ENCOUNTER frame=780 enemy_health=100 enemy_state=Uninterrupted enemy_anim=H3_DefendAttack enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Defending player_shield=VikingShield shield_health=70 weapon_state=Active player_xyz=-179.199753,-791.752930,42.944439 enemy_xyz=-138.448944,-713.575989,46.976246 distance=88.252579 tactical=1 decisions=32 attacks=5 kicks=0 bashes=1
+RUNE_BASH_HIT attacker=DarkViking target=Ragnar blocked=1 stagger=0 resistant=0 health_before=100 health_after=100
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Defending animation=X1_DefendIdle rate=0.833333 frame=0.049691
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=840 enemy_health=100 enemy_state=Fighting enemy_anim=S2_idle enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Defending player_shield=VikingShield shield_health=70 weapon_state=Active player_xyz=-181.973160,-797.073547,42.944439 enemy_xyz=-138.448944,-713.575989,46.976246 distance=94.246780 tactical=1 decisions=33 attacks=5 kicks=0 bashes=1
+RUNE_ENCOUNTER frame=900 enemy_health=100 enemy_state=Fighting enemy_anim=StrafeRight enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Defending player_shield=VikingShield shield_health=70 weapon_state=Active player_xyz=-181.973160,-797.073547,42.944439 enemy_xyz=-140.469727,-723.318604,46.976246 distance=84.726517 tactical=1 decisions=38 attacks=5 kicks=0 bashes=1
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Defending animation=X1_DefendIdle rate=0.833333 frame=0.016559
+RUNE_FIRE_END weapon=handaxe state=Active
+Could not spawn class: null
+RUNE_ENCOUNTER frame=960 enemy_health=100 enemy_state=Fighting enemy_anim=StrafeRight enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Defending player_shield=VikingShield shield_health=70 weapon_state=Active player_xyz=-181.973160,-797.073547,42.944439 enemy_xyz=-173.585083,-712.010437,46.976246 distance=85.570717 tactical=1 decisions=44 attacks=5 kicks=0 bashes=1
+RUNE_ENCOUNTER frame=1020 enemy_health=100 enemy_state=Fighting enemy_anim=StrafeRight enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Defending player_shield=VikingShield shield_health=70 weapon_state=Active player_xyz=-181.973160,-797.073547,42.944439 enemy_xyz=-225.887222,-717.446167,46.976246 distance=91.023186 tactical=1 decisions=49 attacks=5 kicks=0 bashes=1
+Could not spawn class: null
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Defending animation=X1_DefendIdle rate=0.833333 frame=0.002358
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=1080 enemy_health=100 enemy_state=Fighting enemy_anim=X3_StandingAttackA enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Defending player_shield=VikingShield shield_health=70 weapon_state=Swinging player_xyz=-181.973160,-797.073547,42.944439 enemy_xyz=-253.331635,-752.338074,46.976246 distance=84.318146 tactical=1 decisions=55 attacks=6 kicks=0 bashes=1
+RUNE_ENCOUNTER frame=1140 enemy_health=100 enemy_state=Fighting enemy_anim=S2_idle enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Defending player_shield=VikingShield shield_health=70 weapon_state=Active player_xyz=-181.865616,-797.187439,42.944439 enemy_xyz=-257.425262,-758.863281,46.976246 distance=84.818962 tactical=1 decisions=57 attacks=6 kicks=0 bashes=1
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Defending animation=X1_DefendIdle rate=0.833333 frame=0.011243
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=1200 enemy_health=100 enemy_state=Fighting enemy_anim=X3_StandingAttackA enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Defending player_shield=VikingShield shield_health=70 weapon_state=Swinging player_xyz=-181.865158,-797.189270,42.944439 enemy_xyz=-257.425262,-758.863281,46.976246 distance=84.820198 tactical=1 decisions=61 attacks=7 kicks=0 bashes=1
+RUNE_ENDURANCE_ACTIVE frame=1200 player_damage=150 enemy_damage=0
+RUNE_ENCOUNTER frame=1260 enemy_health=100 enemy_state=Fighting enemy_anim=S2_idle enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=VikingShield shield_health=70 weapon_state=Active player_xyz=-181.736374,-797.278198,42.944439 enemy_xyz=-257.425262,-758.863281,46.976246 distance=84.975105 tactical=1 decisions=66 attacks=7 kicks=0 bashes=1
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.516770
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_MATERIAL_MAP texture=Players.Ragnarragd_armspain profile=4 size=256x256
+RUNE_ENCOUNTER frame=1320 enemy_health=100 enemy_state=Fighting enemy_anim=S2_idle enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Pain player_shield=VikingShield shield_health=70 weapon_state=Active player_xyz=-181.608276,-797.367310,42.944439 enemy_xyz=-260.528442,-764.975281,46.976246 distance=85.404282 tactical=1 decisions=69 attacks=8 kicks=0 bashes=1
+RUNE_ENCOUNTER frame=1380 enemy_health=100 enemy_state=Fighting enemy_anim=X3_StandingAttackA enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Pain player_shield=VikingShield shield_health=70 weapon_state=Swinging player_xyz=-181.526520,-797.416321,42.944439 enemy_xyz=-260.528442,-764.975281,46.976246 distance=85.498421 tactical=1 decisions=72 attacks=9 kicks=0 bashes=1
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Pain animation=X1_painFront rate=1.800000 frame=0.323368
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=1440 enemy_health=100 enemy_state=Fighting enemy_anim=X3_StandingAttackA enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=VikingShield shield_health=70 weapon_state=Swinging player_xyz=-181.472137,-797.449158,42.944439 enemy_xyz=-260.528442,-764.975281,46.976246 distance=85.561134 tactical=1 decisions=77 attacks=10 kicks=0 bashes=1
+RUNE_ENCOUNTER frame=1500 enemy_health=100 enemy_state=Fighting enemy_anim=S2_idle enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=VikingShield shield_health=70 weapon_state=Active player_xyz=-181.337982,-797.528381,42.944439 enemy_xyz=-263.270416,-771.647461,46.976246 distance=86.017448 tactical=1 decisions=80 attacks=10 kicks=0 bashes=1
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.127972
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=1560 enemy_health=100 enemy_state=Fighting enemy_anim=S2_idle enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Pain player_shield=VikingShield shield_health=70 weapon_state=Active player_xyz=-181.202133,-797.592468,42.944439 enemy_xyz=-263.270416,-771.647461,46.976246 distance=86.166130 tactical=1 decisions=83 attacks=11 kicks=0 bashes=1
+RUNE_ENCOUNTER frame=1620 enemy_health=100 enemy_state=Fighting enemy_anim=X3_StandingAttackA enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=VikingShield shield_health=70 weapon_state=Swinging player_xyz=-181.198456,-797.594910,42.944439 enemy_xyz=-263.270416,-771.647461,46.976246 distance=86.170364 tactical=1 decisions=87 attacks=12 kicks=0 bashes=1
+RUNE_MATERIAL_MAP texture=Players.Ragnarragd_torsopain profile=4 size=256x256
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Pain animation=X1_painFront rate=1.800000 frame=0.187218
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=1680 enemy_health=100 enemy_state=Fighting enemy_anim=X3_StandingAttackA enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=VikingShield shield_health=70 weapon_state=Swinging player_xyz=-181.157288,-797.647400,42.944439 enemy_xyz=-265.552612,-778.858337,46.976246 distance=86.555504 tactical=1 decisions=92 attacks=13 kicks=0 bashes=1
+RUNE_ENCOUNTER frame=1740 enemy_health=100 enemy_state=Fighting enemy_anim=S2_idle enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=VikingShield shield_health=70 weapon_state=Active player_xyz=-181.111282,-797.696472,42.944439 enemy_xyz=-265.552612,-778.858337,46.976246 distance=86.611023 tactical=1 decisions=94 attacks=13 kicks=0 bashes=1
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.076712
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_MATERIAL_MAP texture=weapons.handaxehandaxe_blood profile=3 size=256x128
+RUNE_MATERIAL_MAP texture=Players.Ragnardv_armlegpain profile=4 size=256x256
+RUNE_ENCOUNTER frame=1800 enemy_health=100 enemy_state=Pain enemy_anim=S2_painFront enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=VikingShield shield_health=70 weapon_state=Active player_xyz=-181.111282,-797.696472,42.944439 enemy_xyz=-265.616791,-778.921509,46.976246 distance=86.659882 tactical=0 decisions=97 attacks=14 kicks=0 bashes=1
+RUNE_ENDURANCE_ACTIVE frame=1800 player_damage=330 enemy_damage=30
+RUNE_ENCOUNTER frame=1860 enemy_health=100 enemy_state=Fighting enemy_anim=X3_StandingAttackB enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=VikingShield shield_health=70 weapon_state=Swinging player_xyz=-180.966568,-797.750000,42.944439 enemy_xyz=-265.620697,-778.927979,46.976246 distance=86.815002 tactical=0 decisions=97 attacks=14 kicks=0 bashes=1
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Pain animation=Onehand_painLeft rate=2.272727 frame=-0.080963
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=1920 enemy_health=100 enemy_state=Fighting enemy_anim=X3_StandingAttackBReturn enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=VikingShield shield_health=70 weapon_state=Active player_xyz=-180.961853,-797.922791,42.944439 enemy_xyz=-265.620697,-778.927979,46.976246 distance=86.857231 tactical=0 decisions=97 attacks=14 kicks=0 bashes=1
+RUNE_ENCOUNTER frame=1980 enemy_health=100 enemy_state=Fighting enemy_anim=X3_StandingAttackA enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=VikingShield shield_health=70 weapon_state=Swinging player_xyz=-180.961853,-797.922791,42.944439 enemy_xyz=-265.620697,-778.927979,46.976246 distance=86.857231 tactical=1 decisions=101 attacks=15 kicks=0 bashes=1
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Pain animation=X1_painFront rate=1.800000 frame=-0.022152
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=2040 enemy_health=100 enemy_state=Fighting enemy_anim=S2_idle enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=VikingShield shield_health=70 weapon_state=Active player_xyz=-180.916306,-797.972717,42.944439 enemy_xyz=-265.620697,-778.927979,46.976246 distance=86.912552 tactical=1 decisions=105 attacks=15 kicks=0 bashes=1
+RUNE_ENCOUNTER frame=2100 enemy_health=100 enemy_state=Fighting enemy_anim=S2_idle enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Pain player_shield=VikingShield shield_health=70 weapon_state=Active player_xyz=-180.871811,-798.019958,42.944439 enemy_xyz=-263.902740,-771.295593,46.976246 distance=87.318855 tactical=1 decisions=108 attacks=16 kicks=0 bashes=1
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=-0.032722
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=2160 enemy_health=100 enemy_state=Fighting enemy_anim=X3_StandingAttackA enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=VikingShield shield_health=70 weapon_state=Swinging player_xyz=-180.870682,-798.021362,42.944439 enemy_xyz=-263.968384,-771.360718,46.976246 distance=87.362885 tactical=0 decisions=112 attacks=17 kicks=0 bashes=1
+RUNE_ENCOUNTER frame=2220 enemy_health=100 enemy_state=Fighting enemy_anim=X3_StandingAttackB enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Pain player_shield=VikingShield shield_health=70 weapon_state=Swinging player_xyz=-180.737366,-798.165771,42.944439 enemy_xyz=-263.973846,-771.369324,46.976246 distance=87.536377 tactical=0 decisions=112 attacks=17 kicks=0 bashes=1
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Pain animation=Onehand_painLeft rate=2.272727 frame=0.406077
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=2280 enemy_health=100 enemy_state=Fighting enemy_anim=S2_idle enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=VikingShield shield_health=70 weapon_state=Active player_xyz=-180.743820,-798.258301,42.944439 enemy_xyz=-263.974152,-771.369934,46.976246 distance=87.558708 tactical=1 decisions=113 attacks=17 kicks=0 bashes=1
+RUNE_ENCOUNTER frame=2340 enemy_health=100 enemy_state=Fighting enemy_anim=S2_idle enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Pain player_shield=VikingShield shield_health=70 weapon_state=Active player_xyz=-180.704163,-798.309448,42.944439 enemy_xyz=-266.406097,-778.890930,46.976246 distance=87.966789 tactical=1 decisions=116 attacks=18 kicks=0 bashes=1
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=-0.032258
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_MATERIAL_MAP texture=Players.Ragnardv_headpain profile=4 size=256x256
+RUNE_ENCOUNTER frame=2400 enemy_health=100 enemy_state=Pain enemy_anim=S2_painFront enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=VikingShield shield_health=70 weapon_state=Active player_xyz=-180.703003,-798.311340,42.944439 enemy_xyz=-266.471497,-778.955933,46.976246 distance=88.017731 tactical=0 decisions=120 attacks=18 kicks=0 bashes=1
+RUNE_ENDURANCE_ACTIVE frame=2400 player_damage=540 enemy_damage=60
+RUNE_ENCOUNTER frame=2460 enemy_health=100 enemy_state=Fighting enemy_anim=X3_StandingAttackAReturn enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=VikingShield shield_health=70 weapon_state=Active player_xyz=-180.657715,-798.359863,42.944439 enemy_xyz=-266.476379,-778.963867,46.976246 distance=88.075554 tactical=0 decisions=120 attacks=18 kicks=0 bashes=1
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.044298
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=2520 enemy_health=100 enemy_state=Pain enemy_anim=S2_painFront enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=VikingShield shield_health=70 weapon_state=Active player_xyz=-180.657715,-798.359863,42.944439 enemy_xyz=-266.542694,-779.029236,46.976246 distance=88.125809 tactical=0 decisions=122 attacks=18 kicks=0 bashes=1
+RUNE_ENCOUNTER frame=2580 enemy_health=100 enemy_state=Fighting enemy_anim=X3_StandingAttackAReturn enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=VikingShield shield_health=70 weapon_state=Active player_xyz=-180.612152,-798.408508,42.944439 enemy_xyz=-266.547485,-779.037048,46.976246 distance=88.183846 tactical=0 decisions=122 attacks=18 kicks=0 bashes=1
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.027945
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=2640 enemy_health=100 enemy_state=Pain enemy_anim=S2_painFront enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=VikingShield shield_health=70 weapon_state=Active player_xyz=-180.612152,-798.408508,42.944439 enemy_xyz=-266.612854,-779.102051,46.976246 distance=88.233299 tactical=0 decisions=124 attacks=18 kicks=0 bashes=1
+RUNE_ENCOUNTER frame=2700 enemy_health=100 enemy_state=Fighting enemy_anim=X3_StandingAttackAReturn enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=VikingShield shield_health=70 weapon_state=Active player_xyz=-180.566589,-798.457886,42.944439 enemy_xyz=-266.615143,-779.105103,46.976246 distance=88.290085 tactical=0 decisions=124 attacks=18 kicks=0 bashes=1
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.041232
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=2760 enemy_health=100 enemy_state=Pain enemy_anim=S2_painFront enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=VikingShield shield_health=70 weapon_state=Active player_xyz=-180.566498,-798.458252,42.944439 enemy_xyz=-266.680939,-779.170349,46.976246 distance=88.340111 tactical=0 decisions=126 attacks=18 kicks=0 bashes=1
+RUNE_ENCOUNTER frame=2820 enemy_health=100 enemy_state=Fighting enemy_anim=X3_StandingAttackB enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=VikingShield shield_health=70 weapon_state=Swinging player_xyz=-180.521317,-798.506592,42.944439 enemy_xyz=-266.683258,-779.173645,46.976246 distance=88.396255 tactical=0 decisions=126 attacks=18 kicks=0 bashes=1
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Pain animation=Onehand_painLeft rate=2.272727 frame=-0.037860
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=2880 enemy_health=100 enemy_state=Fighting enemy_anim=X3_StandingAttackBReturn enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=VikingShield shield_health=70 weapon_state=Active player_xyz=-180.517563,-798.676880,42.944439 enemy_xyz=-266.683258,-779.173645,46.976246 distance=88.437317 tactical=0 decisions=126 attacks=18 kicks=0 bashes=1
+RUNE_ENCOUNTER frame=2940 enemy_health=100 enemy_state=Fighting enemy_anim=X3_StandingAttackA enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=VikingShield shield_health=70 weapon_state=Swinging player_xyz=-180.517563,-798.676880,42.944439 enemy_xyz=-266.683258,-779.173645,46.976246 distance=88.437317 tactical=1 decisions=130 attacks=19 kicks=0 bashes=1
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Pain animation=Onehand_painLeft rate=2.272727 frame=0.258809
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=3000 enemy_health=100 enemy_state=Fighting enemy_anim=X3_StandingAttackA enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=VikingShield shield_health=70 weapon_state=Swinging player_xyz=-180.473053,-798.725159,42.944439 enemy_xyz=-266.683258,-779.173645,46.976246 distance=88.491333 tactical=1 decisions=136 attacks=20 kicks=0 bashes=1
+RUNE_ENDURANCE_ACTIVE frame=3000 player_damage=720 enemy_damage=150
+RUNE_ENCOUNTER frame=3060 enemy_health=100 enemy_state=Fighting enemy_anim=S2_idle enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=VikingShield shield_health=70 weapon_state=Active player_xyz=-180.428467,-798.773254,42.944439 enemy_xyz=-268.348236,-786.505493,46.976246 distance=88.863037 tactical=1 decisions=139 attacks=20 kicks=0 bashes=1
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.146892
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=3120 enemy_health=100 enemy_state=Fighting enemy_anim=S2_idle enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Pain player_shield=VikingShield shield_health=70 weapon_state=Active player_xyz=-180.380096,-798.816223,42.944439 enemy_xyz=-268.348236,-786.505493,46.976246 distance=88.916832 tactical=1 decisions=142 attacks=21 kicks=0 bashes=1
+RUNE_ENCOUNTER frame=3180 enemy_health=100 enemy_state=Fighting enemy_anim=StrafeLeft enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Pain player_shield=VikingShield shield_health=70 weapon_state=Active player_xyz=-180.346970,-798.846802,42.944439 enemy_xyz=-268.417877,-787.002014,46.976246 distance=88.955261 tactical=1 decisions=146 attacks=22 kicks=0 bashes=1
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=-0.083333
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=3240 enemy_health=100 enemy_state=Pain enemy_anim=S2_painFront enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=VikingShield shield_health=70 weapon_state=Active player_xyz=-180.330826,-798.862793,42.944439 enemy_xyz=-269.442719,-794.121643,46.976246 distance=89.328957 tactical=0 decisions=150 attacks=22 kicks=0 bashes=1
+RUNE_ENCOUNTER frame=3300 enemy_health=100 enemy_state=Fighting enemy_anim=X3_StandingAttackB enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=VikingShield shield_health=70 weapon_state=Swinging player_xyz=-180.278000,-798.903320,42.944439 enemy_xyz=-269.446869,-794.129944,46.976246 distance=89.387512 tactical=0 decisions=150 attacks=22 kicks=0 bashes=1
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Pain animation=Onehand_painLeft rate=2.272727 frame=-0.047921
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=3360 enemy_health=100 enemy_state=Fighting enemy_anim=X3_StandingAttackBReturn enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=VikingShield shield_health=70 weapon_state=Active player_xyz=-180.246429,-799.068359,42.944439 enemy_xyz=-269.448029,-794.132263,46.976246 distance=89.429001 tactical=0 decisions=150 attacks=22 kicks=0 bashes=1
+RUNE_ENCOUNTER frame=3420 enemy_health=100 enemy_state=Fighting enemy_anim=X3_StandingAttackA enemy_weapon=VikingAxe enemy_destroyed=0 player_health=70 player_state=Pain player_proxy=Idle player_shield=VikingShield shield_health=70 weapon_state=Swinging player_xyz=-180.246429,-799.068359,42.944439 enemy_xyz=-269.448029,-794.132263,46.976246 distance=89.429001 tactical=1 decisions=154 attacks=23 kicks=0 bashes=1
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Pain animation=X1_painFront rate=1.800000 frame=0.234907
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=3480 enemy_health=100 enemy_state=Fighting enemy_anim=X3_StandingAttackA enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=VikingShield shield_health=70 weapon_state=Swinging player_xyz=-180.193604,-799.109558,42.944439 enemy_xyz=-269.448029,-794.132263,46.976246 distance=89.483971 tactical=1 decisions=160 attacks=24 kicks=0 bashes=1
+RUNE_ENCOUNTER frame=3540 enemy_health=100 enemy_state=Fighting enemy_anim=S2_idle enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=VikingShield shield_health=70 weapon_state=Active player_xyz=-180.141708,-799.149414,42.944439 enemy_xyz=-268.996490,-786.072693,46.976246 distance=89.902328 tactical=1 decisions=163 attacks=24 kicks=0 bashes=1
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.097721
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_MATERIAL_MAP texture=Players.Ragnardv_bodypain profile=4 size=256x128
+RUNE_ENCOUNTER frame=3600 enemy_health=100 enemy_state=Pain enemy_anim=S2_painFront enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=VikingShield shield_health=70 weapon_state=Active player_xyz=-180.141708,-799.149414,42.944439 enemy_xyz=-269.033722,-786.148071,46.976246 distance=89.928200 tactical=0 decisions=166 attacks=25 kicks=0 bashes=1
+RUNE_ENDURANCE_ACTIVE frame=3600 player_damage=930 enemy_damage=210
+BOUNDED_RUN_COMPLETE
+Shutting down...
+Saving configurations...
+Closing window...
+Audio device has been shut down

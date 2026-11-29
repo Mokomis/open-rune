@@ -48,7 +48,7 @@ void Shield(UPawn* p,bool raised) {
     RuneDualWield::Guard(p,raised);
     p->Tactics.blocking=raised && (HasShield(p) || (RuneBattleLaws::Allowed(RuneBattleLaws::Cross)&&RuneDualWield::Equipped(p)));
 }
-void Stop(UPawn* p) { p->Acceleration()=vec3(0);p->Velocity().x=0;p->Velocity().y=0;p->Tactics.moveTime=0; }
+void Stop(UPawn* p) { p->Acceleration()=vec3(0);if(p->Physics()==PHYS_Walking){p->Velocity().x=0;p->Velocity().y=0;}p->Tactics.moveTime=0; }
 void ColdWeapon(UPawn* p) {
     CallEvent(p,"WeaponDeactivate");
     if(Armed(p))CallEvent(p->Weapon(),"DisableSwipeTrail");
@@ -130,7 +130,7 @@ bool Eligible(UPawn* p) {
     return engine && engine->LaunchInfo.IsRune() && Alive(p) && !p->bIsPlayer() &&
         !UObject::TryCast<UPlayerPawn>(p) && !p->NetworkReplica && p->Role()==ROLE_Authority && p->IsA("ScriptPawn") &&
         (p->IsA("Viking") || p->IsA("Goblin") || p->IsA("Dwarf")) &&
-        !p->GetBool("bIsBoss") && p->Physics()==PHYS_Walking &&
+        !p->GetBool("bIsBoss") && (p->Physics()==PHYS_Walking || p->Physics()==PHYS_Falling) &&
         (!p->StateFrame || p->StateFrame->GetLatentState()!=LatentRunState::Stop);
 }
 bool Controls(UObject* obj) {

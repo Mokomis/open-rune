@@ -1,0 +1,14 @@
+Tapped Throw for RUNE_WEAPON_BEGIN
+Tapped Use for RUNE_WEAPON_TOUCH_READY
+Tapped Use for RUNE_FOOD_TOUCH_READY
+{
+  "passed": true,
+  "android_throw_taps": 1,
+  "android_use_taps": 2,
+  "android_l3_injections": 0,
+  "weapon_recovered": true,
+  "food_consumed": true,
+  "native_resolution": true,
+  "surface_percent": 100,
+  "positioning": "fixture positions player beside landed weapon; no engine Use injection"
+}

@@ -16,6 +16,7 @@ for name,path in [('PFFFT.txt','Thirdparty/resample/pffft.cpp'),('TinySHA1.txt',
 for name in ['dr_flac','dr_wav','stb_vorbis']:
  text=(root/f'Thirdparty/{name}.h').read_text(encoding='utf-8');start=text.rfind('/*',0,text.rfind('ALTERNATIVE '));assert start>=0;notices[name+'.txt']=text[start:text.index('*/',start)+2].encode()
 notices['WINDOWS-README.txt']=b'''Open Rune Windows build\nSee NOTICE.txt and the component licenses. Node.js is a separately installed\nruntime, not included in this application bundle. HyperDHT runtime dependencies\nare included under discovery/node_modules with their original licenses.\nMatching LGPL source is in ../lgpl-sources.zip. To rebuild the libraries, unzip\nit and run cmake -S . -B build -A x64, then cmake --build build --config Release.\nWith Open Rune stopped, replace the matching OpenAL32.dll and SurrealVideo.dll\nbeside SurrealEngine.exe with your rebuilt libraries, preserving the originals.\nA Windows C++ toolchain and CMake are required. You may modify these libraries\nand reverse engineer the application to debug those modifications as permitted\nby their licenses. No original Rune game files are included in this archive.\n'''
+notices['HyperDHT/OpenRune-Discovery.txt']=(root/'Tools/RuneDiscovery/NOTICE.txt').read_bytes()
 notices['HyperDHT/package-lock.json']=(root/'Tools/RuneDiscovery/package-lock.json').read_bytes()
 def git(*args):return subprocess.check_output(['git','-C',str(root),*args])
 paths=git('ls-files','-z','--','SurrealVideo','Thirdparty/openal-soft').decode().split('\0')

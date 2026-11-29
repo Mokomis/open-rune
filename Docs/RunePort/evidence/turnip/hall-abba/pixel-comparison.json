@@ -1,0 +1,6 @@
+{
+  "dimensions": "2520 1680",
+  "mean_absolute_8bit": 0.038995653817082386,
+  "channels_over_3_fraction": 0.001316137566137566,
+  "max_absolute_8bit": 202
+}

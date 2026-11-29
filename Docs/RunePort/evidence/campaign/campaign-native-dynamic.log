@@ -1,0 +1,20 @@
+RUNE_UNICODE_CONFIG_OK
+RUNE_JOINT_COLLISION_GEOMETRY_OK
+RUNE_BALLISTIC_ARC_OK
+RUNE_PROPERTY_CACHE_OK
+RUNE_VM_STRUCT_OK
+RUNE_GROUPED_TEXTURE_OK
+RUNE_ANIMATION_PROXY_OK
+RUNE_LAYERED_POSE_OK
+RUNE_STATS backend=offline-session persistence=none steam_sync=0
+RUNE_OFFLINE_SESSION_STATS_OK
+RUNE_JOINT_ROTATION_OK
+RUNE_ATTACHMENT_TRANSFORM_OK
+RUNE_LOOK_AND_POSE_OK
+RUNE_NATIVE_BINDINGS_OK
+RUNE_DYNAMIC_SPRING_OK class=Drum1 joint=2 max_displacement=0.787323 final_displacement=0 bound=5 steps=1200 hz=120
+RUNE_DYNAMIC_FORCE_GUARDS_OK invalid=2 unflagged=1 nonfinite=1
+RUNE_DYNAMIC_ACCELERATOR_OK class=Tree1 joint=3 direction_change=4.38159 mesh_change=1.65373 length_preserved=1 finite=1 steps=600 hz=120
+RUNE_DYNAMIC_RESET_OK velocity_cleared=1 pose_restored=1
+RUNE_MODEL_OK meshes=25 joints=38 sequences=612 frames=15594 vertices=659 triangles=1319
+RUNE_LEVEL_OK map=SailingShip.run actors=1904

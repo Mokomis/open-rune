@@ -1,0 +1,25 @@
+Test project <checkout>/build-net-secure
+      Start  6: net_soak
+      Start  2: net_replication
+ 1/10 Test  #2: net_replication ..................   Passed    4.55 sec
+      Start 10: net_dtls_loopback
+ 2/10 Test #10: net_dtls_loopback ................   Passed    3.56 sec
+      Start  5: net_impairments
+ 3/10 Test  #5: net_impairments ..................   Passed    1.77 sec
+      Start  9: net_udp_loopback
+ 4/10 Test  #9: net_udp_loopback .................   Passed    1.79 sec
+      Start  7: net_replication_wire
+ 5/10 Test  #7: net_replication_wire .............   Passed    1.31 sec
+      Start  8: net_independent_wire
+ 6/10 Test  #8: net_independent_wire .............   Passed    0.71 sec
+      Start  3: net_authentication_clocks
+ 7/10 Test  #3: net_authentication_clocks ........   Passed    0.58 sec
+      Start  4: net_contract
+ 8/10 Test  #4: net_contract .....................   Passed    0.10 sec
+      Start  1: net_simulation
+ 9/10 Test  #1: net_simulation ...................   Passed    0.37 sec
+10/10 Test  #6: net_soak .........................   Passed   19.36 sec
+
+100% tests passed out of 10
+
+Total Test time (real) =  19.37 sec

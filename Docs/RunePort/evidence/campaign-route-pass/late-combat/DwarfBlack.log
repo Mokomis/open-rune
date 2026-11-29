@@ -1,0 +1,210 @@
+Game: Rune Classic (Version: 1.11)
+Loaded Engine settings
+Loaded key bindings
+SHA1Sums of some system files:
+Core.u: 855ddda943e614473ad4d07707745eededf61e16
+Engine.u: 068b818ffbbfa7d698715c1fb727ea521285b3f5
+ANDROID_PACING extension=VK_GOOGLE_display_timing
+RUNE_TEXTURE_FILTER requested=8.000000 applied=8.000000
+RUNE_VULKAN_INPASS_RESOLVE enabled=0
+RUNE_VULKAN_OMIT_HIT enabled=1
+RUNE_VULKAN_DISCARD_HIT enabled=0
+RUNE_VULKAN_OVERLAP enabled=1
+Vulkan device: Adreno (TM) 829
+Vulkan device type: integrated gpu
+Vulkan version: 1.4.295 (api) 512.842.44 (driver)
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+RUNE_AUDIO_EFX available=1
+Audio device initialized
+Loaded level Entry.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Entry.Mutator0
+Loaded level DM-Hildir.run with game class RuneMultiPlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is DM-Hildir.Mutator1
+Login: Ragnar
+Logged in pawn Ragnar
+RUNE_UPSCALE mode=native scale=1.000000
+RUNE_WORLD_FEATURES code=3
+RUNE_CLARITY code=0 sharp=0 shadows=0 anisotropy=8.000000
+RUNE_VISUAL mode=original
+RUNE_AUDIO_HRTF requested=0 active=0 reset=1
+RUNE_AUDIO_ENV enabled=1 zone=12 wet=0.240000 decay=1.200000
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000 samples=4
+Unknown command: LANGUAGE
+RUNE_MATERIAL_GENERATED package=Wood texture=Wd27_c size=128x128
+RUNE_MATERIAL_GENERATED package=Wood texture=PLNK1a_c size=128x128
+RUNE_MATERIAL_GENERATED package=Wood texture=Wd25_d size=256x256
+Unknown command: LANGUAGE
+Unknown command: ISADDON
+ANDROID_SWAPCHAIN requested=2520x1680 current=2520x1680 buffer=1680x2520 transform=2
+ANDROID_PACING active=1 initialized=1 target_fps=120 refresh_ns=11111111 library=androidx-2.1.3
+ANDROID_PRESENT images=5 mode=1
+RUNE_ENCOUNTER_START name=PlayerStart2
+RUNE_INPUT key=W binding=MoveForward
+RUNE_INPUT_BEGIN binding=MoveForward state=PlayerWalking activeAxes=1
+RUNE_AUDIO_ENV enabled=1 zone=1 wet=0.200000 decay=1.200000
+RUNE_ENEMY_SPAWN class=DwarfBlack health=1000
+RUNE_ENEMY_GEOMETRY radius=105.000000 height=99.000000 prepivot_z=0.000000 frame_notifies=1
+RUNE_ENCOUNTER frame=60 enemy_health=1000 enemy_state=Startup enemy_anim=idleA enemy_weapon=None enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=None player_xyz=-391.303345,1040.538940,-213.000000 enemy_xyz=-485.569031,1121.099365,-156.000000 distance=136.473450
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Attacking animation=S1_Walk rate=1.500000 frame=-0.046084
+RUNE_PARTICLE_UNSUPPORTED class=WeaponSwipeBlue feature=generic-particle-update
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackA rate=4.750000 frame=0.521740
+RUNE_ENCOUNTER frame=120 enemy_health=1000 enemy_state=Fighting enemy_anim=dd_windupA enemy_weapon=None enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=None player_xyz=-391.303345,1040.538940,-213.000000 enemy_xyz=-485.569031,1121.099365,-156.000000 distance=136.473450
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=-0.083333
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=180 enemy_health=1000 enemy_state=Fighting enemy_anim=dd_attackA enemy_weapon=None enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 weapon_state=None player_xyz=-391.303345,1040.538940,-213.000000 enemy_xyz=-485.569031,1121.099365,-156.000000 distance=136.473450
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.963086
+RUNE_INPUT_END state=PlayerWalking paused=0
+RUNE_INPUT_MOVEMENT start=-302.682251,964.802490,-173.899963 end=-391.303345,1040.538940,-213.000000 distance=122.957390
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=240 enemy_health=1000 enemy_state=Fighting enemy_anim=dd_fireA enemy_weapon=None enemy_destroyed=0 player_health=93 player_state=PlayerWalking player_proxy=Pain player_shield=None shield_health=0 weapon_state=None player_xyz=-391.304565,1040.522339,-213.003311 enemy_xyz=-485.569031,1121.099365,-156.000000 distance=136.483780
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Pain animation=S1_painBack rate=2.250000 frame=-0.083679
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=300 enemy_health=1000 enemy_state=Fighting enemy_anim=dd_fireA enemy_weapon=None enemy_destroyed=0 player_health=79 player_state=PlayerWalking player_proxy=Pain player_shield=None shield_health=0 weapon_state=None player_xyz=-391.312286,1040.432617,-213.013046 enemy_xyz=-485.569031,1121.099365,-156.000000 distance=136.535507
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Pain animation=S1_painBack rate=2.250000 frame=-0.117958
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=360 enemy_health=1000 enemy_state=Fighting enemy_anim=dd_idleA enemy_weapon=None enemy_destroyed=0 player_health=78 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=None player_xyz=-391.317383,1040.375244,-213.013046 enemy_xyz=-485.569031,1121.099365,-156.000000 distance=136.565903
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=-0.007070
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=420 enemy_health=1000 enemy_state=Fighting enemy_anim=Walk enemy_weapon=None enemy_destroyed=0 player_health=78 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 weapon_state=None player_xyz=-391.317383,1040.375244,-213.013046 enemy_xyz=-483.754486,1122.663940,-156.000000 distance=136.259079
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.407162
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=480 enemy_health=1000 enemy_state=Fighting enemy_anim=Walk enemy_weapon=None enemy_destroyed=0 player_health=77 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=None player_xyz=-391.317383,1040.375244,-213.013046 enemy_xyz=-457.154053,1144.581421,-156.000000 distance=135.808258
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.207017
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=540 enemy_health=1000 enemy_state=Fighting enemy_anim=Walk enemy_weapon=None enemy_destroyed=0 player_health=77 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 weapon_state=None player_xyz=-391.317383,1040.375244,-213.013046 enemy_xyz=-410.700378,1162.053833,-156.000000 distance=135.764008
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.452621
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=600 enemy_health=1000 enemy_state=Fighting enemy_anim=dd_windupA enemy_weapon=None enemy_destroyed=0 player_health=77 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=None player_xyz=-391.317383,1040.375244,-213.013046 enemy_xyz=-353.431732,1157.672607,-156.000000 distance=135.810471
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.239385
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=660 enemy_health=1000 enemy_state=Fighting enemy_anim=dd_windupA enemy_weapon=None enemy_destroyed=0 player_health=76 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 weapon_state=None player_xyz=-391.317383,1040.375244,-213.013046 enemy_xyz=-350.396301,1156.795410,-156.000000 distance=135.936295
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.521018
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=720 enemy_health=1000 enemy_state=Fighting enemy_anim=dd_windupA enemy_weapon=None enemy_destroyed=0 player_health=76 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=None player_xyz=-391.317383,1040.375244,-213.013046 enemy_xyz=-350.396301,1156.795410,-156.000000 distance=135.936295
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.269475
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=780 enemy_health=1000 enemy_state=Fighting enemy_anim=dd_attackA enemy_weapon=None enemy_destroyed=0 player_health=76 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 weapon_state=None player_xyz=-391.317383,1040.375244,-213.013046 enemy_xyz=-350.396301,1156.795410,-156.000000 distance=135.936295
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.504928
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=840 enemy_health=1000 enemy_state=Fighting enemy_anim=dd_fireA enemy_weapon=None enemy_destroyed=0 player_health=69 player_state=PlayerWalking player_proxy=Pain player_shield=None shield_health=0 weapon_state=None player_xyz=-391.359528,1040.361694,-213.013046 enemy_xyz=-350.396301,1156.795410,-156.000000 distance=135.960602
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Pain animation=S1_painBack rate=2.250000 frame=0.036963
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=900 enemy_health=1000 enemy_state=Fighting enemy_anim=dd_fireA enemy_weapon=None enemy_destroyed=0 player_health=55 player_state=PlayerWalking player_proxy=Pain player_shield=None shield_health=0 weapon_state=None player_xyz=-391.420471,1040.337524,-213.013046 enemy_xyz=-350.396301,1156.795410,-156.000000 distance=135.999664
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Pain animation=S1_painBack rate=2.250000 frame=-0.114619
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=960 enemy_health=1000 enemy_state=Fighting enemy_anim=dd_idleA enemy_weapon=None enemy_destroyed=0 player_health=54 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=None player_xyz=-391.471619,1040.319214,-213.013046 enemy_xyz=-350.396301,1156.795410,-156.000000 distance=136.030777
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=-0.000371
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=1020 enemy_health=1000 enemy_state=Fighting enemy_anim=Walk enemy_weapon=None enemy_destroyed=0 player_health=54 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 weapon_state=None player_xyz=-391.471619,1040.319214,-213.013046 enemy_xyz=-357.048065,1158.649780,-156.000000 distance=135.785095
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.497843
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=1080 enemy_health=1000 enemy_state=Fighting enemy_anim=Walk enemy_weapon=None enemy_destroyed=0 player_health=53 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=None player_xyz=-391.471619,1040.319214,-213.013046 enemy_xyz=-521.578674,1086.644653,-156.000000 distance=149.413452
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.258646
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=1140 enemy_health=1000 enemy_state=Fighting enemy_anim=Walk enemy_weapon=None enemy_destroyed=0 player_health=53 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 weapon_state=None player_xyz=-391.471619,1040.319214,-213.013046 enemy_xyz=-682.057617,1001.017273,-156.000000 distance=298.722870
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.520263
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=1200 enemy_health=1000 enemy_state=Fighting enemy_anim=Walk enemy_weapon=None enemy_destroyed=0 player_health=52 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=None player_xyz=-391.471619,1040.319214,-213.013046 enemy_xyz=-709.549072,1001.017273,-156.000000 distance=325.527863
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.269512
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=1260 enemy_health=1000 enemy_state=Fighting enemy_anim=Walk enemy_weapon=None enemy_destroyed=0 player_health=52 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 weapon_state=None player_xyz=-391.471619,1040.319214,-213.013046 enemy_xyz=-705.790588,1001.017273,-156.000000 distance=321.856384
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.547474
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=1320 enemy_health=1000 enemy_state=Fighting enemy_anim=Walk enemy_weapon=None enemy_destroyed=0 player_health=52 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=None player_xyz=-391.471619,1040.319214,-213.013046 enemy_xyz=-706.422363,1001.017273,-156.000000 distance=322.473419
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.276636
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=1380 enemy_health=1000 enemy_state=Fighting enemy_anim=dd_windupA enemy_weapon=None enemy_destroyed=0 player_health=52 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 weapon_state=None player_xyz=-391.471619,1040.319214,-213.013046 enemy_xyz=-706.418823,1001.017273,-156.000000 distance=322.469940
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.498055
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=1440 enemy_health=1000 enemy_state=Fighting enemy_anim=dd_windupA enemy_weapon=None enemy_destroyed=0 player_health=52 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=None player_xyz=-391.471619,1040.319214,-213.013046 enemy_xyz=-706.418823,1001.017273,-156.000000 distance=322.469940
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.262530
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=1500 enemy_health=1000 enemy_state=Fighting enemy_anim=dd_windupA enemy_weapon=None enemy_destroyed=0 player_health=52 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 weapon_state=None player_xyz=-391.471619,1040.319214,-213.013046 enemy_xyz=-706.418823,1001.017273,-156.000000 distance=322.469940
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.519797
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=1560 enemy_health=1000 enemy_state=Fighting enemy_anim=dd_fireA enemy_weapon=None enemy_destroyed=0 player_health=52 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=None player_xyz=-391.471619,1040.319214,-213.013046 enemy_xyz=-706.418823,1001.017273,-156.000000 distance=322.469940
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.269705
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=1620 enemy_health=1000 enemy_state=Fighting enemy_anim=dd_fireA enemy_weapon=None enemy_destroyed=0 player_health=38 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=None player_xyz=-391.380859,1040.302979,-213.013046 enemy_xyz=-706.418823,1001.017273,-156.000000 distance=322.556610
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=-0.051133
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=1680 enemy_health=1000 enemy_state=Fighting enemy_anim=dd_fireA enemy_weapon=None enemy_destroyed=0 player_health=31 player_state=PlayerWalking player_proxy=Pain player_shield=None shield_health=0 weapon_state=None player_xyz=-391.313416,1040.287109,-213.013046 enemy_xyz=-706.418823,1001.017273,-156.000000 distance=322.620544
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Pain animation=S1_painBack rate=2.250000 frame=0.394812
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=1740 enemy_health=1000 enemy_state=Fighting enemy_anim=dd_idleA enemy_weapon=None enemy_destroyed=0 player_health=30 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 weapon_state=None player_xyz=-391.311798,1040.283936,-213.013046 enemy_xyz=-706.418823,1001.017273,-156.000000 distance=322.621735
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.222615
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=1800 enemy_health=1000 enemy_state=Fighting enemy_anim=Walk enemy_weapon=None enemy_destroyed=0 player_health=30 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 weapon_state=None player_xyz=-391.311798,1040.283936,-213.013046 enemy_xyz=-720.439819,1018.384705,-156.000000 distance=334.746643
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.520347
+BOUNDED_RUN_COMPLETE
+Shutting down...
+Saving configurations...
+Closing window...
+Audio device has been shut down

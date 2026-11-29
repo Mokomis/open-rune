@@ -1,0 +1,15 @@
+Test project /Users/rwillmore/Documents/Codex/2026-10-23/rune/work/SurrealEngine/build-net
+    Start  4: net_replication
+1/5 Test  #4: net_replication ..................   Passed    8.72 sec
+    Start  5: net_authentication_clocks
+2/5 Test  #5: net_authentication_clocks ........   Passed    0.33 sec
+    Start  6: net_contract
+3/5 Test  #6: net_contract .....................   Passed    0.14 sec
+    Start  9: net_replication_wire
+4/5 Test  #9: net_replication_wire .............   Passed    4.47 sec
+    Start 10: net_independent_wire
+5/5 Test #10: net_independent_wire .............   Passed    0.92 sec
+
+100% tests passed out of 5
+
+Total Test time (real) =  14.60 sec

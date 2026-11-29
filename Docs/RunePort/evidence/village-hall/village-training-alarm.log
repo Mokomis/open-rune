@@ -1,0 +1,756 @@
+ANDROID_PACING extension=VK_GOOGLE_display_timing
+ANDROID_SWAPCHAIN requested=2520x1680 current=2520x1680 buffer=1680x2520 transform=2
+ANDROID_PACING active=1 initialized=1 target_fps=120 refresh_ns=8333333 library=androidx-2.1.3
+ANDROID_PRESENT images=5 mode=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.378910 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=60 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.013769 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=120 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.669937 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=180 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.305234 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=240 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.944645 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=300 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.593602 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=360 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.241115 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=420 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.879940 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=480 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.531877 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=540 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.165997 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=600 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.796440 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=660 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.440585 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=720 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.103129 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=780 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.744510 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=840 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.374629 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=900 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.011186 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=960 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.640830 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=1020 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.271977 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=1080 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.911793 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=1140 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.579276 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=1200 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.221452 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=1260 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.861716 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=1320 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.510146 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=1380 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.145877 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=1440 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.780345 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=1500 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.424917 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=1560 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.077072 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=1620 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.710982 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=1680 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.367111 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=1740 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.997667 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=1800 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.641819 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=1860 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.269041 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=1920 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.906912 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=1980 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.537422 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=2040 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.173217 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=2100 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.808193 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=2160 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.449796 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=2220 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.097875 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=2280 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.736422 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=2340 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.366956 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=2400 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.001611 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=2460 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.641713 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=2520 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.288733 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=2580 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.934469 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=2640 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.564168 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=2700 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.197025 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=2760 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.838885 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=2820 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.477318 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=2880 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.107403 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=2940 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.734373 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=3000 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.372953 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=3060 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.015991 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=3120 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.649438 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=3180 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.282701 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=3240 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.921178 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=3300 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.556294 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=3360 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.196266 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=3420 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.832912 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=3480 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.470597 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=3540 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.118167 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=3600 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.771466 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=3660 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.409710 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=3720 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.060109 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=3780 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.703583 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=3840 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.342743 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=3900 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.992873 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=3960 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.630208 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=4020 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.269441 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=4080 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.905318 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=4140 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=neutral_idle frame=0.533813 weapon=None weapon_state=None fire=0
+RUNE_CAMERA frame=4200 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_SESSION_ACTION action=3 map=RagnarVillage2.run
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2748.904053 y=1388.179932 z=-81.003838
+RUNE_CAMERA frame=4260 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2748.904053 y=1388.179932 z=-81.003838
+RUNE_CAMERA frame=4320 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2748.904053 y=1388.179932 z=-81.003838
+RUNE_CAMERA frame=4380 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2748.904053 y=1388.179932 z=-81.003838
+RUNE_CAMERA frame=4440 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2726.801758 y=1378.159302 z=-81.003838
+RUNE_CAMERA frame=4500 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2720.148926 y=1375.143433 z=-81.003838
+RUNE_CAMERA frame=4560 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.749512 y=1387.198975 z=-81.003838
+RUNE_CAMERA frame=4620 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=4680 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=4740 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=4800 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=4860 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=4920 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=4980 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=5040 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=5100 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=5160 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=5220 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=5280 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=5340 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=5400 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=5460 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=5520 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=5580 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_INPUT key=Enter binding=Fire
+RUNE_PLAYER_ATTACK proxy=Attacking anim=H1_StandingAttackAreturn frame=0.487370 weapon=RustyMace2 weapon_state=Active fire=1
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=5640 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.448895 weapon=RustyMace2 weapon_state=Active fire=1
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=5700 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=1
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=5760 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=1
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=5820 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=1
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=5880 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=1
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=5940 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=6000 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=6060 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=6120 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=6180 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=6240 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=6300 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=6360 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=6420 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=6480 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=6540 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=6600 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=6660 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=6720 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=6780 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=6840 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=6900 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=6960 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=7020 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=7080 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=7140 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=7200 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=7260 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=7320 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=7380 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=7440 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=7500 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=7560 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=7620 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=7680 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=7740 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=43105 view_yaw=43105 x=2824.193848 y=1422.317261 z=-85.029633 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_INPUT key=W binding=MoveForward
+RUNE_PLAYER_ATTACK proxy=Idle anim=S1_Walk frame=-0.064170 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.758301 y=1387.203369 z=-81.003838
+RUNE_CAMERA frame=7800 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2823.963135 y=1422.196899 z=-85.029633 health=8 view_pitch=759 velocity=-20.467787,-10.677903,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_INPUT key=Enter binding=Fire
+RUNE_PLAYER_ATTACK proxy=Attacking anim=H1_StandingAttackAreturn frame=0.327441 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=270 x=2746.719482 y=1387.176514 z=-81.003838
+RUNE_CAMERA frame=7860 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_INPUT key=Enter binding=Fire
+RUNE_PLAYER_ATTACK proxy=Attacking anim=H1_StandingAttackA frame=0.774180 weapon=RustyMace2 weapon_state=Swinging fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Pain health=240 x=2746.661377 y=1387.144775 z=-81.021194
+RUNE_CAMERA frame=7920 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_INPUT key=Enter binding=Fire
+RUNE_PLAYER_ATTACK proxy=Attacking anim=H1_StandingAttackA frame=-0.000586 weapon=RustyMace2 weapon_state=Swinging fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=240 x=2746.573486 y=1387.096680 z=-81.021194
+RUNE_CAMERA frame=7980 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.094425 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=210 x=2746.440918 y=1387.025024 z=-81.021194
+RUNE_CAMERA frame=8040 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_INPUT key=Enter binding=Fire
+RUNE_PLAYER_ATTACK proxy=Attacking anim=H1_StandingAttackAreturn frame=0.866094 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=210 x=2746.389160 y=1386.991577 z=-81.021194
+RUNE_CAMERA frame=8100 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_INPUT key=Enter binding=Fire
+RUNE_PLAYER_ATTACK proxy=Attacking anim=H1_StandingAttackAreturn frame=0.214700 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Pain health=180 x=2746.254883 y=1386.918091 z=-81.021759
+RUNE_CAMERA frame=8160 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_INPUT key=Enter binding=Fire
+RUNE_PLAYER_ATTACK proxy=Attacking anim=H1_StandingAttackA frame=0.650690 weapon=RustyMace2 weapon_state=Swinging fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=180 x=2746.234619 y=1386.907837 z=-81.021759
+RUNE_CAMERA frame=8220 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_INPUT key=Enter binding=Fire
+RUNE_PLAYER_ATTACK proxy=Attacking anim=H1_StandingAttackA frame=-0.012686 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=180 x=2746.224609 y=1386.902832 z=-81.021759
+RUNE_CAMERA frame=8280 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.074029 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=150 x=2746.092041 y=1386.829346 z=-81.021759
+RUNE_CAMERA frame=8340 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_INPUT key=Enter binding=Fire
+RUNE_PLAYER_ATTACK proxy=Attacking anim=H1_StandingAttackAreturn frame=0.849198 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2745.950195 y=1386.750854 z=-81.021759
+RUNE_CAMERA frame=8400 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.562873 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2745.935059 y=1386.743286 z=-81.021759
+RUNE_CAMERA frame=8460 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2745.920410 y=1386.735962 z=-81.021759
+RUNE_CAMERA frame=8520 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2745.905762 y=1386.728638 z=-81.021759
+RUNE_CAMERA frame=8580 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2745.891113 y=1386.721313 z=-81.021759
+RUNE_CAMERA frame=8640 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2745.879150 y=1386.715332 z=-81.021759
+RUNE_CAMERA frame=8700 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2745.879150 y=1386.715332 z=-81.021759
+RUNE_CAMERA frame=8760 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2745.879150 y=1386.715332 z=-81.021759
+RUNE_CAMERA frame=8820 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2745.879150 y=1386.715332 z=-81.021759
+RUNE_CAMERA frame=8880 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2745.879150 y=1386.715332 z=-81.021759
+RUNE_CAMERA frame=8940 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2745.879150 y=1386.715332 z=-81.021759
+RUNE_CAMERA frame=9000 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2745.879150 y=1386.715332 z=-81.021759
+RUNE_CAMERA frame=9060 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2745.879150 y=1386.715332 z=-81.021759
+RUNE_CAMERA frame=9120 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2745.879150 y=1386.715332 z=-81.021759
+RUNE_CAMERA frame=9180 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2745.879150 y=1386.715332 z=-81.021759
+RUNE_CAMERA frame=9240 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2745.879150 y=1386.715332 z=-81.021759
+RUNE_CAMERA frame=9300 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2745.879150 y=1386.715332 z=-81.021759
+RUNE_CAMERA frame=9360 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2745.879150 y=1386.715332 z=-81.021759
+RUNE_CAMERA frame=9420 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2745.879150 y=1386.715332 z=-81.021759
+RUNE_CAMERA frame=9480 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2745.879150 y=1386.715332 z=-81.021759
+RUNE_CAMERA frame=9540 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2745.879150 y=1386.715332 z=-81.021759
+RUNE_CAMERA frame=9600 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2745.879150 y=1386.715332 z=-81.021759
+RUNE_CAMERA frame=9660 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2745.879150 y=1386.715332 z=-81.021759
+RUNE_CAMERA frame=9720 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2745.879150 y=1386.715332 z=-81.021759
+RUNE_CAMERA frame=9780 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2745.879150 y=1386.715332 z=-81.021759
+RUNE_CAMERA frame=9840 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2669.369141 y=1356.612793 z=-81.021759
+RUNE_CAMERA frame=9900 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2649.062012 y=1348.622192 z=-81.021759
+RUNE_CAMERA frame=9960 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2710.250977 y=1372.698730 z=-81.021759
+RUNE_CAMERA frame=10020 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2710.396729 y=1372.758057 z=-81.021759
+RUNE_CAMERA frame=10080 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2710.411377 y=1372.765381 z=-81.021759
+RUNE_CAMERA frame=10140 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2710.426025 y=1372.772705 z=-81.021759
+RUNE_CAMERA frame=10200 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2710.440674 y=1372.780029 z=-81.021759
+RUNE_CAMERA frame=10260 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2710.455322 y=1372.787354 z=-81.021759
+RUNE_CAMERA frame=10320 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2710.469971 y=1372.794678 z=-81.021759
+RUNE_CAMERA frame=10380 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2710.484619 y=1372.802002 z=-81.021759
+RUNE_CAMERA frame=10440 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2710.499268 y=1372.809326 z=-81.021759
+RUNE_CAMERA frame=10500 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2710.513916 y=1372.816650 z=-81.021759
+RUNE_CAMERA frame=10560 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2710.528564 y=1372.823975 z=-81.021759
+RUNE_CAMERA frame=10620 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2710.543213 y=1372.831299 z=-81.021759
+RUNE_CAMERA frame=10680 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2710.557861 y=1372.838623 z=-81.021759
+RUNE_CAMERA frame=10740 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2710.572510 y=1372.845947 z=-81.021759
+RUNE_CAMERA frame=10800 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2710.587158 y=1372.853271 z=-81.021759
+RUNE_CAMERA frame=10860 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2710.591797 y=1372.855591 z=-81.021759
+RUNE_CAMERA frame=10920 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2710.591797 y=1372.855591 z=-81.021759
+RUNE_CAMERA frame=10980 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2710.591797 y=1372.855591 z=-81.021759
+RUNE_CAMERA frame=11040 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2710.591797 y=1372.855591 z=-81.021759
+RUNE_CAMERA frame=11100 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2710.591797 y=1372.855591 z=-81.021759
+RUNE_CAMERA frame=11160 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2710.591797 y=1372.855591 z=-81.021759
+RUNE_CAMERA frame=11220 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2710.591797 y=1372.855591 z=-81.021759
+RUNE_CAMERA frame=11280 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2710.591797 y=1372.855591 z=-81.021759
+RUNE_CAMERA frame=11340 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2663.636230 y=1354.395874 z=-81.021759
+RUNE_CAMERA frame=11400 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2685.488525 y=1362.987793 z=-81.021759
+RUNE_CAMERA frame=11460 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2708.283936 y=1371.952881 z=-81.021759
+RUNE_CAMERA frame=11520 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2786.813721 y=1402.824097 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_INPUT key=W binding=MoveForward
+RUNE_PLAYER_ATTACK proxy=Idle anim=S1_Walk frame=0.000505 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=120 x=2708.298584 y=1371.960205 z=-81.021759
+RUNE_CAMERA frame=11580 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2778.606934 y=1398.544556 z=-85.000008 health=8 view_pitch=759 velocity=-161.431549,-84.180122,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_INPUT key=Enter binding=Fire
+RUNE_PLAYER_ATTACK proxy=Attacking anim=H1_StandingAttackAreturn frame=0.335762 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Pain health=90 x=2708.206299 y=1371.906738 z=-81.014687
+RUNE_CAMERA frame=11640 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2749.707764 y=1383.473389 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_INPUT key=Enter binding=Fire
+RUNE_PLAYER_ATTACK proxy=Attacking anim=H1_StandingAttackA frame=0.356630 weapon=RustyMace2 weapon_state=Swinging fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=90 x=2708.194824 y=1371.901001 z=-81.014687
+RUNE_CAMERA frame=11700 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2749.707764 y=1383.473389 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.152867 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=60 x=2708.052734 y=1371.823608 z=-81.018333
+RUNE_CAMERA frame=11760 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2749.707764 y=1383.473389 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_INPUT key=Enter binding=Fire
+RUNE_PLAYER_ATTACK proxy=Attacking anim=H1_StandingAttackAreturn frame=0.840906 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Fighting health=30 x=2707.929932 y=1371.754395 z=-81.021492
+RUNE_CAMERA frame=11820 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2749.707764 y=1383.473389 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_INPUT key=Enter binding=Fire
+RUNE_PLAYER_ATTACK proxy=Attacking anim=H1_StandingAttackAreturn frame=0.248901 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Dying health=0 x=2707.929932 y=1371.754395 z=-81.021492
+RUNE_CAMERA frame=11880 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2749.707764 y=1383.473389 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_INPUT key=Enter binding=Fire
+RUNE_PLAYER_ATTACK proxy=Attacking anim=H1_StandingAttackA frame=0.123420 weapon=RustyMace2 weapon_state=Swinging fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Dying health=0 x=2707.929932 y=1371.754395 z=-81.021492
+RUNE_CAMERA frame=11940 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2749.707764 y=1383.473389 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.104836 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Dying health=0 x=2707.929932 y=1371.754395 z=-81.021492
+RUNE_CAMERA frame=12000 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2749.707764 y=1383.473389 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_INPUT key=Enter binding=Fire
+RUNE_PLAYER_ATTACK proxy=Attacking anim=H1_StandingAttackAreturn frame=0.635250 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Dying health=0 x=2707.929932 y=1371.754395 z=-81.021492
+RUNE_CAMERA frame=12060 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2749.707764 y=1383.473389 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_INPUT key=Enter binding=Fire
+RUNE_PLAYER_ATTACK proxy=Attacking anim=H1_StandingAttackAreturn frame=0.027249 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Dying health=0 x=2707.929932 y=1371.754395 z=-81.021492
+RUNE_CAMERA frame=12120 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2749.707764 y=1383.473389 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_INPUT key=Enter binding=Fire
+RUNE_PLAYER_ATTACK proxy=Attacking anim=H1_StandingAttackA frame=-0.036521 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Dying health=0 x=2707.929932 y=1371.754395 z=-81.021492
+RUNE_CAMERA frame=12180 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2749.707764 y=1383.473389 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.046697 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Dying health=0 x=2707.929932 y=1371.754395 z=-81.021492
+RUNE_CAMERA frame=12240 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2749.707764 y=1383.473389 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.665108 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Dying health=0 x=2707.929932 y=1371.754395 z=-81.021492
+RUNE_CAMERA frame=12300 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2749.707764 y=1383.473389 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Dying health=0 x=2707.929932 y=1371.754395 z=-81.021492
+RUNE_CAMERA frame=12360 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2749.707764 y=1383.473389 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Dying health=0 x=2707.929932 y=1371.754395 z=-81.021492
+RUNE_CAMERA frame=12420 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2749.707764 y=1383.473389 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Dying health=0 x=2707.929932 y=1371.754395 z=-81.021492
+RUNE_CAMERA frame=12480 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2749.707764 y=1383.473389 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Dying health=0 x=2707.929932 y=1371.754395 z=-81.021492
+RUNE_CAMERA frame=12540 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2749.707764 y=1383.473389 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Dying health=0 x=2707.929932 y=1371.754395 z=-81.021492
+RUNE_CAMERA frame=12600 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2749.707764 y=1383.473389 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Dying health=0 x=2707.929932 y=1371.754395 z=-81.021492
+RUNE_CAMERA frame=12660 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2749.707764 y=1383.473389 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Dying health=0 x=2707.929932 y=1371.754395 z=-81.021492
+RUNE_CAMERA frame=12720 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2749.707764 y=1383.473389 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Dying health=0 x=2707.929932 y=1371.754395 z=-81.021492
+RUNE_CAMERA frame=12780 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2749.707764 y=1383.473389 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=TrainingUlf0 state=Dying health=0 x=2707.929932 y=1371.754395 z=-81.021492
+RUNE_CAMERA frame=12840 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2749.707764 y=1383.473389 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_CAMERA frame=12900 map=RagnarVillage2.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2749.707764 y=1383.473389 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint29 path_alpha=0.665980 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_CAMERA frame=12960 map=RagnarVillage2.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2749.707764 y=1383.473389 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint30 path_alpha=0.433733 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_CAMERA frame=13020 map=RagnarVillage2.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2749.707764 y=1383.473389 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint31 path_alpha=0.389685 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_CAMERA frame=13080 map=RagnarVillage2.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2749.707764 y=1383.473389 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint32 path_alpha=0.210100 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=Wolfgar0 state=Scripting health=100 x=2315.016357 y=1033.258545 z=-81.000008
+RUNE_CAMERA frame=13140 map=RagnarVillage2.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2749.707764 y=1383.473389 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint39 path_alpha=0.016109 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=Wolfgar0 state=Scripting health=100 x=2479.610596 y=1042.546753 z=-81.000008
+RUNE_CAMERA frame=13200 map=RagnarVillage2.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2749.707764 y=1383.473389 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint39 path_alpha=0.840392 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=Wolfgar0 state=Scripting health=100 x=2643.628662 y=1051.820923 z=-81.000008
+RUNE_CAMERA frame=13260 map=RagnarVillage2.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2749.707764 y=1383.473389 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint40 path_alpha=0.661794 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=Wolfgar0 state=Scripting health=100 x=2796.863281 y=1060.466919 z=-81.000008
+RUNE_CAMERA frame=13320 map=RagnarVillage2.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2749.707764 y=1383.473389 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint41 path_alpha=0.429187 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=Wolfgar0 state=Scripting health=100 x=2932.539551 y=1068.120239 z=-81.000008
+RUNE_NEARBY_PAWN name=Ulf0 state=Startup health=100 x=2682.461914 y=1361.873901 z=-81.000008
+RUNE_CAMERA frame=13380 map=RagnarVillage2.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2749.707764 y=1383.473389 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint43 path_alpha=0.195569 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=Wolfgar0 state=Scripting health=100 x=2983.375977 y=1073.260864 z=-81.000008
+RUNE_NEARBY_PAWN name=Ulf0 state=Scripting health=100 x=2682.461914 y=1361.873901 z=-81.000008
+RUNE_CAMERA frame=13440 map=RagnarVillage2.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2749.707764 y=1383.473389 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint5 path_alpha=0.094500 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=Wolfgar0 state=Scripting health=100 x=2983.375977 y=1077.072021 z=-81.000008
+RUNE_NEARBY_PAWN name=Ulf0 state=Scripting health=100 x=2682.461914 y=1361.873901 z=-81.000008
+RUNE_CAMERA frame=13500 map=RagnarVillage2.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2749.707764 y=1383.473389 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint5 path_alpha=0.994783 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=Wolfgar0 state=Scripting health=100 x=2983.375977 y=1080.842651 z=-81.000008
+RUNE_NEARBY_PAWN name=Ulf0 state=Scripting health=100 x=2682.461914 y=1361.873901 z=-81.000008
+RUNE_CAMERA frame=13560 map=RagnarVillage2.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2749.707764 y=1383.473389 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint28 path_alpha=0.903797 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=Wolfgar0 state=Scripting health=100 x=2983.375977 y=1084.626465 z=-81.000008
+RUNE_NEARBY_PAWN name=Ulf0 state=Scripting health=100 x=2682.461914 y=1361.873901 z=-81.000008
+RUNE_CAMERA frame=13620 map=RagnarVillage2.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2749.707764 y=1383.473389 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint44 path_alpha=0.817666 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=Wolfgar0 state=Scripting health=100 x=2983.375977 y=1088.415405 z=-81.000008
+RUNE_NEARBY_PAWN name=Ulf0 state=Scripting health=100 x=2682.461914 y=1361.873901 z=-81.000008
+RUNE_CAMERA frame=13680 map=RagnarVillage2.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2749.707764 y=1383.473389 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint45 path_alpha=0.732632 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=Wolfgar0 state=Scripting health=100 x=2983.375977 y=1092.273315 z=-81.000008
+RUNE_NEARBY_PAWN name=Ulf0 state=Scripting health=100 x=2682.461914 y=1361.873901 z=-81.000008
+RUNE_NEARBY_PAWN name=ScriptableTownRagnar0 state=Scripting health=100 x=2821.562744 y=1049.818970 z=-81.000008
+RUNE_CAMERA frame=13740 map=RagnarVillage2.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2749.707764 y=1383.473389 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint46 path_alpha=0.663354 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=Wolfgar0 state=Scripting health=100 x=2983.375977 y=1097.290649 z=-81.000008
+RUNE_NEARBY_PAWN name=Ulf0 state=Scripting health=100 x=2682.461914 y=1361.873901 z=-81.000008
+RUNE_NEARBY_PAWN name=ScriptableTownRagnar0 state=Scripting health=100 x=2821.562744 y=1049.818970 z=-81.000008
+RUNE_CAMERA frame=13800 map=RagnarVillage2.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2749.707764 y=1383.473389 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint47 path_alpha=0.874070 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=Wolfgar0 state=Scripting health=100 x=2983.375977 y=1102.117432 z=-81.000008
+RUNE_NEARBY_PAWN name=Ulf0 state=Scripting health=100 x=2682.461914 y=1361.873901 z=-81.000008
+RUNE_NEARBY_PAWN name=ScriptableTownRagnar0 state=Scripting health=100 x=2821.562744 y=1049.818970 z=-81.000008
+RUNE_CAMERA frame=13860 map=RagnarVillage2.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2749.707764 y=1383.473389 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint49 path_alpha=0.040048 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=Wolfgar0 state=Scripting health=100 x=2983.375977 y=1107.017090 z=-81.000008
+RUNE_NEARBY_PAWN name=Ulf0 state=Scripting health=100 x=2682.461914 y=1361.873901 z=-81.000008
+RUNE_NEARBY_PAWN name=ScriptableTownRagnar0 state=Scripting health=100 x=2821.562744 y=1049.818970 z=-81.000008
+RUNE_CAMERA frame=13920 map=RagnarVillage2.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2749.707764 y=1383.473389 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint50 path_alpha=0.006591 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=Wolfgar0 state=Scripting health=100 x=2983.375977 y=1112.037720 z=-81.000008
+RUNE_NEARBY_PAWN name=Ulf0 state=Scripting health=100 x=2680.746338 y=1358.952148 z=-81.000008
+RUNE_NEARBY_PAWN name=ScriptableTownRagnar0 state=Scripting health=100 x=2821.562744 y=1049.818970 z=-81.000008
+RUNE_CAMERA frame=13980 map=RagnarVillage2.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2749.707764 y=1383.473389 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint50 path_alpha=0.840910 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.916667 weapon=RustyMace2 weapon_state=Active fire=0
+RUNE_NEARBY_PAWN name=Wolfgar0 state=Scripting health=100 x=2983.375977 y=1117.057251 z=-81.000008
+RUNE_NEARBY_PAWN name=Ulf0 state=Scripting health=100 x=2616.086670 y=1248.930176 z=-81.000008
+RUNE_NEARBY_PAWN name=ScriptableTownRagnar0 state=Scripting health=100 x=2821.562744 y=1049.818970 z=-81.000008
+RUNE_CAMERA frame=14040 map=RagnarVillage2.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=37782 view_yaw=37782 x=2749.707764 y=1383.473389 z=-85.000008 health=8 view_pitch=759 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera0 point=CineInterpolationPoint51 path_alpha=0.714034 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.225580 weapon=RustyMace0 weapon_state=Active fire=0
+RUNE_CAMERA frame=14100 map=SailingShip state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 x=-3935.034180 y=-7762.118164 z=3115.001221 health=8 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera1 point=CineInterpolationPoint75 path_alpha=0.070604 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.705091 weapon=RustyMace0 weapon_state=Active fire=0
+RUNE_CAMERA frame=14160 map=SailingShip state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 x=-3935.034180 y=-7762.118164 z=3115.001221 health=8 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera1 point=CineInterpolationPoint75 path_alpha=0.156916 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.204535 weapon=RustyMace0 weapon_state=Active fire=0
+RUNE_CAMERA frame=14220 map=SailingShip state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 x=-3935.034180 y=-7762.118164 z=3115.001221 health=8 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera1 point=CineInterpolationPoint75 path_alpha=0.246816 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.693845 weapon=RustyMace0 weapon_state=Active fire=0
+RUNE_CAMERA frame=14280 map=SailingShip state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 x=-3935.034180 y=-7762.118164 z=3115.001221 health=8 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera1 point=CineInterpolationPoint75 path_alpha=0.334892 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.232533 weapon=RustyMace0 weapon_state=Active fire=0
+RUNE_CAMERA frame=14340 map=SailingShip state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 x=-3935.034180 y=-7762.118164 z=3115.001221 health=8 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera1 point=CineInterpolationPoint75 path_alpha=0.431856 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.690083 weapon=RustyMace0 weapon_state=Active fire=0
+RUNE_CAMERA frame=14400 map=SailingShip state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 x=-3935.034180 y=-7762.118164 z=3115.001221 health=8 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera1 point=CineInterpolationPoint75 path_alpha=0.514215 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.156013 weapon=RustyMace0 weapon_state=Active fire=0
+RUNE_CAMERA frame=14460 map=SailingShip state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 x=-3935.034180 y=-7762.118164 z=3115.001221 health=8 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera1 point=CineInterpolationPoint75 path_alpha=0.598082 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.614869 weapon=RustyMace0 weapon_state=Active fire=0
+RUNE_CAMERA frame=14520 map=SailingShip state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 x=-3935.034180 y=-7762.118164 z=3115.001221 health=8 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera1 point=CineInterpolationPoint75 path_alpha=0.680676 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.094587 weapon=RustyMace0 weapon_state=Active fire=0
+RUNE_CAMERA frame=14580 map=SailingShip state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 x=-3935.034180 y=-7762.118164 z=3115.001221 health=8 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera1 point=CineInterpolationPoint75 path_alpha=0.767025 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.552834 weapon=RustyMace0 weapon_state=Active fire=0
+RUNE_CAMERA frame=14640 map=SailingShip state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 x=-3935.034180 y=-7762.118164 z=3115.001221 health=8 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera1 point=CineInterpolationPoint75 path_alpha=0.849509 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.028662 weapon=RustyMace0 weapon_state=Active fire=0
+RUNE_CAMERA frame=14700 map=SailingShip state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 x=-3935.034180 y=-7762.118164 z=3115.001221 health=8 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera1 point=CineInterpolationPoint75 path_alpha=0.935159 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.492351 weapon=RustyMace0 weapon_state=Active fire=0
+RUNE_CAMERA frame=14760 map=SailingShip state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 x=-3935.034180 y=-7762.118164 z=3115.001221 health=8 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera1 point=CineInterpolationPoint76 path_alpha=0.018676 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.953639 weapon=RustyMace0 weapon_state=Active fire=0
+RUNE_CAMERA frame=14820 map=SailingShip state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 x=-3935.034180 y=-7762.118164 z=3115.001221 health=8 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera1 point=CineInterpolationPoint76 path_alpha=0.103372 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.427774 weapon=RustyMace0 weapon_state=Active fire=0
+RUNE_CAMERA frame=14880 map=SailingShip state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 x=-3935.034180 y=-7762.118164 z=3115.001221 health=8 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera1 point=CineInterpolationPoint76 path_alpha=0.192903 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.882414 weapon=RustyMace0 weapon_state=Active fire=0
+RUNE_CAMERA frame=14940 map=SailingShip state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 x=-3935.034180 y=-7762.118164 z=3115.001221 health=8 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera1 point=CineInterpolationPoint76 path_alpha=0.281178 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.345920 weapon=RustyMace0 weapon_state=Active fire=0
+RUNE_CAMERA frame=15000 map=SailingShip state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 x=-3935.034180 y=-7762.118164 z=3115.001221 health=8 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera1 point=CineInterpolationPoint76 path_alpha=0.373688 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.865273 weapon=RustyMace0 weapon_state=Active fire=0
+RUNE_CAMERA frame=15060 map=SailingShip state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 x=-3935.034180 y=-7762.118164 z=3115.001221 health=8 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera1 point=CineInterpolationPoint76 path_alpha=0.480441 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.343617 weapon=RustyMace0 weapon_state=Active fire=0
+RUNE_CAMERA frame=15120 map=SailingShip state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 x=-3935.034180 y=-7762.118164 z=3115.001221 health=8 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera1 point=CineInterpolationPoint76 path_alpha=0.581755 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.815729 weapon=RustyMace0 weapon_state=Active fire=0
+RUNE_CAMERA frame=15180 map=SailingShip state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 x=-3935.034180 y=-7762.118164 z=3115.001221 health=8 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera1 point=CineInterpolationPoint76 path_alpha=0.684640 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.288254 weapon=RustyMace0 weapon_state=Active fire=0
+RUNE_CAMERA frame=15240 map=SailingShip state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 x=-3935.034180 y=-7762.118164 z=3115.001221 health=8 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera1 point=CineInterpolationPoint76 path_alpha=0.790574 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.789864 weapon=RustyMace0 weapon_state=Active fire=0
+RUNE_CAMERA frame=15300 map=SailingShip state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 x=-3935.034180 y=-7762.118164 z=3115.001221 health=8 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera1 point=CineInterpolationPoint76 path_alpha=0.906361 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.282032 weapon=RustyMace0 weapon_state=Active fire=0
+RUNE_CAMERA frame=15360 map=SailingShip state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 x=-3935.034180 y=-7762.118164 z=3115.001221 health=8 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera1 point=CineInterpolationPoint77 path_alpha=0.023533 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.804312 weapon=RustyMace0 weapon_state=Active fire=0
+RUNE_CAMERA frame=15420 map=SailingShip state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 x=-3935.034180 y=-7762.118164 z=3115.001221 health=8 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera1 point=CineInterpolationPoint77 path_alpha=0.157169 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.341163 weapon=RustyMace0 weapon_state=Active fire=0
+RUNE_CAMERA frame=15480 map=SailingShip state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 x=-3935.034180 y=-7762.118164 z=3115.001221 health=8 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera1 point=CineInterpolationPoint77 path_alpha=0.308258 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.877237 weapon=RustyMace0 weapon_state=Active fire=0
+RUNE_CAMERA frame=15540 map=SailingShip state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 x=-3935.034180 y=-7762.118164 z=3115.001221 health=8 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera1 point=CineInterpolationPoint77 path_alpha=0.474412 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.417021 weapon=RustyMace0 weapon_state=Active fire=0
+RUNE_CAMERA frame=15600 map=SailingShip state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 x=-3935.034180 y=-7762.118164 z=3115.001221 health=8 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera1 point=CineInterpolationPoint77 path_alpha=0.658713 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.017080 weapon=RustyMace0 weapon_state=Active fire=0
+RUNE_CAMERA frame=15660 map=SailingShip state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 x=-3935.034180 y=-7762.118164 z=3115.001221 health=8 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera1 point=CineInterpolationPoint77 path_alpha=0.885705 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.600558 weapon=RustyMace0 weapon_state=Active fire=0
+RUNE_CAMERA frame=15720 map=SailingShip state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 x=-3935.034180 y=-7762.118164 z=3115.001221 health=8 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera1 point=CineInterpolationPoint78 path_alpha=0.124429 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.159541 weapon=RustyMace0 weapon_state=Active fire=0
+RUNE_CAMERA frame=15780 map=SailingShip state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 x=-3935.034180 y=-7762.118164 z=3115.001221 health=8 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera1 point=CineInterpolationPoint78 path_alpha=0.336036 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.732901 weapon=RustyMace0 weapon_state=Active fire=0
+RUNE_CAMERA frame=15840 map=SailingShip state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 x=-3935.034180 y=-7762.118164 z=3115.001221 health=8 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera1 point=CineInterpolationPoint78 path_alpha=0.532049 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.312002 weapon=RustyMace0 weapon_state=Active fire=0
+RUNE_CAMERA frame=15900 map=SailingShip state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 x=-3935.034180 y=-7762.118164 z=3115.001221 health=8 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera1 point=CineInterpolationPoint78 path_alpha=0.710504 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.898518 weapon=RustyMace0 weapon_state=Active fire=0
+RUNE_CAMERA frame=15960 map=SailingShip state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 x=-3935.034180 y=-7762.118164 z=3115.001221 health=8 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera1 point=CineInterpolationPoint78 path_alpha=0.873234 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.457620 weapon=RustyMace0 weapon_state=Active fire=0
+RUNE_CAMERA frame=16020 map=SailingShip state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 x=-3935.034180 y=-7762.118164 z=3115.001221 health=8 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera1 point=CineInterpolationPoint52 path_alpha=0.013190 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.019103 weapon=RustyMace0 weapon_state=Active fire=0
+RUNE_CAMERA frame=16080 map=SailingShip state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 x=-3935.034180 y=-7762.118164 z=3115.001221 health=8 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera1 point=CineInterpolationPoint52 path_alpha=0.147946 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.572250 weapon=RustyMace0 weapon_state=Active fire=0
+RUNE_CAMERA frame=16140 map=SailingShip state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 x=-3935.034180 y=-7762.118164 z=3115.001221 health=8 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera1 point=CineInterpolationPoint52 path_alpha=0.280702 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.148675 weapon=RustyMace0 weapon_state=Active fire=0
+RUNE_CAMERA frame=16200 map=SailingShip state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 x=-3935.034180 y=-7762.118164 z=3115.001221 health=8 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera1 point=CineInterpolationPoint52 path_alpha=0.419044 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.730077 weapon=RustyMace0 weapon_state=Active fire=0
+RUNE_CAMERA frame=16260 map=SailingShip state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 x=-3935.034180 y=-7762.118164 z=3115.001221 health=8 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera1 point=CineInterpolationPoint52 path_alpha=0.558580 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.296829 weapon=RustyMace0 weapon_state=Active fire=0
+RUNE_CAMERA frame=16320 map=SailingShip state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 x=-3935.034180 y=-7762.118164 z=3115.001221 health=8 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera1 point=CineInterpolationPoint52 path_alpha=0.694601 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.862223 weapon=RustyMace0 weapon_state=Active fire=0
+RUNE_CAMERA frame=16380 map=SailingShip state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 x=-3935.034180 y=-7762.118164 z=3115.001221 health=8 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera1 point=CineInterpolationPoint52 path_alpha=0.830295 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.430478 weapon=RustyMace0 weapon_state=Active fire=0
+RUNE_CAMERA frame=16440 map=SailingShip state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 x=-3935.034180 y=-7762.118164 z=3115.001221 health=8 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera1 point=CineInterpolationPoint52 path_alpha=0.966677 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.997472 weapon=RustyMace0 weapon_state=Active fire=0
+RUNE_CAMERA frame=16500 map=SailingShip state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 x=-3935.034180 y=-7762.118164 z=3115.001221 health=8 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera1 point=CineInterpolationPoint53 path_alpha=0.104056 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.564898 weapon=RustyMace0 weapon_state=Active fire=0
+RUNE_CAMERA frame=16560 map=SailingShip state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 x=-3935.034180 y=-7762.118164 z=3115.001221 health=8 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera1 point=CineInterpolationPoint53 path_alpha=0.246146 path_active=1
+RUNE_PLAYER_ATTACK proxy=Idle anim=S2_idle frame=0.128511 weapon=RustyMace0 weapon_state=Active fire=0
+RUNE_CAMERA frame=16620 map=SailingShip state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-19584 view_yaw=-19584 x=-3935.034180 y=-7762.118164 z=3115.001221 health=8 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=CineCamera1 point=CineInterpolationPoint53 path_alpha=0.392150 path_active=1

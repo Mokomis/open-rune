@@ -1,0 +1,9 @@
+{
+  "off_and_zero_silent": true,
+  "unsupported_device_silent": true,
+  "aliases_share_settings": true,
+  "restore_defaults_page_correct": true,
+  "background_stopped": true,
+  "existing_preferences_preserved": true,
+  "intensity": 100
+}

@@ -1,0 +1,12 @@
+{
+  "protected_save_files": 10,
+  "saves_unchanged": true,
+  "preferences_unchanged": true,
+  "fixed_view": "-1450,-2000,-650,52200,-3500",
+  "native": "2520x1680",
+  "msaa": 4,
+  "target_fps": 120,
+  "off_presented_fps": 45.3515933302,
+  "on_presented_fps": 29.6260842963,
+  "limitation": "Sequential samples had different GPU/CPU clock limits; not an isolated percentage cost."
+}

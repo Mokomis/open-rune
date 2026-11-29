@@ -1,0 +1,14 @@
+{
+  "mode": "mob-blocked",
+  "hits": "1",
+  "blocks": "1",
+  "health_before": "100",
+  "health_after": "100",
+  "max_distance": "5.99995",
+  "stuns": "0",
+  "stun_seconds": "0",
+  "cooldown": "2.39995",
+  "state": "Fighting",
+  "keyboard": false,
+  "passed": true
+}

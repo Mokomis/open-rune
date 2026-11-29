@@ -1,0 +1,11 @@
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 2295583703
+INFO: Loaded 1 modules   (74455 inline 8-bit counters): 74455 [0x1026d8b88, 0x1026eae5f), 
+INFO: Loaded 1 PC tables (74455 PCs): 74455 [0x1026eae60,0x10280dbd0), 
+build-net-fuzz/net_replication_fuzz: Running 1 inputs 1 time(s) each.
+Running: build-net-fuzz/slow-units/slow-unit-681415e113e3a23d39d4961c42ea6222cb27cd77
+Executed build-net-fuzz/slow-units/slow-unit-681415e113e3a23d39d4961c42ea6222cb27cd77 in 0 ms
+***
+*** NOTE: fuzzing was not performed, you have only
+***       executed the target code on a fixed set of inputs.
+***

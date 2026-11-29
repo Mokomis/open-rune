@@ -1,0 +1,103 @@
+{
+  "date": "2026-10-26",
+  "head": "8d20833c5888fe19121cd190d8caf1b71aa6d28a",
+  "working_tree": "Uncommitted standalone networking changes; unrelated existing changes preserved.",
+  "asan_ubsan_suites": 9,
+  "release_suites": 9,
+  "independent_valid": 1165,
+  "independent_invalid": 2336,
+  "replication_fuzz_runs": 20000,
+  "transport_fuzz_runs": 10000,
+  "mutations_detected": 6,
+  "scenarios": [
+    {
+      "seed": 1,
+      "submitted": 34,
+      "admitted": 34,
+      "confirmed": 34,
+      "unconfirmed": 0,
+      "snapshot": 2
+    },
+    {
+      "seed": 2,
+      "submitted": 42,
+      "admitted": 41,
+      "confirmed": 41,
+      "unconfirmed": 1,
+      "snapshot": 2
+    },
+    {
+      "seed": 3,
+      "submitted": 30,
+      "admitted": 30,
+      "confirmed": 30,
+      "unconfirmed": 0,
+      "snapshot": 2
+    },
+    {
+      "seed": 4,
+      "submitted": 30,
+      "admitted": 30,
+      "confirmed": 30,
+      "unconfirmed": 0,
+      "snapshot": 2
+    },
+    {
+      "seed": 5,
+      "submitted": 13,
+      "admitted": 13,
+      "confirmed": 13,
+      "unconfirmed": 0,
+      "snapshot": 2
+    },
+    {
+      "seed": 6,
+      "submitted": 33,
+      "admitted": 33,
+      "confirmed": 33,
+      "unconfirmed": 0,
+      "snapshot": 2
+    },
+    {
+      "seed": 7,
+      "submitted": 21,
+      "admitted": 21,
+      "confirmed": 21,
+      "unconfirmed": 0,
+      "snapshot": 2
+    },
+    {
+      "seed": 8,
+      "submitted": 23,
+      "admitted": 23,
+      "confirmed": 23,
+      "unconfirmed": 0,
+      "snapshot": 2
+    },
+    {
+      "seed": 9,
+      "submitted": 21,
+      "admitted": 21,
+      "confirmed": 21,
+      "unconfirmed": 0,
+      "snapshot": 2
+    },
+    {
+      "seed": 10,
+      "submitted": 43,
+      "admitted": 43,
+      "confirmed": 43,
+      "unconfirmed": 0,
+      "snapshot": 2
+    }
+  ],
+  "submitted_total": 290,
+  "admitted_total": 289,
+  "android": "ARM64 cross-build only; no device/runtime test",
+  "limits": [
+    "No engine integration or playable multiplayer",
+    "Experimental congestion control",
+    "No 32-player runtime/performance claim",
+    "No Windows/Linux/iOS runtime verification"
+  ]
+}

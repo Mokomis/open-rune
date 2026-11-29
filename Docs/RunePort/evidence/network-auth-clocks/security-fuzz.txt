@@ -1,0 +1,6 @@
+Done 408257 runs in 31 second(s)
+stat::number_of_executed_units: 408257
+stat::average_exec_per_sec:     13169
+stat::new_units_added:          181
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              378

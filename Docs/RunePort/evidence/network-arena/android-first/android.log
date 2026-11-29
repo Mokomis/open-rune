@@ -1,0 +1,240 @@
+Game: Rune Classic (Version: 1.11)
+Loaded Engine settings
+Loaded key bindings
+SHA1Sums of some system files:
+Core.u: 855ddda943e614473ad4d07707745eededf61e16
+Engine.u: 068b818ffbbfa7d698715c1fb727ea521285b3f5
+ANDROID_PACING extension=VK_GOOGLE_display_timing
+RUNE_TEXTURE_FILTER requested=8.000000 applied=8.000000
+RUNE_SHADOW_RECEIVERS enabled=1
+RUNE_SHADOW_GROUPING enabled=0
+RUNE_VULKAN_INPASS_RESOLVE enabled=0
+RUNE_VULKAN_OMIT_HIT enabled=1
+RUNE_VULKAN_DISCARD_HIT enabled=0
+RUNE_VULKAN_OVERLAP enabled=1
+RUNE_LIGHTING_CULL enabled=1
+RUNE_OPAQUE_EARLY_DEPTH enabled=1
+RUNE_LIGHTING_PRECISION relaxed=1
+Vulkan device: Adreno (TM) 829
+Vulkan device type: integrated gpu
+Vulkan version: 1.4.295 (api) 512.842.44 (driver)
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+RUNE_AUDIO_EFX available=1
+Audio device initialized
+Loaded level Entry.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Entry.Mutator0
+Loaded level DM-Hildir.run with game class RuneMultiPlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is DM-Hildir.Mutator1
+Login: Ragnar
+Logged in pawn Ragnar
+RUNE_UPSCALE mode=native scale=1.000000
+RUNE_TEXTURE_PACK quality=2
+RUNE_WORLD_FEATURES code=8103
+RUNE_CLARITY code=7 sharp=3 shadows=0 anisotropy=16.000000
+RUNE_VISUAL mode=enhanced
+RUNE_MENU msaa=2
+RUNE_MENU pacing=1 target_fps=144
+Accessed None
+at WindowConsole.CloseUWindow line 265: Root.GetPlayerOwner().Typing(false)
+at RuneConsole.CloseUWindow line 34: CloseUWindow()
+RUNE_MENU paused=1 level_time=0.000000 x=-178.519501 y=-790.986389 z=82.099182
+RUNE_AUDIO_HRTF requested=0 active=0 reset=1
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+RUNE_AUDIO_ENV enabled=1 zone=12 wet=0.240000 decay=1.200000
+[ALSOFT] (WW) D-Bus not supported
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_MENU_AUDIO master=100 music=63 effects=75
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000 samples=4
+Unknown command: LANGUAGE
+RUNE_TEXTURE_PACK_INDEX entries=4
+RUNE_TEXTURE_PACK_LOADED id=village.varchdoor channel=color format=astc size=1024x1024 mips=11 budget_bytes=691824
+RUNE_TEXTURE_PACK_LOADED id=weapons.handaxehandaxe channel=masked format=astc size=1024x512 mips=11 budget_bytes=1072352
+RUNE_MATERIAL_MAP texture=GothicDwarf.wallbase profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Village.Mblm4_d profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=Village.vwall_03 profile=0 size=256x256
+RUNE_MATERIAL_GENERATED package=Wood texture=Wd27_c size=128x128
+RUNE_MATERIAL_MAP texture=Wood.Wd27_c profile=2 size=128x128
+RUNE_TEXTURE_PACK_LOADED id=village.varchdoor channel=normal format=astc size=1024x1024 mips=11 budget_bytes=2536016
+RUNE_TEXTURE_PACK_LOADED id=village.varchdoor channel=response format=astc size=1024x1024 mips=11 budget_bytes=3999680
+RUNE_MATERIAL_MAP texture=GothicDwarf.Loki09 profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Village.vwall_04 profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=Village.wdwall_15 profile=0 size=256x128
+RUNE_MATERIAL_MAP texture=Hell.Hwall_54 profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=GothicDwarf.STONEWALLApcx profile=1 size=256x256
+RUNE_MATERIAL_MAP texture=GothicDwarf.gridtestingB profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=GothicDwarf.GOTHCEILING profile=4 size=256x256
+RUNE_MATERIAL_GENERATED package=Wood texture=PLNK1a_c size=128x128
+RUNE_MATERIAL_MAP texture=Wood.PLNK1a_c profile=2 size=128x128
+RUNE_MATERIAL_MAP texture=Players.Ragnarragd_torso profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Players.Ragnarragd_legs profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Players.Ragnarragd_arms profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Players.RagnarRagd_head profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=weapons.WorkHammerd_work_hammer profile=3 size=256x256
+RUNE_MATERIAL_GENERATED package=Wood texture=Wd25_d size=256x256
+RUNE_MATERIAL_MAP texture=Wood.Wd25_d profile=2 size=256x256
+RUNE_MATERIAL_MAP texture=objects.LegOMeatleg_o_meat profile=0 size=64x64
+Unknown command: LANGUAGE
+Unknown command: ISADDON
+ANDROID_SWAPCHAIN requested=2520x1680 current=2520x1680 buffer=1680x2520 transform=2
+ANDROID_PACING active=1 initialized=1 target_fps=144 refresh_ns=6944443 library=androidx-2.1.3
+ANDROID_PRESENT images=5 mode=1
+RUNE_TEXTURE_FILTER requested=16.000000 applied=16.000000
+Loaded level AR-Champions.run with game class ArenaGameInfo
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=?game=Arena.ArenaGameInfo
+Base Mutator is AR-Champions.Mutator2
+RUNE_MENU pacing=1 target_fps=144
+OPEN_RUNE_CLIENT_JOINED owned=1 actors=31
+OPEN_RUNE_CLIENT_SCORE round=1 phase=1 winner=0 team=255 p1=0,0 p2=0,0 p3=0,0 p4=0,0 arena=0,1,0
+RUNE_AUDIO_ENV enabled=1 zone=4 wet=0.240000 decay=1.200000
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_TEXTURE_PACK_INDEX entries=4
+RUNE_MATERIAL_MAP texture=UNDERANCIENT.UPANEL_13A profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=ADUruz.Wall_orn_01hdv profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=ADUruz.Wall_orn_01hd2v profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=RUNESTONES.TESTROCK profile=1 size=256x256
+RUNE_MATERIAL_MAP texture=ADUruz.dome profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=ADUruz.Wall_orn_03 profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=ADUruz.Wall_orn_02 profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=UNDERANCIENT.UPANEL17 profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=Aquaduct.WallDrain_02 profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=weapons.battlehammerBhammer profile=3 size=128x256
+RUNE_MATERIAL_MAP texture=Players.Ragnarragd_torso profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Players.Ragnarragd_legs profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Players.Ragnarragd_arms profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Players.RagnarRagd_head profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=weapons.shortswordshortsword profile=3 size=128x256
+RUNE_MATERIAL_MAP texture=weapons.romanswordroman_sword profile=3 size=128x256
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=0,0 p2=0,0 p3=0,0 p4=0,0 arena=0,1,0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=0,0 p2=0,0 p3=0,0 p4=0,0 arena=2,1,0
+RUNE_AUDIO_ENV enabled=1 zone=0 wet=0.000000 decay=0.700000
+RUNE_MATERIAL_MAP texture=Sky.cloudbase02 profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=UNDERANCIENT.PANEL_03LICHEN profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=objects.Levertrigger_pull profile=0 size=128x128
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=0,0 p2=0,0 p3=0,0 p4=0,0 arena=2,1,5
+RUNE_MATERIAL_MAP texture=UNDERANCIENT.UFLOOR_01 profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=UNDERANCIENT.TESTONE profile=1 size=256x256
+RUNE_MATERIAL_MAP texture=weapons.broadswordv_broad profile=3 size=128x256
+RUNE_MATERIAL_MAP texture=weapons.DarkShielddviking_shield profile=3 size=256x256
+RUNE_MATERIAL_MAP texture=weapons.TrialMacetrialpit_mace profile=0 size=128x256
+RUNE_MATERIAL_MAP texture=weapons.goblinaxegoblin_axe profile=3 size=256x256
+RUNE_AUDIO_ENV enabled=1 zone=2 wet=0.240000 decay=1.200000
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=0,0 p2=0,0 p3=0,0 p4=0,0 arena=2,1,5
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=0,0 p2=0,0 p3=0,0 p4=0,0 arena=2,1,4
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=0,0 p2=0,0 p3=0,0 p4=0,0 arena=2,1,4
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=0,0 p2=0,0 p3=0,0 p4=0,0 arena=2,1,3
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=0,0 p2=0,0 p3=0,0 p4=0,0 arena=2,1,3
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=0,0 p2=0,0 p3=0,0 p4=0,0 arena=2,1,2
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=0,0 p2=0,0 p3=0,0 p4=0,0 arena=2,1,2
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=0,0 p2=0,0 p3=0,0 p4=0,0 arena=2,1,1
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=0,0 p2=0,0 p3=0,0 p4=0,0 arena=2,1,1
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=0,0 p2=0,0 p3=0,0 p4=0,0 arena=2,1,0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=0,0 p2=0,0 p3=0,0 p4=0,0 arena=2,1,0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=0,0 p2=0,0 p3=0,0 p4=0,0 arena=1,2,0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=0,0 p2=0,0 p3=0,0 p4=0,0 arena=1,2,0
+RUNE_MATERIAL_MAP texture=AR-Champions.ChampWindow profile=0 size=256x256
+RUNE_AUDIO_ENV enabled=1 zone=1 wet=0.000000 decay=0.700000
+RUNE_VULKAN_PROFILE uploads_ms=0.001254 acquire_ms=0.024882 encode_ms=0.016264 submit_ms=0.133739 present_ms=0.896320 fence_ms=2.139038 gpu_interval_ms=8.339284 gpu_wait_ms=0.000462 gpu_scene_ms=7.444187 gpu_present_ms=0.894635 gpu_samples=900
+RUNE_RENDER_PROFILE scene_ms=5.557788 unlock_ms=3.336120
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=0,0 p2=0,0 p3=0,0 p4=0,0 arena=1,2,0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=0,0 p2=0,0 p3=0,0 p4=0,0 arena=1,2,0
+OPEN_RUNE_CLIENT_PROFILE frames=900 fps=103.255491 mean_ms=9.684715 p95_ms=10.353489 input_ms=0.006636 network_ms=0.075760 presentation_ms=0.166755 render_ms=9.435342 pacing_ms=0.000223 entities=31 camera=-574.624756,-109.841248,-818.000000,65520,0 world_features=8103 msaa=2 scale=1.000000
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=0,0 p2=0,0 p3=0,0 p4=0,0 arena=1,2,0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=0,0 p2=0,0 p3=0,0 p4=0,0 arena=1,2,0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=3,2,0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=3,2,0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=3,2,5
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=3,2,5
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=3,2,4
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=3,2,4
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=3,2,3
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=3,2,3
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=3,2,2
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=3,2,2
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=3,2,1
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=3,2,1
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=3,2,0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=3,2,0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=2,2,0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=2,2,0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=2,2,5
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=2,2,5
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=2,2,4
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=2,2,4
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=2,2,3
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=2,2,3
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=2,2,2
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=2,2,2
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=2,2,1
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=2,2,1
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=2,2,0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=2,2,0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=1,3,0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=1,3,0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=1,3,0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=1,3,0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=1,3,0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=1,3,0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=3,3,0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=3,3,0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=3,3,5
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=3,3,5
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=3,3,4
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=3,3,4
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=3,3,3
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=3,3,3
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=3,3,2
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=3,3,2
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=3,3,1
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=3,3,1
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=3,3,0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=3,3,0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=2,3,0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=2,3,0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=2,3,5
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=2,3,5
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=2,3,4
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=2,3,4
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=2,3,3
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=2,3,3
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=2,3,2
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=2,3,2
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=2,3,1
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=2,3,1
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=2,3,0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=2,3,0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=1,4,0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=1,4,0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=2 winner=0 team=255 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=1,4,0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=3 winner=1 team=255 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=1,4,0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=3 winner=1 team=255 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=1,4,0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=3 winner=1 team=255 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=1,4,0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=3 winner=1 team=255 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=1,4,0
+OPEN_RUNE_CLIENT_SCORE round=1 phase=3 winner=1 team=255 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=1,4,0
+Loaded level AR-Champions.run with game class ArenaGameInfo
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=?game=Arena.ArenaGameInfo
+Base Mutator is AR-Champions.Mutator3
+OPEN_RUNE_CLIENT_TRAVEL round=2 map=AR-Champions session=4323063603067947140
+OPEN_RUNE_CLIENT_SCORE round=2 phase=1 winner=0 team=255 p1=0,0 p2=0,0 p3=0,0 p4=0,0 arena=0,1,0
+OPEN_RUNE_CLIENT_JOINED owned=1 actors=31
+RUNE_AUDIO_ENV enabled=1 zone=4 wet=0.280000 decay=1.200000
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_TEXTURE_PACK_INDEX entries=4
+RUNE_MATERIAL_MAP texture=ADUruz.Wall_orn_01hdv profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=UNDERANCIENT.UPANEL_13A profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=ADUruz.Wall_orn_01hd2v profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=RUNESTONES.TESTROCK profile=1 size=256x256
+RUNE_MATERIAL_MAP texture=ADUruz.Wall_orn_03 profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=ADUruz.Wall_orn_02 profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=ADUruz.dome profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=UNDERANCIENT.UPANEL17 profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=Aquaduct.WallDrain_02 profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=Players.Ragnarragd_torso profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Players.Ragnarragd_legs profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Players.Ragnarragd_arms profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Players.RagnarRagd_head profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=weapons.goblinaxegoblin_axe profile=3 size=256x256
+RUNE_MATERIAL_MAP texture=weapons.VikingAxeAxeskin profile=3 size=128x128
+OPEN_RUNE_CLIENT_SCORE round=2 phase=2 winner=0 team=255 p1=0,0 p2=0,0 p3=0,0 p4=0,0 arena=0,1,0

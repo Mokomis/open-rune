@@ -1,0 +1,194 @@
+Game: Rune Classic (Version: 1.11)
+Loaded Engine settings
+Loaded key bindings
+SHA1Sums of some system files:
+Core.u: 855ddda943e614473ad4d07707745eededf61e16
+Engine.u: 068b818ffbbfa7d698715c1fb727ea521285b3f5
+ANDROID_PACING extension=VK_GOOGLE_display_timing
+RUNE_TEXTURE_FILTER requested=8.000000 applied=8.000000
+RUNE_SHADOW_GROUPING enabled=0
+RUNE_VULKAN_INPASS_RESOLVE enabled=0
+RUNE_VULKAN_OMIT_HIT enabled=1
+RUNE_VULKAN_DISCARD_HIT enabled=0
+RUNE_VULKAN_OVERLAP enabled=1
+Vulkan device: Adreno (TM) 829
+Vulkan device type: integrated gpu
+Vulkan version: 1.4.295 (api) 512.842.44 (driver)
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+RUNE_AUDIO_EFX available=1
+Audio device initialized
+Loaded level Entry.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Entry.Mutator0
+Loaded level DM-Hildir.run with game class RuneMultiPlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is DM-Hildir.Mutator1
+Login: Ragnar
+Logged in pawn Ragnar
+RUNE_UPSCALE mode=native scale=1.000000
+RUNE_TEXTURE_PACK quality=2
+RUNE_WORLD_FEATURES code=8103
+RUNE_CLARITY code=7 sharp=3 shadows=0 anisotropy=16.000000
+RUNE_VISUAL mode=enhanced
+RUNE_MENU msaa=2
+RUNE_MENU pacing=1 target_fps=144
+RUNE_AUDIO_HRTF requested=0 active=0 reset=1
+RUNE_AUDIO_ENV enabled=1 zone=12 wet=0.240000 decay=1.200000
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_MENU_AUDIO master=100 music=63 effects=75
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000 samples=4
+Unknown command: LANGUAGE
+RUNE_TEXTURE_PACK_INDEX entries=4
+RUNE_TEXTURE_PACK_LOADED id=village.varchdoor channel=color format=astc size=1024x1024 mips=11 budget_bytes=691824
+RUNE_TEXTURE_PACK_LOADED id=weapons.handaxehandaxe channel=masked format=astc size=1024x512 mips=11 budget_bytes=1072352
+RUNE_MATERIAL_MAP texture=GothicDwarf.wallbase profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Village.Mblm4_d profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=Village.vwall_03 profile=0 size=256x256
+RUNE_MATERIAL_GENERATED package=Wood texture=Wd27_c size=128x128
+RUNE_MATERIAL_MAP texture=Wood.Wd27_c profile=2 size=128x128
+RUNE_TEXTURE_PACK_LOADED id=village.varchdoor channel=normal format=astc size=1024x1024 mips=11 budget_bytes=2536016
+RUNE_TEXTURE_PACK_LOADED id=village.varchdoor channel=response format=astc size=1024x1024 mips=11 budget_bytes=3999680
+RUNE_MATERIAL_MAP texture=GothicDwarf.Loki09 profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Village.vwall_04 profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=Village.wdwall_15 profile=0 size=256x128
+RUNE_MATERIAL_MAP texture=Hell.Hwall_54 profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=GothicDwarf.STONEWALLApcx profile=1 size=256x256
+RUNE_MATERIAL_MAP texture=GothicDwarf.gridtestingB profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=GothicDwarf.GOTHCEILING profile=4 size=256x256
+RUNE_MATERIAL_GENERATED package=Wood texture=PLNK1a_c size=128x128
+RUNE_MATERIAL_MAP texture=Wood.PLNK1a_c profile=2 size=128x128
+RUNE_MATERIAL_MAP texture=Players.Ragnarragd_torso profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Players.Ragnarragd_legs profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Players.Ragnarragd_arms profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Players.RagnarRagd_head profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=weapons.WorkHammerd_work_hammer profile=3 size=256x256
+RUNE_MATERIAL_GENERATED package=Wood texture=Wd25_d size=256x256
+RUNE_MATERIAL_MAP texture=Wood.Wd25_d profile=2 size=256x256
+RUNE_MATERIAL_MAP texture=objects.LegOMeatleg_o_meat profile=0 size=64x64
+Unknown command: LANGUAGE
+Unknown command: ISADDON
+ANDROID_SWAPCHAIN requested=2520x1680 current=2520x1680 buffer=1680x2520 transform=2
+ANDROID_PACING active=1 initialized=1 target_fps=144 refresh_ns=6944443 library=androidx-2.1.3
+ANDROID_PRESENT images=5 mode=1
+RUNE_TEXTURE_FILTER requested=16.000000 applied=16.000000
+RUNE_TEXTURE_PACK_LOADED id=weapons.handaxehandaxe channel=normal format=astc size=1024x512 mips=11 budget_bytes=4764304
+RUNE_TEXTURE_PACK_LOADED id=weapons.handaxehandaxe channel=response format=astc size=1024x512 mips=11 budget_bytes=5528928
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000 samples=4
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000 samples=4
+RUNE_CAMERA_COVERAGE_OK native=1 samples=4 fractions=5 draw_orders=2 hidden_surface=0 background_visible=1
+RUNE_CONTACT_PIXELS mode=6 split=0 center=40 edge=76
+RUNE_CONTACT_PIXELS mode=7 split=0 center=76 edge=76
+RUNE_CONTACT_PIXELS mode=8 split=0 center=76 edge=76
+RUNE_CONTACT_PIXELS mode=9 split=0 center=76 edge=76
+RUNE_CONTACT_PIXELS mode=10 split=0 center=76 edge=76
+RUNE_CONTACT_PIXELS mode=11 split=0 center=76 edge=76
+RUNE_CONTACT_PIXELS mode=12 split=0 center=58 edge=76
+RUNE_CONTACT_PIXELS mode=13 split=0 center=229 edge=229
+RUNE_CONTACT_PIXELS mode=6 split=1 center=40 edge=76
+RUNE_CONTACT_PIXELS mode=7 split=1 center=76 edge=76
+RUNE_CONTACT_PIXELS mode=8 split=1 center=76 edge=76
+RUNE_CONTACT_PIXELS mode=9 split=1 center=76 edge=76
+RUNE_CONTACT_PIXELS mode=10 split=1 center=76 edge=76
+RUNE_CONTACT_PIXELS mode=11 split=1 center=76 edge=76
+RUNE_CONTACT_PIXELS mode=12 split=1 center=58 edge=76
+RUNE_CONTACT_PIXELS mode=13 split=1 center=229 edge=229
+RUNE_CONTACT_PIXELS mode=6 split=2 center=40 edge=76
+RUNE_CONTACT_PIXELS mode=7 split=2 center=76 edge=76
+RUNE_CONTACT_PIXELS mode=8 split=2 center=76 edge=76
+RUNE_CONTACT_PIXELS mode=9 split=2 center=76 edge=76
+RUNE_CONTACT_PIXELS mode=10 split=2 center=76 edge=76
+RUNE_CONTACT_PIXELS mode=11 split=2 center=76 edge=76
+RUNE_CONTACT_PIXELS mode=12 split=2 center=58 edge=76
+RUNE_CONTACT_PIXELS mode=13 split=2 center=229 edge=229
+RUNE_PIXEL_WORLD_OK native=1 samples=4 point_light=1 shadows=1 base_light=1 eight_lights=1 original=1 continuation=2
+RUNE_CONTACT_SHADOW_OK ground=1 plane_guard=1 normal_guard=1 radius_guard=1 fade=1 mode_gate=1 continuation=2
+RUNE_SHADOW_PIXELS world=0 case=0 left=11 right=212
+RUNE_SHADOW_PIXELS world=0 case=0 left=11 right=212
+RUNE_SHADOW_PIXELS world=0 case=1 left=212 right=11
+RUNE_SHADOW_PIXELS world=0 case=1 left=212 right=11
+RUNE_SHADOW_PIXELS world=0 case=2 left=212 right=212
+RUNE_SHADOW_PIXELS world=0 case=2 left=212 right=212
+RUNE_SHADOW_PIXELS world=0 case=3 left=11 right=212
+RUNE_SHADOW_PIXELS world=0 case=3 left=11 right=212
+RUNE_SHADOW_PIXELS world=0 case=4 left=210 right=210
+RUNE_SHADOW_PIXELS world=0 case=4 left=210 right=210
+RUNE_SHADOW_PIXELS world=0 case=5 left=11 right=212
+RUNE_SHADOW_PIXELS world=0 case=5 left=11 right=212
+RUNE_SHADOW_PIXELS world=0 case=6 left=11 right=212
+RUNE_SHADOW_PIXELS world=0 case=6 left=11 right=212
+RUNE_SHADOW_PIXELS world=0 case=7 left=212 right=11
+RUNE_SHADOW_PIXELS world=0 case=7 left=212 right=11
+RUNE_SHADOW_PIXELS world=1 case=0 left=15 right=155
+RUNE_SHADOW_PIXELS world=1 case=0 left=15 right=155
+RUNE_SHADOW_PIXELS world=1 case=1 left=155 right=15
+RUNE_SHADOW_PIXELS world=1 case=1 left=155 right=15
+RUNE_SHADOW_PIXELS world=1 case=2 left=155 right=155
+RUNE_SHADOW_PIXELS world=1 case=2 left=155 right=155
+RUNE_SHADOW_PIXELS world=1 case=3 left=15 right=155
+RUNE_SHADOW_PIXELS world=1 case=3 left=15 right=155
+RUNE_SHADOW_PIXELS world=1 case=4 left=150 right=150
+RUNE_SHADOW_PIXELS world=1 case=4 left=150 right=150
+RUNE_SHADOW_PIXELS world=1 case=5 left=15 right=155
+RUNE_SHADOW_PIXELS world=1 case=5 left=15 right=155
+RUNE_SHADOW_PIXELS world=1 case=6 left=15 right=155
+RUNE_SHADOW_PIXELS world=1 case=6 left=15 right=155
+RUNE_SHADOW_PIXELS world=1 case=7 left=155 right=15
+RUNE_SHADOW_PIXELS world=1 case=7 left=155 right=15
+RUNE_DYNAMIC_SHADOW_OK native=1 samples=4 moving_caster=1 masked=1 mesh_receiver=1 world_receiver=1 continuation=1 mode_gate=1 grouped_pixel_match=1
+RUNE_NORMAL_MAP_PIXEL mode=0 value=74
+RUNE_NORMAL_MAP_PIXEL mode=1 value=13
+RUNE_MATERIAL_MAPS_GPU_OK native=1 samples=4 tangent_normal=1 roughness=1
+RUNE_WATER_PIXELS split=0 left=87,87,234 right=108,87,234
+RUNE_WATER_PIXELS split=1 left=87,87,234 right=108,87,234
+RUNE_WATER_PIXELS split=2 left=205,205,205 right=255,205,205
+RUNE_WATER_CACHE_OK pixels=1 waves=1 no_scene_draw=1 time_budget=1 plane=1 teleport=1 map=1
+RUNE_WATER_APPROXIMATE_PIXEL mode=0 rgb=139,139,255
+RUNE_WATER_APPROXIMATE_PIXEL mode=1 rgb=114,115,252
+RUNE_WATER_APPROXIMATE_PIXEL mode=2 rgb=245,247,248
+RUNE_WATER_APPROXIMATE_OK pixels=1 animated=1 transparency=1 opacity=1 scene_passes=0
+RUNE_WATER_OK native=1 samples=4 reflection=1 clip=1 depth=1 transparency=1 continuation=1 toggle=1
+RUNE_PIXEL_LIGHTING_OK native=1 samples=4 original=1 point_light=1 normals=1 two_sided=1 unlit=1 ambient=1 eight_lights=1 off_roundtrip=1 continuation=2
+RUNE_TEXTURE_FILTER requested=8.000000 applied=8.000000
+RUNE_TEXTURE_FILTER requested=16.000000 applied=16.000000
+RUNE_TEXTURE_FILTER requested=8.000000 applied=8.000000
+RUNE_TEXTURE_FILTER requested=16.000000 applied=16.000000
+RUNE_TEXTURE_FILTER requested=8.000000 applied=8.000000
+RUNE_TEXTURE_FILTER requested=16.000000 applied=16.000000
+RUNE_TEXTURE_FILTER requested=8.000000 applied=8.000000
+RUNE_CLARITY_PROBE_OK native=1 samples=4 black=1 white=1 flat_gray=1 shadows=1 midtones=1 off_roundtrip=1 sharp_low_changed=8039 sharp_medium_changed=10936
+RUNE_VULKAN_PROBE_OK native=1 samples=4 resolve_paths=1 frames=24 continuation=2 depth=1 alpha=1 hit_before=1 hit_after=1 hit_miss=1 original=1 enhanced=1 capture_pixels=1
+RUNE_TEXTURE_PACK_INDEX entries=4
+RUNE_TEXTURE_PACK_LOADED id=weapons.handaxehandaxe channel=masked format=astc size=1024x512 mips=11 budget_bytes=380528
+RUNE_TEXTURE_PACK_LOADED id=village.varchdoor channel=color format=astc size=1024x1024 mips=11 budget_bytes=1072352
+RUNE_MATERIAL_MAP texture=Village.Mblm4_d profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=GothicDwarf.Loki09 profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Village.vwall_03 profile=0 size=256x256
+RUNE_MATERIAL_GENERATED package=Wood texture=Wd27_c size=128x128
+RUNE_MATERIAL_MAP texture=Wood.Wd27_c profile=2 size=128x128
+RUNE_MATERIAL_MAP texture=GothicDwarf.wallbase profile=4 size=256x256
+RUNE_TEXTURE_PACK_LOADED id=village.varchdoor channel=normal format=astc size=1024x1024 mips=11 budget_bytes=2536016
+RUNE_TEXTURE_PACK_LOADED id=village.varchdoor channel=response format=astc size=1024x1024 mips=11 budget_bytes=3999680
+RUNE_MATERIAL_MAP texture=Village.vwall_04 profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=Village.wdwall_15 profile=0 size=256x128
+RUNE_MATERIAL_MAP texture=GothicDwarf.GOTHCEILING profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Hell.Hwall_54 profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=GothicDwarf.STONEWALLApcx profile=1 size=256x256
+RUNE_MATERIAL_MAP texture=Players.Ragnarragd_torso profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Players.Ragnarragd_legs profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Players.Ragnarragd_arms profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Players.RagnarRagd_head profile=4 size=256x256
+RUNE_TEXTURE_PACK_LOADED id=weapons.handaxehandaxe channel=normal format=astc size=1024x512 mips=11 budget_bytes=4764304
+RUNE_TEXTURE_PACK_LOADED id=weapons.handaxehandaxe channel=response format=astc size=1024x512 mips=11 budget_bytes=5528928
+RUNE_MATERIAL_MAP texture=weapons.WorkHammerd_work_hammer profile=3 size=256x256
+RUNE_MATERIAL_GENERATED package=Wood texture=Wd25_d size=256x256
+RUNE_MATERIAL_MAP texture=Wood.Wd25_d profile=2 size=256x256
+RUNE_MATERIAL_MAP texture=objects.LegOMeatleg_o_meat profile=0 size=64x64
+RUNE_TEXTURE_FILTER requested=16.000000 applied=16.000000
+BOUNDED_RUN_COMPLETE
+Shutting down...
+Saving configurations...
+Closing window...
+Audio device has been shut down

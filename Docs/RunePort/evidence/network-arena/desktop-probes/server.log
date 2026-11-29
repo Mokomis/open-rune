@@ -1,0 +1,144 @@
+Loaded level AR-Champions.run with game class ArenaGameInfo
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=?game=Arena.ArenaGameInfo?FragLimit=0?TimeLimit=0
+Base Mutator is AR-Champions.Mutator0
+FragLimit 0
+TimeLimit 0
+Login: Player 1
+Logged in pawn Ragnar
+Login: Player 2
+Logged in pawn Ragnar
+Getting None, None, None, None
+Login: Player 3
+Logged in pawn Ragnar
+Getting None, None, None, None
+Getting None, None, None, None
+Login: Player 4
+Logged in pawn Ragnar
+Getting None, None, None, None
+Getting None, None, None, None
+Getting None, None, None, None
+OPEN_RUNE_SERVER_READY players=4 map=AR-Champions invitations=/var/folders/xm/35tgq_414yj4b_kl17klqhkm0000gn/T/open-rune-match-m91i7l65/invitations
+OPEN_RUNE_SCORE round=1 phase=1 p1=0,0 p2=0,0 p3=0,0 p4=0,0 arena=0,1,0 role1=255,255 role2=255,255 role3=255,255 role4=255,255
+OPEN_RUNE_PLAYER_JOINED id=1
+OPEN_RUNE_PLAYER_JOINED id=3
+OPEN_RUNE_PLAYER_JOINED id=2
+OPEN_RUNE_PLAYER_JOINED id=4
+OPEN_RUNE_MATCH_STARTED round=1 map=AR-Champions
+OPEN_RUNE_SCORE round=1 phase=2 p1=0,0 p2=0,0 p3=0,0 p4=0,0 arena=0,1,0 role1=255,255 role2=255,255 role3=255,255 role4=255,255
+OPEN_RUNE_ARENA_QUEUED players=4 team_size=1
+OPEN_RUNE_SCORE round=1 phase=2 p1=0,0 p2=0,0 p3=0,0 p4=0,0 arena=2,1,0 role1=255,1 role2=255,2 role3=255,3 role4=255,4
+OPEN_RUNE_SCORE round=1 phase=2 p1=0,0 p2=0,0 p3=0,0 p4=0,0 arena=2,1,5 role1=0,1 role2=1,2 role3=255,3 role4=255,4
+OPEN_RUNE_SCORE round=1 phase=2 p1=0,0 p2=0,0 p3=0,0 p4=0,0 arena=2,1,5 role1=0,1 role2=1,2 role3=255,3 role4=255,4
+OPEN_RUNE_SCORE round=1 phase=2 p1=0,0 p2=0,0 p3=0,0 p4=0,0 arena=2,1,4 role1=0,1 role2=1,2 role3=255,3 role4=255,4
+OPEN_RUNE_SCORE round=1 phase=2 p1=0,0 p2=0,0 p3=0,0 p4=0,0 arena=2,1,4 role1=0,1 role2=1,2 role3=255,3 role4=255,4
+OPEN_RUNE_SCORE round=1 phase=2 p1=0,0 p2=0,0 p3=0,0 p4=0,0 arena=2,1,3 role1=0,1 role2=1,2 role3=255,3 role4=255,4
+OPEN_RUNE_SCORE round=1 phase=2 p1=0,0 p2=0,0 p3=0,0 p4=0,0 arena=2,1,3 role1=0,1 role2=1,2 role3=255,3 role4=255,4
+OPEN_RUNE_SCORE round=1 phase=2 p1=0,0 p2=0,0 p3=0,0 p4=0,0 arena=2,1,2 role1=0,1 role2=1,2 role3=255,3 role4=255,4
+OPEN_RUNE_SCORE round=1 phase=2 p1=0,0 p2=0,0 p3=0,0 p4=0,0 arena=2,1,2 role1=0,1 role2=1,2 role3=255,3 role4=255,4
+OPEN_RUNE_SCORE round=1 phase=2 p1=0,0 p2=0,0 p3=0,0 p4=0,0 arena=2,1,1 role1=0,1 role2=1,2 role3=255,3 role4=255,4
+OPEN_RUNE_SCORE round=1 phase=2 p1=0,0 p2=0,0 p3=0,0 p4=0,0 arena=2,1,1 role1=0,1 role2=1,2 role3=255,3 role4=255,4
+OPEN_RUNE_SCORE round=1 phase=2 p1=0,0 p2=0,0 p3=0,0 p4=0,0 arena=2,1,0 role1=0,1 role2=1,2 role3=255,3 role4=255,4
+OPEN_RUNE_SCORE round=1 phase=2 p1=0,0 p2=0,0 p3=0,0 p4=0,0 arena=2,1,0 role1=0,1 role2=1,2 role3=255,3 role4=255,4
+OPEN_RUNE_SCORE round=1 phase=2 p1=0,0 p2=0,0 p3=0,0 p4=0,0 arena=1,2,0 role1=0,1 role2=1,2 role3=255,3 role4=255,4
+OPEN_RUNE_SCORE round=1 phase=2 p1=0,0 p2=0,0 p3=0,0 p4=0,0 arena=1,2,0 role1=0,255 role2=1,255 role3=255,1 role4=255,2
+OPEN_RUNE_SCORE round=1 phase=2 p1=0,0 p2=0,0 p3=0,0 p4=0,0 arena=1,2,0 role1=0,255 role2=1,255 role3=255,1 role4=255,2
+OPEN_RUNE_SCORE round=1 phase=2 p1=0,0 p2=0,0 p3=0,0 p4=0,0 arena=1,2,0 role1=0,255 role2=1,255 role3=255,1 role4=255,2
+OPEN_RUNE_SCORE round=1 phase=2 p1=0,0 p2=0,0 p3=0,0 p4=0,0 arena=1,2,0 role1=0,255 role2=1,255 role3=255,1 role4=255,2
+OPEN_RUNE_SCORE round=1 phase=2 p1=0,0 p2=0,0 p3=0,0 p4=0,0 arena=1,2,0 role1=0,255 role2=1,255 role3=255,1 role4=255,2
+OPEN_RUNE_ARENA_DEFEAT round=2
+OPEN_RUNE_SCORE round=1 phase=2 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=3,2,0 role1=0,255 role2=255,255 role3=255,1 role4=255,2
+OPEN_RUNE_SCORE round=1 phase=2 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=3,2,0 role1=0,255 role2=255,255 role3=255,1 role4=255,2
+OPEN_RUNE_SCORE round=1 phase=2 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=3,2,5 role1=0,255 role2=255,255 role3=255,1 role4=255,2
+OPEN_RUNE_SCORE round=1 phase=2 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=3,2,5 role1=0,255 role2=255,255 role3=255,1 role4=255,2
+OPEN_RUNE_SCORE round=1 phase=2 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=3,2,4 role1=0,255 role2=255,255 role3=255,1 role4=255,2
+OPEN_RUNE_SCORE round=1 phase=2 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=3,2,4 role1=0,255 role2=255,255 role3=255,1 role4=255,2
+OPEN_RUNE_SCORE round=1 phase=2 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=3,2,3 role1=0,255 role2=255,255 role3=255,1 role4=255,2
+OPEN_RUNE_PLAYER_LIFE player=2 life=2 health=200
+OPEN_RUNE_ACTION player=2 kind=9 accepted=1
+OPEN_RUNE_SCORE round=1 phase=2 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=3,2,3 role1=0,255 role2=255,255 role3=255,1 role4=255,2
+OPEN_RUNE_SCORE round=1 phase=2 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=3,2,2 role1=0,255 role2=255,255 role3=255,1 role4=255,2
+OPEN_RUNE_SCORE round=1 phase=2 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=3,2,2 role1=0,255 role2=255,255 role3=255,1 role4=255,2
+OPEN_RUNE_SCORE round=1 phase=2 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=3,2,1 role1=0,255 role2=255,255 role3=255,1 role4=255,2
+OPEN_RUNE_SCORE round=1 phase=2 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=3,2,1 role1=0,255 role2=255,255 role3=255,1 role4=255,2
+OPEN_RUNE_SCORE round=1 phase=2 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=3,2,0 role1=0,255 role2=255,255 role3=255,1 role4=255,2
+OPEN_RUNE_SCORE round=1 phase=2 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=3,2,0 role1=0,255 role2=255,255 role3=255,1 role4=255,2
+OPEN_RUNE_SCORE round=1 phase=2 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=2,2,0 role1=0,255 role2=255,255 role3=255,1 role4=255,2
+OPEN_RUNE_SCORE round=1 phase=2 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=2,2,0 role1=0,255 role2=255,255 role3=255,1 role4=255,2
+OPEN_RUNE_SCORE round=1 phase=2 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=2,2,5 role1=0,255 role2=255,255 role3=1,1 role4=255,2
+OPEN_RUNE_SCORE round=1 phase=2 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=2,2,5 role1=0,255 role2=255,255 role3=1,1 role4=255,2
+OPEN_RUNE_SCORE round=1 phase=2 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=2,2,4 role1=0,255 role2=255,255 role3=1,1 role4=255,2
+OPEN_RUNE_SCORE round=1 phase=2 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=2,2,4 role1=0,255 role2=255,255 role3=1,1 role4=255,2
+OPEN_RUNE_SCORE round=1 phase=2 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=2,2,3 role1=0,255 role2=255,255 role3=1,1 role4=255,2
+OPEN_RUNE_SCORE round=1 phase=2 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=2,2,3 role1=0,255 role2=255,255 role3=1,1 role4=255,2
+OPEN_RUNE_SCORE round=1 phase=2 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=2,2,2 role1=0,255 role2=255,255 role3=1,1 role4=255,2
+OPEN_RUNE_SCORE round=1 phase=2 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=2,2,2 role1=0,255 role2=255,255 role3=1,1 role4=255,2
+OPEN_RUNE_SCORE round=1 phase=2 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=2,2,1 role1=0,255 role2=255,255 role3=1,1 role4=255,2
+OPEN_RUNE_SCORE round=1 phase=2 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=2,2,1 role1=0,255 role2=255,255 role3=1,1 role4=255,2
+OPEN_RUNE_SCORE round=1 phase=2 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=2,2,0 role1=0,255 role2=255,255 role3=1,1 role4=255,2
+OPEN_RUNE_SCORE round=1 phase=2 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=2,2,0 role1=0,255 role2=255,255 role3=1,1 role4=255,2
+OPEN_RUNE_SCORE round=1 phase=2 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=1,3,0 role1=0,255 role2=255,255 role3=1,1 role4=255,2
+OPEN_RUNE_SCORE round=1 phase=2 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=1,3,0 role1=0,255 role2=255,255 role3=1,255 role4=255,1
+OPEN_RUNE_SCORE round=1 phase=2 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=1,3,0 role1=0,255 role2=255,255 role3=1,255 role4=255,1
+OPEN_RUNE_SCORE round=1 phase=2 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=1,3,0 role1=0,255 role2=255,255 role3=1,255 role4=255,1
+OPEN_RUNE_SCORE round=1 phase=2 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=1,3,0 role1=0,255 role2=255,255 role3=1,255 role4=255,1
+OPEN_RUNE_SCORE round=1 phase=2 p1=1,0 p2=0,1 p3=0,0 p4=0,0 arena=1,3,0 role1=0,255 role2=255,255 role3=1,255 role4=255,1
+OPEN_RUNE_ARENA_DEFEAT round=3
+OPEN_RUNE_SCORE round=1 phase=2 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=3,3,0 role1=0,255 role2=255,255 role3=255,255 role4=255,1
+OPEN_RUNE_SCORE round=1 phase=2 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=3,3,0 role1=0,255 role2=255,255 role3=255,255 role4=255,1
+OPEN_RUNE_SCORE round=1 phase=2 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=3,3,5 role1=0,255 role2=255,255 role3=255,255 role4=255,1
+OPEN_RUNE_SCORE round=1 phase=2 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=3,3,5 role1=0,255 role2=255,255 role3=255,255 role4=255,1
+OPEN_RUNE_SCORE round=1 phase=2 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=3,3,4 role1=0,255 role2=255,255 role3=255,255 role4=255,1
+OPEN_RUNE_SCORE round=1 phase=2 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=3,3,4 role1=0,255 role2=255,255 role3=255,255 role4=255,1
+OPEN_RUNE_SCORE round=1 phase=2 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=3,3,3 role1=0,255 role2=255,255 role3=255,255 role4=255,1
+OPEN_RUNE_PLAYER_LIFE player=3 life=2 health=200
+OPEN_RUNE_ACTION player=3 kind=9 accepted=1
+OPEN_RUNE_SCORE round=1 phase=2 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=3,3,3 role1=0,255 role2=255,255 role3=255,255 role4=255,1
+OPEN_RUNE_SCORE round=1 phase=2 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=3,3,2 role1=0,255 role2=255,255 role3=255,255 role4=255,1
+OPEN_RUNE_SCORE round=1 phase=2 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=3,3,2 role1=0,255 role2=255,255 role3=255,255 role4=255,1
+OPEN_RUNE_SCORE round=1 phase=2 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=3,3,1 role1=0,255 role2=255,255 role3=255,255 role4=255,1
+OPEN_RUNE_SCORE round=1 phase=2 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=3,3,1 role1=0,255 role2=255,255 role3=255,255 role4=255,1
+OPEN_RUNE_SCORE round=1 phase=2 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=3,3,0 role1=0,255 role2=255,255 role3=255,255 role4=255,1
+OPEN_RUNE_SCORE round=1 phase=2 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=3,3,0 role1=0,255 role2=255,255 role3=255,255 role4=255,1
+OPEN_RUNE_SCORE round=1 phase=2 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=2,3,0 role1=0,255 role2=255,255 role3=255,255 role4=255,1
+OPEN_RUNE_SCORE round=1 phase=2 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=2,3,0 role1=0,255 role2=255,255 role3=255,255 role4=255,1
+OPEN_RUNE_SCORE round=1 phase=2 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=2,3,5 role1=0,255 role2=255,255 role3=255,255 role4=1,1
+OPEN_RUNE_SCORE round=1 phase=2 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=2,3,5 role1=0,255 role2=255,255 role3=255,255 role4=1,1
+OPEN_RUNE_SCORE round=1 phase=2 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=2,3,4 role1=0,255 role2=255,255 role3=255,255 role4=1,1
+OPEN_RUNE_SCORE round=1 phase=2 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=2,3,4 role1=0,255 role2=255,255 role3=255,255 role4=1,1
+OPEN_RUNE_SCORE round=1 phase=2 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=2,3,3 role1=0,255 role2=255,255 role3=255,255 role4=1,1
+OPEN_RUNE_SCORE round=1 phase=2 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=2,3,3 role1=0,255 role2=255,255 role3=255,255 role4=1,1
+OPEN_RUNE_SCORE round=1 phase=2 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=2,3,2 role1=0,255 role2=255,255 role3=255,255 role4=1,1
+OPEN_RUNE_SCORE round=1 phase=2 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=2,3,2 role1=0,255 role2=255,255 role3=255,255 role4=1,1
+OPEN_RUNE_SCORE round=1 phase=2 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=2,3,1 role1=0,255 role2=255,255 role3=255,255 role4=1,1
+OPEN_RUNE_SCORE round=1 phase=2 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=2,3,1 role1=0,255 role2=255,255 role3=255,255 role4=1,1
+OPEN_RUNE_SCORE round=1 phase=2 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=2,3,0 role1=0,255 role2=255,255 role3=255,255 role4=1,1
+OPEN_RUNE_SCORE round=1 phase=2 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=2,3,0 role1=0,255 role2=255,255 role3=255,255 role4=1,1
+OPEN_RUNE_SCORE round=1 phase=2 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=1,4,0 role1=0,255 role2=255,255 role3=255,255 role4=1,1
+OPEN_RUNE_SCORE round=1 phase=2 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=1,4,0 role1=0,255 role2=255,255 role3=255,255 role4=1,255
+OPEN_RUNE_SCORE round=1 phase=2 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=1,4,0 role1=0,255 role2=255,255 role3=255,255 role4=1,255
+OPEN_RUNE_SCORE round=1 phase=2 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=1,4,0 role1=0,255 role2=255,255 role3=255,255 role4=1,255
+OPEN_RUNE_SCORE round=1 phase=2 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=1,4,0 role1=0,255 role2=255,255 role3=255,255 role4=1,255
+OPEN_RUNE_SCORE round=1 phase=2 p1=2,0 p2=0,1 p3=0,1 p4=0,0 arena=1,4,0 role1=0,255 role2=255,255 role3=255,255 role4=1,255
+OPEN_RUNE_ARENA_DEFEAT round=4
+OPEN_RUNE_SCORE round=1 phase=2 p1=3,0 p2=0,1 p3=0,1 p4=0,1 arena=3,4,0 role1=0,255 role2=255,255 role3=255,255 role4=255,255
+OPEN_RUNE_SCORE round=1 phase=2 p1=3,0 p2=0,1 p3=0,1 p4=0,1 arena=3,4,0 role1=0,255 role2=255,255 role3=255,255 role4=255,255
+OPEN_RUNE_SCORE round=1 phase=2 p1=3,0 p2=0,1 p3=0,1 p4=0,1 arena=3,4,5 role1=0,255 role2=255,255 role3=255,255 role4=255,255
+OPEN_RUNE_SCORE round=1 phase=2 p1=3,0 p2=0,1 p3=0,1 p4=0,1 arena=3,4,5 role1=0,255 role2=255,255 role3=255,255 role4=255,255
+OPEN_RUNE_SCORE round=1 phase=2 p1=3,0 p2=0,1 p3=0,1 p4=0,1 arena=3,4,4 role1=0,255 role2=255,255 role3=255,255 role4=255,255
+OPEN_RUNE_SCORE round=1 phase=2 p1=3,0 p2=0,1 p3=0,1 p4=0,1 arena=3,4,4 role1=0,255 role2=255,255 role3=255,255 role4=255,255
+OPEN_RUNE_SCORE round=1 phase=2 p1=3,0 p2=0,1 p3=0,1 p4=0,1 arena=3,4,3 role1=0,255 role2=255,255 role3=255,255 role4=255,255
+OPEN_RUNE_ARENA_SCRIPT_RESPAWN player=4
+OPEN_RUNE_PLAYER_LIFE player=4 life=2 health=200
+OPEN_RUNE_SCORE round=1 phase=2 p1=3,0 p2=0,1 p3=0,1 p4=0,1 arena=3,4,3 role1=0,255 role2=255,255 role3=255,255 role4=255,255
+OPEN_RUNE_SCORE round=1 phase=2 p1=3,0 p2=0,1 p3=0,1 p4=0,1 arena=3,4,2 role1=0,255 role2=255,255 role3=255,255 role4=255,255
+OPEN_RUNE_SCORE round=1 phase=2 p1=3,0 p2=0,1 p3=0,1 p4=0,1 arena=3,4,2 role1=0,255 role2=255,255 role3=255,255 role4=255,255
+OPEN_RUNE_SCORE round=1 phase=2 p1=3,0 p2=0,1 p3=0,1 p4=0,1 arena=3,4,1 role1=0,255 role2=255,255 role3=255,255 role4=255,255
+OPEN_RUNE_SCORE round=1 phase=2 p1=3,0 p2=0,1 p3=0,1 p4=0,1 arena=3,4,1 role1=0,255 role2=255,255 role3=255,255 role4=255,255
+OPEN_RUNE_SCORE round=1 phase=2 p1=3,0 p2=0,1 p3=0,1 p4=0,1 arena=3,4,0 role1=0,255 role2=255,255 role3=255,255 role4=255,255
+OPEN_RUNE_SCORE round=1 phase=2 p1=3,0 p2=0,1 p3=0,1 p4=0,1 arena=3,4,0 role1=0,255 role2=255,255 role3=255,255 role4=255,255
+OPEN_RUNE_SCORE round=1 phase=2 p1=3,0 p2=0,1 p3=0,1 p4=0,1 arena=0,4,0 role1=0,255 role2=255,255 role3=255,255 role4=255,255
+OPEN_RUNE_SCORE round=1 phase=2 p1=3,0 p2=0,1 p3=0,1 p4=0,1 arena=0,4,0 role1=0,255 role2=255,255 role3=255,255 role4=255,255
+OPEN_RUNE_PLAYER_LEFT id=1
+OPEN_RUNE_SERVER_STOP ticks=3312 snapshots=1656 actions=2 contacts=0
+OPEN_RUNE_MELEE_WINDOW committed=0 late_blocks=0 cancelled=0 pending=0 mean_wait_ms=0 max_wait_ms=0
+Audio device has been shut down

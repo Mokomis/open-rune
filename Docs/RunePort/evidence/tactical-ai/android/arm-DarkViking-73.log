@@ -1,0 +1,44 @@
+RUNE_PARTICLE_UNSUPPORTED class=WeaponSwipeBlue feature=generic-particle-update
+TACTICS_ENCOUNTER class=DarkViking decisions=58 attacks=11 moves=10 distance=87.6561 reach=60 player_health=9800 state=Fighting
+TACTICS_KICK choices=1 hits=1
+BASH_READY active=1 enemy_shield=1 player_state=PlayerWalking range=60
+TACTICS_BASH choices=1 hits=1 blocked=1 target_block=1 attacks=0 distance=90.7737 visible=1.8 state=Fighting phase=0 pending=0 anim=StrafeRight frame=0.211112 rate=1.33333 age=0.666666 blocking_for=1.7
+TACTICS_DEFENSE first_block_seconds=0.45 visible=0.8 threat=0.7 active=1 attacks=0
+TACTICS_DISARM_OK
+TACTICS_KNOCKBACK_OK horizontal_velocity=440
+TACTICS_SAVE restored_attacks=8 state=Fighting
+TACTICS_GROUP_MEMBER name=DarkViking0 attacks=31 decisions=158 moves=11 visible=15.8 can_see=1 reach=60 xyz=-1574.85,1559.34,-209 state=Fighting distance=88.1109
+TACTICS_GROUP_MEMBER name=DarkViking1 attacks=19 decisions=126 moves=38 visible=12.6 can_see=1 reach=60 xyz=-1659.32,1542.24,-209 state=Fighting distance=89.9634
+TACTICS_GROUP_MEMBER name=DarkViking2 attacks=22 decisions=117 moves=10 visible=11.7 can_see=1 reach=60 xyz=-1542.89,1637.74,-209.031 state=Fighting distance=88.4545
+TACTICS_GROUP participants=3 attacks=72 max_committed=2
+TACTICS_RUNTIME_OK class=DarkViking authority, original toggle, boss and scripted-state guards
+Loaded level DM-Hildir.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=?game=RuneI.RuneSinglePlayer?Difficulty=1
+Base Mutator is DM-Hildir.Mutator0
+Team 0
+Login: Ragnar
+Logged in pawn Ragnar
+All inventory from Ragnar is accepted
+AutoSave Checkpoint at Level Start
+RUNE_KICK_START actor=DarkViking player=0
+RUNE_KICK_HIT attacker=DarkViking target=Ragnar blocked=0 health_before=9940 health_after=9935 weight=1.000000
+RUNE_BASH_START actor=DarkViking
+RUNE_BASH_HIT attacker=DarkViking target=Ragnar blocked=1 stagger=0 resistant=0 health_before=9980 health_after=9980
+Accessed None
+at Viking.Fighting line 820: Weapon.DisableSwipeTrail()
+RUNE_BASH_START actor=DarkViking
+RUNE_BASH_STUN actor=Ragnar
+RUNE_BASH_HIT attacker=DarkViking target=Ragnar blocked=0 stagger=1 resistant=0 health_before=9980 health_after=9978
+RUNE_BASH_STUN_END actor=Ragnar seconds=0.375000 state=PlayerWalking
+Could not spawn class: null
+Could not spawn class: null
+Could not spawn class: null
+Could not spawn class: null
+RUNE_KICK_HIT attacker=Ragnar target=DarkViking blocked=0 health_before=10000 health_after=9995 weight=1.000000
+RUNE_KICK_START actor=DarkViking player=0
+RUNE_KICK_HIT attacker=DarkViking target=Ragnar blocked=0 health_before=9980 health_after=9975 weight=1.000000
+Could not spawn class: null
+RUNE_BASH_START actor=DarkViking
+Could not spawn class: null
+Could not spawn class: null
+Audio device has been shut down

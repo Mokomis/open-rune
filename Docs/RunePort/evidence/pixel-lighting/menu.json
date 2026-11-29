@@ -1,0 +1,8 @@
+{
+  "shared_video_enhancements": true,
+  "original_roundtrip": true,
+  "comparison_restores_saved_choice": true,
+  "restart_persists": true,
+  "unrelated_preferences_preserved": true,
+  "enabled_at_end": true
+}

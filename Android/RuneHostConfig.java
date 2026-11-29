@@ -8,7 +8,7 @@ final class RuneHostConfig {
     static final String[] MODES={"dm","tdm","arena","headball"};
     static final String[] NAMES={"Deathmatch","Team Deathmatch","Arena","HeadBall"};
     String mode="dm",matchName="Open Rune match";
-    int laws=RuneBattleLaws.ALL;
+    int laws=RuneBattleLaws.HOST_DEFAULT;
     int physics=RuneSettings.PHYSICS_DEFAULT,bots=0,players=4,teams=2,arenaSize=1,score=20,minutes=10;
     boolean limbs,discoverable,normalBloodlust=true;
     final ArrayList<String> maps=new ArrayList<>();

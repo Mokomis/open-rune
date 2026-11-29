@@ -1,0 +1,154 @@
+Game: Rune Classic (Version: 1.11)
+Loaded Engine settings
+Loaded key bindings
+SHA1Sums of some system files:
+Core.u: 855ddda943e614473ad4d07707745eededf61e16
+Engine.u: 068b818ffbbfa7d698715c1fb727ea521285b3f5
+ANDROID_PACING extension=VK_GOOGLE_display_timing
+RUNE_TEXTURE_FILTER requested=8.000000 applied=8.000000
+RUNE_SHADOW_RECEIVERS enabled=1
+RUNE_SHADOW_GROUPING enabled=0
+RUNE_VULKAN_INPASS_RESOLVE enabled=0
+RUNE_VULKAN_OMIT_HIT enabled=1
+RUNE_VULKAN_DISCARD_HIT enabled=0
+RUNE_VULKAN_OVERLAP enabled=1
+RUNE_LIGHTING_CULL enabled=1
+RUNE_OPAQUE_EARLY_DEPTH enabled=1
+RUNE_LIGHTING_PRECISION relaxed=1
+Vulkan device: Adreno (TM) 829
+Vulkan device type: integrated gpu
+Vulkan version: 1.4.295 (api) 512.842.44 (driver)
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+RUNE_AUDIO_EFX available=1
+Audio device initialized
+Loaded level Entry.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Entry.Mutator0
+Loaded level DM-Hildir.run with game class RuneMultiPlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is DM-Hildir.Mutator1
+Login: Ragnar
+Logged in pawn Ragnar
+RUNE_UPSCALE mode=native scale=1.000000
+RUNE_TEXTURE_PACK quality=2
+RUNE_WORLD_FEATURES code=8103
+RUNE_CLARITY code=7 sharp=3 shadows=0 anisotropy=16.000000
+RUNE_VISUAL mode=enhanced
+RUNE_MENU msaa=2
+RUNE_MENU pacing=1 target_fps=144
+RUNE_AUDIO_HRTF requested=0 active=0 reset=1
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+RUNE_AUDIO_ENV enabled=1 zone=12 wet=0.240000 decay=1.200000
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_MENU_AUDIO master=100 music=63 effects=75
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000 samples=4
+Unknown command: LANGUAGE
+RUNE_TEXTURE_PACK_INDEX entries=4
+RUNE_TEXTURE_PACK_LOADED id=village.varchdoor channel=color format=astc size=1024x1024 mips=11 budget_bytes=691824
+RUNE_PIXEL_MESH class=Ragnar lights=2
+RUNE_PIXEL_MESH class=handaxe lights=2
+RUNE_TEXTURE_PACK_LOADED id=weapons.handaxehandaxe channel=masked format=astc size=1024x512 mips=11 budget_bytes=1072352
+RUNE_PIXEL_MESH class=LegOMeat3 lights=2
+RUNE_PIXEL_MESH class=VikingBroadSword lights=3
+RUNE_DYNAMIC_SHADOW light=Light7 slot=0 count=2 surfaces=139 actors=8 size=1024
+RUNE_DYNAMIC_SHADOW light=Light8 slot=1 count=2 surfaces=143 actors=3 size=1024
+RUNE_PIXEL_SURFACE kind=baked lights=1
+RUNE_MATERIAL_MAP texture=GothicDwarf.wallbase profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Village.Mblm4_d profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=Village.vwall_03 profile=0 size=256x256
+RUNE_MATERIAL_GENERATED package=Wood texture=Wd27_c size=128x128
+RUNE_MATERIAL_MAP texture=Wood.Wd27_c profile=2 size=128x128
+RUNE_TEXTURE_PACK_LOADED id=village.varchdoor channel=normal format=astc size=1024x1024 mips=11 budget_bytes=2536016
+RUNE_TEXTURE_PACK_LOADED id=village.varchdoor channel=response format=astc size=1024x1024 mips=11 budget_bytes=3999680
+RUNE_MATERIAL_MAP texture=GothicDwarf.Loki09 profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Village.vwall_04 profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=Village.wdwall_15 profile=0 size=256x128
+RUNE_MATERIAL_MAP texture=Hell.Hwall_54 profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=GothicDwarf.STONEWALLApcx profile=1 size=256x256
+RUNE_MATERIAL_MAP texture=GothicDwarf.gridtestingB profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=GothicDwarf.GOTHCEILING profile=4 size=256x256
+RUNE_MATERIAL_GENERATED package=Wood texture=PLNK1a_c size=128x128
+RUNE_MATERIAL_MAP texture=Wood.PLNK1a_c profile=2 size=128x128
+RUNE_MATERIAL_MAP texture=Players.Ragnarragd_torso profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Players.Ragnarragd_legs profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Players.Ragnarragd_arms profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Players.RagnarRagd_head profile=4 size=256x256
+RUNE_PIXEL_MESH class=DwarfWorkHammer lights=5
+RUNE_MATERIAL_MAP texture=weapons.WorkHammerd_work_hammer profile=3 size=256x256
+RUNE_MATERIAL_GENERATED package=Wood texture=Wd25_d size=256x256
+RUNE_MATERIAL_MAP texture=Wood.Wd25_d profile=2 size=256x256
+RUNE_MATERIAL_MAP texture=objects.LegOMeatleg_o_meat profile=0 size=64x64
+Unknown command: LANGUAGE
+Unknown command: ISADDON
+RUNE_READABLE_FONT name=MedFont height=22 glyphs=198
+ANDROID_SWAPCHAIN requested=2520x1680 current=2520x1680 buffer=1680x2520 transform=2
+ANDROID_PACING active=1 initialized=1 target_fps=144 refresh_ns=6944443 library=androidx-2.1.3
+ANDROID_PRESENT images=5 mode=1
+RUNE_TEXTURE_FILTER requested=16.000000 applied=16.000000
+RUNE_INPUT key=LeftMouse binding=Fire
+RUNE_PARTICLE_UNSUPPORTED class=WeaponSwipeBlue feature=generic-particle-update
+RUNE_TEXTURE_PACK_LOADED id=weapons.handaxehandaxe channel=normal format=astc size=1024x512 mips=11 budget_bytes=4764304
+RUNE_TEXTURE_PACK_LOADED id=weapons.handaxehandaxe channel=response format=astc size=1024x512 mips=11 budget_bytes=5528928
+RUNE_READABLE_FONT name=RuneLarge height=48 glyphs=198
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0 caller=handaxe0
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0 caller=handaxe0
+RUNE_PLAYER_ATTACK proxy=Idle anim=X1_Idle frame=0.092576 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=60 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572899 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=43.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=X1_Idle frame=0.603829 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=120 map=DM-Hildir.run state=PlayerWalking physics=1 distance=58.572899 alpha=0.509330 fading=1 actor_yaw=25464 view_yaw=25464 x=-178.519501 y=-790.986389 z=43.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_BLOOD_FIXTURE_READY
+RUNE_BLOOD_STATE meter=100 ready=3 phase=0 leaps=0 charges=0 travel=0.000000
+RUNE_PIXEL_MESH class=VikingShield lights=2
+RUNE_PIXEL_MESH class=SarkEyeRagnarRed lights=2
+RUNE_MATERIAL_MAP texture=Village.VWALL20 profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=weapons.VikingShieldviking_shield profile=3 size=128x128
+RUNE_MATERIAL_MAP texture=objects.SarkEyeRagnarRed profile=4 size=64x64
+RUNE_PLAYER_ATTACK proxy=Idle anim=X1_Idle frame=0.916667 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=180 map=DM-Hildir.run state=PlayerWalking physics=1 distance=77.844688 alpha=0.676910 fading=1 actor_yaw=16384 view_yaw=16384 x=-178.519501 y=-790.986389 z=43.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=X1_Idle frame=0.916667 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=240 map=DM-Hildir.run state=PlayerWalking physics=1 distance=77.882103 alpha=0.677236 fading=1 actor_yaw=16384 view_yaw=16384 x=-178.519501 y=-790.986389 z=43.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_BLOOD_STATE meter=94 ready=3 phase=0 leaps=0 charges=0 travel=0.000000
+RUNE_PLAYER_ATTACK proxy=Idle anim=X1_Idle frame=0.916667 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=300 map=DM-Hildir.run state=PlayerWalking physics=1 distance=77.882103 alpha=0.677236 fading=1 actor_yaw=16384 view_yaw=16384 x=-178.519501 y=-790.986389 z=43.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=X1_Idle frame=0.916667 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=360 map=DM-Hildir.run state=PlayerWalking physics=1 distance=77.882103 alpha=0.677236 fading=1 actor_yaw=16384 view_yaw=16384 x=-178.519501 y=-790.986389 z=43.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_BLOOD_STATE meter=88 ready=3 phase=0 leaps=0 charges=0 travel=0.000000
+RUNE_PLAYER_ATTACK proxy=Idle anim=X1_Idle frame=0.916667 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=420 map=DM-Hildir.run state=PlayerWalking physics=1 distance=77.882103 alpha=0.677236 fading=1 actor_yaw=16384 view_yaw=16384 x=-178.519501 y=-790.986389 z=43.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=X1_Idle frame=0.916667 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=480 map=DM-Hildir.run state=PlayerWalking physics=1 distance=77.882103 alpha=0.677236 fading=1 actor_yaw=16384 view_yaw=16384 x=-178.519501 y=-790.986389 z=43.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_BLOOD_STATE meter=81 ready=3 phase=0 leaps=0 charges=0 travel=0.000000
+RUNE_PLAYER_ATTACK proxy=Idle anim=X1_Idle frame=0.916667 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=540 map=DM-Hildir.run state=PlayerWalking physics=1 distance=77.882103 alpha=0.677236 fading=1 actor_yaw=16384 view_yaw=16384 x=-178.519501 y=-790.986389 z=43.000000 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_INPUT key=Space binding=Jump
+RUNE_INPUT key=Space binding=Jump
+RUNE_BLOOD_LEAP actor=Ragnar0
+RUNE_PIXEL_MESH class=RustyMace lights=3
+RUNE_PIXEL_MESH class=Gong lights=2
+RUNE_PLAYER_ATTACK proxy=Idle anim=MOV_ALL_jump1_AA0S frame=0.113063 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=600 map=DM-Hildir.run state=PlayerWalking physics=2 distance=93.107307 alpha=0.809629 fading=1 actor_yaw=16384 view_yaw=16384 x=-178.519501 y=-744.256775 z=128.323395 health=100 view_pitch=0 velocity=-0.000035,800.000000,582.826111 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_BLOOD_STATE meter=25 ready=0 phase=2 leaps=1 charges=0 travel=46.729614
+RUNE_DYNAMIC_SHADOW light=Light12 slot=2 count=3 surfaces=212 actors=0 size=1024
+RUNE_DYNAMIC_SHADOW light=Light12 slot=1 count=2 surfaces=213 actors=0 size=1024
+RUNE_PLAYER_ATTACK proxy=Idle anim=MOV_ALL_jump1_AA0S frame=0.693458 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=660 map=DM-Hildir.run state=PlayerWalking physics=2 distance=179.651077 alpha=1.000000 fading=0 actor_yaw=16384 view_yaw=16384 x=-178.519501 y=-586.222351 z=116.846504 health=100 view_pitch=0 velocity=0.000000,1.913347,-466.700195 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=X1_Idle frame=0.254246 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=720 map=DM-Hildir.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16384 view_yaw=16384 x=-178.519501 y=-585.965332 z=42.999996 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_BLOOD_STATE meter=19 ready=0 phase=0 leaps=1 charges=0 travel=205.021057
+RUNE_PLAYER_ATTACK proxy=Idle anim=X1_Idle frame=0.808743 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=780 map=DM-Hildir.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16384 view_yaw=16384 x=-178.519501 y=-585.965332 z=42.999996 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=X1_Idle frame=0.365169 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=840 map=DM-Hildir.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16384 view_yaw=16384 x=-178.519501 y=-585.965332 z=42.999996 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_BLOOD_STATE meter=12 ready=0 phase=0 leaps=1 charges=0 travel=205.021057
+RUNE_PLAYER_ATTACK proxy=Idle anim=X1_Idle frame=0.911482 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=900 map=DM-Hildir.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16384 view_yaw=16384 x=-178.519501 y=-585.965332 z=42.999996 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=X1_Idle frame=0.456523 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=960 map=DM-Hildir.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16384 view_yaw=16384 x=-178.519501 y=-585.965332 z=42.999996 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_BLOOD_STATE meter=6 ready=0 phase=0 leaps=1 charges=0 travel=205.021057
+RUNE_PLAYER_ATTACK proxy=Idle anim=X1_Idle frame=0.006067 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=1020 map=DM-Hildir.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16384 view_yaw=16384 x=-178.519501 y=-585.965332 z=42.999996 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_PLAYER_ATTACK proxy=Idle anim=X1_Idle frame=0.559583 weapon=handaxe0 weapon_state=Active fire=0
+RUNE_CAMERA frame=1080 map=DM-Hildir.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16384 view_yaw=16384 x=-178.519501 y=-585.965332 z=42.999996 health=100 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_BLOOD_STATE meter=0 ready=0 phase=0 leaps=1 charges=0 travel=205.021057

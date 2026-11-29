@@ -1,0 +1,14 @@
+{
+  "fixture": "blood",
+  "platform": "Android + macOS",
+  "latency_each_way_ms": 0,
+  "expected_observed_mask": 56,
+  "profiles": [
+    [
+      "OPEN_RUNE_CLIENT_PROFILE frames=900 fps=59.315463 mean_ms=16.859010 p95_ms=18.116500 input_ms=0.133210 network_ms=0.296092 presentation_ms=0.416930 render_ms=15.857612 pacing_ms=0.155166 entities=38 camera=443.625000,359.125000,78.000000,49152,0 world_features=0 msaa=2 scale=1.000000"
+    ],
+    [
+      "OPEN_RUNE_CLIENT_PROFILE frames=900 fps=100.393568 mean_ms=9.960797 p95_ms=10.651927 input_ms=0.007274 network_ms=0.087926 presentation_ms=0.147347 render_ms=9.469712 pacing_ms=0.248538 entities=38 camera=443.625000,-47.875000,78.000000,16384,0 world_features=8103 msaa=2 scale=1.000000"
+    ]
+  ]
+}

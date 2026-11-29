@@ -1,0 +1,30 @@
+{
+  "map": "SailingShip",
+  "passed_entry": true,
+  "observed_seconds": 14.73,
+  "states": [
+    [
+      "SailingShip.run",
+      "Scripting"
+    ],
+    [
+      "SinkingShip",
+      "PlayerSwimming"
+    ],
+    [
+      "SinkingShip",
+      "Scripting"
+    ]
+  ],
+  "player_died": false,
+  "presented_fps": 118.80289492894183,
+  "natural_target": "SinkingShip",
+  "reached_target": true,
+  "error": "",
+  "observed_existing_run": true,
+  "msaa_override": 2,
+  "discard_hit_override": null,
+  "inpass_resolve_override": null,
+  "omit_hit_override": null,
+  "coverage": "stationary entry and original scripts; not traversal or complete level validation"
+}

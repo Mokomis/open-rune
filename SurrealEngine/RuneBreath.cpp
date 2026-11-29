@@ -30,19 +30,30 @@ bool nonlivingName(std::string name) {
         if(name.find(token)!=std::string::npos)return true;
     return false;
 }
+bool ichorName(std::string name) {
+    for(auto& c:name)c=char(std::tolower(static_cast<unsigned char>(c)));
+    if(name.find("sark")!=std::string::npos || name.find("dwarfmech")!=std::string::npos || name.find("stoneguard")!=std::string::npos)return false;
+    for(const char* token:{"zombie","undead","skeleton","draugr","ghoul","ghost","darkwarrior"})
+        if(name.find(token)!=std::string::npos)return true;
+    return false;
+}
 bool sky(const CollisionHit& hit) {
     return hit.Actor==engine->LevelInfo && hit.Node && hit.Node->Surf>=0 &&
         size_t(hit.Node->Surf)<engine->Level->Model->Surfaces.size() &&
         (engine->Level->Model->Surfaces[hit.Node->Surf].PolyFlags&PF_FakeBackdrop);
 }
 struct Visual {USkelModel* model;uint8_t mesh;};
-std::vector<Visual> deadVisuals;Engine* visualEngine=nullptr;ULevelInfo* visualLevel=nullptr;
+std::vector<Visual> deadVisuals,ichorVisuals;Engine* visualEngine=nullptr;ULevelInfo* visualLevel=nullptr;
 void visuals() {
     if(visualEngine==engine && visualLevel==engine->LevelInfo && !deadVisuals.empty())return;
-    visualEngine=engine;visualLevel=engine->LevelInfo;deadVisuals.clear();
+    visualEngine=engine;visualLevel=engine->LevelInfo;deadVisuals.clear();ichorVisuals.clear();
     for(const auto& c:openrune::Characters)if(nonlivingName(c.className)) {
         auto* p=engine->packages->FindClass(c.className)->GetDefaultObject<UPawn>();
-        if(auto* m=UObject::TryCast<USkelModel>(GetRuneDisplayMesh(p));m && p->HasProperty("SkelMesh"))deadVisuals.push_back({m,p->GetByte("SkelMesh")});
+        if(auto* m=UObject::TryCast<USkelModel>(GetRuneDisplayMesh(p));m && p->HasProperty("SkelMesh")) {
+            Visual v{m,p->GetByte("SkelMesh")};
+            deadVisuals.push_back(v);
+            if(ichorName(c.className))ichorVisuals.push_back(v);
+        }
     }
 }
 }
@@ -55,6 +66,26 @@ bool Undead(UPawn* p) {
         // nominally living player/bot class. Do not rely only on the login name.
         visuals();auto* m=UObject::TryCast<USkelModel>(GetRuneDisplayMesh(p));
         for(auto v:deadVisuals)if(v.model==m && v.mesh==p->GetByte("SkelMesh"))return true;
+    }
+    return false;
+}
+bool IchorUndead(UActor* a) {
+    if(!a || !a->Class)return false;
+    if(a->HasProperty("bIsSark") && a->GetBool("bIsSark"))return false;
+    for(auto* c=a->Class;c;c=UObject::TryCast<UClass>(c->BaseStruct)) {
+        auto n=c->Name.ToString();
+        for(auto& ch:n)ch=char(std::tolower(static_cast<unsigned char>(ch)));
+        if(n.find("sark")!=std::string::npos)return false;
+        if(ichorName(n))return true;
+    }
+    for(const char* flag:{"bIsUndead","bUndead"})if(a->HasProperty(flag) && a->GetBool(flag))return true;
+    if(a->HasProperty("Skeletal")) {
+        if(auto* sk=a->GetUObject("Skeletal");sk && ichorName(sk->Name.ToString()))return true;
+    }
+    if(engine && engine->LaunchInfo.IsRune() && a->HasProperty("SkelMesh")) {
+        visuals();auto* m=UObject::TryCast<USkelModel>(GetRuneDisplayMesh(a));
+        uint8_t mesh=a->GetByte("SkelMesh");
+        for(auto v:ichorVisuals)if(v.model==m && v.mesh==mesh)return true;
     }
     return false;
 }

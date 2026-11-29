@@ -303,11 +303,18 @@ void ensure(ULevel *level) {
 }
 void unpin(State& s) {
   if(!s.impaler)return;
-  s.impaler->finisherHeld=false;
-  s.impaler->finisherWithdraw=engine->TotalTime;
+  auto* holder=s.impaler;
+  holder->finisherHeld=false;
+  holder->finisherWithdraw=engine->TotalTime;
   if(world){
+    float heading=holder->Rotation().YawRadians();
+    vec3 slideOff{std::cos(heading)*48.f,std::sin(heading)*48.f,-28.f};
     world->motion(s.parts[s.pinnedPart].body,Motion::Dynamic);
-    for(auto& part:s.parts)world->wake(part.body);
+    for(auto& part:s.parts){
+      world->wake(part.body);
+      // Let the limp ragdoll visibly slide forward and drop off the withdrawing blades.
+      world->velocity(part.body,slideOff);
+    }
   }
   if(!s.actor->bDeleteMe()){
     if(s.pinLifeSpan>0 && s.actor->LifeSpan()==0)s.actor->LifeSpan()=s.pinLifeSpan;
@@ -1215,25 +1222,32 @@ void driveImpale(State& s,float dt){
   s.pinLastHolder=p->Location();
   float heading=p->Rotation().YawRadians();
   vec3 forward{std::cos(heading),std::sin(heading),0};
-  s.pullback=std::max(0.f,s.pullback-dot(movement,forward));
-  s.sidestep+=dot(movement,vec3(-forward.y,forward.x,0));
+  // Brief lock-in window (0.55s) so normal melee strafing/momentum doesn't abort
+  // the impale before the victim visibly lifts and goes limp on the blades.
+  if(s.age>=.55f){
+    s.pullback=std::max(0.f,s.pullback-dot(movement,forward));
+    s.sidestep+=dot(movement,vec3(-forward.y,forward.x,0));
+  }
   if(!live(p) || p->bHidden() || p->Weapon()!=s.pinWeapon || p->Dual.offhand!=s.pinOffhand ||
-     Controls(p) || std::hypot(s.pullback,s.sidestep)>10.f || std::abs(movement.z)>14.f || length(movement)>90.f || !RuneBattleLaws::Allowed(RuneBattleLaws::Finishers)){
+     Controls(p) || std::hypot(s.pullback,s.sidestep)>18.f || std::abs(movement.z)>18.f || length(movement)>95.f || !RuneBattleLaws::Allowed(RuneBattleLaws::Finishers)){
     unpin(s);return;
   }
   // A campaign enemy elects to withdraw after showing the hit; multiplayer
   // bots send a normal Attack command through the same authority as players.
-  if(!p->IsA("RunePlayer") && s.age>.85f){unpin(s);return;}
+  if(!p->IsA("RunePlayer") && s.age>1.35f){unpin(s);return;}
   // Keep the game's ordinary corpse cleanup clocks for after withdrawal.
   if(s.actor->LifeSpan()>0){s.pinLifeSpan=s.actor->LifeSpan();s.actor->LifeSpan()=0;}
   if(s.actor->TimerRate()>0){s.pinTimerRate=s.actor->TimerRate();s.actor->TimerRate()=0;}
   float angle=p->Rotation().YawRadians()-s.pinYaw;
   Rotation yaw{0,0,std::sin(angle*.5f),std::cos(angle*.5f)};
-  float rise=std::clamp((s.age-.055f)/.19f,0.f,1.f);
-  vec3 origin=p->Location()+vec3(0,0,12.f*rise*rise*(3.f-2.f*rise));
+  const bool paired=p->finisherHands==3;
+  float rise=std::clamp((s.age-.04f)/(paired?.40f:.30f),0.f,1.f);
+  float smoothRise=rise*rise*(3.f-2.f*rise);
+  // Exaggerated cinematic hoist: lift the limp victim high off their feet on the sword(s).
+  vec3 origin=p->Location()+vec3(0,0,(paired?46.f:28.f)*smoothRise);
   auto at=origin+rotate(yaw,s.pinTransform.position-s.pinOrigin);
-  // Let the torso tip over the support while the other rigid bodies settle.
-  float tilt=.14f*rise;
+  // Let the torso lift and drape heavily over the blades while the limbs hang limp.
+  float tilt=(paired?.34f:.22f)*smoothRise;
   Rotation sag{-std::sin(heading)*std::sin(tilt),std::cos(heading)*std::sin(tilt),0,std::cos(tilt)};
   auto turn=multiply(sag,yaw);
   p->finisherAimWorld=at+rotate(turn,s.pinAim-s.pinTransform.position);

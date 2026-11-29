@@ -1,0 +1,12 @@
+--------- beginning of main
+10-25 16:07:10.198 13959 13959 I RuneRumble: output=94 Razer Kishi V3 Pro (rumble) · variable strength
+10-25 16:07:10.273 13959 13959 I RuneRumble: output=94 Razer Kishi V3 Pro (rumble) · variable strength
+10-25 16:07:14.307 13959 13959 I RuneRumble: play event=7 output=94 ms=35 amplitude=89 preview=false
+10-25 16:07:15.308 13959 13959 I RuneRumble: play event=3 output=94 ms=150 amplitude=153 preview=false
+10-25 16:07:16.308 13959 13959 I RuneRumble: play event=1 output=94 ms=75 amplitude=115 preview=false
+10-25 16:07:17.310 13959 13959 I RuneRumble: play event=2 output=94 ms=65 amplitude=230 preview=false
+10-25 16:07:19.401 13959 13959 I RuneRumble: play event=6 output=94 ms=110 amplitude=169 preview=false
+10-25 16:07:19.710 13959 13959 I RuneRumble: play event=2 output=94 ms=65 amplitude=230 preview=false
+10-25 16:07:20.182 13959 13959 I RuneRumble: play event=2 output=94 ms=65 amplitude=230 preview=false
+10-25 16:07:21.188 13959 13959 I RuneRumble: play event=2 output=94 ms=65 amplitude=230 preview=false
+10-25 16:07:21.288 13959 13959 I RuneRumble: play event=2 output=94 ms=65 amplitude=230 preview=false

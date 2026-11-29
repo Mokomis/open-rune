@@ -1,0 +1,4 @@
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000 samples=4
+RUNE_TEXTURE_PACK_PROBE_OK assets=4 channels=4 original_uv_and_pixels=preserved
+RUNE_TEXTURE_CAPTURE_OK same_camera=1 same_simulation_time=1
+BOUNDED_RUN_COMPLETE

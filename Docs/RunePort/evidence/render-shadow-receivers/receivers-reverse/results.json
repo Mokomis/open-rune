@@ -1,0 +1,27 @@
+{
+  "combat": {
+    "optimized": {
+      "profiles": [
+        "RUNE_VULKAN_PROFILE uploads_ms=0.005557 acquire_ms=0.020321 encode_ms=0.013324 submit_ms=0.113211 present_ms=0.179303 fence_ms=2.325185 gpu_interval_ms=9.721263 gpu_wait_ms=0.000347 gpu_scene_ms=9.032652 gpu_present_ms=0.688264 gpu_samples=600",
+        "RUNE_RENDER_PROFILE scene_ms=6.207573 unlock_ms=2.766915",
+        "RUNE_PROFILE frames=600 fps=96.220326 mean_ms=10.392814 p50_ms=10.055677 p95_ms=12.047969 pacing_ms=0.000107 tick_ms=1.416979 render_ms=8.975728"
+      ]
+    },
+    "reference": {
+      "profiles": [
+        "RUNE_VULKAN_PROFILE uploads_ms=0.005882 acquire_ms=0.021351 encode_ms=0.013033 submit_ms=0.117204 present_ms=0.168468 fence_ms=2.411410 gpu_interval_ms=10.047274 gpu_wait_ms=0.000347 gpu_scene_ms=9.357972 gpu_present_ms=0.688954 gpu_samples=600",
+        "RUNE_RENDER_PROFILE scene_ms=6.383051 unlock_ms=2.845815",
+        "RUNE_PROFILE frames=600 fps=93.773930 mean_ms=10.663945 p50_ms=10.333542 p95_ms=12.176562 pacing_ms=0.000057 tick_ms=1.433700 render_ms=9.230187"
+      ]
+    },
+    "pixels": {
+      "mean_absolute_8bit": 0.0,
+      "p99_absolute_8bit": 0,
+      "max_absolute_8bit": 0,
+      "pixels_any_gt3": 0,
+      "pixels_any_gt10": 0,
+      "pixel_count": 4233600
+    },
+    "matching_encounter_observations": 11
+  }
+}

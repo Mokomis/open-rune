@@ -1,0 +1,25 @@
+Test project /Users/rwillmore/Documents/Codex/2026-10-23/rune/work/SurrealEngine/build-net-secure
+    Start 7: net_dtls_loopback
+    Start 1: net_authentication_clocks
+    Test #1: net_authentication_clocks ........   Passed    0.34 sec
+    Start 1: net_authentication_clocks
+    Test #1: net_authentication_clocks ........   Passed    0.13 sec
+    Start 1: net_authentication_clocks
+    Test #1: net_authentication_clocks ........   Passed    0.12 sec
+    Start 1: net_authentication_clocks
+    Test #1: net_authentication_clocks ........   Passed    0.11 sec
+    Start 1: net_authentication_clocks
+1/2 Test #1: net_authentication_clocks ........   Passed    0.11 sec
+    Test #7: net_dtls_loopback ................   Passed    3.43 sec
+    Start 7: net_dtls_loopback
+    Test #7: net_dtls_loopback ................   Passed    3.21 sec
+    Start 7: net_dtls_loopback
+    Test #7: net_dtls_loopback ................   Passed    3.03 sec
+    Start 7: net_dtls_loopback
+    Test #7: net_dtls_loopback ................   Passed    3.04 sec
+    Start 7: net_dtls_loopback
+2/2 Test #7: net_dtls_loopback ................   Passed    3.23 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =  15.94 sec

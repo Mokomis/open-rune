@@ -1,0 +1,11 @@
+{
+  "off": "ccd8533df443d29759a96b1fb2eef4493a78a657f00f912034a17eaf0cd0d6ca",
+  "on": "cb8756100a611061bea66e1332a02f7e7d4fcd911c08d2280c99b7ce765eea48",
+  "map": "DM-Hildir",
+  "same_camera_and_simulation_time": true,
+  "native_resolution": [
+    2520,
+    1680
+  ],
+  "msaa": 4
+}

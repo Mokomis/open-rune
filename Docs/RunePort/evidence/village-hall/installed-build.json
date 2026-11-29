@@ -1,0 +1,11 @@
+{
+  "apk_sha256": "3cbdfbdb1d0727965a6c3edf3b0d2a85eabf3dedfb1da8d9afe967361731a949",
+  "installed_sha256": "3cbdfbdb1d0727965a6c3edf3b0d2a85eabf3dedfb1da8d9afe967361731a949",
+  "package": "org.runeclassic.port",
+  "resolution": [
+    2520,
+    1680
+  ],
+  "msaa": 4,
+  "note": "Includes joint blocking and read-only camera/combat diagnostics; local signing key preserved"
+}

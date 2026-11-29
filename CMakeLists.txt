@@ -1239,7 +1239,7 @@ target_include_directories(SurrealVideo PRIVATE SurrealVideo)
 set_target_properties(SurrealVideo PROPERTIES CXX_STANDARD 20)
 set_target_properties(SurrealVideo PROPERTIES C_STANDARD 17)
 
-option(OPENRUNE_ENABLE_NETWORK "Build the experimental Open Rune network/engine boundary" OFF)
+option(OPENRUNE_ENABLE_NETWORK "Build the experimental Open Rune network/engine boundary" ON)
 if(OPENRUNE_ENABLE_NETWORK)
     add_subdirectory(Network EXCLUDE_FROM_ALL)
     list(APPEND SURREALCOMMON_SOURCES SurrealEngine/RuneNetwork.cpp SurrealEngine/RuneNetworkProbe.cpp SurrealEngine/RuneNetworkNativeProbe.cpp SurrealEngine/RuneCorpseProbe.cpp SurrealEngine/RuneShadowCullingProbe.cpp SurrealEngine/RuneNetworkProcessProbe.cpp SurrealEngine/RuneMultiplayer.cpp SurrealEngine/RuneBot.cpp SurrealEngine/RuneBotProbe.cpp SurrealEngine/RuneBotTraversalProbe.cpp SurrealEngine/RuneBotTraversal.cpp)
@@ -1380,6 +1380,12 @@ if(APPLE)
 			COMMAND ${CMAKE_COMMAND} -E copy_if_different
 				"${MOLTENVK_DYLIB}"
 				"$<TARGET_BUNDLE_DIR:${bundle_target}>/Contents/Frameworks/libMoltenVK.dylib"
+			COMMAND ${CMAKE_COMMAND} -E copy_if_different
+				"$<TARGET_FILE:SurrealVideo>"
+				"$<TARGET_BUNDLE_DIR:${bundle_target}>/Contents/Frameworks/libSurrealVideo.dylib"
+			COMMAND ${CMAKE_COMMAND} -E copy_if_different
+				"$<TARGET_FILE:OpenAL::OpenAL>"
+				"$<TARGET_BUNDLE_DIR:${bundle_target}>/Contents/Frameworks/$<TARGET_SONAME_FILE_NAME:OpenAL::OpenAL>"
 		)
 	endforeach()
 else()
@@ -1401,7 +1407,15 @@ install(TARGETS SurrealEngine RUNTIME DESTINATION bin BUNDLE DESTINATION app)
 install(TARGETS SurrealEditor RUNTIME DESTINATION bin BUNDLE DESTINATION app)
 install(TARGETS SurrealDebugger RUNTIME DESTINATION bin)
 
-if(WIN32 AND OPENRUNE_ENABLE_NETWORK)
+if((WIN32 OR APPLE) AND OPENRUNE_ENABLE_NETWORK)
  target_sources(SurrealCommon PRIVATE SurrealEngine/RuneDesktopMenu.cpp SurrealEngine/RuneDesktopSession.cpp)
- set_source_files_properties(SurrealEngine/RuneDesktopMenu.cpp SurrealEngine/RuneDesktopSession.cpp PROPERTIES COMPILE_OPTIONS "/utf-8" SKIP_PRECOMPILE_HEADERS ON)
+ if(APPLE)
+  target_sources(SurrealCommon PRIVATE SurrealEngine/Render/MacRuneHud.cpp)
+  set_source_files_properties(SurrealEngine/Render/MacRuneHud.cpp PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
+ endif()
+ if(MSVC)
+  set_source_files_properties(SurrealEngine/RuneDesktopMenu.cpp SurrealEngine/RuneDesktopSession.cpp PROPERTIES COMPILE_OPTIONS "/utf-8" SKIP_PRECOMPILE_HEADERS ON)
+ else()
+  set_source_files_properties(SurrealEngine/RuneDesktopMenu.cpp SurrealEngine/RuneDesktopSession.cpp PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
+ endif()
 endif()

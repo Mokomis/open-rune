@@ -136,7 +136,15 @@ void setAnimation(UActor* a,uint16_t index,int16_t phase,int16_t rate,bool loopi
     auto* model=UObject::Cast<USkelModel>(GetRuneDisplayMesh(a));
     auto sequence=model->Sequences[index-1].Info.Name;
     if(phase<0 && (a->AnimSequence()!=sequence || a->AnimFrame()>=0))
-    { model->CaptureTween(a);a->RuneTweenTarget=sequence; }
+    { model->CaptureTween(a);a->RuneTweenTarget=sequence;a->RuneVisualTweenStart=-1.0; }
+    else if(phase>=0 && a->NetworkReplica && !a->AnimSequence().IsNone() && a->AnimSequence()!=sequence)
+    {
+        // Fast sequence transitions can cross from negative tween phase to >=0
+        // between snapshots; keep a brief visual crossfade so limbs never pop.
+        model->CaptureTween(a);a->RuneTweenTarget=sequence;
+        a->RuneVisualTweenStart=engine?engine->TotalTime:-1.0;
+        a->RuneVisualTweenDuration=0.08f;
+    }
     a->AnimSequence()=sequence;
     a->AnimFrame()=float(phase)/32767.0f;a->AnimRate()=float(rate)/256.0f;
     a->bAnimLoop()=looping;
@@ -435,6 +443,7 @@ bool RuneNetworkAuthority::action(uint64_t peer,const AdmittedAction& a,uint64_t
         p->bFire()=p->bAltFire()=p->bDuck()=0;p->aForward()=p->aStrafe()=p->aUp()=0;
         CallEvent(game.GameInfo,"StartPlayer",{ExpressionValue::ObjectValue(p)});
         CallEvent(p,"ClientReStart");CallEvent(p,"PlayerRestart");
+        RuneDualWield::GrantSpawnOffhand(p);
         return p->Health()>0;
     }
     if (p->bDeleteMe() || p->Health()<=0 || p->GetStateName()=="Dying" || p->GetStateName()=="Unresponsive") return false;
@@ -443,7 +452,10 @@ bool RuneNetworkAuthority::action(uint64_t peer,const AdmittedAction& a,uint64_t
         if(a.action.kind==ActionKind::Jump || a.action.kind==ActionKind::BloodLeap){RuneSpider::Stop(p,true);watermark.lastJump=0;return true;}
         return a.action.kind==ActionKind::LowerShield;
     }
-    if(RuneBloodlust::Busy(p) && a.action.kind!=ActionKind::LowerShield && !(a.action.kind==ActionKind::Attack && RuneSlam::CanStart(p)))return false;
+    const bool leapingMidAir=p->Bloodlust.phase==RuneBloodlust::Leaping;
+    if(RuneBloodlust::Busy(p) && a.action.kind!=ActionKind::LowerShield &&
+       !(leapingMidAir && (a.action.kind==ActionKind::Attack || a.action.kind==ActionKind::Kick)) &&
+       !(a.action.kind==ActionKind::Attack && RuneSlam::CanStart(p)))return false;
     if(RunePhysics::Controls(p))return false;
     if(RunePhysics::Carrying(p)){if(a.action.kind==ActionKind::Attack||a.action.kind==ActionKind::Throw)return RunePhysics::ThrowProp(p);if(a.action.kind==ActionKind::Use)return RunePhysics::UseProp(p);return false;}
     if(RuneCorpse::Busy(p)) {
@@ -452,14 +464,22 @@ bool RuneNetworkAuthority::action(uint64_t peer,const AdmittedAction& a,uint64_t
         return a.action.kind==ActionKind::LowerShield;
     }
     if(p->finisherHeld){
-        if(a.action.kind==ActionKind::Attack)return RunePhysics::ReleaseImpale(p);
+        if(a.action.kind==ActionKind::Attack){
+            if(game.TotalTime-p->finisherPoseStart<.50)return true;
+            return RunePhysics::ReleaseImpale(p);
+        }
         return a.action.kind==ActionKind::LowerShield;
     }
     switch(a.action.kind)
     {
     case ActionKind::Attack:
         if (!object(p,"Weapon")) return false;
-        CallEvent(p,"Fire",{ExpressionValue::FloatValue(0)}); return true;
+        if (leapingMidAir) {
+            if (auto* proxy = object(p, "AnimProxy"); proxy && proxy->GetStateName() == "Uninterrupted")
+                proxy->GotoState("Idle", "Begin");
+            CallEvent(p, "PlayFiring");
+        } else CallEvent(p,"Fire",{ExpressionValue::FloatValue(0)});
+        return true;
     case ActionKind::RaiseShield:
         if (!object(p,"Shield") && !RuneDualWield::Equipped(p)) return false;
         if(a.input.sequence<watermark.guardInput){
@@ -1160,7 +1180,9 @@ bool RuneNetworkReplica::anticipate(EntityRef ref,uint64_t id,ActionKind kind,co
     auto* p=UObject::TryCast<UPawn>(actor(ref));auto* proxy=object(p,"AnimProxy");
     auto* model=proxy?UObject::TryCast<USkelModel>(GetRuneDisplayMesh(proxy)):nullptr;
     if(!id || !e || !p || !p->NetworkReplica || !proxy || !model || e->health<=0 ||
-       input.life!=e->life || e->physical.kind || e->combat.phase || RuneCorpse::Busy(p) || (e->flags&32))return false;
+       input.life!=e->life || e->physical.kind ||
+       (e->combat.phase && !(kind==ActionKind::Attack && e->combat.phase==RuneBloodlust::Leaping)) ||
+       RuneCorpse::Busy(p) || (e->flags&32))return false;
     auto* weapon=object(p,"Weapon");
     auto authored=[&](const char* field){return weapon && weapon->HasProperty(field)?weapon->GetName(field):NameString("None");};
     // Never invent a combo or interrupt an authoritative attack/recovery pose.
@@ -1171,7 +1193,7 @@ bool RuneNetworkReplica::anticipate(EntityRef ref,uint64_t id,ActionKind kind,co
         "A_AttackBackupAReturn","A_AttackBackupBReturn"})
         if(!authored(field).IsNone() && authored(field)==proxy->AnimSequence())attacking=true;
     bool locomotion=(e->flags&16)!=0 || proxy->AnimSequence()=="neutral_idle";
-    for(auto field:{"A_Idle","A_Forward","A_Backward","A_StrafeRight","A_StrafeLeft","A_Forward45Right","A_Forward45Left","A_Backward45Right","A_Backward45Left","A_TurnRight","A_TurnLeft"})
+    for(auto field:{"A_Idle","A_Forward","A_Backward","A_StrafeRight","A_StrafeLeft","A_Forward45Right","A_Forward45Left","A_Backward45Right","A_Backward45Left","A_TurnRight","A_TurnLeft","A_Jump"})
         if(!authored(field).IsNone() && authored(field)==proxy->AnimSequence())locomotion=true;
     if(kind!=ActionKind::LowerShield && (attacking || !locomotion))return false;
     if(kind==ActionKind::Attack && (anticipation.action || !weapon || (e->flags&4) || (e->combat.flags&2)))return false;
@@ -1183,7 +1205,10 @@ bool RuneNetworkReplica::anticipate(EntityRef ref,uint64_t id,ActionKind kind,co
         double speed=std::hypot(double(p->Velocity().x),double(p->Velocity().y));
         double magnitude=std::hypot(double(input.forward),double(input.strafe));
         double forward=magnitude?input.forward/magnitude:0;
+        const bool airborne=!(e->flags&2);
+        auto hasSeq=[&](const NameString& s){if(s.IsNone())return false;for(const auto& seq:model->Sequences)if(seq.Info.Name==s)return true;return false;};
         const char* field=(input.held&4)?(input.strafe<0?"A_AttackStrafeLeft":"A_AttackStrafeRight"):
+            (airborne && forward>.9 && hasSeq(authored("A_JumpAttack")))?"A_JumpAttack":
             speed*speed<1000?"A_AttackStandA":forward>.9?"A_AttackA":forward<-.9?"A_AttackBackupA":
             input.strafe<0?"A_AttackStrafeLeft":"A_AttackStrafeRight";
         sequence=authored(field);
@@ -1270,29 +1295,52 @@ void RuneNetworkReplica::presentFrames(double alpha,const Snapshot* older,const 
         if(binding==actors.end() || binding->second.first!=e.ref)continue; // Despawn may lead its next snapshot.
         auto* a=binding->second.second;
         const Entity* before=legacyBefore;const Entity* after=&e;double mix=alpha;
+        uint64_t beforeTick=previous.tick,afterTick=current.tick;
         // Local prediction and collidable movers keep their own current timeline.
         // Never resurrect a retired life, old equipment ownership or a teleport.
-        if(older && newer && e.ref!=owned && e.kind==EntityKind::Pawn && a->GetInt("Health")>0) {
+        const bool adaptivePawn=e.ref!=owned && e.kind==EntityKind::Pawn && a->GetInt("Health")>0;
+        const bool adaptiveBallistic=e.attachmentJoint==255 &&
+            (e.kind==EntityKind::Debris || e.kind==EntityKind::Limb || e.kind==EntityKind::Corpse ||
+             e.kind==EntityKind::Projectile || e.kind==EntityKind::Weapon || e.kind==EntityKind::Shield || e.kind==EntityKind::Pickup);
+        if(older && newer && (adaptivePawn || adaptiveBallistic)) {
             auto* left=findEntity(older->world,e.ref);auto* right=findEntity(newer->world,e.ref);
             if(left && right && left->ref==e.ref && right->ref==e.ref && left->life==e.life && right->life==e.life &&
-                left->owner==e.owner && right->owner==e.owner && right->attachmentJoint==e.attachmentJoint &&
-                (right->flags&33)==(e.flags&33) && nearby(*right,e)) {
-                auto& state=adaptiveLives[e.ref.id];if(state.first!=e.life)state={e.life,false};
-                // A newly spawned life starts on the current timeline. Adopt
-                // buffering while stationary so it cannot rewind its first run.
-                double separation=0;for(int i=0;i<3;++i)separation+=std::abs(double(left->position[i])-e.position[i]);
-                if(separation<=8)state.second=true;
+                left->owner==e.owner && right->owner==e.owner && left->attachmentJoint==e.attachmentJoint && right->attachmentJoint==e.attachmentJoint &&
+                (e.kind!=EntityKind::Corpse || (((left->flags^right->flags)&4)==0 && ((right->flags^e.flags)&4)==0)) &&
+                (!adaptivePawn || (right->flags&33)==(e.flags&33)) && nearby(*right,e)) {
+                auto& state=adaptiveLives[e.ref.id];if(state.first!=e.life)state={e.life,true};
                 bool moverSupport=false;
-                if(state.second) {
+                if(adaptivePawn && state.second) {
                     vec3 hit,normal,center(float(e.position[0])/8,float(e.position[1])/8,float(e.position[2])/8);
                     auto* support=UObject::TryCast<UActor>(a->Trace(hit,normal,center-vec3(0,0,a->CollisionHeight()+96),center,true,vec3(0)));
                     moverSupport=GetMovingBrush(support)!=nullptr;
                 }
                 if(moverSupport)state.second=false;
-                if(state.second && !moverSupport){before=nearby(*left,*right)?left:right;after=right;mix=remoteAlpha;}
+                if(state.second && !moverSupport){
+                    before=nearby(*left,*right)?left:right;after=right;mix=remoteAlpha;
+                    beforeTick=before==left?older->tick:newer->tick;afterTick=newer->tick;
+                }
             }
         }
         auto pose=interpolatePose(*before,*after,mix);
+        // Hermite cubic interpolation for flying gibs, severed limbs, projectiles and
+        // uncarried bodies: exact for constant-gravity ballistic arcs, falls back to
+        // linear across bounces (dot(v0,v1) <= 0) so impacts never overshoot.
+        if(adaptiveBallistic && before!=after && afterTick>beforeTick && std::isfinite(mix) && mix>0.0 && mix<1.0) {
+            const double dt=double(afterTick-beforeTick)/60.0;
+            if(dt>0.001 && dt<=0.15) {
+                vec3 p0(float(before->position[0])/8,float(before->position[1])/8,float(before->position[2])/8);
+                vec3 p1(float(after->position[0])/8,float(after->position[1])/8,float(after->position[2])/8);
+                vec3 v0(float(before->velocity[0])/4,float(before->velocity[1])/4,float(before->velocity[2])/4);
+                vec3 v1(float(after->velocity[0])/4,float(after->velocity[1])/4,float(after->velocity[2])/4);
+                if(length(p1-p0)>2.f && dot(v0,v1)>0.f) {
+                    const double t=std::clamp(mix,0.0,1.0),t2=t*t,t3=t2*t;
+                    const double h00=2*t3-3*t2+1,h10=t3-2*t2+t,h01=-2*t3+3*t2,h11=t3-t2;
+                    for(int axis=0;axis<3;++axis)
+                        pose.position[axis]=h00*p0[axis]+h10*(v0[axis]*dt)+h01*p1[axis]+h11*(v1[axis]*dt);
+                }
+            }
+        }
         const auto animation=interpolatePose(*legacyBefore,e,alpha);
         // Buffer root motion only. Keep the existing fractional skeletal
         // interpolation and prompt attack/block feedback on the latest worlds.
@@ -1305,7 +1353,7 @@ void RuneNetworkReplica::presentFrames(double alpha,const Snapshot* older,const 
         bool rehash=e.kind==EntityKind::Mover && a->XLevel() && moved;
         if(rehash)a->XLevel()->Collision.RemoveFromCollision(a);
         a->Location()=location;a->Rotation()=rotation;
-        RunePhysics::Present(a,legacyBefore->physical,e.physical,float(alpha));
+        RunePhysics::Present(a,before->physical,after->physical,float(mix));
         for(int axis=0;axis<3;++axis)a->Velocity()[axis]=float(pose.velocity[axis]);
         if(rehash)a->XLevel()->Collision.AddToCollision(a);
         // Assign regions without zone-change scripts or local swimming physics.
@@ -1366,11 +1414,30 @@ void RuneNetworkReplica::presentFrames(double alpha,const Snapshot* older,const 
 }
 
 namespace {
+float PredictionCollisionHeight(UPlayerPawn* player)
+{
+    float height=player->CollisionHeight();
+    if(player->HasProperty("CrouchHeight")) {
+        float ch=player->GetFloat("CrouchHeight");
+        if(ch>0.f && ch<height) {
+            bool crouched=player->HasProperty("bIsCrouching") && player->GetBool("bIsCrouching");
+            if(!crouched) {
+                auto seq=player->AnimSequence().ToString();
+                crouched=seq.size()>=7 && (seq[0]=='c'||seq[0]=='C') && (seq[1]=='r'||seq[1]=='R') &&
+                    (seq[2]=='o'||seq[2]=='O') && (seq[3]=='u'||seq[3]=='U') &&
+                    (seq[4]=='c'||seq[4]=='C') && (seq[5]=='h'||seq[5]=='H') && seq[6]=='_';
+            }
+            if(crouched)return ch;
+        }
+    }
+    return height;
+}
 CollisionHit PredictionSweep(Engine& game,UPlayerPawn* player,vec3 position,vec3 delta,bool resolveTangency=false)
 {
     CollisionHit result;float distance=length(delta);if(distance<.00001f)return result;
+    const float colHeight=PredictionCollisionHeight(player);
     for(const auto& hit:game.Level->Collision.Trace(position,position+delta,
-        player->CollisionHeight(),player->CollisionRadius(),true,true,false))
+        colHeight,player->CollisionRadius(),true,true,false))
     {
         if(hit.Actor==player || !hit.Actor || hit.Actor->bDeleteMe())continue;
         if(hit.Actor==game.LevelInfo || (hit.Actor->bBlockPlayers() && !hit.Actor->IsBasedOn(player)))
@@ -1384,7 +1451,7 @@ CollisionHit PredictionSweep(Engine& game,UPlayerPawn* player,vec3 position,vec3
                std::abs(hit.Normal.z)<.2f && length(hit.Normal)>.5f &&
                std::abs(delta.z)<.001f && std::abs(dot(delta,hit.Normal))<.001f) {
                 auto biased=position+hit.Normal*.25f;
-                auto clear=player->CheckLocation(biased,std::max(.1f,player->CollisionRadius()-.25f),std::max(.1f,player->CollisionHeight()-.25f),true);
+                auto clear=player->CheckLocation(biased,std::max(.1f,player->CollisionRadius()-.25f),std::max(.1f,colHeight-.25f),true);
                 if(clear.first && length(clear.second-biased)<.001f)
                     return PredictionSweep(game,player,biased,delta,false);
             }
@@ -1397,7 +1464,7 @@ CollisionHit PredictionSweep(Engine& game,UPlayerPawn* player,vec3 position,vec3
         auto* other=UObject::TryCast<UPawn>(actor);
         if(!other || other==player || !other->NetworkReplica || other->bDeleteMe() || other->bHidden() || other->Health()<=0)continue;
         double t=TraceTester::CylinderCylinderTrace(dvec3(position),dvec3(delta/distance),0,distance,
-            dvec3(other->Location()),other->CollisionHeight(),other->CollisionRadius(),player->CollisionHeight(),player->CollisionRadius());
+            dvec3(other->Location()),other->CollisionHeight(),other->CollisionRadius(),colHeight,player->CollisionRadius());
         if(t>=0 && t<distance*result.Fraction) {
             result.Fraction=float(t/distance);result.Actor=other;
             auto normal=position+delta*result.Fraction-other->Location();normal.z=0;
@@ -1600,6 +1667,12 @@ void PresentRunePredictedMovement(UPlayerPawn* player,const MovementPose& pose)
     auto delta=desired-origin;
     auto hit=sweep(origin,delta);
     auto resolved=origin+delta*hit.Fraction;
+    // Standing up from crouch starts at crouched Z while the standing capsule
+    // is taller; accept the authoritative standing target if it is clear.
+    if(hit.Fraction<1 && delta.z>0.f && length(delta)<64.f) {
+        auto clear=player->CheckLocation(desired,player->CollisionRadius(),PredictionCollisionHeight(player),true);
+        if(clear.first && length(clear.second-desired)<1.f)resolved=clear.second;
+    }
     // A straight diagonal sweep hits a stair riser even when prediction has
     // already traversed it with step-up/forward/down sweeps. Follow that safe
     // route for short reconciliations, including a low step whose endpoints
@@ -1641,6 +1714,6 @@ void PresentRunePredictedMovement(UPlayerPawn* player,const MovementPose& pose)
     }
     player->Location()=resolved;
     for(int axis=0;axis<3;++axis)player->Velocity()[axis]=pose.velocity[axis];
-    player->Region()=player->FindRegion();player->FootRegion()=player->FindRegion(vec3(0,0,-player->CollisionHeight()));
+    player->Region()=player->FindRegion();player->FootRegion()=player->FindRegion(vec3(0,0,-PredictionCollisionHeight(player)));
     player->HeadRegion()=player->FindRegion(vec3(0,0,player->EyeHeight()));
 }

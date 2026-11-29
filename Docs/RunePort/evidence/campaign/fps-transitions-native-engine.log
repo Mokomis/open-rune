@@ -1,0 +1,172 @@
+Game: Rune Classic (Version: 1.11)
+Loaded Engine settings
+Loaded key bindings
+SHA1Sums of some system files:
+Core.u: 855ddda943e614473ad4d07707745eededf61e16
+Engine.u: 068b818ffbbfa7d698715c1fb727ea521285b3f5
+ANDROID_PACING extension=VK_GOOGLE_display_timing
+RUNE_VULKAN_OVERLAP enabled=1
+Vulkan device: Adreno (TM) 829
+Vulkan device type: integrated gpu
+Vulkan version: 1.4.295 (api) 512.842.44 (driver)
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+Audio device initialized
+Loaded level Entry.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Entry.Mutator0
+Loaded level SinkingShip2.run with game class SinglePlayerShipwreck
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is SinkingShip2.Mutator1
+Team 0
+Login: Ragnar
+Logged in pawn ShipWreckRagnar
+All inventory from Ragnar is accepted
+AutoSave Checkpoint at Level Start
+RUNE_UPSCALE mode=native scale=1.000000
+RUNE_VISUAL mode=original
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000
+Unknown command: LANGUAGE
+Unknown command: LANGUAGE
+Unknown command: ISADDON
+ANDROID_SWAPCHAIN requested=2520x1680 current=2520x1680 buffer=1680x2520 transform=2
+ANDROID_PACING active=1 initialized=1 target_fps=120 refresh_ns=11111111 library=androidx-2.1.3
+ANDROID_PRESENT images=5 mode=1
+Could not find usable location when trying to spawn: DealieFish
+RUNE_CAMERA frame=60 map=SinkingShip2.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368
+RUNE_CAMERA frame=120 map=SinkingShip2.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368
+RUNE_CAMERA frame=180 map=SinkingShip2.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368
+RUNE_CAMERA frame=240 map=SinkingShip2.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368
+RUNE_SAVE_FIXTURE_PICKUP class=HandAxe placement=stowed player_state=PlayerSwimming
+RUNE_SAVE_FIXTURE_PICKUP class=VikingShield placement=equipped player_state=PlayerSwimming
+RUNE_SAVE_FIXTURE equipment_granted=1
+RUNE_CAMERA frame=300 map=SinkingShip2.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368
+RUNE_CAMERA frame=360 map=SinkingShip2.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368
+RUNE_SAVE_REQUEST_RACE_BEGIN quick_slot=9 checkpoint_due=1 overlapping_fight_rejected=1
+AutoSave Checkpoint!
+RUNE_SESSION_SAVE_OK slot=9 map=SinkingShip2.run
+RUNE_SAVE_REQUEST_RACE_OK quick_slot=9 checkpoint_slot=10 both_new_files=1 overlapping_fight_rejected=1
+RUNE_SAVE_BEGIN slot=90 map=SinkingShip2
+RUNE_SAVE_VERIFY stage=roundtrip map=SinkingShip2 health=73 weapon=None shield=RuneI.VikingShield shield_health=41
+RUNE_SAVE_SLEEP_OK actor=jellyfish1 remaining=0.434341
+RUNE_SAVE_ROUNDTRIP_OK slot=90 map=SinkingShip2
+RUNE_SAVE_BEGIN slot=91 map=SinkingShip2
+RUNE_SAVE_VERIFY stage=roundtrip map=SinkingShip2 health=73 weapon=None shield=RuneI.VikingShield shield_health=41
+RUNE_SAVE_SLEEP_OK actor=jellyfish1 remaining=0.434341
+RUNE_SAVE_ROUNDTRIP_OK slot=91 map=SinkingShip2
+RUNE_SAVE_MOVING_BEGIN fixture=synthetic_falling physics=2 velocity=64,-32,120
+RUNE_SAVE_BEGIN slot=90 map=SinkingShip2
+RUNE_SAVE_VERIFY stage=roundtrip map=SinkingShip2 health=73 weapon=None shield=RuneI.VikingShield shield_health=41
+RUNE_SAVE_SLEEP_OK actor=jellyfish1 remaining=0.434341
+RUNE_SAVE_ROUNDTRIP_OK slot=90 map=SinkingShip2
+RUNE_SAVE_MOVING_OK physics=falling motion_and_animation_preserved=1
+RUNE_SAVE_VERIFY stage=restore moving fixture baseline map=SinkingShip2 health=73 weapon=None shield=RuneI.VikingShield shield_health=41
+RUNE_CAMERA frame=420 map=SinkingShip2.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368
+RUNE_CAMERA frame=480 map=SinkingShip2.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368
+RUNE_CAMERA frame=540 map=SinkingShip2.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368
+RUNE_CAMERA frame=600 map=SinkingShip2.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368
+RUNE_TRAVEL_POLICY shield_health=class_default expected=70
+RUNE_TRAVEL_BEGIN map=SinkingShip2 exit=Teleporter0 url=DeepUnder1Odin/Start fixture=original_touch_event
+Client travel to DeepUnder1Odin?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=?Difficulty=1Start
+Loaded level DeepUnder1Odin with game class SinglePlayerShipwreck
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=?Difficulty=1
+Base Mutator is DeepUnder1Odin.Mutator2
+Team 0
+Login: Ragnar
+Logged in pawn ShipWreckRagnar
+All inventory from Ragnar is accepted
+AutoSave Checkpoint at Level Start
+AutoSave Checkpoint at Level Start
+RUNE_SAVE_VERIFY stage=first transition map=DeepUnder1Odin health=73 weapon=None shield=RuneI.VikingShield shield_health=70
+RUNE_TRAVEL_OK from=SinkingShip2 to=DeepUnder1Odin health=73
+RUNE_SAVE_BEGIN slot=91 map=DeepUnder1Odin
+RUNE_SAVE_VERIFY stage=roundtrip map=DeepUnder1Odin health=73 weapon=None shield=RuneI.VikingShield shield_health=70
+RUNE_SAVE_SLEEP_SKIPPED reason=no_active_sleeping_actor
+RUNE_SAVE_ROUNDTRIP_OK slot=91 map=DeepUnder1Odin
+Unknown command: LANGUAGE
+RUNE_CAMERA frame=660 map=DeepUnder1Odin state=PlayerSwimming physics=3 distance=70.579224 alpha=0.613732 fading=1 actor_yaw=0 view_yaw=0
+RUNE_CAMERA frame=720 map=DeepUnder1Odin state=PlayerSwimming physics=3 distance=70.579224 alpha=0.613732 fading=1 actor_yaw=0 view_yaw=0
+RUNE_CAMERA frame=780 map=DeepUnder1Odin state=PlayerSwimming physics=3 distance=70.579224 alpha=0.613732 fading=1 actor_yaw=0 view_yaw=0
+RUNE_CAMERA frame=840 map=DeepUnder1Odin state=PlayerSwimming physics=3 distance=70.579224 alpha=0.613732 fading=1 actor_yaw=0 view_yaw=0
+RUNE_TRAVEL_POLICY shield_health=class_default expected=70
+RUNE_TRAVEL_BEGIN map=DeepUnder1Odin exit=Teleporter1 url=DeepUnder3/Start fixture=original_touch_event
+Client travel to DeepUnder3?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=?Difficulty=1Start
+Loaded level DeepUnder3 with game class SinglePlayerShipwreck
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=?Difficulty=1
+Base Mutator is DeepUnder3.Mutator3
+Team 0
+Login: Ragnar
+Logged in pawn ShipWreckRagnar
+All inventory from Ragnar is accepted
+AutoSave Checkpoint at Level Start
+AutoSave Checkpoint at Level Start
+RUNE_SAVE_VERIFY stage=second transition map=DeepUnder3 health=73 weapon=None shield=RuneI.VikingShield shield_health=70
+RUNE_TRAVEL_OK from=DeepUnder1Odin to=DeepUnder3 health=73
+Unknown command: LANGUAGE
+RUNE_CAMERA frame=900 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897575 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=960 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897575 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=1020 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897575 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=1080 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897415 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_SAVE_BEGIN slot=90 map=DeepUnder3
+RUNE_SAVE_VERIFY stage=roundtrip map=DeepUnder3 health=73 weapon=None shield=RuneI.VikingShield shield_health=70
+RUNE_SAVE_SLEEP_OK actor=Lizard0 remaining=4.199394
+RUNE_SAVE_ROUNDTRIP_OK slot=90 map=DeepUnder3
+RUNE_SAVE_FLOW_OK maps=SinkingShip2,DeepUnder1Odin,DeepUnder3 final_slot=90
+RUNE_CAMERA frame=1140 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897575 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=1200 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897575 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_VULKAN_PROFILE uploads_ms=0.057474 acquire_ms=0.026294 encode_ms=0.016874 submit_ms=0.137817 present_ms=1.855718 fence_ms=0.437712 gpu_interval_ms=6.796733 gpu_wait_ms=0.000411 gpu_scene_ms=6.329809 gpu_present_ms=0.466513 gpu_samples=1200
+RUNE_RENDER_PROFILE scene_ms=3.434109 unlock_ms=2.543856
+RUNE_CAMERA frame=1260 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897575 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_PROFILE frames=1200 fps=114.030050 mean_ms=8.769618 p50_ms=8.343021 p95_ms=11.365573 pacing_ms=0.000065 tick_ms=2.789483 render_ms=5.980070
+RUNE_CAMERA frame=1320 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897575 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=1380 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897575 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=1440 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897415 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+Unimplemented: ActorReachable called for unsupported physics mode
+RUNE_CAMERA frame=1500 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897575 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=1560 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897575 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=1620 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897575 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=1680 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897575 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=1740 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897575 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=1800 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897575 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=1860 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897575 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=1920 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897575 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=1980 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897575 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=2040 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897415 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=2100 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897415 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=2160 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897575 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=2220 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897415 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=2280 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897575 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=2340 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897575 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=2400 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897415 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=2460 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897575 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=2520 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897415 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=2580 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897575 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=2640 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897575 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=2700 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897575 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=2760 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897415 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=2820 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897415 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=2880 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897415 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=2940 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897415 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=3000 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897575 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=3060 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897575 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=3120 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897575 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=3180 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897575 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=3240 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897415 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=3300 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897575 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=3360 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897415 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=3420 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897415 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=3480 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897415 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=3540 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897415 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=3600 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897415 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=3660 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897415 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=3720 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897575 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=3780 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897575 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=3840 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897415 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=3900 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897415 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=3960 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897415 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=4020 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897575 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=4080 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897575 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=4140 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897575 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=4200 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897415 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=4260 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897575 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384
+RUNE_CAMERA frame=4320 map=DeepUnder3 state=PlayerWalking physics=1 distance=116.897575 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384

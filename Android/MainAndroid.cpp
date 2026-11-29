@@ -194,7 +194,7 @@ extern "C" JNIEXPORT void JNICALL Java_org_runeclassic_port_MainActivity_nativeM
     case 15: RuneBloodlust::Enabled.store(value != 0); break;
     case 16: RuneVisualEffects::Enabled.store(value != 0); break;
     case 24: RuneGore::Enabled.store(value != 0); break;
-    case 26: RuneBattleLaws::Campaign=uint32_t(value)&RuneBattleLaws::All&~RuneBattleLaws::Leap;break;
+    case 26: RuneBattleLaws::Campaign=uint32_t(value)&RuneBattleLaws::All&~RuneBattleLaws::CampaignLocked;break;
     case 25: RunePhysics::RequestedMode=std::clamp((int)value,0,2); break;
     case 18: RuneSnow::Mode.store(RuneSnow::ClampMode((int)value)); break;
     case 19: case 20: {

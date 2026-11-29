@@ -1,0 +1,80 @@
+Game: Rune Classic (Version: 1.11)
+Loaded Engine settings
+Loaded key bindings
+SHA1Sums of some system files:
+Core.u: 855ddda943e614473ad4d07707745eededf61e16
+Engine.u: 068b818ffbbfa7d698715c1fb727ea521285b3f5
+ANDROID_PACING extension=VK_GOOGLE_display_timing
+RUNE_VULKAN_OVERLAP enabled=1
+Vulkan device: Adreno (TM) 829
+Vulkan device type: integrated gpu
+Vulkan version: 1.4.295 (api) 512.842.44 (driver)
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+Audio device initialized
+Loaded level Entry.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Entry.Mutator0
+Loaded level DM-Hildir.run with game class RuneMultiPlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is DM-Hildir.Mutator1
+Login: Ragnar
+Logged in pawn Ragnar
+RUNE_UPSCALE mode=native scale=1.000000
+RUNE_VISUAL mode=original
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000
+Unknown command: LANGUAGE
+Unknown command: LANGUAGE
+Unknown command: ISADDON
+ANDROID_SWAPCHAIN requested=2520x1680 current=2520x1680 buffer=1680x2520 transform=2
+ANDROID_PACING active=1 initialized=1 target_fps=120 refresh_ns=8333333 library=androidx-2.1.3
+ANDROID_PRESENT images=5 mode=1
+RUNE_INPUT_BEGIN binding=MoveForward state=PlayerWalking activeAxes=1
+RUNE_ENEMY_SPAWN class=DarkViking health=100
+RUNE_ENCOUNTER frame=60 enemy_health=100 enemy_state=Waiting enemy_anim=S2_idle enemy_weapon=VikingAxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=42.749851
+RUNE_ENCOUNTER frame=120 enemy_health=100 enemy_state=Fighting enemy_anim=X3_StandingAttackB enemy_weapon=VikingAxe enemy_destroyed=0 player_health=40 player_state=PlayerWalking player_proxy=Pain player_shield=None shield_health=0 distance=42.618847
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=S1_Walk rate=1.500000 frame=0.150834
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_FIRE_PROXY state=Pain animation=Onehand_painLeft rate=2.272727 frame=0.113839
+RUNE_ENCOUNTER frame=180 enemy_health=100 enemy_state=Fighting enemy_anim=X3_StandingAttackBReturn enemy_weapon=VikingAxe enemy_destroyed=0 player_health=10 player_state=PlayerWalking player_proxy=Pain player_shield=None shield_health=0 distance=42.620850
+RUNE_INPUT_END state=PlayerWalking paused=0
+RUNE_INPUT_MOVEMENT start=-178.519501,-790.986389,82.099182 end=-300.935150,-687.708496,43.000000 distance=164.865585
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=-0.011161
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=240 enemy_health=70 enemy_state=Pain enemy_anim=S2_painFront enemy_weapon=VikingAxe enemy_destroyed=0 player_health=10 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 distance=42.621708
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.535892
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=300 enemy_health=70 enemy_state=Fighting enemy_anim=weapon1_backup enemy_weapon=VikingAxe enemy_destroyed=0 player_health=10 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=42.621708
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.283183
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=360 enemy_health=40 enemy_state=Pain enemy_anim=S2_painFront enemy_weapon=VikingAxe enemy_destroyed=0 player_health=10 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 distance=42.621735
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.528509
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_STATS backend=offline-session persistence=none steam_sync=0
+RUNE_ENCOUNTER frame=420 enemy_health=40 enemy_state=Fighting enemy_anim=X3_StandingAttackA enemy_weapon=VikingAxe enemy_destroyed=0 player_health=-20 player_state=Dying player_proxy=Dying player_shield=None shield_health=0 distance=42.834888
+RUNE_FIRE_END weapon=None state=None
+RUNE_ENCOUNTER frame=480 enemy_health=40 enemy_state=Fighting enemy_anim=X3_StandingAttackB enemy_weapon=VikingAxe enemy_destroyed=0 player_health=-20 player_state=Dying player_proxy=Dying player_shield=None shield_health=0 distance=42.834888
+RUNE_FIRE_END weapon=None state=None
+RUNE_ENCOUNTER frame=540 enemy_health=40 enemy_state=Fighting enemy_anim=X3_StandingAttackBReturn enemy_weapon=VikingAxe enemy_destroyed=0 player_health=-20 player_state=Dying player_proxy=Dying player_shield=None shield_health=0 distance=42.834888
+RUNE_FIRE_END weapon=None state=None
+RUNE_ENCOUNTER frame=600 enemy_health=40 enemy_state=GoingHome enemy_anim=S1_Walk enemy_weapon=VikingAxe enemy_destroyed=0 player_health=-20 player_state=Dying player_proxy=Dying player_shield=None shield_health=0 distance=42.834888
+RUNE_FIRE_END weapon=None state=None
+RUNE_ENCOUNTER frame=660 enemy_health=40 enemy_state=GoingHome enemy_anim=S2_idle enemy_weapon=VikingAxe enemy_destroyed=0 player_health=-20 player_state=Dying player_proxy=Dying player_shield=None shield_health=0 distance=42.834888
+RUNE_FIRE_END weapon=None state=None
+RUNE_ENCOUNTER frame=720 enemy_health=40 enemy_state=GoingHome enemy_anim=S2_idle enemy_weapon=VikingAxe enemy_destroyed=0 player_health=-20 player_state=Dying player_proxy=Dying player_shield=None shield_health=0 distance=42.834888
+RUNE_FIRE_END weapon=None state=None
+RUNE_ENCOUNTER frame=780 enemy_health=40 enemy_state=GoingHome enemy_anim=S2_idle enemy_weapon=VikingAxe enemy_destroyed=0 player_health=-20 player_state=Dying player_proxy=Dying player_shield=None shield_health=0 distance=42.834888
+RUNE_FIRE_END weapon=None state=None
+RUNE_ENCOUNTER frame=840 enemy_health=40 enemy_state=Waiting enemy_anim=S2_idle enemy_weapon=VikingAxe enemy_destroyed=0 player_health=-20 player_state=Dying player_proxy=Dying player_shield=None shield_health=0 distance=42.834888
+RUNE_FIRE_END weapon=None state=None
+RUNE_ENCOUNTER frame=900 enemy_health=40 enemy_state=Waiting enemy_anim=S2_idle enemy_weapon=VikingAxe enemy_destroyed=0 player_health=-20 player_state=Dying player_proxy=Dying player_shield=None shield_health=0 distance=42.834888
+BOUNDED_RUN_COMPLETE
+Shutting down...
+Saving configurations...
+Closing window...
+Audio device has been shut down

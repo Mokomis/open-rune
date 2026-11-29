@@ -1,0 +1,12 @@
+Loaded level DM-Hildir.run with game class RuneMultiPlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=?game=RuneI.RuneMultiPlayer
+Base Mutator is DM-Hildir.Mutator0
+Login: Player 1
+Logged in pawn Ragnar
+Login: Player 2
+Logged in pawn Ragnar
+Getting None, None, None, None
+OPEN_RUNE_SERVER_READY players=2 map=DM-Hildir invitations=/var/folders/xm/35tgq_414yj4b_kl17klqhkm0000gn/T/open-rune-performance-pl6xlnnv/invitations
+OPEN_RUNE_PLAYER_JOINED id=1
+OPEN_RUNE_PLAYER_JOINED id=2
+OPEN_RUNE_MATCH_STARTED

@@ -263,7 +263,13 @@ mat4 GetRuneActorToWorld(UActor* actor,int depth)
 		if(model && joint<(int)model->Joints.size())
 			return GetRuneMeshToWorld(parent,depth+1)*RuneDualWield::Attachment(*model,parent,actor,model->ActorJointMatrices(parent))*mat4::scale(actor->DrawScale());
 	}
-	return mat4::translate(actor->Location()+actor->PrePivot()+vec3(0,0,actor->NetworkReplica?actor->NetworkStairOffset:0))*Coords::Rotation(actor->Rotation()).ToMatrix()*mat4::scale(actor->DrawScale());
+	vec3 pivot = actor->PrePivot();
+	if (engine->LaunchInfo.IsRune() && !actor->NetworkReplica && pivot.z > 0.0f &&
+		actor->HasProperty("bIsCrouching") && actor->GetBool("bIsCrouching"))
+	{
+		pivot.z = 0.0f;
+	}
+	return mat4::translate(actor->Location()+pivot+vec3(0,0,actor->NetworkReplica?actor->NetworkStairOffset:0))*Coords::Rotation(actor->Rotation()).ToMatrix()*mat4::scale(actor->DrawScale());
 }
 
 mat4 GetRuneMeshToWorld(UActor* actor,int depth)
@@ -473,6 +479,16 @@ Array<RuneJointPose> USkelModel::SampleAnimation(UActor* actor) const
     if(actor->AnimFrame()<0 && actor->RuneTweenModel==this && actor->RuneTweenTarget==name && actor->RuneTweenPose.size()==pose.size()) {
         float t=std::clamp(1.0f+actor->AnimFrame()*Sequences[sequence].Info.NumFrames,0.0f,1.0f);
         for(size_t j=0;j<pose.size();j++) pose[j]=BlendRunePose(actor->RuneTweenPose[j],pose[j],t);
+    } else if(actor->AnimFrame()>=0 && engine && actor->RuneVisualTweenStart>=0.0 && actor->RuneVisualTweenDuration>0.0f &&
+              actor->RuneTweenModel==this && actor->RuneTweenTarget==name && actor->RuneTweenPose.size()==pose.size()) {
+        float elapsed=float(engine->TotalTime-actor->RuneVisualTweenStart);
+        if(elapsed>=0.0f && elapsed<actor->RuneVisualTweenDuration) {
+            float u=elapsed/actor->RuneVisualTweenDuration;
+            float t=u*u*(3.0f-2.0f*u);
+            for(size_t j=0;j<pose.size();j++) pose[j]=BlendRunePose(actor->RuneTweenPose[j],pose[j],t);
+        } else {
+            actor->RuneVisualTweenStart=-1.0;
+        }
     }
     return pose;
 }

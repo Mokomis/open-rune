@@ -1,0 +1,35 @@
+[
+  {
+    "source": "Thor1",
+    "destination": "Thormap3",
+    "exit": "Teleporter3",
+    "passed": true,
+    "error": "",
+    "roundtrips": [
+      "RUNE_SAVE_ROUNDTRIP_OK slot=90 map=Thor1",
+      "RUNE_SAVE_ROUNDTRIP_OK slot=91 map=Thormap3"
+    ],
+    "travel": [
+      "RUNE_ROUTE_TRAVEL_OK from=Thor1 to=Thormap3 inventory_preserved=1 source_save=90 destination_save=91",
+      "RUNE_ROUTE_FLOW_OK from=Thor1 to=Thormap3 continued_frames=240 coverage=exit_and_save_fixture_not_traversal"
+    ],
+    "native_4x": true,
+    "fps": {
+      "layer": "ef8ce58 SurfaceView[org.runeclassic.port/org.runeclassic.port.MainActivity](BLAST)#17935",
+      "frames": 1416,
+      "seconds": 11.897088173,
+      "presented_fps": 118.93666579787902,
+      "median_ms": 8.337135,
+      "p95_ms": 8.337501,
+      "p99_ms": 8.33776,
+      "max_ms": 16.675051,
+      "intervals_over_50ms": 0,
+      "surface_refresh_period_ns": "8333333",
+      "clock_samples": [],
+      "hwc_fps_lines": [
+        "FPS min:120 max:120 cur:120 TransferTime: 5963us Min TransferTime: 5963us Max TransferTime: 0us AllowedModeSwitch: 15 PanelModeCaps: 0x2 MaxBrightness:4094"
+      ]
+    },
+    "coverage": "direct original exit event and save continuity; not puzzle or traversal completion"
+  }
+]

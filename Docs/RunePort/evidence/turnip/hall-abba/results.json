@@ -1,0 +1,366 @@
+{
+  "fixed-system": {
+    "driver": "system",
+    "fixed_step": true,
+    "profiles": [
+      "RUNE_VULKAN_DRIVER gpu=Adreno (TM) 829 id=8 name=Qualcomm Technologies Inc. Adreno Vulkan Driver info=Driver Build: 718a07726a, Ic95db9d944, 1780021672",
+      "RUNE_VULKAN_PROFILE uploads_ms=0.004742 acquire_ms=0.025103 encode_ms=0.015549 submit_ms=0.140987 present_ms=0.205443 fence_ms=2.730641 gpu_interval_ms=9.678741 gpu_wait_ms=0.000346 gpu_scene_ms=8.986749 gpu_present_ms=0.691646 gpu_samples=600",
+      "RUNE_PROFILE frames=600 fps=97.240135 mean_ms=10.283820 p50_ms=10.156719 p95_ms=11.019219 pacing_ms=0.000063 tick_ms=1.500815 render_ms=8.782941"
+    ]
+  },
+  "fixed-turnip": {
+    "driver": "turnip",
+    "fixed_step": true,
+    "profiles": [
+      "RUNE_VULKAN_DRIVER gpu=Adreno (TM) 829 id=18 name=turnip Mesa driver info=Mesa 27.0.0-devel (git-f28352d117)",
+      "RUNE_VULKAN_PROFILE uploads_ms=0.003606 acquire_ms=0.045887 encode_ms=0.025427 submit_ms=0.080608 present_ms=1.667658 fence_ms=4.378296 gpu_interval_ms=17.927680 gpu_wait_ms=0.000893 gpu_scene_ms=17.026401 gpu_present_ms=0.900385 gpu_samples=600",
+      "RUNE_PROFILE frames=600 fps=47.966267 mean_ms=20.847984 p50_ms=20.202239 p95_ms=25.426510 pacing_ms=0.000111 tick_ms=2.691221 render_ms=18.156653"
+    ]
+  },
+  "live-system-1": {
+    "driver": "system",
+    "fixed_step": false,
+    "profiles": [
+      "RUNE_VULKAN_DRIVER gpu=Adreno (TM) 829 id=8 name=Qualcomm Technologies Inc. Adreno Vulkan Driver info=Driver Build: 718a07726a, Ic95db9d944, 1780021672",
+      "RUNE_VULKAN_PROFILE uploads_ms=0.006052 acquire_ms=0.024948 encode_ms=0.015497 submit_ms=0.143647 present_ms=0.213225 fence_ms=2.718034 gpu_interval_ms=9.679936 gpu_wait_ms=0.000348 gpu_scene_ms=8.987197 gpu_present_ms=0.692391 gpu_samples=600",
+      "RUNE_PROFILE frames=600 fps=97.343467 mean_ms=10.272903 p50_ms=10.163594 p95_ms=10.850573 pacing_ms=0.000064 tick_ms=1.513668 render_ms=8.759171"
+    ],
+    "display": {
+      "layer": "cb2915a SurfaceView[org.runeclassic.port/org.runeclassic.port.MainActivity](BLAST)#2947",
+      "frames": 1330,
+      "seconds": 14.558862911,
+      "presented_fps": 91.28460156018568,
+      "median_ms": 13.891563,
+      "p95_ms": 13.892708,
+      "p99_ms": 13.89302,
+      "max_ms": 20.83776,
+      "intervals_over_50ms": 0,
+      "surface_refresh_period_ns": "6944444",
+      "clock_samples": [
+        {
+          "sample": 0,
+          "gpu_hz": "1150000000",
+          "gpu_max_hz": "1225000000",
+          "gpu_busy": "94 %",
+          "cpu0_khz": "2265600",
+          "cpu0_max_khz": "3321600",
+          "cpu6_khz": "806400",
+          "cpu6_max_khz": "3801600"
+        },
+        {
+          "sample": 4,
+          "gpu_hz": "1150000000",
+          "gpu_max_hz": "1225000000",
+          "gpu_busy": "94 %",
+          "cpu0_khz": "2841600",
+          "cpu0_max_khz": "3321600",
+          "cpu6_khz": "1248000",
+          "cpu6_max_khz": "3801600"
+        },
+        {
+          "sample": 8,
+          "gpu_hz": "1150000000",
+          "gpu_max_hz": "1225000000",
+          "gpu_busy": "95 %",
+          "cpu0_khz": "2476800",
+          "cpu0_max_khz": "3321600",
+          "cpu6_khz": "806400",
+          "cpu6_max_khz": "3801600"
+        },
+        {
+          "sample": 12,
+          "gpu_hz": "1025000000",
+          "gpu_max_hz": "1225000000",
+          "gpu_busy": "94 %",
+          "cpu0_khz": "1900800",
+          "cpu0_max_khz": "3321600",
+          "cpu6_khz": "1382400",
+          "cpu6_max_khz": "3801600"
+        },
+        {
+          "sample": 16,
+          "gpu_hz": "1075000000",
+          "gpu_max_hz": "1225000000",
+          "gpu_busy": "95 %",
+          "cpu0_khz": "2188800",
+          "cpu0_max_khz": "3321600",
+          "cpu6_khz": "3724800",
+          "cpu6_max_khz": "3724800"
+        },
+        {
+          "sample": 20,
+          "gpu_hz": "1150000000",
+          "gpu_max_hz": "1150000000",
+          "gpu_busy": "96 %",
+          "cpu0_khz": "2016000",
+          "cpu0_max_khz": "3321600",
+          "cpu6_khz": "1862400",
+          "cpu6_max_khz": "3801600"
+        }
+      ],
+      "hwc_fps_lines": [
+        "FPS min:144 max:144 cur:144 TransferTime: 5963us Min TransferTime: 5963us Max TransferTime: 0us AllowedModeSwitch: 15 PanelModeCaps: 0x2 MaxBrightness:4094"
+      ]
+    }
+  },
+  "live-turnip-1": {
+    "driver": "turnip",
+    "fixed_step": false,
+    "profiles": [
+      "RUNE_VULKAN_DRIVER gpu=Adreno (TM) 829 id=18 name=turnip Mesa driver info=Mesa 27.0.0-devel (git-f28352d117)",
+      "RUNE_VULKAN_PROFILE uploads_ms=0.007963 acquire_ms=0.045728 encode_ms=0.024105 submit_ms=0.105978 present_ms=1.586325 fence_ms=4.435851 gpu_interval_ms=17.941341 gpu_wait_ms=0.000891 gpu_scene_ms=17.041112 gpu_present_ms=0.899338 gpu_samples=600",
+      "RUNE_PROFILE frames=600 fps=47.890577 mean_ms=20.880934 p50_ms=20.203750 p95_ms=25.452708 pacing_ms=0.000119 tick_ms=2.744752 render_ms=18.136064"
+    ],
+    "display": {
+      "layer": "cb2915a SurfaceView[org.runeclassic.port/org.runeclassic.port.MainActivity](BLAST)#2980",
+      "frames": 691,
+      "seconds": 14.546054578,
+      "presented_fps": 47.43554317770689,
+      "median_ms": 20.839636,
+      "p95_ms": 27.786771,
+      "p99_ms": 34.732969,
+      "max_ms": 34.734167,
+      "intervals_over_50ms": 0,
+      "surface_refresh_period_ns": "6944444",
+      "clock_samples": [
+        {
+          "sample": 0,
+          "gpu_hz": "1225000000",
+          "gpu_max_hz": "1225000000",
+          "gpu_busy": "85 %",
+          "cpu0_khz": "1747200",
+          "cpu0_max_khz": "3321600",
+          "cpu6_khz": "2476800",
+          "cpu6_max_khz": "3801600"
+        },
+        {
+          "sample": 4,
+          "gpu_hz": "1225000000",
+          "gpu_max_hz": "1225000000",
+          "gpu_busy": "88 %",
+          "cpu0_khz": "2265600",
+          "cpu0_max_khz": "3321600",
+          "cpu6_khz": "1152000",
+          "cpu6_max_khz": "3801600"
+        },
+        {
+          "sample": 8,
+          "gpu_hz": "1225000000",
+          "gpu_max_hz": "1225000000",
+          "gpu_busy": "84 %",
+          "cpu0_khz": "2016000",
+          "cpu0_max_khz": "3321600",
+          "cpu6_khz": "1862400",
+          "cpu6_max_khz": "3801600"
+        },
+        {
+          "sample": 12,
+          "gpu_hz": "1225000000",
+          "gpu_max_hz": "1225000000",
+          "gpu_busy": "83 %",
+          "cpu0_khz": "3129600",
+          "cpu0_max_khz": "3321600",
+          "cpu6_khz": "806400",
+          "cpu6_max_khz": "3801600"
+        },
+        {
+          "sample": 16,
+          "gpu_hz": "1225000000",
+          "gpu_max_hz": "1225000000",
+          "gpu_busy": "87 %",
+          "cpu0_khz": "2188800",
+          "cpu0_max_khz": "3321600",
+          "cpu6_khz": "1862400",
+          "cpu6_max_khz": "3801600"
+        },
+        {
+          "sample": 20,
+          "gpu_hz": "1225000000",
+          "gpu_max_hz": "1225000000",
+          "gpu_busy": "84 %",
+          "cpu0_khz": "3129600",
+          "cpu0_max_khz": "3321600",
+          "cpu6_khz": "806400",
+          "cpu6_max_khz": "3801600"
+        }
+      ],
+      "hwc_fps_lines": [
+        "FPS min:144 max:144 cur:144 TransferTime: 5963us Min TransferTime: 5963us Max TransferTime: 0us AllowedModeSwitch: 15 PanelModeCaps: 0x2 MaxBrightness:4094"
+      ]
+    }
+  },
+  "live-turnip-2": {
+    "driver": "turnip",
+    "fixed_step": false,
+    "profiles": [
+      "RUNE_VULKAN_DRIVER gpu=Adreno (TM) 829 id=18 name=turnip Mesa driver info=Mesa 27.0.0-devel (git-f28352d117)",
+      "RUNE_VULKAN_PROFILE uploads_ms=0.008385 acquire_ms=0.046711 encode_ms=0.025116 submit_ms=0.108118 present_ms=1.613520 fence_ms=4.364903 gpu_interval_ms=17.928050 gpu_wait_ms=0.000905 gpu_scene_ms=17.028597 gpu_present_ms=0.898547 gpu_samples=600",
+      "RUNE_PROFILE frames=600 fps=47.755861 mean_ms=20.939838 p50_ms=20.347447 p95_ms=25.344896 pacing_ms=0.000112 tick_ms=2.802407 render_ms=18.137319"
+    ],
+    "display": {
+      "layer": "cb2915a SurfaceView[org.runeclassic.port/org.runeclassic.port.MainActivity](BLAST)#3013",
+      "frames": 705,
+      "seconds": 14.713042234,
+      "presented_fps": 47.84870381008926,
+      "median_ms": 20.84,
+      "p95_ms": 27.787396,
+      "p99_ms": 34.733073,
+      "max_ms": 34.734375,
+      "intervals_over_50ms": 0,
+      "surface_refresh_period_ns": "6944444",
+      "clock_samples": [
+        {
+          "sample": 0,
+          "gpu_hz": "1225000000",
+          "gpu_max_hz": "1225000000",
+          "gpu_busy": "84 %",
+          "cpu0_khz": "3129600",
+          "cpu0_max_khz": "3321600",
+          "cpu6_khz": "806400",
+          "cpu6_max_khz": "3801600"
+        },
+        {
+          "sample": 4,
+          "gpu_hz": "1225000000",
+          "gpu_max_hz": "1225000000",
+          "gpu_busy": "88 %",
+          "cpu0_khz": "2016000",
+          "cpu0_max_khz": "3321600",
+          "cpu6_khz": "1497600",
+          "cpu6_max_khz": "3801600"
+        },
+        {
+          "sample": 8,
+          "gpu_hz": "1225000000",
+          "gpu_max_hz": "1225000000",
+          "gpu_busy": "82 %",
+          "cpu0_khz": "3129600",
+          "cpu0_max_khz": "3321600",
+          "cpu6_khz": "806400",
+          "cpu6_max_khz": "3801600"
+        },
+        {
+          "sample": 12,
+          "gpu_hz": "1225000000",
+          "gpu_max_hz": "1225000000",
+          "gpu_busy": "84 %",
+          "cpu0_khz": "3129600",
+          "cpu0_max_khz": "3321600",
+          "cpu6_khz": "1248000",
+          "cpu6_max_khz": "3801600"
+        },
+        {
+          "sample": 16,
+          "gpu_hz": "1225000000",
+          "gpu_max_hz": "1225000000",
+          "gpu_busy": "84 %",
+          "cpu0_khz": "1900800",
+          "cpu0_max_khz": "3321600",
+          "cpu6_khz": "1651200",
+          "cpu6_max_khz": "3801600"
+        },
+        {
+          "sample": 20,
+          "gpu_hz": "1225000000",
+          "gpu_max_hz": "1225000000",
+          "gpu_busy": "89 %",
+          "cpu0_khz": "2841600",
+          "cpu0_max_khz": "3321600",
+          "cpu6_khz": "806400",
+          "cpu6_max_khz": "3801600"
+        }
+      ],
+      "hwc_fps_lines": [
+        "FPS min:144 max:144 cur:144 TransferTime: 5963us Min TransferTime: 5963us Max TransferTime: 0us AllowedModeSwitch: 15 PanelModeCaps: 0x2 MaxBrightness:4094"
+      ]
+    }
+  },
+  "live-system-2": {
+    "driver": "system",
+    "fixed_step": false,
+    "profiles": [
+      "RUNE_VULKAN_DRIVER gpu=Adreno (TM) 829 id=8 name=Qualcomm Technologies Inc. Adreno Vulkan Driver info=Driver Build: 718a07726a, Ic95db9d944, 1780021672",
+      "RUNE_VULKAN_PROFILE uploads_ms=0.007093 acquire_ms=0.025829 encode_ms=0.016302 submit_ms=0.150289 present_ms=0.222219 fence_ms=2.889586 gpu_interval_ms=9.802025 gpu_wait_ms=0.000355 gpu_scene_ms=9.100700 gpu_present_ms=0.700971 gpu_samples=600",
+      "RUNE_PROFILE frames=600 fps=95.629465 mean_ms=10.457028 p50_ms=10.271354 p95_ms=11.219323 pacing_ms=0.000067 tick_ms=1.509198 render_ms=8.947763"
+    ],
+    "display": {
+      "layer": "cb2915a SurfaceView[org.runeclassic.port/org.runeclassic.port.MainActivity](BLAST)#3046",
+      "frames": 1283,
+      "seconds": 14.449809005,
+      "presented_fps": 88.72089586487928,
+      "median_ms": 13.89375,
+      "p95_ms": 13.894583,
+      "p99_ms": 13.894948,
+      "max_ms": 20.841823,
+      "intervals_over_50ms": 0,
+      "surface_refresh_period_ns": "6944444",
+      "clock_samples": [
+        {
+          "sample": 0,
+          "gpu_hz": "1150000000",
+          "gpu_max_hz": "1225000000",
+          "gpu_busy": "94 %",
+          "cpu0_khz": "2188800",
+          "cpu0_max_khz": "3321600",
+          "cpu6_khz": "806400",
+          "cpu6_max_khz": "3801600"
+        },
+        {
+          "sample": 4,
+          "gpu_hz": "1150000000",
+          "gpu_max_hz": "1225000000",
+          "gpu_busy": "94 %",
+          "cpu0_khz": "3033600",
+          "cpu0_max_khz": "3321600",
+          "cpu6_khz": "1248000",
+          "cpu6_max_khz": "3801600"
+        },
+        {
+          "sample": 8,
+          "gpu_hz": "1075000000",
+          "gpu_max_hz": "1150000000",
+          "gpu_busy": "95 %",
+          "cpu0_khz": "2188800",
+          "cpu0_max_khz": "3321600",
+          "cpu6_khz": "1862400",
+          "cpu6_max_khz": "3532800"
+        },
+        {
+          "sample": 12,
+          "gpu_hz": "1075000000",
+          "gpu_max_hz": "1225000000",
+          "gpu_busy": "96 %",
+          "cpu0_khz": "2265600",
+          "cpu0_max_khz": "3321600",
+          "cpu6_khz": "921600",
+          "cpu6_max_khz": "3724800"
+        },
+        {
+          "sample": 16,
+          "gpu_hz": "1075000000",
+          "gpu_max_hz": "1225000000",
+          "gpu_busy": "96 %",
+          "cpu0_khz": "1555200",
+          "cpu0_max_khz": "3321600",
+          "cpu6_khz": "1862400",
+          "cpu6_max_khz": "2841600"
+        },
+        {
+          "sample": 20,
+          "gpu_hz": "1075000000",
+          "gpu_max_hz": "1150000000",
+          "gpu_busy": "96 %",
+          "cpu0_khz": "3129600",
+          "cpu0_max_khz": "3321600",
+          "cpu6_khz": "806400",
+          "cpu6_max_khz": "3801600"
+        }
+      ],
+      "hwc_fps_lines": [
+        "FPS min:144 max:144 cur:144 TransferTime: 5963us Min TransferTime: 5963us Max TransferTime: 0us AllowedModeSwitch: 15 PanelModeCaps: 0x2 MaxBrightness:4094"
+      ]
+    }
+  },
+  "settings_unchanged": true,
+  "settings_sha256": "916a4078507a6447ecc2813b133c6406fd20f20f5152da0633959993d9e3bfc0"
+}

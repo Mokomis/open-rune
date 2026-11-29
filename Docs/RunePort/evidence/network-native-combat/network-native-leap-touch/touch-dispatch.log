@@ -1,0 +1,3 @@
+--------- beginning of main
+I/RuneTouchProbe(25604): PASS: simultaneous sticks/attack, independent release, cancel, two fingers per action, hide releases inputs, Menu retained, disconnect restores controls
+I/RuneTouchProbe(25604): BLOODLUST_TOUCH_DISPATCH leap

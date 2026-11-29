@@ -1,0 +1,111 @@
+Game: Rune Classic (Version: 1.11)
+Loaded Engine settings
+Loaded key bindings
+SHA1Sums of some system files:
+Core.u: 855ddda943e614473ad4d07707745eededf61e16
+Engine.u: 068b818ffbbfa7d698715c1fb727ea521285b3f5
+RUNE_VULKAN_VALIDATION active=1 synchronization=1
+ANDROID_PACING extension=VK_GOOGLE_display_timing
+RUNE_TEXTURE_FILTER requested=8.000000 applied=8.000000
+RUNE_VULKAN_INPASS_RESOLVE enabled=0
+RUNE_VULKAN_OMIT_HIT enabled=1
+RUNE_VULKAN_DISCARD_HIT enabled=0
+RUNE_VULKAN_OVERLAP enabled=1
+Vulkan device: Adreno (TM) 829
+Vulkan device type: integrated gpu
+Vulkan version: 1.4.295 (api) 512.842.44 (driver)
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+RUNE_AUDIO_EFX available=1
+Audio device initialized
+Loaded level Entry.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Entry.Mutator0
+Loaded level SailingShip.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is SailingShip.Mutator1
+Team 0
+Login: Ragnar
+Logged in pawn Ragnar
+All inventory from Ragnar is accepted
+AutoSave Checkpoint at Level Start
+RUNE_UPSCALE mode=native scale=1.000000
+RUNE_WORLD_FEATURES code=8103
+RUNE_CLARITY code=0 sharp=0 shadows=0 anisotropy=8.000000
+RUNE_VISUAL mode=original
+RUNE_MENU msaa=2
+RUNE_MENU pacing=1 target_fps=120
+RUNE_AUDIO_HRTF requested=0 active=0 reset=1
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+RUNE_AUDIO_ENV enabled=1 zone=6 wet=0.000000 decay=0.700000
+[ALSOFT] (WW) D-Bus not supported
+RUNE_MENU_AUDIO master=100 music=63 effects=75
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000 samples=4
+Unknown command: LANGUAGE
+RUNE_MATERIAL_MAP texture=Sky.treetest profile=0 size=512x256
+RUNE_MATERIAL_MAP texture=Sky.Tslope_01 profile=0 size=512x256
+RUNE_MATERIAL_MAP texture=Sky.cloudbase02 profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=Sky.cloudbase025 profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=Organic.Black_a profile=0 size=32x32
+RUNE_MATERIAL_MAP texture=Players.Ragnarragd_torso profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Players.Ragnarragd_legs profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Players.Ragnarragd_arms profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Players.RagnarRagd_head profile=4 size=256x256
+Unknown command: LANGUAGE
+Unknown command: ISADDON
+ANDROID_SWAPCHAIN requested=2520x1680 current=2520x1680 buffer=1680x2520 transform=2
+ANDROID_PACING active=1 initialized=1 target_fps=120 refresh_ns=8333333 library=androidx-2.1.3
+ANDROID_PRESENT images=5 mode=1
+RUNE_AUDIO_ENV enabled=1 zone=4 wet=0.000000 decay=0.700000
+RUNE_MATERIAL_MAP texture=creatures.SeaBirdseabird profile=0 size=128x256
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000 samples=4
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000 samples=4
+RUNE_CAMERA_COVERAGE_OK native=1 samples=4 fractions=5 draw_orders=2 hidden_surface=0 background_visible=1
+RUNE_PIXEL_WORLD_OK native=1 samples=4 point_light=1 shadows=1 base_light=1 eight_lights=1 original=1 continuation=2
+RUNE_SHADOW_PIXELS world=0 case=0 left=11 right=241
+RUNE_SHADOW_PIXELS world=0 case=1 left=241 right=11
+RUNE_SHADOW_PIXELS world=0 case=2 left=241 right=241
+RUNE_SHADOW_PIXELS world=0 case=3 left=11 right=241
+RUNE_SHADOW_PIXELS world=0 case=4 left=210 right=210
+RUNE_SHADOW_PIXELS world=0 case=5 left=11 right=241
+RUNE_SHADOW_PIXELS world=0 case=6 left=11 right=241
+RUNE_SHADOW_PIXELS world=0 case=7 left=241 right=11
+RUNE_SHADOW_PIXELS world=1 case=0 left=15 right=217
+RUNE_SHADOW_PIXELS world=1 case=1 left=217 right=15
+RUNE_SHADOW_PIXELS world=1 case=2 left=217 right=217
+RUNE_SHADOW_PIXELS world=1 case=3 left=15 right=217
+RUNE_SHADOW_PIXELS world=1 case=4 left=150 right=150
+RUNE_SHADOW_PIXELS world=1 case=5 left=15 right=217
+RUNE_SHADOW_PIXELS world=1 case=6 left=15 right=217
+RUNE_SHADOW_PIXELS world=1 case=7 left=217 right=15
+RUNE_DYNAMIC_SHADOW_OK native=1 samples=4 moving_caster=1 masked=1 mesh_receiver=1 world_receiver=1 continuation=1 mode_gate=1
+RUNE_NORMAL_MAP_PIXEL mode=0 value=94
+RUNE_NORMAL_MAP_PIXEL mode=1 value=16
+RUNE_MATERIAL_MAPS_GPU_OK native=1 samples=4 tangent_normal=1 roughness=1
+RUNE_WATER_PIXELS split=0 left=87,87,234 right=108,87,234
+RUNE_WATER_PIXELS split=1 left=87,87,234 right=108,87,234
+RUNE_WATER_PIXELS split=2 left=205,205,205 right=255,205,205
+RUNE_WATER_OK native=1 samples=4 reflection=1 clip=1 depth=1 transparency=1 continuation=1 toggle=1
+RUNE_PIXEL_LIGHTING_OK native=1 samples=4 original=1 point_light=1 normals=1 two_sided=1 unlit=1 ambient=1 eight_lights=1 off_roundtrip=1 continuation=2
+RUNE_TEXTURE_FILTER requested=16.000000 applied=16.000000
+RUNE_TEXTURE_FILTER requested=8.000000 applied=8.000000
+RUNE_TEXTURE_FILTER requested=16.000000 applied=16.000000
+RUNE_TEXTURE_FILTER requested=8.000000 applied=8.000000
+RUNE_TEXTURE_FILTER requested=16.000000 applied=16.000000
+RUNE_TEXTURE_FILTER requested=8.000000 applied=8.000000
+RUNE_CLARITY_PROBE_OK native=1 samples=4 black=1 white=1 flat_gray=1 shadows=1 midtones=1 off_roundtrip=1 sharp_low_changed=8039 sharp_medium_changed=10936
+RUNE_VULKAN_PROBE_OK native=1 samples=4 resolve_paths=1 frames=24 continuation=2 depth=1 alpha=1 hit_before=1 hit_after=1 hit_miss=1 original=1 enhanced=1 capture_pixels=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_MATERIAL_MAP texture=Sky.treetest profile=0 size=512x256
+RUNE_MATERIAL_MAP texture=Sky.Tslope_01 profile=0 size=512x256
+RUNE_MATERIAL_MAP texture=Sky.cloudbase025 profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=Sky.cloudbase02 profile=0 size=256x256
+RUNE_MATERIAL_MAP texture=creatures.SeaBirdseabird profile=0 size=128x256
+BOUNDED_RUN_COMPLETE
+Shutting down...
+Saving configurations...
+Closing window...
+Audio device has been shut down

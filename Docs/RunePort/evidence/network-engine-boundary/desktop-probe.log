@@ -1,0 +1,11 @@
+Loaded level DM-Hildir.run with game class RuneMultiPlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=?game=RuneI.RuneMultiPlayer
+Base Mutator is DM-Hildir.Mutator0
+Login: PeerOne
+Logged in pawn Ragnar
+Login: PeerTwo
+Logged in pawn Ragnar
+Getting None, None, None, None
+RUNE_NETWORK_READY actors=807 first=Ragnar0 second=Ragnar1
+RUNE_NETWORK_ENGINE_OK ticks=480 worlds=360 actions=1 distance_first=49.4221 distance_second=86.3469
+Audio device has been shut down

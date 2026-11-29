@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "validation_messages": [],
+  "discard_hit": 1,
+  "inpass_resolve": 1,
+  "map": "Hel3a",
+  "native": true,
+  "msaa_samples": 4
+}

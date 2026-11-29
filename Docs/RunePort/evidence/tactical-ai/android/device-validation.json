@@ -1,0 +1,132 @@
+{
+  "device": "OPPO OPD2515",
+  "installed_apk_sha256": "ccbd63125e5e35ee1a8504ee7a22f8143a4379c0b0c3fa387e5ae5d046d96a1e",
+  "native_resolution": [
+    2520,
+    1680
+  ],
+  "msaa_samples": 4,
+  "panel_hz": 144,
+  "usb_connected": true,
+  "arm_runtime_cases_passed": 6,
+  "existing_save_files_preserved": 191,
+  "existing_preferences_changed": [],
+  "new_preferences": {
+    "menu.tactics": 1
+  },
+  "screenshots_visually_reviewed": [
+    "initial.png",
+    "combat-menu.png",
+    "GoblinWarrior.png",
+    "Dwarf.png"
+  ],
+  "performance": {
+    "viking": {
+      "layer": "cb2915a SurfaceView[org.runeclassic.port/org.runeclassic.port.MainActivity](BLAST)#219",
+      "frames": 9286,
+      "seconds": 99.840379494,
+      "presented_fps": 92.99844458782322,
+      "median_ms": 13.883959,
+      "p95_ms": 13.885886,
+      "p99_ms": 13.886302,
+      "max_ms": 27.767708,
+      "intervals_over_50ms": 0,
+      "surface_refresh_period_ns": "6944444",
+      "clock_samples": [],
+      "hwc_fps_lines": [
+        "FPS min:144 max:144 cur:144 TransferTime: 5963us Min TransferTime: 5963us Max TransferTime: 0us AllowedModeSwitch: 15 PanelModeCaps: 0x2 MaxBrightness:4094"
+      ],
+      "windows_30s": [
+        {
+          "start_seconds": 0,
+          "seconds": 29.996967854,
+          "presented_fps": 91.37590216920862,
+          "p95_ms": 13.884948,
+          "max_ms": 27.767708
+        },
+        {
+          "start_seconds": 30,
+          "seconds": 29.991737802,
+          "presented_fps": 94.09258038431554,
+          "p95_ms": 13.885626,
+          "max_ms": 20.828698
+        },
+        {
+          "start_seconds": 60,
+          "seconds": 29.992776395,
+          "presented_fps": 93.48917762969906,
+          "p95_ms": 13.88599,
+          "max_ms": 20.829166
+        },
+        {
+          "start_seconds": 90,
+          "seconds": 9.838069319,
+          "presented_fps": 93.0060533557011,
+          "p95_ms": 13.88625,
+          "max_ms": 20.829584
+        }
+      ]
+    },
+    "original": {
+      "layer": "cb2915a SurfaceView[org.runeclassic.port/org.runeclassic.port.MainActivity](BLAST)#261",
+      "frames": 3787,
+      "seconds": 42.566059827,
+      "presented_fps": 88.94410277548192,
+      "median_ms": 13.889374499999999,
+      "p95_ms": 13.891094,
+      "p99_ms": 13.891509,
+      "max_ms": 41.667292,
+      "intervals_over_50ms": 0,
+      "surface_refresh_period_ns": "6944444",
+      "clock_samples": [],
+      "hwc_fps_lines": [
+        "FPS min:144 max:144 cur:144 TransferTime: 5963us Min TransferTime: 5963us Max TransferTime: 0us AllowedModeSwitch: 15 PanelModeCaps: 0x2 MaxBrightness:4094"
+      ]
+    },
+    "GoblinWarrior": {
+      "layer": "cb2915a SurfaceView[org.runeclassic.port/org.runeclassic.port.MainActivity](BLAST)#298",
+      "frames": 2703,
+      "seconds": 31.542220874,
+      "presented_fps": 85.66295984019429,
+      "median_ms": 13.891926,
+      "p95_ms": 13.892865,
+      "p99_ms": 13.893282,
+      "max_ms": 62.512552,
+      "intervals_over_50ms": 1,
+      "surface_refresh_period_ns": "6944444",
+      "clock_samples": [],
+      "hwc_fps_lines": [
+        "FPS min:144 max:144 cur:144 TransferTime: 5963us Min TransferTime: 5963us Max TransferTime: 0us AllowedModeSwitch: 15 PanelModeCaps: 0x2 MaxBrightness:4094"
+      ]
+    },
+    "Dwarf": {
+      "layer": "cb2915a SurfaceView[org.runeclassic.port/org.runeclassic.port.MainActivity](BLAST)#334",
+      "frames": 2703,
+      "seconds": 31.50953952,
+      "presented_fps": 85.75180853674372,
+      "median_ms": 13.892864,
+      "p95_ms": 13.89375,
+      "p99_ms": 13.894115,
+      "max_ms": 55.569479,
+      "intervals_over_50ms": 1,
+      "surface_refresh_period_ns": "6944444",
+      "clock_samples": [],
+      "hwc_fps_lines": [
+        "FPS min:144 max:144 cur:144 TransferTime: 5963us Min TransferTime: 5963us Max TransferTime: 0us AllowedModeSwitch: 15 PanelModeCaps: 0x2 MaxBrightness:4094"
+      ]
+    }
+  },
+  "limitations": [
+    "Bounded isolated fixtures, not full campaign coverage",
+    "Endurance health replenishment for sustained combat",
+    "Different AI trajectories, not identical-workload performance comparison",
+    "One >50 ms presentation interval in each goblin/dwarf sample"
+  ],
+  "armed_combat": {
+    "completed_frames": 3600,
+    "cumulative_player_damage": 930,
+    "cumulative_enemy_damage": 210,
+    "shield_blocked_enemy_bash": true,
+    "health_replenished": true
+  }
+}

@@ -5,6 +5,10 @@
 #include "RunePhysics.h"
 #include "RuneCorpse.h"
 #include "RuneCharacters.h"
+#include "RuneSpider.h"
+#include "RuneBloodlust.h"
+#include "RuneSlam.h"
+#include "Packages/Engine/Actors/Info/UZoneInfo.h"
 #include <iostream>
 #include <stdexcept>
 #include "Physics/RunePhysicsWorld.h"
@@ -18,7 +22,7 @@
 namespace RuneIK { namespace {
 struct Leg {int hip=-1,knee=-1,ankle=-1;vec3 soleUp{0,0,1};};
 struct Rig {Leg legs[2];bool valid=false,ready=false;};
-struct Cache {const USkelModel* model=nullptr;uint64_t key=0;bool ready=false;float time=-1,rootOffset=0,offset[2]{0,0};Array<RuneJointPose> pose;};
+struct Cache {const USkelModel* model=nullptr;uint64_t key=0;bool ready=false;double time=-1;float rootOffset=0,offset[2]{0,0},airBlend=0,airPhase=0,smoothVz=0,smoothSpeed=0;Array<RuneJointPose> pose;};
 std::map<const USkelModel*,Rig> rigs;
 std::map<UActor*,Cache> cache;
 Metrics metrics;
@@ -43,15 +47,59 @@ Metrics Stats(){return metrics;}
 void ApplyAtWorld(const USkelModel&m,UActor*a,Array<RuneJointPose>&pose,const mat4&world){
  if(!engine||!a||!a->XLevel()||a->bDeleteMe()||!engine->LaunchInfo.IsRune()||!engine->LevelInfo||pose.size()!=m.Joints.size()||
     (!RuneAnimation::TargetDepth&&!RunePhysics::InPresentation())||commandline->GetArgInt("","--rune-ik",1)==0)return;
- auto*p=UObject::TryCast<UPawn>(a);bool walking=p && (p->NetworkReplica && replicaGrounded.contains(a)?replicaGrounded.at(a):p->Physics()==PHYS_Walking);if(!p||p->Health()<=0||(!walking && !(RuneAnimation::TargetDepth && RunePhysics::Controls(a) && p->Physics()==PHYS_None))||(!RuneAnimation::TargetDepth && RunePhysics::Controls(a))||p->DrawScale()<=0||p->DrawScale()>2||
+ auto*p=UObject::TryCast<UPawn>(a);bool walking=p && (p->NetworkReplica && replicaGrounded.contains(a)?replicaGrounded.at(a):p->Physics()==PHYS_Walking);
+ bool inWater=p && p->Region().Zone && p->Region().Zone->bWaterZone();
+ bool airborne=p && !walking && !inWater && !p->LadderMode && !RuneSpider::Busy(p) &&
+   !RuneBloodlust::Busy(p) && !RuneSlam::Busy(p) && !RuneCorpse::Busy(p) &&
+   !RunePhysics::Controls(a) && !RuneAnimation::TargetDepth &&
+   (p->NetworkReplica || p->Physics()==PHYS_Falling);
+ if(!p||p->Health()<=0||(!walking && !airborne && !(RuneAnimation::TargetDepth && RunePhysics::Controls(a) && p->Physics()==PHYS_None))||(!RuneAnimation::TargetDepth && RunePhysics::Controls(a))||p->DrawScale()<=0||p->DrawScale()>2||
    (p->HasProperty("bIsBoss")&&p->GetBool("bIsBoss"))||p->GetStateName()=="Scripting")return;
  auto& rig=GetRig(m,world);if(!rig.valid)return;
- float now=engine->LevelInfo->TimeSeconds();uint64_t hash=1469598103934665603ull;hash=Hash(hash,&world,sizeof(world));hash=Hash(hash,&now,sizeof(now));
+ double now=engine->TotalTime;uint64_t hash=1469598103934665603ull;hash=Hash(hash,&world,sizeof(world));hash=Hash(hash,&now,sizeof(now));
  // Hash members rather than struct padding: identical poses from separate draws
  // and attachment queries must reuse the same ground solves.
  for(auto&v:pose){hash=Hash(hash,&v.Position,sizeof(v.Position));hash=Hash(hash,&v.Rotation,sizeof(v.Rotation));hash=Hash(hash,&v.Scale,sizeof(v.Scale));}
  auto& c=cache[a];if(c.ready&&c.model==&m&&c.key==hash){pose=c.pose;++metrics.cacheHits;return;}
- if(c.model!=&m){c=Cache{};c.model=&m;}float dt=c.time<0?1.f:std::clamp(now-c.time,0.f,.1f);float smooth=c.time<0?1.f:1.f-std::exp(-28.f*dt);c.time=now;
+ if(c.model!=&m){c=Cache{};c.model=&m;}float dt=c.time<0?0.f:float(std::clamp(now-c.time,0.0,.05));float smooth=c.time<0?1.f:1.f-std::exp(-20.f*dt);c.time=now;
+ if(airborne) {
+  auto original=pose;
+  vec3 vel=p->Velocity();
+  float horizSpeed=std::hypot(vel.x,vel.y);
+  float targetSpeed=std::clamp(horizSpeed/320.f,0.f,1.f);
+  float targetVz=std::clamp(vel.z/380.f,-1.f,1.f);
+  float velSmooth=1.f-std::exp(-10.f*dt);
+  c.smoothSpeed+=(targetSpeed-c.smoothSpeed)*velSmooth;
+  c.smoothVz+=(targetVz-c.smoothVz)*velSmooth;
+  c.airBlend=std::clamp(c.airBlend+dt/.16f,0.f,1.f);
+  c.offset[0]*=(1.f-smooth);c.offset[1]*=(1.f-smooth);c.rootOffset*=(1.f-smooth);
+  c.airPhase+=dt*(1.8f+c.smoothSpeed*1.2f);
+  vec3 forward(std::cos(p->Rotation().YawRadians()),std::sin(p->Rotation().YawRadians()),0);
+  vec3 right(-forward.y,forward.x,0);
+  auto axisRot=[&](float rad)->RuneRigid::Rotation{float h=rad*.5f,s=std::sin(h);return {right.x*s,right.y*s,right.z*s,std::cos(h)};};
+  // Smooth bell-shaped tuck during ascent/apex, gently extending toward landing on descent.
+  float tuck=0.5f+0.5f*std::tanh(c.smoothVz*1.4f);
+  for(int side=0;side<2;++side) {
+   auto& l=rig.legs[side];
+   bool attached=true;for(int j:{l.hip,l.knee,l.ankle})for(int k=0;k<3;++k)if(std::abs(pose[j].Scale[k])<.01f)attached=false;
+   if(!attached)continue;
+   float sway=std::sin(c.airPhase+(side?3.14159265f:0.f))*(.04f+.04f*c.smoothSpeed);
+   float hipAngle=(.08f*tuck+sway)*c.airBlend;
+   float kneeAngle=(.10f+.14f*tuck+.03f*std::sin(c.airPhase+(side?3.14159265f:0.f)-.6f))*c.airBlend;
+   float ankleAngle=(.04f*(1.f-tuck))*c.airBlend;
+   auto bones=m.JointMatrices(pose);
+   SetWorldRotation(m,pose,bones,world,l.hip,RuneRigid::multiply(axisRot(-hipAngle),Rotation(world*bones[l.hip])));
+   bones=m.JointMatrices(pose);
+   SetWorldRotation(m,pose,bones,world,l.knee,RuneRigid::multiply(axisRot(kneeAngle),Rotation(world*bones[l.knee])));
+   bones=m.JointMatrices(pose);
+   SetWorldRotation(m,pose,bones,world,l.ankle,RuneRigid::multiply(axisRot(ankleAngle),Rotation(world*bones[l.ankle])));
+  }
+  for(auto&v:pose)if(!Finite(v.Position)||!Finite(v.Scale)){pose=original;break;}
+  c.pose=pose;c.key=hash;c.ready=true;
+  return;
+ }
+ c.airBlend=std::max(0.f,c.airBlend-dt/.12f);
+ c.smoothVz*=(1.f-smooth);c.smoothSpeed*=(1.f-smooth);
  auto original=pose;auto initial=m.JointMatrices(pose);float scale=p->DrawScale();vec3 forward(std::cos(p->Rotation().YawRadians()),std::sin(p->Rotation().YawRadians()),0);
  struct Ground {vec3 ankle,normal;float weight=0;bool found=false;};Ground ground[2];float rootWanted=0;
  for(int side=0;side<2;++side){auto&l=rig.legs[side];auto&g=ground[side];

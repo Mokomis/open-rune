@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "native_4x": true,
+  "high_settings": true,
+  "aliases": true,
+  "original_comparison": true,
+  "world_pause": true,
+  "volume_gain": true,
+  "live_msaa_and_pacing": true,
+  "manual_save_load": true,
+  "quick_save": true,
+  "persistence": true,
+  "vulkan_validation": true
+}

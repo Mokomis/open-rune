@@ -1,0 +1,15 @@
+RUNE_SESSION_ACTION action=3 map=SinkingShip
+RUNE_INPUT key=S binding=MoveBackward
+RUNE_INPUT key=A binding=StrafeLeft
+RUNE_INPUT key=C binding=Duck
+RUNE_INPUT key=Space binding=Jump
+RUNE_INPUT key=S binding=MoveBackward
+RUNE_INPUT key=A binding=StrafeLeft
+RUNE_INPUT key=C binding=Duck
+RUNE_INPUT key=Space binding=Jump
+RUNE_CAMERA frame=14520 map=SinkingShip state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=197.186539 y=424.343048 z=-2068.041504 health=8 view_pitch=62395 velocity=-0.483210,-0.598960,299.994598 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_INPUT key=C binding=Duck
+RUNE_CAMERA frame=14580 map=SinkingShip state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=197.056732 y=424.186676 z=-1959.475220 health=8 view_pitch=62395 velocity=-0.161449,-0.190804,40.230217 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=14640 map=SinkingShip state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=196.996552 y=424.118652 z=-2013.671753 health=8 view_pitch=62395 velocity=-0.098260,-0.098260,-255.042343 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=14700 map=SinkingShip state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=196.969589 y=424.087891 z=-2158.708740 health=8 view_pitch=62395 velocity=-0.022178,-0.040661,-244.939056 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=14760 map=SinkingShip state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=196.968903 y=424.086639 z=-2166.450439 health=8 view_pitch=62395 velocity=-0.020001,-0.036365,-225.987183 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0

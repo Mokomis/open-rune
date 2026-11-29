@@ -1,0 +1,158 @@
+mode,variant,map,players,load_spawn,objectives,match_complete,client_travel,evidence,binary_sha256
+dm,default,DM-AcidChamber,4,True,True,True,True,rotation-dm/match/result.json,387a951391ca94fdf0feaf956ada2fa9f09267d95917ecfb716fde98b3fd0eb3
+dm,default,DM-Alfheim,4,True,True,True,True,rotation-dm/match/result.json,387a951391ca94fdf0feaf956ada2fa9f09267d95917ecfb716fde98b3fd0eb3
+dm,default,DM-Bothvar,4,True,True,True,True,rotation-dm/match/result.json,387a951391ca94fdf0feaf956ada2fa9f09267d95917ecfb716fde98b3fd0eb3
+dm,default,DM-ChAoS,4,True,True,True,True,rotation-dm/match/result.json,387a951391ca94fdf0feaf956ada2fa9f09267d95917ecfb716fde98b3fd0eb3
+dm,default,DM-Coliseum,4,True,True,True,True,rotation-dm/match/result.json,387a951391ca94fdf0feaf956ada2fa9f09267d95917ecfb716fde98b3fd0eb3
+dm,default,DM-DwarfForge,4,True,True,True,True,rotation-dm/match/result.json,387a951391ca94fdf0feaf956ada2fa9f09267d95917ecfb716fde98b3fd0eb3
+dm,default,DM-Gates,4,True,True,True,True,rotation-dm/match/result.json,387a951391ca94fdf0feaf956ada2fa9f09267d95917ecfb716fde98b3fd0eb3
+dm,default,DM-Havlamahl,4,True,True,True,True,rotation-dm/match/result.json,387a951391ca94fdf0feaf956ada2fa9f09267d95917ecfb716fde98b3fd0eb3
+dm,default,DM-Hel,4,True,True,True,True,rotation-dm/match/result.json,387a951391ca94fdf0feaf956ada2fa9f09267d95917ecfb716fde98b3fd0eb3
+dm,default,DM-Hel2000,4,True,True,True,True,rotation-dm/match/result.json,387a951391ca94fdf0feaf956ada2fa9f09267d95917ecfb716fde98b3fd0eb3
+dm,default,DM-HelEvator,4,True,True,True,True,rotation-dm/match/result.json,387a951391ca94fdf0feaf956ada2fa9f09267d95917ecfb716fde98b3fd0eb3
+dm,default,DM-Hildir,4,True,True,True,True,rotation-dm/match/result.json,387a951391ca94fdf0feaf956ada2fa9f09267d95917ecfb716fde98b3fd0eb3
+dm,default,DM-Hudson,4,True,True,True,True,rotation-dm/match/result.json,387a951391ca94fdf0feaf956ada2fa9f09267d95917ecfb716fde98b3fd0eb3
+dm,default,DM-IceCavern,4,True,True,True,True,rotation-dm/match/result.json,387a951391ca94fdf0feaf956ada2fa9f09267d95917ecfb716fde98b3fd0eb3
+dm,default,DM-Ingles,4,True,True,True,True,rotation-dm/match/result.json,387a951391ca94fdf0feaf956ada2fa9f09267d95917ecfb716fde98b3fd0eb3
+dm,default,DM-LavaPit,4,True,True,True,True,rotation-dm/match/result.json,387a951391ca94fdf0feaf956ada2fa9f09267d95917ecfb716fde98b3fd0eb3
+dm,default,DM-LostCrypt,4,True,True,True,True,rotation-dm/match/result.json,387a951391ca94fdf0feaf956ada2fa9f09267d95917ecfb716fde98b3fd0eb3
+dm,default,DM-Ruins,4,True,True,True,True,rotation-dm/match/result.json,387a951391ca94fdf0feaf956ada2fa9f09267d95917ecfb716fde98b3fd0eb3
+dm,default,DM-Sanctum,4,True,True,True,True,rotation-dm/match/result.json,387a951391ca94fdf0feaf956ada2fa9f09267d95917ecfb716fde98b3fd0eb3
+dm,default,DM-Skorir,4,True,True,True,True,rotation-dm/match/result.json,387a951391ca94fdf0feaf956ada2fa9f09267d95917ecfb716fde98b3fd0eb3
+dm,default,DM-TEAM_MadKing,4,True,True,True,True,rotation-dm/match/result.json,387a951391ca94fdf0feaf956ada2fa9f09267d95917ecfb716fde98b3fd0eb3
+dm,default,DM-Team_chasm,4,True,True,True,True,rotation-dm/match/result.json,387a951391ca94fdf0feaf956ada2fa9f09267d95917ecfb716fde98b3fd0eb3
+dm,default,DM-Team_ships,4,True,True,True,True,rotation-dm/match/result.json,387a951391ca94fdf0feaf956ada2fa9f09267d95917ecfb716fde98b3fd0eb3
+dm,default,DM-Thorstadt,4,True,True,True,True,rotation-dm/match/result.json,387a951391ca94fdf0feaf956ada2fa9f09267d95917ecfb716fde98b3fd0eb3
+dm,default,DM-Zorn,4,True,True,True,True,rotation-dm/match/result.json,387a951391ca94fdf0feaf956ada2fa9f09267d95917ecfb716fde98b3fd0eb3
+dm,default,DM-geothermal,4,True,True,True,True,rotation-dm/match/result.json,387a951391ca94fdf0feaf956ada2fa9f09267d95917ecfb716fde98b3fd0eb3
+dm,default,DM-seaside,4,True,True,True,True,rotation-dm/match/result.json,387a951391ca94fdf0feaf956ada2fa9f09267d95917ecfb716fde98b3fd0eb3
+tdm,2 teams,DM-AcidChamber,4,True,True,True,True,rotation-tdm/match/result.json,30763a898d9a2aef8fb5cdbe679dc0c5b70117ac4e877b8c27c309758e31a06e
+tdm,2 teams,DM-Alfheim,4,True,True,True,True,rotation-tdm/match/result.json,30763a898d9a2aef8fb5cdbe679dc0c5b70117ac4e877b8c27c309758e31a06e
+tdm,2 teams,DM-Bothvar,4,True,True,True,True,rotation-tdm/match/result.json,30763a898d9a2aef8fb5cdbe679dc0c5b70117ac4e877b8c27c309758e31a06e
+tdm,2 teams,DM-ChAoS,4,True,True,True,True,rotation-tdm/match/result.json,30763a898d9a2aef8fb5cdbe679dc0c5b70117ac4e877b8c27c309758e31a06e
+tdm,2 teams,DM-Coliseum,4,True,True,True,True,rotation-tdm/match/result.json,30763a898d9a2aef8fb5cdbe679dc0c5b70117ac4e877b8c27c309758e31a06e
+tdm,2 teams,DM-DwarfForge,4,True,True,True,True,rotation-tdm/match/result.json,30763a898d9a2aef8fb5cdbe679dc0c5b70117ac4e877b8c27c309758e31a06e
+tdm,2 teams,DM-Gates,4,True,True,True,True,rotation-tdm/match/result.json,30763a898d9a2aef8fb5cdbe679dc0c5b70117ac4e877b8c27c309758e31a06e
+tdm,2 teams,DM-Havlamahl,4,True,True,True,True,rotation-tdm/match/result.json,30763a898d9a2aef8fb5cdbe679dc0c5b70117ac4e877b8c27c309758e31a06e
+tdm,2 teams,DM-Hel,4,True,True,True,True,rotation-tdm/match/result.json,30763a898d9a2aef8fb5cdbe679dc0c5b70117ac4e877b8c27c309758e31a06e
+tdm,2 teams,DM-Hel2000,4,True,True,True,True,rotation-tdm/match/result.json,30763a898d9a2aef8fb5cdbe679dc0c5b70117ac4e877b8c27c309758e31a06e
+tdm,2 teams,DM-HelEvator,4,True,True,True,True,rotation-tdm/match/result.json,30763a898d9a2aef8fb5cdbe679dc0c5b70117ac4e877b8c27c309758e31a06e
+tdm,2 teams,DM-Hildir,4,True,True,True,True,rotation-tdm/match/result.json,30763a898d9a2aef8fb5cdbe679dc0c5b70117ac4e877b8c27c309758e31a06e
+tdm,2 teams,DM-Hudson,4,True,True,True,True,rotation-tdm/match/result.json,30763a898d9a2aef8fb5cdbe679dc0c5b70117ac4e877b8c27c309758e31a06e
+tdm,2 teams,DM-IceCavern,4,True,True,True,True,rotation-tdm/match/result.json,30763a898d9a2aef8fb5cdbe679dc0c5b70117ac4e877b8c27c309758e31a06e
+tdm,2 teams,DM-Ingles,4,True,True,True,True,rotation-tdm/match/result.json,30763a898d9a2aef8fb5cdbe679dc0c5b70117ac4e877b8c27c309758e31a06e
+tdm,2 teams,DM-LavaPit,4,True,True,True,True,rotation-tdm/match/result.json,30763a898d9a2aef8fb5cdbe679dc0c5b70117ac4e877b8c27c309758e31a06e
+tdm,2 teams,DM-LostCrypt,4,True,True,True,True,rotation-tdm/match/result.json,30763a898d9a2aef8fb5cdbe679dc0c5b70117ac4e877b8c27c309758e31a06e
+tdm,2 teams,DM-Ruins,4,True,True,True,True,rotation-tdm/match/result.json,30763a898d9a2aef8fb5cdbe679dc0c5b70117ac4e877b8c27c309758e31a06e
+tdm,2 teams,DM-Sanctum,4,True,True,True,True,rotation-tdm/match/result.json,30763a898d9a2aef8fb5cdbe679dc0c5b70117ac4e877b8c27c309758e31a06e
+tdm,2 teams,DM-Skorir,4,True,True,True,True,rotation-tdm/match/result.json,30763a898d9a2aef8fb5cdbe679dc0c5b70117ac4e877b8c27c309758e31a06e
+tdm,2 teams,DM-TEAM_MadKing,4,True,True,True,True,rotation-tdm/match/result.json,30763a898d9a2aef8fb5cdbe679dc0c5b70117ac4e877b8c27c309758e31a06e
+tdm,2 teams,DM-Team_chasm,4,True,True,True,True,rotation-tdm/match/result.json,30763a898d9a2aef8fb5cdbe679dc0c5b70117ac4e877b8c27c309758e31a06e
+tdm,2 teams,DM-Team_ships,4,True,True,True,True,rotation-tdm/match/result.json,30763a898d9a2aef8fb5cdbe679dc0c5b70117ac4e877b8c27c309758e31a06e
+tdm,2 teams,DM-Thorstadt,4,True,True,True,True,rotation-tdm/match/result.json,30763a898d9a2aef8fb5cdbe679dc0c5b70117ac4e877b8c27c309758e31a06e
+tdm,2 teams,DM-Zorn,4,True,True,True,True,rotation-tdm/match/result.json,30763a898d9a2aef8fb5cdbe679dc0c5b70117ac4e877b8c27c309758e31a06e
+tdm,2 teams,DM-geothermal,4,True,True,True,True,rotation-tdm/match/result.json,30763a898d9a2aef8fb5cdbe679dc0c5b70117ac4e877b8c27c309758e31a06e
+tdm,2 teams,DM-seaside,4,True,True,True,True,rotation-tdm/match/result.json,30763a898d9a2aef8fb5cdbe679dc0c5b70117ac4e877b8c27c309758e31a06e
+tdm,3 teams,DM-AcidChamber,4,True,True,True,True,rotation-tdm-3-supported/match/result.json,992839469ca35af65e5f6e0f4dbca5f1ec7dd90463c1fe7a0bda60048d70d5d4
+tdm,3 teams,DM-Alfheim,4,True,True,True,True,rotation-tdm-3-supported/match/result.json,992839469ca35af65e5f6e0f4dbca5f1ec7dd90463c1fe7a0bda60048d70d5d4
+tdm,3 teams,DM-Bothvar,4,True,True,True,True,rotation-tdm-3-supported/match/result.json,992839469ca35af65e5f6e0f4dbca5f1ec7dd90463c1fe7a0bda60048d70d5d4
+tdm,3 teams,DM-ChAoS,4,True,True,True,True,rotation-tdm-3-supported/match/result.json,992839469ca35af65e5f6e0f4dbca5f1ec7dd90463c1fe7a0bda60048d70d5d4
+tdm,3 teams,DM-Coliseum,4,True,True,True,True,rotation-tdm-3-supported/match/result.json,992839469ca35af65e5f6e0f4dbca5f1ec7dd90463c1fe7a0bda60048d70d5d4
+tdm,3 teams,DM-DwarfForge,4,True,True,True,True,rotation-tdm-3-supported/match/result.json,992839469ca35af65e5f6e0f4dbca5f1ec7dd90463c1fe7a0bda60048d70d5d4
+tdm,3 teams,DM-Gates,4,True,True,True,True,rotation-tdm-3-supported/match/result.json,992839469ca35af65e5f6e0f4dbca5f1ec7dd90463c1fe7a0bda60048d70d5d4
+tdm,3 teams,DM-Havlamahl,4,True,True,True,True,rotation-tdm-3-supported/match/result.json,992839469ca35af65e5f6e0f4dbca5f1ec7dd90463c1fe7a0bda60048d70d5d4
+tdm,3 teams,DM-Hel,4,True,True,True,True,rotation-tdm-3-supported/match/result.json,992839469ca35af65e5f6e0f4dbca5f1ec7dd90463c1fe7a0bda60048d70d5d4
+tdm,3 teams,DM-Hel2000,4,True,True,True,True,rotation-tdm-3-supported/match/result.json,992839469ca35af65e5f6e0f4dbca5f1ec7dd90463c1fe7a0bda60048d70d5d4
+tdm,3 teams,DM-HelEvator,4,True,True,True,True,rotation-tdm-3-supported/match/result.json,992839469ca35af65e5f6e0f4dbca5f1ec7dd90463c1fe7a0bda60048d70d5d4
+tdm,3 teams,DM-Hildir,4,True,True,True,True,rotation-tdm-3-supported/match/result.json,992839469ca35af65e5f6e0f4dbca5f1ec7dd90463c1fe7a0bda60048d70d5d4
+tdm,3 teams,DM-Hudson,4,True,True,True,True,rotation-tdm-3-supported/match/result.json,992839469ca35af65e5f6e0f4dbca5f1ec7dd90463c1fe7a0bda60048d70d5d4
+tdm,3 teams,DM-IceCavern,4,True,True,True,True,rotation-tdm-3-supported/match/result.json,992839469ca35af65e5f6e0f4dbca5f1ec7dd90463c1fe7a0bda60048d70d5d4
+tdm,3 teams,DM-Ingles,4,True,True,True,True,rotation-tdm-3-supported/match/result.json,992839469ca35af65e5f6e0f4dbca5f1ec7dd90463c1fe7a0bda60048d70d5d4
+tdm,3 teams,DM-LavaPit,4,True,True,True,True,rotation-tdm-3-supported/match/result.json,992839469ca35af65e5f6e0f4dbca5f1ec7dd90463c1fe7a0bda60048d70d5d4
+tdm,3 teams,DM-LostCrypt,4,True,True,True,True,rotation-tdm-3-supported/match/result.json,992839469ca35af65e5f6e0f4dbca5f1ec7dd90463c1fe7a0bda60048d70d5d4
+tdm,3 teams,DM-Ruins,4,True,True,True,True,rotation-tdm-3-supported/match/result.json,992839469ca35af65e5f6e0f4dbca5f1ec7dd90463c1fe7a0bda60048d70d5d4
+tdm,3 teams,DM-Sanctum,4,True,True,True,True,rotation-tdm-3-supported/match/result.json,992839469ca35af65e5f6e0f4dbca5f1ec7dd90463c1fe7a0bda60048d70d5d4
+tdm,3 teams,DM-Skorir,4,True,True,True,True,rotation-tdm-3-supported/match/result.json,992839469ca35af65e5f6e0f4dbca5f1ec7dd90463c1fe7a0bda60048d70d5d4
+tdm,3 teams,DM-TEAM_MadKing,4,True,True,True,True,rotation-tdm-3-supported/match/result.json,992839469ca35af65e5f6e0f4dbca5f1ec7dd90463c1fe7a0bda60048d70d5d4
+tdm,3 teams,DM-Thorstadt,4,True,True,True,True,rotation-tdm-3-supported/match/result.json,992839469ca35af65e5f6e0f4dbca5f1ec7dd90463c1fe7a0bda60048d70d5d4
+tdm,3 teams,DM-Zorn,4,True,True,True,True,rotation-tdm-3-supported/match/result.json,992839469ca35af65e5f6e0f4dbca5f1ec7dd90463c1fe7a0bda60048d70d5d4
+tdm,3 teams,DM-geothermal,4,True,True,True,True,rotation-tdm-3-supported/match/result.json,992839469ca35af65e5f6e0f4dbca5f1ec7dd90463c1fe7a0bda60048d70d5d4
+tdm,3 teams,DM-seaside,4,True,True,True,True,rotation-tdm-3-supported/match/result.json,992839469ca35af65e5f6e0f4dbca5f1ec7dd90463c1fe7a0bda60048d70d5d4
+tdm,4 teams,DM-AcidChamber,4,True,True,True,True,rotation-tdm-4-supported/match/result.json,992839469ca35af65e5f6e0f4dbca5f1ec7dd90463c1fe7a0bda60048d70d5d4
+tdm,4 teams,DM-Alfheim,4,True,True,True,True,rotation-tdm-4-supported/match/result.json,992839469ca35af65e5f6e0f4dbca5f1ec7dd90463c1fe7a0bda60048d70d5d4
+tdm,4 teams,DM-Bothvar,4,True,True,True,True,rotation-tdm-4-supported/match/result.json,992839469ca35af65e5f6e0f4dbca5f1ec7dd90463c1fe7a0bda60048d70d5d4
+tdm,4 teams,DM-ChAoS,4,True,True,True,True,rotation-tdm-4-supported/match/result.json,992839469ca35af65e5f6e0f4dbca5f1ec7dd90463c1fe7a0bda60048d70d5d4
+tdm,4 teams,DM-Coliseum,4,True,True,True,True,rotation-tdm-4-supported/match/result.json,992839469ca35af65e5f6e0f4dbca5f1ec7dd90463c1fe7a0bda60048d70d5d4
+tdm,4 teams,DM-DwarfForge,4,True,True,True,True,rotation-tdm-4-supported/match/result.json,992839469ca35af65e5f6e0f4dbca5f1ec7dd90463c1fe7a0bda60048d70d5d4
+tdm,4 teams,DM-Gates,4,True,True,True,True,rotation-tdm-4-supported/match/result.json,992839469ca35af65e5f6e0f4dbca5f1ec7dd90463c1fe7a0bda60048d70d5d4
+tdm,4 teams,DM-Havlamahl,4,True,True,True,True,rotation-tdm-4-supported/match/result.json,992839469ca35af65e5f6e0f4dbca5f1ec7dd90463c1fe7a0bda60048d70d5d4
+tdm,4 teams,DM-Hel,4,True,True,True,True,rotation-tdm-4-supported/match/result.json,992839469ca35af65e5f6e0f4dbca5f1ec7dd90463c1fe7a0bda60048d70d5d4
+tdm,4 teams,DM-Hel2000,4,True,True,True,True,rotation-tdm-4-supported/match/result.json,992839469ca35af65e5f6e0f4dbca5f1ec7dd90463c1fe7a0bda60048d70d5d4
+tdm,4 teams,DM-HelEvator,4,True,True,True,True,rotation-tdm-4-supported/match/result.json,992839469ca35af65e5f6e0f4dbca5f1ec7dd90463c1fe7a0bda60048d70d5d4
+tdm,4 teams,DM-Hildir,4,True,True,True,True,rotation-tdm-4-supported/match/result.json,992839469ca35af65e5f6e0f4dbca5f1ec7dd90463c1fe7a0bda60048d70d5d4
+tdm,4 teams,DM-Hudson,4,True,True,True,True,rotation-tdm-4-supported/match/result.json,992839469ca35af65e5f6e0f4dbca5f1ec7dd90463c1fe7a0bda60048d70d5d4
+tdm,4 teams,DM-IceCavern,4,True,True,True,True,rotation-tdm-4-supported/match/result.json,992839469ca35af65e5f6e0f4dbca5f1ec7dd90463c1fe7a0bda60048d70d5d4
+tdm,4 teams,DM-Ingles,4,True,True,True,True,rotation-tdm-4-supported/match/result.json,992839469ca35af65e5f6e0f4dbca5f1ec7dd90463c1fe7a0bda60048d70d5d4
+tdm,4 teams,DM-LavaPit,4,True,True,True,True,rotation-tdm-4-supported/match/result.json,992839469ca35af65e5f6e0f4dbca5f1ec7dd90463c1fe7a0bda60048d70d5d4
+tdm,4 teams,DM-LostCrypt,4,True,True,True,True,rotation-tdm-4-supported/match/result.json,992839469ca35af65e5f6e0f4dbca5f1ec7dd90463c1fe7a0bda60048d70d5d4
+tdm,4 teams,DM-Ruins,4,True,True,True,True,rotation-tdm-4-supported/match/result.json,992839469ca35af65e5f6e0f4dbca5f1ec7dd90463c1fe7a0bda60048d70d5d4
+tdm,4 teams,DM-Sanctum,4,True,True,True,True,rotation-tdm-4-supported/match/result.json,992839469ca35af65e5f6e0f4dbca5f1ec7dd90463c1fe7a0bda60048d70d5d4
+tdm,4 teams,DM-Skorir,4,True,True,True,True,rotation-tdm-4-supported/match/result.json,992839469ca35af65e5f6e0f4dbca5f1ec7dd90463c1fe7a0bda60048d70d5d4
+tdm,4 teams,DM-Thorstadt,4,True,True,True,True,rotation-tdm-4-supported/match/result.json,992839469ca35af65e5f6e0f4dbca5f1ec7dd90463c1fe7a0bda60048d70d5d4
+tdm,4 teams,DM-Zorn,4,True,True,True,True,rotation-tdm-4-supported/match/result.json,992839469ca35af65e5f6e0f4dbca5f1ec7dd90463c1fe7a0bda60048d70d5d4
+tdm,4 teams,DM-geothermal,4,True,True,True,True,rotation-tdm-4-supported/match/result.json,992839469ca35af65e5f6e0f4dbca5f1ec7dd90463c1fe7a0bda60048d70d5d4
+tdm,4 teams,DM-seaside,4,True,True,True,True,rotation-tdm-4-supported/match/result.json,992839469ca35af65e5f6e0f4dbca5f1ec7dd90463c1fe7a0bda60048d70d5d4
+arena,1v1,AR-AEternal,4,True,True,True,True,arena-final-all/match/result.json,3ba82a1570dd373694d6e752be67c244ce11e3540ec5ff69993ab91b95c413d3
+arena,1v1,AR-BladePit,4,True,True,True,True,arena-final-all/match/result.json,3ba82a1570dd373694d6e752be67c244ce11e3540ec5ff69993ab91b95c413d3
+arena,1v1,AR-Cathedral,4,True,True,True,True,arena-final-all/match/result.json,3ba82a1570dd373694d6e752be67c244ce11e3540ec5ff69993ab91b95c413d3
+arena,1v1,AR-Champions,4,True,True,True,True,arena-final-all/match/result.json,3ba82a1570dd373694d6e752be67c244ce11e3540ec5ff69993ab91b95c413d3
+arena,1v1,AR-SmeltingPot,4,True,True,True,True,arena-final-all/match/result.json,3ba82a1570dd373694d6e752be67c244ce11e3540ec5ff69993ab91b95c413d3
+arena,1v1,AR-TeamVent,4,True,True,True,True,arena-final-all/match/result.json,3ba82a1570dd373694d6e752be67c244ce11e3540ec5ff69993ab91b95c413d3
+arena,1v1,AR-Theatre,4,True,True,True,True,arena-final-all/match/result.json,3ba82a1570dd373694d6e752be67c244ce11e3540ec5ff69993ab91b95c413d3
+arena,1v1,AR-TimeToVent,4,True,True,True,True,arena-final-all/match/result.json,3ba82a1570dd373694d6e752be67c244ce11e3540ec5ff69993ab91b95c413d3
+arena,1v1,AR-Widowmaker,4,True,True,True,True,arena-final-all/match/result.json,3ba82a1570dd373694d6e752be67c244ce11e3540ec5ff69993ab91b95c413d3
+arena,2v2,AR-AEternal,4,True,True,True,True,arena-2v2-fixed/match/result.json,08ba6624c42ebe4012475c27df3f024a68392563bd97fb075a5d00a97059af07
+arena,2v2,AR-BladePit,4,True,True,True,True,arena-2v2-fixed/match/result.json,08ba6624c42ebe4012475c27df3f024a68392563bd97fb075a5d00a97059af07
+arena,2v2,AR-Cathedral,4,True,True,True,True,arena-2v2-fixed/match/result.json,08ba6624c42ebe4012475c27df3f024a68392563bd97fb075a5d00a97059af07
+arena,2v2,AR-Champions,4,True,True,True,True,arena-2v2-fixed/match/result.json,08ba6624c42ebe4012475c27df3f024a68392563bd97fb075a5d00a97059af07
+arena,2v2,AR-SmeltingPot,4,True,True,True,True,arena-2v2-fixed/match/result.json,08ba6624c42ebe4012475c27df3f024a68392563bd97fb075a5d00a97059af07
+arena,2v2,AR-TeamVent,4,True,True,True,True,arena-2v2-fixed/match/result.json,08ba6624c42ebe4012475c27df3f024a68392563bd97fb075a5d00a97059af07
+arena,2v2,AR-Widowmaker,4,True,True,True,True,arena-2v2-fixed/match/result.json,08ba6624c42ebe4012475c27df3f024a68392563bd97fb075a5d00a97059af07
+arena,3v3,AR-AEternal,6,True,True,True,True,arena-3v3-all/match/result.json,75b8e1a1be316bd9bf4d6818b4bfb766c7386b44f918e39b079d953c31af6da1
+arena,3v3,AR-BladePit,6,True,True,True,True,arena-3v3-all/match/result.json,75b8e1a1be316bd9bf4d6818b4bfb766c7386b44f918e39b079d953c31af6da1
+arena,3v3,AR-Champions,6,True,True,True,True,arena-3v3-all/match/result.json,75b8e1a1be316bd9bf4d6818b4bfb766c7386b44f918e39b079d953c31af6da1
+arena,3v3,AR-SmeltingPot,6,True,True,True,True,arena-3v3-all/match/result.json,75b8e1a1be316bd9bf4d6818b4bfb766c7386b44f918e39b079d953c31af6da1
+arena,4v4,AR-Champions,8,True,True,True,True,arena-4v4-all/match/result.json,75b8e1a1be316bd9bf4d6818b4bfb766c7386b44f918e39b079d953c31af6da1
+arena,4v4,AR-SmeltingPot,8,True,True,True,True,arena-4v4-all/match/result.json,75b8e1a1be316bd9bf4d6818b4bfb766c7386b44f918e39b079d953c31af6da1
+headball,2 teams; limbs off,HB-Agora,4,True,True,True,True,headball-complete/match/result.json,30ed437473f029350b5bc8a074f29018fcd71b6f0e0c2b44cca86d0f0d1b77dc
+headball,2 teams; limbs off,HB-Aqueduct,4,True,True,True,True,headball-complete/match/result.json,30ed437473f029350b5bc8a074f29018fcd71b6f0e0c2b44cca86d0f0d1b77dc
+headball,2 teams; limbs off,HB-DeCapital,4,True,True,True,True,headball-complete/match/result.json,30ed437473f029350b5bc8a074f29018fcd71b6f0e0c2b44cca86d0f0d1b77dc
+headball,2 teams; limbs off,HB-DragonKeep,4,True,True,True,True,headball-complete/match/result.json,30ed437473f029350b5bc8a074f29018fcd71b6f0e0c2b44cca86d0f0d1b77dc
+headball,2 teams; limbs off,HB-HelRaiser,4,True,True,True,True,headball-complete/match/result.json,30ed437473f029350b5bc8a074f29018fcd71b6f0e0c2b44cca86d0f0d1b77dc
+headball,2 teams; limbs off,HB-Montezuma,4,True,True,True,True,headball-complete/match/result.json,30ed437473f029350b5bc8a074f29018fcd71b6f0e0c2b44cca86d0f0d1b77dc
+headball,2 teams; limbs off,HB-Montezuma2,4,True,True,True,True,headball-complete/match/result.json,30ed437473f029350b5bc8a074f29018fcd71b6f0e0c2b44cca86d0f0d1b77dc
+headball,2 teams; limbs off,HB-Pits,4,True,True,True,True,headball-complete/match/result.json,30ed437473f029350b5bc8a074f29018fcd71b6f0e0c2b44cca86d0f0d1b77dc
+headball,2 teams; limbs on,HB-Agora,4,True,True,True,True,headball-complete-limbs/match/result.json,30ed437473f029350b5bc8a074f29018fcd71b6f0e0c2b44cca86d0f0d1b77dc
+headball,2 teams; limbs on,HB-Aqueduct,4,True,True,True,True,headball-complete-limbs/match/result.json,30ed437473f029350b5bc8a074f29018fcd71b6f0e0c2b44cca86d0f0d1b77dc
+headball,2 teams; limbs on,HB-DeCapital,4,True,True,True,True,headball-complete-limbs/match/result.json,30ed437473f029350b5bc8a074f29018fcd71b6f0e0c2b44cca86d0f0d1b77dc
+headball,2 teams; limbs on,HB-DragonKeep,4,True,True,True,True,headball-complete-limbs/match/result.json,30ed437473f029350b5bc8a074f29018fcd71b6f0e0c2b44cca86d0f0d1b77dc
+headball,2 teams; limbs on,HB-HelRaiser,4,True,True,True,True,headball-complete-limbs/match/result.json,30ed437473f029350b5bc8a074f29018fcd71b6f0e0c2b44cca86d0f0d1b77dc
+headball,2 teams; limbs on,HB-Montezuma,4,True,True,True,True,headball-complete-limbs/match/result.json,30ed437473f029350b5bc8a074f29018fcd71b6f0e0c2b44cca86d0f0d1b77dc
+headball,2 teams; limbs on,HB-Montezuma2,4,True,True,True,True,headball-complete-limbs/match/result.json,30ed437473f029350b5bc8a074f29018fcd71b6f0e0c2b44cca86d0f0d1b77dc
+headball,2 teams; limbs on,HB-Pits,4,True,True,True,True,headball-complete-limbs/match/result.json,30ed437473f029350b5bc8a074f29018fcd71b6f0e0c2b44cca86d0f0d1b77dc
+headball,3 teams; limbs off,HB-Aqueduct,4,True,True,True,True,headball-3-teams-limbs-0/match/result.json,30ed437473f029350b5bc8a074f29018fcd71b6f0e0c2b44cca86d0f0d1b77dc
+headball,3 teams; limbs off,HB-DeCapital,4,True,True,True,True,headball-3-teams-limbs-0/match/result.json,30ed437473f029350b5bc8a074f29018fcd71b6f0e0c2b44cca86d0f0d1b77dc
+headball,3 teams; limbs off,HB-Montezuma,4,True,True,True,True,headball-3-teams-limbs-0/match/result.json,30ed437473f029350b5bc8a074f29018fcd71b6f0e0c2b44cca86d0f0d1b77dc
+headball,3 teams; limbs off,HB-Montezuma2,4,True,True,True,True,headball-3-teams-limbs-0/match/result.json,30ed437473f029350b5bc8a074f29018fcd71b6f0e0c2b44cca86d0f0d1b77dc
+headball,3 teams; limbs on,HB-Aqueduct,4,True,True,True,True,headball-3-teams-limbs-1/match/result.json,30ed437473f029350b5bc8a074f29018fcd71b6f0e0c2b44cca86d0f0d1b77dc
+headball,3 teams; limbs on,HB-DeCapital,4,True,True,True,True,headball-3-teams-limbs-1/match/result.json,30ed437473f029350b5bc8a074f29018fcd71b6f0e0c2b44cca86d0f0d1b77dc
+headball,3 teams; limbs on,HB-Montezuma,4,True,True,True,True,headball-3-teams-limbs-1/match/result.json,30ed437473f029350b5bc8a074f29018fcd71b6f0e0c2b44cca86d0f0d1b77dc
+headball,3 teams; limbs on,HB-Montezuma2,4,True,True,True,True,headball-3-teams-limbs-1/match/result.json,30ed437473f029350b5bc8a074f29018fcd71b6f0e0c2b44cca86d0f0d1b77dc
+headball,4 teams; limbs off,HB-Aqueduct,4,True,True,True,True,headball-4-teams-limbs-0/match/result.json,30ed437473f029350b5bc8a074f29018fcd71b6f0e0c2b44cca86d0f0d1b77dc
+headball,4 teams; limbs off,HB-DeCapital,4,True,True,True,True,headball-4-teams-limbs-0/match/result.json,30ed437473f029350b5bc8a074f29018fcd71b6f0e0c2b44cca86d0f0d1b77dc
+headball,4 teams; limbs off,HB-Montezuma,4,True,True,True,True,headball-4-teams-limbs-0/match/result.json,30ed437473f029350b5bc8a074f29018fcd71b6f0e0c2b44cca86d0f0d1b77dc
+headball,4 teams; limbs off,HB-Montezuma2,4,True,True,True,True,headball-4-teams-limbs-0/match/result.json,30ed437473f029350b5bc8a074f29018fcd71b6f0e0c2b44cca86d0f0d1b77dc
+headball,4 teams; limbs on,HB-Aqueduct,4,True,True,True,True,headball-4-teams-limbs-1/match/result.json,30ed437473f029350b5bc8a074f29018fcd71b6f0e0c2b44cca86d0f0d1b77dc
+headball,4 teams; limbs on,HB-DeCapital,4,True,True,True,True,headball-4-teams-limbs-1/match/result.json,30ed437473f029350b5bc8a074f29018fcd71b6f0e0c2b44cca86d0f0d1b77dc
+headball,4 teams; limbs on,HB-Montezuma,4,True,True,True,True,headball-4-teams-limbs-1/match/result.json,30ed437473f029350b5bc8a074f29018fcd71b6f0e0c2b44cca86d0f0d1b77dc
+headball,4 teams; limbs on,HB-Montezuma2,4,True,True,True,True,headball-4-teams-limbs-1/match/result.json,30ed437473f029350b5bc8a074f29018fcd71b6f0e0c2b44cca86d0f0d1b77dc

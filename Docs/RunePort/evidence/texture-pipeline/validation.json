@@ -1,0 +1,52 @@
+{
+  "resolution": [
+    2520,
+    1680
+  ],
+  "msaa": 4,
+  "pilot_assets": 4,
+  "gpu_channels_checked_per_asset": 4,
+  "gpu_format": "ASTC",
+  "desktop_rgba_fallback_passed": true,
+  "live_quality_toggles": [
+    {
+      "quality": 0,
+      "applied": true
+    },
+    {
+      "quality": 1,
+      "applied": true
+    },
+    {
+      "quality": 2,
+      "applied": true
+    }
+  ],
+  "fps": [
+    {
+      "mode": "original",
+      "presented_fps": 96.6634336664373,
+      "seconds": 12.869395932,
+      "p95_ms": 13.883333,
+      "intervals_over_50ms": 0,
+      "hwc_fps_lines": [
+        "FPS min:144 max:144 cur:144 TransferTime: 5963us Min TransferTime: 5963us Max TransferTime: 0us AllowedModeSwitch: 15 PanelModeCaps: 0x2 MaxBrightness:4094"
+      ]
+    },
+    {
+      "mode": "remaster",
+      "presented_fps": 95.94327056213653,
+      "seconds": 12.851344266,
+      "p95_ms": 13.886302,
+      "intervals_over_50ms": 0,
+      "hwc_fps_lines": [
+        "FPS min:144 max:144 cur:144 TransferTime: 5963us Min TransferTime: 5963us Max TransferTime: 0us AllowedModeSwitch: 15 PanelModeCaps: 0x2 MaxBrightness:4094"
+      ]
+    }
+  ],
+  "preferences_changed": [
+    "menu.texturePack"
+  ],
+  "ordinary_saves_unchanged": true,
+  "scope": "Two stationary DM-Hildir samples; no full-campaign or sustained-FPS claim. All four assets uploaded, not all four UV layouts visually exercised."
+}

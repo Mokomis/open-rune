@@ -181,7 +181,7 @@ std::string FileResource::readAllText(const std::string& filename)
             layout(std430, set=1, binding=1) readonly buffer ShadowLightingBuffer {
             #endif
                 ShadowLight shadowLights[SHADOW_CAPACITY]; vec4 lightingCamera; mat4 waterWorldToClip; vec4 waterParameters;
-                vec4 contactCenters[4]; vec4 contactPlanes[4];
+                vec4 contactCenters[4]; vec4 contactPlanes[4]; vec4 waterRipples[8];
             };
             layout(set=1, binding=2) uniform sampler2D dynamicShadow;
             layout(set=1, binding=3) uniform sampler2D waterReflection;
@@ -235,19 +235,42 @@ std::string FileResource::readAllText(const std::string& filename)
                 vec3 L=normalize(lightPosition-position);
                 #endif
                 N=dot(N,L)>=0.0?N:-N; // BSP and masked meshes can be two-sided.
-                // A small world-space normal offset avoids acne on grazing surfaces.
-                vec4 projected=shadowLights[slot].worldToShadow*vec4(position+N*(0.12+0.25*(1.0-abs(dot(N,L)))),1);
+                // A world-space normal offset avoids acne on bright grazing surfaces like snow.
+                float ndotl=abs(dot(N,L));
+                vec4 projected=shadowLights[slot].worldToShadow*vec4(position+N*(0.25+0.55*(1.0-ndotl)),1);
                 if(projected.w<=0.0) return 1.0;
                 vec3 q=projected.xyz/projected.w;
                 if(q.z<=0.0 || q.z>=1.0 || max(abs(q.x),abs(q.y))>=1.0) return 1.0;
-                vec2 uv=q.xy*0.5+0.5;
-                uv=(uv+vec2(float(slot%SHADOW_COLUMNS),float(slot/SHADOW_COLUMNS)))/vec2(SHADOW_COLUMNS,SHADOW_ROWS);
-                // Gather the adjacent depth texels in one texture instruction,
-                // then bilinearly filter the comparisons (portable D32 PCF).
-                vec2 f=fract(uv*vec2(textureSize(dynamicShadow,0))-0.5);
-                vec4 compared=step(vec4(q.z-0.000015),textureGather(dynamicShadow,uv));
-                float visibility=mix(mix(compared.w,compared.z,f.x),mix(compared.x,compared.y,f.x),f.y);
-                float edge=1.0-smoothstep(0.80,0.98,max(abs(q.x),abs(q.y)));
+                vec2 texSize=vec2(textureSize(dynamicShadow,0));
+                vec2 texel=1.0/texSize;
+                vec2 tileOrigin=vec2(float(slot%SHADOW_COLUMNS),float(slot/SHADOW_COLUMNS))/vec2(SHADOW_COLUMNS,SHADOW_ROWS);
+                vec2 tileSize=1.0/vec2(SHADOW_COLUMNS,SHADOW_ROWS);
+                vec2 tileMin=tileOrigin+texel*3.5;
+                vec2 tileMax=tileOrigin+tileSize-texel*3.5;
+                vec2 uv=tileOrigin+(q.xy*0.5+0.5)*tileSize;
+                float bias=0.00004+0.00005*(1.0-ndotl);
+                float refZ=q.z-bias;
+                // Per-pixel rotated 8-tap Poisson disk of bilinear gathers (32 samples)
+                // eliminates square shadow-texel staircases on bright snow surfaces.
+                float angle=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(0.06711056,0.00583715))))*6.2831853;
+                float cs=cos(angle),sn=sin(angle);
+                mat2 rot=mat2(cs,-sn,sn,cs);
+                vec2 poisson[8]=vec2[8](
+                    vec2(-0.613392, 0.617481), vec2( 0.170019,-0.040254),
+                    vec2(-0.299417, 0.791925), vec2( 0.645680, 0.493210),
+                    vec2(-0.651784, 0.717887), vec2( 0.421003, 0.027070),
+                    vec2(-0.817194,-0.271096), vec2( 0.196164,-0.838620)
+                );
+                float radius=2.75;
+                float visibility=0.0;
+                for(int t=0;t<8;++t) {
+                    vec2 suv=clamp(uv+(rot*poisson[t])*(texel*radius),tileMin,tileMax);
+                    vec2 f=fract(suv*texSize-0.5);
+                    vec4 compared=step(vec4(refZ),textureGather(dynamicShadow,suv));
+                    visibility+=mix(mix(compared.w,compared.z,f.x),mix(compared.x,compared.y,f.x),f.y);
+                }
+                visibility*=0.125;
+                float edge=1.0-smoothstep(0.88,0.99,max(abs(q.x),abs(q.y)));
                 return mix(1.0,visibility,edge*shadowLights[slot].position.w);
             }
 
@@ -546,6 +569,39 @@ std::string FileResource::readAllText(const std::string& filename)
                     vec2 gradient=slopes.x*vec2(.938,.349)+slopes.y*vec2(-.452,.892)+slopes.z*vec2(.874,.486)+slopes.w*vec2(-.855,.518);
                     vec3 N=normalize(vec3(-gradient,1));
                     #endif
+                    // Interactive organic small waves & sloshing wakes from wading/splashing players and bots.
+                    float wakeFoam=0.0;
+                    {
+                        vec2 wakeGrad=vec2(0.0);
+                        float depthMask=smoothstep(0.5,4.0,color.a);
+                        float warp=sin(p.x*0.045+t*2.1)*cos(p.y*0.045-t*1.7)*10.0;
+                        for(int ri=0;ri<8;++ri) {
+                            vec4 rip=waterRipples[ri];
+                            if(rip.w<=0.0)continue;
+                            float age=t-rip.z;
+                            if(age<=0.0 || age>2.8)continue;
+                            vec2 rd=p-rip.xy;
+                            float dist=length(rd);
+                            if(dist<0.5 || dist>280.0)continue;
+                            float r0=14.0+age*72.0;
+                            float delta=(dist+warp)-r0;
+                            float width=34.0+age*22.0;
+                            float env=exp(-(delta*delta)/(width*width));
+                            if(env<0.002)continue;
+                            float fade=rip.w*depthMask*exp(-age*1.05)/(1.0+dist*0.011)*smoothstep(0.0,0.08,age);
+                            float ph=delta*0.13;
+                            float slope=3.0*fade*env*(0.13*cos(ph)-(2.0*delta/(width*width))*sin(ph));
+                            vec2 dir=rd/dist;
+                            vec2 tang=vec2(-dir.y,dir.x);
+                            float crossChop=sin(dot(p,tang)*0.09+t*2.6)*0.22*fade*env;
+                            wakeGrad+=dir*slope+tang*crossChop;
+                            wakeFoam+=max(0.0,sin(ph))*env*fade*0.24;
+                        }
+                        if(dot(wakeGrad,wakeGrad)>1e-8) {
+                            gradient+=wakeGrad;
+                            N=normalize(vec3(-gradient,1.0));
+                        }
+                    }
                     #ifdef CREST_WATER
                     vec3 V=normalize(waterViewInfo.xyz-waterPosition);
                     #else
@@ -657,10 +713,10 @@ std::string FileResource::readAllText(const std::string& filename)
                     // Body-specific shallow depth keeps shoreline foam attached
                     // to Rune's actual basin, not a global ocean elevation.
                     float shore=(1.0-smoothstep(2.0,36.0,depth))*.25;
-                    foam=clamp(foam+shore,0.0,.75);
+                    foam=clamp(foam+shore+wakeFoam,0.0,.82);
                     #else
                     float crest=dot(sin(phase)*bandFade,vec4(.45,.30,.17,.08));
-                    float foam=smoothstep(.82,.99,crest)*.09*(.3+.7*brightness);
+                    float foam=clamp(smoothstep(.82,.99,crest)*.09*(.3+.7*brightness)+wakeFoam,0.0,.75);
                     #endif
                     #ifdef CREST_WATER
                     waterColor=mix(waterColor,vec3(max(brightness*.85,.30)),foam);

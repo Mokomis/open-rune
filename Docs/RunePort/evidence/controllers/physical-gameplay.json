@@ -1,0 +1,42 @@
+{
+  "physical_input": true,
+  "interface": "Razer Kishi V3 Pro (rumble)",
+  "android_device_id": 85,
+  "scene": "DM-Hildir.run",
+  "isolated_save_directory": "controller-hardware",
+  "position_and_view_ranges": {
+    "x": [
+      -730.169983,
+      -162.076599
+    ],
+    "y": [
+      -790.986389,
+      416.311188
+    ],
+    "z": [
+      -277.0,
+      126.591934
+    ],
+    "view_yaw": [
+      14916.0,
+      162518.0
+    ],
+    "view_pitch": [
+      0.0,
+      65348.0
+    ]
+  },
+  "engine_bindings": [
+    "Enter binding=Fire",
+    "LControl binding=Use",
+    "Q binding=Throw",
+    "RControl binding=AltFire",
+    "Space binding=Jump"
+  ],
+  "kick_started": true,
+  "physical_reconnect_verified": false,
+  "menu_navigation_user_confirmation": "pending",
+  "save_hashes_unchanged": true,
+  "preferences_unchanged": true,
+  "scope": "User-operated controller; no input injection in this scene. Engine bindings prove routing, not every combat outcome. Wrapped rotation units are not degrees."
+}

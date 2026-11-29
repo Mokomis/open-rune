@@ -1,0 +1,28 @@
+{
+  "map": "Loki3a",
+  "passed_entry": true,
+  "observed_seconds": 23.29,
+  "states": [
+    [
+      "Loki3a.run",
+      "Scripting"
+    ]
+  ],
+  "player_died": false,
+  "presented_fps": 116.86671701731576,
+  "natural_target": null,
+  "reached_target": null,
+  "error": "",
+  "observed_existing_run": false,
+  "msaa_override": 2,
+  "discard_hit_override": null,
+  "inpass_resolve_override": null,
+  "omit_hit_override": null,
+  "coverage": "stationary entry and original scripts; not traversal or complete level validation",
+  "compatibility_warnings": [
+    "Unimplemented: ActorReachable called for unsupported physics mode",
+    "Unknown command: ISADDON",
+    "Unknown command: LANGUAGE"
+  ],
+  "native_4x_verified": true
+}

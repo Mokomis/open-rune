@@ -1,0 +1,9 @@
+{
+  "passes": [
+    "Cold title launch: D-pad focus and A selection",
+    "Touch-to-controller choice dialog, focus containment and B return",
+    "Menu focus recovers after background/foreground",
+    "Gameplay Start opens pause menu; A resumes"
+  ],
+  "preferences_identical": true
+}

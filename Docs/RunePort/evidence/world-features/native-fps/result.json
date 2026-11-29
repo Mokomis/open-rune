@@ -1,0 +1,30 @@
+[
+  {
+    "map": "DM-Hildir",
+    "mode": 0,
+    "passed": true,
+    "bounded": false,
+    "fps": 120.01090402649474
+  },
+  {
+    "map": "DM-Hildir",
+    "mode": 3,
+    "passed": true,
+    "bounded": false,
+    "fps": 119.45052235747208
+  },
+  {
+    "map": "DM-Hildir",
+    "mode": 7,
+    "passed": true,
+    "bounded": false,
+    "fps": 119.7311238905959
+  },
+  {
+    "map": "DM-Hildir",
+    "mode": 0,
+    "passed": true,
+    "bounded": false,
+    "fps": 119.73251596539419
+  }
+]

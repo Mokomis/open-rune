@@ -1,0 +1,3 @@
+Player 1: 2273 rendered frames, 940 worlds, 1 combat results, moved 315.56 units
+Player 2: 2244 rendered frames, 950 worlds, 1 combat results, moved 1587.51 units
+PASS interactive server + two rendered clients, native window resolution, 4x AA

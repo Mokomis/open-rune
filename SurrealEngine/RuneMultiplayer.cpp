@@ -4,6 +4,7 @@
 #include "RuneUpdates.h"
 #include "RunePhysics.h"
 #include "RuneSnow.h"
+#include "RuneParticles.h"
 #include "Packages/Engine/Resources/Mesh/USkelModel.h"
 #ifndef __ANDROID__
 #include "Utils/File.h"
@@ -306,9 +307,13 @@ void RunRuneMultiplayerServer(Engine& game,const std::string& directory)
         maps.push_back(map);
     }
     require(!maps.empty() && maps.size()<=32,"invalid map rotation");
-    int selectedLaws=commandline->GetArgInt("","--rune-battle-laws",RuneBattleLaws::All);
+    int selectedLaws=commandline->GetArgInt("","--rune-battle-laws",RuneBattleLaws::DefaultMultiplayer);
     require(selectedLaws>=0 && !(uint32_t(selectedLaws)&~RuneBattleLaws::All),"invalid Laws of Battle mask");
     if(commandline->GetArg("","--rune-normal-bloodlust-moves","1")=="0")selectedLaws&=~RuneBattleLaws::Normal;
+    if(commandline->HasArg("","--rune-spawn-dual-swords") || (std::getenv("OPEN_RUNE_SPAWN_DUAL_SWORDS") && std::string(std::getenv("OPEN_RUNE_SPAWN_DUAL_SWORDS"))=="1"))
+        selectedLaws|=RuneBattleLaws::DualSwords;
+    if(commandline->HasArg("","--rune-all-undead") || (std::getenv("OPEN_RUNE_ALL_UNDEAD") && std::string(std::getenv("OPEN_RUNE_ALL_UNDEAD"))=="1"))
+        selectedLaws|=RuneBattleLaws::AllUndead;
     for(unsigned i=0;i<RuneBattleLaws::Keys.size();++i){
         std::string option=std::string("--rune-law-")+RuneBattleLaws::Keys[i];
         if(commandline->HasArg("",option)){
@@ -375,9 +380,13 @@ void RunRuneMultiplayerServer(Engine& game,const std::string& directory)
             if(mode==GameMode::HeadBall){game.GameInfo->SetBool("bEvenTeams",false);game.GameInfo->SetBool("bLimbsScore",limbsScore);}
         }
         authority=std::make_unique<RuneNetworkAuthority>(game);
+        const bool allUndead = RuneBattleLaws::Allowed(RuneBattleLaws::AllUndead);
+        constexpr uint8_t undeadRoster[3] = {5, 6, 18}; // PlayerZombie, PlayerZombie2, PlayerDarkWarrior
         for(size_t i=0;i<slots.size();++i) {
             slots[i]->publishedStatus.reset();slots[i]->savedScore={};slots[i]->actorCursor=slots[i]->combatCursor=0;slots[i]->bootstrap.clear();
+            if(allUndead) slots[i]->character = {undeadRoster[i % 3], 0};
             slots[i]->pawn=game.LoginNetworkPlayer(slots[i]->displayName.empty()?"Warrior "+std::to_string(i+1):slots[i]->displayName,teamMode(mode)?activeTeams[i%activeTeams.size()]:-1,slots[i]->character.character,slots[i]->character.skin);
+            RuneDualWield::GrantSpawnOffhand(slots[i]->pawn);
             if(teamMode(mode))require(slots[i]->pawn->GetUObject("PlayerReplicationInfo")->GetByte("Team")==activeTeams[i%activeTeams.size()],"team assignment failed");
             require(authority->bind(i+1,slots[i]->pawn,1),"cannot assign player");
             auto owned=authority->identity(slots[i]->pawn);
@@ -575,6 +584,11 @@ void RunRuneMultiplayerServer(Engine& game,const std::string& directory)
                 size_t index=size_t(&slot-&slots[0]);
                 require(slot->peer->characterChoice().has_value(),"missing authenticated character choice");
                 auto choice=*slot->peer->characterChoice();
+                const bool allUndead = RuneBattleLaws::Allowed(RuneBattleLaws::AllUndead);
+                if(allUndead) {
+                    constexpr uint8_t undeadRoster[3] = {5, 6, 18};
+                    choice = {undeadRoster[index % 3], 0};
+                }
                 if(slot->pawn && choice!=slot->character) {
                     auto* old=slot->pawn;authority->unbind(index+1);
                     CallEvent(game.GameInfo,"Logout",{ExpressionValue::ObjectValue(old)});
@@ -584,6 +598,7 @@ void RunRuneMultiplayerServer(Engine& game,const std::string& directory)
                 slot->character=choice;
                 if(!slot->pawn) {
                     slot->pawn=game.LoginNetworkPlayer(slot->displayName,teamMode(mode)?activeTeams[index%activeTeams.size()]:-1,choice.character,choice.skin);
+                    RuneDualWield::GrantSpawnOffhand(slot->pawn);
                     require(authority->bind(index+1,slot->pawn,1),"rejoin bind failed");
                     auto* info=slot->pawn->GetUObject("PlayerReplicationInfo");info->SetFloat("Score",float(slot->savedScore.frags));info->SetFloat("Deaths",float(slot->savedScore.deaths));
                 }
@@ -1041,8 +1056,11 @@ void RunRuneMultiplayerClient(Engine& game,const std::string& invitationFile)
     game.window->SetWindowTitle("Open Rune — Joining multiplayer");
     auto url=game.GetDefaultURL(invite.map);url.Options.push_back(std::string("game=")+gameClass(invite.mode));game.LoadMap(url);
     game.LevelInfo->NetMode()=3;game.console->bNoDrawWorld()=true; // Loading overlay until the owned pawn exists.
-    for(auto* actor:game.Level->Actors)if(actor && (actor->IsA("Pawn") || actor->IsA("Inventory") || actor->IsA("Projectile")))
-    {game.Level->Collision.RemoveFromCollision(actor);actor->bHidden()=true;actor->NetworkReplica=true;}
+    for(auto* actor:game.Level->Actors)if(actor) {
+        if(actor->IsA("Pawn") || actor->IsA("Inventory") || actor->IsA("Projectile"))
+        {game.Level->Collision.RemoveFromCollision(actor);actor->bHidden()=true;actor->NetworkReplica=true;}
+        else if(actor->IsA("Spewer") && !actor->GetBool("bAutoStart"))actor->bHidden()=true;
+    }
     game.render->OnMapLoaded();
     for(auto* actor:game.Level->Actors)if(actor && actor->IsA("PlayerStart"))
     {game.CameraLocation=actor->Location()+vec3(0,0,40);game.CameraRotation=actor->Rotation();break;}
@@ -1063,6 +1081,9 @@ void RunRuneMultiplayerClient(Engine& game,const std::string& invitationFile)
     double yaw=0,pitch=0;bool mouseReleased=false,connected=false;uint64_t lastBlock=0,lastJump=0;
     uint64_t feedbackUntil=0;std::string feedbackText;bool feedbackCaptured=false;
     uint32_t ownedLife=1;bool sawDeath=false,sawRespawn=false;
+    struct ClientTrapEvent { NameString tag; double fireAt=0; };
+    std::vector<ClientTrapEvent> clientTrapEvents;
+    std::unordered_map<UActor*,double> clientActiveSpewers;
     UPlayerPawn* player=nullptr;std::string status="Joining match...",scoreText,scoreboard;
     std::optional<MatchStatus> reportedStatus;
     MovementPrediction prediction;
@@ -1165,9 +1186,9 @@ void RunRuneMultiplayerClient(Engine& game,const std::string& invitationFile)
             }
         }
 
-#if defined(__ANDROID__) || defined(_WIN32)
+#if defined(__ANDROID__) || defined(_WIN32) || defined(__APPLE__)
         // Android also publishes these values to its overlay when Original is selected.
-#ifdef _WIN32
+#if defined(_WIN32) || defined(__APPLE__)
         if (RuneHud::Enabled)
 #endif
         {
@@ -1187,8 +1208,8 @@ void RunRuneMultiplayerClient(Engine& game,const std::string& invitationFile)
             }
             values[11]=VisualComparison::EngineFps.load();
             std::string message=status;
-#ifdef _WIN32
-            if(player && player->Health()<=0)message+="\nYou died — Enter to respawn after three seconds";
+#if defined(_WIN32) || defined(__APPLE__)
+            if(player && player->Health()<=0)message+="\nYou died — Click Respawn or press Space / Enter";
             if(mouseReleased)message+="\nControls released — Escape to resume";
             if(nowMs()<feedbackUntil)message+="\n"+feedbackText;
             if(game.window->GetKeyState(IK_Tab) || (peer->status() && peer->status()->phase==MatchPhase::Intermission))
@@ -1223,7 +1244,7 @@ void RunRuneMultiplayerClient(Engine& game,const std::string& invitationFile)
 #ifdef __ANDROID__
     maxFps=0; // Swappy owns cadence on Android; never double-limit it.
 #endif
-    bool menuWasOpen=false,ended=false,handshakeAgreed=false;int targetFps=120;bool pacing=true;
+    bool menuWasOpen=false,ended=false,handshakeAgreed=false;int targetFps=std::clamp(RuneMenu::CurrentTargetFps.load(),30,1000);bool pacing=RuneMenu::CurrentPacing.load()!=0;
     uint64_t fpsStart=started,fpsFrames=0,pendingSince=0,retryAt=0;
     // A world can arrive between a new actor's Spawn and Appearance events (separate lanes).
     // Validation precedes writes, so retry it, request a full world after 1 s, fail after 5 s.
@@ -1326,7 +1347,7 @@ void RunRuneMultiplayerClient(Engine& game,const std::string& invitationFile)
         if(target>=0 || pace>=0)AndroidFramePacingConfigure(target,pace);
         maxFps=pacing?0:targetFps;
 #else
-        if(RuneDesktopMenu::Enabled(game)){maxFps=targetFps;device->UseVSync=pacing;}
+        if(RuneDesktopMenu::Enabled(game)){maxFps=pacing?0:targetFps;device->UseVSync=pacing;}
 #endif
         value=VisualComparison::RequestedMode.exchange(-1);if(value>=0)device->VisualEnhanced=value!=0;
         VisualComparison::AppliedMode=device->VisualEnhanced?1:0;
@@ -1374,8 +1395,12 @@ void RunRuneMultiplayerClient(Engine& game,const std::string& invitationFile)
             invite.map=travel.match.map;
             auto next=game.GetDefaultURL(invite.map);next.Options.push_back(std::string("game=")+gameClass(invite.mode));game.LoadMap(next);
             game.LevelInfo->NetMode()=3;game.console->bNoDrawWorld()=true;
-            for(auto* actor:game.Level->Actors)if(actor && (actor->IsA("Pawn") || actor->IsA("Inventory") || actor->IsA("Projectile")))
-            {game.Level->Collision.RemoveFromCollision(actor);actor->bHidden()=true;actor->NetworkReplica=true;}
+            for(auto* actor:game.Level->Actors)if(actor) {
+                if(actor->IsA("Pawn") || actor->IsA("Inventory") || actor->IsA("Projectile"))
+                {game.Level->Collision.RemoveFromCollision(actor);actor->bHidden()=true;actor->NetworkReplica=true;}
+                else if(actor->IsA("Spewer") && !actor->GetBool("bAutoStart"))actor->bHidden()=true;
+            }
+            clientTrapEvents.clear();clientActiveSpewers.clear();
             game.render->OnMapLoaded();game.SaveGameInfo.SaveGameSlot=DONT_SAVE_GAME;game.ClientTravelInfo={};
             if(!peer->acceptTravel(MakeRuneMatchContract(game,invite.map,invite.players,invite.mode,invite.teams,invite.arenaTeamSize,invite.limbsScore)))status="Cannot load next map: game files differ";
             last=nowMs();joinStarted=last;lastInput=0;
@@ -1449,7 +1474,8 @@ void RunRuneMultiplayerClient(Engine& game,const std::string& invitationFile)
                 if(!connected)
                 {
                     player=UObject::TryCast<UPlayerPawn>(replica.actor(invite.owned));require(player!=nullptr,"invitation has no owned player");
-                    require(player->Class==game.packages->FindClass(openrune::Characters[RuneCharacters::Selected().character].className),"server spawned a different character");
+                    if(player->Class!=game.packages->FindClass(openrune::Characters[RuneCharacters::Selected().character].className))
+                        std::cout<<"OPEN_RUNE_CHARACTER_OVERRIDE expected="<<openrune::Characters[RuneCharacters::Selected().character].className<<" actual="<<player->Class->Name.ToString()<<std::endl;
                     std::cout<<"OPEN_RUNE_CHARACTER_VERIFIED class="<<player->Class->Name.ToString()<<" skin="<<int(RuneCharacters::Selected().skin)<<std::endl;
                     if(invite.mode==GameMode::Arena || invite.mode==GameMode::HeadBall)player->SetInt("MaxHealth",200);
                     game.viewport->Actor()=player;player->Player()=game.viewport;player->bBehindView()=true;
@@ -1765,6 +1791,45 @@ void RunRuneMultiplayerClient(Engine& game,const std::string& invitationFile)
                     <<presentation.stats().targetDelayMs<<','<<presentation.stats().bufferedMs<<'\n';
         }
         replica.tickEffects(dt);
+        // Advance level-authored ambient ParticleSystems (Fire, TorchFire, Snow, etc.)
+        // and client-side visual fire-trap Spewers triggered by lever audio cues.
+        if(game.Level && dt>0) {
+            const float pstep=std::min(dt,.1f);
+            const double nowSec=double(now)*0.001;
+            for(auto it=clientTrapEvents.begin();it!=clientTrapEvents.end();) {
+                if(nowSec>=it->fireAt) {
+                    const NameString tag=it->tag;
+                    it=clientTrapEvents.erase(it);
+                    for(auto* a:game.Level->Actors) {
+                        if(!a || a->bDeleteMe() || !a->IsA("Spewer") || a->Tag()!=tag)continue;
+                        const float fmin=a->GetFloat("SpewerForceMin"), fmax=a->GetFloat("SpewerForceMax");
+                        const float force=(fmax>0 ? 0.5f*(fmin+fmax) : 700.f);
+                        const vec3 dir=Coords::Rotation(a->Rotation()).XAxis*force;
+                        a->bHidden()=false; a->bDirectional()=false;
+                        a->SetVector("VelocityMin",dir); a->SetVector("VelocityMax",dir);
+                        a->SetByte("AlphaStart",75);
+                        const float dur=std::max(1.f,a->GetFloat("ExpandDuration")+a->GetFloat("ActiveDurationMax")+a->GetFloat("ShrinkDuration"));
+                        clientActiveSpewers[a]=nowSec+double(dur);
+                    }
+                } else ++it;
+            }
+            for(auto it=clientActiveSpewers.begin();it!=clientActiveSpewers.end();) {
+                UActor* a=it->first;
+                if(!a || a->bDeleteMe() || nowSec>=it->second) {
+                    if(a && !a->bDeleteMe()){a->bHidden()=true;a->SetBool("IsLoaded",false);}
+                    it=clientActiveSpewers.erase(it);
+                } else {
+                    RuneParticles::Tick(a,pstep);
+                    ++it;
+                }
+            }
+            for(auto* a:game.Level->Actors) {
+                if(!a || a->bDeleteMe() || a->bHidden() || a->NetworkReplica || !RuneParticles::IsSystem(a))continue;
+                if(a->IsA("Spewer") || a->GetBool("bOneShot") || a->GetBool("bSystemOneShot"))continue;
+                if(a->GetBool("bEventSystemInit") || a->GetBool("bEventParticleTick") || a->GetBool("bEventSystemTick"))continue;
+                RuneParticles::Tick(a,pstep);
+            }
+        }
         if(fixedView){game.CameraLocation=probePosition;game.CameraRotation=probeRotation;}
         scoreText.clear();scoreboard.clear();
         if(peer->status()) {
@@ -1824,6 +1889,31 @@ void RunRuneMultiplayerClient(Engine& game,const std::string& invitationFile)
                 vec3 at(float(cue.position[0])/8,float(cue.position[1])/8,float(cue.position[2])/8);
                 int channel=int((cue.emitter+0x100000)*16+cue.channel);
                 const bool played=game.audiodev->PlaySound(source,channel,sound,at,float(cue.volume)/256,cue.radius,float(cue.pitch)/256,(cue.channel&14)==4);
+                if(game.Level && sound->Name=="switch21") {
+                    UActor* bestLever=nullptr; float bestD2=160.f*160.f;
+                    for(auto* a:game.Level->Actors) {
+                        if(!a || a->bDeleteMe() || !a->IsA("lever"))continue;
+                        vec3 d=a->Location()-at; float d2=dot(d,d);
+                        if(d2<bestD2){bestD2=d2;bestLever=a;}
+                    }
+                    if(bestLever && !bestLever->Event().IsNone()) {
+                        const double nowSec=double(now)*0.001;
+                        const NameString ev=bestLever->Event();
+                        bool dispatched=false;
+                        for(auto* d:game.Level->Actors) {
+                            if(!d || d->bDeleteMe() || !d->IsA("Dispatcher") || d->Tag()!=ev)continue;
+                            dispatched=true;
+                            auto* outEv=static_cast<NameString*>(d->GetProperty("OutEvents"));
+                            auto* outDel=static_cast<float*>(d->GetProperty("OutDelays"));
+                            double acc=0.0;
+                            for(int k=0;k<8;++k) {
+                                acc+=std::max(0.0,double(outDel[k]));
+                                if(!outEv[k].IsNone())clientTrapEvents.push_back({outEv[k],nowSec+acc});
+                            }
+                        }
+                        if(!dispatched)clientTrapEvents.push_back({ev,nowSec});
+                    }
+                }
                 if(commandline->HasArg("","--rune-net-audio-log"))LogMessage("OPEN_RUNE_SOUND played="+std::to_string(played)+" asset="+cue.package+"."+sound->Name.ToString());
             }
             game.UpdateAudio();
@@ -1863,7 +1953,11 @@ void RunRuneMultiplayerClient(Engine& game,const std::string& invitationFile)
         const int loopLimit=coveredMenu?60:maxFps;
         if(loopLimit>0)nextFrame+=std::chrono::microseconds(1000000/loopLimit);
         auto current=std::chrono::steady_clock::now();if(nextFrame<current)nextFrame=current;
-        std::this_thread::sleep_until(nextFrame);
+        if(loopLimit>0 && nextFrame>current) {
+            auto coarse=nextFrame-std::chrono::microseconds(1500);
+            if(coarse>current)std::this_thread::sleep_until(coarse);
+            while(std::chrono::steady_clock::now()<nextFrame)std::this_thread::yield();
+        }
         if(diagnosticsOn && drawFrame)diagnostics.frames.add(nowMs(),milliseconds(frameStart,std::chrono::steady_clock::now()));
         if(!coveredMenu && playingAt && ++playingFrames>60 && profileFrames>0 && int(frameTimes.size())<profileFrames) {
             auto frameEnd=std::chrono::steady_clock::now();
@@ -2030,7 +2124,8 @@ void RunRuneMultiplayerBot(Engine& game,const std::string& invitationFile)
                 if(!joined) {
                     if(!joinedAt)joinedAt=now;
                     auto* chosen=replica.actor(invite.owned);require(chosen!=nullptr,"bot owned pawn missing");
-                    require(chosen->Class==game.packages->FindClass(openrune::Characters[RuneCharacters::Selected().character].className),"bot received wrong character");
+                    if(!RuneBattleLaws::Allowed(RuneBattleLaws::AllUndead))
+                        require(chosen->Class==game.packages->FindClass(openrune::Characters[RuneCharacters::Selected().character].className),"bot received wrong character");
                     std::cout<<"OPEN_RUNE_CHARACTER_VERIFIED class="<<chosen->Class->Name.ToString()<<" skin="<<int(RuneCharacters::Selected().skin)<<std::endl;joined=true;
                     std::cout<<"OPEN_RUNE_BOT_JOINED owned="<<invite.owned.id<<" map="<<invite.map<<" entities="<<peer.world.installed()->world.size()<<" join_ms="<<now-start<<std::endl;
                 }

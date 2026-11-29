@@ -1,0 +1,371 @@
+Game: Rune Classic (Version: 1.11)
+Loaded Engine settings
+Loaded key bindings
+SHA1Sums of some system files:
+Core.u: 855ddda943e614473ad4d07707745eededf61e16
+Engine.u: 068b818ffbbfa7d698715c1fb727ea521285b3f5
+ANDROID_PACING extension=VK_GOOGLE_display_timing
+RUNE_VULKAN_OVERLAP enabled=1
+Vulkan device: Adreno (TM) 829
+Vulkan device type: integrated gpu
+Vulkan version: 1.4.295 (api) 512.842.44 (driver)
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+Audio device initialized
+Loaded level Entry.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Entry.Mutator0
+Loaded level DM-Hildir.run with game class RuneMultiPlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is DM-Hildir.Mutator1
+Login: Ragnar
+Logged in pawn Ragnar
+RUNE_UPSCALE mode=native scale=1.000000
+RUNE_VISUAL mode=original
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000
+Unknown command: LANGUAGE
+Unknown command: LANGUAGE
+Unknown command: ISADDON
+ANDROID_SWAPCHAIN requested=2520x1680 current=2520x1680 buffer=1680x2520 transform=2
+ANDROID_PACING active=1 initialized=1 target_fps=120 refresh_ns=8333333 library=androidx-2.1.3
+ANDROID_PRESENT images=5 mode=1
+RUNE_SHIELD_PICKUP state=Sleeping equipped=1
+RUNE_INPUT key=RControl binding=AltFire
+RUNE_ENEMY_SPAWN class=GoblinWarrior health=70
+RUNE_ENCOUNTER frame=240 enemy_health=70 enemy_state=Startup enemy_anim=idleA enemy_weapon=None enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Defending player_shield=VikingShield shield_health=70 distance=140.356705
+RUNE_ENCOUNTER frame=300 enemy_health=70 enemy_state=Charging enemy_anim=w_gallopB_weapon enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Defending player_shield=VikingShield shield_health=70 distance=125.289780
+RUNE_ENCOUNTER frame=360 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Defending player_shield=VikingShield shield_health=70 distance=44.903957
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_ENCOUNTER frame=420 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Defending player_shield=VikingShield shield_health=61 distance=44.222641
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=128 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=128 high=0
+RUNE_ENCOUNTER frame=480 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Defending player_shield=VikingShield shield_health=61 distance=44.300068
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=128 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=128 high=0
+RUNE_ENCOUNTER frame=540 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Defending player_shield=VikingShield shield_health=52 distance=44.463802
+RUNE_ENCOUNTER frame=600 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Defending player_shield=VikingShield shield_health=52 distance=44.471291
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=128 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=128 high=0
+RUNE_ENCOUNTER frame=660 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Defending player_shield=VikingShield shield_health=43 distance=44.640812
+RUNE_ENCOUNTER frame=720 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Defending player_shield=VikingShield shield_health=43 distance=44.639458
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=128 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=128 high=0
+RUNE_ENCOUNTER frame=780 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Defending player_shield=VikingShield shield_health=34 distance=44.807461
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_ENCOUNTER frame=840 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Defending player_shield=VikingShield shield_health=25 distance=44.860809
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=128 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=128 high=0
+RUNE_ENCOUNTER frame=900 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Defending player_shield=VikingShield shield_health=25 distance=44.976257
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_ENCOUNTER frame=960 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Defending player_shield=VikingShield shield_health=16 distance=45.133495
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=128 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=128 high=0
+RUNE_ENCOUNTER frame=1020 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Defending player_shield=VikingShield shield_health=16 distance=45.145840
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=128 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=128 high=0
+RUNE_ENCOUNTER frame=1080 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Defending player_shield=VikingShield shield_health=7 distance=45.315456
+RUNE_ENCOUNTER frame=1140 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Defending player_shield=VikingShield shield_health=7 distance=45.314041
+RUNE_SWEEP_HIT actor=VikingShield1 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=2147483648 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=128 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=128 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=128 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=128 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=128 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_ENCOUNTER frame=1200 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=45.477394
+RUNE_ENCOUNTER frame=1260 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=45.477394
+RUNE_SWEEP_HIT actor=Ragnar0 low=2147483648 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=128 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=128 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=128 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=128 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=128 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_ENCOUNTER frame=1320 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=80 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=46.112164
+RUNE_SWEEP_HIT actor=Ragnar0 low=2147483648 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=128 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=128 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=128 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=128 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=128 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_ENCOUNTER frame=1380 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=60 player_state=PlayerWalking player_proxy=Pain player_shield=None shield_health=0 distance=46.647923
+RUNE_ENCOUNTER frame=1440 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=60 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=46.747547
+RUNE_SWEEP_HIT actor=Ragnar0 low=2147483648 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=128 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=128 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=128 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=128 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=128 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_ENCOUNTER frame=1500 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=40 player_state=PlayerWalking player_proxy=Pain player_shield=None shield_health=0 distance=47.396408
+RUNE_ENCOUNTER frame=1560 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=40 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=47.408794
+RUNE_SWEEP_HIT actor=Ragnar0 low=2147483648 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=128 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=128 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=128 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=128 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=128 high=0
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_ENCOUNTER frame=1620 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=20 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=48.042324
+RUNE_SWEEP_HIT actor=handaxe0 low=2 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=2147483648 high=0
+RUNE_STATS backend=offline-session persistence=none steam_sync=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=64 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=128 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=128 high=0
+RUNE_ENCOUNTER frame=1680 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=0 player_state=Dying player_proxy=Dying player_shield=None shield_health=0 distance=48.045555
+RUNE_SWEEP_HIT actor=Ragnar0 low=8 high=0
+RUNE_SWEEP_HIT actor=RagnarCarcass0 low=128 high=0
+RUNE_SWEEP_HIT actor=RagnarCarcass0 low=128 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=8 high=0
+RUNE_SWEEP_HIT actor=RagnarCarcass0 low=8 high=0
+RUNE_SWEEP_HIT actor=Ragnar0 low=8 high=0
+RUNE_ENCOUNTER frame=1740 enemy_health=70 enemy_state=GoingHome enemy_anim=walkB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=0 player_state=Dying player_proxy=Dying player_shield=None shield_health=0 distance=63.570621
+RUNE_ENCOUNTER frame=1800 enemy_health=70 enemy_state=GoingHome enemy_anim=walkB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=0 player_state=Dying player_proxy=Dying player_shield=None shield_health=0 distance=90.342903
+BOUNDED_RUN_COMPLETE
+Shutting down...
+Saving configurations...
+Closing window...
+Audio device has been shut down

@@ -1,0 +1,21 @@
+Loaded level DM-Hildir.run with game class RuneMultiPlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=?game=RuneI.RuneMultiPlayer
+Base Mutator is DM-Hildir.Mutator0
+Login: PeerOne
+Logged in pawn Ragnar
+Login: PeerTwo
+Logged in pawn Ragnar
+Getting None, None, None, None
+RUNE_NETWORK_READY actors=807 first=Ragnar0 second=Ragnar1
+PREDICTION_GEOMETRY moved=2044 blocked=836 start=443.578,-37.6872,82.1012 current=493,-37.6872,43
+RUNE_NETWORK_PREDICTION_COLLISION_OK moved=2044 blocked=836
+RUNE_KICK_HIT attacker=Ragnar target=Ragnar blocked=1 health_before=100 health_after=100 weight=1.000000
+RUNE_KICK_HIT attacker=Ragnar target=Ragnar blocked=0 health_before=100 health_after=93 weight=1.000000
+RUNE_KICK_HIT attacker=Ragnar target=Ragnar blocked=0 health_before=100 health_after=93 weight=1.000000
+RUNE_KICK_HIT attacker=Ragnar target=Ragnar blocked=0 health_before=100 health_after=93 weight=1.000000
+RUNE_KICK_HIT attacker=Ragnar target=Ragnar blocked=0 health_before=100 health_after=93 weight=1.000000
+OPEN_RUNE_PLAYER_LIFE player=2 life=2 health=100
+RUNE_NETWORK_MELEE_WINDOW_OK cases=12 late_block=1 weapon_window=1 no_rollback=1
+RUNE_NETWORK_ENGINE_OK ticks=480 worlds=430 actions=1 combat=1 distance_first=49.4221 distance_second=86.3469
+OPEN_RUNE_MELEE_WINDOW committed=9 late_blocks=3 cancelled=3 pending=0 mean_wait_ms=34 max_wait_ms=34
+Audio device has been shut down

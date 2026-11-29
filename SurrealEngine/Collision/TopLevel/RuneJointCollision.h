@@ -30,8 +30,9 @@ inline bool Clip(const vec4* planes, const vec3& start, const vec3& end,
         if(enter>leave) return false;
     }
     if(inside) {
-        // Resting contact must allow sliding along, or moving out of, a face.
-        if(closest>=-0.001f && dot(closestNormal,end-start)>=0) return false;
+        // Resting or overlapping contact must always allow moving out of or parallel to
+        // the shallowest face (so flexing/stepped-on tarps never trap a player in place).
+        if(dot(closestNormal,end-start)>=0) return false;
         fraction=0;normal=closestNormal;return true;
     }
     if(enter>=1) return false;

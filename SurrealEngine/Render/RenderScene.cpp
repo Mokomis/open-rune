@@ -57,7 +57,7 @@ void RenderSubsystem::DrawScene()
             {
                 float radius=light->WorldLightRadius();
                 vec3 delta=light->Location()-player->Location(); float dist2=dot(delta,delta);
-                if(radius<8 || dist2<64 || dist2>900.0f*900.0f) continue;
+                if(radius<8 || dist2<64 || dist2>1200.0f*1200.0f) continue;
                 auto effect=light->LightEffect();
                 if(effect==4 || effect==8 || (effect>=12 && effect<=15) || effect==17) continue;
                 float score=(light->LightBrightness()/255.0f)*VertexLight::LightDistanceFalloff(dist2/(radius*radius));
@@ -143,7 +143,7 @@ void RenderSubsystem::DrawScene()
                 if(auto* light=ShadowLights[slot]) {
                     // A visible receiver keeps its light eligible even if the
                     // player steps into shadow or outside that light's radius.
-                    float edge=receivers.count(light)?1.f:std::clamp((900.f-length(light->Location()-player->Location()))/150.f,0.f,1.f);
+                    float edge=receivers.count(light)?1.f:std::clamp((1200.f-length(light->Location()-player->Location()))/200.f,0.f,1.f);
                     strengths[slot]=fade?s.strength*edge*edge*(3-2*edge):1;
                     if(strengths[slot]<=0)ShadowLights[slot]=nullptr;
                 }
@@ -295,6 +295,63 @@ void RenderSubsystem::DrawScene()
                 }
             }
             Device->PrepareModernWater(waterHeight,engine->LevelInfo->TimeSeconds(),vec4(environment,outdoors?1.f:0.f),vec4(direction,std::min(best,1.f)),vec4(lightColor,0));
+            // Emit expanding wake ripples from players and bots wading or splashing in water.
+            {
+                const float now = engine->LevelInfo->TimeSeconds();
+                for (auto& r : WaterRipples) if (now < r.Time || now - r.Time > 3.0f) r = {};
+                auto pushRipple = [&](const vec2& xy, float strength) {
+                    WaterRipples[NextWaterRipple] = { xy, now, std::clamp(strength, 0.2f, 2.0f) };
+                    NextWaterRipple = (NextWaterRipple + 1) & 7;
+                };
+                auto checkPawn = [&](UPawn* pawn) {
+                    if (!pawn || pawn->bDeleteMe() || pawn->Health() <= 0) return;
+                    if (pawn->bHidden() && pawn != engine->viewport->Actor()) return;
+                    const vec3 loc = pawn->Location();
+                    const float ch = std::max(pawn->CollisionHeight(), 24.f);
+                    const float footZ = loc.z - ch, headZ = loc.z + ch;
+                    const bool inWater = (footZ <= waterHeight + 8.f && headZ >= waterHeight - 18.f);
+                    auto prevIt = LastWaterPawnPos.find(pawn);
+                    if (inWater) {
+                        float& lastTime = LastWaterRippleTime[pawn];
+                        if (now < lastTime) lastTime = -10.f;
+                        const float dt = now - lastTime;
+                        bool entered = false;
+                        float stepDist = 0.f;
+                        if (prevIt != LastWaterPawnPos.end()) {
+                            const float prevFootZ = prevIt->second.z - ch;
+                            entered = (prevFootZ > waterHeight + 4.f && footZ <= waterHeight + 4.f);
+                            stepDist = length(loc.xy() - prevIt->second.xy());
+                        } else {
+                            entered = true;
+                        }
+                        if (entered && dt >= 0.08f) {
+                            pushRipple(loc.xy(), 1.65f);
+                            lastTime = now;
+                            LastWaterPawnPos[pawn] = loc;
+                        } else if (stepDist >= 26.f || (stepDist >= 8.f && dt >= 0.14f)) {
+                            const float speed = dt > 0.001f ? stepDist / dt : 0.f;
+                            pushRipple(loc.xy(), 0.85f + std::min(speed * 0.0022f, 0.70f));
+                            lastTime = now;
+                            LastWaterPawnPos[pawn] = loc;
+                        } else if (dt >= 0.85f) {
+                            pushRipple(loc.xy(), 0.48f);
+                            lastTime = now;
+                            LastWaterPawnPos[pawn] = loc;
+                        }
+                    } else {
+                        LastWaterPawnPos[pawn] = loc;
+                    }
+                };
+                UPawn* viewer = engine->viewport ? engine->viewport->Actor() : nullptr;
+                for (UActor* actor : engine->Level->Actors) {
+                    if (auto* pawn = UObject::TryCast<UPawn>(actor)) checkPawn(pawn);
+                }
+                if (viewer) checkPawn(viewer);
+                for (int i = 0; i < 8; ++i) {
+                    const auto& r = WaterRipples[i];
+                    Device->SetWaterRipple(i, vec4(r.Pos.x, r.Pos.y, r.Time, r.Strength));
+                }
+            }
             if(outdoors && WaterSkyTexture) {
                 auto* sky=WaterSkyTexture->GetAnimTexture();UpdateTexture(sky);
                 TextureInfo info;info.CacheID=uint64_t(reinterpret_cast<uintptr_t>(sky));info.Texture=sky;

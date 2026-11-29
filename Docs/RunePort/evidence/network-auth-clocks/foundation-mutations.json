@@ -1,0 +1,22 @@
+[
+  {
+    "mutation": "invalid_magic",
+    "detected": true,
+    "failure": "FAIL line 37: !decode(bad,decoded)"
+  },
+  {
+    "mutation": "duplicate_packet",
+    "detected": true,
+    "failure": "FAIL line 46: !replay.accept(UINT64_MAX-1)"
+  },
+  {
+    "mutation": "expired_pending_state",
+    "detected": true,
+    "failure": "FAIL line 108: delayedConsumer.drain().empty()"
+  },
+  {
+    "mutation": "reliable_starves_state",
+    "detected": true,
+    "failure": "FAIL line 220: stateCount >= 400"
+  }
+]

@@ -1,0 +1,42 @@
+RUNE_UNICODE_CONFIG_OK
+RUNE_JOINT_COLLISION_GEOMETRY_OK
+RUNE_BALLISTIC_ARC_OK
+RUNE_PROPERTY_CACHE_OK
+RUNE_VM_STRUCT_OK
+RUNE_GROUPED_TEXTURE_OK
+RUNE_ANIMATION_PROXY_OK
+RUNE_LAYERED_POSE_OK
+RUNE_STATS backend=offline-session persistence=none steam_sync=0
+RUNE_OFFLINE_SESSION_STATS_OK
+RUNE_JOINT_ROTATION_OK
+RUNE_ATTACHMENT_TRANSFORM_OK
+RUNE_LOOK_AND_POSE_OK
+RUNE_NATIVE_BINDINGS_OK
+RUNE_DYNAMIC_SPRING_OK class=Drum1 joint=2 max_displacement=0.787323 final_displacement=0 bound=5 steps=1200 hz=120
+RUNE_DYNAMIC_FORCE_GUARDS_OK invalid=2 unflagged=1 nonfinite=1
+RUNE_DYNAMIC_ACCELERATOR_OK class=Tree1 joint=3 direction_change=4.38159 mesh_change=1.65373 length_preserved=1 finite=1 steps=600 hz=120
+RUNE_DYNAMIC_RESET_OK velocity_cleared=1 pose_restored=1
+RUNE_CAMPAIGN_WAIT_OK vm_suspend=1 actor_target=1 script_trigger=1 sleep_release=1 guards=4 timeout=1 save_index=384 legacy_read=257
+RUNE_CAMPAIGN_WATER_OK wet_z=-0.625 dry_z=0 same_zone_z=-10.625 horizontal_x=-0.625 crossing=3 no_crossing=2 zero_length=1
+RUNE_CORE_VSIZE2D_OK native=662 xy=5 sign=1 ignores_z=1 vertical_zero=1 fractional=0.5 rope_threshold=1
+Model.FindRegion encountered an empty model: RunePathModel
+RUNE_CAMERA_CURVES_OK catmull_midpoint=1 through_endpoint=1 bspline_midpoint=1 wrapped_rotation=1 integer_rotation=101
+RUNE_CAMERA_OWNER_OK old_alpha=1 rate=1 time_dilation=0.8 default_fov_factor=0.9 flash_scale=0.375 flash_fog=1
+RUNE_CAMERA_EVENTS_OK reached_node_pause=1 timer_resume=1 instant=1 skip=1 reverse=1 equality_threshold=1
+RUNE_CAMERA_END_OK original_callback=1 camera_destroyed=1 temporary_points_destroyed=3 links_restored=1 slots_cleared=1
+RUNE_FALLING_NO_HIT_OK immovable=1 null_hit=1
+RUNE_POLYOBJ_NATIVE_OK transformed_radius=23.8537 majority=1 invisible=1 tie_first=1 animated=1 null=1 empty=1
+RUNE_AUDIO_STOP_ALL_OK active_stopped=2 queued_cleared=1 music_preserved=1 viewport_preserved=1 repeat=1 no_device=1
+RUNE_NEAREST_NAV_OK empty=1 distance3d=1 eligibility_ignored=1 tie_first=1 cutoff=1 original_flee=1 excluded_previous=1
+RUNE_CANVAS_TRANSFORM_OK center=1 axes=1 truncation=1 offscreen=1 near=1 no_frame=1 scaled_ui=1 camera=1
+RUNE_POLYOBJ_WORLD_SURFACE_OK local_index_out_of_range=1 solid_ray=1 nonsolid_ray=1 lighting_anyhit=1
+RUNE_MODEL_OK meshes=25 joints=38 sequences=612 frames=15594 vertices=659 triangles=1319
+RUNE_LEVEL_OK map=HelLift.run actors=1419
+RUNE_POLYOBJ_INVENTORY count=46 collision_models=45
+RUNE_POLYOBJ_GEOMETRY_OK source=AttachPolyobj1 nodes=43 polys=43 ray=1 box_sweep=1 bounds=1
+RUNE_POLYOBJ_OVERLAP_OK candidates=2 reported=2 world_overlap=1
+RUNE_POLYOBJ_ROTATION_OK rotation_only_rehash=1
+RUNE_POLYOBJ_MOTION_OK key=15 linear_quarter=1 endpoint=1 rotation=1 script_completion=1
+RUNE_POLYOBJ_GLIDE_OK smooth_quarter=1 stale_collision=0 moved_bounds=1
+RUNE_POLYOBJ_LEGACY_MOVER_OK keys=8 quarter=1 endpoint=1
+RUNE_PARTICLE_PROBE_OK property_backing=1 emitter_motion=1 alpha_scale=1 callback_replace=3 paused=1 system_coords=1 transformed_convergence=1 coords_clear=2 spawn_delay=1 spewer_growth=1 oneshot_cleanup=1 system_lifespan=1 rope_callback=1 beam_geometry=1 rendered=0

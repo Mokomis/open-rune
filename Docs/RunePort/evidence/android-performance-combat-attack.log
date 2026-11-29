@@ -1,0 +1,48 @@
+Game: Rune Classic (Version: 1.11)
+Loaded Engine settings
+Loaded key bindings
+SHA1Sums of some system files:
+Core.u: 855ddda943e614473ad4d07707745eededf61e16
+Engine.u: 068b818ffbbfa7d698715c1fb727ea521285b3f5
+RUNE_VULKAN_VALIDATION active=1 synchronization=1
+RUNE_VULKAN_OVERLAP enabled=1
+Vulkan device: Adreno (TM) 829
+Vulkan device type: integrated gpu
+Vulkan version: 1.4.295 (api) 512.842.44 (driver)
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+Audio device initialized
+Loaded level Entry.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Entry.Mutator0
+Loaded level DM-Hildir.run with game class RuneMultiPlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is DM-Hildir.Mutator1
+Login: Ragnar
+Logged in pawn Ragnar
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000
+Unknown command: LANGUAGE
+Unknown command: LANGUAGE
+Unknown command: ISADDON
+ANDROID_SWAPCHAIN requested=2520x1680 current=2520x1680 buffer=1680x2520 transform=2
+ANDROID_PRESENT images=5 mode=1
+RUNE_COMBAT_TARGET_SPAWN class=Stool
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_COMBAT_TARGET_BEFORE_FIRE destroyed=0
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.496083
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackA rate=4.750000 frame=0.093570
+RUNE_SWEEP_HIT actor=Stool0 low=0 high=0
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0
+RUNE_SWEEP_HIT actor=LevelInfo0 low=0 high=0
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_COMBAT_TARGET_RESULT destroyed=1
+RUNE_VULKAN_PROFILE uploads_ms=0.010942 acquire_ms=0.026962 encode_ms=0.084571 submit_ms=0.223733 present_ms=0.063313 fence_ms=1.758418 gpu_interval_ms=5.023354 gpu_wait_ms=0.000350 gpu_scene_ms=4.669324 gpu_present_ms=0.353680 gpu_samples=480
+RUNE_RENDER_PROFILE scene_ms=3.020238 unlock_ms=2.269458
+RUNE_PROFILE frames=480 fps=161.515342 mean_ms=6.191362 p50_ms=5.806302 p95_ms=7.784896 pacing_ms=0.000054 tick_ms=0.900253 render_ms=5.291056
+BOUNDED_RUN_COMPLETE
+RUNE_COMBAT_TARGET_FINAL destroyed=1
+Shutting down...
+Saving configurations...
+Closing window...

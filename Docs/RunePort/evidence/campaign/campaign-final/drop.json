@@ -1,0 +1,6 @@
+{
+  "case": "drop",
+  "passed": true,
+  "frames": 1080,
+  "assertion": "RUNE_WEAPON_OK"
+}

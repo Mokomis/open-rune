@@ -1,0 +1,32 @@
+[
+  {
+    "mutation": "action_dedupe",
+    "detected": true,
+    "failure": "FAIL 83: receiver.drainActions(121).empty()"
+  },
+  {
+    "mutation": "stale_held_input",
+    "detected": true,
+    "failure": "FAIL 85: receiver.held(351).held==0"
+  },
+  {
+    "mutation": "stale_admitted_action",
+    "detected": true,
+    "failure": "FAIL 112: busy.feedback().actions.back().status==Admission::Admitted"
+  },
+  {
+    "mutation": "explicit_install_ack",
+    "detected": true,
+    "failure": "FAIL 138: receiver.feedback(220).installed==0"
+  },
+  {
+    "mutation": "entity_generation",
+    "detected": true,
+    "failure": "FAIL 52: !encodeSnapshot(invalid,&s,b)"
+  },
+  {
+    "mutation": "fragment_conflict",
+    "detected": true,
+    "failure": "FAIL 147: !complete.receive(single,2)"
+  }
+]

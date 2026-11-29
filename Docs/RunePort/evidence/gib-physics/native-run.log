@@ -1,0 +1,336 @@
+Game: Rune Classic (Version: 1.11)
+Loaded Engine settings
+Loaded key bindings
+SHA1Sums of some system files:
+Core.u: 855ddda943e614473ad4d07707745eededf61e16
+Engine.u: 068b818ffbbfa7d698715c1fb727ea521285b3f5
+ANDROID_PACING extension=VK_GOOGLE_display_timing
+RUNE_TEXTURE_FILTER requested=8.000000 applied=8.000000
+RUNE_VULKAN_INPASS_RESOLVE enabled=0
+RUNE_VULKAN_OMIT_HIT enabled=1
+RUNE_VULKAN_DISCARD_HIT enabled=0
+RUNE_VULKAN_OVERLAP enabled=1
+Vulkan device: Adreno (TM) 829
+Vulkan device type: integrated gpu
+Vulkan version: 1.4.295 (api) 512.842.44 (driver)
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+RUNE_AUDIO_EFX available=1
+Audio device initialized
+Loaded level Entry.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Entry.Mutator0
+Loaded level DM-Hildir.run with game class RuneMultiPlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is DM-Hildir.Mutator1
+Login: Ragnar
+Logged in pawn Ragnar
+RUNE_UPSCALE mode=native scale=1.000000
+RUNE_WORLD_FEATURES code=167
+RUNE_CLARITY code=16 sharp=0 shadows=2 anisotropy=8.000000
+RUNE_VISUAL mode=original
+RUNE_MENU msaa=2
+RUNE_MENU pacing=1 target_fps=120
+RUNE_AUDIO_HRTF requested=0 active=0 reset=1
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+RUNE_AUDIO_ENV enabled=1 zone=12 wet=0.240000 decay=1.200000[ALSOFT] (WW) D-Bus not supported
+
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_MENU_AUDIO master=100 music=63 effects=75
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000 samples=4
+Unknown command: LANGUAGE
+RUNE_MATERIAL_GENERATED package=Wood texture=Wd27_c size=128x128
+RUNE_MATERIAL_GENERATED package=Wood texture=PLNK1a_c size=128x128
+RUNE_MATERIAL_GENERATED package=Wood texture=Wd25_d size=256x256
+Unknown command: LANGUAGE
+Unknown command: ISADDON
+ANDROID_SWAPCHAIN requested=2520x1680 current=2520x1680 buffer=1680x2520 transform=2
+ANDROID_PACING active=1 initialized=1 target_fps=120 refresh_ns=8333333 library=androidx-2.1.3
+ANDROID_PRESENT images=5 mode=1
+RUNE_GIB_BEGIN controlled_dt=1 surrounding_world_frozen=1 actor_contacts=0 simulation_seconds=8
+RUNE_GIB_HIT class=GibRedMedium toss=0 hz=30 time=0.5 n=0,0,1 vz=-559.667 z=6
+RUNE_GIB_HIT class=GibRedMedium toss=0 hz=30 time=0.8 n=0,0,1 vz=-177.1 z=6
+RUNE_GIB_HIT class=GibRedMedium toss=0 hz=30 time=0.9 n=0,0,1 vz=-77.2033 z=6
+RUNE_GIB_HIT class=GibRedMedium toss=0 hz=30 time=0.966667 n=0,0,1 vz=-38.1723 z=6
+RUNE_GIB_HIT class=GibRedMedium toss=0 hz=30 time=0.966667 n=0,0,1 vz=-38.1723 z=6
+RUNE_GIB_SAMPLE class=GibRedMedium toss=0 hz=30 time=1 x=0 y=0 z=-133 speed=0 physics=0
+RUNE_GIB_SAMPLE class=GibRedMedium toss=0 hz=30 time=2 x=0 y=0 z=-133 speed=0 physics=0
+RUNE_GIB_SAMPLE class=GibRedMedium toss=0 hz=30 time=4 x=0 y=0 z=-133 speed=0 physics=0
+RUNE_GIB_RESULT class=GibRedMedium toss=0 hz=30 first_hit=0.5 hits=5 landed=1 settled=0.966667 peak=0 half_z=-127.839 end_x=0 end_y=0 end_z=-133 end_speed=0 physics=0 state=None max_step=17.5822
+RUNE_GIB_HIT class=GibRedMedium toss=0 hz=60 time=0.483333 n=0,0,1 vz=-555.833 z=6
+RUNE_GIB_HIT class=GibRedMedium toss=0 hz=60 time=0.783333 n=0,0,1 vz=-178.25 z=6
+RUNE_GIB_HIT class=GibRedMedium toss=0 hz=60 time=0.9 n=0,0,1 vz=-80.6917 z=6
+RUNE_GIB_HIT class=GibRedMedium toss=0 hz=60 time=0.95 n=0,0,1 vz=-33.2925 z=6
+RUNE_GIB_HIT class=GibRedMedium toss=0 hz=60 time=0.95 n=0,0,1 vz=-33.2925 z=6
+RUNE_GIB_SAMPLE class=GibRedMedium toss=0 hz=60 time=1 x=0 y=0 z=-133 speed=0 physics=0
+RUNE_GIB_SAMPLE class=GibRedMedium toss=0 hz=60 time=2 x=0 y=0 z=-133 speed=0 physics=0
+RUNE_GIB_SAMPLE class=GibRedMedium toss=0 hz=60 time=4 x=0 y=0 z=-133 speed=0 physics=0
+RUNE_GIB_RESULT class=GibRedMedium toss=0 hz=60 first_hit=0.483333 hits=5 landed=1 settled=0.95 peak=0 half_z=-127.235 end_x=0 end_y=0 end_z=-133 end_speed=0 physics=0 state=None max_step=8.94444
+RUNE_GIB_HIT class=GibRedMedium toss=0 hz=120 time=0.483333 n=0,0,1 vz=-555.833 z=6
+RUNE_GIB_HIT class=GibRedMedium toss=0 hz=120 time=0.775 n=0,0,1 vz=-168.667 z=6
+RUNE_GIB_HIT class=GibRedMedium toss=0 hz=120 time=0.875 n=0,0,1 vz=-64.4 z=6
+RUNE_GIB_HIT class=GibRedMedium toss=0 hz=120 time=0.908333 n=0,0,1 vz=-19.0133 z=6
+RUNE_GIB_HIT class=GibRedMedium toss=0 hz=120 time=0.908333 n=0,0,1 vz=-19.0133 z=6
+RUNE_GIB_SAMPLE class=GibRedMedium toss=0 hz=120 time=1 x=0 y=0 z=-133 speed=0 physics=0
+RUNE_GIB_SAMPLE class=GibRedMedium toss=0 hz=120 time=2 x=0 y=0 z=-133 speed=0 physics=0
+RUNE_GIB_SAMPLE class=GibRedMedium toss=0 hz=120 time=4 x=0 y=0 z=-133 speed=0 physics=0
+RUNE_GIB_RESULT class=GibRedMedium toss=0 hz=120 first_hit=0.483333 hits=5 landed=1 settled=0.908333 peak=0 half_z=-129.471 end_x=0 end_y=0 end_z=-133 end_speed=0 physics=0 state=None max_step=4.55208
+RUNE_GIB_HIT class=GibRedMedium toss=1 hz=30 time=0.733333 n=0,0,1 vz=-603.333 z=5.98519
+RUNE_GIB_HIT class=GibRedMedium toss=1 hz=30 time=0.833333 n=-0.664364,0.747409,0 vz=66 z=17.6753
+RUNE_GIB_SAMPLE class=GibRedMedium toss=1 hz=30 time=1 x=78.0359 y=3.12823 z=-131.837 speed=156.24 physics=2
+RUNE_GIB_HIT class=GibRedMedium toss=1 hz=30 time=1.03333 n=0,0,1 vz=-178.367 z=5.99532
+RUNE_GIB_HIT class=GibRedMedium toss=1 hz=30 time=1.13333 n=0,0,1 vz=-61.49 z=5.99645
+RUNE_GIB_HIT class=GibRedMedium toss=1 hz=30 time=1.2 n=0,0,1 vz=-58.2197 z=5.99964
+RUNE_GIB_HIT class=GibRedMedium toss=1 hz=30 time=1.2 n=0,0,1 vz=-58.2197 z=5.99964
+RUNE_GIB_SAMPLE class=GibRedMedium toss=1 hz=30 time=2 x=78.1916 y=4.44672 z=-133 speed=0 physics=0
+RUNE_GIB_SAMPLE class=GibRedMedium toss=1 hz=30 time=4 x=78.1916 y=4.44672 z=-133 speed=0 physics=0
+RUNE_GIB_RESULT class=GibRedMedium toss=1 hz=30 first_hit=0.733333 hits=6 landed=1 settled=1.2 peak=23.0067 half_z=-28.7334 end_x=78.1916 end_y=4.44672 end_z=-133 end_speed=0 physics=0 state=None max_step=18.8242
+RUNE_GIB_HIT class=GibRedMedium toss=1 hz=60 time=0.733333 n=0,0,1 vz=-603.333 z=5.98519
+RUNE_GIB_HIT class=GibRedMedium toss=1 hz=60 time=0.833333 n=-0.664364,0.747409,0 vz=66 z=19.2721
+RUNE_GIB_SAMPLE class=GibRedMedium toss=1 hz=60 time=1 x=78.3812 y=3.22791 z=-129.222 speed=156.24 physics=2
+RUNE_GIB_HIT class=GibRedMedium toss=1 hz=60 time=1.03333 n=0,0,1 vz=-193.7 z=5.99603
+RUNE_GIB_HIT class=GibRedMedium toss=1 hz=60 time=1.13333 n=0,0,1 vz=-56.89 z=5.99586
+RUNE_GIB_HIT class=GibRedMedium toss=1 hz=60 time=1.13333 n=0,0,1 vz=-56.89 z=5.99586
+RUNE_GIB_SAMPLE class=GibRedMedium toss=1 hz=60 time=2 x=78.5357 y=4.53668 z=-133.004 speed=0 physics=0
+RUNE_GIB_SAMPLE class=GibRedMedium toss=1 hz=60 time=4 x=78.5357 y=4.53668 z=-133.004 speed=0 physics=0
+RUNE_GIB_RESULT class=GibRedMedium toss=1 hz=60 first_hit=0.733333 hits=5 landed=1 settled=1.13333 peak=23.0833 half_z=-28.5417 end_x=78.5357 end_y=4.53668 end_z=-133.004 end_speed=0 physics=0 state=None max_step=9.87773
+RUNE_GIB_HIT class=GibRedMedium toss=1 hz=120 time=0.733333 n=0,0,1 vz=-603.333 z=5.98519
+RUNE_GIB_HIT class=GibRedMedium toss=1 hz=120 time=0.85 n=-0.664364,0.747409,0 vz=46.8334 z=19.6717
+RUNE_GIB_SAMPLE class=GibRedMedium toss=1 hz=120 time=1 x=77.9859 y=2.70593 z=-128.379 speed=147.666 physics=2
+RUNE_GIB_HIT class=GibRedMedium toss=1 hz=120 time=1.03333 n=0,0,1 vz=-185.075 z=5.99566
+RUNE_GIB_HIT class=GibRedMedium toss=1 hz=120 time=1.13333 n=0,0,1 vz=-59.4775 z=5.99621
+RUNE_GIB_HIT class=GibRedMedium toss=1 hz=120 time=1.13333 n=0,0,1 vz=-59.4775 z=5.99621
+RUNE_GIB_SAMPLE class=GibRedMedium toss=1 hz=120 time=2 x=78.1226 y=3.86353 z=-133.004 speed=0 physics=0
+RUNE_GIB_SAMPLE class=GibRedMedium toss=1 hz=120 time=4 x=78.1226 y=3.86353 z=-133.004 speed=0 physics=0
+RUNE_GIB_RESULT class=GibRedMedium toss=1 hz=120 first_hit=0.733333 hits=5 landed=1 settled=1.13333 peak=24.0451 half_z=-26.1458 end_x=78.1226 end_y=3.86353 end_z=-133.004 end_speed=0 physics=0 state=None max_step=5.0176
+RUNE_GIB_HIT class=GoblinBHead toss=0 hz=30 time=0.5 n=0,0,1 vz=-559.667 z=7
+RUNE_GIB_HIT class=GoblinBHead toss=0 hz=30 time=0.5 n=0,0,1 vz=-575 z=7
+RUNE_GIB_SAMPLE class=GoblinBHead toss=0 hz=30 time=1 x=0 y=0 z=-120.482 speed=258.75 physics=2
+RUNE_GIB_HIT class=GoblinBHead toss=0 hz=30 time=1.06667 n=0,0,1 vz=-320.083 z=7
+RUNE_GIB_HIT class=GoblinBHead toss=0 hz=30 time=1.36667 n=0,0,1 vz=-168.954 z=7
+RUNE_GIB_HIT class=GoblinBHead toss=0 hz=30 time=1.53333 n=0,0,1 vz=-114.075 z=7
+RUNE_GIB_HIT class=GoblinBHead toss=0 hz=30 time=1.66667 n=0,0,1 vz=-75.2586 z=7
+RUNE_GIB_HIT class=GoblinBHead toss=0 hz=30 time=1.73333 n=0,0,1 vz=-50.6078 z=7
+RUNE_GIB_SAMPLE class=GoblinBHead toss=0 hz=30 time=2 x=0 y=0 z=-132 speed=50.6078 physics=0
+RUNE_GIB_SAMPLE class=GoblinBHead toss=0 hz=30 time=4 x=0 y=0 z=-132 speed=50.6078 physics=0
+RUNE_GIB_RESULT class=GoblinBHead toss=0 hz=30 first_hit=0.5 hits=7 landed=1 settled=1.73333 peak=0 half_z=-129.873 end_x=0 end_y=0 end_z=-132 end_speed=50.6078 physics=0 state=Pickup max_step=17.5822
+RUNE_GIB_HIT class=GoblinBHead toss=0 hz=60 time=0.483333 n=0,0,1 vz=-555.833 z=7
+RUNE_GIB_HIT class=GoblinBHead toss=0 hz=60 time=0.5 n=0,0,1 vz=-575 z=7
+RUNE_GIB_SAMPLE class=GoblinBHead toss=0 hz=60 time=1 x=0 y=0 z=-120.111 speed=258.75 physics=2
+RUNE_GIB_HIT class=GoblinBHead toss=0 hz=60 time=1.05 n=0,0,1 vz=-316.25 z=7
+RUNE_GIB_HIT class=GoblinBHead toss=0 hz=60 time=1.35 n=0,0,1 vz=-171.063 z=7
+RUNE_GIB_HIT class=GoblinBHead toss=0 hz=60 time=1.53333 n=0,0,1 vz=-116.749 z=7
+RUNE_GIB_HIT class=GoblinBHead toss=0 hz=60 time=1.65 n=0,0,1 vz=-69.9548 z=7
+RUNE_GIB_HIT class=GoblinBHead toss=0 hz=60 time=1.71667 n=0,0,1 vz=-38.1916 z=7
+RUNE_GIB_SAMPLE class=GoblinBHead toss=0 hz=60 time=2 x=0 y=0 z=-132 speed=38.1916 physics=0
+RUNE_GIB_SAMPLE class=GoblinBHead toss=0 hz=60 time=4 x=0 y=0 z=-132 speed=38.1916 physics=0
+RUNE_GIB_RESULT class=GoblinBHead toss=0 hz=60 first_hit=0.483333 hits=7 landed=1 settled=1.71667 peak=0 half_z=-129.694 end_x=0 end_y=0 end_z=-132 end_speed=38.1916 physics=0 state=Pickup max_step=8.94444
+RUNE_GIB_HIT class=GoblinBHead toss=0 hz=120 time=0.475 n=0,0,1 vz=-546.25 z=7
+RUNE_GIB_HIT class=GoblinBHead toss=0 hz=120 time=0.483333 n=0,0,1 vz=-555.833 z=7
+RUNE_GIB_SAMPLE class=GoblinBHead toss=0 hz=120 time=1 x=0 y=0 z=-125.478 speed=288.458 physics=2
+RUNE_GIB_HIT class=GoblinBHead toss=0 hz=120 time=1.025 n=0,0,1 vz=-317.208 z=7
+RUNE_GIB_HIT class=GoblinBHead toss=0 hz=120 time=1.33333 n=0,0,1 vz=-180.119 z=7
+RUNE_GIB_HIT class=GoblinBHead toss=0 hz=120 time=1.50833 n=0,0,1 vz=-102.185 z=7
+RUNE_GIB_HIT class=GoblinBHead toss=0 hz=120 time=1.60833 n=0,0,1 vz=-58.7984 z=7
+RUNE_GIB_SAMPLE class=GoblinBHead toss=0 hz=120 time=2 x=0 y=0 z=-132 speed=58.7984 physics=0
+RUNE_GIB_SAMPLE class=GoblinBHead toss=0 hz=120 time=4 x=0 y=0 z=-132 speed=58.7984 physics=0
+RUNE_GIB_RESULT class=GoblinBHead toss=0 hz=120 first_hit=0.475 hits=6 landed=1 settled=1.60833 peak=0 half_z=-122.603 end_x=0 end_y=0 end_z=-132 end_speed=58.7984 physics=0 state=Pickup max_step=4.47222
+RUNE_GIB_HIT class=GoblinBHead toss=1 hz=30 time=0.733333 n=0,0,1 vz=-588 z=6.98443
+RUNE_GIB_HIT class=GoblinBHead toss=1 hz=30 time=0.766667 n=-0.664364,0.747409,0 vz=-626.333 z=7.70403
+RUNE_GIB_HIT class=GoblinBHead toss=1 hz=30 time=0.766667 n=0,0,1 vz=-344.483 z=6.98624
+RUNE_GIB_HIT class=GoblinBHead toss=1 hz=30 time=0.766667 n=-0.664364,0.747409,0 vz=189.466 z=7.70417
+RUNE_GIB_HIT class=GoblinBHead toss=1 hz=30 time=0.766667 n=0,0,1 vz=104.206 z=6.98624
+RUNE_GIB_HIT class=GoblinBHead toss=1 hz=30 time=0.766667 n=-0.664364,0.747409,0 vz=-57.3134 z=7.70417
+RUNE_GIB_HIT class=GoblinBHead toss=1 hz=30 time=0.766667 n=0,0,1 vz=-46.8557 z=6.98624
+RUNE_GIB_HIT class=GoblinBHead toss=1 hz=30 time=0.766667 n=0,0,1 vz=60 z=6.99371
+RUNE_GIB_HIT class=GoblinBHead toss=1 hz=30 time=0.8 n=0,0,1 vz=-56 z=6.99866
+RUNE_GIB_HIT class=GoblinBHead toss=1 hz=30 time=0.9 n=0,0,1 vz=-55 z=6.99861
+RUNE_GIB_HIT class=GoblinBHead toss=1 hz=30 time=1 n=0,0,1 vz=-70.3333 z=6.99915
+RUNE_GIB_SAMPLE class=GoblinBHead toss=1 hz=30 time=1 x=76.1226 y=1.32977 z=-131.782 speed=38.7133 physics=2
+RUNE_GIB_HIT class=GoblinBHead toss=1 hz=30 time=1.06667 n=0,0,1 vz=-37.9833 z=6.99912
+RUNE_GIB_SAMPLE class=GoblinBHead toss=1 hz=30 time=2 x=76.1929 y=1.92535 z=-132 speed=55.0211 physics=0
+RUNE_GIB_SAMPLE class=GoblinBHead toss=1 hz=30 time=4 x=76.1929 y=1.92535 z=-132 speed=55.0211 physics=0
+RUNE_GIB_RESULT class=GoblinBHead toss=1 hz=30 first_hit=0.733333 hits=15 landed=1 settled=1.36667 peak=23.0067 half_z=-28.7334 end_x=76.1929 end_y=1.92535 end_z=-132 end_speed=55.0211 physics=0 state=Pickup max_step=18.8242
+RUNE_GIB_HIT class=GoblinBHead toss=1 hz=60 time=0.733333 n=0,0,1 vz=-603.333 z=6.9852
+RUNE_GIB_HIT class=GoblinBHead toss=1 hz=60 time=0.75 n=0,0,1 vz=-622.5 z=6.98608
+RUNE_GIB_HIT class=GoblinBHead toss=1 hz=60 time=0.75 n=-0.664364,0.747409,0 vz=342.375 z=9.74342
+RUNE_GIB_HIT class=GoblinBHead toss=1 hz=60 time=0.75 n=0,0,1 vz=188.306 z=6.98608
+RUNE_GIB_HIT class=GoblinBHead toss=1 hz=60 time=0.75 n=-0.664364,0.747409,0 vz=-103.568 z=9.74331
+RUNE_GIB_HIT class=GoblinBHead toss=1 hz=60 time=0.75 n=0,0,1 vz=-56.9627 z=6.98608
+RUNE_GIB_HIT class=GoblinBHead toss=1 hz=60 time=0.766667 n=-0.664364,0.747409,0 vz=40.8333 z=9.74331
+RUNE_GIB_HIT class=GoblinBHead toss=1 hz=60 time=0.766667 n=-0.664364,0.747409,0 vz=22.4583 z=10.8094
+RUNE_GIB_HIT class=GoblinBHead toss=1 hz=60 time=0.783333 n=-0.664364,0.747409,0 vz=-6.81458 z=11.785
+RUNE_GIB_HIT class=GoblinBHead toss=1 hz=60 time=0.783333 n=-0.664364,0.747409,0 vz=-3.74802 z=11.6714
+RUNE_GIB_HIT class=GoblinBHead toss=1 hz=60 time=0.783333 n=-0.664364,0.747409,0 vz=-2.06141 z=11.5449
+RUNE_GIB_HIT class=GoblinBHead toss=1 hz=60 time=0.866667 n=0,0,1 vz=-96.9671 z=6.99999
+RUNE_GIB_SAMPLE class=GoblinBHead toss=1 hz=60 time=1 x=76.9851 y=1.40002 z=-131.114 speed=4.41808 physics=2
+RUNE_GIB_SAMPLE class=GoblinBHead toss=1 hz=60 time=2 x=76.9925 y=1.46246 z=-132 speed=35.8751 physics=0
+RUNE_GIB_SAMPLE class=GoblinBHead toss=1 hz=60 time=4 x=76.9925 y=1.46246 z=-132 speed=35.8751 physics=0
+RUNE_GIB_RESULT class=GoblinBHead toss=1 hz=60 first_hit=0.733333 hits=18 landed=1 settled=1.41667 peak=23.0833 half_z=-28.5417 end_x=76.9925 end_y=1.46246 end_z=-132 end_speed=35.8751 physics=0 state=Pickup max_step=9.87773
+RUNE_GIB_HIT class=GoblinBHead toss=1 hz=120 time=0.733333 n=0,0,1 vz=-603.333 z=6.98519
+RUNE_GIB_HIT class=GoblinBHead toss=1 hz=120 time=0.741667 n=0,0,1 vz=-612.917 z=6.98565
+RUNE_GIB_HIT class=GoblinBHead toss=1 hz=120 time=0.741667 n=-0.664364,0.747409,0 vz=337.104 z=7.90704
+RUNE_GIB_HIT class=GoblinBHead toss=1 hz=120 time=0.741667 n=0,0,1 vz=185.407 z=6.98564
+RUNE_GIB_HIT class=GoblinBHead toss=1 hz=120 time=0.741667 n=-0.664364,0.747409,0 vz=-101.974 z=7.29502
+RUNE_GIB_HIT class=GoblinBHead toss=1 hz=120 time=0.741667 n=0,0,1 vz=-56.0857 z=6.98564
+RUNE_GIB_HIT class=GoblinBHead toss=1 hz=120 time=0.75 n=-0.664364,0.747409,0 vz=50.4167 z=7.29479
+RUNE_GIB_HIT class=GoblinBHead toss=1 hz=120 time=0.75 n=-0.664364,0.747409,0 vz=27.7292 z=8.02876
+RUNE_GIB_HIT class=GoblinBHead toss=1 hz=120 time=0.758333 n=-0.664364,0.747409,0 vz=5.66771 z=8.55521
+RUNE_GIB_HIT class=GoblinBHead toss=1 hz=120 time=0.758333 n=-0.664364,0.747409,0 vz=3.11724 z=8.60244
+RUNE_GIB_HIT class=GoblinBHead toss=1 hz=120 time=0.758333 n=-0.664364,0.747409,0 vz=1.71448 z=8.64967
+RUNE_GIB_HIT class=GoblinBHead toss=1 hz=120 time=0.758333 n=-0.664364,0.747409,0 vz=0.942965 z=8.6969
+RUNE_GIB_SAMPLE class=GoblinBHead toss=1 hz=120 time=1 x=76.0676 y=0.489258 z=-130.975 speed=40.8334 physics=2
+RUNE_GIB_SAMPLE class=GoblinBHead toss=1 hz=120 time=2 x=76.07 y=0.510681 z=-132 speed=31.5625 physics=0
+RUNE_GIB_SAMPLE class=GoblinBHead toss=1 hz=120 time=4 x=76.07 y=0.510681 z=-132 speed=31.5625 physics=0
+RUNE_GIB_RESULT class=GoblinBHead toss=1 hz=120 first_hit=0.733333 hits=21 landed=1 settled=1.41667 peak=24.0451 half_z=-26.1458 end_x=76.07 end_y=0.510681 end_z=-132 end_speed=31.5625 physics=0 state=Pickup max_step=5.0176
+RUNE_GIB_HIT class=goblinlarm toss=0 hz=30 time=0.166667 n=0,0,1 vz=-176.333 z=126
+RUNE_GIB_HIT class=goblinlarm toss=0 hz=30 time=0.166667 n=0,0,1 vz=-191.667 z=126
+RUNE_GIB_HIT class=goblinlarm toss=0 hz=30 time=0.366667 n=0,0,1 vz=-109.25 z=126
+RUNE_GIB_HIT class=goblinlarm toss=0 hz=30 time=0.466667 n=0,0,1 vz=-70.2458 z=126
+RUNE_GIB_HIT class=goblinlarm toss=0 hz=30 time=0.566667 n=0,0,1 vz=-61.0315 z=126
+RUNE_GIB_HIT class=goblinlarm toss=0 hz=30 time=0.6 n=0,0,1 vz=-20.0994 z=126
+RUNE_GIB_HIT class=goblinlarm toss=0 hz=30 time=0.7 n=0,0,1 vz=-55 z=126
+RUNE_GIB_HIT class=goblinlarm toss=0 hz=30 time=0.8 n=0,0,1 vz=-55 z=126
+RUNE_GIB_SAMPLE class=goblinlarm toss=0 hz=30 time=1 x=0 y=0 z=-13 speed=55 physics=0
+RUNE_GIB_SAMPLE class=goblinlarm toss=0 hz=30 time=2 x=0 y=0 z=-13 speed=55 physics=0
+RUNE_GIB_SAMPLE class=goblinlarm toss=0 hz=30 time=4 x=0 y=0 z=-13 speed=55 physics=0
+RUNE_GIB_RESULT class=goblinlarm toss=0 hz=30 first_hit=0.166667 hits=8 landed=1 settled=0.8 peak=0 half_z=-12.0362 end_x=0 end_y=0 end_z=-13 end_speed=55 physics=0 state=Pickup max_step=4.80444
+RUNE_GIB_HIT class=goblinlarm toss=0 hz=60 time=0.15 n=0,0,1 vz=-172.5 z=126
+RUNE_GIB_HIT class=goblinlarm toss=0 hz=60 time=0.166667 n=0,0,1 vz=-191.667 z=126
+RUNE_GIB_HIT class=goblinlarm toss=0 hz=60 time=0.35 n=0,0,1 vz=-105.417 z=126
+RUNE_GIB_HIT class=goblinlarm toss=0 hz=60 time=0.466667 n=0,0,1 vz=-76.1875 z=126
+RUNE_GIB_HIT class=goblinlarm toss=0 hz=60 time=0.55 n=0,0,1 vz=-53.9302 z=126
+RUNE_GIB_HIT class=goblinlarm toss=0 hz=60 time=0.65 n=0,0,1 vz=-55 z=126
+RUNE_GIB_HIT class=goblinlarm toss=0 hz=60 time=0.75 n=0,0,1 vz=-55 z=126
+RUNE_GIB_SAMPLE class=goblinlarm toss=0 hz=60 time=1 x=0 y=0 z=-13 speed=55 physics=0
+RUNE_GIB_SAMPLE class=goblinlarm toss=0 hz=60 time=2 x=0 y=0 z=-13 speed=55 physics=0
+RUNE_GIB_SAMPLE class=goblinlarm toss=0 hz=60 time=4 x=0 y=0 z=-13 speed=55 physics=0
+RUNE_GIB_RESULT class=goblinlarm toss=0 hz=60 first_hit=0.15 hits=7 landed=1 settled=0.75 peak=0 half_z=-11.972 end_x=0 end_y=0 end_z=-13 end_speed=55 physics=0 state=Pickup max_step=2.55556
+RUNE_GIB_HIT class=goblinlarm toss=0 hz=120 time=0.15 n=0,0,1 vz=-172.5 z=126
+RUNE_GIB_HIT class=goblinlarm toss=0 hz=120 time=0.158333 n=0,0,1 vz=-182.083 z=126
+RUNE_GIB_HIT class=goblinlarm toss=0 hz=120 time=0.333333 n=0,0,1 vz=-101.104 z=126
+RUNE_GIB_HIT class=goblinlarm toss=0 hz=120 time=0.441667 n=0,0,1 vz=-68.976 z=126
+RUNE_GIB_HIT class=goblinlarm toss=0 hz=120 time=0.508333 n=0,0,1 vz=-38.7299 z=126
+RUNE_GIB_HIT class=goblinlarm toss=0 hz=120 time=0.608333 n=0,0,1 vz=-55 z=126
+RUNE_GIB_HIT class=goblinlarm toss=0 hz=120 time=0.716667 n=0,0,1 vz=-64.5834 z=126
+RUNE_GIB_HIT class=goblinlarm toss=0 hz=120 time=0.775 n=0,0,1 vz=-31.5625 z=126
+RUNE_GIB_SAMPLE class=goblinlarm toss=0 hz=120 time=1 x=0 y=0 z=-13 speed=31.5625 physics=0
+RUNE_GIB_SAMPLE class=goblinlarm toss=0 hz=120 time=2 x=0 y=0 z=-13 speed=31.5625 physics=0
+RUNE_GIB_SAMPLE class=goblinlarm toss=0 hz=120 time=4 x=0 y=0 z=-13 speed=31.5625 physics=0
+RUNE_GIB_RESULT class=goblinlarm toss=0 hz=120 first_hit=0.15 hits=8 landed=1 settled=0.775 peak=0 half_z=-12.9902 end_x=0 end_y=0 end_z=-13 end_speed=31.5625 physics=0 state=Pickup max_step=1.35764
+RUNE_GIB_HIT class=goblinlarm toss=1 hz=30 time=0.266667 n=-0.664364,0.747409,0 vz=-51.3334 z=161.062
+RUNE_GIB_HIT class=goblinlarm toss=1 hz=30 time=0.266667 n=-0.664364,0.747409,0 vz=-66.6667 z=158.875
+RUNE_GIB_HIT class=goblinlarm toss=1 hz=30 time=0.466667 n=0,0,1 vz=-266.667 z=125.977
+RUNE_GIB_SAMPLE class=goblinlarm toss=1 hz=30 time=1 x=30.3247 y=30.9852 z=-100.882 speed=467.646 physics=2
+RUNE_GIB_HIT class=goblinlarm toss=1 hz=30 time=1.06667 n=0,0,1 vz=-543.333 z=10.9983
+RUNE_GIB_HIT class=goblinlarm toss=1 hz=30 time=1.6 n=0,0,1 vz=-299.167 z=10.9983
+RUNE_GIB_HIT class=goblinlarm toss=1 hz=30 time=1.86667 n=0,0,1 vz=-157.458 z=10.9981
+RUNE_GIB_SAMPLE class=goblinlarm toss=1 hz=30 time=2 x=32.055 y=45.6424 z=-126.959 speed=66.9208 physics=2
+RUNE_GIB_HIT class=goblinlarm toss=1 hz=30 time=2.03333 n=0,0,1 vz=-89.7313 z=10.9983
+RUNE_GIB_HIT class=goblinlarm toss=1 hz=30 time=2.13333 n=0,0,1 vz=-65.6478 z=10.999
+RUNE_GIB_HIT class=goblinlarm toss=1 hz=30 time=2.2 n=0,0,1 vz=-40.5604 z=10.9992
+RUNE_GIB_SAMPLE class=goblinlarm toss=1 hz=30 time=4 x=32.1283 y=46.2631 z=-128.001 speed=40.5889 physics=0
+RUNE_GIB_RESULT class=goblinlarm toss=1 hz=30 first_hit=0.266667 hits=9 landed=1 settled=2.2 peak=23.0067 half_z=-6.31558 end_x=32.1283 end_y=46.2631 end_z=-128.001 end_speed=40.5889 physics=0 state=Pickup max_step=16.5574
+RUNE_GIB_HIT class=goblinlarm toss=1 hz=60 time=0.25 n=-0.664364,0.747409,0 vz=-47.5001 z=161.182
+RUNE_GIB_HIT class=goblinlarm toss=1 hz=60 time=0.266667 n=-0.664364,0.747409,0 vz=-66.6667 z=159.434
+RUNE_GIB_HIT class=goblinlarm toss=1 hz=60 time=0.466667 n=0,0,1 vz=-266.667 z=125.977
+RUNE_GIB_SAMPLE class=goblinlarm toss=1 hz=60 time=1 x=30.3462 y=31.1662 z=-99.5972 speed=467.646 physics=2
+RUNE_GIB_HIT class=goblinlarm toss=1 hz=60 time=1.06667 n=0,0,1 vz=-543.333 z=10.9983
+RUNE_GIB_HIT class=goblinlarm toss=1 hz=60 time=1.58333 n=0,0,1 vz=-295.333 z=10.9983
+RUNE_GIB_HIT class=goblinlarm toss=1 hz=60 time=1.88333 n=0,0,1 vz=-182.567 z=10.9986
+RUNE_GIB_SAMPLE class=goblinlarm toss=1 hz=60 time=2 x=32.0909 y=45.9424 z=-124.054 speed=34.1281 physics=2
+RUNE_GIB_HIT class=goblinlarm toss=1 hz=60 time=2.06667 n=0,0,1 vz=-110.422 z=10.9989
+RUNE_GIB_HIT class=goblinlarm toss=1 hz=60 time=2.16667 n=0,0,1 vz=-54.2681 z=10.9986
+RUNE_GIB_SAMPLE class=goblinlarm toss=1 hz=60 time=4 x=32.1707 y=46.6192 z=-128.001 speed=54.3386 physics=0
+RUNE_GIB_RESULT class=goblinlarm toss=1 hz=60 first_hit=0.25 hits=8 landed=1 settled=2.16667 peak=23.0833 half_z=-5.22224 end_x=32.1707 end_y=46.6192 end_z=-128.001 end_speed=54.3386 physics=0 state=Pickup max_step=8.75064
+RUNE_GIB_HIT class=goblinlarm toss=1 hz=120 time=0.241667 n=-0.664364,0.747409,0 vz=-37.9166 z=162.369
+RUNE_GIB_HIT class=goblinlarm toss=1 hz=120 time=0.25 n=-0.664364,0.747409,0 vz=-47.5 z=161.668
+RUNE_GIB_HIT class=goblinlarm toss=1 hz=120 time=0.475 n=0,0,1 vz=-284.875 z=125.98
+RUNE_GIB_SAMPLE class=goblinlarm toss=1 hz=120 time=1 x=28.5621 y=30.1738 z=-90.2812 speed=448.091 physics=2
+RUNE_GIB_HIT class=goblinlarm toss=1 hz=120 time=1.08333 n=0,0,1 vz=-542.902 z=10.9983
+RUNE_GIB_HIT class=goblinlarm toss=1 hz=120 time=1.6 n=0,0,1 vz=-295.57 z=10.9983
+RUNE_GIB_HIT class=goblinlarm toss=1 hz=120 time=1.88333 n=0,0,1 vz=-163.27 z=10.9983
+RUNE_GIB_SAMPLE class=goblinlarm toss=1 hz=120 time=2 x=30.2927 y=44.8365 z=-124.642 speed=44.6529 physics=2
+RUNE_GIB_HIT class=goblinlarm toss=1 hz=120 time=2.05 n=0,0,1 vz=-101.868 z=10.9987
+RUNE_GIB_HIT class=goblinlarm toss=1 hz=120 time=2.15 n=0,0,1 vz=-58.9724 z=10.9988
+RUNE_GIB_SAMPLE class=goblinlarm toss=1 hz=120 time=4 x=30.3578 y=45.3879 z=-128.001 speed=59.0373 physics=0
+RUNE_GIB_RESULT class=goblinlarm toss=1 hz=120 first_hit=0.241667 hits=8 landed=1 settled=2.15 peak=24.0451 half_z=-8.10101 end_x=30.3578 end_y=45.3879 end_z=-128.001 end_speed=59.0373 physics=0 state=Pickup max_step=4.45147
+RUNE_GIB_HIT class=goblinrarm toss=0 hz=30 time=0.166667 n=0,0,1 vz=-176.333 z=126
+RUNE_GIB_HIT class=goblinrarm toss=0 hz=30 time=0.166667 n=0,0,1 vz=-191.667 z=126
+RUNE_GIB_HIT class=goblinrarm toss=0 hz=30 time=0.366667 n=0,0,1 vz=-109.25 z=126
+RUNE_GIB_HIT class=goblinrarm toss=0 hz=30 time=0.466667 n=0,0,1 vz=-70.2458 z=126
+RUNE_GIB_HIT class=goblinrarm toss=0 hz=30 time=0.566667 n=0,0,1 vz=-61.0315 z=126
+RUNE_GIB_HIT class=goblinrarm toss=0 hz=30 time=0.6 n=0,0,1 vz=-20.0994 z=126
+RUNE_GIB_HIT class=goblinrarm toss=0 hz=30 time=0.7 n=0,0,1 vz=-55 z=126
+RUNE_GIB_HIT class=goblinrarm toss=0 hz=30 time=0.8 n=0,0,1 vz=-55 z=126
+RUNE_GIB_SAMPLE class=goblinrarm toss=0 hz=30 time=1 x=0 y=0 z=-13 speed=55 physics=0
+RUNE_GIB_SAMPLE class=goblinrarm toss=0 hz=30 time=2 x=0 y=0 z=-13 speed=55 physics=0
+RUNE_GIB_SAMPLE class=goblinrarm toss=0 hz=30 time=4 x=0 y=0 z=-13 speed=55 physics=0
+RUNE_GIB_RESULT class=goblinrarm toss=0 hz=30 first_hit=0.166667 hits=8 landed=1 settled=0.8 peak=0 half_z=-12.0362 end_x=0 end_y=0 end_z=-13 end_speed=55 physics=0 state=Pickup max_step=4.80444
+RUNE_GIB_HIT class=goblinrarm toss=0 hz=60 time=0.15 n=0,0,1 vz=-172.5 z=126
+RUNE_GIB_HIT class=goblinrarm toss=0 hz=60 time=0.166667 n=0,0,1 vz=-191.667 z=126
+RUNE_GIB_HIT class=goblinrarm toss=0 hz=60 time=0.35 n=0,0,1 vz=-105.417 z=126
+RUNE_GIB_HIT class=goblinrarm toss=0 hz=60 time=0.466667 n=0,0,1 vz=-76.1875 z=126
+RUNE_GIB_HIT class=goblinrarm toss=0 hz=60 time=0.55 n=0,0,1 vz=-53.9302 z=126
+RUNE_GIB_HIT class=goblinrarm toss=0 hz=60 time=0.65 n=0,0,1 vz=-55 z=126
+RUNE_GIB_HIT class=goblinrarm toss=0 hz=60 time=0.75 n=0,0,1 vz=-55 z=126
+RUNE_GIB_SAMPLE class=goblinrarm toss=0 hz=60 time=1 x=0 y=0 z=-13 speed=55 physics=0
+RUNE_GIB_SAMPLE class=goblinrarm toss=0 hz=60 time=2 x=0 y=0 z=-13 speed=55 physics=0
+RUNE_GIB_SAMPLE class=goblinrarm toss=0 hz=60 time=4 x=0 y=0 z=-13 speed=55 physics=0
+RUNE_GIB_RESULT class=goblinrarm toss=0 hz=60 first_hit=0.15 hits=7 landed=1 settled=0.75 peak=0 half_z=-11.972 end_x=0 end_y=0 end_z=-13 end_speed=55 physics=0 state=Pickup max_step=2.55556
+RUNE_GIB_HIT class=goblinrarm toss=0 hz=120 time=0.15 n=0,0,1 vz=-172.5 z=126
+RUNE_GIB_HIT class=goblinrarm toss=0 hz=120 time=0.158333 n=0,0,1 vz=-182.083 z=126
+RUNE_GIB_HIT class=goblinrarm toss=0 hz=120 time=0.333333 n=0,0,1 vz=-101.104 z=126
+RUNE_GIB_HIT class=goblinrarm toss=0 hz=120 time=0.441667 n=0,0,1 vz=-68.976 z=126
+RUNE_GIB_HIT class=goblinrarm toss=0 hz=120 time=0.508333 n=0,0,1 vz=-38.7299 z=126
+RUNE_GIB_HIT class=goblinrarm toss=0 hz=120 time=0.608333 n=0,0,1 vz=-55 z=126
+RUNE_GIB_HIT class=goblinrarm toss=0 hz=120 time=0.716667 n=0,0,1 vz=-64.5834 z=126
+RUNE_GIB_HIT class=goblinrarm toss=0 hz=120 time=0.775 n=0,0,1 vz=-31.5625 z=126
+RUNE_GIB_SAMPLE class=goblinrarm toss=0 hz=120 time=1 x=0 y=0 z=-13 speed=31.5625 physics=0
+RUNE_GIB_SAMPLE class=goblinrarm toss=0 hz=120 time=2 x=0 y=0 z=-13 speed=31.5625 physics=0
+RUNE_GIB_SAMPLE class=goblinrarm toss=0 hz=120 time=4 x=0 y=0 z=-13 speed=31.5625 physics=0
+RUNE_GIB_RESULT class=goblinrarm toss=0 hz=120 first_hit=0.15 hits=8 landed=1 settled=0.775 peak=0 half_z=-12.9902 end_x=0 end_y=0 end_z=-13 end_speed=31.5625 physics=0 state=Pickup max_step=1.35764
+RUNE_GIB_HIT class=goblinrarm toss=1 hz=30 time=0.266667 n=-0.664364,0.747409,0 vz=-51.3334 z=161.062
+RUNE_GIB_HIT class=goblinrarm toss=1 hz=30 time=0.266667 n=-0.664364,0.747409,0 vz=-66.6667 z=158.875
+RUNE_GIB_HIT class=goblinrarm toss=1 hz=30 time=0.466667 n=0,0,1 vz=-266.667 z=125.977
+RUNE_GIB_SAMPLE class=goblinrarm toss=1 hz=30 time=1 x=30.3247 y=30.9852 z=-100.882 speed=467.646 physics=2
+RUNE_GIB_HIT class=goblinrarm toss=1 hz=30 time=1.06667 n=0,0,1 vz=-543.333 z=10.9983
+RUNE_GIB_HIT class=goblinrarm toss=1 hz=30 time=1.6 n=0,0,1 vz=-299.167 z=10.9983
+RUNE_GIB_HIT class=goblinrarm toss=1 hz=30 time=1.86667 n=0,0,1 vz=-157.458 z=10.9981
+RUNE_GIB_SAMPLE class=goblinrarm toss=1 hz=30 time=2 x=32.055 y=45.6424 z=-126.959 speed=66.9208 physics=2
+RUNE_GIB_HIT class=goblinrarm toss=1 hz=30 time=2.03333 n=0,0,1 vz=-89.7313 z=10.9983
+RUNE_GIB_HIT class=goblinrarm toss=1 hz=30 time=2.13333 n=0,0,1 vz=-65.6478 z=10.999
+RUNE_GIB_HIT class=goblinrarm toss=1 hz=30 time=2.2 n=0,0,1 vz=-40.5604 z=10.9992
+RUNE_GIB_SAMPLE class=goblinrarm toss=1 hz=30 time=4 x=32.1283 y=46.2631 z=-128.001 speed=40.5889 physics=0
+RUNE_GIB_RESULT class=goblinrarm toss=1 hz=30 first_hit=0.266667 hits=9 landed=1 settled=2.2 peak=23.0067 half_z=-6.31558 end_x=32.1283 end_y=46.2631 end_z=-128.001 end_speed=40.5889 physics=0 state=Pickup max_step=16.5574
+RUNE_GIB_HIT class=goblinrarm toss=1 hz=60 time=0.25 n=-0.664364,0.747409,0 vz=-47.5001 z=161.182
+RUNE_GIB_HIT class=goblinrarm toss=1 hz=60 time=0.266667 n=-0.664364,0.747409,0 vz=-66.6667 z=159.434
+RUNE_GIB_HIT class=goblinrarm toss=1 hz=60 time=0.466667 n=0,0,1 vz=-266.667 z=125.977
+RUNE_GIB_SAMPLE class=goblinrarm toss=1 hz=60 time=1 x=30.3462 y=31.1662 z=-99.5972 speed=467.646 physics=2
+RUNE_GIB_HIT class=goblinrarm toss=1 hz=60 time=1.06667 n=0,0,1 vz=-543.333 z=10.9983
+RUNE_GIB_HIT class=goblinrarm toss=1 hz=60 time=1.58333 n=0,0,1 vz=-295.333 z=10.9983
+RUNE_GIB_HIT class=goblinrarm toss=1 hz=60 time=1.88333 n=0,0,1 vz=-182.567 z=10.9986
+RUNE_GIB_SAMPLE class=goblinrarm toss=1 hz=60 time=2 x=32.0909 y=45.9424 z=-124.054 speed=34.1281 physics=2
+RUNE_GIB_HIT class=goblinrarm toss=1 hz=60 time=2.06667 n=0,0,1 vz=-110.422 z=10.9989
+RUNE_GIB_HIT class=goblinrarm toss=1 hz=60 time=2.16667 n=0,0,1 vz=-54.2681 z=10.9986
+RUNE_GIB_SAMPLE class=goblinrarm toss=1 hz=60 time=4 x=32.1707 y=46.6192 z=-128.001 speed=54.3386 physics=0
+RUNE_GIB_RESULT class=goblinrarm toss=1 hz=60 first_hit=0.25 hits=8 landed=1 settled=2.16667 peak=23.0833 half_z=-5.22224 end_x=32.1707 end_y=46.6192 end_z=-128.001 end_speed=54.3386 physics=0 state=Pickup max_step=8.75064
+RUNE_GIB_HIT class=goblinrarm toss=1 hz=120 time=0.241667 n=-0.664364,0.747409,0 vz=-37.9166 z=162.369
+RUNE_GIB_HIT class=goblinrarm toss=1 hz=120 time=0.25 n=-0.664364,0.747409,0 vz=-47.5 z=161.668
+RUNE_GIB_HIT class=goblinrarm toss=1 hz=120 time=0.475 n=0,0,1 vz=-284.875 z=125.98
+RUNE_GIB_SAMPLE class=goblinrarm toss=1 hz=120 time=1 x=28.5621 y=30.1738 z=-90.2812 speed=448.091 physics=2
+RUNE_GIB_HIT class=goblinrarm toss=1 hz=120 time=1.08333 n=0,0,1 vz=-542.902 z=10.9983
+RUNE_GIB_HIT class=goblinrarm toss=1 hz=120 time=1.6 n=0,0,1 vz=-295.57 z=10.9983
+RUNE_GIB_HIT class=goblinrarm toss=1 hz=120 time=1.88333 n=0,0,1 vz=-163.27 z=10.9983
+RUNE_GIB_SAMPLE class=goblinrarm toss=1 hz=120 time=2 x=30.2927 y=44.8365 z=-124.642 speed=44.6529 physics=2
+RUNE_GIB_HIT class=goblinrarm toss=1 hz=120 time=2.05 n=0,0,1 vz=-101.868 z=10.9987
+RUNE_GIB_HIT class=goblinrarm toss=1 hz=120 time=2.15 n=0,0,1 vz=-58.9724 z=10.9988
+RUNE_GIB_SAMPLE class=goblinrarm toss=1 hz=120 time=4 x=30.3578 y=45.3879 z=-128.001 speed=59.0373 physics=0
+RUNE_GIB_RESULT class=goblinrarm toss=1 hz=120 first_hit=0.241667 hits=8 landed=1 settled=2.15 peak=24.0451 half_z=-8.10101 end_x=30.3578 end_y=45.3879 end_z=-128.001 end_speed=59.0373 physics=0 state=Pickup max_step=4.45147
+RUNE_GIB_COMPLETE cases=24 physics_changes=0
+RUNE_AUDIO_OCCLUSION channel=14 blocked=1
+BOUNDED_RUN_COMPLETE
+Shutting down...
+Saving configurations...
+Closing window...
+Audio device has been shut down

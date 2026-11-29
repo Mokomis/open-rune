@@ -1,0 +1,13 @@
+{
+  "passes": [
+    "Death automatically opens recovery and hides gameplay/save controls",
+    "B and Start cannot dismiss recovery into a dead session",
+    "Load-list back and title Continue return to recovery",
+    "Missing checkpoint disables retry without hiding Load game",
+    "Controller A reloads checkpoint and restores living gameplay",
+    "Preferences unchanged"
+  ],
+  "native_resolution": true,
+  "msaa": 4,
+  "physical_controller_test": false
+}

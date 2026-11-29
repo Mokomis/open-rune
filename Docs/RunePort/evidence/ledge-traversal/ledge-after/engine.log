@@ -1,0 +1,204 @@
+Game: Rune Classic (Version: 1.11)
+Loaded Engine settings
+Loaded key bindings
+SHA1Sums of some system files:
+Core.u: 855ddda943e614473ad4d07707745eededf61e16
+Engine.u: 068b818ffbbfa7d698715c1fb727ea521285b3f5
+ANDROID_PACING extension=VK_GOOGLE_display_timing
+RUNE_TEXTURE_FILTER requested=8.000000 applied=8.000000
+RUNE_VULKAN_INPASS_RESOLVE enabled=0
+RUNE_VULKAN_OMIT_HIT enabled=1
+RUNE_VULKAN_DISCARD_HIT enabled=0
+RUNE_VULKAN_OVERLAP enabled=1
+Vulkan device: Adreno (TM) 829
+Vulkan device type: integrated gpu
+Vulkan version: 1.4.295 (api) 512.842.44 (driver)
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+RUNE_AUDIO_EFX available=1
+Audio device initialized
+Loaded level Entry.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Entry.Mutator0
+Loaded level RagnarVillage2.run with game class SinglePlayerTown
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is RagnarVillage2.Mutator1
+Team 0
+Login: Ragnar
+Logged in pawn TownRagnar
+All inventory from Ragnar is accepted
+AutoSave Checkpoint at Level Start
+RUNE_UPSCALE mode=native scale=1.000000
+RUNE_WORLD_FEATURES code=3
+RUNE_CLARITY code=22 sharp=2 shadows=2 anisotropy=16.000000
+RUNE_VISUAL mode=enhanced
+RUNE_AUDIO_HRTF requested=0 active=0 reset=1
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+RUNE_AUDIO_ENV enabled=1 zone=1 wet=0.200000 decay=1.200000
+RUNE_AUDIO_OCCLUSION channel=13 blocked=1
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000 samples=4
+Unknown command: LANGUAGE
+RUNE_MATERIAL_GENERATED package=Wood texture=Wood1_cd size=128x256
+RUNE_MATERIAL_GENERATED package=Wood texture=Wd1_bc size=64x128
+RUNE_MATERIAL_GENERATED package=Wood texture=Stump2_b size=64x64
+RUNE_MATERIAL_GENERATED package=Wood texture=Wd25_d size=256x256
+RUNE_MATERIAL_GENERATED package=Wood texture=WD3_c size=128x128
+RUNE_MATERIAL_GENERATED package=Wood texture=WD15a2_dc size=256x128
+RUNE_MATERIAL_GENERATED package=Wood texture=Wd11_d size=256x256
+RUNE_MATERIAL_GENERATED package=Wood texture=WD5_dc size=256x128
+RUNE_MATERIAL_GENERATED package=Wood texture=VCarv size=256x128
+RUNE_MATERIAL_GENERATED package=Wood texture=Wd15a_dc size=256x128
+RUNE_MATERIAL_GENERATED package=Wood texture=Wd31_dc size=256x128
+RUNE_MATERIAL_GENERATED package=rock texture=Rock14c_d size=256x256
+Unknown command: LANGUAGE
+Unknown command: ISADDON
+ANDROID_SWAPCHAIN requested=2520x1680 current=2520x1680 buffer=1680x2520 transform=2
+ANDROID_PACING active=1 initialized=1 target_fps=120 refresh_ns=11111111 library=androidx-2.1.3
+ANDROID_PRESENT images=5 mode=1
+RUNE_TEXTURE_FILTER requested=16.000000 applied=16.000000
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_CAMERA frame=60 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=120 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=8 blocked=1
+RUNE_AUDIO_OCCLUSION channel=8 blocked=1
+RUNE_CAMERA frame=180 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=7 blocked=1
+RUNE_CAMERA frame=240 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=300 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=360 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_CAMERA frame=420 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=480 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-70.930008 y=-1760.780029 z=-276.999969 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_MATERIAL_GENERATED package=Wood texture=Wd27_c size=128x128
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_MATERIAL_GENERATED package=rock texture=stag2 size=256x256
+RUNE_CAMERA frame=540 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-180.490372 y=-1759.940308 z=-276.999969 health=50 view_pitch=0 velocity=-314.991028,2.419347,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_MATERIAL_GENERATED package=Brckston texture=Brck13_dc size=256x128
+RUNE_AUDIO_OCCLUSION channel=10 blocked=0
+RUNE_MATERIAL_GENERATED package=Wood texture=Wd14a_dc size=256x128
+RUNE_AUDIO_OCCLUSION channel=9 blocked=0
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_CAMERA frame=600 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=23.219803 alpha=0.201911 fading=1 actor_yaw=16304 view_yaw=16304 x=-340.408417 y=-1757.101440 z=-277.472260 health=50 view_pitch=0 velocity=-314.969299,4.362957,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=14 blocked=1
+RUNE_CAMERA frame=660 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=24.501427 alpha=0.213056 fading=1 actor_yaw=16304 view_yaw=16304 x=-478.808899 y=-1755.914917 z=-277.000000 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_CAMERA frame=720 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=98.775970 alpha=0.858921 fading=1 actor_yaw=16304 view_yaw=16304 x=-461.117371 y=-1664.046509 z=-268.627991 health=50 view_pitch=0 velocity=11.252817,314.793152,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=7 blocked=1
+RUNE_AUDIO_OCCLUSION channel=8 blocked=1
+RUNE_AUDIO_OCCLUSION channel=5 blocked=1
+RUNE_AUDIO_OCCLUSION channel=6 blocked=1
+RUNE_CAMERA frame=780 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=178.934189 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-459.306091 y=-1502.224854 z=-257.425171 health=50 view_pitch=0 velocity=2.422700,314.989990,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=13 blocked=0
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_CAMERA frame=840 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-458.108063 y=-1346.146973 z=-262.555817 health=50 view_pitch=0 velocity=2.416691,314.996094,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=4 blocked=1
+RUNE_CAMERA frame=900 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-456.898529 y=-1188.585693 z=-267.735260 health=50 view_pitch=0 velocity=2.415400,314.997192,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=6 blocked=1
+RUNE_CAMERA frame=960 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-455.710114 y=-1033.645142 z=-272.828339 health=50 view_pitch=0 velocity=2.417792,314.997345,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=11 blocked=0
+RUNE_AUDIO_OCCLUSION channel=13 blocked=1
+RUNE_AUDIO_OCCLUSION channel=13 blocked=1
+RUNE_CAMERA frame=1020 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-537.083313 y=-942.550415 z=-272.148743 health=50 view_pitch=0 velocity=-248.226410,178.575577,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=7 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_CAMERA frame=1080 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-664.204407 y=-851.071045 z=-271.804749 health=50 view_pitch=0 velocity=-254.423019,183.026642,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1140 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-789.310913 y=-761.069946 z=-271.460693 health=50 view_pitch=0 velocity=-254.464020,183.061661,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_CAMERA frame=1200 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-827.097107 y=-733.886780 z=-271.350952 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_CAMERA frame=1260 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-827.097107 y=-733.886780 z=-271.350952 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=6 blocked=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_CAMERA frame=1320 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-827.097412 y=-733.886536 z=-271.350952 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_CAMERA frame=1380 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-827.097412 y=-733.886536 z=-271.350952 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_CAMERA frame=1440 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-879.595764 y=-733.483032 z=-265.281616 health=50 view_pitch=0 velocity=-314.990143,2.422206,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_CAMERA frame=1500 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-1009.949280 y=-731.521667 z=-253.478836 health=50 view_pitch=0 velocity=-32.860092,56.869080,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1560 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-1012.135864 y=-591.512756 z=-277.000000 health=50 view_pitch=0 velocity=2.362651,314.990997,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=6 blocked=1
+RUNE_AUDIO_OCCLUSION channel=5 blocked=1
+RUNE_CAMERA frame=1620 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-1010.949829 y=-436.587402 z=-277.000000 health=50 view_pitch=0 velocity=2.411903,314.989349,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=7 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_CAMERA frame=1680 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-1010.903625 y=-430.561737 z=-277.000000 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=7 blocked=1
+RUNE_CAMERA frame=1740 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-1010.903625 y=-430.561584 z=-277.000000 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=7 blocked=1
+RUNE_CAMERA frame=1800 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-1010.903625 y=-430.561584 z=-277.000000 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1860 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-1010.903625 y=-430.561584 z=-277.000000 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=5 blocked=1
+RUNE_CAMERA frame=1920 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-1010.903625 y=-430.561584 z=-277.000000 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=5 blocked=1
+RUNE_CAMERA frame=1980 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-1010.903625 y=-430.561584 z=-277.000000 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=7 blocked=1
+RUNE_CAMERA frame=2040 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-1010.903625 y=-430.561584 z=-277.000000 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=2100 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-1010.903625 y=-430.561493 z=-277.000000 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=7 blocked=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_CAMERA frame=2160 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-1077.313843 y=-430.051819 z=-277.000000 health=50 view_pitch=0 velocity=-314.989746,2.412966,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=3 blocked=1
+RUNE_CAMERA frame=2220 map=RagnarVillage2.run state=PlayerSwimming physics=2 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-1171.096436 y=-428.656372 z=-339.923737 health=50 view_pitch=0 velocity=0.048973,14.328554,-350.880585 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=7 blocked=1
+RUNE_CAMERA frame=2280 map=RagnarVillage2.run state=PlayerSwimming physics=2 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-1170.778809 y=-390.923431 z=-318.414978 health=50 view_pitch=0 velocity=0.789187,104.181152,-281.328369 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=3 blocked=1
+RUNE_AUDIO_OCCLUSION channel=2 blocked=1
+RUNE_CAMERA frame=2340 map=RagnarVillage2.run state=PlayerSwimming physics=2 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-1170.301636 y=-332.214874 z=-318.389282 health=50 view_pitch=0 velocity=0.900735,117.668861,-275.958740 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_LEDGE_GRAB actor=TownRagnar0 distance=9.175568 state=EdgeHanging
+RUNE_AUDIO_OCCLUSION channel=5 blocked=1
+RUNE_AUDIO_OCCLUSION channel=5 blocked=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_CAMERA frame=2400 map=RagnarVillage2.run state=EdgeHanging physics=4 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=18432 view_yaw=18432 x=-1174.562256 y=-306.538208 z=-269.000000 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=3 blocked=1
+RUNE_AUDIO_OCCLUSION channel=3 blocked=1
+RUNE_AUDIO_OCCLUSION channel=2 blocked=1
+RUNE_CAMERA frame=2460 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=18432 view_yaw=18432 x=-1212.190308 y=-117.375572 z=-276.998047 health=50 view_pitch=0 velocity=-61.451317,308.947510,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=3 blocked=1
+RUNE_CAMERA frame=2520 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=18432 view_yaw=18432 x=-1258.472168 y=115.308441 z=-262.999634 health=50 view_pitch=0 velocity=-61.460602,308.946350,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=3 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=13 blocked=1
+RUNE_AUDIO_OCCLUSION channel=13 blocked=1
+RUNE_CAMERA frame=2580 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=18432 view_yaw=18432 x=-1304.659302 y=347.499725 z=-228.003525 health=50 view_pitch=0 velocity=-61.461582,308.948029,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=7 blocked=0
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_CAMERA frame=2640 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=18432 view_yaw=18432 x=-1352.386719 y=587.434570 z=-211.877594 health=50 view_pitch=0 velocity=-61.459415,308.945892,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_CAMERA frame=2700 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=18432 view_yaw=18432 x=-1375.916870 y=705.732544 z=-213.288452 health=50 view_pitch=0 velocity=-0.018816,0.122306,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_CAMERA frame=2760 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=18432 view_yaw=18432 x=-1375.925293 y=705.741699 z=-213.288467 health=50 view_pitch=0 velocity=-0.009305,0.004652,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_CAMERA frame=2820 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=18432 view_yaw=18432 x=-1375.925415 y=705.741760 z=-213.288467 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_CAMERA frame=2880 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=18432 view_yaw=18432 x=-1375.925415 y=705.741760 z=-213.288467 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_CAMERA frame=2940 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=18432 view_yaw=18432 x=-1375.925415 y=705.741760 z=-213.288467 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+RUNE_CAMERA frame=3000 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=18432 view_yaw=18432 x=-1375.925415 y=705.741760 z=-213.288467 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1

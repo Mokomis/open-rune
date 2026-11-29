@@ -1,0 +1,11 @@
+{
+  "case": "attack",
+  "seed": 1,
+  "frames": 1200,
+  "samples": 20,
+  "player_min_health": 20,
+  "enemy_min_health": -20,
+  "player_died": false,
+  "enemy_died": true,
+  "passed": true
+}

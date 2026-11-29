@@ -1,0 +1,5 @@
+RUNE_UPSCALE mode=native scale=1.000000
+ANDROID_RENDER_TARGET size=1260x840 scale=1.000000 samples=4
+ANDROID_SWAPCHAIN requested=1260x840 current=1260x840 buffer=840x1260 transform=2
+ANDROID_PACING active=1 initialized=1 target_fps=120 refresh_ns=8333333 library=androidx-2.1.3
+RUNE_MENU paused=1 level_time=4.482340 x=-178.519501 y=-790.986389 z=43.000000

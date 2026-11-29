@@ -1,0 +1,14 @@
+{
+  "fixture": "blood",
+  "platform": "macOS x2",
+  "latency_each_way_ms": 60,
+  "expected_observed_mask": 56,
+  "profiles": [
+    [
+      "OPEN_RUNE_CLIENT_PROFILE frames=900 fps=58.555740 mean_ms=17.077745 p95_ms=18.871791 input_ms=0.077079 network_ms=0.156542 presentation_ms=0.153511 render_ms=16.539730 pacing_ms=0.150884 entities=38 camera=443.625000,496.999969,163.000000,49152,0 world_features=0 msaa=2 scale=1.000000"
+    ],
+    [
+      "OPEN_RUNE_CLIENT_PROFILE frames=900 fps=58.367024 mean_ms=17.132962 p95_ms=19.099292 input_ms=0.134440 network_ms=0.382527 presentation_ms=0.366441 render_ms=16.109267 pacing_ms=0.140287 entities=38 camera=443.625000,308.000000,78.000000,16384,0 world_features=0 msaa=2 scale=1.000000"
+    ]
+  ]
+}

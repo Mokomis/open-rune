@@ -58,10 +58,57 @@ static void RunCrouchDiveProbe(Engine& game)
         auto key=[&](bool down){held=down;if(!network){if(down)game.OnWindowKeyDown(IK_C);else game.OnWindowKeyUp(IK_C);}};
         if(!swimming) {
             pawn->GotoState("PlayerWalking","Begin");pawn->SetPhysics(PHYS_Walking);step(60);
-            float standing=pawn->CollisionHeight();
+            float standing=pawn->CollisionHeight(), standZ=pawn->Location().z;
+            auto ankleZ = [&]() {
+                auto* m = UObject::TryCast<USkelModel>(GetRuneDisplayMesh(pawn));
+                if (!m) return -9999.f;
+                int a = -1;
+                for (size_t j = 0; j < m->Joints.size(); ++j) if (m->Joints[j].Name == "lankle") { a = int(j); break; }
+                if (a < 0) return -9999.f;
+                auto bones = m->ActorJointMatrices(pawn);
+                return (GetRuneMeshToWorld(pawn) * bones[a] * vec4(0,0,0,1)).z;
+            };
             key(true);step(20);
-            std::cout<<"CROUCH_HELD network="<<network<<" crouched="<<bool(pawn->bIsCrouching())<<" height="<<pawn->CollisionHeight()<<" standing="<<standing<<std::endl;
+            float floorZ = standZ - standing, crouchAnkle = ankleZ();
+            std::cout<<"CROUCH_HELD network="<<network<<" crouched="<<bool(pawn->bIsCrouching())<<" height="<<pawn->CollisionHeight()<<" standing="<<standing<<" floorZ="<<floorZ<<" crouchAnkle="<<crouchAnkle<<std::endl;
             check(pawn->bDuck() && pawn->bIsCrouching() && pawn->CollisionHeight()<standing,"held crouch changes real stance/collision");
+            check(std::abs(crouchAnkle - floorZ) < 6.0f, "crouched feet stay grounded on floor");
+            if (network) {
+                // Verify client-side replica presentation lowers from standing Z to crouched Z
+                // even though a NetworkReplica keeps its class-default standing CollisionHeight.
+                auto savedLoc = pawn->Location();
+                auto savedPivot = pawn->PrePivot();
+                auto savedHeight = pawn->CollisionHeight();
+                auto savedSeq = pawn->AnimSequence();
+                bool savedCrouch = pawn->bIsCrouching();
+                bool savedReplica = pawn->NetworkReplica;
+                pawn->NetworkReplica = true;
+                pawn->bIsCrouching() = false;
+                pawn->PrePivot() = vec3(0.f);
+                pawn->CollisionHeight() = standing;
+                pawn->Location() = vec3(savedLoc.x, savedLoc.y, standZ);
+                pawn->AnimSequence() = "crouch_idle";
+                MovementPose crouchPose; crouchPose.mode = MovementWalking;
+                crouchPose.position = {savedLoc.x, savedLoc.y, savedLoc.z};
+                PresentRunePredictedMovement(pawn, crouchPose);
+                float replicaCrouchZ = pawn->Location().z;
+                float replicaAnkle = ankleZ();
+                std::cout<<"CROUCH_REPLICA floorZ="<<floorZ<<" standZ="<<standZ<<" targetZ="<<savedLoc.z<<" replicaZ="<<replicaCrouchZ<<" replicaAnkle="<<replicaAnkle<<std::endl;
+                check(std::abs(replicaCrouchZ - savedLoc.z) < 1.0f, "multiplayer replica lowers to crouched Z");
+                check(std::abs(replicaAnkle - floorZ) < 6.0f, "multiplayer replica crouched feet stay grounded");
+                // Verify standing back up from crouched Z succeeds without floor start-solid pin.
+                pawn->AnimSequence() = "idle";
+                MovementPose standPose; standPose.mode = MovementWalking;
+                standPose.position = {savedLoc.x, savedLoc.y, standZ};
+                PresentRunePredictedMovement(pawn, standPose);
+                check(std::abs(pawn->Location().z - standZ) < 1.0f, "multiplayer replica rises back to standing Z");
+                pawn->NetworkReplica = savedReplica;
+                pawn->bIsCrouching() = savedCrouch;
+                pawn->PrePivot() = savedPivot;
+                pawn->CollisionHeight() = savedHeight;
+                pawn->AnimSequence() = savedSeq;
+                pawn->Location() = savedLoc;
+            }
             key(false);step(20);
             check(!pawn->bDuck() && !pawn->bIsCrouching() && std::abs(pawn->CollisionHeight()-standing)<.01f,"release stands with clear headroom");
         }else {

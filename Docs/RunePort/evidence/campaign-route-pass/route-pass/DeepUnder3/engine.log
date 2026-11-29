@@ -1,0 +1,208 @@
+Game: Rune Classic (Version: 1.11)
+Loaded Engine settings
+Loaded key bindings
+SHA1Sums of some system files:
+Core.u: 855ddda943e614473ad4d07707745eededf61e16
+Engine.u: 068b818ffbbfa7d698715c1fb727ea521285b3f5
+ANDROID_PACING extension=VK_GOOGLE_display_timing
+RUNE_TEXTURE_FILTER requested=8.000000 applied=8.000000
+RUNE_VULKAN_INPASS_RESOLVE enabled=0
+RUNE_VULKAN_OMIT_HIT enabled=1
+RUNE_VULKAN_DISCARD_HIT enabled=0
+RUNE_VULKAN_OVERLAP enabled=1
+Vulkan device: Adreno (TM) 829
+Vulkan device type: integrated gpu
+Vulkan version: 1.4.295 (api) 512.842.44 (driver)
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+RUNE_AUDIO_EFX available=1
+Audio device initialized
+Loaded level Entry.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Entry.Mutator0
+Loaded level DeepUnder3.run with game class SinglePlayerShipwreck
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is DeepUnder3.Mutator1
+Team 0
+Login: Ragnar
+Logged in pawn ShipWreckRagnar
+All inventory from Ragnar is accepted
+AutoSave Checkpoint at Level Start
+RUNE_UPSCALE mode=native scale=1.000000
+RUNE_WORLD_FEATURES code=3
+RUNE_CLARITY code=22 sharp=2 shadows=2 anisotropy=16.000000
+RUNE_VISUAL mode=original
+RUNE_AUDIO_HRTF requested=0 active=0 reset=1
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+RUNE_AUDIO_ENV enabled=1 zone=5 wet=0.280000 decay=1.200000
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000 samples=4
+Unknown command: LANGUAGE
+RUNE_MATERIAL_GENERATED package=rock texture=Rock62_d size=256x256
+RUNE_MATERIAL_GENERATED package=rock texture=Rock49_d size=256x256
+RUNE_MATERIAL_GENERATED package=rock texture=WRCK12_d size=256x256
+Unknown command: LANGUAGE
+Unknown command: ISADDON
+ANDROID_SWAPCHAIN requested=2520x1680 current=2520x1680 buffer=1680x2520 transform=2
+ANDROID_PACING active=1 initialized=1 target_fps=120 refresh_ns=11111111 library=androidx-2.1.3
+ANDROID_PRESENT images=5 mode=1
+RUNE_TEXTURE_FILTER requested=16.000000 applied=16.000000
+RUNE_MATERIAL_GENERATED package=rock texture=Rock48b_d size=256x256
+RUNE_MATERIAL_GENERATED package=rock texture=Rock46_d size=256x256
+RUNE_MATERIAL_GENERATED package=rock texture=Rock10_d size=256x256
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_CAMERA frame=60 map=DeepUnder3.run state=PlayerWalking physics=1 distance=116.897583 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384 x=-1936.357056 y=5101.121582 z=1211.000000 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_CAMERA frame=120 map=DeepUnder3.run state=PlayerWalking physics=1 distance=116.897575 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384 x=-1936.357056 y=5101.121582 z=1211.000000 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_CAMERA frame=180 map=DeepUnder3.run state=PlayerWalking physics=1 distance=116.897415 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384 x=-1936.357056 y=5101.121582 z=1211.000000 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_CAMERA frame=240 map=DeepUnder3.run state=PlayerWalking physics=1 distance=116.897575 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384 x=-1936.357056 y=5101.121582 z=1211.000000 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_SAVE_FIXTURE_PICKUP class=HandAxe placement=equipped player_state=PlayerWalking
+RUNE_SAVE_FIXTURE_PICKUP class=VikingShield placement=equipped player_state=PlayerWalking
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_CAMERA frame=300 map=DeepUnder3.run state=PlayerWalking physics=1 distance=116.897575 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384 x=-1936.357056 y=5101.121582 z=1211.000000 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_CAMERA frame=360 map=DeepUnder3.run state=PlayerWalking physics=1 distance=116.897575 alpha=1.000000 fading=0 actor_yaw=3384 view_yaw=3384 x=-1936.357056 y=5101.121582 z=1211.000000 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_SAVE_BEGIN slot=90 map=DeepUnder3
+RUNE_SAVE_VERIFY stage=roundtrip map=DeepUnder3 health=50 weapon=RuneI.handaxe shield=RuneI.VikingShield shield_health=70
+RUNE_SAVE_SLEEP_OK actor=Lizard0 remaining=1.687245
+RUNE_SAVE_ROUNDTRIP_OK slot=90 map=DeepUnder3
+RUNE_TRAVEL_POLICY shield_health=class_default expected=70
+RUNE_TRAVEL_BEGIN map=DeepUnder3 exit=Teleporter1 url=Hel1/Start fixture=original_touch_event
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_MATERIAL_GENERATED package=rock texture=Rock62_d size=256x256
+RUNE_MATERIAL_GENERATED package=rock texture=Rock48b_d size=256x256
+RUNE_MATERIAL_GENERATED package=rock texture=Rock49_d size=256x256
+RUNE_MATERIAL_GENERATED package=rock texture=WRCK12_d size=256x256
+RUNE_MATERIAL_GENERATED package=rock texture=Rock46_d size=256x256
+RUNE_MATERIAL_GENERATED package=rock texture=Rock10_d size=256x256
+Client travel to Hel1?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=?Difficulty=1Start
+Loaded level Hel1 with game class SinglePlayerShipwreck
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=?Difficulty=1
+Base Mutator is Hel1.Mutator2
+Team 0
+Login: Ragnar
+Logged in pawn ShipWreckRagnar
+All inventory from Ragnar is accepted
+AutoSave Checkpoint at Level Start
+AutoSave Checkpoint at Level Start
+RUNE_SAVE_BEGIN slot=91 map=Hel1
+RUNE_SAVE_VERIFY stage=roundtrip map=Hel1 health=50 weapon=RuneI.handaxe shield=RuneI.VikingShield shield_health=70
+RUNE_SAVE_SLEEP_SKIPPED reason=no_active_sleeping_actor
+RUNE_SAVE_ROUNDTRIP_OK slot=91 map=Hel1
+RUNE_ROUTE_TRAVEL_OK from=DeepUnder3 to=Hel1 inventory_preserved=1 source_save=90 destination_save=91
+RUNE_AUDIO_ENV enabled=1 zone=3 wet=0.250000 decay=0.600000
+RUNE_AUDIO_OCCLUSION channel=14 blocked=1
+RUNE_AUDIO_OCCLUSION channel=15 blocked=1
+Unknown command: LANGUAGE
+RUNE_MATERIAL_GENERATED package=rock texture=Rock29_d size=256x256
+RUNE_CAMERA frame=420 map=Hel1 state=PlayerSwimming physics=3 distance=170.343796 alpha=1.000000 fading=0 actor_yaw=264 view_yaw=264 x=-494.304352 y=-1686.562988 z=-137.212936 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=480 map=Hel1 state=PlayerSwimming physics=3 distance=170.343796 alpha=1.000000 fading=0 actor_yaw=264 view_yaw=264 x=-494.304352 y=-1686.562988 z=-137.212936 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=540 map=Hel1 state=PlayerSwimming physics=3 distance=170.343796 alpha=1.000000 fading=0 actor_yaw=264 view_yaw=264 x=-494.304352 y=-1686.562988 z=-137.212936 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=600 map=Hel1 state=PlayerSwimming physics=3 distance=170.343796 alpha=1.000000 fading=0 actor_yaw=264 view_yaw=264 x=-494.304352 y=-1686.562988 z=-137.212936 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_ROUTE_FLOW_OK from=DeepUnder3 to=Hel1 continued_frames=240 coverage=exit_and_save_fixture_not_traversal
+RUNE_CAMERA frame=660 map=Hel1 state=PlayerSwimming physics=3 distance=170.343796 alpha=1.000000 fading=0 actor_yaw=264 view_yaw=264 x=-494.304352 y=-1686.562988 z=-137.212936 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=720 map=Hel1 state=PlayerSwimming physics=3 distance=170.343796 alpha=1.000000 fading=0 actor_yaw=264 view_yaw=264 x=-494.304352 y=-1686.562988 z=-137.212936 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=780 map=Hel1 state=PlayerSwimming physics=3 distance=170.343796 alpha=1.000000 fading=0 actor_yaw=264 view_yaw=264 x=-494.304352 y=-1686.562988 z=-137.212936 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=840 map=Hel1 state=PlayerSwimming physics=3 distance=170.343857 alpha=1.000000 fading=0 actor_yaw=264 view_yaw=264 x=-494.304352 y=-1686.562988 z=-137.212936 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=900 map=Hel1 state=PlayerSwimming physics=3 distance=170.343796 alpha=1.000000 fading=0 actor_yaw=264 view_yaw=264 x=-494.304352 y=-1686.562988 z=-137.212936 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=960 map=Hel1 state=PlayerSwimming physics=3 distance=170.343796 alpha=1.000000 fading=0 actor_yaw=264 view_yaw=264 x=-494.304352 y=-1686.562988 z=-137.212936 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_CAMERA frame=1020 map=Hel1 state=PlayerSwimming physics=3 distance=170.343796 alpha=1.000000 fading=0 actor_yaw=264 view_yaw=264 x=-494.304352 y=-1686.562988 z=-137.212936 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_CAMERA frame=1080 map=Hel1 state=PlayerSwimming physics=3 distance=170.343796 alpha=1.000000 fading=0 actor_yaw=264 view_yaw=264 x=-494.304352 y=-1686.562988 z=-137.212936 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1140 map=Hel1 state=PlayerSwimming physics=3 distance=170.343796 alpha=1.000000 fading=0 actor_yaw=264 view_yaw=264 x=-494.304352 y=-1686.562988 z=-137.212936 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1200 map=Hel1 state=PlayerSwimming physics=3 distance=170.343796 alpha=1.000000 fading=0 actor_yaw=264 view_yaw=264 x=-494.304352 y=-1686.562988 z=-137.212936 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1260 map=Hel1 state=PlayerSwimming physics=3 distance=170.343796 alpha=1.000000 fading=0 actor_yaw=264 view_yaw=264 x=-494.304352 y=-1686.562988 z=-137.212936 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1320 map=Hel1 state=PlayerSwimming physics=3 distance=170.343796 alpha=1.000000 fading=0 actor_yaw=264 view_yaw=264 x=-494.304352 y=-1686.562988 z=-137.212936 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1380 map=Hel1 state=PlayerSwimming physics=3 distance=170.343796 alpha=1.000000 fading=0 actor_yaw=264 view_yaw=264 x=-494.304352 y=-1686.562988 z=-137.212936 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1440 map=Hel1 state=PlayerSwimming physics=3 distance=170.343796 alpha=1.000000 fading=0 actor_yaw=264 view_yaw=264 x=-494.304352 y=-1686.562988 z=-137.212936 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1500 map=Hel1 state=PlayerSwimming physics=3 distance=170.343796 alpha=1.000000 fading=0 actor_yaw=264 view_yaw=264 x=-494.304352 y=-1686.562988 z=-137.212936 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1560 map=Hel1 state=PlayerSwimming physics=3 distance=170.343796 alpha=1.000000 fading=0 actor_yaw=264 view_yaw=264 x=-494.304352 y=-1686.562988 z=-137.212936 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_CAMERA frame=1620 map=Hel1 state=PlayerSwimming physics=3 distance=170.343796 alpha=1.000000 fading=0 actor_yaw=264 view_yaw=264 x=-494.304352 y=-1686.562988 z=-137.212936 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_AUDIO_OCCLUSION channel=9 blocked=1
+RUNE_CAMERA frame=1680 map=Hel1 state=PlayerSwimming physics=3 distance=170.343796 alpha=1.000000 fading=0 actor_yaw=264 view_yaw=264 x=-494.304352 y=-1686.562988 z=-137.212936 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1740 map=Hel1 state=PlayerSwimming physics=3 distance=170.343796 alpha=1.000000 fading=0 actor_yaw=264 view_yaw=264 x=-494.304352 y=-1686.562988 z=-137.212936 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1800 map=Hel1 state=PlayerSwimming physics=3 distance=170.343796 alpha=1.000000 fading=0 actor_yaw=264 view_yaw=264 x=-494.304352 y=-1686.562988 z=-137.212936 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1860 map=Hel1 state=PlayerSwimming physics=3 distance=170.343796 alpha=1.000000 fading=0 actor_yaw=264 view_yaw=264 x=-494.304352 y=-1686.562988 z=-137.212936 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1920 map=Hel1 state=PlayerSwimming physics=3 distance=170.343796 alpha=1.000000 fading=0 actor_yaw=264 view_yaw=264 x=-494.304352 y=-1686.562988 z=-137.212936 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=1980 map=Hel1 state=PlayerSwimming physics=3 distance=170.343796 alpha=1.000000 fading=0 actor_yaw=264 view_yaw=264 x=-494.304352 y=-1686.562988 z=-137.212936 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=2040 map=Hel1 state=PlayerSwimming physics=3 distance=170.343796 alpha=1.000000 fading=0 actor_yaw=264 view_yaw=264 x=-494.304352 y=-1686.562988 z=-137.212936 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=2100 map=Hel1 state=PlayerSwimming physics=3 distance=170.343796 alpha=1.000000 fading=0 actor_yaw=264 view_yaw=264 x=-494.304352 y=-1686.562988 z=-137.212936 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0

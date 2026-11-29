@@ -260,7 +260,8 @@ public class MainActivity extends SDLActivity implements RuneMenuView.Host, Rune
     public void closeTouchEditor(){menuOpen=true;nativeMenuSetting(0,1);controls.setVisibility(View.GONE);hud.setVisibility(View.GONE);menuLayer.setVisibility(View.VISIBLE);menu.requestFocus();}
     private final HashSet<Integer> heldKeys=new HashSet<>();
     private int initialWorldFeatures() {
-        return getIntent().hasExtra("worldFeatures")?getIntent().getIntExtra("worldFeatures",1):getPreferences(MODE_PRIVATE).getInt("worldFeatures",1);
+        // Default: environment(1) + Remastered lighting(768) + Crest water(2048) + shadowLights(4096) + GGX(65536) + envProbes(131072) = 203521.
+        return getIntent().hasExtra("worldFeatures")?getIntent().getIntExtra("worldFeatures",203521):getPreferences(MODE_PRIVATE).getInt("worldFeatures",203521);
     }
     private int initialShadowBudget() {
         return Math.max(1,Math.min(8,getIntent().getIntExtra("shadowLights",options.shadowBudget())));
@@ -273,7 +274,7 @@ public class MainActivity extends SDLActivity implements RuneMenuView.Host, Rune
         return getPreferences(MODE_PRIVATE).getBoolean("clarityEnabled",true)?getPreferences(MODE_PRIVATE).getInt("claritySettings",13):0;
     }
     private boolean initialEnhanced() {
-        return getIntent().hasExtra("enhanced")?getIntent().getBooleanExtra("enhanced",false):getPreferences(MODE_PRIVATE).getBoolean("enhanced",false);
+        return getIntent().hasExtra("enhanced")?getIntent().getBooleanExtra("enhanced",true):getPreferences(MODE_PRIVATE).getBoolean("enhanced",true);
     }
     private boolean initialUpscale() {
         return getIntent().hasExtra("upscale")?getIntent().getBooleanExtra("upscale",false):getPreferences(MODE_PRIVATE).getBoolean("upscale",false);
@@ -571,7 +572,7 @@ public class MainActivity extends SDLActivity implements RuneMenuView.Host, Rune
         respawnButton.setTextColor(RuneMenuView.GOLD);respawnButton.setVisibility(View.GONE);
         {android.graphics.drawable.GradientDrawable face=new android.graphics.drawable.GradientDrawable();face.setColor(0xdd101314);face.setStroke(dp(2),RuneMenuView.GOLD);face.setCornerRadius(dp(6));respawnButton.setBackground(face);}
         respawnButton.setOnClickListener(v->{if(multiplayer()&&dead()&&!respawning)respawnMultiplayer();});
-        RelativeLayout.LayoutParams respawnPos=new RelativeLayout.LayoutParams(dp(240),dp(64));respawnPos.addRule(RelativeLayout.CENTER_HORIZONTAL);respawnPos.addRule(RelativeLayout.ALIGN_PARENT_BOTTOM);respawnPos.bottomMargin=dp(110);
+        RelativeLayout.LayoutParams respawnPos=new RelativeLayout.LayoutParams(dp(240),dp(64));respawnPos.addRule(RelativeLayout.CENTER_IN_PARENT);
         mLayout.addView(respawnButton,respawnPos);
         menuLayer=new FrameLayout(this);menu=new RuneMenuView(this,this);menuLayer.addView(menu,new FrameLayout.LayoutParams(-1,-1));mLayout.addView(menuLayer,new RelativeLayout.LayoutParams(-1,-1));
         options.listener=this::applySettings;applySettings("initial");
@@ -699,8 +700,29 @@ public class MainActivity extends SDLActivity implements RuneMenuView.Host, Rune
     }
     @Override protected String[] getLibraries(){return new String[]{"SDL2","openal","SurrealVideo","runeclassic"};}
     @Override public void setOrientationBis(int width,int height,boolean resizable,String hint){super.setOrientationBis(width,height,resizable,getIntent().getBooleanExtra("reverseLandscape",false)?"LandscapeRight":"LandscapeLeft LandscapeRight");}
+    private void syncExternalMaps(){
+        File ext=getExternalFilesDir("Maps");File dstDir=new File(getFilesDir(),"game/Maps");
+        if(ext==null||!ext.isDirectory()||!dstDir.isDirectory())return;
+        File[] files=ext.listFiles();if(files==null)return;
+        byte[] buf=new byte[65536];
+        for(File src:files){
+            try{
+                if(!src.isFile()||!RuneGameFiles.allowed("Maps",src.getName())||!RuneGameFiles.pkg(src))continue;
+                String name=RuneGameFiles.canonical(src.getName());
+                File dst=new File(dstDir,name);
+                if(dst.isFile()&&dst.length()==src.length()&&Math.abs(dst.lastModified()-src.lastModified())<2000L)continue;
+                File tmp=new File(dstDir,name+".tmp");
+                try(InputStream in=new java.io.FileInputStream(src);FileOutputStream out=new FileOutputStream(tmp)){
+                    int n;while((n=in.read(buf))!=-1)out.write(buf,0,n);out.getFD().sync();
+                }
+                tmp.setLastModified(src.lastModified());
+                if(!tmp.renameTo(dst))tmp.delete();
+            }catch(Exception ignored){}
+        }
+    }
     @Override protected void onCreate(Bundle state){
         try(InputStream in=getAssets().open("SurrealEngine.pk3");FileOutputStream out=new FileOutputStream(new File(getFilesDir(),"SurrealEngine.pk3"))){byte[] b=new byte[65536];int n;while((n=in.read(b))!=-1)out.write(b,0,n);}catch(Exception e){throw new RuntimeException("Could not prepare game resources",e);}
+        syncExternalMaps();
         beginStartupGuard();
         options=new RuneSettings(getPreferences(MODE_PRIVATE),initialClarity(),initialWorldFeatures(),initialEnhanced(),initialUpscale());
         options.items.get("texturePack").value=initialTexturePack();

@@ -1,0 +1,55 @@
+RUNE_UNICODE_CONFIG_OK
+RUNE_JOINT_COLLISION_GEOMETRY_OK
+RUNE_BALLISTIC_ARC_OK
+RUNE_PROPERTY_CACHE_OK
+RUNE_VM_STRUCT_OK
+RUNE_GROUPED_TEXTURE_OK
+RUNE_ANIMATION_PROXY_OK
+RUNE_LAYERED_POSE_OK
+RUNE_STATS backend=offline-session persistence=none steam_sync=0
+RUNE_OFFLINE_SESSION_STATS_OK
+RUNE_JOINT_ROTATION_OK
+RUNE_ATTACHMENT_TRANSFORM_OK
+RUNE_LOOK_AND_POSE_OK
+RUNE_NATIVE_BINDINGS_OK
+RUNE_DYNAMIC_SPRING_OK class=Drum1 joint=2 max_displacement=0.787323 final_displacement=0 bound=5 steps=1200 hz=120
+RUNE_DYNAMIC_FORCE_GUARDS_OK invalid=2 unflagged=1 nonfinite=1
+RUNE_DYNAMIC_ACCELERATOR_OK class=Tree1 joint=3 direction_change=4.38159 mesh_change=1.65373 length_preserved=1 finite=1 steps=600 hz=120
+RUNE_DYNAMIC_RESET_OK velocity_cleared=1 pose_restored=1
+RUNE_INTERPOLATION_MODEL_OK class=Ragnar sequence=MOV_ALL_jump1_AA0S endpoints=19 wrap=1 tween=1 interruption=1 skin_joints=1 load_fallback=1
+RUNE_INTERPOLATION_MODEL_OK class=GoblinWarrior sequence=attackB endpoints=10 wrap=1 tween=1 interruption=1 skin_joints=1 load_fallback=1
+RUNE_INTERPOLATION_MODEL_OK class=SnowBeast sequence=IDL_SBEAST_breathe1_AN0N endpoints=12 wrap=1 tween=1 interruption=1 skin_joints=1 load_fallback=1
+RUNE_INTERPOLATION_PROXY_OK fractional=1 lower_body_preserved=1 transition=1
+RUNE_INTERPOLATION_TIMING_OK sequence=walkforward7 hz=30 seconds=0.733334 old_poses=11 smooth_poses=22 frame_notifies=11 ends=1
+RUNE_INTERPOLATION_TIMING_OK sequence=walkforward7 hz=60 seconds=0.733333 old_poses=11 smooth_poses=44 frame_notifies=11 ends=1
+RUNE_INTERPOLATION_TIMING_OK sequence=walkforward7 hz=120 seconds=0.733333 old_poses=11 smooth_poses=88 frame_notifies=11 ends=1
+RUNE_INTERPOLATION_TIMING_OK sequence=X1_AttackA hz=30 seconds=0.333333 old_poses=7 smooth_poses=10 frame_notifies=15 ends=1
+RUNE_INTERPOLATION_TIMING_OK sequence=X1_AttackA hz=60 seconds=0.316667 old_poses=12 smooth_poses=19 frame_notifies=15 ends=1
+RUNE_INTERPOLATION_TIMING_OK sequence=X1_AttackA hz=120 seconds=0.308333 old_poses=15 smooth_poses=37 frame_notifies=15 ends=1
+RUNE_KICK_MODEL class=Ragnar compatible=1
+RUNE_KICK_MODEL class=DarkViking compatible=1
+RUNE_KICK_MODEL class=Conrack compatible=1
+RUNE_KICK_MODEL class=Sark compatible=1
+RUNE_KICK_MODEL class=GoblinWarrior compatible=0
+RUNE_KICK_MODEL class=SnowBeast compatible=0
+RUNE_CAMPAIGN_WAIT_OK vm_suspend=1 actor_target=1 script_trigger=1 sleep_release=1 guards=4 timeout=1 save_index=384 legacy_read=257
+RUNE_CAMPAIGN_WATER_OK wet_z=-0.625 dry_z=0 same_zone_z=-10.625 horizontal_x=-0.625 crossing=3 no_crossing=2 zero_length=1
+RUNE_CORE_VSIZE2D_OK native=662 xy=5 sign=1 ignores_z=1 vertical_zero=1 fractional=0.5 rope_threshold=1
+RUNE_LOOK_MARKER_DEFAULT draw=1 texture=EyeCon sprite=None
+RUNE_SPRITE_TEXTURE_OK editor_icon_excluded=1 active_focus_preserved=1 trigger_preserved=1 runtime_sprite=1 other_games=1
+Model.FindRegion encountered an empty model: RunePathModel
+RUNE_CAMERA_CURVES_OK catmull_midpoint=1 through_endpoint=1 bspline_midpoint=1 wrapped_rotation=1 integer_rotation=101
+RUNE_CAMERA_OWNER_OK old_alpha=1 rate=1 time_dilation=0.8 default_fov_factor=0.9 flash_scale=0.375 flash_fog=1
+RUNE_CAMERA_EVENTS_OK reached_node_pause=1 timer_resume=1 instant=1 skip=1 reverse=1 equality_threshold=1
+RUNE_CAMERA_END_OK original_callback=1 camera_destroyed=1 temporary_points_destroyed=3 links_restored=1 slots_cleared=1
+RUNE_ATTACHMENT_VISIBILITY_OK nested_hidden=1 restore=1 detached_owner_ignored=1
+RUNE_FALLING_NO_HIT_OK immovable=1 null_hit=1
+RUNE_LEDGE_OPEN_AIR_OK flags=4 heights=2 location_velocity_physics_state_preserved=1
+RUNE_POLYOBJ_NATIVE_OK transformed_radius=23.8537 majority=1 invisible=1 tie_first=1 animated=1 null=1 empty=1
+RUNE_AUDIO_STOP_ALL_OK active_stopped=2 queued_cleared=1 music_preserved=1 viewport_preserved=1 repeat=1 no_device=1
+RUNE_NEAREST_NAV_OK empty=1 distance3d=1 eligibility_ignored=1 tie_first=1 cutoff=1 original_flee=1 excluded_previous=1
+RUNE_CANVAS_TRANSFORM_OK center=1 axes=1 truncation=1 offscreen=1 near=1 no_frame=1 scaled_ui=1 camera=1
+RUNE_ACTOR_REACH_CLOSE_OK physics=3 radius_cap=1 melee_limit=1 distance3d=1 inclusive=1 wall=1 pain=1 water=1 nonpawn=1 null=1 location_preserved=1
+RUNE_POLYOBJ_WORLD_SURFACE_OK local_index_out_of_range=1 solid_ray=1 nonsolid_ray=1 lighting_anyhit=1
+RUNE_MODEL_OK meshes=25 joints=38 sequences=612 frames=15594 vertices=659 triangles=1319
+RUNE_LEVEL_OK map=SailingShip.run actors=1904

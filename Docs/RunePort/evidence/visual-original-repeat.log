@@ -1,0 +1,31 @@
+Game: Rune Classic (Version: 1.11)
+Loaded Engine settings
+Loaded key bindings
+SHA1Sums of some system files:
+Core.u: 855ddda943e614473ad4d07707745eededf61e16
+Engine.u: 068b818ffbbfa7d698715c1fb727ea521285b3f5
+RUNE_VULKAN_OVERLAP enabled=1
+Vulkan device: Adreno (TM) 829
+Vulkan device type: integrated gpu
+Vulkan version: 1.4.295 (api) 512.842.44 (driver)
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+Audio device initialized
+Loaded level Entry.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Entry.Mutator0
+Loaded level DM-Hildir.run with game class RuneMultiPlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is DM-Hildir.Mutator1
+Login: Ragnar
+Logged in pawn Ragnar
+RUNE_VISUAL mode=original
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000
+Unknown command: LANGUAGE
+Unknown command: LANGUAGE
+Unknown command: ISADDON
+ANDROID_SWAPCHAIN requested=2520x1680 current=2520x1680 buffer=1680x2520 transform=2
+ANDROID_PRESENT images=5 mode=1
+RUNE_VULKAN_PROFILE uploads_ms=0.002955 acquire_ms=0.020551 encode_ms=0.013400 submit_ms=0.077058 present_ms=0.035861 fence_ms=1.152703 gpu_interval_ms=5.011760 gpu_wait_ms=0.000347 gpu_scene_ms=4.653712 gpu_present_ms=0.357701 gpu_samples=2400
+RUNE_RENDER_PROFILE scene_ms=3.536575 unlock_ms=1.330181
+RUNE_PROFILE frames=2400 fps=173.621137 mean_ms=5.759667 p50_ms=5.345469 p95_ms=7.490990 pacing_ms=0.000064 tick_ms=0.891187 render_ms=4.868417

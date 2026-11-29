@@ -1,0 +1,32 @@
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000 samples=4
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000 samples=4
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000 samples=4
+RUNE_CONTACT_PIXELS mode=6 split=0 center=40 edge=76
+RUNE_CONTACT_PIXELS mode=7 split=0 center=76 edge=76
+RUNE_CONTACT_PIXELS mode=8 split=0 center=76 edge=76
+RUNE_CONTACT_PIXELS mode=9 split=0 center=76 edge=76
+RUNE_CONTACT_PIXELS mode=10 split=0 center=76 edge=76
+RUNE_CONTACT_PIXELS mode=11 split=0 center=76 edge=76
+RUNE_CONTACT_PIXELS mode=12 split=0 center=58 edge=76
+RUNE_CONTACT_PIXELS mode=13 split=0 center=229 edge=229
+RUNE_CONTACT_PIXELS mode=6 split=1 center=40 edge=76
+RUNE_CONTACT_PIXELS mode=7 split=1 center=76 edge=76
+RUNE_CONTACT_PIXELS mode=8 split=1 center=76 edge=76
+RUNE_CONTACT_PIXELS mode=9 split=1 center=76 edge=76
+RUNE_CONTACT_PIXELS mode=10 split=1 center=76 edge=76
+RUNE_CONTACT_PIXELS mode=11 split=1 center=76 edge=76
+RUNE_CONTACT_PIXELS mode=12 split=1 center=58 edge=76
+RUNE_CONTACT_PIXELS mode=13 split=1 center=229 edge=229
+RUNE_CONTACT_PIXELS mode=6 split=2 center=40 edge=76
+RUNE_CONTACT_PIXELS mode=7 split=2 center=76 edge=76
+RUNE_CONTACT_PIXELS mode=8 split=2 center=76 edge=76
+RUNE_CONTACT_PIXELS mode=9 split=2 center=76 edge=76
+RUNE_CONTACT_PIXELS mode=10 split=2 center=76 edge=76
+RUNE_CONTACT_PIXELS mode=11 split=2 center=76 edge=76
+RUNE_CONTACT_PIXELS mode=12 split=2 center=58 edge=76
+RUNE_CONTACT_PIXELS mode=13 split=2 center=229 edge=229
+RUNE_PIXEL_WORLD_OK native=1 samples=4 point_light=1 shadows=1 base_light=1 eight_lights=1 original=1 continuation=2
+RUNE_CONTACT_SHADOW_OK ground=1 plane_guard=1 normal_guard=1 radius_guard=1 fade=1 mode_gate=1 continuation=2
+RUNE_DYNAMIC_SHADOW_OK native=1 samples=4 moving_caster=1 masked=1 mesh_receiver=1 world_receiver=1 continuation=1 mode_gate=1
+RUNE_VULKAN_PROBE_OK native=1 samples=4 resolve_paths=1 frames=24 continuation=2 depth=1 alpha=1 hit_before=1 hit_after=1 hit_miss=1 original=1 enhanced=1 capture_pixels=1
+BOUNDED_RUN_COMPLETE

@@ -1,0 +1,21 @@
+{
+  "layer": "f28b30c SurfaceView[org.runeclassic.port/org.runeclassic.port.MainActivity](BLAST)#19337",
+  "frames": 1746,
+  "seconds": 24.005114522,
+  "presented_fps": 72.6928421191558,
+  "median_ms": 16.664011,
+  "p95_ms": 16.665312,
+  "p99_ms": 16.665781,
+  "max_ms": 24.998177,
+  "intervals_over_50ms": 0,
+  "surface_refresh_period_ns": "8333333",
+  "clock_samples": [],
+  "hwc_fps_lines": [
+    "FPS min:120 max:120 cur:120 TransferTime: 5963us Min TransferTime: 5963us Max TransferTime: 0us AllowedModeSwitch: 15 PanelModeCaps: 0x2 MaxBrightness:4094"
+  ],
+  "map": "SinkingShip2.run",
+  "rendering": "native 2520x1680, 4x MSAA",
+  "surface_quality": "high",
+  "clarity": "High sharpening and shadow lift, 16x filtering",
+  "bloom": true
+}

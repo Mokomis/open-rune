@@ -1,0 +1,26 @@
+ninja: no work to do.
+Test project /Users/rwillmore/Documents/Codex/2026-10-23/rune/work/SurrealEngine/build-net
+      Start  6: net_soak
+      Start 10: net_dtls_loopback
+ 1/10 Test #10: net_dtls_loopback ................   Passed    3.21 sec
+      Start  2: net_replication
+ 2/10 Test  #2: net_replication ..................   Passed    5.19 sec
+      Start  7: net_replication_wire
+ 3/10 Test  #7: net_replication_wire .............   Passed    1.64 sec
+      Start  5: net_impairments
+ 4/10 Test  #5: net_impairments ..................   Passed    2.09 sec
+      Start  9: net_udp_loopback
+ 5/10 Test  #9: net_udp_loopback .................   Passed    1.79 sec
+      Start  8: net_independent_wire
+ 6/10 Test  #8: net_independent_wire .............   Passed    0.71 sec
+      Start  3: net_authentication_clocks
+ 7/10 Test  #3: net_authentication_clocks ........   Passed    0.26 sec
+      Start  1: net_simulation
+ 8/10 Test  #1: net_simulation ...................   Passed    0.10 sec
+      Start  4: net_contract
+ 9/10 Test  #4: net_contract .....................   Passed    0.11 sec
+10/10 Test  #6: net_soak .........................   Passed   26.64 sec
+
+100% tests passed out of 10
+
+Total Test time (real) =  26.65 sec

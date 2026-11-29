@@ -1,0 +1,12 @@
+{
+  "layer": "bac602d SurfaceView[org.runeclassic.port/org.runeclassic.port.MainActivity](BLAST)#8033",
+  "frames": 1068,
+  "seconds": 11.848495411,
+  "presented_fps": 90.05362816019746,
+  "median_ms": 11.094114,
+  "p95_ms": 11.094531,
+  "surface_refresh_period_ns": "11111111",
+  "hwc_fps_lines": [
+    "FPS min:90 max:90 cur:90 TransferTime: 5963us Min TransferTime: 5963us Max TransferTime: 0us AllowedModeSwitch: 15 PanelModeCaps: 0x2 MaxBrightness:4094"
+  ]
+}

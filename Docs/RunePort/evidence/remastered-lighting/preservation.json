@@ -1,0 +1,31 @@
+{
+  "saved_files_unchanged": 10,
+  "settings_changed": {
+    "worldFeatures": {
+      "before": [
+        "int",
+        "263",
+        null
+      ],
+      "after": [
+        "int",
+        "775",
+        null
+      ]
+    },
+    "menu.pixelLighting": {
+      "before": [
+        "int",
+        "1",
+        null
+      ],
+      "after": [
+        "int",
+        "2",
+        null
+      ]
+    }
+  },
+  "installed_apk_sha256": "315a2600bff10238b468a1560ca4bfdbe31d6cbec0d21192942b81c99a096c5a",
+  "release_without_validation_layer": true
+}

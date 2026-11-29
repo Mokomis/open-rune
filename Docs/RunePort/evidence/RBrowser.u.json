@@ -1,0 +1,1337 @@
+{
+  "file": "RBrowser.u",
+  "sha256": "a54a9e97cacb2e381339613621eb69a06bf4c58a1e8b62d4d0283445f5fdc66e",
+  "version": 69,
+  "licensee": 0,
+  "names": [
+    "None",
+    "UBrowser",
+    "RBrowser",
+    "System",
+    "Core",
+    "UWindow",
+    "DoneOpening",
+    "CubicBlend",
+    "GridClass",
+    "ServerListClassName",
+    "SetSizePos",
+    "SlideOpen",
+    "Tick",
+    "Engine",
+    "test2",
+    "StartTop",
+    "RBrowserUpdateServerWindow",
+    "RBrowserUpdateServerLink",
+    "RBrowserServerListWindow",
+    "RBrowserServerList",
+    "BeginPlay",
+    "RBrowserServerGrid",
+    "SlideRate",
+    "RBrowserMainWindow",
+    "RBrowserFavoriteServers",
+    "UpdateServerClass",
+    "FavoriteServersClass",
+    "test1",
+    "ServerListWindowClass",
+    "WindowTitleString",
+    "PlayMenuSound",
+    "IpDrv",
+    "IsActive",
+    "Created",
+    "HideWindow",
+    "ShowWindow",
+    "RBrowserMainClientWindow",
+    "SetupURIs",
+    "LinkClass",
+    "bAlwaysBehind",
+    "UWindowLookAndFeel",
+    "ObjectProperty",
+    "ClientClass",
+    "WinTop",
+    "WinLeft",
+    "Class",
+    "Package",
+    "bSizable",
+    "SetSize",
+    "UWindowFramedWindow",
+    "UWindowWindow",
+    "ClassProperty",
+    "CreateWindow",
+    "OwnerWindow",
+    "None",
+    "BoolProperty",
+    "UBrowserFavoriteServers",
+    "UBrowserServerListWindow",
+    "UBrowserMainClientWindow",
+    "UBrowserMainWindow",
+    "UBrowserServerGrid",
+    "UBrowserServerList",
+    "UBrowserUpdateServerLink",
+    "UBrowserUpdateServerWindow",
+    "URIs",
+    "MaxURI",
+    "EngineVersion",
+    "TextBuffer",
+    "bOpening",
+    "Object",
+    "Function",
+    "DeltaTime",
+    "bMovable",
+    "ScriptText",
+    "Alpha",
+    "IntProperty",
+    "t",
+    "ReturnValue",
+    "LevelInfo",
+    "None",
+    "Level",
+    "Actor",
+    "bStatusBar",
+    "WinHeight",
+    "ver",
+    "FloatProperty",
+    "bOpen",
+    "MinWinWidth",
+    "StrProperty",
+    "MinWinHeight",
+    "WinWidth",
+    "ClientArea",
+    "PositionAlpha",
+    "LookAndFeel",
+    "N1",
+    "N2",
+    "NC",
+    "ND",
+    "term1",
+    "term2",
+    "term3",
+    "term4",
+    "None",
+    "None",
+    "None",
+    "None",
+    "AddColumn",
+    "ByVersion",
+    "versionName",
+    "DrawCell",
+    "UpdateServerAddress",
+    "CreateColumns",
+    "Compare",
+    "GameInfo",
+    "B",
+    "Result",
+    "MapNameName",
+    "DemoBuild",
+    "GamesName",
+    "List",
+    "PlayersName",
+    "Players",
+    "Column",
+    "Server",
+    "X",
+    "PingName",
+    "MapName",
+    "C",
+    "Ping",
+    "ServerName",
+    "versionColumn",
+    "Canvas",
+    "Games",
+    "SortByColumn",
+    "Y",
+    "bSortDescending",
+    "GameVer",
+    "UWindowGridColumn",
+    "ClipText"
+  ],
+  "imports": [
+    {
+      "class_package": "Core",
+      "type": "Package",
+      "outer": 0,
+      "name": "Core"
+    },
+    {
+      "class_package": "Core",
+      "type": "Package",
+      "outer": 0,
+      "name": "UBrowser"
+    },
+    {
+      "class_package": "Core",
+      "type": "Package",
+      "outer": 0,
+      "name": "UWindow"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -2,
+      "name": "UBrowserServerGrid"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -3,
+      "name": "UWindowWindow"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -1,
+      "name": "FloatProperty"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -2,
+      "name": "UBrowserServerList"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -1,
+      "name": "Function"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -2,
+      "name": "UBrowserUpdateServerLink"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -3,
+      "name": "UWindowFramedWindow"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -1,
+      "name": "Class"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -1,
+      "name": "TextBuffer"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -1,
+      "name": "Object"
+    },
+    {
+      "class_package": "Core",
+      "type": "StrProperty",
+      "outer": -9,
+      "name": "URIs"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -1,
+      "name": "ObjectProperty"
+    },
+    {
+      "class_package": "Core",
+      "type": "Package",
+      "outer": 0,
+      "name": "Engine"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -2,
+      "name": "UBrowserMainWindow"
+    },
+    {
+      "class_package": "Core",
+      "type": "IntProperty",
+      "outer": -7,
+      "name": "GameVer"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -1,
+      "name": "IntProperty"
+    },
+    {
+      "class_package": "Core",
+      "type": "FloatProperty",
+      "outer": -5,
+      "name": "WinTop"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -3,
+      "name": "UWindowGridColumn"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -1,
+      "name": "BoolProperty"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -16,
+      "name": "GameInfo"
+    },
+    {
+      "class_package": "Core",
+      "type": "IntProperty",
+      "outer": -9,
+      "name": "MaxURI"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -1,
+      "name": "StrProperty"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -2,
+      "name": "UBrowserUpdateServerWindow"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -17,
+      "name": "BeginPlay"
+    },
+    {
+      "class_package": "Core",
+      "type": "ObjectProperty",
+      "outer": -4,
+      "name": "Ping"
+    },
+    {
+      "class_package": "Core",
+      "type": "ObjectProperty",
+      "outer": -4,
+      "name": "SortByColumn"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -4,
+      "name": "DrawCell"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -2,
+      "name": "UBrowserMainClientWindow"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -4,
+      "name": "Compare"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -2,
+      "name": "UBrowserFavoriteServers"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -2,
+      "name": "UBrowserServerListWindow"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -5,
+      "name": "HideWindow"
+    },
+    {
+      "class_package": "Core",
+      "type": "ClassProperty",
+      "outer": -10,
+      "name": "ClientClass"
+    },
+    {
+      "class_package": "Core",
+      "type": "FloatProperty",
+      "outer": -10,
+      "name": "MinWinWidth"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -16,
+      "name": "LevelInfo"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -5,
+      "name": "ShowWindow"
+    },
+    {
+      "class_package": "Core",
+      "type": "BoolProperty",
+      "outer": -10,
+      "name": "bSizable"
+    },
+    {
+      "class_package": "Core",
+      "type": "BoolProperty",
+      "outer": -10,
+      "name": "bStatusBar"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -5,
+      "name": "Tick"
+    },
+    {
+      "class_package": "Core",
+      "type": "BoolProperty",
+      "outer": -10,
+      "name": "bMovable"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -10,
+      "name": "IsActive"
+    },
+    {
+      "class_package": "Core",
+      "type": "ObjectProperty",
+      "outer": -5,
+      "name": "OwnerWindow"
+    },
+    {
+      "class_package": "Core",
+      "type": "ObjectProperty",
+      "outer": -10,
+      "name": "ClientArea"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -5,
+      "name": "ClipText"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -5,
+      "name": "Created"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -16,
+      "name": "Canvas"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -16,
+      "name": "Actor"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -5,
+      "name": "SetSize"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -5,
+      "name": "CreateWindow"
+    },
+    {
+      "class_package": "Core",
+      "type": "ObjectProperty",
+      "outer": -50,
+      "name": "Level"
+    },
+    {
+      "class_package": "Core",
+      "type": "FloatProperty",
+      "outer": -5,
+      "name": "WinLeft"
+    },
+    {
+      "class_package": "Core",
+      "type": "ObjectProperty",
+      "outer": -5,
+      "name": "LookAndFeel"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -9,
+      "name": "SetupURIs"
+    },
+    {
+      "class_package": "Core",
+      "type": "Class",
+      "outer": -3,
+      "name": "UWindowLookAndFeel"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -17,
+      "name": "Created"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -17,
+      "name": "SetSizePos"
+    },
+    {
+      "class_package": "Core",
+      "type": "ObjectProperty",
+      "outer": -4,
+      "name": "Server"
+    },
+    {
+      "class_package": "Core",
+      "type": "FloatProperty",
+      "outer": -5,
+      "name": "WinHeight"
+    },
+    {
+      "class_package": "Core",
+      "type": "ObjectProperty",
+      "outer": -4,
+      "name": "MapName"
+    },
+    {
+      "class_package": "Core",
+      "type": "ObjectProperty",
+      "outer": -4,
+      "name": "Players"
+    },
+    {
+      "class_package": "Core",
+      "type": "ObjectProperty",
+      "outer": -4,
+      "name": "Games"
+    },
+    {
+      "class_package": "Core",
+      "type": "FloatProperty",
+      "outer": -5,
+      "name": "WinWidth"
+    },
+    {
+      "class_package": "Core",
+      "type": "BoolProperty",
+      "outer": -4,
+      "name": "bSortDescending"
+    },
+    {
+      "class_package": "Core",
+      "type": "StrProperty",
+      "outer": -4,
+      "name": "ServerName"
+    },
+    {
+      "class_package": "Core",
+      "type": "StrProperty",
+      "outer": -4,
+      "name": "PingName"
+    },
+    {
+      "class_package": "Core",
+      "type": "StrProperty",
+      "outer": -4,
+      "name": "MapNameName"
+    },
+    {
+      "class_package": "Core",
+      "type": "StrProperty",
+      "outer": -4,
+      "name": "PlayersName"
+    },
+    {
+      "class_package": "Core",
+      "type": "StrProperty",
+      "outer": -4,
+      "name": "GamesName"
+    },
+    {
+      "class_package": "Core",
+      "type": "Function",
+      "outer": -4,
+      "name": "CreateColumns"
+    },
+    {
+      "class_package": "Core",
+      "type": "StrProperty",
+      "outer": -38,
+      "name": "EngineVersion"
+    },
+    {
+      "class_package": "Core",
+      "type": "IntProperty",
+      "outer": -23,
+      "name": "DemoBuild"
+    },
+    {
+      "class_package": "Core",
+      "type": "FloatProperty",
+      "outer": -10,
+      "name": "MinWinHeight"
+    }
+  ],
+  "exports": [
+    {
+      "class_ref": -6,
+      "base_ref": 0,
+      "outer": 37,
+      "name": "t",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 2319,
+      "type": "FloatProperty",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": 0,
+      "outer": 24,
+      "name": "Alpha",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 2333,
+      "type": "FloatProperty",
+      "base": null
+    },
+    {
+      "class_ref": -25,
+      "base_ref": 0,
+      "outer": 22,
+      "name": "ver",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 2347,
+      "type": "StrProperty",
+      "base": null
+    },
+    {
+      "class_ref": -22,
+      "base_ref": 0,
+      "outer": 24,
+      "name": "bOpening",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 2361,
+      "type": "BoolProperty",
+      "base": null
+    },
+    {
+      "class_ref": -19,
+      "base_ref": 0,
+      "outer": 24,
+      "name": "StartTop",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 2375,
+      "type": "IntProperty",
+      "base": null
+    },
+    {
+      "class_ref": -22,
+      "base_ref": 0,
+      "outer": 24,
+      "name": "bOpen",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 2389,
+      "type": "BoolProperty",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": 0,
+      "outer": 37,
+      "name": "term4",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 2403,
+      "type": "FloatProperty",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": 0,
+      "outer": 37,
+      "name": "term3",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 2417,
+      "type": "FloatProperty",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": 0,
+      "outer": 37,
+      "name": "term2",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 2431,
+      "type": "FloatProperty",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": 0,
+      "outer": 37,
+      "name": "term1",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 2445,
+      "type": "FloatProperty",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": 0,
+      "outer": 34,
+      "name": "PositionAlpha",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 2459,
+      "type": "FloatProperty",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": 0,
+      "outer": 37,
+      "name": "ND",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 2473,
+      "type": "FloatProperty",
+      "base": null
+    },
+    {
+      "class_ref": 0,
+      "base_ref": -9,
+      "outer": 0,
+      "name": "RBrowserUpdateServerLink",
+      "flags": "0xf0004",
+      "size": 137,
+      "offset": 2487,
+      "type": "Class",
+      "base": "UBrowserUpdateServerLink"
+    },
+    {
+      "class_ref": -6,
+      "base_ref": 0,
+      "outer": 37,
+      "name": "NC",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 2624,
+      "type": "FloatProperty",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": 0,
+      "outer": 37,
+      "name": "N2",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 2638,
+      "type": "FloatProperty",
+      "base": null
+    },
+    {
+      "class_ref": 0,
+      "base_ref": -31,
+      "outer": 0,
+      "name": "RBrowserMainClientWindow",
+      "flags": "0xf0004",
+      "size": 202,
+      "offset": 2652,
+      "type": "Class",
+      "base": "UBrowserMainClientWindow"
+    },
+    {
+      "class_ref": -6,
+      "base_ref": 0,
+      "outer": 24,
+      "name": "test2",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 2854,
+      "type": "FloatProperty",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": 0,
+      "outer": 24,
+      "name": "SlideRate",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 2868,
+      "type": "FloatProperty",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": 0,
+      "outer": 24,
+      "name": "test1",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 2882,
+      "type": "FloatProperty",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": 0,
+      "outer": 37,
+      "name": "N1",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 2896,
+      "type": "FloatProperty",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": 0,
+      "outer": 34,
+      "name": "DeltaTime",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 2910,
+      "type": "FloatProperty",
+      "base": null
+    },
+    {
+      "class_ref": -8,
+      "base_ref": -56,
+      "outer": 13,
+      "name": "SetupURIs",
+      "flags": "0x70004",
+      "size": 438,
+      "offset": 2924,
+      "type": "Function",
+      "base": "SetupURIs"
+    },
+    {
+      "class_ref": -12,
+      "base_ref": 0,
+      "outer": 16,
+      "name": "ScriptText",
+      "flags": "0x340000",
+      "size": 81,
+      "offset": 3362,
+      "type": "TextBuffer",
+      "base": null
+    },
+    {
+      "class_ref": 0,
+      "base_ref": -17,
+      "outer": 0,
+      "name": "RBrowserMainWindow",
+      "flags": "0xf0004",
+      "size": 147,
+      "offset": 3443,
+      "type": "Class",
+      "base": "UBrowserMainWindow"
+    },
+    {
+      "class_ref": 0,
+      "base_ref": -4,
+      "outer": 0,
+      "name": "RBrowserServerGrid",
+      "flags": "0xf0004",
+      "size": 154,
+      "offset": 3590,
+      "type": "Class",
+      "base": "UBrowserServerGrid"
+    },
+    {
+      "class_ref": 0,
+      "base_ref": -34,
+      "outer": 0,
+      "name": "RBrowserServerListWindow",
+      "flags": "0xf0004",
+      "size": 151,
+      "offset": 3744,
+      "type": "Class",
+      "base": "UBrowserServerListWindow"
+    },
+    {
+      "class_ref": 0,
+      "base_ref": -33,
+      "outer": 0,
+      "name": "RBrowserFavoriteServers",
+      "flags": "0xf0004",
+      "size": 151,
+      "offset": 3895,
+      "type": "Class",
+      "base": "UBrowserFavoriteServers"
+    },
+    {
+      "class_ref": -12,
+      "base_ref": 0,
+      "outer": 35,
+      "name": "ScriptText",
+      "flags": "0x340000",
+      "size": 85,
+      "offset": 4046,
+      "type": "TextBuffer",
+      "base": null
+    },
+    {
+      "class_ref": -22,
+      "base_ref": 0,
+      "outer": 41,
+      "name": "ReturnValue",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 4131,
+      "type": "BoolProperty",
+      "base": null
+    },
+    {
+      "class_ref": -8,
+      "base_ref": -35,
+      "outer": 24,
+      "name": "HideWindow",
+      "flags": "0x70004",
+      "size": 47,
+      "offset": 4145,
+      "type": "Function",
+      "base": "HideWindow"
+    },
+    {
+      "class_ref": -8,
+      "base_ref": -39,
+      "outer": 24,
+      "name": "ShowWindow",
+      "flags": "0x70004",
+      "size": 34,
+      "offset": 4192,
+      "type": "Function",
+      "base": "ShowWindow"
+    },
+    {
+      "class_ref": -8,
+      "base_ref": 0,
+      "outer": 24,
+      "name": "SlideOpen",
+      "flags": "0x70004",
+      "size": 64,
+      "offset": 4226,
+      "type": "Function",
+      "base": null
+    },
+    {
+      "class_ref": -8,
+      "base_ref": 0,
+      "outer": 24,
+      "name": "DoneOpening",
+      "flags": "0x70004",
+      "size": 38,
+      "offset": 4290,
+      "type": "Function",
+      "base": null
+    },
+    {
+      "class_ref": -8,
+      "base_ref": -42,
+      "outer": 24,
+      "name": "Tick",
+      "flags": "0x70004",
+      "size": 115,
+      "offset": 4328,
+      "type": "Function",
+      "base": "Tick"
+    },
+    {
+      "class_ref": 0,
+      "base_ref": -26,
+      "outer": 0,
+      "name": "RBrowserUpdateServerWindow",
+      "flags": "0xf0004",
+      "size": 90,
+      "offset": 4443,
+      "type": "Class",
+      "base": "UBrowserUpdateServerWindow"
+    },
+    {
+      "class_ref": -12,
+      "base_ref": 0,
+      "outer": 26,
+      "name": "ScriptText",
+      "flags": "0x340000",
+      "size": 81,
+      "offset": 4533,
+      "type": "TextBuffer",
+      "base": null
+    },
+    {
+      "class_ref": -8,
+      "base_ref": 0,
+      "outer": 24,
+      "name": "CubicBlend",
+      "flags": "0x70004",
+      "size": 152,
+      "offset": 4614,
+      "type": "Function",
+      "base": null
+    },
+    {
+      "class_ref": -12,
+      "base_ref": 0,
+      "outer": 27,
+      "name": "ScriptText",
+      "flags": "0x340000",
+      "size": 79,
+      "offset": 4766,
+      "type": "TextBuffer",
+      "base": null
+    },
+    {
+      "class_ref": -12,
+      "base_ref": 0,
+      "outer": 13,
+      "name": "ScriptText",
+      "flags": "0x340000",
+      "size": 727,
+      "offset": 4845,
+      "type": "TextBuffer",
+      "base": null
+    },
+    {
+      "class_ref": -12,
+      "base_ref": 0,
+      "outer": 42,
+      "name": "ScriptText",
+      "flags": "0x340000",
+      "size": 622,
+      "offset": 5572,
+      "type": "TextBuffer",
+      "base": null
+    },
+    {
+      "class_ref": -8,
+      "base_ref": -44,
+      "outer": 24,
+      "name": "IsActive",
+      "flags": "0x70004",
+      "size": 30,
+      "offset": 6194,
+      "type": "Function",
+      "base": "IsActive"
+    },
+    {
+      "class_ref": 0,
+      "base_ref": -7,
+      "outer": 0,
+      "name": "RBrowserServerList",
+      "flags": "0xf0004",
+      "size": 87,
+      "offset": 6224,
+      "type": "Class",
+      "base": "UBrowserServerList"
+    },
+    {
+      "class_ref": -6,
+      "base_ref": 0,
+      "outer": 37,
+      "name": "ReturnValue",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 6311,
+      "type": "FloatProperty",
+      "base": null
+    },
+    {
+      "class_ref": -12,
+      "base_ref": 0,
+      "outer": 25,
+      "name": "ScriptText",
+      "flags": "0x340000",
+      "size": 1267,
+      "offset": 6325,
+      "type": "TextBuffer",
+      "base": null
+    },
+    {
+      "class_ref": -12,
+      "base_ref": 0,
+      "outer": 24,
+      "name": "ScriptText",
+      "flags": "0x340000",
+      "size": 2448,
+      "offset": 7592,
+      "type": "TextBuffer",
+      "base": null
+    },
+    {
+      "class_ref": -8,
+      "base_ref": -27,
+      "outer": 24,
+      "name": "BeginPlay",
+      "flags": "0x70004",
+      "size": 36,
+      "offset": 10040,
+      "type": "Function",
+      "base": "BeginPlay"
+    },
+    {
+      "class_ref": -8,
+      "base_ref": -58,
+      "outer": 24,
+      "name": "Created",
+      "flags": "0x70004",
+      "size": 109,
+      "offset": 10076,
+      "type": "Function",
+      "base": "Created"
+    },
+    {
+      "class_ref": -8,
+      "base_ref": -59,
+      "outer": 24,
+      "name": "SetSizePos",
+      "flags": "0x70004",
+      "size": 57,
+      "offset": 10185,
+      "type": "Function",
+      "base": "SetSizePos"
+    },
+    {
+      "class_ref": -19,
+      "base_ref": 0,
+      "outer": 65,
+      "name": "Result",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 10242,
+      "type": "IntProperty",
+      "base": null
+    },
+    {
+      "class_ref": -15,
+      "base_ref": 0,
+      "outer": 64,
+      "name": "Column",
+      "flags": "0x70004",
+      "size": 15,
+      "offset": 10256,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": -15,
+      "base_ref": 0,
+      "outer": 65,
+      "name": "B",
+      "flags": "0x70004",
+      "size": 15,
+      "offset": 10271,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": -15,
+      "base_ref": 0,
+      "outer": 25,
+      "name": "versionColumn",
+      "flags": "0x70004",
+      "size": 15,
+      "offset": 10286,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": 0,
+      "outer": 64,
+      "name": "X",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 10301,
+      "type": "FloatProperty",
+      "base": null
+    },
+    {
+      "class_ref": -6,
+      "base_ref": 0,
+      "outer": 64,
+      "name": "Y",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 10315,
+      "type": "FloatProperty",
+      "base": null
+    },
+    {
+      "class_ref": -15,
+      "base_ref": 0,
+      "outer": 64,
+      "name": "C",
+      "flags": "0x70004",
+      "size": 15,
+      "offset": 10329,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": -15,
+      "base_ref": 0,
+      "outer": 62,
+      "name": "t",
+      "flags": "0x70004",
+      "size": 15,
+      "offset": 10344,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": -15,
+      "base_ref": 0,
+      "outer": 64,
+      "name": "List",
+      "flags": "0x70004",
+      "size": 15,
+      "offset": 10359,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": -15,
+      "base_ref": 0,
+      "outer": 65,
+      "name": "t",
+      "flags": "0x70004",
+      "size": 15,
+      "offset": 10374,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": -15,
+      "base_ref": 0,
+      "outer": 62,
+      "name": "B",
+      "flags": "0x70004",
+      "size": 16,
+      "offset": 10389,
+      "type": "ObjectProperty",
+      "base": null
+    },
+    {
+      "class_ref": -25,
+      "base_ref": 0,
+      "outer": 25,
+      "name": "versionName",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 10405,
+      "type": "StrProperty",
+      "base": null
+    },
+    {
+      "class_ref": -8,
+      "base_ref": -72,
+      "outer": 25,
+      "name": "CreateColumns",
+      "flags": "0x70004",
+      "size": 125,
+      "offset": 10419,
+      "type": "Function",
+      "base": "CreateColumns"
+    },
+    {
+      "class_ref": -8,
+      "base_ref": -32,
+      "outer": 25,
+      "name": "Compare",
+      "flags": "0x70004",
+      "size": 62,
+      "offset": 10544,
+      "type": "Function",
+      "base": "Compare"
+    },
+    {
+      "class_ref": -19,
+      "base_ref": 0,
+      "outer": 65,
+      "name": "ReturnValue",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 10606,
+      "type": "IntProperty",
+      "base": null
+    },
+    {
+      "class_ref": -8,
+      "base_ref": -30,
+      "outer": 25,
+      "name": "DrawCell",
+      "flags": "0x70004",
+      "size": 84,
+      "offset": 10620,
+      "type": "Function",
+      "base": "DrawCell"
+    },
+    {
+      "class_ref": -8,
+      "base_ref": 0,
+      "outer": 25,
+      "name": "ByVersion",
+      "flags": "0x70004",
+      "size": 125,
+      "offset": 10704,
+      "type": "Function",
+      "base": null
+    },
+    {
+      "class_ref": -19,
+      "base_ref": 0,
+      "outer": 62,
+      "name": "ReturnValue",
+      "flags": "0x70004",
+      "size": 14,
+      "offset": 10829,
+      "type": "IntProperty",
+      "base": null
+    }
+  ],
+  "types": {
+    "FloatProperty": 18,
+    "StrProperty": 2,
+    "BoolProperty": 3,
+    "IntProperty": 4,
+    "Class": 8,
+    "Function": 15,
+    "TextBuffer": 8,
+    "ObjectProperty": 8
+  }
+}

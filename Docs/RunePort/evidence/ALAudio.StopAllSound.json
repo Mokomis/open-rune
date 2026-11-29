@@ -1,0 +1,4039 @@
+{
+  "evidence_id": "ev_0401960718d355efff358b9e2e7e4ec65ea231bf62e98a70f991f35349ef1e32",
+  "subject": {
+    "name": "ALAudio.dll",
+    "digest": {
+      "sha256": "cc3a9e5e83cccad5dc63484aa472526efbedc7017e1dc5ce571bf4ebfe766926"
+    },
+    "format": "pe",
+    "architecture": "x86",
+    "local_path": "/Users/rwillmore/Documents/Codex/2026-10-23/rune/work/rune-classic/System/ALAudio.dll"
+  },
+  "provider": {
+    "id": "ghidra",
+    "name": "Ghidra",
+    "version": "12.1.4"
+  },
+  "analysis_profile": {
+    "provider": {
+      "id": "ghidra",
+      "name": "Ghidra",
+      "version": "12.1.4"
+    },
+    "parameters": {
+      "target_kind": "executable",
+      "target_format": "pe",
+      "architecture": "x86",
+      "available_architectures": [
+        "x86"
+      ],
+      "import_mode": "ephemeral-source-immutable",
+      "annotation_policy": "atomic-function-entry-metadata-v1",
+      "load_image_observations": "source-mappings-entry-context-v2",
+      "function_body_evidence": "complete-inclusive-ranges-v1",
+      "function_references": "complete-body-and-entry-reference-manager-v2",
+      "location_resolution": "explicit-address-exact-entry-symbol-first-v3",
+      "instruction_flow_evidence": "decoded-return-pcode-v1",
+      "process_launch": "inspected-jvm-launch-support-v1",
+      "jump_table_evidence": "typed-case-default-blocks-v1",
+      "decompiler_jump_loads": true,
+      "loader": "auto-from-header",
+      "language_id": "auto-from-header",
+      "compiler_spec_id": "auto-default",
+      "analyzer_preset": "ghidra-default"
+    },
+    "digest": "4513115bab7888881fb0de2520dcb07ca78c153f12a628d194cdb67f70d67075"
+  },
+  "predicate_type": "rea.analysis",
+  "operation": "analyze_function",
+  "parameters": {
+    "procedure": "0x10004470"
+  },
+  "raw_result": {
+    "procedure": {
+      "address": "0x10004470",
+      "name": "UALAudioSubsystem::StopAllSound",
+      "classification": {
+        "external": false,
+        "thunk": false,
+        "thunk_target": null,
+        "provenance": "ghidra-function-manager"
+      },
+      "body": {
+        "available": true,
+        "provenance": "ghidra-function-body-address-set",
+        "ranges": [
+          {
+            "start": "0x10004470",
+            "end": "0x100044b5"
+          },
+          {
+            "start": "0x100044e6",
+            "end": "0x100044f7"
+          }
+        ],
+        "total_bytes": 88,
+        "span_bytes": 136,
+        "non_contiguous": true,
+        "contains_entry": true
+      },
+      "signature": "void __thiscall StopAllSound(UALAudioSubsystem * this)",
+      "locals": [
+        {
+          "description": "undefined4 local_10 @ Stack[-0x10]:4",
+          "provenance": "ghidra-function-database"
+        },
+        {
+          "description": "undefined4 local_14 @ Stack[-0x14]:4",
+          "provenance": "ghidra-function-database"
+        },
+        {
+          "description": "undefined4 local_8 @ Stack[-0x8]:4",
+          "provenance": "ghidra-function-database"
+        }
+      ]
+    },
+    "pseudocode": "\n/* public: virtual void __thiscall UALAudioSubsystem::StopAllSound(void) */\n\nvoid __thiscall UALAudioSubsystem::StopAllSound(UALAudioSubsystem *this)\n\n{\n  int iVar1;\n  void *local_10;\n  undefined1 *puStack_c;\n  undefined4 local_8;\n  \n                    /* 0x4470  28  ?StopAllSound@UALAudioSubsystem@@UAEXXZ */\n  puStack_c = &LAB_10005bb0;\n  local_10 = ExceptionList;\n  ExceptionList = &local_10;\n  local_8 = 0;\n  for (iVar1 = 0; iVar1 < *(int *)(this + 0x58); iVar1 = iVar1 + 1) {\n    StopSound(this,iVar1);\n  }\n  ExceptionList = local_10;\n  return;\n}\n\n",
+    "assembly": [
+      "0x10004470: PUSH EBP",
+      "0x10004471: MOV EBP, ESP",
+      "0x10004473: PUSH -0x1",
+      "0x10004475: PUSH 0x10005bb0",
+      "0x1000447a: MOV EAX, FS:[0x0]",
+      "0x10004480: PUSH EAX",
+      "0x10004481: SUB ESP, 0xc",
+      "0x10004484: PUSH EBX",
+      "0x10004485: PUSH ESI",
+      "0x10004486: PUSH EDI",
+      "0x10004487: MOV EAX, [0x1000b1a0]",
+      "0x1000448c: XOR EAX, EBP",
+      "0x1000448e: PUSH EAX",
+      "0x1000448f: LEA EAX, [EBP + -0xc]",
+      "0x10004492: MOV FS:[0x0], EAX",
+      "0x10004498: MOV dword ptr [EBP + -0x10], ESP",
+      "0x1000449b: MOV EDI, ECX",
+      "0x1000449d: MOV dword ptr [EBP + -0x4], 0x0",
+      "0x100044a4: XOR ESI, ESI",
+      "0x100044a6: CMP ESI, dword ptr [EDI + 0x58]",
+      "0x100044a9: JGE 0x100044e6",
+      "0x100044ab: PUSH ESI",
+      "0x100044ac: MOV ECX, EDI",
+      "0x100044ae: CALL 0x100034c0",
+      "0x100044b3: INC ESI",
+      "0x100044b4: JMP 0x100044a6",
+      "0x100044e6: MOV ECX, dword ptr [EBP + -0xc]",
+      "0x100044e9: MOV dword ptr FS:[0x0], ECX",
+      "0x100044f0: POP ECX",
+      "0x100044f1: POP EDI",
+      "0x100044f2: POP ESI",
+      "0x100044f3: POP EBX",
+      "0x100044f4: MOV ESP, EBP",
+      "0x100044f6: POP EBP",
+      "0x100044f7: RET"
+    ],
+    "comments": [
+      {
+        "address": "0x10004470",
+        "kind": "comment",
+        "text": "public: virtual void __thiscall UALAudioSubsystem::StopAllSound(void)"
+      },
+      {
+        "address": "0x10004470",
+        "kind": "comment",
+        "text": "0x4470  28  ?StopAllSound@UALAudioSubsystem@@UAEXXZ"
+      }
+    ],
+    "callers": [],
+    "callees": [
+      {
+        "address": "0x100034c0",
+        "name": "UALAudioSubsystem::StopSound",
+        "classification": {
+          "external": false,
+          "thunk": false,
+          "thunk_target": null,
+          "provenance": "ghidra-function-manager"
+        },
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x100034c0",
+              "end": "0x10003534"
+            }
+          ],
+          "total_bytes": 117,
+          "span_bytes": 117,
+          "non_contiguous": false,
+          "contains_entry": true
+        }
+      }
+    ],
+    "incoming_references": [
+      {
+        "source_address": "0x1000646c",
+        "target_address": "0x10004470",
+        "source_procedure": null,
+        "target_procedure": {
+          "address": "0x10004470",
+          "name": "UALAudioSubsystem::StopAllSound",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x10004470",
+                "end": "0x100044b5"
+              },
+              {
+                "start": "0x100044e6",
+                "end": "0x100044f7"
+              }
+            ],
+            "total_bytes": 88,
+            "span_bytes": 136,
+            "non_contiguous": true,
+            "contains_entry": true
+          }
+        },
+        "kind": {
+          "available": true,
+          "provenance": "ghidra-reference-manager",
+          "type": "DATA",
+          "flow": false,
+          "call": false,
+          "jump": false,
+          "data": true,
+          "read": false,
+          "write": false,
+          "indirect": false,
+          "computed": false,
+          "conditional": false,
+          "terminal": false,
+          "primary": true,
+          "operand_index": 0,
+          "external": false
+        }
+      },
+      {
+        "source_address": "0x10009e54",
+        "target_address": "0x10004470",
+        "source_procedure": null,
+        "target_procedure": {
+          "address": "0x10004470",
+          "name": "UALAudioSubsystem::StopAllSound",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x10004470",
+                "end": "0x100044b5"
+              },
+              {
+                "start": "0x100044e6",
+                "end": "0x100044f7"
+              }
+            ],
+            "total_bytes": 88,
+            "span_bytes": 136,
+            "non_contiguous": true,
+            "contains_entry": true
+          }
+        },
+        "kind": {
+          "available": true,
+          "provenance": "ghidra-reference-manager",
+          "type": "DATA",
+          "flow": false,
+          "call": false,
+          "jump": false,
+          "data": true,
+          "read": false,
+          "write": false,
+          "indirect": false,
+          "computed": false,
+          "conditional": false,
+          "terminal": false,
+          "primary": false,
+          "operand_index": 0,
+          "external": false
+        }
+      }
+    ],
+    "outgoing_references": [
+      {
+        "source_address": "0x10004475",
+        "target_address": "0x10005bb0",
+        "source_procedure": {
+          "address": "0x10004470",
+          "name": "UALAudioSubsystem::StopAllSound",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x10004470",
+                "end": "0x100044b5"
+              },
+              {
+                "start": "0x100044e6",
+                "end": "0x100044f7"
+              }
+            ],
+            "total_bytes": 88,
+            "span_bytes": 136,
+            "non_contiguous": true,
+            "contains_entry": true
+          }
+        },
+        "target_procedure": null,
+        "kind": {
+          "available": true,
+          "provenance": "ghidra-reference-manager",
+          "type": "DATA",
+          "flow": false,
+          "call": false,
+          "jump": false,
+          "data": true,
+          "read": false,
+          "write": false,
+          "indirect": false,
+          "computed": false,
+          "conditional": false,
+          "terminal": false,
+          "primary": true,
+          "operand_index": 0,
+          "external": false
+        }
+      },
+      {
+        "source_address": "0x1000447a",
+        "target_address": "0xffdff000",
+        "source_procedure": {
+          "address": "0x10004470",
+          "name": "UALAudioSubsystem::StopAllSound",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x10004470",
+                "end": "0x100044b5"
+              },
+              {
+                "start": "0x100044e6",
+                "end": "0x100044f7"
+              }
+            ],
+            "total_bytes": 88,
+            "span_bytes": 136,
+            "non_contiguous": true,
+            "contains_entry": true
+          }
+        },
+        "target_procedure": null,
+        "kind": {
+          "available": true,
+          "provenance": "ghidra-reference-manager",
+          "type": "READ",
+          "flow": false,
+          "call": false,
+          "jump": false,
+          "data": true,
+          "read": true,
+          "write": false,
+          "indirect": false,
+          "computed": false,
+          "conditional": false,
+          "terminal": false,
+          "primary": true,
+          "operand_index": 1,
+          "external": false
+        }
+      },
+      {
+        "source_address": "0x10004487",
+        "target_address": "0x1000b1a0",
+        "source_procedure": {
+          "address": "0x10004470",
+          "name": "UALAudioSubsystem::StopAllSound",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x10004470",
+                "end": "0x100044b5"
+              },
+              {
+                "start": "0x100044e6",
+                "end": "0x100044f7"
+              }
+            ],
+            "total_bytes": 88,
+            "span_bytes": 136,
+            "non_contiguous": true,
+            "contains_entry": true
+          }
+        },
+        "target_procedure": null,
+        "kind": {
+          "available": true,
+          "provenance": "ghidra-reference-manager",
+          "type": "READ",
+          "flow": false,
+          "call": false,
+          "jump": false,
+          "data": true,
+          "read": true,
+          "write": false,
+          "indirect": false,
+          "computed": false,
+          "conditional": false,
+          "terminal": false,
+          "primary": true,
+          "operand_index": 1,
+          "external": false
+        }
+      },
+      {
+        "source_address": "0x1000448f",
+        "target_address": "stack:0xfffffffffffffff0",
+        "source_procedure": {
+          "address": "0x10004470",
+          "name": "UALAudioSubsystem::StopAllSound",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x10004470",
+                "end": "0x100044b5"
+              },
+              {
+                "start": "0x100044e6",
+                "end": "0x100044f7"
+              }
+            ],
+            "total_bytes": 88,
+            "span_bytes": 136,
+            "non_contiguous": true,
+            "contains_entry": true
+          }
+        },
+        "target_procedure": null,
+        "kind": {
+          "available": true,
+          "provenance": "ghidra-reference-manager",
+          "type": "DATA",
+          "flow": false,
+          "call": false,
+          "jump": false,
+          "data": true,
+          "read": false,
+          "write": false,
+          "indirect": false,
+          "computed": false,
+          "conditional": false,
+          "terminal": false,
+          "primary": true,
+          "operand_index": 0,
+          "external": false
+        }
+      },
+      {
+        "source_address": "0x10004492",
+        "target_address": "0xffdff000",
+        "source_procedure": {
+          "address": "0x10004470",
+          "name": "UALAudioSubsystem::StopAllSound",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x10004470",
+                "end": "0x100044b5"
+              },
+              {
+                "start": "0x100044e6",
+                "end": "0x100044f7"
+              }
+            ],
+            "total_bytes": 88,
+            "span_bytes": 136,
+            "non_contiguous": true,
+            "contains_entry": true
+          }
+        },
+        "target_procedure": null,
+        "kind": {
+          "available": true,
+          "provenance": "ghidra-reference-manager",
+          "type": "WRITE",
+          "flow": false,
+          "call": false,
+          "jump": false,
+          "data": true,
+          "read": false,
+          "write": true,
+          "indirect": false,
+          "computed": false,
+          "conditional": false,
+          "terminal": false,
+          "primary": true,
+          "operand_index": 0,
+          "external": false
+        }
+      },
+      {
+        "source_address": "0x10004498",
+        "target_address": "stack:0xffffffffffffffec",
+        "source_procedure": {
+          "address": "0x10004470",
+          "name": "UALAudioSubsystem::StopAllSound",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x10004470",
+                "end": "0x100044b5"
+              },
+              {
+                "start": "0x100044e6",
+                "end": "0x100044f7"
+              }
+            ],
+            "total_bytes": 88,
+            "span_bytes": 136,
+            "non_contiguous": true,
+            "contains_entry": true
+          }
+        },
+        "target_procedure": null,
+        "kind": {
+          "available": true,
+          "provenance": "ghidra-reference-manager",
+          "type": "WRITE",
+          "flow": false,
+          "call": false,
+          "jump": false,
+          "data": true,
+          "read": false,
+          "write": true,
+          "indirect": false,
+          "computed": false,
+          "conditional": false,
+          "terminal": false,
+          "primary": true,
+          "operand_index": 0,
+          "external": false
+        }
+      },
+      {
+        "source_address": "0x1000449d",
+        "target_address": "stack:0xfffffffffffffff8",
+        "source_procedure": {
+          "address": "0x10004470",
+          "name": "UALAudioSubsystem::StopAllSound",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x10004470",
+                "end": "0x100044b5"
+              },
+              {
+                "start": "0x100044e6",
+                "end": "0x100044f7"
+              }
+            ],
+            "total_bytes": 88,
+            "span_bytes": 136,
+            "non_contiguous": true,
+            "contains_entry": true
+          }
+        },
+        "target_procedure": null,
+        "kind": {
+          "available": true,
+          "provenance": "ghidra-reference-manager",
+          "type": "WRITE",
+          "flow": false,
+          "call": false,
+          "jump": false,
+          "data": true,
+          "read": false,
+          "write": true,
+          "indirect": false,
+          "computed": false,
+          "conditional": false,
+          "terminal": false,
+          "primary": true,
+          "operand_index": 0,
+          "external": false
+        }
+      },
+      {
+        "source_address": "0x100044a9",
+        "target_address": "0x100044e6",
+        "source_procedure": {
+          "address": "0x10004470",
+          "name": "UALAudioSubsystem::StopAllSound",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x10004470",
+                "end": "0x100044b5"
+              },
+              {
+                "start": "0x100044e6",
+                "end": "0x100044f7"
+              }
+            ],
+            "total_bytes": 88,
+            "span_bytes": 136,
+            "non_contiguous": true,
+            "contains_entry": true
+          }
+        },
+        "target_procedure": {
+          "address": "0x10004470",
+          "name": "UALAudioSubsystem::StopAllSound",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x10004470",
+                "end": "0x100044b5"
+              },
+              {
+                "start": "0x100044e6",
+                "end": "0x100044f7"
+              }
+            ],
+            "total_bytes": 88,
+            "span_bytes": 136,
+            "non_contiguous": true,
+            "contains_entry": true
+          }
+        },
+        "kind": {
+          "available": true,
+          "provenance": "ghidra-reference-manager",
+          "type": "CONDITIONAL_JUMP",
+          "flow": true,
+          "call": false,
+          "jump": true,
+          "data": false,
+          "read": false,
+          "write": false,
+          "indirect": false,
+          "computed": false,
+          "conditional": true,
+          "terminal": false,
+          "primary": true,
+          "operand_index": 0,
+          "external": false
+        }
+      },
+      {
+        "source_address": "0x100044ae",
+        "target_address": "0x100034c0",
+        "source_procedure": {
+          "address": "0x10004470",
+          "name": "UALAudioSubsystem::StopAllSound",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x10004470",
+                "end": "0x100044b5"
+              },
+              {
+                "start": "0x100044e6",
+                "end": "0x100044f7"
+              }
+            ],
+            "total_bytes": 88,
+            "span_bytes": 136,
+            "non_contiguous": true,
+            "contains_entry": true
+          }
+        },
+        "target_procedure": {
+          "address": "0x100034c0",
+          "name": "UALAudioSubsystem::StopSound",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x100034c0",
+                "end": "0x10003534"
+              }
+            ],
+            "total_bytes": 117,
+            "span_bytes": 117,
+            "non_contiguous": false,
+            "contains_entry": true
+          }
+        },
+        "kind": {
+          "available": true,
+          "provenance": "ghidra-reference-manager",
+          "type": "UNCONDITIONAL_CALL",
+          "flow": true,
+          "call": true,
+          "jump": false,
+          "data": false,
+          "read": false,
+          "write": false,
+          "indirect": false,
+          "computed": false,
+          "conditional": false,
+          "terminal": false,
+          "primary": true,
+          "operand_index": 0,
+          "external": false
+        }
+      },
+      {
+        "source_address": "0x100044b4",
+        "target_address": "0x100044a6",
+        "source_procedure": {
+          "address": "0x10004470",
+          "name": "UALAudioSubsystem::StopAllSound",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x10004470",
+                "end": "0x100044b5"
+              },
+              {
+                "start": "0x100044e6",
+                "end": "0x100044f7"
+              }
+            ],
+            "total_bytes": 88,
+            "span_bytes": 136,
+            "non_contiguous": true,
+            "contains_entry": true
+          }
+        },
+        "target_procedure": {
+          "address": "0x10004470",
+          "name": "UALAudioSubsystem::StopAllSound",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x10004470",
+                "end": "0x100044b5"
+              },
+              {
+                "start": "0x100044e6",
+                "end": "0x100044f7"
+              }
+            ],
+            "total_bytes": 88,
+            "span_bytes": 136,
+            "non_contiguous": true,
+            "contains_entry": true
+          }
+        },
+        "kind": {
+          "available": true,
+          "provenance": "ghidra-reference-manager",
+          "type": "UNCONDITIONAL_JUMP",
+          "flow": true,
+          "call": false,
+          "jump": true,
+          "data": false,
+          "read": false,
+          "write": false,
+          "indirect": false,
+          "computed": false,
+          "conditional": false,
+          "terminal": false,
+          "primary": true,
+          "operand_index": 0,
+          "external": false
+        }
+      },
+      {
+        "source_address": "0x100044e6",
+        "target_address": "stack:0xfffffffffffffff0",
+        "source_procedure": {
+          "address": "0x10004470",
+          "name": "UALAudioSubsystem::StopAllSound",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x10004470",
+                "end": "0x100044b5"
+              },
+              {
+                "start": "0x100044e6",
+                "end": "0x100044f7"
+              }
+            ],
+            "total_bytes": 88,
+            "span_bytes": 136,
+            "non_contiguous": true,
+            "contains_entry": true
+          }
+        },
+        "target_procedure": null,
+        "kind": {
+          "available": true,
+          "provenance": "ghidra-reference-manager",
+          "type": "READ",
+          "flow": false,
+          "call": false,
+          "jump": false,
+          "data": true,
+          "read": true,
+          "write": false,
+          "indirect": false,
+          "computed": false,
+          "conditional": false,
+          "terminal": false,
+          "primary": true,
+          "operand_index": 1,
+          "external": false
+        }
+      },
+      {
+        "source_address": "0x100044e9",
+        "target_address": "0xffdff000",
+        "source_procedure": {
+          "address": "0x10004470",
+          "name": "UALAudioSubsystem::StopAllSound",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x10004470",
+                "end": "0x100044b5"
+              },
+              {
+                "start": "0x100044e6",
+                "end": "0x100044f7"
+              }
+            ],
+            "total_bytes": 88,
+            "span_bytes": 136,
+            "non_contiguous": true,
+            "contains_entry": true
+          }
+        },
+        "target_procedure": null,
+        "kind": {
+          "available": true,
+          "provenance": "ghidra-reference-manager",
+          "type": "WRITE",
+          "flow": false,
+          "call": false,
+          "jump": false,
+          "data": true,
+          "read": false,
+          "write": true,
+          "indirect": false,
+          "computed": false,
+          "conditional": false,
+          "terminal": false,
+          "primary": true,
+          "operand_index": 0,
+          "external": false
+        }
+      }
+    ],
+    "referenced_strings": [],
+    "referenced_names": [
+      {
+        "address": "0x100034c0",
+        "value": "UALAudioSubsystem::StopSound",
+        "source_address": "0x100044ae"
+      },
+      {
+        "address": "0x100044a6",
+        "value": "LAB_100044a6",
+        "source_address": "0x100044b4"
+      },
+      {
+        "address": "0x100044e6",
+        "value": "LAB_100044e6",
+        "source_address": "0x100044a9"
+      },
+      {
+        "address": "0x10005bb0",
+        "value": "LAB_10005bb0",
+        "source_address": "0x10004475"
+      },
+      {
+        "address": "0x1000b1a0",
+        "value": "DAT_1000b1a0",
+        "source_address": "0x10004487"
+      },
+      {
+        "address": "0xffdff000",
+        "value": "ExceptionList",
+        "source_address": "0x1000447a"
+      },
+      {
+        "address": "0xffdff000",
+        "value": "ExceptionList",
+        "source_address": "0x10004492"
+      },
+      {
+        "address": "0xffdff000",
+        "value": "ExceptionList",
+        "source_address": "0x100044e9"
+      }
+    ],
+    "basic_blocks": [
+      {
+        "start": "0x10004470",
+        "end": "0x100044a6",
+        "successors": [
+          "0x100044a6"
+        ]
+      },
+      {
+        "start": "0x100044a6",
+        "end": "0x100044ab",
+        "successors": [
+          "0x100044ab",
+          "0x100044e6"
+        ]
+      },
+      {
+        "start": "0x100044ab",
+        "end": "0x100044b6",
+        "successors": [
+          "0x100044a6"
+        ]
+      },
+      {
+        "start": "0x100044e6",
+        "end": "0x100044f8",
+        "successors": []
+      }
+    ],
+    "native_api": {
+      "available": true,
+      "provenance": "ghidra-high-function",
+      "signature_source": "imported",
+      "calling_convention": "__thiscall",
+      "return_type": {
+        "role": "return",
+        "ordinal": null,
+        "name": null,
+        "data_type": "void",
+        "size_bytes": 0,
+        "storage": "<VOID>",
+        "confidence": "high",
+        "evidence": [
+          {
+            "kind": "signature-source",
+            "source": "ghidra-function-manager",
+            "detail": "Function signature source is imported."
+          },
+          {
+            "kind": "decompiler-type",
+            "source": "ghidra-high-function",
+            "detail": "HighFunction recovered data type void."
+          }
+        ],
+        "decompiler_artifacts": [
+          "recovered-signature",
+          "register-or-stack-storage"
+        ]
+      },
+      "parameters": [
+        {
+          "role": "parameter",
+          "ordinal": 0,
+          "name": "this",
+          "data_type": "UALAudioSubsystem *",
+          "size_bytes": 4,
+          "storage": "ECX:4 (auto)",
+          "confidence": "high",
+          "evidence": [
+            {
+              "kind": "signature-source",
+              "source": "ghidra-function-manager",
+              "detail": "Function signature source is imported."
+            },
+            {
+              "kind": "decompiler-type",
+              "source": "ghidra-high-function",
+              "detail": "HighFunction recovered data type UALAudioSubsystem *."
+            },
+            {
+              "kind": "type-lock",
+              "source": "ghidra-high-symbol",
+              "detail": "The decompiler marks this parameter type as locked."
+            }
+          ],
+          "decompiler_artifacts": [
+            "recovered-signature",
+            "register-or-stack-storage"
+          ]
+        }
+      ],
+      "jump_tables": [],
+      "pseudocode": {
+        "classification": "decompiler-generated-non-source",
+        "compilable": false
+      },
+      "decompiler_artifacts": [
+        "recovered-signature",
+        "register-and-stack-variables",
+        "compiler-generated-control-flow",
+        "pointer-arithmetic",
+        "pseudocode"
+      ],
+      "limitations": [
+        "Types and calling conventions are Ghidra decompiler observations, not source declarations.",
+        "Register variables, compiler-generated blocks, and pointer arithmetic remain decompiler artifacts.",
+        "Pseudocode is neither original source nor guaranteed to compile."
+      ]
+    },
+    "native_value_flow": {
+      "available": true,
+      "provenance": "ghidra-high-pcode",
+      "operations": [
+        {
+          "id": "0x10004475#9",
+          "address": "0x10004475",
+          "sequence": 9,
+          "opcode": "PTRSUB",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "0"
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "10005bb0"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xfffffffffffffff4",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x10004480#15",
+          "address": "0x10004480",
+          "sequence": 15,
+          "opcode": "COPY",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 4,
+              "location": "0xffdff000",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xfffffffffffffff0",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x1000448f#201",
+          "address": "0x1000448f",
+          "sequence": 201,
+          "opcode": "PTRSUB",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "register",
+              "size_bytes": 4,
+              "location": "register:0x10",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "fffffff0"
+            }
+          ],
+          "output": {
+            "kind": "unique",
+            "size_bytes": 4,
+            "location": "unique:0x6600",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x1000449d#58",
+          "address": "0x1000449d",
+          "sequence": 58,
+          "opcode": "COPY",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "0"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xfffffffffffffff8",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x100044a4#61",
+          "address": "0x100044a4",
+          "sequence": 61,
+          "opcode": "COPY",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "0"
+            }
+          ],
+          "output": {
+            "kind": "register",
+            "size_bytes": 4,
+            "location": "register:0x18",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x100044a6#68",
+          "address": "0x100044a6",
+          "sequence": 68,
+          "opcode": "PTRADD",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "register",
+              "size_bytes": 4,
+              "location": "register:0x4",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "58"
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "1"
+            }
+          ],
+          "output": {
+            "kind": "unique",
+            "size_bytes": 4,
+            "location": "unique:0x6600",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x100044a6#69",
+          "address": "0x100044a6",
+          "sequence": 69,
+          "opcode": "LOAD",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "1a1"
+            },
+            {
+              "kind": "unique",
+              "size_bytes": 4,
+              "location": "unique:0x1000003d",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "unique",
+            "size_bytes": 4,
+            "location": "unique:0xa300",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x100044a6#147",
+          "address": "0x100044a6",
+          "sequence": 147,
+          "opcode": "MULTIEQUAL",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "register",
+              "size_bytes": 4,
+              "location": "register:0x18",
+              "constant_hex": null
+            },
+            {
+              "kind": "register",
+              "size_bytes": 4,
+              "location": "register:0x18",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "register",
+            "size_bytes": 4,
+            "location": "register:0x18",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x100044a6#174",
+          "address": "0x100044a6",
+          "sequence": 174,
+          "opcode": "MULTIEQUAL",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 4,
+              "location": "0x1000b1a0",
+              "constant_hex": null
+            },
+            {
+              "kind": "address",
+              "size_bytes": 4,
+              "location": "0x1000b1a0",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "address",
+            "size_bytes": 4,
+            "location": "0x1000b1a0",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x100044a6#177",
+          "address": "0x100044a6",
+          "sequence": 177,
+          "opcode": "MULTIEQUAL",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "unique",
+              "size_bytes": 4,
+              "location": "unique:0x6600",
+              "constant_hex": null
+            },
+            {
+              "kind": "address",
+              "size_bytes": 4,
+              "location": "0xffdff000",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "address",
+            "size_bytes": 4,
+            "location": "0xffdff000",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x100044a6#193",
+          "address": "0x100044a6",
+          "sequence": 193,
+          "opcode": "MULTIEQUAL",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xfffffffffffffff0",
+              "constant_hex": null
+            },
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xfffffffffffffff0",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xfffffffffffffff0",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x100044a6#195",
+          "address": "0x100044a6",
+          "sequence": 195,
+          "opcode": "MULTIEQUAL",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xfffffffffffffff4",
+              "constant_hex": null
+            },
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xfffffffffffffff4",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xfffffffffffffff4",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x100044a6#197",
+          "address": "0x100044a6",
+          "sequence": 197,
+          "opcode": "MULTIEQUAL",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xfffffffffffffff8",
+              "constant_hex": null
+            },
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xfffffffffffffff8",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xfffffffffffffff8",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x100044a6#202",
+          "address": "0x100044a6",
+          "sequence": 202,
+          "opcode": "CAST",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "unique",
+              "size_bytes": 4,
+              "location": "unique:0x6600",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "unique",
+            "size_bytes": 4,
+            "location": "unique:0x1000003d",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x100044a9#80",
+          "address": "0x100044a9",
+          "sequence": 80,
+          "opcode": "INT_SLESS",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "register",
+              "size_bytes": 4,
+              "location": "register:0x18",
+              "constant_hex": null
+            },
+            {
+              "kind": "unique",
+              "size_bytes": 4,
+              "location": "unique:0xa300",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "unique",
+            "size_bytes": 1,
+            "location": "unique:0x18900",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x100044a9#81",
+          "address": "0x100044a9",
+          "sequence": 81,
+          "opcode": "CBRANCH",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 1,
+              "location": "0x100044e6",
+              "constant_hex": null
+            },
+            {
+              "kind": "unique",
+              "size_bytes": 1,
+              "location": "unique:0x18900",
+              "constant_hex": null
+            }
+          ],
+          "output": null
+        },
+        {
+          "id": "0x100044ae#88",
+          "address": "0x100044ae",
+          "sequence": 88,
+          "opcode": "CALL",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 8,
+              "location": "0x100034c0",
+              "constant_hex": null
+            },
+            {
+              "kind": "register",
+              "size_bytes": 4,
+              "location": "register:0x4",
+              "constant_hex": null
+            },
+            {
+              "kind": "register",
+              "size_bytes": 4,
+              "location": "register:0x18",
+              "constant_hex": null
+            }
+          ],
+          "output": null
+        },
+        {
+          "id": "0x100044ae#172",
+          "address": "0x100044ae",
+          "sequence": 172,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 4,
+              "location": "0x1000b1a0",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "58"
+            }
+          ],
+          "output": {
+            "kind": "address",
+            "size_bytes": 4,
+            "location": "0x1000b1a0",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x100044ae#175",
+          "address": "0x100044ae",
+          "sequence": 175,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 4,
+              "location": "0xffdff000",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "58"
+            }
+          ],
+          "output": {
+            "kind": "address",
+            "size_bytes": 4,
+            "location": "0xffdff000",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x100044ae#192",
+          "address": "0x100044ae",
+          "sequence": 192,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xfffffffffffffff0",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "58"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xfffffffffffffff0",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x100044ae#194",
+          "address": "0x100044ae",
+          "sequence": 194,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xfffffffffffffff4",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "58"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xfffffffffffffff4",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x100044ae#196",
+          "address": "0x100044ae",
+          "sequence": 196,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xfffffffffffffff8",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "58"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xfffffffffffffff8",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x100044b3#90",
+          "address": "0x100044b3",
+          "sequence": 90,
+          "opcode": "INT_ADD",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "register",
+              "size_bytes": 4,
+              "location": "register:0x18",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "1"
+            }
+          ],
+          "output": {
+            "kind": "register",
+            "size_bytes": 4,
+            "location": "register:0x18",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x100044b4#97",
+          "address": "0x100044b4",
+          "sequence": 97,
+          "opcode": "BRANCH",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 1,
+              "location": "0x100044a6",
+              "constant_hex": null
+            }
+          ],
+          "output": null
+        },
+        {
+          "id": "0x100044e9#103",
+          "address": "0x100044e9",
+          "sequence": 103,
+          "opcode": "COPY",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xfffffffffffffff0",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "address",
+            "size_bytes": 4,
+            "location": "0xffdff000",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x100044f7#127",
+          "address": "0x100044f7",
+          "sequence": 127,
+          "opcode": "RETURN",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "0"
+            }
+          ],
+          "output": null
+        },
+        {
+          "id": "0x100044f7#173",
+          "address": "0x100044f7",
+          "sequence": 173,
+          "opcode": "COPY",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 4,
+              "location": "0x1000b1a0",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "address",
+            "size_bytes": 4,
+            "location": "0x1000b1a0",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x100044f7#176",
+          "address": "0x100044f7",
+          "sequence": 176,
+          "opcode": "COPY",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 4,
+              "location": "0xffdff000",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "address",
+            "size_bytes": 4,
+            "location": "0xffdff000",
+            "constant_hex": null
+          }
+        }
+      ],
+      "def_use": [
+        {
+          "definition": "0x100044a6#202",
+          "use": "0x100044a6#69",
+          "input_index": 1
+        },
+        {
+          "definition": "0x100044a4#61",
+          "use": "0x100044a6#147",
+          "input_index": 0
+        },
+        {
+          "definition": "0x100044b3#90",
+          "use": "0x100044a6#147",
+          "input_index": 1
+        },
+        {
+          "definition": "0x100044ae#172",
+          "use": "0x100044a6#174",
+          "input_index": 1
+        },
+        {
+          "definition": "0x1000448f#201",
+          "use": "0x100044a6#177",
+          "input_index": 0
+        },
+        {
+          "definition": "0x100044ae#175",
+          "use": "0x100044a6#177",
+          "input_index": 1
+        },
+        {
+          "definition": "0x10004480#15",
+          "use": "0x100044a6#193",
+          "input_index": 0
+        },
+        {
+          "definition": "0x100044ae#192",
+          "use": "0x100044a6#193",
+          "input_index": 1
+        },
+        {
+          "definition": "0x10004475#9",
+          "use": "0x100044a6#195",
+          "input_index": 0
+        },
+        {
+          "definition": "0x100044ae#194",
+          "use": "0x100044a6#195",
+          "input_index": 1
+        },
+        {
+          "definition": "0x1000449d#58",
+          "use": "0x100044a6#197",
+          "input_index": 0
+        },
+        {
+          "definition": "0x100044ae#196",
+          "use": "0x100044a6#197",
+          "input_index": 1
+        },
+        {
+          "definition": "0x100044a6#68",
+          "use": "0x100044a6#202",
+          "input_index": 0
+        },
+        {
+          "definition": "0x100044a6#147",
+          "use": "0x100044a9#80",
+          "input_index": 0
+        },
+        {
+          "definition": "0x100044a6#69",
+          "use": "0x100044a9#80",
+          "input_index": 1
+        },
+        {
+          "definition": "0x100044a9#80",
+          "use": "0x100044a9#81",
+          "input_index": 1
+        },
+        {
+          "definition": "0x100044a6#147",
+          "use": "0x100044ae#88",
+          "input_index": 2
+        },
+        {
+          "definition": "0x100044a6#174",
+          "use": "0x100044ae#172",
+          "input_index": 0
+        },
+        {
+          "definition": "0x100044a6#177",
+          "use": "0x100044ae#175",
+          "input_index": 0
+        },
+        {
+          "definition": "0x100044a6#193",
+          "use": "0x100044ae#192",
+          "input_index": 0
+        },
+        {
+          "definition": "0x100044a6#195",
+          "use": "0x100044ae#194",
+          "input_index": 0
+        },
+        {
+          "definition": "0x100044a6#197",
+          "use": "0x100044ae#196",
+          "input_index": 0
+        },
+        {
+          "definition": "0x100044a6#147",
+          "use": "0x100044b3#90",
+          "input_index": 0
+        },
+        {
+          "definition": "0x100044a6#193",
+          "use": "0x100044e9#103",
+          "input_index": 0
+        },
+        {
+          "definition": "0x100044a6#174",
+          "use": "0x100044f7#173",
+          "input_index": 0
+        },
+        {
+          "definition": "0x100044e9#103",
+          "use": "0x100044f7#176",
+          "input_index": 0
+        }
+      ],
+      "parameters": [
+        {
+          "ordinal": 0,
+          "name": "this",
+          "data_type": "/UALAudioSubsystem *"
+        }
+      ],
+      "parameter_uses": [
+        {
+          "ordinal": 0,
+          "use": "0x100044a6#68",
+          "input_index": 0
+        },
+        {
+          "ordinal": 0,
+          "use": "0x100044ae#88",
+          "input_index": 1
+        }
+      ],
+      "effects": [
+        {
+          "operation": "0x100044a6#69",
+          "kind": "memory_read",
+          "operand_input": 1,
+          "value_input": null
+        },
+        {
+          "operation": "0x100044a9#81",
+          "kind": "conditional_branch",
+          "operand_input": null,
+          "value_input": 1
+        },
+        {
+          "operation": "0x100044ae#88",
+          "kind": "direct_call",
+          "operand_input": 0,
+          "value_input": null
+        }
+      ],
+      "truncated": false,
+      "omitted_operations_lower_bound": 0,
+      "known_omitted_inputs": 0,
+      "known_omitted_edges": 0,
+      "limitations": [
+        "High p-code is decompiler-derived, not original source or runtime behavior. is_dead preserves the Java AST flag; decoded block members can retain that flag, so block_membership separately reports actual syntax-tree membership.",
+        "Def-use links do not cross function boundaries and may omit memory aliasing, call side effects, or unresolved indirect flow.",
+        "Memory read/write effects include stack and temporary memory operations; they do not identify persistent state or business meaning.",
+        "Operation, input, and def-use limits can truncate large functions; inspect truncation, omitted lower bounds, and known omitted counts before drawing conclusions.",
+        "Known omitted-edge counts cover links omitted from retained operations; omitted operations may contain additional uncounted links."
+      ]
+    },
+    "limitations": [
+      "Unresolved computed or indirect flows without target addresses are not represented as reference edges.",
+      "Thunk and external classifications are Ghidra FunctionManager observations; they do not resolve targetless calls.",
+      "Pseudocode and assembly are Ghidra-specific representations, not original source or Hopper-equivalent text.",
+      "Synthetic Ghidra entry-point references without actionable memory sources are omitted."
+    ]
+  },
+  "normalized_result": {
+    "procedure": {
+      "address": "0x10004470",
+      "name": "UALAudioSubsystem::StopAllSound",
+      "classification": {
+        "external": false,
+        "thunk": false,
+        "thunk_target": null,
+        "provenance": "ghidra-function-manager"
+      },
+      "body": {
+        "available": true,
+        "provenance": "ghidra-function-body-address-set",
+        "ranges": [
+          {
+            "start": "0x10004470",
+            "end": "0x100044b5"
+          },
+          {
+            "start": "0x100044e6",
+            "end": "0x100044f7"
+          }
+        ],
+        "total_bytes": 88,
+        "span_bytes": 136,
+        "non_contiguous": true,
+        "contains_entry": true
+      },
+      "signature": "void __thiscall StopAllSound(UALAudioSubsystem * this)",
+      "locals": [
+        {
+          "description": "undefined4 local_10 @ Stack[-0x10]:4",
+          "provenance": "ghidra-function-database"
+        },
+        {
+          "description": "undefined4 local_14 @ Stack[-0x14]:4",
+          "provenance": "ghidra-function-database"
+        },
+        {
+          "description": "undefined4 local_8 @ Stack[-0x8]:4",
+          "provenance": "ghidra-function-database"
+        }
+      ]
+    },
+    "pseudocode": "\n/* public: virtual void __thiscall UALAudioSubsystem::StopAllSound(void) */\n\nvoid __thiscall UALAudioSubsystem::StopAllSound(UALAudioSubsystem *this)\n\n{\n  int iVar1;\n  void *local_10;\n  undefined1 *puStack_c;\n  undefined4 local_8;\n  \n                    /* 0x4470  28  ?StopAllSound@UALAudioSubsystem@@UAEXXZ */\n  puStack_c = &LAB_10005bb0;\n  local_10 = ExceptionList;\n  ExceptionList = &local_10;\n  local_8 = 0;\n  for (iVar1 = 0; iVar1 < *(int *)(this + 0x58); iVar1 = iVar1 + 1) {\n    StopSound(this,iVar1);\n  }\n  ExceptionList = local_10;\n  return;\n}\n\n",
+    "assembly": [
+      "0x10004470: PUSH EBP",
+      "0x10004471: MOV EBP, ESP",
+      "0x10004473: PUSH -0x1",
+      "0x10004475: PUSH 0x10005bb0",
+      "0x1000447a: MOV EAX, FS:[0x0]",
+      "0x10004480: PUSH EAX",
+      "0x10004481: SUB ESP, 0xc",
+      "0x10004484: PUSH EBX",
+      "0x10004485: PUSH ESI",
+      "0x10004486: PUSH EDI",
+      "0x10004487: MOV EAX, [0x1000b1a0]",
+      "0x1000448c: XOR EAX, EBP",
+      "0x1000448e: PUSH EAX",
+      "0x1000448f: LEA EAX, [EBP + -0xc]",
+      "0x10004492: MOV FS:[0x0], EAX",
+      "0x10004498: MOV dword ptr [EBP + -0x10], ESP",
+      "0x1000449b: MOV EDI, ECX",
+      "0x1000449d: MOV dword ptr [EBP + -0x4], 0x0",
+      "0x100044a4: XOR ESI, ESI",
+      "0x100044a6: CMP ESI, dword ptr [EDI + 0x58]",
+      "0x100044a9: JGE 0x100044e6",
+      "0x100044ab: PUSH ESI",
+      "0x100044ac: MOV ECX, EDI",
+      "0x100044ae: CALL 0x100034c0",
+      "0x100044b3: INC ESI",
+      "0x100044b4: JMP 0x100044a6",
+      "0x100044e6: MOV ECX, dword ptr [EBP + -0xc]",
+      "0x100044e9: MOV dword ptr FS:[0x0], ECX",
+      "0x100044f0: POP ECX",
+      "0x100044f1: POP EDI",
+      "0x100044f2: POP ESI",
+      "0x100044f3: POP EBX",
+      "0x100044f4: MOV ESP, EBP",
+      "0x100044f6: POP EBP",
+      "0x100044f7: RET"
+    ],
+    "comments": [
+      {
+        "address": "0x10004470",
+        "kind": "comment",
+        "text": "public: virtual void __thiscall UALAudioSubsystem::StopAllSound(void)"
+      },
+      {
+        "address": "0x10004470",
+        "kind": "comment",
+        "text": "0x4470  28  ?StopAllSound@UALAudioSubsystem@@UAEXXZ"
+      }
+    ],
+    "callers": [],
+    "callees": [
+      {
+        "address": "0x100034c0",
+        "name": "UALAudioSubsystem::StopSound",
+        "classification": {
+          "external": false,
+          "thunk": false,
+          "thunk_target": null,
+          "provenance": "ghidra-function-manager"
+        },
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x100034c0",
+              "end": "0x10003534"
+            }
+          ],
+          "total_bytes": 117,
+          "span_bytes": 117,
+          "non_contiguous": false,
+          "contains_entry": true
+        }
+      }
+    ],
+    "incoming_references": [
+      {
+        "source_address": "0x1000646c",
+        "target_address": "0x10004470",
+        "source_procedure": null,
+        "target_procedure": {
+          "address": "0x10004470",
+          "name": "UALAudioSubsystem::StopAllSound",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x10004470",
+                "end": "0x100044b5"
+              },
+              {
+                "start": "0x100044e6",
+                "end": "0x100044f7"
+              }
+            ],
+            "total_bytes": 88,
+            "span_bytes": 136,
+            "non_contiguous": true,
+            "contains_entry": true
+          }
+        },
+        "kind": {
+          "available": true,
+          "provenance": "ghidra-reference-manager",
+          "type": "DATA",
+          "flow": false,
+          "call": false,
+          "jump": false,
+          "data": true,
+          "read": false,
+          "write": false,
+          "indirect": false,
+          "computed": false,
+          "conditional": false,
+          "terminal": false,
+          "primary": true,
+          "operand_index": 0,
+          "external": false
+        }
+      },
+      {
+        "source_address": "0x10009e54",
+        "target_address": "0x10004470",
+        "source_procedure": null,
+        "target_procedure": {
+          "address": "0x10004470",
+          "name": "UALAudioSubsystem::StopAllSound",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x10004470",
+                "end": "0x100044b5"
+              },
+              {
+                "start": "0x100044e6",
+                "end": "0x100044f7"
+              }
+            ],
+            "total_bytes": 88,
+            "span_bytes": 136,
+            "non_contiguous": true,
+            "contains_entry": true
+          }
+        },
+        "kind": {
+          "available": true,
+          "provenance": "ghidra-reference-manager",
+          "type": "DATA",
+          "flow": false,
+          "call": false,
+          "jump": false,
+          "data": true,
+          "read": false,
+          "write": false,
+          "indirect": false,
+          "computed": false,
+          "conditional": false,
+          "terminal": false,
+          "primary": false,
+          "operand_index": 0,
+          "external": false
+        }
+      }
+    ],
+    "outgoing_references": [
+      {
+        "source_address": "0x10004475",
+        "target_address": "0x10005bb0",
+        "source_procedure": {
+          "address": "0x10004470",
+          "name": "UALAudioSubsystem::StopAllSound",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x10004470",
+                "end": "0x100044b5"
+              },
+              {
+                "start": "0x100044e6",
+                "end": "0x100044f7"
+              }
+            ],
+            "total_bytes": 88,
+            "span_bytes": 136,
+            "non_contiguous": true,
+            "contains_entry": true
+          }
+        },
+        "target_procedure": null,
+        "kind": {
+          "available": true,
+          "provenance": "ghidra-reference-manager",
+          "type": "DATA",
+          "flow": false,
+          "call": false,
+          "jump": false,
+          "data": true,
+          "read": false,
+          "write": false,
+          "indirect": false,
+          "computed": false,
+          "conditional": false,
+          "terminal": false,
+          "primary": true,
+          "operand_index": 0,
+          "external": false
+        }
+      },
+      {
+        "source_address": "0x1000447a",
+        "target_address": "0xffdff000",
+        "source_procedure": {
+          "address": "0x10004470",
+          "name": "UALAudioSubsystem::StopAllSound",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x10004470",
+                "end": "0x100044b5"
+              },
+              {
+                "start": "0x100044e6",
+                "end": "0x100044f7"
+              }
+            ],
+            "total_bytes": 88,
+            "span_bytes": 136,
+            "non_contiguous": true,
+            "contains_entry": true
+          }
+        },
+        "target_procedure": null,
+        "kind": {
+          "available": true,
+          "provenance": "ghidra-reference-manager",
+          "type": "READ",
+          "flow": false,
+          "call": false,
+          "jump": false,
+          "data": true,
+          "read": true,
+          "write": false,
+          "indirect": false,
+          "computed": false,
+          "conditional": false,
+          "terminal": false,
+          "primary": true,
+          "operand_index": 1,
+          "external": false
+        }
+      },
+      {
+        "source_address": "0x10004487",
+        "target_address": "0x1000b1a0",
+        "source_procedure": {
+          "address": "0x10004470",
+          "name": "UALAudioSubsystem::StopAllSound",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x10004470",
+                "end": "0x100044b5"
+              },
+              {
+                "start": "0x100044e6",
+                "end": "0x100044f7"
+              }
+            ],
+            "total_bytes": 88,
+            "span_bytes": 136,
+            "non_contiguous": true,
+            "contains_entry": true
+          }
+        },
+        "target_procedure": null,
+        "kind": {
+          "available": true,
+          "provenance": "ghidra-reference-manager",
+          "type": "READ",
+          "flow": false,
+          "call": false,
+          "jump": false,
+          "data": true,
+          "read": true,
+          "write": false,
+          "indirect": false,
+          "computed": false,
+          "conditional": false,
+          "terminal": false,
+          "primary": true,
+          "operand_index": 1,
+          "external": false
+        }
+      },
+      {
+        "source_address": "0x1000448f",
+        "target_address": "stack:0xfffffffffffffff0",
+        "source_procedure": {
+          "address": "0x10004470",
+          "name": "UALAudioSubsystem::StopAllSound",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x10004470",
+                "end": "0x100044b5"
+              },
+              {
+                "start": "0x100044e6",
+                "end": "0x100044f7"
+              }
+            ],
+            "total_bytes": 88,
+            "span_bytes": 136,
+            "non_contiguous": true,
+            "contains_entry": true
+          }
+        },
+        "target_procedure": null,
+        "kind": {
+          "available": true,
+          "provenance": "ghidra-reference-manager",
+          "type": "DATA",
+          "flow": false,
+          "call": false,
+          "jump": false,
+          "data": true,
+          "read": false,
+          "write": false,
+          "indirect": false,
+          "computed": false,
+          "conditional": false,
+          "terminal": false,
+          "primary": true,
+          "operand_index": 0,
+          "external": false
+        }
+      },
+      {
+        "source_address": "0x10004492",
+        "target_address": "0xffdff000",
+        "source_procedure": {
+          "address": "0x10004470",
+          "name": "UALAudioSubsystem::StopAllSound",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x10004470",
+                "end": "0x100044b5"
+              },
+              {
+                "start": "0x100044e6",
+                "end": "0x100044f7"
+              }
+            ],
+            "total_bytes": 88,
+            "span_bytes": 136,
+            "non_contiguous": true,
+            "contains_entry": true
+          }
+        },
+        "target_procedure": null,
+        "kind": {
+          "available": true,
+          "provenance": "ghidra-reference-manager",
+          "type": "WRITE",
+          "flow": false,
+          "call": false,
+          "jump": false,
+          "data": true,
+          "read": false,
+          "write": true,
+          "indirect": false,
+          "computed": false,
+          "conditional": false,
+          "terminal": false,
+          "primary": true,
+          "operand_index": 0,
+          "external": false
+        }
+      },
+      {
+        "source_address": "0x10004498",
+        "target_address": "stack:0xffffffffffffffec",
+        "source_procedure": {
+          "address": "0x10004470",
+          "name": "UALAudioSubsystem::StopAllSound",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x10004470",
+                "end": "0x100044b5"
+              },
+              {
+                "start": "0x100044e6",
+                "end": "0x100044f7"
+              }
+            ],
+            "total_bytes": 88,
+            "span_bytes": 136,
+            "non_contiguous": true,
+            "contains_entry": true
+          }
+        },
+        "target_procedure": null,
+        "kind": {
+          "available": true,
+          "provenance": "ghidra-reference-manager",
+          "type": "WRITE",
+          "flow": false,
+          "call": false,
+          "jump": false,
+          "data": true,
+          "read": false,
+          "write": true,
+          "indirect": false,
+          "computed": false,
+          "conditional": false,
+          "terminal": false,
+          "primary": true,
+          "operand_index": 0,
+          "external": false
+        }
+      },
+      {
+        "source_address": "0x1000449d",
+        "target_address": "stack:0xfffffffffffffff8",
+        "source_procedure": {
+          "address": "0x10004470",
+          "name": "UALAudioSubsystem::StopAllSound",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x10004470",
+                "end": "0x100044b5"
+              },
+              {
+                "start": "0x100044e6",
+                "end": "0x100044f7"
+              }
+            ],
+            "total_bytes": 88,
+            "span_bytes": 136,
+            "non_contiguous": true,
+            "contains_entry": true
+          }
+        },
+        "target_procedure": null,
+        "kind": {
+          "available": true,
+          "provenance": "ghidra-reference-manager",
+          "type": "WRITE",
+          "flow": false,
+          "call": false,
+          "jump": false,
+          "data": true,
+          "read": false,
+          "write": true,
+          "indirect": false,
+          "computed": false,
+          "conditional": false,
+          "terminal": false,
+          "primary": true,
+          "operand_index": 0,
+          "external": false
+        }
+      },
+      {
+        "source_address": "0x100044a9",
+        "target_address": "0x100044e6",
+        "source_procedure": {
+          "address": "0x10004470",
+          "name": "UALAudioSubsystem::StopAllSound",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x10004470",
+                "end": "0x100044b5"
+              },
+              {
+                "start": "0x100044e6",
+                "end": "0x100044f7"
+              }
+            ],
+            "total_bytes": 88,
+            "span_bytes": 136,
+            "non_contiguous": true,
+            "contains_entry": true
+          }
+        },
+        "target_procedure": {
+          "address": "0x10004470",
+          "name": "UALAudioSubsystem::StopAllSound",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x10004470",
+                "end": "0x100044b5"
+              },
+              {
+                "start": "0x100044e6",
+                "end": "0x100044f7"
+              }
+            ],
+            "total_bytes": 88,
+            "span_bytes": 136,
+            "non_contiguous": true,
+            "contains_entry": true
+          }
+        },
+        "kind": {
+          "available": true,
+          "provenance": "ghidra-reference-manager",
+          "type": "CONDITIONAL_JUMP",
+          "flow": true,
+          "call": false,
+          "jump": true,
+          "data": false,
+          "read": false,
+          "write": false,
+          "indirect": false,
+          "computed": false,
+          "conditional": true,
+          "terminal": false,
+          "primary": true,
+          "operand_index": 0,
+          "external": false
+        }
+      },
+      {
+        "source_address": "0x100044ae",
+        "target_address": "0x100034c0",
+        "source_procedure": {
+          "address": "0x10004470",
+          "name": "UALAudioSubsystem::StopAllSound",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x10004470",
+                "end": "0x100044b5"
+              },
+              {
+                "start": "0x100044e6",
+                "end": "0x100044f7"
+              }
+            ],
+            "total_bytes": 88,
+            "span_bytes": 136,
+            "non_contiguous": true,
+            "contains_entry": true
+          }
+        },
+        "target_procedure": {
+          "address": "0x100034c0",
+          "name": "UALAudioSubsystem::StopSound",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x100034c0",
+                "end": "0x10003534"
+              }
+            ],
+            "total_bytes": 117,
+            "span_bytes": 117,
+            "non_contiguous": false,
+            "contains_entry": true
+          }
+        },
+        "kind": {
+          "available": true,
+          "provenance": "ghidra-reference-manager",
+          "type": "UNCONDITIONAL_CALL",
+          "flow": true,
+          "call": true,
+          "jump": false,
+          "data": false,
+          "read": false,
+          "write": false,
+          "indirect": false,
+          "computed": false,
+          "conditional": false,
+          "terminal": false,
+          "primary": true,
+          "operand_index": 0,
+          "external": false
+        }
+      },
+      {
+        "source_address": "0x100044b4",
+        "target_address": "0x100044a6",
+        "source_procedure": {
+          "address": "0x10004470",
+          "name": "UALAudioSubsystem::StopAllSound",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x10004470",
+                "end": "0x100044b5"
+              },
+              {
+                "start": "0x100044e6",
+                "end": "0x100044f7"
+              }
+            ],
+            "total_bytes": 88,
+            "span_bytes": 136,
+            "non_contiguous": true,
+            "contains_entry": true
+          }
+        },
+        "target_procedure": {
+          "address": "0x10004470",
+          "name": "UALAudioSubsystem::StopAllSound",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x10004470",
+                "end": "0x100044b5"
+              },
+              {
+                "start": "0x100044e6",
+                "end": "0x100044f7"
+              }
+            ],
+            "total_bytes": 88,
+            "span_bytes": 136,
+            "non_contiguous": true,
+            "contains_entry": true
+          }
+        },
+        "kind": {
+          "available": true,
+          "provenance": "ghidra-reference-manager",
+          "type": "UNCONDITIONAL_JUMP",
+          "flow": true,
+          "call": false,
+          "jump": true,
+          "data": false,
+          "read": false,
+          "write": false,
+          "indirect": false,
+          "computed": false,
+          "conditional": false,
+          "terminal": false,
+          "primary": true,
+          "operand_index": 0,
+          "external": false
+        }
+      },
+      {
+        "source_address": "0x100044e6",
+        "target_address": "stack:0xfffffffffffffff0",
+        "source_procedure": {
+          "address": "0x10004470",
+          "name": "UALAudioSubsystem::StopAllSound",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x10004470",
+                "end": "0x100044b5"
+              },
+              {
+                "start": "0x100044e6",
+                "end": "0x100044f7"
+              }
+            ],
+            "total_bytes": 88,
+            "span_bytes": 136,
+            "non_contiguous": true,
+            "contains_entry": true
+          }
+        },
+        "target_procedure": null,
+        "kind": {
+          "available": true,
+          "provenance": "ghidra-reference-manager",
+          "type": "READ",
+          "flow": false,
+          "call": false,
+          "jump": false,
+          "data": true,
+          "read": true,
+          "write": false,
+          "indirect": false,
+          "computed": false,
+          "conditional": false,
+          "terminal": false,
+          "primary": true,
+          "operand_index": 1,
+          "external": false
+        }
+      },
+      {
+        "source_address": "0x100044e9",
+        "target_address": "0xffdff000",
+        "source_procedure": {
+          "address": "0x10004470",
+          "name": "UALAudioSubsystem::StopAllSound",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x10004470",
+                "end": "0x100044b5"
+              },
+              {
+                "start": "0x100044e6",
+                "end": "0x100044f7"
+              }
+            ],
+            "total_bytes": 88,
+            "span_bytes": 136,
+            "non_contiguous": true,
+            "contains_entry": true
+          }
+        },
+        "target_procedure": null,
+        "kind": {
+          "available": true,
+          "provenance": "ghidra-reference-manager",
+          "type": "WRITE",
+          "flow": false,
+          "call": false,
+          "jump": false,
+          "data": true,
+          "read": false,
+          "write": true,
+          "indirect": false,
+          "computed": false,
+          "conditional": false,
+          "terminal": false,
+          "primary": true,
+          "operand_index": 0,
+          "external": false
+        }
+      }
+    ],
+    "referenced_strings": [],
+    "referenced_names": [
+      {
+        "address": "0x100034c0",
+        "value": "UALAudioSubsystem::StopSound",
+        "source_address": "0x100044ae"
+      },
+      {
+        "address": "0x100044a6",
+        "value": "LAB_100044a6",
+        "source_address": "0x100044b4"
+      },
+      {
+        "address": "0x100044e6",
+        "value": "LAB_100044e6",
+        "source_address": "0x100044a9"
+      },
+      {
+        "address": "0x10005bb0",
+        "value": "LAB_10005bb0",
+        "source_address": "0x10004475"
+      },
+      {
+        "address": "0x1000b1a0",
+        "value": "DAT_1000b1a0",
+        "source_address": "0x10004487"
+      },
+      {
+        "address": "0xffdff000",
+        "value": "ExceptionList",
+        "source_address": "0x1000447a"
+      },
+      {
+        "address": "0xffdff000",
+        "value": "ExceptionList",
+        "source_address": "0x10004492"
+      },
+      {
+        "address": "0xffdff000",
+        "value": "ExceptionList",
+        "source_address": "0x100044e9"
+      }
+    ],
+    "basic_blocks": [
+      {
+        "start": "0x10004470",
+        "end": "0x100044a6",
+        "successors": [
+          "0x100044a6"
+        ]
+      },
+      {
+        "start": "0x100044a6",
+        "end": "0x100044ab",
+        "successors": [
+          "0x100044ab",
+          "0x100044e6"
+        ]
+      },
+      {
+        "start": "0x100044ab",
+        "end": "0x100044b6",
+        "successors": [
+          "0x100044a6"
+        ]
+      },
+      {
+        "start": "0x100044e6",
+        "end": "0x100044f8",
+        "successors": []
+      }
+    ],
+    "native_api": {
+      "available": true,
+      "provenance": "ghidra-high-function",
+      "signature_source": "imported",
+      "calling_convention": "__thiscall",
+      "return_type": {
+        "ordinal": null,
+        "name": null,
+        "data_type": "void",
+        "size_bytes": 0,
+        "storage": "<VOID>",
+        "confidence": "high",
+        "evidence": [
+          {
+            "kind": "signature-source",
+            "source": "ghidra-function-manager",
+            "detail": "Function signature source is imported."
+          },
+          {
+            "kind": "decompiler-type",
+            "source": "ghidra-high-function",
+            "detail": "HighFunction recovered data type void."
+          }
+        ],
+        "decompiler_artifacts": [
+          "recovered-signature",
+          "register-or-stack-storage"
+        ],
+        "role": "return"
+      },
+      "parameters": [
+        {
+          "ordinal": 0,
+          "name": "this",
+          "data_type": "UALAudioSubsystem *",
+          "size_bytes": 4,
+          "storage": "ECX:4 (auto)",
+          "confidence": "high",
+          "evidence": [
+            {
+              "kind": "signature-source",
+              "source": "ghidra-function-manager",
+              "detail": "Function signature source is imported."
+            },
+            {
+              "kind": "decompiler-type",
+              "source": "ghidra-high-function",
+              "detail": "HighFunction recovered data type UALAudioSubsystem *."
+            },
+            {
+              "kind": "type-lock",
+              "source": "ghidra-high-symbol",
+              "detail": "The decompiler marks this parameter type as locked."
+            }
+          ],
+          "decompiler_artifacts": [
+            "recovered-signature",
+            "register-or-stack-storage"
+          ],
+          "role": "parameter"
+        }
+      ],
+      "jump_tables": [],
+      "pseudocode": {
+        "classification": "decompiler-generated-non-source",
+        "compilable": false
+      },
+      "decompiler_artifacts": [
+        "recovered-signature",
+        "register-and-stack-variables",
+        "compiler-generated-control-flow",
+        "pointer-arithmetic",
+        "pseudocode"
+      ],
+      "limitations": [
+        "Types and calling conventions are Ghidra decompiler observations, not source declarations.",
+        "Register variables, compiler-generated blocks, and pointer arithmetic remain decompiler artifacts.",
+        "Pseudocode is neither original source nor guaranteed to compile."
+      ]
+    },
+    "native_value_flow": {
+      "available": true,
+      "provenance": "ghidra-high-pcode",
+      "operations": [
+        {
+          "id": "0x10004475#9",
+          "address": "0x10004475",
+          "sequence": 9,
+          "opcode": "PTRSUB",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "0"
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "10005bb0"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xfffffffffffffff4",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x10004480#15",
+          "address": "0x10004480",
+          "sequence": 15,
+          "opcode": "COPY",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 4,
+              "location": "0xffdff000",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xfffffffffffffff0",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x1000448f#201",
+          "address": "0x1000448f",
+          "sequence": 201,
+          "opcode": "PTRSUB",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "register",
+              "size_bytes": 4,
+              "location": "register:0x10",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "fffffff0"
+            }
+          ],
+          "output": {
+            "kind": "unique",
+            "size_bytes": 4,
+            "location": "unique:0x6600",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x1000449d#58",
+          "address": "0x1000449d",
+          "sequence": 58,
+          "opcode": "COPY",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "0"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xfffffffffffffff8",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x100044a4#61",
+          "address": "0x100044a4",
+          "sequence": 61,
+          "opcode": "COPY",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "0"
+            }
+          ],
+          "output": {
+            "kind": "register",
+            "size_bytes": 4,
+            "location": "register:0x18",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x100044a6#68",
+          "address": "0x100044a6",
+          "sequence": 68,
+          "opcode": "PTRADD",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "register",
+              "size_bytes": 4,
+              "location": "register:0x4",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "58"
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "1"
+            }
+          ],
+          "output": {
+            "kind": "unique",
+            "size_bytes": 4,
+            "location": "unique:0x6600",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x100044a6#69",
+          "address": "0x100044a6",
+          "sequence": 69,
+          "opcode": "LOAD",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "1a1"
+            },
+            {
+              "kind": "unique",
+              "size_bytes": 4,
+              "location": "unique:0x1000003d",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "unique",
+            "size_bytes": 4,
+            "location": "unique:0xa300",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x100044a6#147",
+          "address": "0x100044a6",
+          "sequence": 147,
+          "opcode": "MULTIEQUAL",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "register",
+              "size_bytes": 4,
+              "location": "register:0x18",
+              "constant_hex": null
+            },
+            {
+              "kind": "register",
+              "size_bytes": 4,
+              "location": "register:0x18",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "register",
+            "size_bytes": 4,
+            "location": "register:0x18",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x100044a6#174",
+          "address": "0x100044a6",
+          "sequence": 174,
+          "opcode": "MULTIEQUAL",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 4,
+              "location": "0x1000b1a0",
+              "constant_hex": null
+            },
+            {
+              "kind": "address",
+              "size_bytes": 4,
+              "location": "0x1000b1a0",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "address",
+            "size_bytes": 4,
+            "location": "0x1000b1a0",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x100044a6#177",
+          "address": "0x100044a6",
+          "sequence": 177,
+          "opcode": "MULTIEQUAL",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "unique",
+              "size_bytes": 4,
+              "location": "unique:0x6600",
+              "constant_hex": null
+            },
+            {
+              "kind": "address",
+              "size_bytes": 4,
+              "location": "0xffdff000",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "address",
+            "size_bytes": 4,
+            "location": "0xffdff000",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x100044a6#193",
+          "address": "0x100044a6",
+          "sequence": 193,
+          "opcode": "MULTIEQUAL",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xfffffffffffffff0",
+              "constant_hex": null
+            },
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xfffffffffffffff0",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xfffffffffffffff0",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x100044a6#195",
+          "address": "0x100044a6",
+          "sequence": 195,
+          "opcode": "MULTIEQUAL",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xfffffffffffffff4",
+              "constant_hex": null
+            },
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xfffffffffffffff4",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xfffffffffffffff4",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x100044a6#197",
+          "address": "0x100044a6",
+          "sequence": 197,
+          "opcode": "MULTIEQUAL",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xfffffffffffffff8",
+              "constant_hex": null
+            },
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xfffffffffffffff8",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xfffffffffffffff8",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x100044a6#202",
+          "address": "0x100044a6",
+          "sequence": 202,
+          "opcode": "CAST",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "unique",
+              "size_bytes": 4,
+              "location": "unique:0x6600",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "unique",
+            "size_bytes": 4,
+            "location": "unique:0x1000003d",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x100044a9#80",
+          "address": "0x100044a9",
+          "sequence": 80,
+          "opcode": "INT_SLESS",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "register",
+              "size_bytes": 4,
+              "location": "register:0x18",
+              "constant_hex": null
+            },
+            {
+              "kind": "unique",
+              "size_bytes": 4,
+              "location": "unique:0xa300",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "unique",
+            "size_bytes": 1,
+            "location": "unique:0x18900",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x100044a9#81",
+          "address": "0x100044a9",
+          "sequence": 81,
+          "opcode": "CBRANCH",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 1,
+              "location": "0x100044e6",
+              "constant_hex": null
+            },
+            {
+              "kind": "unique",
+              "size_bytes": 1,
+              "location": "unique:0x18900",
+              "constant_hex": null
+            }
+          ],
+          "output": null
+        },
+        {
+          "id": "0x100044ae#88",
+          "address": "0x100044ae",
+          "sequence": 88,
+          "opcode": "CALL",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 8,
+              "location": "0x100034c0",
+              "constant_hex": null
+            },
+            {
+              "kind": "register",
+              "size_bytes": 4,
+              "location": "register:0x4",
+              "constant_hex": null
+            },
+            {
+              "kind": "register",
+              "size_bytes": 4,
+              "location": "register:0x18",
+              "constant_hex": null
+            }
+          ],
+          "output": null
+        },
+        {
+          "id": "0x100044ae#172",
+          "address": "0x100044ae",
+          "sequence": 172,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 4,
+              "location": "0x1000b1a0",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "58"
+            }
+          ],
+          "output": {
+            "kind": "address",
+            "size_bytes": 4,
+            "location": "0x1000b1a0",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x100044ae#175",
+          "address": "0x100044ae",
+          "sequence": 175,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 4,
+              "location": "0xffdff000",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "58"
+            }
+          ],
+          "output": {
+            "kind": "address",
+            "size_bytes": 4,
+            "location": "0xffdff000",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x100044ae#192",
+          "address": "0x100044ae",
+          "sequence": 192,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xfffffffffffffff0",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "58"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xfffffffffffffff0",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x100044ae#194",
+          "address": "0x100044ae",
+          "sequence": 194,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xfffffffffffffff4",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "58"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xfffffffffffffff4",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x100044ae#196",
+          "address": "0x100044ae",
+          "sequence": 196,
+          "opcode": "INDIRECT",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xfffffffffffffff8",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "58"
+            }
+          ],
+          "output": {
+            "kind": "other",
+            "size_bytes": 4,
+            "location": "stack:0xfffffffffffffff8",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x100044b3#90",
+          "address": "0x100044b3",
+          "sequence": 90,
+          "opcode": "INT_ADD",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "register",
+              "size_bytes": 4,
+              "location": "register:0x18",
+              "constant_hex": null
+            },
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "1"
+            }
+          ],
+          "output": {
+            "kind": "register",
+            "size_bytes": 4,
+            "location": "register:0x18",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x100044b4#97",
+          "address": "0x100044b4",
+          "sequence": 97,
+          "opcode": "BRANCH",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 1,
+              "location": "0x100044a6",
+              "constant_hex": null
+            }
+          ],
+          "output": null
+        },
+        {
+          "id": "0x100044e9#103",
+          "address": "0x100044e9",
+          "sequence": 103,
+          "opcode": "COPY",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "other",
+              "size_bytes": 4,
+              "location": "stack:0xfffffffffffffff0",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "address",
+            "size_bytes": 4,
+            "location": "0xffdff000",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x100044f7#127",
+          "address": "0x100044f7",
+          "sequence": 127,
+          "opcode": "RETURN",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "constant",
+              "size_bytes": 4,
+              "location": null,
+              "constant_hex": "0"
+            }
+          ],
+          "output": null
+        },
+        {
+          "id": "0x100044f7#173",
+          "address": "0x100044f7",
+          "sequence": 173,
+          "opcode": "COPY",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 4,
+              "location": "0x1000b1a0",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "address",
+            "size_bytes": 4,
+            "location": "0x1000b1a0",
+            "constant_hex": null
+          }
+        },
+        {
+          "id": "0x100044f7#176",
+          "address": "0x100044f7",
+          "sequence": 176,
+          "opcode": "COPY",
+          "is_dead": true,
+          "block_membership": "member",
+          "inputs": [
+            {
+              "kind": "address",
+              "size_bytes": 4,
+              "location": "0xffdff000",
+              "constant_hex": null
+            }
+          ],
+          "output": {
+            "kind": "address",
+            "size_bytes": 4,
+            "location": "0xffdff000",
+            "constant_hex": null
+          }
+        }
+      ],
+      "def_use": [
+        {
+          "definition": "0x100044a6#202",
+          "use": "0x100044a6#69",
+          "input_index": 1
+        },
+        {
+          "definition": "0x100044a4#61",
+          "use": "0x100044a6#147",
+          "input_index": 0
+        },
+        {
+          "definition": "0x100044b3#90",
+          "use": "0x100044a6#147",
+          "input_index": 1
+        },
+        {
+          "definition": "0x100044ae#172",
+          "use": "0x100044a6#174",
+          "input_index": 1
+        },
+        {
+          "definition": "0x1000448f#201",
+          "use": "0x100044a6#177",
+          "input_index": 0
+        },
+        {
+          "definition": "0x100044ae#175",
+          "use": "0x100044a6#177",
+          "input_index": 1
+        },
+        {
+          "definition": "0x10004480#15",
+          "use": "0x100044a6#193",
+          "input_index": 0
+        },
+        {
+          "definition": "0x100044ae#192",
+          "use": "0x100044a6#193",
+          "input_index": 1
+        },
+        {
+          "definition": "0x10004475#9",
+          "use": "0x100044a6#195",
+          "input_index": 0
+        },
+        {
+          "definition": "0x100044ae#194",
+          "use": "0x100044a6#195",
+          "input_index": 1
+        },
+        {
+          "definition": "0x1000449d#58",
+          "use": "0x100044a6#197",
+          "input_index": 0
+        },
+        {
+          "definition": "0x100044ae#196",
+          "use": "0x100044a6#197",
+          "input_index": 1
+        },
+        {
+          "definition": "0x100044a6#68",
+          "use": "0x100044a6#202",
+          "input_index": 0
+        },
+        {
+          "definition": "0x100044a6#147",
+          "use": "0x100044a9#80",
+          "input_index": 0
+        },
+        {
+          "definition": "0x100044a6#69",
+          "use": "0x100044a9#80",
+          "input_index": 1
+        },
+        {
+          "definition": "0x100044a9#80",
+          "use": "0x100044a9#81",
+          "input_index": 1
+        },
+        {
+          "definition": "0x100044a6#147",
+          "use": "0x100044ae#88",
+          "input_index": 2
+        },
+        {
+          "definition": "0x100044a6#174",
+          "use": "0x100044ae#172",
+          "input_index": 0
+        },
+        {
+          "definition": "0x100044a6#177",
+          "use": "0x100044ae#175",
+          "input_index": 0
+        },
+        {
+          "definition": "0x100044a6#193",
+          "use": "0x100044ae#192",
+          "input_index": 0
+        },
+        {
+          "definition": "0x100044a6#195",
+          "use": "0x100044ae#194",
+          "input_index": 0
+        },
+        {
+          "definition": "0x100044a6#197",
+          "use": "0x100044ae#196",
+          "input_index": 0
+        },
+        {
+          "definition": "0x100044a6#147",
+          "use": "0x100044b3#90",
+          "input_index": 0
+        },
+        {
+          "definition": "0x100044a6#193",
+          "use": "0x100044e9#103",
+          "input_index": 0
+        },
+        {
+          "definition": "0x100044a6#174",
+          "use": "0x100044f7#173",
+          "input_index": 0
+        },
+        {
+          "definition": "0x100044e9#103",
+          "use": "0x100044f7#176",
+          "input_index": 0
+        }
+      ],
+      "effects": [
+        {
+          "operation": "0x100044a6#69",
+          "kind": "memory_read",
+          "operand_input": 1,
+          "value_input": null
+        },
+        {
+          "operation": "0x100044a9#81",
+          "kind": "conditional_branch",
+          "operand_input": null,
+          "value_input": 1
+        },
+        {
+          "operation": "0x100044ae#88",
+          "kind": "direct_call",
+          "operand_input": 0,
+          "value_input": null
+        }
+      ],
+      "parameters": [
+        {
+          "ordinal": 0,
+          "name": "this",
+          "data_type": "/UALAudioSubsystem *"
+        }
+      ],
+      "parameter_uses": [
+        {
+          "ordinal": 0,
+          "use": "0x100044a6#68",
+          "input_index": 0
+        },
+        {
+          "ordinal": 0,
+          "use": "0x100044ae#88",
+          "input_index": 1
+        }
+      ],
+      "truncated": false,
+      "omitted_operations_lower_bound": 0,
+      "known_omitted_inputs": 0,
+      "known_omitted_edges": 0,
+      "limitations": [
+        "High p-code is decompiler-derived, not original source or runtime behavior. is_dead preserves the Java AST flag; decoded block members can retain that flag, so block_membership separately reports actual syntax-tree membership.",
+        "Def-use links do not cross function boundaries and may omit memory aliasing, call side effects, or unresolved indirect flow.",
+        "Memory read/write effects include stack and temporary memory operations; they do not identify persistent state or business meaning.",
+        "Operation, input, and def-use limits can truncate large functions; inspect truncation, omitted lower bounds, and known omitted counts before drawing conclusions.",
+        "Known omitted-edge counts cover links omitted from retained operations; omitted operations may contain additional uncounted links."
+      ]
+    },
+    "limitations": [
+      "Unresolved computed or indirect flows without target addresses are not represented as reference edges.",
+      "Thunk and external classifications are Ghidra FunctionManager observations; they do not resolve targetless calls.",
+      "Pseudocode and assembly are Ghidra-specific representations, not original source or Hopper-equivalent text.",
+      "Synthetic Ghidra entry-point references without actionable memory sources are omitted."
+    ]
+  },
+  "confidence": "observed",
+  "authority": "shipped-artifact",
+  "environment": null,
+  "limitations": [
+    "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+    "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+    "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+    "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+    "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+    "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+    "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+    "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+    "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+    "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state."
+  ],
+  "locations": [],
+  "evidence_links": []
+}

@@ -1,0 +1,77 @@
+{
+  "layer": "29e4fe7 SurfaceView[org.runeclassic.port/org.runeclassic.port.MainActivity](BLAST)#1449",
+  "frames": 1062,
+  "seconds": 13.072777078,
+  "presented_fps": 81.16102597553986,
+  "median_ms": 13.892291,
+  "p95_ms": 13.893021,
+  "p99_ms": 13.893334,
+  "max_ms": 20.838593,
+  "intervals_over_50ms": 0,
+  "surface_refresh_period_ns": "6944444",
+  "clock_samples": [
+    {
+      "sample": 0,
+      "gpu_hz": "1225000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "95 %",
+      "cpu0_khz": "2188800",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 4,
+      "gpu_hz": "1225000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "0 %",
+      "cpu0_khz": "1747200",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1382400",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 8,
+      "gpu_hz": "1225000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "94 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 12,
+      "gpu_hz": "1225000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "95 %",
+      "cpu0_khz": "2265600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 16,
+      "gpu_hz": "1225000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "94 %",
+      "cpu0_khz": "2016000",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1017600",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 20,
+      "gpu_hz": "1225000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "94 %",
+      "cpu0_khz": "2016000",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1017600",
+      "cpu6_max_khz": "3801600"
+    }
+  ],
+  "hwc_fps_lines": [
+    "FPS min:144 max:144 cur:144 TransferTime: 5963us Min TransferTime: 5963us Max TransferTime: 0us AllowedModeSwitch: 15 PanelModeCaps: 0x2 MaxBrightness:4094"
+  ]
+}

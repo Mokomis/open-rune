@@ -1,0 +1,43 @@
+Game: Rune Classic (Version: 1.11)
+Loaded Engine settings
+Loaded key bindings
+SHA1Sums of some system files:
+Core.u: 855ddda943e614473ad4d07707745eededf61e16
+Engine.u: 068b818ffbbfa7d698715c1fb727ea521285b3f5
+RUNE_VULKAN_VALIDATION active=1 synchronization=1
+RUNE_VULKAN_OVERLAP enabled=1
+Vulkan device: Adreno (TM) 829
+Vulkan device type: integrated gpu
+Vulkan version: 1.4.295 (api) 512.842.44 (driver)
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+Audio device initialized
+Loaded level Entry.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Entry.Mutator0
+Loaded level DM-Hildir.run with game class RuneMultiPlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is DM-Hildir.Mutator1
+Login: Ragnar
+Logged in pawn Ragnar
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000
+Unknown command: LANGUAGE
+Unknown command: LANGUAGE
+Unknown command: ISADDON
+ANDROID_SWAPCHAIN requested=2520x1680 current=2520x1680 buffer=1680x2520 transform=2
+[vulkan error] vkCreateSwapchainKHR(): pCreateInfo->compositeAlpha (VK_COMPOSITE_ALPHA_OPAQUE_BIT_KHR) is not supported, support values are:
+  VK_COMPOSITE_ALPHA_INHERIT_BIT_KHR
+.
+The Vulkan spec states: compositeAlpha must be one of the bits present in the supportedCompositeAlpha member of the VkSurfaceCapabilitiesKHR structure returned by vkGetPhysicalDeviceSurfaceCapabilitiesKHR for the surface (https://docs.vulkan.org/spec/latest/chapters/VK_KHR_surface/wsi.html#VUID-VkSwapchainCreateInfoKHR-compositeAlpha-01280)
+ANDROID_PRESENT images=4 mode=2
+RUNE_INPUT_BEGIN binding=MoveForward state=PlayerWalking activeAxes=1
+RUNE_VULKAN_PROFILE uploads_ms=0.001570 acquire_ms=3.144712 encode_ms=0.225492 submit_ms=0.511748 present_ms=0.495271 fence_ms=2.371142 gpu_interval_ms=7.995095 gpu_wait_ms=0.000613 gpu_scene_ms=7.437327 gpu_present_ms=0.557155 gpu_samples=480
+RUNE_RENDER_PROFILE scene_ms=4.356922 unlock_ms=7.006186
+RUNE_PROFILE frames=480 fps=76.863950 mean_ms=13.010000 p50_ms=14.432969 p95_ms=18.876614 tick_ms=1.643567 render_ms=11.366433
+RUNE_INPUT_END state=PlayerWalking paused=0
+RUNE_INPUT_MOVEMENT start=-178.519501,-790.986389,82.099182 end=-421.828735,-657.905762,15.594518 distance=285.188904
+BOUNDED_RUN_COMPLETE
+Shutting down...
+Saving configurations...
+Closing window...
+Audio device has been shut down

@@ -1,0 +1,34 @@
+{
+  "time_limit": true,
+  "impaired": true,
+  "links": [
+    {
+      "received": 9422,
+      "forwarded": 9338,
+      "dropped": 252,
+      "duplicated": 168,
+      "peak_queue": 19
+    },
+    {
+      "received": 8892,
+      "forwarded": 8776,
+      "dropped": 284,
+      "duplicated": 168,
+      "peak_queue": 18
+    },
+    {
+      "received": 9451,
+      "forwarded": 9364,
+      "dropped": 275,
+      "duplicated": 188,
+      "peak_queue": 20
+    },
+    {
+      "received": 9097,
+      "forwarded": 9013,
+      "dropped": 281,
+      "duplicated": 197,
+      "peak_queue": 20
+    }
+  ]
+}

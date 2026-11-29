@@ -1,0 +1,22 @@
+[
+  {
+    "mutation": "clock_future_guard",
+    "detected": true,
+    "failure": "FAIL check failed at line 26"
+  },
+  {
+    "mutation": "clock_request_identity",
+    "detected": true,
+    "failure": "FAIL check failed at line 43"
+  },
+  {
+    "mutation": "dtls_replay",
+    "detected": true,
+    "failure": "FAIL check failed at line 101"
+  },
+  {
+    "mutation": "stale_clock_gate",
+    "detected": true,
+    "failure": "FAIL check failed at line 173"
+  }
+]

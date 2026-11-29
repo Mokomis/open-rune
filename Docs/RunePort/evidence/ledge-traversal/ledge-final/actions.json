@@ -1,0 +1,32 @@
+[
+  {
+    "button": "\u2192",
+    "hold_ms": 1400,
+    "last_state": "RUNE_CAMERA frame=540 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=24.552135 alpha=0.213497 fading=1 actor_yaw=16304 view_yaw=16304 x=-478.856415 y=-1755.861572 z=-277.000000 health=50 view_pitch=0 velocity=-0.003895,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0"
+  },
+  {
+    "button": "\u2191",
+    "hold_ms": 6000,
+    "last_state": "RUNE_CAMERA frame=1260 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-827.110413 y=-733.886719 z=-271.349243 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0"
+  },
+  {
+    "button": "\u2192",
+    "hold_ms": 600,
+    "last_state": "RUNE_CAMERA frame=1380 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-995.367615 y=-732.593628 z=-253.002441 health=50 view_pitch=0 velocity=-272.421875,2.095442,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0"
+  },
+  {
+    "button": "\u2191",
+    "hold_ms": 5000,
+    "last_state": "RUNE_CAMERA frame=1980 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-1009.301697 y=-434.908417 z=-277.000000 health=50 view_pitch=0 velocity=0.000000,0.000000,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0"
+  },
+  {
+    "button": "\u2192",
+    "hold_ms": 600,
+    "last_state": "RUNE_CAMERA frame=2040 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=16304 view_yaw=16304 x=-1052.056885 y=-434.580841 z=-277.000000 health=50 view_pitch=0 velocity=-314.987305,2.413435,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0"
+  },
+  {
+    "button": "\u2191",
+    "hold_ms": 5000,
+    "last_state": "RUNE_CAMERA frame=2700 map=RagnarVillage2.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=18432 view_yaw=18432 x=-1335.819214 y=504.215332 z=-211.348312 health=50 view_pitch=0 velocity=-30.951155,155.622940,0.000000 water=0 head_water=0 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0"
+  }
+]

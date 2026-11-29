@@ -1,0 +1,333 @@
+Loaded level DM-Hildir.run with game class RuneMultiPlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=?game=RuneI.RuneMultiPlayer
+Base Mutator is DM-Hildir.Mutator0
+Login: Player 1
+Logged in pawn Ragnar
+Login: Player 2
+Logged in pawn Ragnar
+Getting None, None, None, None
+OPEN_RUNE_SERVER_READY players=2 map=DM-Hildir invitations=/var/folders/xm/35tgq_414yj4b_kl17klqhkm0000gn/T/open-rune-human-combat-gpxeacdj/invitations
+OPEN_RUNE_PLAYER_JOINED id=2
+OPEN_RUNE_PLAYER_JOINED id=1
+OPEN_RUNE_MATCH_STARTED
+OPEN_RUNE_ACTION player=1 kind=2 accepted=1
+OPEN_RUNE_ACTION player=1 kind=3 accepted=1
+OPEN_RUNE_ACTION player=1 kind=2 accepted=1
+OPEN_RUNE_ACTION player=1 kind=3 accepted=1
+OPEN_RUNE_ACTION player=2 kind=1 accepted=1
+OPEN_RUNE_ACTION player=1 kind=2 accepted=1
+RUNE_KICK_START actor=Ragnar player=1
+OPEN_RUNE_ACTION player=2 kind=4 accepted=1
+RUNE_KICK_HIT attacker=Ragnar target=Ragnar blocked=1 health_before=56 health_after=56 weight=1.000000
+OPEN_RUNE_CONTACT move=1 contact=2 health=56
+RUNE_BASH_START actor=Ragnar
+OPEN_RUNE_ACTION player=2 kind=5 accepted=1
+RUNE_BASH_HIT attacker=Ragnar target=Ragnar blocked=1 stagger=0 resistant=0 health_before=56 health_after=56
+OPEN_RUNE_CONTACT move=2 contact=2 health=56
+OPEN_RUNE_ACTION player=2 kind=1 accepted=1
+OPEN_RUNE_ACTION player=1 kind=3 accepted=1
+RUNE_KICK_START actor=Ragnar player=1
+OPEN_RUNE_ACTION player=2 kind=4 accepted=1
+RUNE_KICK_HIT attacker=Ragnar target=Ragnar blocked=0 health_before=12 health_after=5 weight=1.000000
+OPEN_RUNE_CONTACT move=1 contact=3 health=5
+OPEN_RUNE_ACTION player=1 kind=2 accepted=1
+RUNE_BASH_START actor=Ragnar
+OPEN_RUNE_ACTION player=2 kind=5 accepted=1
+RUNE_BASH_HIT attacker=Ragnar target=Ragnar blocked=1 stagger=0 resistant=0 health_before=5 health_after=5
+OPEN_RUNE_CONTACT move=2 contact=2 health=5
+OPEN_RUNE_ACTION player=2 kind=1 accepted=1
+RUNE_KICK_START actor=Ragnar player=1
+OPEN_RUNE_ACTION player=2 kind=4 accepted=1
+OPEN_RUNE_ACTION player=1 kind=3 accepted=1
+RUNE_STATS backend=offline-session persistence=none steam_sync=0
+RUNE_KICK_HIT attacker=Ragnar target=Ragnar blocked=0 health_before=5 health_after=-2 weight=1.000000
+OPEN_RUNE_CONTACT move=1 contact=3 health=-2
+OPEN_RUNE_ACTION player=1 kind=9 accepted=0
+OPEN_RUNE_SPARRING_RESET player=1
+OPEN_RUNE_ACTION player=1 kind=9 accepted=1
+OPEN_RUNE_ACTION player=1 kind=2 accepted=1
+RUNE_BASH_START actor=Ragnar
+OPEN_RUNE_ACTION player=2 kind=5 accepted=1
+RUNE_BASH_HIT attacker=Ragnar target=Ragnar blocked=1 stagger=0 resistant=0 health_before=100 health_after=100
+OPEN_RUNE_CONTACT move=2 contact=2 health=100
+OPEN_RUNE_ACTION player=2 kind=1 accepted=1
+OPEN_RUNE_ACTION player=1 kind=3 accepted=1
+RUNE_KICK_START actor=Ragnar player=1
+OPEN_RUNE_ACTION player=2 kind=4 accepted=1
+RUNE_KICK_HIT attacker=Ragnar target=Ragnar blocked=0 health_before=100 health_after=93 weight=1.000000
+OPEN_RUNE_CONTACT move=1 contact=3 health=93
+RUNE_BASH_START actor=Ragnar
+OPEN_RUNE_ACTION player=2 kind=5 accepted=1
+OPEN_RUNE_ACTION player=1 kind=2 accepted=1
+RUNE_BASH_HIT attacker=Ragnar target=Ragnar blocked=1 stagger=0 resistant=0 health_before=93 health_after=93
+OPEN_RUNE_CONTACT move=2 contact=2 health=93
+OPEN_RUNE_ACTION player=2 kind=1 accepted=1
+RUNE_KICK_START actor=Ragnar player=1
+OPEN_RUNE_ACTION player=2 kind=4 accepted=1
+RUNE_KICK_HIT attacker=Ragnar target=Ragnar blocked=1 health_before=93 health_after=93 weight=1.000000
+OPEN_RUNE_CONTACT move=1 contact=2 health=93
+OPEN_RUNE_ACTION player=1 kind=3 accepted=1
+RUNE_BASH_START actor=Ragnar
+OPEN_RUNE_ACTION player=2 kind=5 accepted=1
+RUNE_BASH_STUN actor=Ragnar
+RUNE_BASH_HIT attacker=Ragnar target=Ragnar blocked=0 stagger=1 resistant=0 health_before=93 health_after=90
+OPEN_RUNE_CONTACT move=2 contact=3 health=90
+RUNE_BASH_STUN_END actor=Ragnar seconds=0.383333 state=PlayerWalking
+OPEN_RUNE_ACTION player=2 kind=1 accepted=1
+OPEN_RUNE_ACTION player=1 kind=2 accepted=1
+RUNE_KICK_START actor=Ragnar player=1
+OPEN_RUNE_ACTION player=2 kind=4 accepted=1
+RUNE_KICK_HIT attacker=Ragnar target=Ragnar blocked=1 health_before=46 health_after=46 weight=1.000000
+OPEN_RUNE_CONTACT move=1 contact=2 health=46
+RUNE_BASH_START actor=Ragnar
+OPEN_RUNE_ACTION player=2 kind=5 accepted=1
+RUNE_BASH_HIT attacker=Ragnar target=Ragnar blocked=1 stagger=0 resistant=0 health_before=46 health_after=46
+OPEN_RUNE_CONTACT move=2 contact=2 health=46
+OPEN_RUNE_ACTION player=1 kind=3 accepted=1
+OPEN_RUNE_ACTION player=2 kind=1 accepted=1
+RUNE_KICK_START actor=Ragnar player=1
+OPEN_RUNE_ACTION player=2 kind=4 accepted=1
+OPEN_RUNE_ACTION player=1 kind=2 accepted=1
+RUNE_KICK_HIT attacker=Ragnar target=Ragnar blocked=1 health_before=2 health_after=2 weight=1.000000
+OPEN_RUNE_CONTACT move=1 contact=2 health=2
+RUNE_BASH_START actor=Ragnar
+OPEN_RUNE_ACTION player=2 kind=5 accepted=1
+RUNE_BASH_HIT attacker=Ragnar target=Ragnar blocked=1 stagger=0 resistant=0 health_before=2 health_after=2
+OPEN_RUNE_CONTACT move=2 contact=2 health=2
+OPEN_RUNE_ACTION player=2 kind=1 accepted=1
+OPEN_RUNE_ACTION player=1 kind=3 accepted=1
+RUNE_KICK_START actor=Ragnar player=1
+OPEN_RUNE_ACTION player=2 kind=4 accepted=1
+Could not find usable location when trying to spawn: RagnarCarcass
+RUNE_KICK_HIT attacker=Ragnar target=Ragnar blocked=0 health_before=2 health_after=-5 weight=1.000000
+OPEN_RUNE_CONTACT move=1 contact=3 health=-5
+OPEN_RUNE_ACTION player=1 kind=9 accepted=0
+OPEN_RUNE_SPARRING_RESET player=1
+OPEN_RUNE_ACTION player=1 kind=9 accepted=1
+OPEN_RUNE_ACTION player=1 kind=2 accepted=1
+RUNE_BASH_START actor=Ragnar
+OPEN_RUNE_ACTION player=2 kind=5 accepted=1
+RUNE_BASH_HIT attacker=Ragnar target=Ragnar blocked=1 stagger=0 resistant=0 health_before=100 health_after=100
+OPEN_RUNE_CONTACT move=2 contact=2 health=100
+OPEN_RUNE_ACTION player=2 kind=1 accepted=1
+OPEN_RUNE_ACTION player=1 kind=3 accepted=1
+RUNE_KICK_START actor=Ragnar player=1
+OPEN_RUNE_ACTION player=2 kind=4 accepted=1
+RUNE_KICK_HIT attacker=Ragnar target=Ragnar blocked=0 health_before=100 health_after=93 weight=1.000000
+OPEN_RUNE_CONTACT move=1 contact=3 health=93
+OPEN_RUNE_ACTION player=1 kind=2 accepted=1
+RUNE_BASH_START actor=Ragnar
+OPEN_RUNE_ACTION player=2 kind=5 accepted=1
+RUNE_BASH_HIT attacker=Ragnar target=Ragnar blocked=1 stagger=0 resistant=0 health_before=93 health_after=93
+OPEN_RUNE_CONTACT move=2 contact=2 health=93
+OPEN_RUNE_ACTION player=2 kind=1 accepted=1
+RUNE_KICK_START actor=Ragnar player=1
+OPEN_RUNE_ACTION player=2 kind=4 accepted=1
+OPEN_RUNE_ACTION player=1 kind=3 accepted=1
+RUNE_KICK_HIT attacker=Ragnar target=Ragnar blocked=0 health_before=93 health_after=86 weight=1.000000
+OPEN_RUNE_CONTACT move=1 contact=3 health=86
+RUNE_BASH_START actor=Ragnar
+OPEN_RUNE_ACTION player=2 kind=5 accepted=1
+RUNE_BASH_STUN actor=Ragnar
+RUNE_BASH_HIT attacker=Ragnar target=Ragnar blocked=0 stagger=1 resistant=0 health_before=86 health_after=83
+OPEN_RUNE_CONTACT move=2 contact=3 health=83
+RUNE_BASH_STUN_END actor=Ragnar seconds=0.383333 state=PlayerWalking
+OPEN_RUNE_ACTION player=1 kind=2 accepted=1
+OPEN_RUNE_ACTION player=2 kind=1 accepted=1
+RUNE_KICK_START actor=Ragnar player=1
+OPEN_RUNE_ACTION player=2 kind=4 accepted=1
+RUNE_KICK_HIT attacker=Ragnar target=Ragnar blocked=1 health_before=83 health_after=83 weight=1.000000
+OPEN_RUNE_CONTACT move=1 contact=2 health=83
+RUNE_BASH_START actor=Ragnar
+OPEN_RUNE_ACTION player=2 kind=5 accepted=1
+RUNE_BASH_HIT attacker=Ragnar target=Ragnar blocked=1 stagger=0 resistant=0 health_before=83 health_after=83
+OPEN_RUNE_CONTACT move=2 contact=2 health=83
+OPEN_RUNE_ACTION player=1 kind=3 accepted=1
+OPEN_RUNE_ACTION player=2 kind=1 accepted=1
+OPEN_RUNE_ACTION player=1 kind=2 accepted=1
+RUNE_KICK_START actor=Ragnar player=1
+OPEN_RUNE_ACTION player=2 kind=4 accepted=1
+RUNE_KICK_HIT attacker=Ragnar target=Ragnar blocked=1 health_before=39 health_after=39 weight=1.000000
+OPEN_RUNE_CONTACT move=1 contact=2 health=39
+RUNE_BASH_START actor=Ragnar
+OPEN_RUNE_ACTION player=2 kind=5 accepted=1
+RUNE_BASH_HIT attacker=Ragnar target=Ragnar blocked=1 stagger=0 resistant=0 health_before=39 health_after=39
+OPEN_RUNE_CONTACT move=2 contact=2 health=39
+OPEN_RUNE_ACTION player=2 kind=1 accepted=1
+OPEN_RUNE_ACTION player=1 kind=3 accepted=1
+RUNE_KICK_START actor=Ragnar player=1
+OPEN_RUNE_ACTION player=2 kind=4 accepted=1
+RUNE_KICK_HIT attacker=Ragnar target=Ragnar blocked=0 health_before=39 health_after=32 weight=1.000000
+OPEN_RUNE_CONTACT move=1 contact=3 health=32
+RUNE_BASH_START actor=Ragnar
+OPEN_RUNE_ACTION player=2 kind=5 accepted=1
+RUNE_BASH_STUN actor=Ragnar
+RUNE_BASH_HIT attacker=Ragnar target=Ragnar blocked=0 stagger=1 resistant=0 health_before=32 health_after=29
+OPEN_RUNE_CONTACT move=2 contact=3 health=29
+RUNE_BASH_STUN_END actor=Ragnar seconds=0.383333 state=PlayerWalking
+OPEN_RUNE_ACTION player=2 kind=1 accepted=1
+OPEN_RUNE_ACTION player=1 kind=9 accepted=0
+OPEN_RUNE_SPARRING_RESET player=1
+OPEN_RUNE_ACTION player=1 kind=9 accepted=1
+RUNE_KICK_START actor=Ragnar player=1
+OPEN_RUNE_ACTION player=2 kind=4 accepted=1
+RUNE_KICK_HIT attacker=Ragnar target=Ragnar blocked=0 health_before=100 health_after=93 weight=1.000000
+OPEN_RUNE_CONTACT move=1 contact=3 health=93
+OPEN_RUNE_ACTION player=1 kind=2 accepted=1
+RUNE_BASH_START actor=Ragnar
+OPEN_RUNE_ACTION player=2 kind=5 accepted=1
+RUNE_BASH_HIT attacker=Ragnar target=Ragnar blocked=1 stagger=0 resistant=0 health_before=93 health_after=93
+OPEN_RUNE_CONTACT move=2 contact=2 health=93
+OPEN_RUNE_ACTION player=2 kind=1 accepted=1
+OPEN_RUNE_ACTION player=1 kind=3 accepted=1
+RUNE_KICK_START actor=Ragnar player=1
+OPEN_RUNE_ACTION player=2 kind=4 accepted=1
+RUNE_KICK_HIT attacker=Ragnar target=Ragnar blocked=0 health_before=93 health_after=86 weight=1.000000
+OPEN_RUNE_CONTACT move=1 contact=3 health=86
+RUNE_BASH_START actor=Ragnar
+OPEN_RUNE_ACTION player=2 kind=5 accepted=1
+RUNE_BASH_STUN actor=Ragnar
+RUNE_BASH_HIT attacker=Ragnar target=Ragnar blocked=0 stagger=1 resistant=0 health_before=86 health_after=83
+OPEN_RUNE_CONTACT move=2 contact=3 health=83
+RUNE_BASH_STUN_END actor=Ragnar seconds=0.383333 state=PlayerWalking
+OPEN_RUNE_ACTION player=1 kind=2 accepted=1
+OPEN_RUNE_ACTION player=2 kind=1 accepted=1
+RUNE_KICK_START actor=Ragnar player=1
+OPEN_RUNE_ACTION player=2 kind=4 accepted=1
+RUNE_KICK_HIT attacker=Ragnar target=Ragnar blocked=1 health_before=83 health_after=83 weight=1.000000
+OPEN_RUNE_CONTACT move=1 contact=2 health=83
+OPEN_RUNE_ACTION player=1 kind=3 accepted=1
+RUNE_BASH_START actor=Ragnar
+OPEN_RUNE_ACTION player=2 kind=5 accepted=1
+RUNE_BASH_STUN actor=Ragnar
+RUNE_BASH_HIT attacker=Ragnar target=Ragnar blocked=0 stagger=1 resistant=0 health_before=83 health_after=80
+OPEN_RUNE_CONTACT move=2 contact=3 health=80
+RUNE_BASH_STUN_END actor=Ragnar seconds=0.383333 state=PlayerWalking
+OPEN_RUNE_ACTION player=2 kind=1 accepted=1
+OPEN_RUNE_ACTION player=1 kind=2 accepted=1
+RUNE_KICK_START actor=Ragnar player=1
+OPEN_RUNE_ACTION player=2 kind=4 accepted=1
+RUNE_KICK_HIT attacker=Ragnar target=Ragnar blocked=1 health_before=36 health_after=36 weight=1.000000
+OPEN_RUNE_CONTACT move=1 contact=2 health=36
+RUNE_BASH_START actor=Ragnar
+OPEN_RUNE_ACTION player=2 kind=5 accepted=1
+RUNE_BASH_HIT attacker=Ragnar target=Ragnar blocked=1 stagger=0 resistant=0 health_before=36 health_after=36
+OPEN_RUNE_CONTACT move=2 contact=2 health=36
+OPEN_RUNE_ACTION player=1 kind=3 accepted=1
+OPEN_RUNE_ACTION player=2 kind=1 accepted=1
+OPEN_RUNE_ACTION player=1 kind=9 accepted=0
+OPEN_RUNE_SPARRING_RESET player=1
+OPEN_RUNE_ACTION player=1 kind=9 accepted=1
+OPEN_RUNE_ACTION player=1 kind=2 accepted=1
+RUNE_KICK_START actor=Ragnar player=1
+OPEN_RUNE_ACTION player=2 kind=4 accepted=1
+RUNE_KICK_HIT attacker=Ragnar target=Ragnar blocked=1 health_before=100 health_after=100 weight=1.000000
+OPEN_RUNE_CONTACT move=1 contact=2 health=100
+RUNE_BASH_START actor=Ragnar
+OPEN_RUNE_ACTION player=2 kind=5 accepted=1
+RUNE_BASH_HIT attacker=Ragnar target=Ragnar blocked=1 stagger=0 resistant=0 health_before=100 health_after=100
+OPEN_RUNE_CONTACT move=2 contact=2 health=100
+OPEN_RUNE_ACTION player=1 kind=3 accepted=1
+OPEN_RUNE_ACTION player=2 kind=1 accepted=1
+OPEN_RUNE_ACTION player=1 kind=2 accepted=1
+RUNE_KICK_START actor=Ragnar player=1
+OPEN_RUNE_ACTION player=2 kind=4 accepted=1
+RUNE_KICK_HIT attacker=Ragnar target=Ragnar blocked=1 health_before=56 health_after=56 weight=1.000000
+OPEN_RUNE_CONTACT move=1 contact=2 health=56
+RUNE_BASH_START actor=Ragnar
+OPEN_RUNE_ACTION player=2 kind=5 accepted=1
+RUNE_BASH_HIT attacker=Ragnar target=Ragnar blocked=1 stagger=0 resistant=0 health_before=56 health_after=56
+OPEN_RUNE_CONTACT move=2 contact=2 health=56
+OPEN_RUNE_ACTION player=2 kind=1 accepted=1
+OPEN_RUNE_ACTION player=1 kind=3 accepted=1
+RUNE_KICK_START actor=Ragnar player=1
+OPEN_RUNE_ACTION player=2 kind=4 accepted=1
+RUNE_KICK_HIT attacker=Ragnar target=Ragnar blocked=0 health_before=56 health_after=49 weight=1.000000
+OPEN_RUNE_CONTACT move=1 contact=3 health=49
+OPEN_RUNE_ACTION player=1 kind=2 accepted=1
+RUNE_BASH_START actor=Ragnar
+OPEN_RUNE_ACTION player=2 kind=5 accepted=1
+RUNE_BASH_HIT attacker=Ragnar target=Ragnar blocked=1 stagger=0 resistant=0 health_before=49 health_after=49
+OPEN_RUNE_CONTACT move=2 contact=2 health=49
+OPEN_RUNE_ACTION player=2 kind=1 accepted=1
+RUNE_KICK_START actor=Ragnar player=1
+OPEN_RUNE_ACTION player=2 kind=4 accepted=1
+RUNE_KICK_HIT attacker=Ragnar target=Ragnar blocked=1 health_before=49 health_after=49 weight=1.000000
+OPEN_RUNE_CONTACT move=1 contact=2 health=49
+OPEN_RUNE_ACTION player=1 kind=3 accepted=1
+RUNE_BASH_START actor=Ragnar
+OPEN_RUNE_ACTION player=2 kind=5 accepted=1
+RUNE_BASH_STUN actor=Ragnar
+RUNE_BASH_HIT attacker=Ragnar target=Ragnar blocked=0 stagger=1 resistant=0 health_before=49 health_after=46
+OPEN_RUNE_CONTACT move=2 contact=3 health=46
+RUNE_BASH_STUN_END actor=Ragnar seconds=0.383333 state=PlayerWalking
+OPEN_RUNE_ACTION player=1 kind=2 accepted=1
+OPEN_RUNE_ACTION player=2 kind=1 accepted=1
+RUNE_KICK_START actor=Ragnar player=1
+OPEN_RUNE_ACTION player=2 kind=4 accepted=1
+RUNE_KICK_HIT attacker=Ragnar target=Ragnar blocked=1 health_before=46 health_after=46 weight=1.000000
+OPEN_RUNE_CONTACT move=1 contact=2 health=46
+RUNE_BASH_START actor=Ragnar
+OPEN_RUNE_ACTION player=2 kind=5 accepted=1
+RUNE_BASH_HIT attacker=Ragnar target=Ragnar blocked=1 stagger=0 resistant=0 health_before=46 health_after=46
+OPEN_RUNE_CONTACT move=2 contact=2 health=46
+OPEN_RUNE_ACTION player=1 kind=3 accepted=1
+OPEN_RUNE_ACTION player=2 kind=1 accepted=1
+OPEN_RUNE_ACTION player=1 kind=2 accepted=1
+RUNE_KICK_START actor=Ragnar player=1
+OPEN_RUNE_ACTION player=2 kind=4 accepted=1
+RUNE_KICK_HIT attacker=Ragnar target=Ragnar blocked=1 health_before=46 health_after=46 weight=1.000000
+OPEN_RUNE_CONTACT move=1 contact=2 health=46
+RUNE_BASH_START actor=Ragnar
+OPEN_RUNE_ACTION player=2 kind=5 accepted=1
+RUNE_BASH_HIT attacker=Ragnar target=Ragnar blocked=1 stagger=0 resistant=0 health_before=46 health_after=46
+OPEN_RUNE_CONTACT move=2 contact=2 health=46
+OPEN_RUNE_ACTION player=2 kind=1 accepted=1
+OPEN_RUNE_ACTION player=1 kind=3 accepted=1
+RUNE_KICK_START actor=Ragnar player=1
+OPEN_RUNE_ACTION player=2 kind=4 accepted=1
+RUNE_KICK_HIT attacker=Ragnar target=Ragnar blocked=0 health_before=46 health_after=39 weight=1.000000
+OPEN_RUNE_CONTACT move=1 contact=3 health=39
+RUNE_BASH_START actor=Ragnar
+OPEN_RUNE_ACTION player=2 kind=5 accepted=1
+RUNE_BASH_STUN actor=Ragnar
+RUNE_BASH_HIT attacker=Ragnar target=Ragnar blocked=0 stagger=1 resistant=0 health_before=39 health_after=36
+OPEN_RUNE_CONTACT move=2 contact=3 health=36
+RUNE_BASH_STUN_END actor=Ragnar seconds=0.383333 state=PlayerWalking
+OPEN_RUNE_ACTION player=2 kind=1 accepted=1
+RUNE_KICK_START actor=Ragnar player=1
+OPEN_RUNE_ACTION player=2 kind=4 accepted=1
+RUNE_KICK_HIT attacker=Ragnar target=Ragnar blocked=0 health_before=36 health_after=29 weight=1.000000
+OPEN_RUNE_CONTACT move=1 contact=3 health=29
+RUNE_BASH_START actor=Ragnar
+OPEN_RUNE_ACTION player=2 kind=5 accepted=1
+RUNE_BASH_STUN actor=Ragnar
+RUNE_BASH_HIT attacker=Ragnar target=Ragnar blocked=0 stagger=1 resistant=0 health_before=29 health_after=26
+OPEN_RUNE_CONTACT move=2 contact=3 health=26
+RUNE_BASH_STUN_END actor=Ragnar seconds=0.383333 state=PlayerWalking
+OPEN_RUNE_ACTION player=2 kind=1 accepted=1
+RUNE_KICK_START actor=Ragnar player=1
+OPEN_RUNE_ACTION player=2 kind=4 accepted=1
+RUNE_KICK_HIT attacker=Ragnar target=Ragnar blocked=0 health_before=26 health_after=19 weight=1.000000
+OPEN_RUNE_CONTACT move=1 contact=3 health=19
+RUNE_BASH_START actor=Ragnar
+OPEN_RUNE_ACTION player=2 kind=5 accepted=1
+RUNE_BASH_STUN actor=Ragnar
+RUNE_BASH_HIT attacker=Ragnar target=Ragnar blocked=0 stagger=1 resistant=0 health_before=19 health_after=16
+OPEN_RUNE_CONTACT move=2 contact=3 health=16
+RUNE_BASH_STUN_END actor=Ragnar seconds=0.383333 state=PlayerWalking
+OPEN_RUNE_ACTION player=2 kind=1 accepted=1
+RUNE_KICK_START actor=Ragnar player=1
+OPEN_RUNE_ACTION player=2 kind=4 accepted=1
+RUNE_KICK_HIT attacker=Ragnar target=Ragnar blocked=0 health_before=16 health_after=9 weight=1.000000
+OPEN_RUNE_CONTACT move=1 contact=3 health=9
+RUNE_BASH_START actor=Ragnar
+OPEN_RUNE_ACTION player=2 kind=5 accepted=1
+RUNE_BASH_STUN actor=Ragnar
+RUNE_BASH_HIT attacker=Ragnar target=Ragnar blocked=0 stagger=1 resistant=0 health_before=9 health_after=6
+OPEN_RUNE_CONTACT move=2 contact=3 health=6
+RUNE_BASH_STUN_END actor=Ragnar seconds=0.383333 state=PlayerWalking
+OPEN_RUNE_ACTION player=2 kind=1 accepted=1
+OPEN_RUNE_SERVER_STOP ticks=22731 snapshots=11365 actions=130 contacts=54
+OPEN_RUNE_MELEE_WINDOW committed=77 late_blocks=0 cancelled=0 pending=0 mean_wait_ms=35.1169 max_wait_ms=50
+Audio device has been shut down

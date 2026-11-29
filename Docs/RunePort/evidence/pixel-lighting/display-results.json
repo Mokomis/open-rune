@@ -1,0 +1,194 @@
+[
+  {
+    "enemy": "GoblinWarrior",
+    "mode": 0,
+    "native": true,
+    "msaa": 4,
+    "pixel_meshes": [],
+    "display": {
+      "layer": "cc6bf2 SurfaceView[org.runeclassic.port/org.runeclassic.port.MainActivity](BLAST)#24779",
+      "frames": 1677,
+      "seconds": 14.158820307,
+      "presented_fps": 118.37144364148756,
+      "median_ms": 8.333645,
+      "p95_ms": 8.334011,
+      "p99_ms": 16.666874,
+      "max_ms": 16.668177,
+      "intervals_over_50ms": 0,
+      "surface_refresh_period_ns": "8333333",
+      "clock_samples": [],
+      "hwc_fps_lines": [
+        "FPS min:120 max:120 cur:120 TransferTime: 5963us Min TransferTime: 5963us Max TransferTime: 0us AllowedModeSwitch: 15 PanelModeCaps: 0x2 MaxBrightness:4094"
+      ]
+    }
+  },
+  {
+    "enemy": "GoblinWarrior",
+    "mode": 256,
+    "native": true,
+    "msaa": 4,
+    "pixel_meshes": [
+      [
+        "Ragnar",
+        "2"
+      ],
+      [
+        "DwarfWorkHammer",
+        "5"
+      ],
+      [
+        "handaxe",
+        "2"
+      ],
+      [
+        "GoblinWarrior",
+        "3"
+      ],
+      [
+        "GoblinShield",
+        "3"
+      ],
+      [
+        "goblinaxe",
+        "3"
+      ]
+    ],
+    "display": {
+      "layer": "cc6bf2 SurfaceView[org.runeclassic.port/org.runeclassic.port.MainActivity](BLAST)#24815",
+      "frames": 1680,
+      "seconds": 14.117001452,
+      "presented_fps": 118.93460560366599,
+      "median_ms": 8.333542,
+      "p95_ms": 8.333907,
+      "p99_ms": 8.334167,
+      "max_ms": 16.667553,
+      "intervals_over_50ms": 0,
+      "surface_refresh_period_ns": "8333333",
+      "clock_samples": [],
+      "hwc_fps_lines": [
+        "FPS min:120 max:120 cur:120 TransferTime: 5963us Min TransferTime: 5963us Max TransferTime: 0us AllowedModeSwitch: 15 PanelModeCaps: 0x2 MaxBrightness:4094"
+      ]
+    }
+  },
+  {
+    "enemy": "GoblinWarrior",
+    "mode": 0,
+    "native": true,
+    "msaa": 4,
+    "pixel_meshes": [],
+    "display": {
+      "layer": "cc6bf2 SurfaceView[org.runeclassic.port/org.runeclassic.port.MainActivity](BLAST)#24851",
+      "frames": 1695,
+      "seconds": 14.233212026,
+      "presented_fps": 119.01740779983797,
+      "median_ms": 8.33328,
+      "p95_ms": 8.333594,
+      "p99_ms": 8.333802,
+      "max_ms": 16.667344,
+      "intervals_over_50ms": 0,
+      "surface_refresh_period_ns": "8333333",
+      "clock_samples": [],
+      "hwc_fps_lines": [
+        "FPS min:120 max:120 cur:120 TransferTime: 5963us Min TransferTime: 5963us Max TransferTime: 0us AllowedModeSwitch: 15 PanelModeCaps: 0x2 MaxBrightness:4094"
+      ]
+    }
+  },
+  {
+    "enemy": "DarkViking",
+    "mode": 0,
+    "native": true,
+    "msaa": 4,
+    "pixel_meshes": [],
+    "display": {
+      "layer": "cc6bf2 SurfaceView[org.runeclassic.port/org.runeclassic.port.MainActivity](BLAST)#24887",
+      "frames": 1696,
+      "seconds": 14.233148014,
+      "presented_fps": 119.08820159340472,
+      "median_ms": 8.333229,
+      "p95_ms": 8.333594,
+      "p99_ms": 8.333906,
+      "max_ms": 24.999844,
+      "intervals_over_50ms": 0,
+      "surface_refresh_period_ns": "8333333",
+      "clock_samples": [],
+      "hwc_fps_lines": [
+        "FPS min:120 max:120 cur:120 TransferTime: 5963us Min TransferTime: 5963us Max TransferTime: 0us AllowedModeSwitch: 15 PanelModeCaps: 0x2 MaxBrightness:4094"
+      ]
+    }
+  },
+  {
+    "enemy": "DarkViking",
+    "mode": 256,
+    "native": true,
+    "msaa": 4,
+    "pixel_meshes": [
+      [
+        "Ragnar",
+        "2"
+      ],
+      [
+        "DwarfWorkHammer",
+        "5"
+      ],
+      [
+        "handaxe",
+        "2"
+      ],
+      [
+        "DarkViking",
+        "3"
+      ],
+      [
+        "VikingShield",
+        "3"
+      ],
+      [
+        "VikingAxe",
+        "3"
+      ],
+      [
+        "VikingShieldCross",
+        "4"
+      ]
+    ],
+    "display": {
+      "layer": "cc6bf2 SurfaceView[org.runeclassic.port/org.runeclassic.port.MainActivity](BLAST)#24923",
+      "frames": 1698,
+      "seconds": 14.166448485,
+      "presented_fps": 119.7900801881891,
+      "median_ms": 8.333178,
+      "p95_ms": 8.333646,
+      "p99_ms": 8.333853,
+      "max_ms": 16.66651,
+      "intervals_over_50ms": 0,
+      "surface_refresh_period_ns": "8333333",
+      "clock_samples": [],
+      "hwc_fps_lines": [
+        "FPS min:120 max:120 cur:120 TransferTime: 5963us Min TransferTime: 5963us Max TransferTime: 0us AllowedModeSwitch: 15 PanelModeCaps: 0x2 MaxBrightness:4094"
+      ]
+    }
+  },
+  {
+    "enemy": "DarkViking",
+    "mode": 0,
+    "native": true,
+    "msaa": 4,
+    "pixel_meshes": [],
+    "display": {
+      "layer": "cc6bf2 SurfaceView[org.runeclassic.port/org.runeclassic.port.MainActivity](BLAST)#24959",
+      "frames": 1696,
+      "seconds": 14.174474369,
+      "presented_fps": 119.58115383149698,
+      "median_ms": 8.333021,
+      "p95_ms": 8.333437,
+      "p99_ms": 8.333594,
+      "max_ms": 16.667032,
+      "intervals_over_50ms": 0,
+      "surface_refresh_period_ns": "8333333",
+      "clock_samples": [],
+      "hwc_fps_lines": [
+        "FPS min:120 max:120 cur:120 TransferTime: 5963us Min TransferTime: 5963us Max TransferTime: 0us AllowedModeSwitch: 15 PanelModeCaps: 0x2 MaxBrightness:4094"
+      ]
+    }
+  }
+]

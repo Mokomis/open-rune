@@ -1,0 +1,14 @@
+{
+  "preexisting_saves_checked": 197,
+  "changed_saves": [],
+  "changed_preexisting_preferences": {},
+  "added_preferences": {
+    "menu.dualWield": [
+      "int",
+      "1"
+    ]
+  },
+  "refresh_rule": "4",
+  "apk_sha256": "9aebf31dff3ee54ec9c4b59335e47d5edc80211b3b5238e4d27f6d3145565b29",
+  "arm_binary_sha256": "3c80b4b797d1514418a68aa7f7be2dbdfd88ca21bdbf2a057f70875b5380c076"
+}

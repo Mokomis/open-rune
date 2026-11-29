@@ -1,0 +1,9 @@
+{
+  "apk_sha256": "9480d27dfe77f6a19d7a9d0fc2dac4e1f0d87619e26b4f8d99428ccc11110042",
+  "installed_sha256": "9480d27dfe77f6a19d7a9d0fc2dac4e1f0d87619e26b4f8d99428ccc11110042",
+  "package": "org.runeclassic.port",
+  "same_signing_key_update": true,
+  "native_resolution": "2520x1680",
+  "msaa": 4,
+  "refresh_rule": "3"
+}

@@ -1,0 +1,4 @@
+PASS: Touch drag, corner resize, independent opacity and save
+PASS: Cancel discards reset
+PASS: Every control, both sticks, Menu and look area independently resizable
+PASS: Layout survives activity/process restart

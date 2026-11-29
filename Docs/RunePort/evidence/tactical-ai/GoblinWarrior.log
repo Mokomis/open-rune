@@ -1,0 +1,12 @@
+Loaded level DM-Hildir.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=?game=RuneI.RuneSinglePlayer
+Base Mutator is DM-Hildir.Mutator0
+Team 0
+Login: Ragnar
+Logged in pawn Ragnar
+All inventory from Ragnar is accepted
+AutoSave Checkpoint at Level Start
+RUNE_PARTICLE_UNSUPPORTED class=WeaponSwipeBlue feature=generic-particle-update
+TACTICS_ENCOUNTER class=GoblinWarrior decisions=36 attacks=6 moves=5 player_health=9902 state=Fighting
+TACTICS_RUNTIME_OK class=GoblinWarrior authority, original toggle, boss and scripted-state guards
+Audio device has been shut down

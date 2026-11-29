@@ -1,0 +1,64 @@
+Game: Rune Classic (Version: 1.11)
+Loaded Engine settings
+Loaded key bindings
+SHA1Sums of some system files:
+Core.u: 855ddda943e614473ad4d07707745eededf61e16
+Engine.u: 068b818ffbbfa7d698715c1fb727ea521285b3f5
+ANDROID_PACING extension=VK_GOOGLE_display_timing
+RUNE_TEXTURE_FILTER requested=8.000000 applied=8.000000
+RUNE_VULKAN_INPASS_RESOLVE enabled=0
+RUNE_VULKAN_OMIT_HIT enabled=1
+RUNE_VULKAN_DISCARD_HIT enabled=0
+RUNE_VULKAN_OVERLAP enabled=1
+Vulkan device: Adreno (TM) 829
+Vulkan device type: integrated gpu
+Vulkan version: 1.4.295 (api) 512.842.44 (driver)
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+Audio device initialized
+Loaded level Entry.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Entry.Mutator0
+Loaded level Hel3a.run with game class SinglePlayerShipwreck
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Hel3a.Mutator1
+Team 0
+Login: Ragnar
+Logged in pawn ShipWreckRagnar
+All inventory from Ragnar is accepted
+AutoSave Checkpoint at Level Start
+RUNE_UPSCALE mode=native scale=1.000000
+RUNE_CLARITY code=0 sharp=0 shadows=0 anisotropy=8.000000
+RUNE_VISUAL mode=original
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000 samples=4
+Unknown command: LANGUAGE
+Unknown command: LANGUAGE
+Unknown command: ISADDON
+ANDROID_SWAPCHAIN requested=2520x1680 current=2520x1680 buffer=1680x2520 transform=2
+ANDROID_PACING active=1 initialized=1 target_fps=120 refresh_ns=8333333 library=androidx-2.1.3
+ANDROID_PRESENT images=5 mode=1
+RUNE_VULKAN_PROFILE uploads_ms=0.248360 acquire_ms=0.034105 encode_ms=0.019284 submit_ms=0.189087 present_ms=0.319204 fence_ms=0.089367 gpu_interval_ms=6.563552 gpu_wait_ms=0.000350 gpu_scene_ms=6.126306 gpu_present_ms=0.436896 gpu_samples=240
+RUNE_RENDER_PROFILE scene_ms=3.798536 unlock_ms=0.946888
+RUNE_PROFILE frames=240 fps=119.150926 mean_ms=8.392717 p50_ms=8.210416 p95_ms=10.430625 pacing_ms=0.000057 tick_ms=3.645176 render_ms=4.747484
+RUNE_PARTICLE_PROFILE tick_ms=0.856947 bounds_ms=0.180668 draw_ms=0.023225
+RUNE_CLARITY code=13 sharp=1 shadows=1 anisotropy=16.000000
+RUNE_TEXTURE_FILTER requested=16.000000 applied=16.000000
+RUNE_CLARITY code=0 sharp=0 shadows=0 anisotropy=8.000000
+RUNE_TEXTURE_FILTER requested=8.000000 applied=8.000000
+RUNE_CLARITY code=13 sharp=1 shadows=1 anisotropy=16.000000
+RUNE_TEXTURE_FILTER requested=16.000000 applied=16.000000
+RUNE_CLARITY code=14 sharp=2 shadows=1 anisotropy=16.000000
+RUNE_CLARITY code=12 sharp=0 shadows=1 anisotropy=16.000000
+RUNE_CLARITY code=13 sharp=1 shadows=1 anisotropy=16.000000
+AutoSave failed due to nearby enemy
+RUNE_CLARITY code=21 sharp=1 shadows=2 anisotropy=16.000000
+AutoSave failed due to nearby enemy
+RUNE_CLARITY code=5 sharp=1 shadows=0 anisotropy=16.000000
+AutoSave failed due to nearby enemy
+RUNE_CLARITY code=13 sharp=1 shadows=1 anisotropy=16.000000
+AutoSave failed due to nearby enemy
+RUNE_CLARITY code=9 sharp=1 shadows=1 anisotropy=8.000000
+RUNE_TEXTURE_FILTER requested=8.000000 applied=8.000000
+AutoSave failed due to nearby enemy
+RUNE_CLARITY code=13 sharp=1 shadows=1 anisotropy=16.000000
+RUNE_TEXTURE_FILTER requested=16.000000 applied=16.000000

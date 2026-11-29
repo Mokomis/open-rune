@@ -521,6 +521,8 @@ public:
     const USkelModel* RuneTweenModel = nullptr;
     NameString RuneTweenTarget;
     Array<RuneJointPose> RuneTweenPose;
+    double RuneVisualTweenStart = -1.0;
+    float RuneVisualTweenDuration = 0.0f;
     // Local multiplayer anticipation only; never serialized or used by combat.
     const USkelModel* RuneCombatPreviewModel = nullptr;
     Array<RuneJointPose> RuneCombatPreviewPose;

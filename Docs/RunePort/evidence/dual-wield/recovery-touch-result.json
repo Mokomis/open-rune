@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "native_resolution": "2520x1680",
+  "msaa": 4,
+  "touch_attack_both_weapon_sweeps": true,
+  "menu_off_on_reequips": true,
+  "actual_block_screenshot": "crossed-block.png",
+  "final_state": "paused",
+  "display_fps_measured": false
+}

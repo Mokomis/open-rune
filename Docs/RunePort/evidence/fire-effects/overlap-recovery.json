@@ -1,0 +1,53 @@
+{
+  "change": "Fire UV border and dual-wield recovery",
+  "fire": {
+    "frames": 64,
+    "cycle_seconds": 2,
+    "black_rows": [
+      107,
+      127
+    ],
+    "all_frames_border_test": "passed",
+    "close_desktop_view": "reviewed: no detached crossed strip above flame"
+  },
+  "dual_wield": {
+    "sample_hz": 120,
+    "attacks": 6,
+    "maximum_late_recovery_foot_step_before": 32.48,
+    "maximum_late_recovery_foot_step_after": 4.48371,
+    "blend_seconds": 0.22,
+    "runtime_and_spin_regressions": "passed",
+    "existing_native_multiplayer_combat": "passed; 5 snapshots, 837 ticks"
+  },
+  "android": {
+    "apk_installed": true,
+    "fire_closeup": "passed; no detached strip above sconce",
+    "render_resolution": [
+      2520,
+      1680
+    ],
+    "msaa": 4,
+    "actual_touch_attack_both_weapons": true,
+    "menu_off_on_and_block": "passed after correcting dialog selection in test harness",
+    "fixture_reused_starting_axe": true,
+    "visible_owned_weapon_attachment_assertion": "passed",
+    "new_motion_video_and_fps": "not completed; device reached 2 percent battery",
+    "settings_unchanged": true,
+    "refresh_rule": 4,
+    "final_state": "isolated manual dual-wield session at Hardware Scaling 50%, 4x MSAA; no automated attacks; pause requested, then ADB disconnected before pause confirmation"
+  },
+  "evidence": {
+    "fire-art-test.log": "93e71effa2cf805654f657764a0fa326e9587d307bebb60fd956648c12b794b3",
+    "fire-geometry.log": "8a1388b3e853167325e594588c1d2eec5fefe5a60d2a844771cf0acf741da324",
+    "dual-motion-before.log": "8ed2dd0fd961a686c92ef7ecb4f71efccb4f3d39e4143a5c34d085aa3cd820ca",
+    "dual-motion-after.log": "4dca4b281684161ba3c2490d930f6374874db422387fe84a7531423a91ca0019",
+    "network-motion.log": "260d900dea331446ea5c019587578deb0d9fc424ef6f56f780c143e1175a13fa",
+    "close-fire-desktop.png": "7839e19d544a6b3a0b877401d6af061de5ce36e382cf6c0bab1f7ceeac8c8d5c",
+    "close-fire-android.png": "5c07c3a717de2d6ee6cebe7c198af7abb72b927273719070ccf9e7acaa0e628c",
+    "close-fire-android.log": "49f6162e4f2fce7ac9bca2a97f0d5c6b01ecc7ad34e02c0242d0d31c118fe524",
+    "fixture-reuse.log": "0e1260663be8970576776f16adbf60d80e75aaa2007cf2d2f467325b447a339c",
+    "dual-fixture-final-android.log": "11cb3ab4d159defd11ab36f405d45011ef30817d85211acd9b6066cd9763561a",
+    "manual-final.log": "71eaef80e0a167ff3c763e637f917d192a58abbb7b6c46a2d6f74815529083e4",
+    "dual-recovery-touch-final/touch-result.json": "3182c047c396f7f6534600fbc769cb7449832b8f8ee72230f0847e72addd82e3"
+  }
+}

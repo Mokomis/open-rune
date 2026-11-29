@@ -1,0 +1,921 @@
+[  0%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/gpubindgroup.cpp.o
+[  0%] Building CXX object CMakeFiles/SurrealVideo.dir/SurrealVideo/SurrealVideo.cpp.o
+[  0%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/core/canvas.cpp.o
+[  0%] Building CXX object CMakeFiles/zipdir.dir/Tools/Zipdir/Zipdir.cpp.o
+[  0%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/common/ComponentManager.cpp.o
+[  1%] Building CXX object CMakeFiles/SurrealCommon.dir/cmake_pch.hxx.pch
+[  1%] Building C object CMakeFiles/SurrealVideo.dir/SurrealVideo/libavcodec/indeo5.c.o
+[  1%] Building C object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/OpenGL/gl_load/gl_load.c.o
+[  1%] Building CXX object CMakeFiles/zipdir.dir/Tools/Zipdir/ZipWriter.cpp.o
+[  1%] Building C object CMakeFiles/SurrealVideo.dir/SurrealVideo/libavcodec/ivi.c.o
+[  1%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/common/Logging.cpp.o
+[  1%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/gpubuffer.cpp.o
+[  1%] Building C object CMakeFiles/SurrealVideo.dir/SurrealVideo/libavcodec/ivi_dsp.c.o
+[  2%] Building CXX object CMakeFiles/zipdir.dir/Tools/Zipdir/DataBuffer.cpp.o
+[  3%] Building C object CMakeFiles/SurrealVideo.dir/SurrealVideo/libavcodec/vlc.c.o
+[  3%] Building C object CMakeFiles/SurrealVideo.dir/SurrealVideo/libavcodec/adpcm.c.o
+[  3%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/core/font.cpp.o
+[  3%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/gpucommands.cpp.o
+[  3%] Building C object CMakeFiles/SurrealVideo.dir/SurrealVideo/libavcodec/adpcm_data.c.o
+[  3%] Building C object CMakeFiles/SurrealVideo.dir/SurrealVideo/libavutil/reverse.c.o
+[  3%] Building CXX object CMakeFiles/zipdir.dir/Tools/Zipdir/MemoryDevice.cpp.o
+[  3%] Building C object CMakeFiles/SurrealVideo.dir/SurrealVideo/libavutil/mem.c.o
+[  3%] Linking CXX shared library libSurrealVideo.dylib
+[  3%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/core/image.cpp.o
+[  3%] Built target SurrealVideo
+[  3%] Building CXX object Thirdparty/openal-soft/CMakeFiles/common.dir/common/alcomplex.cpp.o
+[  4%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Package/Package.cpp.o
+[  4%] Building CXX object CMakeFiles/zipdir.dir/Tools/Zipdir/FilePath.cpp.o
+[  4%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/common/Profiler.cpp.o
+[  5%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/gpudevice.cpp.o
+[  5%] Building CXX object CMakeFiles/zipdir.dir/Tools/Zipdir/File.cpp.o
+[  5%] Building CXX object Thirdparty/openal-soft/CMakeFiles/common.dir/common/alfstream.cpp.o
+[  5%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/core/layout.cpp.o
+[  5%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/common/mptFileType.cpp.o
+[  5%] Building CXX object CMakeFiles/zipdir.dir/Tools/Zipdir/Directory.cpp.o
+[  5%] Building CXX object Thirdparty/openal-soft/CMakeFiles/common.dir/common/almalloc.cpp.o
+[  5%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Package/PackageManager.cpp.o
+[  5%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/gpupipeline.cpp.o
+[  6%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/core/span_layout.cpp.o
+[  7%] Building CXX object Thirdparty/openal-soft/CMakeFiles/common.dir/common/alstring.cpp.o
+[  7%] Building CXX object Thirdparty/openal-soft/CMakeFiles/common.dir/common/dynload.cpp.o
+[  7%] Building CXX object CMakeFiles/zipdir.dir/Tools/Zipdir/UTF16.cpp.o
+[  8%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/common/mptPathString.cpp.o
+[  8%] Building CXX object Thirdparty/openal-soft/CMakeFiles/common.dir/common/polyphase_resampler.cpp.o
+[  8%] Building C object CMakeFiles/zipdir.dir/Thirdparty/miniz/miniz.c.o
+[  8%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/gputexture.cpp.o
+[  8%] Building CXX object Thirdparty/openal-soft/CMakeFiles/common.dir/common/ringbuffer.cpp.o
+[  8%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/core/timer.cpp.o
+[  8%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/common/mptRandom.cpp.o
+[  8%] Building CXX object Thirdparty/openal-soft/CMakeFiles/common.dir/common/strutils.cpp.o
+[  8%] Building CXX object Thirdparty/openal-soft/CMakeFiles/common.dir/common/threads.cpp.o
+[  8%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/gpuqueryset.cpp.o
+[  9%] Linking CXX executable zipdir
+[  9%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/core/widget.cpp.o
+[  9%] Built target zipdir
+[  9%] Generating SurrealEngine.pk3
+[  9%] Linking CXX static library libcommon.a
+Zipping /Users/rwillmore/Documents/Codex/2026-10-23/rune/work/SurrealEngine/build/SurrealEngine.pk3
+ranlib: warning: 'libcommon.a(alfstream.cpp.o)' has no symbols
+ranlib: warning: 'libcommon.a(alfstream.cpp.o)' has no symbols
+[  9%] Built target common
+[  9%] Generating default_hrtf.txt
+[  9%] Built target Resources
+[  9%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Package/PackageStream.cpp.o
+[  9%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/vulkanbuilders.cpp.o
+[  9%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/al/auxeffectslot.cpp.o
+[  9%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/common/mptStringBuffer.cpp.o
+[  9%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Package/PackageWriter.cpp.o
+[  9%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/core/theme.cpp.o
+[  9%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/al/buffer.cpp.o
+[  9%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/common/mptTime.cpp.o
+[  9%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Package/IniFile.cpp.o
+[  9%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/al/effect.cpp.o
+[  9%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/common/serialization_utils.cpp.o
+[  9%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/core/theme_stylesheet_document.cpp.o
+[  9%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/vulkandevice.cpp.o
+[  9%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Package/IniProperty.cpp.o
+[  9%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/al/effects/autowah.cpp.o
+[  9%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/al/effects/chorus.cpp.o
+[  9%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Package/NameString.cpp.o
+[  9%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Math/FrustumPlanes.cpp.o
+[  9%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/al/effects/compressor.cpp.o
+[ 10%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Math/halffloat.cpp.o
+[ 10%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/vulkaninstance.cpp.o
+[ 10%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Math/hsb.cpp.o
+[ 10%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/core/theme_stylesheet_tokenizer.cpp.o
+[ 10%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Math/mat.cpp.o
+[ 10%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/common/version.cpp.o
+[ 10%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/GC/GC.cpp.o
+[ 11%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/al/effects/convolution.cpp.o
+[ 11%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/PropertyOffsets.cpp.o
+[ 11%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/al/effects/dedicated.cpp.o
+[ 11%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/al/effects/distortion.cpp.o
+[ 11%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/core/border_image_renderer.cpp.o
+[ 11%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/vulkansurface.cpp.o
+[ 11%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/al/effects/echo.cpp.o
+[ 11%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/al/effects/effects.cpp.o
+[ 11%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/core/utf8reader.cpp.o
+[ 12%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/vulkanswapchain.cpp.o
+[ 12%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/al/effects/equalizer.cpp.o
+[ 12%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/ObjectTravelInfo.cpp.o
+[ 12%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/libopenmpt/libopenmpt_c.cpp.o
+[ 12%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/al/effects/fshifter.cpp.o
+[ 13%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/core/pathfill.cpp.o
+[ 13%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/al/effects/modulator.cpp.o
+[ 13%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/vk_mem_alloc/vk_mem_alloc.cpp.o
+[ 13%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/UnrealURL.cpp.o
+[ 14%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/al/effects/null.cpp.o
+[ 14%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/core/truetypefont.cpp.o
+[ 14%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/al/effects/pshifter.cpp.o
+[ 14%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/libopenmpt/libopenmpt_cxx.cpp.o
+[ 15%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/ConSys/UConAudioList.cpp.o
+[ 15%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/al/effects/reverb.cpp.o
+[ 15%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/ConSys/UConversation.cpp.o
+[ 15%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/ConSys/Events/UConEvent.cpp.o
+[ 15%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/al/effects/vmorpher.cpp.o
+[ 15%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/ConSys/Events/UConEventRandomLabel.cpp.o
+[ 16%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/libopenmpt/libopenmpt_ext_impl.cpp.o
+[ 16%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/al/error.cpp.o
+[ 16%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Core/UClass.cpp.o
+[ 16%] Building C object SurrealGPU/CMakeFiles/surrealgpu.dir/src/volk/volk.c.o
+[ 16%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/core/picopng/picopng.cpp.o
+[ 16%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/al/event.cpp.o
+[ 16%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/glslang/glslang/CInterface/glslang_c_interface.cpp.o
+[ 16%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/libopenmpt/libopenmpt_impl.cpp.o
+[ 16%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/al/extension.cpp.o
+[ 16%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/glslang/glslang/GenericCodeGen/CodeGen.cpp.o
+[ 16%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Core/UConst.cpp.o
+[ 16%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/core/nanosvg/nanosvg.cpp.o
+[ 17%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/al/filter.cpp.o
+[ 17%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Core/UEnum.cpp.o
+[ 17%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/sounddsp/AGC.cpp.o
+[ 17%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/glslang/glslang/GenericCodeGen/Link.cpp.o
+[ 17%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Core/UField.cpp.o
+[ 17%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/widgets/dialog/dialog.cpp.o
+[ 18%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Core/UFunction.cpp.o
+[ 18%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/al/listener.cpp.o
+[ 18%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/glslang/glslang/MachineIndependent/attribute.cpp.o
+[ 18%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/sounddsp/DSP.cpp.o
+[ 18%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Core/UObject.cpp.o
+[ 18%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/al/source.cpp.o
+[ 18%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/widgets/dialog/messagebox.cpp.o
+[ 18%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/sounddsp/EQ.cpp.o
+[ 18%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/widgets/dialog/textinputdialog.cpp.o
+[ 19%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/glslang/glslang/MachineIndependent/Constant.cpp.o
+[ 19%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Core/UState.cpp.o
+[ 19%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/sounddsp/Reverb.cpp.o
+[ 19%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Core/UStruct.cpp.o
+[ 20%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/widgets/lineedit/lineedit.cpp.o
+[ 20%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/al/state.cpp.o
+[ 20%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/AudioCriticalSection.cpp.o
+[ 20%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/alc/alc.cpp.o
+[ 20%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Core/UTextBuffer.cpp.o
+[ 20%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/glslang/glslang/MachineIndependent/glslang_tab.cpp.o
+[ 21%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/ContainerMMCMP.cpp.o
+[ 21%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/widgets/mainwindow/mainwindow.cpp.o
+[ 21%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Core/Properties/UAnyProperty.cpp.o
+[ 21%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/ContainerPP20.cpp.o
+[ 21%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Core/Properties/UArrayProperty.cpp.o
+[ 21%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/widgets/menubar/menubar.cpp.o
+[ 22%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Core/Properties/UBoolProperty.cpp.o
+[ 22%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Core/Properties/UByteProperty.cpp.o
+[ 22%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/widgets/scrollbar/scrollbar.cpp.o
+[ 22%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/ContainerUMX.cpp.o
+[ 22%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/alc/alu.cpp.o
+[ 22%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/ContainerXPK.cpp.o
+[ 22%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Core/Properties/UClassProperty.cpp.o
+[ 22%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/widgets/scrollwidget/scrollwidget.cpp.o
+[ 22%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Core/Properties/UFixedArrayProperty.cpp.o
+[ 22%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Core/Properties/UFloatProperty.cpp.o
+[ 22%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/widgets/slider/slider.cpp.o
+[ 22%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Core/Properties/UIntProperty.cpp.o
+[ 22%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/alc/alconfig.cpp.o
+[ 22%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Dlsbank.cpp.o
+[ 22%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Core/Properties/UMapProperty.cpp.o
+[ 22%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Fastmix.cpp.o
+[ 22%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/widgets/statusbar/statusbar.cpp.o
+[ 22%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Core/Properties/UNameProperty.cpp.o
+[ 22%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/alc/context.cpp.o
+[ 23%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Core/Properties/UObjectProperty.cpp.o
+[ 23%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/widgets/textedit/textedit.cpp.o
+[ 23%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/glslang/glslang/MachineIndependent/InfoSink.cpp.o
+[ 23%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/ITCompression.cpp.o
+[ 24%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/alc/device.cpp.o
+[ 24%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Core/Properties/UPointerProperty.cpp.o
+[ 24%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/glslang/glslang/MachineIndependent/Initialize.cpp.o
+[ 24%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/ITTools.cpp.o
+[ 24%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Core/Properties/UProperty.cpp.o
+[ 24%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/alc/effects/autowah.cpp.o
+[ 25%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/InstrumentExtensions.cpp.o
+[ 26%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/widgets/toolbar/toolbar.cpp.o
+[ 26%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/alc/effects/chorus.cpp.o
+[ 26%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Core/Properties/UStringProperty.cpp.o
+[ 26%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Core/Properties/UStrProperty.cpp.o
+[ 26%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/widgets/toolbar/toolbarbutton.cpp.o
+[ 26%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/InstrumentSynth.cpp.o
+[ 26%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/alc/effects/compressor.cpp.o
+[ 26%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Core/Properties/UStructProperty.cpp.o
+[ 26%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/alc/effects/convolution.cpp.o
+[ 26%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/widgets/imagebox/imagebox.cpp.o
+[ 26%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/DeusEx/UDeusExDecoration.cpp.o
+[ 26%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_667.cpp.o
+[ 27%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/DeusEx/UDeusExPlayer.cpp.o
+[ 27%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/widgets/textlabel/textlabel.cpp.o
+[ 27%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_669.cpp.o
+[ 27%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/alc/effects/dedicated.cpp.o
+[ 27%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/glslang/glslang/MachineIndependent/Intermediate.cpp.o
+[ 27%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/widgets/pushbutton/pushbutton.cpp.o
+[ 27%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/DeusEx/UDeusExSaveInfo.cpp.o
+[ 27%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/alc/effects/distortion.cpp.o
+[ 27%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/DeusEx/UGameDirectory.cpp.o
+[ 27%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_amf.cpp.o
+[ 28%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/alc/effects/echo.cpp.o
+[ 28%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/widgets/progressbar/progressbar.cpp.o
+[ 28%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_ams.cpp.o
+[ 28%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/alc/effects/equalizer.cpp.o
+[ 28%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/DeusEx/UScriptedPawn.cpp.o
+[ 28%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/widgets/checkboxlabel/checkboxlabel.cpp.o
+[ 28%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/DeusExText/UDeusExTextParser.cpp.o
+[ 28%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/alc/effects/fshifter.cpp.o
+[ 28%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/glslang/glslang/MachineIndependent/intermOut.cpp.o
+[ 29%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/widgets/radiobuttonlabel/radiobuttonlabel.cpp.o
+[ 29%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_c67.cpp.o
+[ 29%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/alc/effects/modulator.cpp.o
+[ 29%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Emitter/UXEmitter.cpp.o
+[ 29%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/widgets/dropdown/dropdown.cpp.o
+[ 29%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Emitter/UXParticleEmitter.cpp.o
+[ 29%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/alc/effects/null.cpp.o
+[ 30%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_cba.cpp.o
+[ 30%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/USurrealClient.cpp.o
+[ 30%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/alc/effects/pshifter.cpp.o
+[ 30%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/glslang/glslang/MachineIndependent/IntermTraverse.cpp.o
+[ 30%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_dbm.cpp.o
+[ 30%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/widgets/listview/listview.cpp.o
+[ 30%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/alc/effects/reverb.cpp.o
+[ 31%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/UActor.cpp.o
+[ 31%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/glslang/glslang/MachineIndependent/iomapper.cpp.o
+[ 31%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_digi.cpp.o
+[ 31%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/widgets/treeview/treeview.cpp.o
+[ 31%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/alc/effects/vmorpher.cpp.o
+[ 31%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/UActor_Animation.cpp.o
+[ 32%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/alc/panning.cpp.o
+[ 32%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/widgets/tabwidget/tabwidget.cpp.o
+[ 32%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_dmf.cpp.o
+[ 32%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/UActor_Base.cpp.o
+[ 34%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/glslang/glslang/MachineIndependent/limits.cpp.o
+[ 34%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/alc/backends/base.cpp.o
+[ 34%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/widgets/layout/hboxlayout.cpp.o
+[ 34%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/UActor_Conversation.cpp.o
+[ 34%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/alc/backends/loopback.cpp.o
+[ 34%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/widgets/layout/vboxlayout.cpp.o
+[ 34%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/glslang/glslang/MachineIndependent/linkValidate.cpp.o
+[ 34%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/UActor_Owner.cpp.o
+[ 34%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/alc/backends/null.cpp.o
+[ 34%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/window/window.cpp.o
+[ 34%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/UActor_Phys.cpp.o
+[ 34%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/glslang/glslang/MachineIndependent/parseConst.cpp.o
+[ 34%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_dsm.cpp.o
+[ 34%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/alc/backends/coreaudio.cpp.o
+[ 35%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/window/stub/stub_open_folder_dialog.cpp.o
+/Users/rwillmore/Documents/Codex/2026-10-23/rune/work/SurrealEngine/Thirdparty/openal-soft/alc/backends/coreaudio.cpp:70:9: warning: 'kAudioObjectPropertyElementMaster' is deprecated: first deprecated in macOS 12.0 [-Wdeprecated-declarations]
+   70 |         kAudioObjectPropertyElementMaster};
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |         kAudioObjectPropertyElementMain
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/CoreAudio.framework/Headers/AudioHardwareBase.h:208:5: note: 'kAudioObjectPropertyElementMaster' has been explicitly marked deprecated here
+  208 |     kAudioObjectPropertyElementMaster API_DEPRECATED_WITH_REPLACEMENT("kAudioObjectPropertyElementMain", macos(10.0, 12.0), ios(2.0, 15.0), watchos(1.0, 8.0), tvos(9.0, 15.0)) = kAudioObjectPropertyElementMain
+      |     ^
+/Users/rwillmore/Documents/Codex/2026-10-23/rune/work/SurrealEngine/Thirdparty/openal-soft/alc/backends/coreaudio.cpp:78:9: warning: 'kAudioObjectPropertyElementMaster' is deprecated: first deprecated in macOS 12.0 [-Wdeprecated-declarations]
+   78 |         kAudioObjectPropertyElementMaster};
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |         kAudioObjectPropertyElementMain
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/CoreAudio.framework/Headers/AudioHardwareBase.h:208:5: note: 'kAudioObjectPropertyElementMaster' has been explicitly marked deprecated here
+  208 |     kAudioObjectPropertyElementMaster API_DEPRECATED_WITH_REPLACEMENT("kAudioObjectPropertyElementMain", macos(10.0, 12.0), ios(2.0, 15.0), watchos(1.0, 8.0), tvos(9.0, 15.0)) = kAudioObjectPropertyElementMain
+      |     ^
+[ 35%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/UActor_PhysFalling.cpp.o
+2 warnings generated.
+[ 35%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/alc/backends/wave.cpp.o
+[ 35%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/window/stub/stub_open_file_dialog.cpp.o
+[ 35%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/glslang/glslang/MachineIndependent/ParseContextBase.cpp.o
+[ 36%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/UActor_PhysFlying.cpp.o
+[ 36%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/core/ambdec.cpp.o
+[ 36%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_dsym.cpp.o
+[ 36%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/window/stub/stub_save_file_dialog.cpp.o
+[ 36%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/UActor_PhysInterpolating.cpp.o
+[ 36%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/glslang/glslang/MachineIndependent/ParseHelper.cpp.o
+[ 36%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/systemdialogs/open_folder_dialog.cpp.o
+[ 37%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/core/ambidefs.cpp.o
+[ 37%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/core/bformatdec.cpp.o
+[ 37%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/UActor_PhysMovingBrush.cpp.o
+[ 37%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/systemdialogs/open_file_dialog.cpp.o
+[ 37%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/glslang/glslang/MachineIndependent/PoolAlloc.cpp.o
+[ 37%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/core/bs2b.cpp.o
+[ 37%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/UActor_PhysProjectile.cpp.o
+[ 37%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/core/bsinc_tables.cpp.o
+[ 37%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_dtm.cpp.o
+[ 37%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/systemdialogs/save_file_dialog.cpp.o
+[ 37%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/UActor_PhysRolling.cpp.o
+[ 37%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/core/buffer_storage.cpp.o
+[ 37%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/UActor_PhysRotating.cpp.o
+[ 37%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/core/context.cpp.o
+[ 37%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/glslang/glslang/MachineIndependent/propagateNoContraction.cpp.o
+[ 37%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/UActor_PhysSpider.cpp.o
+[ 37%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/core/resourcedata_mac.mm.o
+[ 37%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/UActor_PhysSwimming.cpp.o
+[ 37%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/core/converter.cpp.o
+[ 38%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/UActor_PhysTrailer.cpp.o
+[ 38%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/UActor_PhysWalking.cpp.o
+[ 38%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_etx.cpp.o
+[ 38%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/core/cpu_caps.cpp.o
+[ 39%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/glslang/glslang/MachineIndependent/reflection.cpp.o
+[ 40%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/window/cocoa/cocoa_open_file_dialog.mm.o
+[ 41%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/core/cubic_tables.cpp.o
+[ 41%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/UActor_Render.cpp.o
+[ 41%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/core/devformat.cpp.o
+[ 41%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/core/device.cpp.o
+[ 41%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/UActor_Touch.cpp.o
+[ 41%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/core/effectslot.cpp.o
+/Users/rwillmore/Documents/Codex/2026-10-23/rune/work/SurrealEngine/SurrealWidgets/src/window/cocoa/cocoa_open_file_dialog.mm:44:41: warning: 'setAllowedFileTypes:' is deprecated: first deprecated in macOS 12.0 - Use -allowedContentTypes instead [-Wdeprecated-declarations]
+   44 |         [((__bridge NSOpenPanel*)panel) setAllowedFileTypes:@[extensionString]];
+      |                                         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSSavePanel.h:289:49: note: property 'allowedFileTypes' is declared deprecated here
+  289 | @property (nullable, copy) NSArray<NSString *> *allowedFileTypes API_DEPRECATED("Use -allowedContentTypes instead", macos(10.3,12.0));
+      |                                                 ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSSavePanel.h:289:49: note: 'setAllowedFileTypes:' has been explicitly marked deprecated here
+/Users/rwillmore/Documents/Codex/2026-10-23/rune/work/SurrealEngine/SurrealWidgets/src/window/cocoa/cocoa_open_file_dialog.mm:146:53: warning: 'setAllowedFileTypes:' is deprecated: first deprecated in macOS 12.0 - Use -allowedContentTypes instead [-Wdeprecated-declarations]
+  146 |                     [((__bridge NSOpenPanel*)panel) setAllowedFileTypes:nil];
+      |                                                     ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSSavePanel.h:289:49: note: property 'allowedFileTypes' is declared deprecated here
+  289 | @property (nullable, copy) NSArray<NSString *> *allowedFileTypes API_DEPRECATED("Use -allowedContentTypes instead", macos(10.3,12.0));
+      |                                                 ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSSavePanel.h:289:49: note: 'setAllowedFileTypes:' has been explicitly marked deprecated here
+/Users/rwillmore/Documents/Codex/2026-10-23/rune/work/SurrealEngine/SurrealWidgets/src/window/cocoa/cocoa_open_file_dialog.mm:152:45: warning: 'setAllowedFileTypes:' is deprecated: first deprecated in macOS 12.0 - Use -allowedContentTypes instead [-Wdeprecated-declarations]
+  152 |             [((__bridge NSOpenPanel*)panel) setAllowedFileTypes:cleanExtensions];
+      |                                             ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSSavePanel.h:289:49: note: property 'allowedFileTypes' is declared deprecated here
+  289 | @property (nullable, copy) NSArray<NSString *> *allowedFileTypes API_DEPRECATED("Use -allowedContentTypes instead", macos(10.3,12.0));
+      |                                                 ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSSavePanel.h:289:49: note: 'setAllowedFileTypes:' has been explicitly marked deprecated here
+/Users/rwillmore/Documents/Codex/2026-10-23/rune/work/SurrealEngine/SurrealWidgets/src/window/cocoa/cocoa_open_file_dialog.mm:156:45: warning: 'setAllowedFileTypes:' is deprecated: first deprecated in macOS 12.0 - Use -allowedContentTypes instead [-Wdeprecated-declarations]
+  156 |             [((__bridge NSOpenPanel*)panel) setAllowedFileTypes:nil]; // No filters - allow all
+      |                                             ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSSavePanel.h:289:49: note: property 'allowedFileTypes' is declared deprecated here
+  289 | @property (nullable, copy) NSArray<NSString *> *allowedFileTypes API_DEPRECATED("Use -allowedContentTypes instead", macos(10.3,12.0));
+      |                                                 ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSSavePanel.h:289:49: note: 'setAllowedFileTypes:' has been explicitly marked deprecated here
+[ 42%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_far.cpp.o
+4 warnings generated.
+[ 42%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/window/cocoa/cocoa_save_file_dialog.mm.o
+[ 42%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/UActor_Zone.cpp.o
+[ 42%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/glslang/glslang/MachineIndependent/RemoveTree.cpp.o
+[ 42%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/core/except.cpp.o
+[ 42%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/glslang/glslang/MachineIndependent/Scan.cpp.o
+[ 42%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/core/filters/biquad.cpp.o
+[ 42%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/UDecal.cpp.o
+[ 42%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/glslang/glslang/MachineIndependent/ShaderLang.cpp.o
+[ 42%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/core/filters/nfc.cpp.o
+/Users/rwillmore/Documents/Codex/2026-10-23/rune/work/SurrealEngine/SurrealWidgets/src/window/cocoa/cocoa_save_file_dialog.mm:30:41: warning: 'setAllowedFileTypes:' is deprecated: first deprecated in macOS 12.0 - Use -allowedContentTypes instead [-Wdeprecated-declarations]
+   30 |         [((__bridge NSSavePanel*)panel) setAllowedFileTypes:fileTypeStrings];
+      |                                         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSSavePanel.h:289:49: note: property 'allowedFileTypes' is declared deprecated here
+  289 | @property (nullable, copy) NSArray<NSString *> *allowedFileTypes API_DEPRECATED("Use -allowedContentTypes instead", macos(10.3,12.0));
+      |                                                 ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSSavePanel.h:289:49: note: 'setAllowedFileTypes:' has been explicitly marked deprecated here
+/Users/rwillmore/Documents/Codex/2026-10-23/rune/work/SurrealEngine/SurrealWidgets/src/window/cocoa/cocoa_save_file_dialog.mm:54:41: warning: 'setAllowedFileTypes:' is deprecated: first deprecated in macOS 12.0 - Use -allowedContentTypes instead [-Wdeprecated-declarations]
+   54 |         [((__bridge NSSavePanel*)panel) setAllowedFileTypes:@[extensionString]];
+      |                                         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSSavePanel.h:289:49: note: property 'allowedFileTypes' is declared deprecated here
+  289 | @property (nullable, copy) NSArray<NSString *> *allowedFileTypes API_DEPRECATED("Use -allowedContentTypes instead", macos(10.3,12.0));
+      |                                                 ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSSavePanel.h:289:49: note: 'setAllowedFileTypes:' has been explicitly marked deprecated here
+/Users/rwillmore/Documents/Codex/2026-10-23/rune/work/SurrealEngine/SurrealWidgets/src/window/cocoa/cocoa_save_file_dialog.mm:83:41: warning: 'setAllowedFileTypes:' is deprecated: first deprecated in macOS 12.0 - Use -allowedContentTypes instead [-Wdeprecated-declarations]
+   83 |         [((__bridge NSSavePanel*)panel) setAllowedFileTypes:@[]];
+      |                                         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSSavePanel.h:289:49: note: property 'allowedFileTypes' is declared deprecated here
+  289 | @property (nullable, copy) NSArray<NSString *> *allowedFileTypes API_DEPRECATED("Use -allowedContentTypes instead", macos(10.3,12.0));
+      |                                                 ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSSavePanel.h:289:49: note: 'setAllowedFileTypes:' has been explicitly marked deprecated here
+3 warnings generated.
+[ 42%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/window/cocoa/cocoa_open_folder_dialog.mm.o
+[ 42%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/Info/ULevelInfo.cpp.o
+[ 43%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/core/filters/splitter.cpp.o
+[ 43%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_fc.cpp.o
+[ 43%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/core/fmt_traits.cpp.o
+[ 44%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/Info/UWarpZoneInfo.cpp.o
+[ 44%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/core/fpu_ctrl.cpp.o
+[ 44%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/Pawn/UPawn_AI.cpp.o
+[ 44%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/core/helpers.cpp.o
+[ 44%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/glslang/glslang/MachineIndependent/SpirvIntrinsics.cpp.o
+[ 44%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/window/cocoa/cocoa_display_backend.mm.o
+[ 44%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/Pawn/UPawn_Path.cpp.o
+[ 44%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/core/hrtf.cpp.o
+[ 44%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_fmt.cpp.o
+[ 44%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/glslang/glslang/MachineIndependent/SymbolTable.cpp.o
+[ 44%] Building CXX object SurrealWidgets/CMakeFiles/surrealwidgets.dir/src/window/cocoa/cocoa_display_window.mm.o
+[ 44%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/Pawn/UPawn_Reach.cpp.o
+[ 44%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/glslang/glslang/MachineIndependent/Versions.cpp.o
+[ 44%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/Pawn/UPawn_ReachFlying.cpp.o
+[ 44%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/Pawn/UPawn_ReachSpider.cpp.o
+[ 44%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/core/logging.cpp.o
+[ 44%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_ftm.cpp.o
+/Users/rwillmore/Documents/Codex/2026-10-23/rune/work/SurrealEngine/SurrealWidgets/src/window/cocoa/cocoa_display_window.mm:216:5: warning: 'NSOpenGLContext' is deprecated: first deprecated in macOS 10.14 - Please use Metal or MetalKit. [-Wdeprecated-declarations]
+  216 |     NSOpenGLContext* openglContext = nil;
+      |     ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSOpenGL.h:184:12: note: 'NSOpenGLContext' has been explicitly marked deprecated here
+  184 | @interface NSOpenGLContext : NSObject <NSLocking>
+      |            ^
+/Users/rwillmore/Documents/Codex/2026-10-23/rune/work/SurrealEngine/SurrealWidgets/src/window/cocoa/cocoa_display_window.mm:246:5: warning: 'CVDisplayLinkCreateWithActiveCGDisplays' is deprecated: first deprecated in macOS 15.0 - use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:)  [-Wdeprecated-declarations]
+  246 |     CVDisplayLinkCreateWithActiveCGDisplays(&displayLink);
+      |     ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/CoreVideo.framework/Headers/CVDisplayLink.h:99:20: note: 'CVDisplayLinkCreateWithActiveCGDisplays' has been explicitly marked deprecated here
+   99 | CV_EXPORT CVReturn CVDisplayLinkCreateWithActiveCGDisplays(
+      |                    ^
+/Users/rwillmore/Documents/Codex/2026-10-23/rune/work/SurrealEngine/SurrealWidgets/src/window/cocoa/cocoa_display_window.mm:247:5: warning: 'CVDisplayLinkSetOutputCallback' is deprecated: first deprecated in macOS 15.0 - use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:)  [-Wdeprecated-declarations]
+  247 |     CVDisplayLinkSetOutputCallback(displayLink, &DisplayLinkOutputCallback, this);
+      |     ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/CoreVideo.framework/Headers/CVDisplayLink.h:143:20: note: 'CVDisplayLinkSetOutputCallback' has been explicitly marked deprecated here
+  143 | CV_EXPORT CVReturn CVDisplayLinkSetOutputCallback( CVDisplayLinkRef CV_NONNULL displayLink, CVDisplayLinkOutputCallback CV_NULLABLE callback, void * CV_NULLABLE userInfo );
+      |                    ^
+/Users/rwillmore/Documents/Codex/2026-10-23/rune/work/SurrealEngine/SurrealWidgets/src/window/cocoa/cocoa_display_window.mm:248:5: warning: 'CVDisplayLinkStart' is deprecated: first deprecated in macOS 15.0 - use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:)  [-Wdeprecated-declarations]
+  248 |     CVDisplayLinkStart(displayLink);
+      |     ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/CoreVideo.framework/Headers/CVDisplayLink.h:164:20: note: 'CVDisplayLinkStart' has been explicitly marked deprecated here
+  164 | CV_EXPORT CVReturn CVDisplayLinkStart( CVDisplayLinkRef CV_NONNULL displayLink );
+      |                    ^
+/Users/rwillmore/Documents/Codex/2026-10-23/rune/work/SurrealEngine/SurrealWidgets/src/window/cocoa/cocoa_display_window.mm:255:5: warning: 'CVDisplayLinkStop' is deprecated: first deprecated in macOS 15.0 - use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:)  [-Wdeprecated-declarations]
+  255 |     CVDisplayLinkStop(displayLink);
+      |     ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/CoreVideo.framework/Headers/CVDisplayLink.h:173:20: note: 'CVDisplayLinkStop' has been explicitly marked deprecated here
+  173 | CV_EXPORT CVReturn CVDisplayLinkStop( CVDisplayLinkRef CV_NONNULL displayLink );
+      |                    ^
+/Users/rwillmore/Documents/Codex/2026-10-23/rune/work/SurrealEngine/SurrealWidgets/src/window/cocoa/cocoa_display_window.mm:256:5: warning: 'CVDisplayLinkRelease' is deprecated: first deprecated in macOS 15.0 - use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:)  [-Wdeprecated-declarations]
+  256 |     CVDisplayLinkRelease(displayLink);
+      |     ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/CoreVideo.framework/Headers/CVDisplayLink.h:249:16: note: 'CVDisplayLinkRelease' has been explicitly marked deprecated here
+  249 | CV_EXPORT void CVDisplayLinkRelease( CV_RELEASES_ARGUMENT CVDisplayLinkRef CV_NULLABLE displayLink );
+      |                ^
+/Users/rwillmore/Documents/Codex/2026-10-23/rune/work/SurrealEngine/SurrealWidgets/src/window/cocoa/cocoa_display_window.mm:381:86: warning: 'graphicsPort' is deprecated: first deprecated in macOS 10.14 [-Wdeprecated-declarations]
+  381 |             CGContextRef context = (CGContextRef)[[NSGraphicsContext currentContext] graphicsPort];
+      |                                                                                      ^~~~~~~~~~~~
+      |                                                                                      CGContext
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSGraphicsContext.h:107:28: note: property 'graphicsPort' is declared deprecated here
+  107 | @property (readonly) void *graphicsPort NS_RETURNS_INNER_POINTER API_DEPRECATED_WITH_REPLACEMENT("CGContext", macos(10.0,10.14));
+      |                            ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSGraphicsContext.h:107:28: note: 'graphicsPort' has been explicitly marked deprecated here
+/Users/rwillmore/Documents/Codex/2026-10-23/rune/work/SurrealEngine/SurrealWidgets/src/window/cocoa/cocoa_display_window.mm:1279:13: warning: 'glViewport' is deprecated: first deprecated in macOS 10.14 - OpenGL API deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings) [-Wdeprecated-declarations]
+ 1279 |             glViewport(0, 0, width, height);
+      |             ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/OpenGL.framework/Headers/gl.h:2755:13: note: 'glViewport' has been explicitly marked deprecated here
+ 2755 | extern void glViewport (GLint x, GLint y, GLsizei width, GLsizei height) OPENGL_DEPRECATED(10.0, 10.14);
+      |             ^
+/Users/rwillmore/Documents/Codex/2026-10-23/rune/work/SurrealEngine/SurrealWidgets/src/window/cocoa/cocoa_display_window.mm:1280:13: warning: 'glRasterPos2i' is deprecated: first deprecated in macOS 10.14 - OpenGL API deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings) [-Wdeprecated-declarations]
+ 1280 |             glRasterPos2i(-1, -1);
+      |             ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/OpenGL.framework/Headers/gl.h:2631:13: note: 'glRasterPos2i' has been explicitly marked deprecated here
+ 2631 | extern void glRasterPos2i (GLint x, GLint y) OPENGL_DEPRECATED(10.0, 10.14);
+      |             ^
+/Users/rwillmore/Documents/Codex/2026-10-23/rune/work/SurrealEngine/SurrealWidgets/src/window/cocoa/cocoa_display_window.mm:1281:13: warning: 'glDrawPixels' is deprecated: first deprecated in macOS 10.14 - OpenGL API deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings) [-Wdeprecated-declarations]
+ 1281 |             glDrawPixels(width, height, GL_BGRA, GL_UNSIGNED_INT_8_8_8_8_REV, pixels);
+      |             ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/OpenGL.framework/Headers/gl.h:2467:13: note: 'glDrawPixels' has been explicitly marked deprecated here
+ 2467 | extern void glDrawPixels (GLsizei width, GLsizei height, GLenum format, GLenum type, const GLvoid *pixels) OPENGL_DEPRECATED(10.0, 10.14);
+      |             ^
+[ 44%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/Pawn/UPawn_ReachSwimming.cpp.o
+[ 44%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/core/mastering.cpp.o
+10 warnings generated.
+[ 44%] Linking CXX static library libsurrealwidgets.a
+[ 44%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/glslang/glslang/MachineIndependent/preprocessor/Pp.cpp.o
+[ 44%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/Pawn/UPawn_ReachWalking.cpp.o
+[ 44%] Built target surrealwidgets
+[ 44%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_gdm.cpp.o
+[ 45%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/glslang/glslang/MachineIndependent/preprocessor/PpAtom.cpp.o
+[ 46%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/Pawn/UPawn_Tick.cpp.o
+[ 46%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/core/mixer.cpp.o
+[ 47%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/core/uhjfilter.cpp.o
+[ 47%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/Pawn/UPawn_Zone.cpp.o
+[ 47%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_gmc.cpp.o
+[ 47%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/glslang/glslang/MachineIndependent/preprocessor/PpContext.cpp.o
+[ 47%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/Pawn/UPlayerPawn.cpp.o
+[ 47%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_gt2.cpp.o
+[ 47%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/glslang/glslang/MachineIndependent/preprocessor/PpScanner.cpp.o
+[ 47%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/core/uiddefs.cpp.o
+[ 47%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/core/voice.cpp.o
+[ 48%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_ice.cpp.o
+[ 48%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Resources/UFont.cpp.o
+[ 48%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/glslang/glslang/MachineIndependent/preprocessor/PpTokens.cpp.o
+[ 48%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Resources/UMusic.cpp.o
+[ 48%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/core/mixer/mixer_c.cpp.o
+[ 48%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Resources/UPalette.cpp.o
+[ 48%] Building CXX object Thirdparty/openal-soft/CMakeFiles/OpenAL.dir/core/mixer/mixer_neon.cpp.o
+[ 48%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/glslang/glslang/ResourceLimits/ResourceLimits.cpp.o
+[ 48%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Resources/UPrimitive.cpp.o
+[ 48%] Linking CXX shared library libopenal.dylib
+[ 49%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Resources/USound.cpp.o
+[ 49%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/glslang/glslang/ResourceLimits/resource_limits_c.cpp.o
+[ 49%] Built target OpenAL
+[ 49%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Resources/Level/UBspNodes.cpp.o
+[ 49%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/glslang/spirv/disassemble.cpp.o
+[ 50%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/glslang/spirv/doc.cpp.o
+[ 50%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_imf.cpp.o
+[ 50%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/glslang/spirv/GlslangToSpv.cpp.o
+[ 50%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Resources/Level/UBspSurfs.cpp.o
+[ 50%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Resources/Level/ULevel.cpp.o
+[ 50%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Resources/Level/ULevelBase.cpp.o
+[ 50%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/glslang/spirv/InReadableOrder.cpp.o
+[ 50%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/glslang/spirv/Logger.cpp.o
+[ 50%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Resources/Level/UModel.cpp.o
+[ 50%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Resources/Level/UPolys.cpp.o
+[ 50%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Resources/Level/UVectors.cpp.o
+[ 50%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/glslang/spirv/SpvBuilder.cpp.o
+[ 50%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/glslang/spirv/SpvPostProcess.cpp.o
+[ 50%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_ims.cpp.o
+[ 51%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Resources/Level/UVerts.cpp.o
+[ 51%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Resources/Mesh/UAnimation.cpp.o
+[ 51%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Resources/Mesh/ULodMesh.cpp.o
+[ 51%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Resources/Mesh/UMesh.cpp.o
+[ 51%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Resources/Mesh/USkeletalMesh.cpp.o
+[ 51%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/glslang/spirv/SPVRemapper.cpp.o
+[ 51%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_it.cpp.o
+[ 51%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/glslang/spirv/SpvTools.cpp.o
+[ 52%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/glslang/spirv/CInterface/spirv_c_interface.cpp.o
+[ 52%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Resources/Mesh/UStaticMesh.cpp.o
+[ 52%] Building CXX object SurrealGPU/CMakeFiles/surrealgpu.dir/src/glslang/glslang/OSDependent/Unix/ossource.cpp.o
+[ 52%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Resources/Textures/UFireTexture.cpp.o
+[ 52%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_itp.cpp.o
+[ 53%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Resources/Textures/UFractalTexture.cpp.o
+[ 53%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Resources/Textures/UIceTexture.cpp.o
+[ 53%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_kris.cpp.o
+[ 53%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Resources/Textures/UScriptedTexture.cpp.o
+[ 53%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Resources/Textures/UTexture.cpp.o
+[ 53%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_mdl.cpp.o
+[ 53%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Resources/Textures/UWaterTexture.cpp.o
+[ 53%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Resources/Textures/UWaveTexture.cpp.o
+[ 53%] Linking CXX static library libsurrealgpu.a
+ranlib: warning: 'libsurrealgpu.a(SpvTools.cpp.o)' has no symbols
+[ 53%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Resources/Textures/UWetTexture.cpp.o
+ranlib: warning: 'libsurrealgpu.a(SpvTools.cpp.o)' has no symbols
+[ 53%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_med.cpp.o
+[ 53%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Subsystems/USurrealAudioDevice.cpp.o
+[ 53%] Built target surrealgpu
+[ 54%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Subsystems/USurrealNetworkDevice.cpp.o
+[ 54%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Subsystems/USurrealRenderDevice.cpp.o
+[ 55%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_mid.cpp.o
+[ 55%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Extension/UExtString.cpp.o
+[ 55%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Extension/UPlayerPawnExt.cpp.o
+[ 55%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_mo3.cpp.o
+[ 55%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Extension/Flags/UFlagBase.cpp.o
+[ 55%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Extension/Windows/UBorderWindow.cpp.o
+[ 55%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_mod.cpp.o
+[ 55%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Extension/Windows/UComputerWindow.cpp.o
+[ 55%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_mt2.cpp.o
+[ 56%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Extension/Windows/UGC.cpp.o
+[ 56%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Extension/Windows/UListWindow.cpp.o
+[ 56%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_mtm.cpp.o
+[ 56%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Extension/Windows/UScaleManagerWindow.cpp.o
+[ 56%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Extension/Windows/UScaleWindow.cpp.o
+[ 56%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_mus_km.cpp.o
+[ 56%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Extension/Windows/UScrollAreaWindow.cpp.o
+[ 56%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Extension/Windows/UTileWindow.cpp.o
+[ 56%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_okt.cpp.o
+[ 56%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Extension/Windows/UViewportWindow.cpp.o
+[ 57%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_plm.cpp.o
+[ 57%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_psm.cpp.o
+[ 57%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Extension/Windows/UWindow.cpp.o
+[ 58%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Extension/Windows/TabGroup/UClipWindow.cpp.o
+[ 58%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_pt36.cpp.o
+[ 58%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Extension/Windows/TabGroup/UModalWindow.cpp.o
+[ 58%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_ptm.cpp.o
+[ 58%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Extension/Windows/TabGroup/URadioBoxWindow.cpp.o
+[ 58%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_puma.cpp.o
+[ 58%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Extension/Windows/TabGroup/URootWindow.cpp.o
+[ 58%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Extension/Windows/Text/UButtonWindow.cpp.o
+[ 58%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Extension/Windows/Text/UCheckboxWindow.cpp.o
+[ 58%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_rtm.cpp.o
+[ 58%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_s3m.cpp.o
+[ 58%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Extension/Windows/Text/UEditWindow.cpp.o
+[ 59%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Extension/Windows/Text/ULargeTextWindow.cpp.o
+[ 59%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_sfx.cpp.o
+[ 59%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Extension/Windows/Text/UTextLogWindow.cpp.o
+[ 59%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Extension/Windows/Text/UTextWindow.cpp.o
+[ 59%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Extension/Windows/Text/UToggleWindow.cpp.o
+[ 59%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/IpDrv/UInternetLink.cpp.o
+[ 59%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/IpDrv/UTcpLink.cpp.o
+[ 59%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/IpDrv/UUdpLink.cpp.o
+[ 60%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_stk.cpp.o
+[ 60%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_stm.cpp.o
+[ 60%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/RMusicPlayer/URMusic_Player.cpp.o
+[ 61%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/UPak/UPathNodeIterator.cpp.o
+[ 61%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_stp.cpp.o
+[ 61%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/UPak/UPawnPathNodeIterator.cpp.o
+[ 61%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Collision/TopLevel/CollisionSystem.cpp.o
+[ 61%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Collision/TopLevel/TraceTest.cpp.o
+[ 61%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Collision/TopLevel/OverlapTest.cpp.o
+[ 61%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Collision/BottomLevel/TraceRayModel.cpp.o
+[ 61%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Collision/BottomLevel/TraceAABBModel.cpp.o
+[ 61%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_symmod.cpp.o
+[ 61%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Collision/BottomLevel/OverlapAABBModel.cpp.o
+[ 62%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Light/LightSystem.cpp.o
+[ 62%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_tcb.cpp.o
+[ 62%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Light/LightSystem_Light.cpp.o
+[ 62%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Light/LightSystem_Fog.cpp.o
+[ 62%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Light/LightActorTree.cpp.o
+[ 62%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Light/LightEffect.cpp.o
+[ 62%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_uax.cpp.o
+[ 62%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Light/LightmapBuilder.cpp.o
+[ 62%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Light/Shadowmap.cpp.o
+[ 63%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Light/FogmapBuilder.cpp.o
+[ 63%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/UI/WidgetResourceData.cpp.o
+[ 63%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_ult.cpp.o
+[ 64%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_unic.cpp.o
+[ 64%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/UI/Editor/AboutDialog.cpp.o
+[ 64%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/UI/ErrorWindow/ErrorWindow.cpp.o
+[ 64%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/UI/Editor/EditorMainWindow.cpp.o
+[ 64%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_wav.cpp.o
+[ 64%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_xm.cpp.o
+[ 64%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Load_xmf.cpp.o
+[ 64%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/UI/Editor/EditorWorkspace.cpp.o
+[ 64%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/MIDIEvents.cpp.o
+[ 64%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/UI/Editor/EditorViewportFrame.cpp.o
+[ 64%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/UI/Editor/EditorViewportHeader.cpp.o
+[ 65%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/UI/Editor/EditorViewport.cpp.o
+[ 65%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/UI/Editor/Editor2DViewport.cpp.o
+[ 65%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/UI/Editor/Editor3DViewport.cpp.o
+[ 65%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/MIDIMacroParser.cpp.o
+[ 65%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/MIDIMacros.cpp.o
+[ 65%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/UI/Launcher/LauncherBanner.cpp.o
+[ 65%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/MODTools.cpp.o
+[ 65%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/UI/Launcher/LauncherButtonbar.cpp.o
+[ 65%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/UI/Launcher/LauncherWindow.cpp.o
+[ 67%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/MPEGFrame.cpp.o
+[ 67%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/UI/Launcher/PlayGamePage.cpp.o
+[ 68%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/UI/Launcher/VideoSettingsPage.cpp.o
+[ 68%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/UI/Launcher/GameFoldersPage.cpp.o
+[ 68%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Message.cpp.o
+[ 68%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Compiler/Codegen/Codegen.cpp.o
+[ 68%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Compiler/Codegen/ClassDebugInfoBuilder.cpp.o
+[ 68%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/MixFuncTable.cpp.o
+[ 68%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/MixerLoops.cpp.o
+[ 68%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Compiler/Codegen/FunctionDebugInfoBuilder.cpp.o
+[ 68%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/MixerSettings.cpp.o
+[ 68%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Compiler/Frontend/Compiler.cpp.o
+[ 68%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Compiler/Lex/Tokenizer.cpp.o
+[ 68%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/ModChannel.cpp.o
+[ 68%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Compiler/Lex/TextUtil.cpp.o
+[ 69%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Compiler/Parse/Parser.cpp.o
+[ 69%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/ModInstrument.cpp.o
+[ 69%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Compiler/Parse/ParserArray.cpp.o
+[ 70%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/ModSample.cpp.o
+[ 70%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Compiler/Parse/ParserExpression.cpp.o
+[ 70%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Compiler/Parse/ParserGenerics.cpp.o
+[ 70%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/ModSequence.cpp.o
+[ 70%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Compiler/Parse/ParserMemberDeclaration.cpp.o
+[ 70%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/OPL.cpp.o
+[ 70%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Compiler/Parse/ParserName.cpp.o
+[ 70%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Compiler/Parse/ParserStatement.cpp.o
+[ 70%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/OggStream.cpp.o
+[ 70%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Paula.cpp.o
+[ 71%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Compiler/Parse/ParserTypeDeclaration.cpp.o
+[ 71%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/PlayState.cpp.o
+[ 71%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Compiler/Sema/ConstResolver.cpp.o
+[ 71%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Compiler/Sema/CreateTypeConstExpression.cpp.o
+[ 71%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/PlaybackTest.cpp.o
+[ 71%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/RowVisitor.cpp.o
+[ 72%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/S3MTools.cpp.o
+[ 72%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Compiler/Sema/CreateTypeExpressions.cpp.o
+[ 72%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Compiler/Sema/CreateTypeMembers.cpp.o
+[ 72%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Compiler/Sema/CreateTypeNames.cpp.o
+[ 72%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/SampleFormatBRR.cpp.o
+[ 72%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/SampleFormatFLAC.cpp.o
+[ 72%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Compiler/Sema/ExpressionSema.cpp.o
+[ 72%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Compiler/Sema/MethodSema.cpp.o
+[ 72%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/SampleFormatMP3.cpp.o
+[ 72%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/SampleFormatMediaFoundation.cpp.o
+[ 73%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Compiler/Sema/ResolveExpressionConstants.cpp.o
+[ 73%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/SampleFormatOpus.cpp.o
+[ 73%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Compiler/Sema/ResolveTypeConstExpression.cpp.o
+[ 73%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/SampleFormatSFZ.cpp.o
+[ 73%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Compiler/Sema/SemanticAnalysis.cpp.o
+[ 73%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Compiler/Sema/StatementSema.cpp.o
+[ 74%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/SampleFormatVorbis.cpp.o
+[ 74%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/SampleFormats.cpp.o
+[ 74%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Compiler/Typesystem/TypeSystem.cpp.o
+[ 74%] Building CXX object CMakeFiles/SurrealCommon.dir/Thirdparty/MurmurHash3/MurmurHash3.cpp.o
+[ 74%] Building CXX object CMakeFiles/SurrealCommon.dir/Thirdparty/resample/pffft.cpp.o
+/Users/rwillmore/Documents/Codex/2026-10-23/rune/work/SurrealEngine/Thirdparty/resample/pffft.cpp:190:6: warning: "building with simd disabled !\n"; [-W#warnings]
+  190 | #    warning "building with simd disabled !\n";
+      |      ^
+[ 74%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/SampleIO.cpp.o
+[ 74%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Snd_flt.cpp.o
+1 warning generated.
+[ 75%] Building CXX object CMakeFiles/SurrealCommon.dir/Thirdparty/resample/r8bbase.cpp.o
+[ 75%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Snd_fx.cpp.o
+[ 75%] Building C object CMakeFiles/SurrealCommon.dir/Thirdparty/miniz/miniz.c.o
+[ 75%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Sndfile.cpp.o
+[ 75%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Sndmix.cpp.o
+[ 75%] Building C object CMakeFiles/SurrealCommon.dir/Thirdparty/kissfft/kiss_fft.c.o
+[ 75%] Building C object CMakeFiles/SurrealCommon.dir/Thirdparty/kissfft/kiss_fftr.c.o
+[ 75%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/SoundFilePlayConfig.cpp.o
+[ 75%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Precomp.cpp.o
+[ 75%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/GameApp.cpp.o
+[ 75%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/EditorApp.cpp.o
+[ 76%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Tables.cpp.o
+[ 76%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/Tagging.cpp.o
+[ 76%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/TinyFFT.cpp.o
+[ 76%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/DebuggerApp.cpp.o
+[ 76%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/UMXTools.cpp.o
+[ 76%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/UpgradeModule.cpp.o
+[ 76%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/WAVTools.cpp.o
+[ 76%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/WindowedFIR.cpp.o
+[ 77%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/XMTools.cpp.o
+[ 77%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Engine.cpp.o
+[ 77%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/load_j2b.cpp.o
+[ 77%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/mod_specifications.cpp.o
+[ 77%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/modcommand.cpp.o
+/Users/rwillmore/Documents/Codex/2026-10-23/rune/work/SurrealEngine/SurrealEngine/Engine.cpp:1806:90: warning: result of comparison of constant 256 with expression of type 'EInputKey' is always true [-Wtautological-constant-out-of-range-compare]
+ 1806 |                 if ((type == EInputType::IST_Press || type == EInputType::IST_Axis) && key >= 0 && key < 256)
+      |                                                                                                    ~~~ ^ ~~~
+[ 77%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/modsmp_ctrl.cpp.o
+[ 77%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/pattern.cpp.o
+[ 77%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/patternContainer.cpp.o
+[ 77%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/plugins/DigiBoosterEcho.cpp.o
+[ 77%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/GameFolder.cpp.o
+1 warning generated.
+[ 78%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/plugins/LFOPlugin.cpp.o
+[ 78%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/LauncherSettings.cpp.o
+[ 78%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/plugins/PlugInterface.cpp.o
+[ 79%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/GameWindow.cpp.o
+[ 79%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/plugins/PluginManager.cpp.o
+[ 79%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/UE1GameDatabase.cpp.o
+[ 79%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/plugins/SymMODEcho.cpp.o
+[ 79%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Utils/CommandLine.cpp.o
+[ 79%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Utils/Convert.cpp.o
+[ 79%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Utils/Exception.cpp.o
+[ 79%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Utils/File.cpp.o
+[ 79%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/plugins/dmo/Chorus.cpp.o
+[ 79%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Utils/Logger.cpp.o
+[ 79%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/plugins/dmo/Compressor.cpp.o
+[ 80%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Utils/JsonValue.cpp.o
+[ 80%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/plugins/dmo/DMOPlugin.cpp.o
+[ 81%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/plugins/dmo/DMOUtils.cpp.o
+[ 81%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Utils/SHA1Sum.cpp.o
+[ 81%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Utils/StrTools.cpp.o
+[ 81%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Utils/Random.cpp.o
+[ 81%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/plugins/dmo/Distortion.cpp.o
+[ 81%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/plugins/dmo/Echo.cpp.o
+[ 81%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Utils/UTF16.cpp.o
+[ 81%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Utils/UTF8Reader.cpp.o
+[ 81%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Utils/MemoryStreamWriter.cpp.o
+[ 81%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/plugins/dmo/Flanger.cpp.o
+[ 81%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Utils/CrashReporter.cpp.o
+[ 81%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/plugins/dmo/Gargle.cpp.o
+[ 81%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/plugins/dmo/I3DL2Reverb.cpp.o
+[ 81%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/plugins/dmo/ParamEq.cpp.o
+[ 81%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/plugins/dmo/WavesReverb.cpp.o
+[ 82%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/tuning.cpp.o
+[ 82%] Building CXX object Thirdparty/openmpt/CMakeFiles/openmpt.dir/soundlib/tuningCollection.cpp.o
+[ 83%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Commandlet/Commandlet.cpp.o
+[ 83%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Commandlet/Native/NativeCommandlet.cpp.o
+[ 83%] Building C object Thirdparty/openmpt/CMakeFiles/openmpt.dir/__/miniz/miniz.c.o
+[ 83%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Commandlet/Native/NativeObjExtractor.cpp.o
+[ 83%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Commandlet/Native/NativeFuncExtractor.cpp.o
+[ 83%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Commandlet/Native/NativeCppGenerator.cpp.o
+[ 83%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Commandlet/Native/NativeCppUpdater.cpp.o
+[ 83%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Commandlet/QuitCommandlet.cpp.o
+[ 84%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Commandlet/RunCommandlet.cpp.o
+[ 84%] Linking CXX static library libopenmpt.a
+[ 84%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Commandlet/ExportCommandlet.cpp.o
+[ 84%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Commandlet/CompilerCommandlet.cpp.o
+[ 84%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Commandlet/Debug/CollisionCommandlet.cpp.o
+ranlib: warning: 'libopenmpt.a(Profiler.cpp.o)' has no symbols
+ranlib: warning: 'libopenmpt.a(mptFileType.cpp.o)' has no symbols
+ranlib: warning: 'libopenmpt.a(mptPathString.cpp.o)' has no symbols
+ranlib: warning: 'libopenmpt.a(AGC.cpp.o)' has no symbols
+ranlib: warning: 'libopenmpt.a(DSP.cpp.o)' has no symbols
+ranlib: warning: 'libopenmpt.a(EQ.cpp.o)' has no symbols
+ranlib: warning: 'libopenmpt.a(AudioCriticalSection.cpp.o)' has no symbols
+ranlib: warning: 'libopenmpt.a(Dlsbank.cpp.o)' has no symbols
+ranlib: warning: 'libopenmpt.a(PlaybackTest.cpp.o)' has no symbols
+ranlib: warning: 'libopenmpt.a(DMOPlugin.cpp.o)' has no symbols
+ranlib: warning: 'libopenmpt.a(Profiler.cpp.o)' has no symbols
+ranlib: warning: 'libopenmpt.a(mptFileType.cpp.o)' has no symbols
+ranlib: warning: 'libopenmpt.a(mptPathString.cpp.o)' has no symbols
+ranlib: warning: 'libopenmpt.a(AGC.cpp.o)' has no symbols
+ranlib: warning: 'libopenmpt.a(DSP.cpp.o)' has no symbols
+ranlib: warning: 'libopenmpt.a(EQ.cpp.o)' has no symbols
+ranlib: warning: 'libopenmpt.a(AudioCriticalSection.cpp.o)' has no symbols
+ranlib: warning: 'libopenmpt.a(Dlsbank.cpp.o)' has no symbols
+ranlib: warning: 'libopenmpt.a(PlaybackTest.cpp.o)' has no symbols
+ranlib: warning: 'libopenmpt.a(DMOPlugin.cpp.o)' has no symbols
+[ 84%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Commandlet/VM/TraceCommandlet.cpp.o
+[ 84%] Built target openmpt
+[ 84%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Commandlet/VM/BreakpointCommandlet.cpp.o
+[ 84%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Commandlet/VM/CallstackCommandlet.cpp.o
+[ 84%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Commandlet/VM/DisassemblyCommandlet.cpp.o
+[ 85%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Commandlet/VM/ListSourceCommandlet.cpp.o
+/Users/rwillmore/Documents/Codex/2026-10-23/rune/work/SurrealEngine/SurrealEngine/Commandlet/VM/TraceCommandlet.cpp:97:9: warning: implicit capture of 'this' with a capture default of '=' is deprecated [-Wdeprecated-this-capture]
+   97 |                                                                 PrintColumn(console, instance->Name.ToString(), instance->Class->Name.ToString(), false);
+      |                                                                 ^
+/Users/rwillmore/Documents/Codex/2026-10-23/rune/work/SurrealEngine/SurrealEngine/Commandlet/VM/TraceCommandlet.cpp:79:40: note: add an explicit capture of 'this' to capture '*this' by reference
+   79 |                         Frame::AddTrace(nameChunks.back(), [=](UFunction* func, UObject* instance, const ArrayView<ExpressionValue>& args) {
+      |                                                             ^
+      |                                                              , this
+[ 85%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Commandlet/VM/LocalsCommandlet.cpp.o
+[ 85%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Commandlet/VM/PrintCommandlet.cpp.o
+[ 85%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Commandlet/VM/StepCommandlet.cpp.o
+1 warning generated.
+[ 85%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Editor/Export.cpp.o
+[ 85%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Render/VisibleActor.cpp.o
+[ 85%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Render/VisibleBrush.cpp.o
+[ 86%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Render/VisibleCorona.cpp.o
+[ 86%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Render/VisibleDecal.cpp.o
+[ 86%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Render/VisibleFrame.cpp.o
+[ 86%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Render/VisibleMesh.cpp.o
+[ 86%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Render/VisibleNode.cpp.o
+[ 86%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Render/VisibleSprite.cpp.o
+[ 86%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Render/VisiblePortal.cpp.o
+[ 86%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Render/RenderSubsystem.cpp.o
+[ 87%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Render/RenderCanvas.cpp.o
+[ 87%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Render/RenderScene.cpp.o
+[ 87%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Render/RenderWindow.cpp.o
+[ 87%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Render/BspClipper.cpp.o
+[ 87%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/VM/NativeFunc.cpp.o
+[ 87%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/VM/Frame.cpp.o
+[ 87%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/VM/ScriptCall.cpp.o
+[ 88%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/VM/Bytecode.cpp.o
+[ 88%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/VM/ExpressionEvaluator.cpp.o
+[ 88%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/VM/Iterator.cpp.o
+[ 88%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Audio/AudioSource.cpp.o
+[ 88%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Audio/AudioDevice.cpp.o
+[ 88%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Video/VideoPlayer.cpp.o
+[ 88%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NZoneInfo.cpp.o
+[ 88%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NNavigationPoint.cpp.o
+[ 89%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NScriptedTexture.cpp.o
+[ 89%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NPawn.cpp.o
+[ 89%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NGameInfo.cpp.o
+[ 89%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NWarpZoneInfo.cpp.o
+[ 89%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NActor.cpp.o
+[ 89%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/N227Emitter.cpp.o
+[ 89%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/N227Projector.cpp.o
+[ 90%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NStatLog.cpp.o
+[ 90%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NStatLogFile.cpp.o
+[ 90%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NLevelInfo.cpp.o
+[ 90%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NConsole.cpp.o
+[ 90%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NCanvas.cpp.o
+[ 90%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NPlayerPawn.cpp.o
+[ 90%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NCommandlet.cpp.o
+[ 90%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NDecal.cpp.o
+[ 91%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NObject.cpp.o
+[ 91%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NInternetLink.cpp.o
+[ 91%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NTcpLink.cpp.o
+[ 91%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NUdpLink.cpp.o
+[ 91%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NDebugInfo.cpp.o
+[ 91%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NDeusExPlayer.cpp.o
+[ 91%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NScriptedPawn.cpp.o
+[ 92%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NDeusExDecoration.cpp.o
+[ 92%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NDumpLocation.cpp.o
+[ 92%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NDeusExSaveInfo.cpp.o
+[ 92%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NGameDirectory.cpp.o
+[ 92%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NParticleIterator.cpp.o
+[ 92%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NPlayerPawnExt.cpp.o
+[ 92%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NUPakPathNodeIterator.cpp.o
+[ 92%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NUPakPawnPathNodeIterator.cpp.o
+[ 92%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NBorderWindow.cpp.o
+[ 93%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NRMusicPlayer.cpp.o
+[ 93%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NButtonWindow.cpp.o
+[ 93%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NCheckboxWindow.cpp.o
+[ 93%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NClipWindow.cpp.o
+[ 93%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NComputerWindow.cpp.o
+[ 93%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NConEvent.cpp.o
+[ 94%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NConEventRandomLabel.cpp.o
+[ 94%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NConversation.cpp.o
+[ 94%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NDeusExTextParser.cpp.o
+[ 94%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NEditWindow.cpp.o
+[ 94%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NExtensionObject.cpp.o
+[ 94%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NExtString.cpp.o
+[ 94%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NFlagBase.cpp.o
+[ 94%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NGC.cpp.o
+[ 95%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NLargeTextWindow.cpp.o
+[ 95%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NListWindow.cpp.o
+[ 95%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NModalWindow.cpp.o
+[ 95%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NRadioBoxWindow.cpp.o
+[ 95%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NRootWindow.cpp.o
+[ 95%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NScaleManagerWindow.cpp.o
+[ 95%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NScaleWindow.cpp.o
+[ 96%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NScrollAreaWindow.cpp.o
+[ 96%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NTextLogWindow.cpp.o
+[ 96%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NTextWindow.cpp.o
+[ 96%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NTileWindow.cpp.o
+[ 96%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NTimeDemo.cpp.o
+[ 96%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NToggleWindow.cpp.o
+[ 96%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NViewportWindow.cpp.o
+[ 96%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NWebRequest.cpp.o
+[ 97%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NWebResponse.cpp.o
+[ 97%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NWindow.cpp.o
+[ 97%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/RenderDevice.cpp.o
+[ 97%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/Vulkan/BufferManager.cpp.o
+[ 97%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/Vulkan/CommandBufferManager.cpp.o
+[ 97%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/Vulkan/DescriptorSetManager.cpp.o
+[ 97%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/Vulkan/FileResource.cpp.o
+[ 98%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/Vulkan/FramebufferManager.cpp.o
+[ 98%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/Vulkan/RenderPassManager.cpp.o
+[ 98%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/Vulkan/SamplerManager.cpp.o
+[ 98%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/Vulkan/SceneTextures.cpp.o
+[ 98%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/Vulkan/ShaderManager.cpp.o
+[ 98%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/Vulkan/TextureManager.cpp.o
+[ 98%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/Vulkan/TextureUploader.cpp.o
+[ 98%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/Vulkan/UploadManager.cpp.o
+[100%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/Vulkan/VulkanRenderDevice.cpp.o
+[100%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/OpenGL/GLRenderDevice.cpp.o
+[100%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/OpenGL/GLFileResource.cpp.o
+[100%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/OpenGL/GLTextureManager.cpp.o
+[100%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/OpenGL/GLUploadManager.cpp.o
+[100%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/OpenGL/GLTextureUploader.cpp.o
+[100%] Linking CXX static library libSurrealCommon.a
+ranlib: warning: 'libSurrealCommon.a(Precomp.cpp.o)' has no symbols
+ranlib: warning: 'libSurrealCommon.a(VisiblePortal.cpp.o)' has no symbols
+ranlib: warning: 'libSurrealCommon.a(Precomp.cpp.o)' has no symbols
+ranlib: warning: 'libSurrealCommon.a(VisiblePortal.cpp.o)' has no symbols
+[100%] Built target SurrealCommon
+[100%] Building CXX object CMakeFiles/SurrealEngine.dir/SurrealEngine/MainGame.cpp.o
+[100%] Linking CXX executable SurrealEngine.app/Contents/MacOS/SurrealEngine
+[100%] Built target SurrealEngine

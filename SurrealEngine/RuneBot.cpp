@@ -515,7 +515,16 @@ vec3 Brain::navigate(Engine& game, UPlayerPawn* p, vec3 goal, uint64_t now)
         }
         if (debug) std::cout<<"OPEN_RUNE_AI_PATH nodes="<<count<<" reachable="<<visited<<" route="<<route.size()<<std::endl;
     }
-    while (routeIndex<route.size() && flat(route[routeIndex]-here)<24 && std::abs(route[routeIndex].z-here.z)<64) ++routeIndex;
+    while (routeIndex<route.size()) {
+        const float dist=flat(route[routeIndex]-here);
+        const bool sameLevel=std::abs(route[routeIndex].z-here.z)<64;
+        const bool reached=dist<52 && sameLevel;
+        // Also advance if momentum carried us slightly past the node toward the next one.
+        const bool passed=routeIndex+1<route.size() && dist<96 && sameLevel &&
+            dot(route[routeIndex]-here,route[routeIndex+1]-route[routeIndex])<0.f;
+        if(!reached && !passed)break;
+        ++routeIndex;
+    }
     if(routeIndex>=route.size() && length(goal-here)>120 && !walkableLine(p,here,goal))partialRoute=true;
     if(partialRoute){
         // Give ordinary jumps, ledge grabs and door Use a chance before
@@ -531,7 +540,7 @@ vec3 Brain::navigate(Engine& game, UPlayerPawn* p, vec3 goal, uint64_t now)
 Decision Brain::think(Engine& game,RuneNetworkReplica& replica,const World& world,const MatchStatus& status,EntityRef own,uint64_t now){
     const auto* self=find(world,own);auto* p=UObject::TryCast<UPlayerPawn>(replica.actor(own));
     if(!self || !p)return {};
-    if(life!=self->life){spiderAt=spiderRetry=0;ledgeSince=ledgeJumpAt=0;supplyTarget={};supplyTries=0;liftActive=-1;liftRetryAt=0;slamAt=slamCooldown=0;slamStage=0;swingWindupUntil=0;life=self->life;lastHealth=self->health;searchUntil=0;equipmentUntil=now+25000;target={};nextThink=readyAt=guardUntil=kickAt=bashAt=useAt=routeAt=patrolAt=progressAt=jumpAt=woundedAt=leapAt=jumpUntil=unreachableAt=supportUntil=guardAt=powerAt=escapeUntil=trafficUntil=trafficWaitUntil=0;trafficBlocker={};seenAt=lastSeen=threatAt=blockedAt=0;wasThreat=false;route.clear();rejected.clear();searchedPatrols.clear();intent={};side=random()<.5f?-1:1;}
+    if(life!=self->life){spiderAt=spiderRetry=0;ledgeSince=ledgeJumpAt=0;supplyTarget={};supplyTries=0;liftActive=-1;liftRetryAt=0;slamAt=slamCooldown=0;slamStage=0;swingWindupUntil=0;life=self->life;lastHealth=self->health;searchUntil=0;equipmentUntil=now+25000;target={};nextThink=readyAt=guardUntil=kickAt=bashAt=useAt=routeAt=patrolAt=progressAt=circleAt=jumpAt=woundedAt=leapAt=jumpUntil=unreachableAt=supportUntil=guardAt=powerAt=escapeUntil=trafficUntil=trafficWaitUntil=0;trafficBlocker={};seenAt=lastSeen=threatAt=blockedAt=0;wasThreat=false;route.clear();rejected.clear();searchedPatrols.clear();intent={};side=random()<.5f?-1:1;}
     if(self->health>0 && p->AnimSequence()==RuneShieldTaunt::Clip){Decision out;out.input.life=life;out.input.yaw=self->angles[1];intent=out;return out;}
     if(now<nextThink){auto out=intent;out.action.reset();out.input.life=life;return out;}
     const auto decisionStarted=std::chrono::steady_clock::now();
@@ -552,7 +561,7 @@ Decision Brain::think(Engine& game,RuneNetworkReplica& replica,const World& worl
         maxThinkUs=std::max(maxThinkUs,uint64_t(std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now()-decisionStarted).count()));
         intent=out;return out;
     };
-    if(status.phase==MatchPhase::Playing && self->health>0 && p->finisherHeld && game.TotalTime-p->finisherPoseStart>.70 && now>=readyAt){
+    if(status.phase==MatchPhase::Playing && self->health>0 && p->finisherHeld && game.TotalTime-p->finisherPoseStart>1.35 && now>=readyAt){
         out.action=ActionKind::Attack;readyAt=now+450;return finish();
     }
     auto act=[&](ActionKind a,uint64_t recovery){if(now>=readyAt){out.action=a;readyAt=now+recovery;return true;}return false;};
@@ -605,7 +614,20 @@ Decision Brain::think(Engine& game,RuneNetworkReplica& replica,const World& worl
         }
         leapAt=0;return finish();
     }
-    if(now<jumpUntil && !(self->flags&2)) {aim(jumpGoal);move(jumpGoal,750);return finish();}
+    if(now<jumpUntil && !(self->flags&2)) {
+        aim(jumpGoal);move(jumpGoal,750);
+        // Allow mid-air strikes when crossing paths with an enemy during a jump.
+        for(const auto& c:world) {
+            if(c.kind!=EntityKind::Pawn || c.ref==own || c.health<=0 || !enemy(status,own,c.ref))continue;
+            auto d=position(c)-here;
+            if(flat(d)<145.f && std::abs(d.z)<88.f && p->FastTrace(position(c),here)) {
+                aim(position(c));
+                if(self->weapon.id && act(ActionKind::Attack,550)){++attacks;break;}
+                if(!self->weapon.id && RuneBattleLaws::Allowed(RuneBattleLaws::Kick) && act(ActionKind::Kick,600)){++specials;break;}
+            }
+        }
+        return finish();
+    }
     // If a hit or a moving platform drops us into water, use ordinary swimming
     // input to get back toward dry ground. Never teleport out of a bad route.
     auto* currentZone=game.LevelInfo->GetLocZone(here,{}).Zone;
@@ -712,8 +734,8 @@ Decision Brain::think(Engine& game,RuneNetworkReplica& replica,const World& worl
     }
     if(self->health<lastHealth && !foe)searchUntil=now+700;
     lastHealth=self->health;
-    if(foe){searchUntil=0;if(target!=foe->ref){target=foe->ref;seenAt=now;wasThreat=false;threatAt=blockedAt=0;}remembered=position(*foe);lastSeen=now;}
-    else {wasThreat=false;threatAt=blockedAt=0;if(lastSeen && now-lastSeen>2200){target={};seenAt=lastSeen=0;}}
+    if(foe){searchUntil=0;circleOrigin=here;circleAt=now+2500;if(target!=foe->ref){target=foe->ref;seenAt=now;wasThreat=false;threatAt=blockedAt=0;}remembered=position(*foe);lastSeen=now;}
+    else {wasThreat=false;threatAt=blockedAt=0;if(lastSeen && (now-lastSeen>2200 || (flat(remembered-here)<70 && std::abs(remembered.z-here.z)<80))){target={};seenAt=lastSeen=0;}}
     // Weapon-aware rules: duel-style defence (holding a guard, keeping distance)
     // only pays against a single engaged opponent; with a second enemy close by
     // it just hands that enemy free hits.
@@ -959,7 +981,8 @@ Decision Brain::think(Engine& game,RuneNetworkReplica& replica,const World& worl
         const auto foeWeapon=(classic || !opponent || !foe->weapon.id)?WeaponProfile{}:ProfileWeapon(opponent,replica.actor(foe->weapon));
         const float danger=foeWeapon.valid?foeWeapon.reach+p->CollisionRadius()*.6f:0.f;
         const float bashReach=p->CollisionRadius()+(opponent?opponent->CollisionRadius():18.f)+32.f;
-        bool inHeight=std::abs(delta.z)<std::min(42.f,p->CollisionHeight());
+        const bool eitherAirborne=!(self->flags&2) || !(foe->flags&2);
+        bool inHeight=std::abs(delta.z)<(eitherAirborne?88.f:std::min(42.f,p->CollisionHeight()));
         // A sword swipe that meets a raised kicking leg can sever it (Kick law):
         // answer a seen kick with a strike instead of a guard.
         if(!classic && !recovering && threat && now-threatAt>=reaction && defenseRoll<temperament.blockChance && facing && inHeight &&
@@ -1188,7 +1211,12 @@ Decision Brain::think(Engine& game,RuneNetworkReplica& replica,const World& worl
         goal=waypoint;
     }
     if(auto lift=liftStep(game,p,*self,goal,now)){out=*lift;return finish();}
-    auto next=navigate(game,p,goal,now);if(!foe)aim(next);
+    auto next=navigate(game,p,goal,now);
+    // Reject patrol goals directly above/below on another floor instead of circling underneath.
+    if(!foe && flat(next-here)<36.f && std::abs(next.z-here.z)>80.f) {
+        rejectGoal(goal,now);route.clear();routeAt=patrolAt=0;side=-side;return finish();
+    }
+    if(!foe)aim(next);
     auto step=here+direction(next-here)*std::clamp(flat(next-here),8.f,16.f);
     if(safe(p,here,step))move(next,std::clamp(flat(next-here)*15.f,180.f,850.f));
     else {
@@ -1276,6 +1304,10 @@ Decision Brain::think(Engine& game,RuneNetworkReplica& replica,const World& worl
         if(now>=useAt && act(ActionKind::Use,400))useAt=now+1500; // ordinary doors only
     }
     if(now>=progressAt){if(length(here-progress)<15){route.clear();routeAt=patrolAt=0;side=-side;rejectGoal(goal,now);}progress=here;progressAt=now+1500;}
+    if(!foe && now>=circleAt){
+        if(circleAt && length(here-circleOrigin)<85.f){route.clear();routeAt=patrolAt=0;side=-side;rejectGoal(goal,now);}
+        circleOrigin=here;circleAt=now+2500;
+    }
     return finish();
 }
 }

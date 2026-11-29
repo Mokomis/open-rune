@@ -9,14 +9,14 @@
 
 namespace RuneBloodPresentation {
 struct Tracked {UActor* actor=nullptr;Wound wound;vec3 position=vec3(0);unsigned seen=0;};
-struct Drop {bool live=false;vec3 p=vec3(0),v=vec3(0);float radius=1,age=0;};
+struct Drop {bool live=false;vec3 p=vec3(0),v=vec3(0);float radius=1,age=0;bool ichor=false;};
 inline std::map<int,Tracked> tracked;
 inline std::array<Drop,24> drops{};
-struct Stain {bool live=false;vec3 p=vec3(0);float radius=1;};
+struct Stain {bool live=false;vec3 p=vec3(0);float radius=1;bool ichor=false;};
 inline std::array<Stain,256> stains{};
 inline size_t stainCursor=0;
-inline void Land(const Drop& d) {stains[stainCursor++%stains.size()]={true,d.p,d.radius};}
-inline void ClearTransient() {tracked.clear();drops={};}
+inline void Land(const Drop& d) {stains[stainCursor++%stains.size()]={true,d.p,d.radius,d.ichor};}
+inline void ClearTransient() {tracked.clear();drops={};ResetIchorCache();}
 inline size_t cursor=0;inline double previous=-1;inline unsigned serial=0,bursts=0,emitted=0,landed=0;
 inline void Reset() {ClearTransient();stains={};stainCursor=0;previous=-1;serial=bursts=emitted=landed=0;cursor=0;}
 inline CollisionHit Trace(vec3 a,vec3 b) {TraceFlags f;f.world=true;return engine->Level->Collision.TraceFirstHit(a,b,nullptr,vec3(0),f);}
@@ -50,9 +50,10 @@ inline void Draw(VisibleFrame* frame) {
             // Reuse an inactive droplet slot; never evict a floor stain at spawn.
             auto& d=*std::find_if(drops.begin(),drops.end(),[](const Drop& d){return !d.live;});d={};d.live=true;
             float angle=float(cursor)*2.399963f;
+            d.ichor=RuneBreath::IchorUndead(p);
             d.p=p->Location()+vec3(std::cos(angle)*8,std::sin(angle)*8,-p->CollisionHeight()*.2f);
             d.v=p->Velocity()*.3f+vec3(std::cos(angle)*25,std::sin(angle)*25,-35);
-            d.radius=1.2f+float(cursor%3)*.35f;++emitted;
+            d.radius=(1.2f+float(cursor%3)*.35f)*(d.ichor?1.35f:1.f);++emitted;
         }
     }
     for(auto it=tracked.begin();it!=tracked.end();)if(it->second.seen!=serial)it=tracked.erase(it);else ++it;
@@ -77,7 +78,7 @@ inline void Draw(VisibleFrame* frame) {
         float opacity=std::clamp((1.5f-d.age)*4,0.f,1.f);
         vec3 side=frame->ViewRotation.YAxis*d.radius;
         vec3 up=frame->ViewRotation.ZAxis*d.radius*2.f;
-        RuneEffects::Quad(frame,tex,d.p,side,up,BloodColor(),opacity*.85f,PF_Highlighted);
+        RuneEffects::Quad(frame,tex,d.p,side,up,d.ichor?IchorColor():BloodColor(),opacity*(d.ichor?.96f:.85f),PF_Highlighted);
     }
     // Map-local history: fixed storage, oldest landing replaced on overflow.
     // Draw only the nearest visible 96; distant stains remain in the history.
@@ -91,7 +92,7 @@ inline void Draw(VisibleFrame* frame) {
     for(const auto& entry:visible) {
         if(count++>=96 || frame->EffectQuadBudget<=0)break;
         const auto& stain=*entry.second;
-        RuneEffects::Quad(frame,tex,stain.p,vec3(stain.radius,0,0),vec3(0,stain.radius,0),BloodColor(),.85f,PF_Highlighted);
+        RuneEffects::Quad(frame,tex,stain.p,vec3(stain.radius,0,0),vec3(0,stain.radius,0),stain.ichor?IchorColor():BloodColor(),stain.ichor?.96f:.85f,PF_Highlighted);
     }
 }
 }

@@ -15,7 +15,7 @@ inline std::atomic<bool> Enabled{true};
 struct State {
     UWeapon* offhand=nullptr;
     UWeapon* drawAfterRelease=nullptr;
-    bool left=false,nextLeft=false,guard=false,damageHook=false,initialized=false,spawnPending=false;
+    bool left=false,nextLeft=false,guard=false,guardCrouch=false,damageHook=false,initialized=false,spawnPending=false;
     bool contactGuardOverride=false,contactGuard=false;
     float guardBlend=0,recovery=0;
     double lastWholeBody=-1; // Transient pose recovery, never a combat timing rule.
@@ -38,6 +38,7 @@ bool Eligible(UPawn* p);
 bool OneHanded(UWeapon* weapon);
 bool Equipped(UPawn* p);
 bool Equip(UPawn* p,UWeapon* weapon);
+void GrantSpawnOffhand(UPawn* p);
 void Unequip(UPawn* p,bool drop=false);
 void Tick(UPawn* p,float elapsed);
 // One authored clock for full-body attacks; nullptr retains locomotion/torso layering.

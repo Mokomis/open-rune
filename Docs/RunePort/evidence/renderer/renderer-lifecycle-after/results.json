@@ -1,0 +1,23 @@
+[
+  {
+    "cycle": 0,
+    "passed": true,
+    "same_process": true,
+    "frame_before": 180,
+    "frame_after": 600
+  },
+  {
+    "cycle": 1,
+    "passed": true,
+    "same_process": true,
+    "frame_before": 600,
+    "frame_after": 1080
+  },
+  {
+    "cycle": 2,
+    "passed": true,
+    "same_process": true,
+    "frame_before": 1080,
+    "frame_after": 1560
+  }
+]

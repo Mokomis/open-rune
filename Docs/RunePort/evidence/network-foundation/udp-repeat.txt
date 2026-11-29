@@ -1,0 +1,15 @@
+Test project /Users/rwillmore/Documents/Codex/2026-10-23/rune/work/SurrealEngine/build-net
+    Start 5: net_udp_loopback
+    Test #5: net_udp_loopback .................   Passed    1.71 sec
+    Start 5: net_udp_loopback
+    Test #5: net_udp_loopback .................   Passed    1.51 sec
+    Start 5: net_udp_loopback
+    Test #5: net_udp_loopback .................   Passed    1.50 sec
+    Start 5: net_udp_loopback
+    Test #5: net_udp_loopback .................   Passed    1.51 sec
+    Start 5: net_udp_loopback
+1/1 Test #5: net_udp_loopback .................   Passed    1.53 sec
+
+100% tests passed out of 1
+
+Total Test time (real) =   7.76 sec

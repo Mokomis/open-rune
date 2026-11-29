@@ -48,6 +48,10 @@ public:
     void PrepareApproximateWater(float, float) override;
     bool UsesModernWater() const override;
     void PrepareModernWater(float, float, const vec4&, const vec4&, const vec4&) override;
+    void SetWaterRipple(int slot, const vec4& ripple) override {
+        if(slot<0 || slot>=8) return;
+        Buffers->ShadowLighting->WaterRipples[slot]=ripple;
+    }
     void SetWaterView(bool submerged, float time) override { WaterSubmerged=submerged; WaterViewTime=time; }
     void SetWaterMainView(const mat4& view) override { WaterViewToWorld=mat3::inverse(mat3(view)); }
     mat3 WaterViewToWorld=mat3(mat4::identity());

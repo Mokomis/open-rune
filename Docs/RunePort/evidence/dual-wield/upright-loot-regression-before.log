@@ -1,0 +1,61 @@
+Loaded level DM-Hildir.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=?game=RuneI.RuneSinglePlayer
+Base Mutator is DM-Hildir.Mutator0
+Team 0
+Login: Ragnar
+Logged in pawn Ragnar
+All inventory from Ragnar is accepted
+AutoSave Checkpoint at Level Start
+RUNE_DUAL_EQUIP actor=Ragnar0 weapon=handaxe
+RUNE_DUAL_EQUIP actor=DarkViking0 weapon=handaxe
+DUAL_EQUIPMENT_OK player=VikingShortSword0 left=handaxe0 enemy=handaxe1
+RUNE_PARTICLE_UNSUPPORTED class=WeaponSwipeBlue feature=generic-particle-update
+DUAL_FRAME 0 seq=S1_StandingAttackA phase=-0.0625 left=0 primary=Active off=Active notifies=1 distance=64.3506 target=Waiting pz=-213 ez=-167
+DUAL_FRAME 15 seq=S1_StandingAttackA phase=0.11875 left=0 primary=Swinging off=Active notifies=1 distance=64.3506 target=Waiting pz=-213 ez=-167
+DUAL_FRAME 30 seq=S1_StandingAttackA phase=0.7125 left=0 primary=Swinging off=Active notifies=1 distance=60.739 target=Pain pz=-213 ez=-172.291
+DUAL_FRAME 45 seq=S1_StandingAttackAReturn phase=0.15 left=0 primary=Active off=Active notifies=1 distance=48.609 target=Pain pz=-213 ez=-195.08
+DUAL_FRAME 60 seq=S1_StandingAttackAReturn phase=0.4 left=0 primary=Active off=Active notifies=1 distance=45.4041 target=Pain pz=-213 ez=-209
+DUAL_FRAME 75 seq=S1_StandingAttackAReturn phase=0.65 left=0 primary=Active off=Active notifies=1 distance=45.4041 target=Pain pz=-213 ez=-209
+DUAL_FRAME 90 seq=S1_StandingAttackAReturn phase=0.9 left=0 primary=Active off=Active notifies=1 distance=45.4041 target=Pain pz=-213 ez=-209
+DUAL_FRAME 105 seq=weapon1_idle phase=0.075 left=0 primary=Active off=Active notifies=1 distance=45.4041 target=Pain pz=-213 ez=-209
+DUAL_FRAME 120 seq=weapon1_idle phase=0.179167 left=0 primary=Active off=Active notifies=1 distance=45.4041 target=Pain pz=-213 ez=-209
+DUAL_FRAME 135 seq=weapon1_idle phase=0.283333 left=0 primary=Active off=Active notifies=1 distance=45.4041 target=Pain pz=-213 ez=-209
+DUAL_STRIKE n=0 damage=20 right=1 left=0 proxy=Idle
+DUAL_FRAME 0 seq=S1_StandingAttackA phase=-0.0625 left=1 primary=Active off=Active notifies=1 distance=64.3506 target=Waiting pz=-213 ez=-167
+DUAL_FRAME 15 seq=S1_StandingAttackA phase=0.11875 left=1 primary=Active off=Swinging notifies=1 distance=64.3506 target=Waiting pz=-213 ez=-167
+DUAL_FRAME 30 seq=S1_StandingAttackA phase=0.7125 left=1 primary=Active off=Swinging notifies=1 distance=61.8303 target=Pain pz=-213 ez=-170.596
+DUAL_FRAME 45 seq=S1_StandingAttackAReturn phase=0.15 left=1 primary=Active off=Active notifies=1 distance=50.1033 target=Pain pz=-213 ez=-190.965
+DUAL_FRAME 60 seq=S1_StandingAttackAReturn phase=0.4 left=1 primary=Active off=Active notifies=1 distance=45.1747 target=Pain pz=-213 ez=-209
+DUAL_FRAME 75 seq=S1_StandingAttackAReturn phase=0.65 left=1 primary=Active off=Active notifies=1 distance=45.1747 target=Pain pz=-213 ez=-209
+DUAL_FRAME 90 seq=S1_StandingAttackAReturn phase=0.9 left=1 primary=Active off=Active notifies=1 distance=45.1747 target=Pain pz=-213 ez=-209
+DUAL_FRAME 105 seq=weapon1_idle phase=0.075 left=0 primary=Active off=Active notifies=1 distance=45.1747 target=Pain pz=-213 ez=-209
+DUAL_FRAME 120 seq=weapon1_idle phase=0.179167 left=0 primary=Active off=Active notifies=1 distance=45.1747 target=Pain pz=-213 ez=-209
+DUAL_FRAME 135 seq=weapon1_idle phase=0.283333 left=0 primary=Active off=Active notifies=1 distance=45.1747 target=Pain pz=-213 ez=-209
+DUAL_STRIKE n=1 damage=30 right=1 left=1 proxy=Idle
+DUAL_STRIKE n=2 damage=20 right=2 left=1 proxy=Idle
+DUAL_STRIKE n=3 damage=30 right=2 left=2 proxy=Idle
+DUAL_STRIKE n=4 damage=20 right=3 left=2 proxy=Idle
+DUAL_STRIKE n=5 damage=30 right=3 left=3 proxy=Idle
+DUAL_INTERPOLATION_OK both hands sample fractional frames
+DUAL_GUARD_OK full=20 chip=7
+RUNE_KICK_HIT attacker=DarkViking target=Ragnar blocked=0 health_before=10000 health_after=9998 weight=1.000000
+DUAL_KICK_OK recoil=24
+RUNE_DUAL_EQUIP actor=Ragnar0 weapon=handaxe
+RUNE_DUAL_EQUIP actor=Ragnar0 weapon=handaxe
+RUNE_DUAL_EQUIP actor=DarkViking0 weapon=handaxe
+DUAL_SAVE_OK left=handaxe0
+DUAL_THROW_OK
+DUAL_VIKING right=7 left=7 damage=66
+RUNE_STATS backend=offline-session persistence=none steam_sync=0
+DUAL_LOOT frame=0 name=VikingShortSword1 state=Drop physics=2 owner=None attached=0 carried=0 xyz=-1625,1571.62,-229.744 rot=-3366,8442,-5063 desired=-2606,8747,0 vz=21.25
+DUAL_LOOT frame=0 name=handaxe1 state=Drop physics=2 owner=None attached=0 carried=0 xyz=-1603.27,1577.7,-197.979 rot=5190,2831,-13392 desired=4807,3108,0 vz=31.25
+DUAL_LOOT frame=120 name=VikingShortSword1 state=Pickup physics=0 owner=None attached=0 carried=0 xyz=-1676.91,1578.3,-245.023 rot=333,9492,22573 desired=16384,9492,22573 vz=-55
+DUAL_LOOT frame=120 name=handaxe1 state=Pickup physics=0 owner=None attached=0 carried=0 xyz=-1603.27,1577.7,-245 rot=65203,4681,45785 desired=49152,4681,45785 vz=-31.4978
+DUAL_LOOT frame=240 name=VikingShortSword1 state=Pickup physics=0 owner=None attached=0 carried=0 xyz=-1676.91,1578.3,-245.023 rot=333,9492,22573 desired=16384,9492,22573 vz=-55
+DUAL_LOOT frame=240 name=handaxe1 state=Pickup physics=0 owner=None attached=0 carried=0 xyz=-1603.27,1577.7,-245 rot=65203,4681,45785 desired=49152,4681,45785 vz=-31.4978
+DUAL_LOOT frame=360 name=VikingShortSword1 state=Pickup physics=0 owner=None attached=0 carried=0 xyz=-1676.91,1578.3,-245.023 rot=333,9492,22573 desired=16384,9492,22573 vz=-55
+DUAL_LOOT frame=360 name=handaxe1 state=Pickup physics=0 owner=None attached=0 carried=0 xyz=-1603.27,1577.7,-245 rot=65203,4681,45785 desired=49152,4681,45785 vz=-31.4978
+DUAL_LOOT frame=480 name=VikingShortSword1 state=Pickup physics=0 owner=None attached=0 carried=0 xyz=-1676.91,1578.3,-245.023 rot=333,9492,22573 desired=16384,9492,22573 vz=-55
+DUAL_LOOT frame=480 name=handaxe1 state=Pickup physics=0 owner=None attached=0 carried=0 xyz=-1603.27,1577.7,-245 rot=65203,4681,45785 desired=49152,4681,45785 vz=-31.4978
+Audio device has been shut down
+DIRECT_LAUNCH_FAILED: dual fixture: settled death loot lost its resting rotation

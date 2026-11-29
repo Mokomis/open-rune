@@ -1,0 +1,10 @@
+{
+  "package": "org.runeclassic.port",
+  "apk_sha256": "c79b3335f55a1da62a305c602297482e3b549717d5ce92ae3cea7f5efbe17229",
+  "installed_apk_matches": true,
+  "rune_refresh_rule": "3",
+  "native_resolution": "2520x1680",
+  "msaa": 4,
+  "animation_smoothing_default": true,
+  "source_note": "Runtime tested before attribution-comment-only addition to RunePose.h."
+}

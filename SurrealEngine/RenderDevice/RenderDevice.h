@@ -130,6 +130,7 @@ public:
     virtual void CaptureCrestBackground() {}
     virtual bool UsesModernWater() const { return false; }
     virtual void PrepareModernWater(float height, float time, const vec4& environment, const vec4& lightDirection, const vec4& lightColor) {}
+    virtual void SetWaterRipple(int slot, const vec4& ripple) {}
     virtual void SetWaterView(bool submerged, float time) {}
     virtual void SetWaterMainView(const mat4&) {}
     virtual void PrepareWaterSky(TextureInfo*) {}
@@ -226,6 +227,8 @@ protected:
 	void drawLineAntialiased(float x0, float y0, float x1, float y1, Colorf color) override;
 	void fillTile(float x, float y, float width, float height, Colorf color) override;
 	void drawTile(CanvasTexture* texture, float x, float y, float width, float height, float u, float v, float uvwidth, float uvheight, Colorf color) override;
+	void drawTileAdditive(CanvasTexture* texture, float x, float y, float width, float height, float u, float v, float uvwidth, float uvheight, Colorf color);
+	void drawTileOpaque(CanvasTexture* texture, float x, float y, float width, float height, float u, float v, float uvwidth, float uvheight, Colorf color);
 	void drawGlyph(CanvasTexture* texture, float x, float y, float width, float height, float u, float v, float uvwidth, float uvheight, Colorf color) override;
 
 private:

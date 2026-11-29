@@ -1,0 +1,290 @@
+RUNE_SESSION_ACTION action=3 map=SinkingShip
+RUNE_INPUT key=S binding=MoveBackward
+RUNE_INPUT key=A binding=StrafeLeft
+RUNE_INPUT key=C binding=Duck
+RUNE_INPUT key=Space binding=Jump
+RUNE_INPUT key=S binding=MoveBackward
+RUNE_INPUT key=A binding=StrafeLeft
+RUNE_INPUT key=C binding=Duck
+RUNE_INPUT key=Space binding=Jump
+RUNE_INPUT key=C binding=Duck
+RUNE_INPUT key=S binding=MoveBackward
+RUNE_INPUT key=A binding=StrafeLeft
+RUNE_INPUT key=C binding=Duck
+RUNE_INPUT key=D binding=StrafeRight
+RUNE_INPUT key=C binding=Duck
+RUNE_INPUT key=W binding=MoveForward
+RUNE_INPUT key=D binding=StrafeRight
+RUNE_INPUT key=C binding=Duck
+RUNE_SESSION_ACTION action=4 map=SinkingShip.run
+RUNE_INPUT key=C binding=Duck
+RUNE_INPUT key=W binding=MoveForward
+RUNE_INPUT key=C binding=Duck
+RUNE_INPUT key=S binding=MoveBackward
+RUNE_INPUT key=A binding=StrafeLeft
+RUNE_INPUT key=C binding=Duck
+RUNE_INPUT key=D binding=StrafeRight
+RUNE_INPUT key=W binding=MoveForward
+RUNE_INPUT key=C binding=Duck
+RUNE_INPUT key=A binding=StrafeLeft
+RUNE_INPUT key=W binding=MoveForward
+RUNE_INPUT key=A binding=StrafeLeft
+RUNE_INPUT key=W binding=MoveForward
+RUNE_INPUT key=S binding=MoveBackward
+RUNE_INPUT key=A binding=StrafeLeft
+RUNE_INPUT key=C binding=Duck
+RUNE_INPUT key=Space binding=Jump
+RUNE_INPUT key=A binding=StrafeLeft
+RUNE_INPUT key=Space binding=Jump
+RUNE_INPUT key=A binding=StrafeLeft
+RUNE_INPUT key=D binding=StrafeRight
+RUNE_INPUT key=Space binding=Jump
+RUNE_INPUT key=Space binding=Jump
+RUNE_INPUT key=A binding=StrafeLeft
+RUNE_INPUT key=A binding=StrafeLeft
+RUNE_INPUT key=Space binding=Jump
+RUNE_INPUT key=Space binding=Jump
+RUNE_INPUT key=A binding=StrafeLeft
+RUNE_INPUT key=S binding=MoveBackward
+RUNE_INPUT key=Space binding=Jump
+RUNE_INPUT key=S binding=MoveBackward
+RUNE_INPUT key=C binding=Duck
+RUNE_INPUT key=A binding=StrafeLeft
+RUNE_INPUT key=C binding=Duck
+RUNE_INPUT key=W binding=MoveForward
+RUNE_INPUT key=D binding=StrafeRight
+RUNE_INPUT key=C binding=Duck
+RUNE_INPUT key=D binding=StrafeRight
+RUNE_INPUT key=C binding=Duck
+RUNE_INPUT key=D binding=StrafeRight
+RUNE_INPUT key=S binding=MoveBackward
+RUNE_INPUT key=D binding=StrafeRight
+RUNE_INPUT key=S binding=MoveBackward
+RUNE_INPUT key=C binding=Duck
+RUNE_INPUT key=C binding=Duck
+RUNE_INPUT key=Space binding=Jump
+RUNE_INPUT key=Space binding=Jump
+RUNE_INPUT key=S binding=MoveBackward
+RUNE_INPUT key=D binding=StrafeRight
+RUNE_INPUT key=S binding=MoveBackward
+RUNE_INPUT key=D binding=StrafeRight
+RUNE_INPUT key=D binding=StrafeRight
+RUNE_INPUT key=D binding=StrafeRight
+RUNE_INPUT key=C binding=Duck
+RUNE_INPUT key=C binding=Duck
+RUNE_INPUT key=W binding=MoveForward
+RUNE_INPUT key=C binding=Duck
+RUNE_INPUT key=C binding=Duck
+RUNE_INPUT key=W binding=MoveForward
+RUNE_INPUT key=C binding=Duck
+RUNE_INPUT key=W binding=MoveForward
+RUNE_INPUT key=W binding=MoveForward
+RUNE_INPUT key=A binding=StrafeLeft
+RUNE_INPUT key=W binding=MoveForward
+RUNE_INPUT key=A binding=StrafeLeft
+RUNE_INPUT key=C binding=Duck
+RUNE_INPUT key=C binding=Duck
+RUNE_INPUT key=Space binding=Jump
+RUNE_INPUT key=A binding=StrafeLeft
+RUNE_INPUT key=W binding=MoveForward
+RUNE_INPUT key=A binding=StrafeLeft
+RUNE_INPUT key=W binding=MoveForward
+RUNE_INPUT key=Space binding=Jump
+RUNE_INPUT key=W binding=MoveForward
+RUNE_INPUT key=A binding=StrafeLeft
+RUNE_INPUT key=Space binding=Jump
+RUNE_INPUT key=A binding=StrafeLeft
+RUNE_INPUT key=W binding=MoveForward
+RUNE_INPUT key=Space binding=Jump
+RUNE_INPUT key=S binding=MoveBackward
+RUNE_INPUT key=Space binding=Jump
+RUNE_INPUT key=S binding=MoveBackward
+RUNE_INPUT key=A binding=StrafeLeft
+RUNE_INPUT key=A binding=StrafeLeft
+RUNE_INPUT key=C binding=Duck
+RUNE_INPUT key=A binding=StrafeLeft
+RUNE_INPUT key=W binding=MoveForward
+RUNE_INPUT key=C binding=Duck
+RUNE_INPUT key=W binding=MoveForward
+RUNE_INPUT key=S binding=MoveBackward
+RUNE_INPUT key=A binding=StrafeLeft
+RUNE_INPUT key=S binding=MoveBackward
+RUNE_INPUT key=C binding=Duck
+RUNE_INPUT key=C binding=Duck
+RUNE_INPUT key=Space binding=Jump
+RUNE_INPUT key=W binding=MoveForward
+RUNE_INPUT key=Space binding=Jump
+RUNE_INPUT key=W binding=MoveForward
+RUNE_INPUT key=D binding=StrafeRight
+RUNE_INPUT key=D binding=StrafeRight
+RUNE_INPUT key=W binding=MoveForward
+RUNE_INPUT key=W binding=MoveForward
+RUNE_INPUT key=A binding=StrafeLeft
+RUNE_INPUT key=A binding=StrafeLeft
+RUNE_INPUT key=A binding=StrafeLeft
+RUNE_INPUT key=Space binding=Jump
+RUNE_INPUT key=A binding=StrafeLeft
+RUNE_INPUT key=Space binding=Jump
+RUNE_INPUT key=W binding=MoveForward
+RUNE_INPUT key=W binding=MoveForward
+RUNE_INPUT key=Space binding=Jump
+RUNE_INPUT key=Space binding=Jump
+RUNE_INPUT key=A binding=StrafeLeft
+RUNE_INPUT key=A binding=StrafeLeft
+RUNE_INPUT key=Space binding=Jump
+RUNE_INPUT key=Space binding=Jump
+RUNE_INPUT key=S binding=MoveBackward
+RUNE_INPUT key=D binding=StrafeRight
+RUNE_INPUT key=Space binding=Jump
+RUNE_INPUT key=S binding=MoveBackward
+RUNE_INPUT key=Space binding=Jump
+RUNE_INPUT key=Space binding=Jump
+RUNE_INPUT key=W binding=MoveForward
+RUNE_INPUT key=Space binding=Jump
+RUNE_INPUT key=W binding=MoveForward
+RUNE_INPUT key=C binding=Duck
+RUNE_INPUT key=S binding=MoveBackward
+RUNE_INPUT key=S binding=MoveBackward
+RUNE_INPUT key=C binding=Duck
+RUNE_INPUT key=S binding=MoveBackward
+RUNE_INPUT key=Space binding=Jump
+RUNE_INPUT key=S binding=MoveBackward
+RUNE_INPUT key=A binding=StrafeLeft
+RUNE_INPUT key=C binding=Duck
+RUNE_CAMERA frame=111000 map=SinkingShip.run state=PlayerSwimming physics=3 distance=40.518845 alpha=0.352338 fading=1 actor_yaw=32704 view_yaw=32704 x=-484.571960 y=-88.795547 z=-3521.190674 health=50 view_pitch=65485 velocity=-48.154167,39.492271,-18.105169 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=111120 map=SinkingShip.run state=PlayerSwimming physics=3 distance=40.518845 alpha=0.352338 fading=1 actor_yaw=32704 view_yaw=32704 x=-484.571960 y=-88.795547 z=-3521.190674 health=50 view_pitch=65485 velocity=-48.154167,39.492271,-18.105169 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_INPUT key=A binding=StrafeLeft
+RUNE_INPUT key=S binding=MoveBackward
+RUNE_CAMERA frame=111240 map=SinkingShip.run state=PlayerSwimming physics=3 distance=69.374687 alpha=0.603258 fading=1 actor_yaw=32704 view_yaw=32704 x=-492.926392 y=-75.612534 z=-3524.926758 health=50 view_pitch=65485 velocity=-2.897906,64.675331,-13.623349 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_INPUT key=C binding=Duck
+RUNE_CAMERA frame=111360 map=SinkingShip.run state=PlayerSwimming physics=3 distance=131.023987 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-439.179718 y=-44.407753 z=-3627.256592 health=50 view_pitch=65485 velocity=91.885208,21.427521,-200.114960 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=111480 map=SinkingShip.run state=PlayerSwimming physics=3 distance=131.023987 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-439.179718 y=-44.407753 z=-3627.256592 health=50 view_pitch=65485 velocity=91.885208,21.427521,-200.114960 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=111600 map=SinkingShip.run state=PlayerSwimming physics=3 distance=131.023987 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-439.179718 y=-44.407753 z=-3627.256592 health=50 view_pitch=65485 velocity=91.885208,21.427521,-200.114960 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=111720 map=SinkingShip.run state=PlayerSwimming physics=3 distance=131.023987 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-439.179718 y=-44.407753 z=-3627.256592 health=50 view_pitch=65485 velocity=91.885208,21.427521,-200.114960 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=111840 map=SinkingShip.run state=PlayerSwimming physics=3 distance=131.023987 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-439.179718 y=-44.407753 z=-3627.256592 health=50 view_pitch=65485 velocity=91.885208,21.427521,-200.114960 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=111960 map=SinkingShip.run state=PlayerSwimming physics=3 distance=131.023987 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-439.179718 y=-44.407753 z=-3627.256592 health=50 view_pitch=65485 velocity=91.885208,21.427521,-200.114960 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=112080 map=SinkingShip.run state=PlayerSwimming physics=3 distance=131.023987 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-439.179718 y=-44.407753 z=-3627.256592 health=50 view_pitch=65485 velocity=91.885208,21.427521,-200.114960 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=112200 map=SinkingShip.run state=PlayerSwimming physics=3 distance=131.023987 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-439.179718 y=-44.407753 z=-3627.256592 health=50 view_pitch=65485 velocity=91.885208,21.427521,-200.114960 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=112320 map=SinkingShip.run state=PlayerSwimming physics=3 distance=131.023987 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-439.179718 y=-44.407753 z=-3627.256592 health=50 view_pitch=65485 velocity=91.885208,21.427521,-200.114960 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_INPUT key=S binding=MoveBackward
+RUNE_INPUT key=C binding=Duck
+RUNE_INPUT key=D binding=StrafeRight
+RUNE_INPUT key=C binding=Duck
+RUNE_CAMERA frame=112440 map=SinkingShip.run state=PlayerSwimming physics=3 distance=155.951187 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-362.974213 y=-56.205551 z=-3743.712402 health=50 view_pitch=65485 velocity=109.318466,-23.727701,-278.510925 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=112560 map=SinkingShip.run state=PlayerSwimming physics=3 distance=138.636139 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-334.305054 y=-62.428177 z=-3898.299805 health=50 view_pitch=65485 velocity=20.012802,-4.344455,-0.140599 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=112680 map=SinkingShip.run state=PlayerSwimming physics=3 distance=138.636139 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-334.305054 y=-62.428177 z=-3898.299805 health=50 view_pitch=65485 velocity=20.012802,-4.344455,-0.140599 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=112800 map=SinkingShip.run state=PlayerSwimming physics=3 distance=138.636139 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-334.305054 y=-62.428177 z=-3898.299805 health=50 view_pitch=65485 velocity=20.012802,-4.344455,-0.140599 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=112920 map=SinkingShip.run state=PlayerSwimming physics=3 distance=138.636139 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-334.305054 y=-62.428177 z=-3898.299805 health=50 view_pitch=65485 velocity=20.012802,-4.344455,-0.140599 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=113040 map=SinkingShip.run state=PlayerSwimming physics=3 distance=138.636139 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-334.305054 y=-62.428177 z=-3898.299805 health=50 view_pitch=65485 velocity=20.012802,-4.344455,-0.140599 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=113160 map=SinkingShip.run state=PlayerSwimming physics=3 distance=138.636139 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-334.305054 y=-62.428177 z=-3898.299805 health=50 view_pitch=65485 velocity=20.012802,-4.344455,-0.140599 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=113280 map=SinkingShip.run state=PlayerSwimming physics=3 distance=138.636139 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-334.305054 y=-62.428177 z=-3898.299805 health=50 view_pitch=65485 velocity=20.012802,-4.344455,-0.140599 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=113400 map=SinkingShip.run state=PlayerSwimming physics=3 distance=138.636139 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-334.305054 y=-62.428177 z=-3898.299805 health=50 view_pitch=65485 velocity=20.012802,-4.344455,-0.140599 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=113520 map=SinkingShip.run state=PlayerSwimming physics=3 distance=156.728714 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-326.711243 y=-64.077415 z=-3880.446289 health=50 view_pitch=65485 velocity=1.206482,-0.262054,4.954376 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=113640 map=SinkingShip.run state=PlayerSwimming physics=3 distance=153.068314 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-326.232239 y=-64.179474 z=-3883.633301 health=50 view_pitch=65485 velocity=0.038959,-0.006493,-4.508810 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_INPUT key=C binding=Duck
+RUNE_CAMERA frame=113760 map=SinkingShip.run state=PlayerSwimming physics=3 distance=128.333389 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-326.205872 y=-64.185417 z=-3898.298096 health=50 view_pitch=65485 velocity=0.012660,-0.003165,0.000000 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=113880 map=SinkingShip.run state=PlayerSwimming physics=3 distance=128.301804 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-326.187805 y=-64.189934 z=-3898.298096 health=50 view_pitch=65485 velocity=0.012704,-0.003176,0.000000 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=114000 map=SinkingShip.run state=PlayerSwimming physics=3 distance=128.297882 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-326.186493 y=-64.190262 z=-3898.298096 health=50 view_pitch=65485 velocity=0.000000,0.000000,0.000000 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=114120 map=SinkingShip.run state=PlayerSwimming physics=3 distance=128.297882 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-326.186493 y=-64.190262 z=-3898.298096 health=50 view_pitch=65485 velocity=0.000000,0.000000,0.000000 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=114240 map=SinkingShip.run state=PlayerSwimming physics=3 distance=128.297882 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-326.186493 y=-64.190262 z=-3898.298096 health=50 view_pitch=65485 velocity=0.000000,0.000000,0.000000 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=114360 map=SinkingShip.run state=PlayerSwimming physics=3 distance=128.297882 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-326.186493 y=-64.190262 z=-3898.298096 health=50 view_pitch=65485 velocity=0.000000,0.000000,0.000000 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=114480 map=SinkingShip.run state=PlayerSwimming physics=3 distance=128.297882 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-326.186493 y=-64.190262 z=-3898.298096 health=50 view_pitch=65485 velocity=0.000000,0.000000,0.000000 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=114600 map=SinkingShip.run state=PlayerSwimming physics=3 distance=128.297882 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-326.186493 y=-64.190262 z=-3898.298096 health=50 view_pitch=65485 velocity=0.000000,0.000000,0.000000 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=114720 map=SinkingShip.run state=PlayerSwimming physics=3 distance=128.297882 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-326.186493 y=-64.190262 z=-3898.298096 health=50 view_pitch=65485 velocity=0.000000,0.000000,0.000000 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=114840 map=SinkingShip.run state=PlayerSwimming physics=3 distance=128.297882 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-326.186493 y=-64.190262 z=-3898.298096 health=50 view_pitch=65485 velocity=0.000000,0.000000,0.000000 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=114960 map=SinkingShip.run state=PlayerSwimming physics=3 distance=128.297882 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-326.186493 y=-64.190262 z=-3898.298096 health=50 view_pitch=65485 velocity=0.000000,0.000000,0.000000 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=115080 map=SinkingShip.run state=PlayerSwimming physics=3 distance=128.297882 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-326.186493 y=-64.190262 z=-3898.298096 health=50 view_pitch=65485 velocity=0.000000,0.000000,0.000000 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=115200 map=SinkingShip.run state=PlayerSwimming physics=3 distance=128.297882 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-326.186493 y=-64.190262 z=-3898.298096 health=50 view_pitch=65485 velocity=0.000000,0.000000,0.000000 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_INPUT key=Space binding=Jump
+RUNE_INPUT key=D binding=StrafeRight
+RUNE_CAMERA frame=115320 map=SinkingShip.run state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-326.274414 y=-78.384659 z=-3827.260742 health=50 view_pitch=65485 velocity=-0.040314,-6.576195,42.652046 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=115440 map=SinkingShip.run state=PlayerSwimming physics=3 distance=177.913193 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-326.281555 y=-79.591263 z=-3819.744873 health=50 view_pitch=65485 velocity=-0.021627,-3.591222,21.126816 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=115560 map=SinkingShip.run state=PlayerSwimming physics=3 distance=177.913193 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-326.281555 y=-79.591263 z=-3819.744873 health=50 view_pitch=65485 velocity=-0.021627,-3.591222,21.126816 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=115680 map=SinkingShip.run state=PlayerSwimming physics=3 distance=177.913193 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-326.281555 y=-79.591263 z=-3819.744873 health=50 view_pitch=65485 velocity=-0.021627,-3.591222,21.126816 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=115800 map=SinkingShip.run state=PlayerSwimming physics=3 distance=177.913193 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-326.281555 y=-79.591263 z=-3819.744873 health=50 view_pitch=65485 velocity=-0.021627,-3.591222,21.126816 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=115920 map=SinkingShip.run state=PlayerSwimming physics=3 distance=177.913193 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-326.281555 y=-79.591263 z=-3819.744873 health=50 view_pitch=65485 velocity=-0.021627,-3.591222,21.126816 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=116040 map=SinkingShip.run state=PlayerSwimming physics=3 distance=177.913193 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-326.281555 y=-79.591263 z=-3819.744873 health=50 view_pitch=65485 velocity=-0.021627,-3.591222,21.126816 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=116160 map=SinkingShip.run state=PlayerSwimming physics=3 distance=177.913193 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-326.281555 y=-79.591263 z=-3819.744873 health=50 view_pitch=65485 velocity=-0.021627,-3.591222,21.126816 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=116280 map=SinkingShip.run state=PlayerSwimming physics=3 distance=177.913193 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-326.281555 y=-79.591263 z=-3819.744873 health=50 view_pitch=65485 velocity=-0.021627,-3.591222,21.126816 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=116400 map=SinkingShip.run state=PlayerSwimming physics=3 distance=177.913193 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-326.281555 y=-79.591263 z=-3819.744873 health=50 view_pitch=65485 velocity=-0.021627,-3.591222,21.126816 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=116520 map=SinkingShip.run state=PlayerSwimming physics=3 distance=177.913193 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-326.281555 y=-79.591263 z=-3819.744873 health=50 view_pitch=65485 velocity=-0.021627,-3.591222,21.126816 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=116640 map=SinkingShip.run state=PlayerSwimming physics=3 distance=177.913193 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-326.281555 y=-79.591263 z=-3819.744873 health=50 view_pitch=65485 velocity=-0.021627,-3.591222,21.126816 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=116760 map=SinkingShip.run state=PlayerSwimming physics=3 distance=177.913193 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-326.281555 y=-79.591263 z=-3819.744873 health=50 view_pitch=65485 velocity=-0.021627,-3.591222,21.126816 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=116880 map=SinkingShip.run state=PlayerSwimming physics=3 distance=177.913193 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-326.281555 y=-79.591263 z=-3819.744873 health=50 view_pitch=65485 velocity=-0.021627,-3.591222,21.126816 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=117000 map=SinkingShip.run state=PlayerSwimming physics=3 distance=177.913193 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-326.281555 y=-79.591263 z=-3819.744873 health=50 view_pitch=65485 velocity=-0.021627,-3.591222,21.126816 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=117120 map=SinkingShip.run state=PlayerSwimming physics=3 distance=177.913193 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-326.281555 y=-79.591263 z=-3819.744873 health=50 view_pitch=65485 velocity=-0.021627,-3.591222,21.126816 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=117240 map=SinkingShip.run state=PlayerSwimming physics=3 distance=177.913193 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-326.281555 y=-79.591263 z=-3819.744873 health=50 view_pitch=65485 velocity=-0.021627,-3.591222,21.126816 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=117360 map=SinkingShip.run state=PlayerSwimming physics=3 distance=177.913193 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-326.281555 y=-79.591263 z=-3819.744873 health=50 view_pitch=65485 velocity=-0.021627,-3.591222,21.126816 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=117480 map=SinkingShip.run state=PlayerSwimming physics=3 distance=177.913193 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-326.281555 y=-79.591263 z=-3819.744873 health=50 view_pitch=65485 velocity=-0.021627,-3.591222,21.126816 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_INPUT key=D binding=StrafeRight
+RUNE_CAMERA frame=117600 map=SinkingShip.run state=PlayerSwimming physics=3 distance=171.563568 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-326.498962 y=-114.987236 z=-3814.412598 health=50 view_pitch=65485 velocity=-1.238835,-202.080765,8.468377 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_INPUT key=D binding=StrafeRight
+RUNE_INPUT key=C binding=Duck
+RUNE_CAMERA frame=117720 map=SinkingShip.run state=PlayerSwimming physics=3 distance=31.870781 alpha=0.277137 fading=1 actor_yaw=32704 view_yaw=32704 x=-283.407257 y=-163.488586 z=-4094.702393 health=50 view_pitch=65485 velocity=0.553376,0.664899,-300.133301 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=117840 map=SinkingShip.run state=Scripting physics=3 distance=104.056206 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-283.241333 y=-177.458466 z=-4494.258789 health=50 view_pitch=65485 velocity=0.000000,-145.960724,-292.586212 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=CineCamera2 point=CineInterpolationPoint2 path_alpha=0.060845 path_active=1
+RUNE_CAMERA frame=117960 map=SinkingShip.run state=Scripting physics=3 distance=105.732613 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-283.241333 y=-187.594101 z=-4514.576172 health=50 view_pitch=65485 velocity=0.000000,-160.438095,-321.592590 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=CineCamera2 point=CineInterpolationPoint2 path_alpha=0.119734 path_active=1
+RUNE_CAMERA frame=118080 map=SinkingShip.run state=Scripting physics=3 distance=105.732613 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-283.241333 y=-187.594101 z=-4514.576172 health=50 view_pitch=65485 velocity=0.000000,-160.438095,-321.592590 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=CineCamera2 point=CineInterpolationPoint2 path_alpha=0.119734 path_active=1
+RUNE_CAMERA frame=118200 map=SinkingShip.run state=Scripting physics=3 distance=105.732613 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-283.241333 y=-187.594101 z=-4514.576172 health=50 view_pitch=65485 velocity=0.000000,-160.438095,-321.592590 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=CineCamera2 point=CineInterpolationPoint2 path_alpha=0.119734 path_active=1
+RUNE_CAMERA frame=118320 map=SinkingShip.run state=Scripting physics=3 distance=105.732613 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-283.241333 y=-187.594101 z=-4514.576172 health=50 view_pitch=65485 velocity=0.000000,-160.438095,-321.592590 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=CineCamera2 point=CineInterpolationPoint2 path_alpha=0.119734 path_active=1
+RUNE_CAMERA frame=118440 map=SinkingShip.run state=Scripting physics=3 distance=105.732613 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-283.241333 y=-187.594101 z=-4514.576172 health=50 view_pitch=65485 velocity=0.000000,-160.438095,-321.592590 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=CineCamera2 point=CineInterpolationPoint2 path_alpha=0.119734 path_active=1
+RUNE_CAMERA frame=118560 map=SinkingShip.run state=Scripting physics=3 distance=105.732613 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-283.241333 y=-187.594101 z=-4514.576172 health=50 view_pitch=65485 velocity=0.000000,-160.438095,-321.592590 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=CineCamera2 point=CineInterpolationPoint2 path_alpha=0.119734 path_active=1
+RUNE_CAMERA frame=118680 map=SinkingShip.run state=Scripting physics=3 distance=105.732613 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-283.241333 y=-187.594101 z=-4514.576172 health=50 view_pitch=65485 velocity=0.000000,-160.438095,-321.592590 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=CineCamera2 point=CineInterpolationPoint2 path_alpha=0.119734 path_active=1
+RUNE_CAMERA frame=118800 map=SinkingShip.run state=Scripting physics=3 distance=105.732613 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-283.241333 y=-187.594101 z=-4514.576172 health=50 view_pitch=65485 velocity=0.000000,-160.438095,-321.592590 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=CineCamera2 point=CineInterpolationPoint2 path_alpha=0.119734 path_active=1
+RUNE_CAMERA frame=118920 map=SinkingShip.run state=Scripting physics=3 distance=105.732613 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-283.241333 y=-187.594101 z=-4514.576172 health=50 view_pitch=65485 velocity=0.000000,-160.438095,-321.592590 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=CineCamera2 point=CineInterpolationPoint2 path_alpha=0.119734 path_active=1
+RUNE_CAMERA frame=119040 map=SinkingShip.run state=Scripting physics=3 distance=105.732613 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-283.241333 y=-187.594101 z=-4514.576172 health=50 view_pitch=65485 velocity=0.000000,-160.438095,-321.592590 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=CineCamera2 point=CineInterpolationPoint2 path_alpha=0.119734 path_active=1
+RUNE_CAMERA frame=119160 map=SinkingShip.run state=Scripting physics=3 distance=105.732613 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-283.241333 y=-187.594101 z=-4514.576172 health=50 view_pitch=65485 velocity=0.000000,-160.438095,-321.592590 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=CineCamera2 point=CineInterpolationPoint2 path_alpha=0.119734 path_active=1
+RUNE_CAMERA frame=119280 map=SinkingShip.run state=Scripting physics=3 distance=105.732613 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-283.241333 y=-187.594101 z=-4514.576172 health=50 view_pitch=65485 velocity=0.000000,-160.438095,-321.592590 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=CineCamera2 point=CineInterpolationPoint2 path_alpha=0.119734 path_active=1
+RUNE_CAMERA frame=119400 map=SinkingShip.run state=Scripting physics=3 distance=105.732613 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-283.241333 y=-187.594101 z=-4514.576172 health=50 view_pitch=65485 velocity=0.000000,-160.438095,-321.592590 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=CineCamera2 point=CineInterpolationPoint2 path_alpha=0.119734 path_active=1
+RUNE_CAMERA frame=119520 map=SinkingShip.run state=Scripting physics=3 distance=105.732613 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-283.241333 y=-187.594101 z=-4514.576172 health=50 view_pitch=65485 velocity=0.000000,-160.438095,-321.592590 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=CineCamera2 point=CineInterpolationPoint2 path_alpha=0.119734 path_active=1
+RUNE_CAMERA frame=119640 map=SinkingShip.run state=Scripting physics=3 distance=105.732613 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-283.241333 y=-187.594101 z=-4514.576172 health=50 view_pitch=65485 velocity=0.000000,-160.438095,-321.592590 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=CineCamera2 point=CineInterpolationPoint2 path_alpha=0.119734 path_active=1
+RUNE_CAMERA frame=119760 map=SinkingShip.run state=Scripting physics=3 distance=105.732613 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-283.241333 y=-187.594101 z=-4514.576172 health=50 view_pitch=65485 velocity=0.000000,-160.438095,-321.592590 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=CineCamera2 point=CineInterpolationPoint2 path_alpha=0.119734 path_active=1
+RUNE_CAMERA frame=119880 map=SinkingShip.run state=Scripting physics=3 distance=106.663345 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-283.241333 y=-455.618896 z=-4839.732422 health=50 view_pitch=65485 velocity=0.000000,-382.633057,-1.107917 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=CineCamera2 point=CineInterpolationPoint2 path_alpha=0.839745 path_active=1
+RUNE_CAMERA frame=120000 map=SinkingShip.run state=Scripting physics=3 distance=175.388229 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-283.593231 y=-931.086731 z=-4885.923828 health=50 view_pitch=65485 velocity=-0.002833,-380.804108,-0.589164 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=CineCamera2 point=CineInterpolationPoint7 path_alpha=0.172378 path_active=1
+RUNE_CAMERA frame=120120 map=SinkingShip.run state=Scripting physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=32704 view_yaw=32704 x=-283.593719 y=-1410.659912 z=-4886.669434 health=50 view_pitch=65485 velocity=0.000000,-379.093964,-0.555602 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=CineCamera2 point=CineInterpolationPoint7 path_alpha=0.905946 path_active=1
+Client travel to SinkingShip2?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=?Difficulty=1start
+Loaded level SinkingShip2 with game class SinglePlayerShipwreck
+Base Mutator is SinkingShip2.Mutator2
+RUNE_CAMERA frame=120240 map=SinkingShip2 state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368 x=-787.524902 y=-4056.164062 z=-782.790222 health=50 view_pitch=12232 velocity=0.000000,0.000000,-1.475262 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=120360 map=SinkingShip2 state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368 x=-787.524902 y=-4056.164062 z=-786.331604 health=50 view_pitch=12232 velocity=0.000000,0.000000,-4.493208 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=120480 map=SinkingShip2 state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368 x=-787.524902 y=-4056.164062 z=-791.015259 health=50 view_pitch=12232 velocity=0.000000,0.000000,-4.754780 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=120600 map=SinkingShip2 state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368 x=-787.524902 y=-4056.164062 z=-795.836304 health=50 view_pitch=12232 velocity=0.000000,0.000000,-4.813979 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=120720 map=SinkingShip2 state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368 x=-787.524902 y=-4056.164062 z=-800.645264 health=50 view_pitch=12232 velocity=0.000000,0.000000,-4.796476 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=120840 map=SinkingShip2 state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368 x=-787.524902 y=-4056.164062 z=-805.468811 health=50 view_pitch=12232 velocity=0.000000,0.000000,-4.781248 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=120960 map=SinkingShip2 state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368 x=-787.524902 y=-4056.164062 z=-810.238342 health=50 view_pitch=12232 velocity=0.000000,0.000000,-4.775075 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=121080 map=SinkingShip2 state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368 x=-787.524902 y=-4056.164062 z=-814.737610 health=50 view_pitch=12232 velocity=0.000000,0.000000,-4.781726 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=121200 map=SinkingShip2 state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368 x=-787.524902 y=-4056.164062 z=-814.737610 health=50 view_pitch=12232 velocity=0.000000,0.000000,-4.781726 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=121320 map=SinkingShip2 state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368 x=-787.524902 y=-4056.164062 z=-814.737610 health=50 view_pitch=12232 velocity=0.000000,0.000000,-4.781726 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=121440 map=SinkingShip2 state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368 x=-787.524902 y=-4056.164062 z=-814.737610 health=50 view_pitch=12232 velocity=0.000000,0.000000,-4.781726 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=121560 map=SinkingShip2 state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368 x=-787.524902 y=-4056.164062 z=-814.737610 health=50 view_pitch=12232 velocity=0.000000,0.000000,-4.781726 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=121680 map=SinkingShip2 state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368 x=-787.524902 y=-4056.164062 z=-814.737610 health=50 view_pitch=12232 velocity=0.000000,0.000000,-4.781726 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=121800 map=SinkingShip2 state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368 x=-787.524902 y=-4056.164062 z=-814.737610 health=50 view_pitch=12232 velocity=0.000000,0.000000,-4.781726 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=121920 map=SinkingShip2 state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368 x=-787.524902 y=-4056.164062 z=-814.737610 health=50 view_pitch=12232 velocity=0.000000,0.000000,-4.781726 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=122040 map=SinkingShip2 state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368 x=-787.524902 y=-4056.164062 z=-814.737610 health=50 view_pitch=12232 velocity=0.000000,0.000000,-4.781726 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=122160 map=SinkingShip2 state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368 x=-787.524902 y=-4056.164062 z=-814.737610 health=50 view_pitch=12232 velocity=0.000000,0.000000,-4.781726 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=122280 map=SinkingShip2 state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368 x=-787.524902 y=-4056.164062 z=-814.737610 health=50 view_pitch=12232 velocity=0.000000,0.000000,-4.781726 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=122400 map=SinkingShip2 state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368 x=-787.524902 y=-4056.164062 z=-814.737610 health=50 view_pitch=12232 velocity=0.000000,0.000000,-4.781726 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=122520 map=SinkingShip2 state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368 x=-787.524902 y=-4056.164062 z=-814.737610 health=50 view_pitch=12232 velocity=0.000000,0.000000,-4.781726 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=122640 map=SinkingShip2 state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368 x=-787.524902 y=-4056.164062 z=-814.737610 health=50 view_pitch=12232 velocity=0.000000,0.000000,-4.781726 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=122760 map=SinkingShip2 state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368 x=-787.524902 y=-4056.164062 z=-814.737610 health=50 view_pitch=12232 velocity=0.000000,0.000000,-4.781726 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=122880 map=SinkingShip2 state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368 x=-787.524902 y=-4056.164062 z=-814.737610 health=50 view_pitch=12232 velocity=0.000000,0.000000,-4.781726 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=123000 map=SinkingShip2 state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368 x=-787.524902 y=-4056.164062 z=-814.737610 health=50 view_pitch=12232 velocity=0.000000,0.000000,-4.781726 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=123120 map=SinkingShip2 state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368 x=-787.524902 y=-4056.164062 z=-814.737610 health=50 view_pitch=12232 velocity=0.000000,0.000000,-4.781726 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=123240 map=SinkingShip2 state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368 x=-787.524902 y=-4056.164062 z=-814.737610 health=50 view_pitch=12232 velocity=0.000000,0.000000,-4.781726 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=123360 map=SinkingShip2 state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368 x=-787.524902 y=-4056.164062 z=-814.737610 health=50 view_pitch=12232 velocity=0.000000,0.000000,-4.781726 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=123480 map=SinkingShip2 state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368 x=-787.524902 y=-4056.164062 z=-814.737610 health=50 view_pitch=12232 velocity=0.000000,0.000000,-4.781726 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=123600 map=SinkingShip2 state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368 x=-787.524902 y=-4056.164062 z=-814.737610 health=50 view_pitch=12232 velocity=0.000000,0.000000,-4.781726 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=123720 map=SinkingShip2 state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368 x=-787.524902 y=-4056.164062 z=-814.737610 health=50 view_pitch=12232 velocity=0.000000,0.000000,-4.781726 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=123840 map=SinkingShip2 state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368 x=-787.524902 y=-4056.164062 z=-814.737610 health=50 view_pitch=12232 velocity=0.000000,0.000000,-4.781726 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=123960 map=SinkingShip2 state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368 x=-787.524902 y=-4056.164062 z=-814.737610 health=50 view_pitch=12232 velocity=0.000000,0.000000,-4.781726 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=124080 map=SinkingShip2 state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368 x=-787.524902 y=-4056.164062 z=-814.737610 health=50 view_pitch=12232 velocity=0.000000,0.000000,-4.781726 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=124200 map=SinkingShip2 state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368 x=-787.524902 y=-4056.164062 z=-814.737610 health=50 view_pitch=12232 velocity=0.000000,0.000000,-4.781726 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=124320 map=SinkingShip2 state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368 x=-787.524902 y=-4056.164062 z=-814.737610 health=50 view_pitch=12232 velocity=0.000000,0.000000,-4.781726 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=124440 map=SinkingShip2 state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368 x=-787.524902 y=-4056.164062 z=-814.737610 health=50 view_pitch=12232 velocity=0.000000,0.000000,-4.781726 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=124560 map=SinkingShip2 state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368 x=-787.524902 y=-4056.164062 z=-814.737610 health=50 view_pitch=12232 velocity=0.000000,0.000000,-4.781726 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=124680 map=SinkingShip2 state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368 x=-787.524902 y=-4056.164062 z=-814.737610 health=50 view_pitch=12232 velocity=0.000000,0.000000,-4.781726 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=124800 map=SinkingShip2 state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368 x=-787.524902 y=-4056.164062 z=-814.737610 health=50 view_pitch=12232 velocity=0.000000,0.000000,-4.781726 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=124920 map=SinkingShip2 state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368 x=-787.524902 y=-4056.164062 z=-814.737610 health=50 view_pitch=12232 velocity=0.000000,0.000000,-4.781726 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=125040 map=SinkingShip2 state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368 x=-787.524902 y=-4056.164062 z=-814.737610 health=50 view_pitch=12232 velocity=0.000000,0.000000,-4.781726 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=125160 map=SinkingShip2 state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368 x=-787.524902 y=-4056.164062 z=-814.737610 health=50 view_pitch=12232 velocity=0.000000,0.000000,-4.781726 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=125280 map=SinkingShip2 state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368 x=-787.524902 y=-4056.164062 z=-814.737610 health=50 view_pitch=12232 velocity=0.000000,0.000000,-4.781726 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=125400 map=SinkingShip2 state=PlayerSwimming physics=3 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=10368 view_yaw=10368 x=-787.524902 y=-4056.164062 z=-814.737610 health=50 view_pitch=12232 velocity=0.000000,0.000000,-4.781726 water=1 head_water=1 surface_swim=0 grab_edges=1 camera=None point=None path_alpha=0.000000 path_active=0

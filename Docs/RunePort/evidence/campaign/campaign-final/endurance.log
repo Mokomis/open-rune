@@ -1,0 +1,202 @@
+Game: Rune Classic (Version: 1.11)
+Loaded Engine settings
+Loaded key bindings
+SHA1Sums of some system files:
+Core.u: 855ddda943e614473ad4d07707745eededf61e16
+Engine.u: 068b818ffbbfa7d698715c1fb727ea521285b3f5
+ANDROID_PACING extension=VK_GOOGLE_display_timing
+RUNE_VULKAN_OVERLAP enabled=1
+Vulkan device: Adreno (TM) 829
+Vulkan device type: integrated gpu
+Vulkan version: 1.4.295 (api) 512.842.44 (driver)
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+Audio device initialized
+Loaded level Entry.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Entry.Mutator0
+Loaded level DM-Hildir.run with game class RuneMultiPlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is DM-Hildir.Mutator1
+Login: Ragnar
+Logged in pawn Ragnar
+RUNE_UPSCALE mode=native scale=1.000000
+RUNE_VISUAL mode=original
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000
+Unknown command: LANGUAGE
+Unknown command: LANGUAGE
+Unknown command: ISADDON
+ANDROID_SWAPCHAIN requested=2520x1680 current=2520x1680 buffer=1680x2520 transform=2
+ANDROID_PACING active=1 initialized=1 target_fps=120 refresh_ns=8333333 library=androidx-2.1.3
+ANDROID_PRESENT images=5 mode=1
+RUNE_ENEMY_SPAWN class=GoblinWarrior health=70
+RUNE_ENDURANCE_BEGIN synthetic=1 health_and_durability_replenished=1
+RUNE_ENCOUNTER frame=60 enemy_health=70 enemy_state=Waiting enemy_anim=w_idleA enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=140.356705
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.826432
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackA rate=4.750000 frame=0.301473
+RUNE_ENCOUNTER frame=120 enemy_health=70 enemy_state=Charging enemy_anim=w_gallopB_weapon enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 distance=124.044418
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.507656
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=180 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=44.003826
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.262367
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=240 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 distance=43.429436
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.539187
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=300 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=43.428448
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.275378
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=360 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Pain player_shield=None shield_health=0 distance=44.133892
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Pain animation=X1_painFront rate=1.800000 frame=0.368548
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=420 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=44.142448
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.241992
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=480 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=44.848858
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=-0.027654
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=540 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 distance=44.941120
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.646190
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=600 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=44.941120
+RUNE_ENDURANCE_ACTIVE frame=600 player_damage=40 enemy_damage=60
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.314007
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=660 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=45.573757
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=-0.059852
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=720 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 distance=45.668030
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.566860
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=780 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=45.667561
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.290788
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=840 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=46.294964
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=-0.070038
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=900 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 distance=46.386383
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.563857
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=960 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=46.385868
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.281106
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=1020 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=47.025818
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=-0.072898
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=1080 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 distance=47.120304
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.587982
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=1140 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=47.119816
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.293075
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=1200 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=47.756638
+RUNE_ENDURANCE_ACTIVE frame=1200 player_damage=120 enemy_damage=150
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=-0.073295
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=1260 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 distance=47.853836
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.536289
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=1320 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=47.853909
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.276341
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=1380 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=48.490715
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=-0.083333
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=1440 enemy_health=70 enemy_state=Pain enemy_anim=Pain enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 distance=48.500160
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.536902
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=1500 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=48.497482
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.277797
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=1560 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Pain player_shield=None shield_health=0 distance=49.132145
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Pain animation=X1_painFront rate=1.800000 frame=0.378419
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=1620 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=49.139069
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.238224
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=1680 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=49.776508
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=-0.021592
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=1740 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 distance=49.867531
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.622766
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=1800 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=49.866699
+RUNE_ENDURANCE_ACTIVE frame=1800 player_damage=180 enemy_damage=240
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.308567
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=1860 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=50.503235
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=-0.062870
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=1920 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 distance=50.593895
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.549939
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=1980 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=50.593483
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.274149
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=2040 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=51.220829
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=-0.066235
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=2100 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 distance=51.317898
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.537122
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=2160 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=51.317318
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.285997
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=2220 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=51.951771
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=-0.065794
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=2280 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Attacking player_shield=None shield_health=0 distance=52.043671
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_StandingAttackAreturn rate=2.714286 frame=0.555878
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=2340 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=52.042816
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=0.276486
+RUNE_FIRE_END weapon=handaxe state=Active
+RUNE_ENCOUNTER frame=2400 enemy_health=70 enemy_state=Fighting enemy_anim=attackB enemy_weapon=goblinaxe enemy_destroyed=0 player_health=100 player_state=PlayerWalking player_proxy=Idle player_shield=None shield_health=0 distance=52.679886
+RUNE_ENDURANCE_ACTIVE frame=2400 player_damage=260 enemy_damage=330
+RUNE_FIRE_BEGIN weapon=handaxe state=PlayerWalking
+RUNE_FIRE_PROXY state=Attacking animation=X1_Idle rate=0.833333 frame=-0.079769
+BOUNDED_RUN_COMPLETE
+Shutting down...
+Saving configurations...
+Closing window...
+Audio device has been shut down

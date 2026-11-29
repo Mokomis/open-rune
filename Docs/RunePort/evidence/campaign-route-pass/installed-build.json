@@ -1,0 +1,11 @@
+{
+  "apk_sha256": "e381c003d8c47b47ef0c1b966e507744d391e3f66fc0cb7dd2315bd1da6b466f",
+  "package": "org.runeclassic.port",
+  "native_resolution": [
+    2520,
+    1680
+  ],
+  "msaa": 4,
+  "two_wall_candidate_deployed": false,
+  "installed_bytes_verified": true
+}

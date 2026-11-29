@@ -1,0 +1,167 @@
+{
+  "layer": "cb2915a SurfaceView[org.runeclassic.port/org.runeclassic.port.MainActivity](BLAST)#2785",
+  "frames": 1630,
+  "seconds": 37.805002433,
+  "presented_fps": 43.08953564774924,
+  "median_ms": 20.833385,
+  "p95_ms": 34.722448,
+  "p99_ms": 41.665989,
+  "max_ms": 41.668905,
+  "intervals_over_50ms": 0,
+  "surface_refresh_period_ns": "6944444",
+  "clock_samples": [
+    {
+      "sample": 0,
+      "gpu_hz": "1225000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "80 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "2476800",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 4,
+      "gpu_hz": "1225000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "78 %",
+      "cpu0_khz": "2016000",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1862400",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 8,
+      "gpu_hz": "1150000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "78 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "2227200",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 12,
+      "gpu_hz": "1225000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "76 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 16,
+      "gpu_hz": "1225000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "77 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 20,
+      "gpu_hz": "1225000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "79 %",
+      "cpu0_khz": "2476800",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 24,
+      "gpu_hz": "1225000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "82 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1497600",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 28,
+      "gpu_hz": "1150000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "84 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "2112000",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 32,
+      "gpu_hz": "1225000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "75 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 36,
+      "gpu_hz": "1225000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "79 %",
+      "cpu0_khz": "2188800",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 40,
+      "gpu_hz": "1225000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "82 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "1651200",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 44,
+      "gpu_hz": "1225000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "81 %",
+      "cpu0_khz": "1747200",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "2476800",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 48,
+      "gpu_hz": "1225000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "78 %",
+      "cpu0_khz": "2188800",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "2112000",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 52,
+      "gpu_hz": "1225000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "78 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "2112000",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 56,
+      "gpu_hz": "1225000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "80 %",
+      "cpu0_khz": "2361600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "3801600"
+    }
+  ],
+  "hwc_fps_lines": [
+    "FPS min:144 max:144 cur:144 TransferTime: 5963us Min TransferTime: 5963us Max TransferTime: 0us AllowedModeSwitch: 15 PanelModeCaps: 0x2 MaxBrightness:4094"
+  ]
+}

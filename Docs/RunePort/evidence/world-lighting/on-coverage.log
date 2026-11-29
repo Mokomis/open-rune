@@ -1,0 +1,12 @@
+RUNE_WORLD_FEATURES code=423
+RUNE_PIXEL_SURFACE kind=baked lights=1
+RUNE_PIXEL_MESH class=Ragnar lights=2
+RUNE_PIXEL_MESH class=DwarfWorkHammer lights=5
+RUNE_PIXEL_MESH class=LegOMeat3 lights=4
+RUNE_PIXEL_MESH class=handaxe lights=2
+RUNE_ENEMY_CLEAR_LANE yaw=12288
+RUNE_ENEMY_SPAWN class=GoblinWarrior health=70
+RUNE_PIXEL_MESH class=GoblinWarrior lights=3
+RUNE_PIXEL_MESH class=GoblinShield lights=3
+RUNE_PIXEL_MESH class=goblinaxe lights=3
+RUNE_PIXEL_MESH class=DebrisFlesh lights=2

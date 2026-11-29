@@ -1,0 +1,7 @@
+{
+  "source": "https://github.com/StevenMXZ/Adreno-Tools-Drivers/releases/tag/v27.0.0-R1",
+  "asset": "Turnip_Gen8_V38.zip",
+  "driver_sha256": "41da037364520e0fe1a2e2fb6d9aa7c0116110daa0ec0c94cbfa6c08a52fd013",
+  "adrenotools": "8fae8ce254dfc1344527e05301e43f37dea2df80",
+  "linkernsbypass": "aa3975893d83ef1bc84c321ec60c65fbf1287887"
+}

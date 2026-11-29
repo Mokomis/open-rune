@@ -1,0 +1,8 @@
+{
+  "reason": "Early isolated test writes changed global save map metadata; save package GUID and LevelInfo establish DM-Hildir for preserved slots0/10.",
+  "before_savegame_section": "MapName10=DeepUnder3\nMapName90=DeepUnder3\nMapName91=DeepUnder1Odin",
+  "after_savegame_section": "MapName10=DM-Hildir\n\nMapName0=DM-Hildir",
+  "normal_slots90_91_absent": true,
+  "readback_matched": true,
+  "save_bytes_unchanged": true
+}

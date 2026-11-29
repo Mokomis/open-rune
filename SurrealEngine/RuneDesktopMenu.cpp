@@ -27,8 +27,14 @@
 #include "RenderDevice/VisualComparison.h"
 #include "Packages/Engine/UPlayer.h"
 #include "Packages/Engine/UViewport.h"
+#ifdef _WIN32
 #include <shellapi.h>
 #include <Xinput.h>
+#else
+#include <spawn.h>
+#include <sys/wait.h>
+extern char** environ;
+#endif
 #include "RuneController.h"
 #include "GameFeedback.h"
 #include "Package/PackageManager.h"
@@ -45,7 +51,23 @@
 namespace RuneDesktopMenu {
 namespace {
 namespace fs=std::filesystem;
-const Colorf gold(0.91f,0.70f,0.38f), ivory(0.94f,0.91f,0.85f), muted(0.66f,0.67f,0.65f);
+uint64_t nowMs(){return (uint64_t)std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();}
+bool replaceFile(const fs::path& from,const fs::path& to){
+#ifdef _WIN32
+ return MoveFileExW(from.c_str(),to.c_str(),MOVEFILE_REPLACE_EXISTING|MOVEFILE_WRITE_THROUGH)!=0;
+#else
+ std::error_code ec;fs::rename(from,to,ec);return !ec;
+#endif
+}
+void openFolder(const fs::path& p){
+#ifdef _WIN32
+ ShellExecuteW(nullptr,L"open",p.c_str(),nullptr,nullptr,SW_SHOWNORMAL);
+#elif defined(__APPLE__)
+ std::string s=p.string();const char* argv[]={"/usr/bin/open",s.c_str(),nullptr};pid_t child=0;
+ if(posix_spawn(&child,"/usr/bin/open",nullptr,nullptr,const_cast<char**>(argv),environ)==0){int st=0;waitpid(child,&st,0);}
+#endif
+}
+const Colorf gold(0.929f,0.741f,0.408f), ivory(0.933f,0.910f,0.859f), muted(0.667f,0.663f,0.639f);
 struct Setting {std::string key,name,hint;std::vector<std::string> choices;int value,initial,minimum,maximum;};
 struct Hit {Rect box;std::string id;std::function<void()> action;};
 class MenuCanvas:public RenderDeviceCanvas {
@@ -71,9 +93,60 @@ public:
  void fillTile(float x,float y,float w,float h,Colorf color) override {
   int a=std::clamp((int)std::round(color.a*255),0,255);auto& t=alphaTiles[a];
   if(!t){uint32_t pixel=(uint32_t)a*0x01010101u;t=createTexture(1,1,&pixel,ImageFormat::B8G8R8A8);}
+  if(a>=255){
+   float u=0,v=0,uw=1,vh=1;
+   if(clipped(x,y,w,h,u,v,uw,vh))drawTileOpaque(t.get(),x,y,w,h,u,v,uw,vh,Colorf(color.r,color.g,color.b,1.0f));
+   return;
+  }
   drawTile(t.get(),x,y,w,h,0,0,1,1,Colorf(color.r,color.g,color.b));
  }
+ void drawAdditive(CanvasTexture* tex,double x,double y,double w,double h,Colorf color){
+  auto o=getOrigin();
+  float sx=gridFit(x+o.x),sy=gridFit(y+o.y),sw=gridFit(w),sh=gridFit(h),u=0,v=0,uw=64,vh=64;
+  if(!clipped(sx,sy,sw,sh,u,v,uw,vh))return;
+  // PF_Translucent uses true additive blending (SRC + DST) so firelight only adds
+  // luminous orange/gold/white glow and never darkens the scene like smoke.
+  drawTileAdditive(tex,sx,sy,sw,sh,u,v,uw,vh,Colorf(color.r*color.a,color.g*color.a,color.b*color.a,1.0f));
+ }
+ void drawGlow(double cx,double cy,double rx,double ry,Colorf color){
+  if(!glowTile){
+   const int N=64;std::vector<uint32_t> px(N*N);
+   for(int y=0;y<N;++y)for(int x=0;x<N;++x){
+    double dx=(x+0.5-N*0.5)/(N*0.5), dy=(y+0.5-N*0.5)/(N*0.5);
+    double d=std::min(1.0,std::sqrt(dx*dx+dy*dy));
+    double a=std::pow(1.0-d,2.2);
+    uint32_t c=uint32_t(std::clamp(int(std::round(a*255.0)),0,255));
+    px[y*N+x]=(255u<<24)|(c<<16)|(c<<8)|c;
+   }
+   glowTile=createTexture(N,N,px.data(),ImageFormat::B8G8R8A8);
+  }
+  drawAdditive(glowTile.get(),cx-rx,cy-ry,rx*2,ry*2,color);
+ }
+ void drawFlame(double baseX,double baseY,double w,double h,double lean,Colorf color){
+  if(!flameTile){
+   const int N=64;std::vector<uint32_t> px(N*N);
+   for(int y=0;y<N;++y)for(int x=0;x<N;++x){
+    // v=0 at tip (top), v=1 at base (bottom)
+    double v=(y+0.5)/double(N);
+    double u=(x+0.5-N*0.5)/(N*0.5);
+    // Teardrop width envelope: pointed tip at top, fuller rounded belly near v=0.72, tapering cleanly at bottom.
+    double width=std::sin(std::pow(v,0.68)*3.14159265);
+    double nx=width>0.01 ? u/width : 10.0;
+    double radial=std::max(0.0,1.0-nx*nx);
+    double vert=std::pow(std::sin(v*3.14159265),0.75);
+    double a=std::pow(radial,1.5)*vert;
+    // Slight warm-to-white core gradient baked into brightness
+    uint32_t r=uint32_t(std::clamp(int(std::round(a*255.0)),0,255));
+    uint32_t g=uint32_t(std::clamp(int(std::round(std::pow(a,1.25)*255.0)),0,255));
+    uint32_t b=uint32_t(std::clamp(int(std::round(std::pow(a,2.1)*255.0)),0,255));
+    px[y*N+x]=(255u<<24)|(r<<16)|(g<<8)|b;
+   }
+   flameTile=createTexture(N,N,px.data(),ImageFormat::B8G8R8A8);
+  }
+  drawAdditive(flameTile.get(),baseX-w*0.5+lean,baseY-h,w,h,color);
+ }
  std::map<int,std::unique_ptr<CanvasTexture>> previews,alphaTiles;
+ std::unique_ptr<CanvasTexture> glowTile,flameTile;
 };
 struct State {
  Engine* game=nullptr;std::unique_ptr<MenuCanvas> canvas;RuneDesktopSession session;RuneDesktopHost host;
@@ -85,15 +158,25 @@ struct State {
  struct Navigation {std::string page,tab,section,focus;int scroll;bool campaign;};
  std::vector<Navigation> history;bool comparing=false;
  double scale=1;Point offset,mouse;float yaw=0,spin=0;bool rotating=false;std::array<bool,11> saveExists{};int latestSave=-1;uint64_t saveScan=0;std::chrono::steady_clock::time_point last=std::chrono::steady_clock::now();
+#ifdef _WIN32
  HANDLE textureProcess=nullptr;
+#endif
  int pendingTextureQuality=0;
  bool chooseTextureQuality=false;
  fs::path config,probe;int probeId=0;std::string lastInvitation;
- HMODULE xinput=nullptr;DWORD (WINAPI *getPad)(DWORD,XINPUT_STATE*)=nullptr;DWORD (WINAPI *setPad)(DWORD,XINPUT_VIBRATION*)=nullptr;int pad=-1;WORD buttons=0;bool leftTrigger=false,rightTrigger=false;int padDirection=0;uint64_t padRepeat=0,rumbleEnd=0;int rumblePriority=-1;std::string dragging;
- ~State(){if(textureProcess)CloseHandle(textureProcess);if(setPad&&pad>=0){XINPUT_VIBRATION zero{};setPad(pad,&zero);}if(xinput)FreeLibrary(xinput);GameFeedback::SetEnabled(false);RuneController::Set({});}
+#ifdef _WIN32
+ HMODULE xinput=nullptr;DWORD (WINAPI *getPad)(DWORD,XINPUT_STATE*)=nullptr;DWORD (WINAPI *setPad)(DWORD,XINPUT_VIBRATION*)=nullptr;WORD buttons=0;
+#endif
+ int pad=-1;bool leftTrigger=false,rightTrigger=false,ctrlDown=false,deathHover=false,deathPressed=false;int padDirection=0;uint64_t padRepeat=0,rumbleEnd=0;int rumblePriority=-1;std::string dragging;
+ ~State(){
+#ifdef _WIN32
+  if(textureProcess)CloseHandle(textureProcess);if(setPad&&pad>=0){XINPUT_VIBRATION zero{};setPad(pad,&zero);}if(xinput)FreeLibrary(xinput);
+#endif
+  GameFeedback::SetEnabled(false);RuneController::Set({});
+ }
  bool laws()const{return page.ends_with("laws");}
  static constexpr int LawHeight=178,LawViewport=674,LawTop=196,LawMax=int(RuneBattleLaws::Entries.size())*LawHeight-LawViewport;
- bool lawLocked(int i)const{auto bit=RuneBattleLaws::Entries[i].bit;bool multi=page=="host-laws"||page=="match-laws";uint32_t mask=page=="match-laws"?RuneBattleLaws::Multiplayer.load():multi?host.laws:campaignLaws;return page=="match-laws"||(!multi&&bit==RuneBattleLaws::Leap)||(multi&&bit==RuneBattleLaws::Tactics)||(bit==RuneBattleLaws::Cross&&!(mask&RuneBattleLaws::Dual));}
+ bool lawLocked(int i)const{auto bit=RuneBattleLaws::Entries[i].bit;bool multi=page=="host-laws"||page=="match-laws";uint32_t mask=page=="match-laws"?RuneBattleLaws::Multiplayer.load():multi?host.laws:campaignLaws;return page=="match-laws"||(!multi&&(bit&RuneBattleLaws::CampaignLocked)!=0)||(multi&&bit==RuneBattleLaws::Tactics)||((bit==RuneBattleLaws::Cross||bit==RuneBattleLaws::DualSwords)&&!(mask&RuneBattleLaws::Dual));}
  void revealLaw(int i){int top=i*LawHeight;if(top<scroll)scroll=top;else if(top+166>scroll+LawViewport)scroll=top+166-LawViewport;scroll=std::clamp(scroll,0,LawMax);}
  // Reuse the silhouettes and 64-unit coordinates of Android's touch-control icons.
  void controlIcon(int id,double x,double y,double scale=1,double rotation=0,Colorf color=ivory,bool mirror=false){
@@ -114,40 +197,147 @@ struct State {
   }
  }
  void lawIcon(int i,double x,double y,bool locked){auto col=locked?muted:ivory;canvas->fillRect({x-40,y-40,80,80},Colorf(.18f,.15f,.11f));auto g=[&](int id,double dx=0,double dy=0,double scale=.88,double rotation=0){controlIcon(id,x+dx,y+dy,scale,rotation,col);};
-  switch(i){case 0:g(5);break;case 1:g(3);break;case 2:g(4,-14,0,.70,-45);g(4,14,0,.70,-45);break;case 3:g(4);controlIcon(4,x,y,.88,0,col,true);break;case 4:g(6);break;case 5:g(3,-8,0,.74);g(6,19,0,.45,90);break;case 6:g(100,0,-5,.85);g(6,0,26,.34,180);break;case 7:g(101);break;case 8:g(2);break;case 9:g(8);break;case 10:g(4);break;case 12:g(2,-8,-8,.65);g(6,18,15,.45);break;default:g(11);break;}
+  switch(i){case 0:g(5);break;case 1:g(3);break;case 2:g(4,-14,0,.70,-45);g(4,14,0,.70,-45);break;case 3:g(4);controlIcon(4,x,y,.88,0,col,true);break;case 4:g(6);break;case 5:g(3,-8,0,.74);g(6,19,0,.45,90);break;case 6:g(100,0,-5,.85);g(6,0,26,.34,180);break;case 7:g(101);break;case 8:g(2);break;case 9:g(8);break;case 10:g(4);break;case 12:g(2,-8,-8,.65);g(6,18,15,.45);break;case 13:g(4,0,0,.92);break;case 14:g(4,-12,0,.72,-20);controlIcon(4,x+12,y,.72,-20,col,true);break;case 15:g(101,0,0,.85);break;default:g(11);break;}
  }
  void controller();
- void scanSaves(){auto now=GetTickCount64();if(now<saveScan+1000)return;saveScan=now;latestSave=-1;fs::file_time_type newest=fs::file_time_type::min();for(int i=0;i<11;++i){auto file=game->packages->GetSaveFolderPath()/("Save"+std::to_string(i)+"."+game->packages->GetSaveExtension());std::error_code ec;saveExists[i]=fs::is_regular_file(file,ec)&&(!commandline->HasArg("","--save-directory")||fs::is_regular_file(game->packages->GetSaveFolderPath()/("Save"+std::to_string(i)+".mapname"),ec));if(saveExists[i]){auto stamp=fs::last_write_time(file,ec);if(!ec&&stamp>newest){newest=stamp;latestSave=i;}}}}
+ void scanSaves(){auto now=nowMs();if(now<saveScan+1000)return;saveScan=now;latestSave=-1;fs::file_time_type newest=fs::file_time_type::min();for(int i=0;i<11;++i){auto file=game->packages->GetSaveFolderPath()/("Save"+std::to_string(i)+"."+game->packages->GetSaveExtension());std::error_code ec;saveExists[i]=fs::is_regular_file(file,ec)&&(!commandline->HasArg("","--save-directory")||fs::is_regular_file(game->packages->GetSaveFolderPath()/("Save"+std::to_string(i)+".mapname"),ec));if(saveExists[i]){auto stamp=fs::last_write_time(file,ec);if(!ec&&stamp>newest){newest=stamp;latestSave=i;}}}}
  std::vector<std::string> category(const std::string&){for(const auto& p:RuneMenuSections())if(p.id==section)return p.keys;return {};}
  bool hostControlled(const std::string& key){return RuneMultiplayer::Active&&(key=="difficulty"||key=="tactics"||key=="kick"||key=="bash"||key=="dualWield"||key=="bloodlustMoves"||key=="normalBloodlust"||key=="physics");}
- std::string dependency(const std::string& key){if(key=="soundRemaster"){std::error_code error;auto root=fs::path(commandline->GetArg("","--sound-pack",(fs::path(game->LaunchInfo.gameRootFolder)/"SoundPacks/OpenRune-Layered-v1").string()));if(!fs::is_regular_file(root/"runtime.json",error))return "Optional sound pack is not installed. Original sounds will be used.";}if((key=="materialMaps"||key=="shadowLights"||key=="materialLighting"||key=="environmentProbes")&&v("pixelLighting")!=2)return "Requires Remastered lighting. Your choice is kept.";if(key=="scalingMethod"&&v("resolution")==0)return "Native resolution bypasses upscaling.";return {};}
+ std::string dependency(const std::string& key){if(key=="soundRemaster"){std::error_code error;auto root=fs::path(commandline->GetArg("","--sound-pack",(fs::path(game->LaunchInfo.gameRootFolder)/"SoundPacks/OpenRune-Layered-v1").string()));if(!fs::is_regular_file(root/"runtime.json",error))return "Optional sound pack is not installed. Original sounds will be used.";}if((key=="materialMaps"||key=="shadowLights"||key=="materialLighting"||key=="environmentProbes")&&v("pixelLighting")!=1)return "Requires Remastered lighting. Your choice is kept.";if(key=="scalingMethod"&&v("resolution")==0)return "Native resolution bypasses upscaling.";return {};}
  Setting& get(const std::string& key){auto i=std::find_if(options.begin(),options.end(),[&](auto& x){return x.key==key;});if(i==options.end())throw std::runtime_error("Unknown setting: "+key);return *i;}
  int v(const std::string& k){return get(k).value;}
  std::shared_ptr<Font> font(int h){auto& f=fonts[h];if(!f)f=Font::Create("Noto Sans",h);return f;}
  void text(double x,double y,const std::string& str,int size=24,Colorf color=ivory,double max=1300){canvas->drawTextEllipsis(font(size),{x,y},Rect(x,y-size,max,size*1.5),str,color);}
  void wrap(double x,double y,const std::string& str,double width,int size=20,int maxLines=4,Colorf color=muted){std::istringstream in(str);std::string word,line;int n=0;while(in>>word){auto next=line.empty()?word:line+" "+word;if(canvas->measureText(font(size),next).width>width&&!line.empty()){text(x,y,line,size,color,width);y+=size*1.35;line=word;if(++n>=maxLines)return;}else line=next;}if(!line.empty())text(x,y,line,size,color,width);}
- void panel(Rect r,float alpha=.90f){canvas->fillRect(r,Colorf(.045f,.057f,.061f,alpha));canvas->line(r.topLeft(),r.topRight(),Colorf(.42f,.33f,.20f));canvas->line(r.bottomLeft(),r.bottomRight(),Colorf(.25f,.22f,.17f));}
+ void cornerOrnaments(Rect r,Colorf col){
+  const double pts[7][2]={{4,27},{17,14},{24,21},{17,28},{5,16},{16,5},{31,20}};
+  for(int corner=0;corner<4;++corner){
+   double ox=(corner%2==0)?r.x:(r.x+r.width), oy=(corner<2)?r.y:(r.y+r.height);
+   double sx=(corner%2==0)?1.0:-1.0, sy=(corner<2)?1.0:-1.0;
+   for(int j=0;j<6;++j)
+    canvas->line({ox+sx*pts[j][0],oy+sy*pts[j][1]},{ox+sx*pts[j+1][0],oy+sy*pts[j+1][1]},col);
+  }
+ }
+ void strokeRect(Rect r,Colorf col,bool thick=false){
+  double inset=1.0;
+  Rect a(r.x+inset,r.y+inset,r.width-2*inset,r.height-2*inset);
+  canvas->line(a.topLeft(),a.topRight(),col);canvas->line(a.bottomLeft(),a.bottomRight(),col);
+  canvas->line(a.topLeft(),a.bottomLeft(),col);canvas->line(a.topRight(),a.bottomRight(),col);
+  if(thick){
+   Rect b(r.x+2.0,r.y+2.0,r.width-4.0,r.height-4.0);
+   canvas->line(b.topLeft(),b.topRight(),col);canvas->line(b.bottomLeft(),b.bottomRight(),col);
+   canvas->line(b.topLeft(),b.bottomLeft(),col);canvas->line(b.topRight(),b.bottomRight(),col);
+  }
+ }
+ void drawMenuFires(){
+  // Exact brazier flame coordinates on the 1536x1024 menu-background.png artwork.
+  struct Fire { double x,y,r,phase; int tongues,embers; };
+  static constexpr Fire fires[]={
+   {1403,582, 92,0.0,5,8}, // foreground right brazier (bowl rim ~y=582)
+   { 770,478, 66,1.3,4,5}, // mid-left statue brazier
+   {1263,562, 56,2.7,4,4}, // mid-right statue brazier
+   {1009,549, 40,4.1,3,3}, // bridge center-left brazier
+   {1148,566, 38,5.4,3,3}, // bridge center-right brazier
+   { 921,495, 22,3.2,2,1}, // distant upper-left brazier
+   {1106,520, 22,6.1,2,1}, // distant upper-right brazier
+  };
+  double t=nowMs()*0.001;
+  for(const auto& f:fires){
+   double p=f.phase;
+   double flick=0.72+0.15*std::sin(t*3.4+p)+0.08*std::sin(t*6.3+p*2.1)+0.05*std::sin(t*10.7+p*3.7);
+   double sway=std::sin(t*2.3+p*1.7)*f.r*0.065;
+   // Warm additive ambient firelight halo on surrounding stone
+   canvas->drawGlow(f.x+sway*0.5,f.y-f.r*0.55,f.r*(1.6+0.22*flick),f.r*(1.35+0.20*flick),Colorf(1.0f,0.40f,0.06f,float(0.28*flick)));
+   // Layered gently flickering flame tongues rising from the brazier bowl
+   for(int k=0;k<f.tongues;++k){
+    double kp=p+k*1.93;
+    double kf=0.66+0.21*std::sin(t*(3.1+k*0.75)+kp)+0.13*std::sin(t*(6.8+k*1.3)+kp*1.7);
+    double spread=(f.tongues>1)?((double(k)/(f.tongues-1))-0.5)*f.r*0.52:0.0;
+    double lean=sway+std::sin(t*(2.7+k*0.6)+kp)*f.r*0.09;
+    double tw=f.r*(0.42+0.13*kf)*(1.0-0.18*std::abs(spread/(f.r*0.3+1.0)));
+    double th=f.r*(1.15+0.50*kf)*(1.0-0.25*std::abs(spread/(f.r*0.3+1.0)));
+    // Outer orange-red tongue
+    canvas->drawFlame(f.x+spread,f.y+f.r*0.06,tw*1.25,th*1.08,lean,Colorf(1.0f,0.48f,0.08f,float(0.52*kf)));
+    // Inner bright yellow-white licking flame
+    canvas->drawFlame(f.x+spread*0.75,f.y+f.r*0.02,tw*0.72,th*0.78,lean*0.7,Colorf(1.0f,0.88f,0.45f,float(0.65*kf)));
+   }
+   // Hot luminous core right at the coals
+   canvas->drawGlow(f.x+sway*0.3,f.y-f.r*0.22,f.r*0.36,f.r*(0.30+0.08*flick),Colorf(1.0f,0.94f,0.62f,float(0.52*flick)));
+   // Bright rising glowing sparks/embers
+   for(int e=0;e<f.embers;++e){
+    double period=2.4+0.55*e;
+    double life=std::fmod(t*0.45+p*0.37+e*0.29,period)/period;
+    double ex=f.x+std::sin(t*1.8+e*2.3+p)*(f.r*0.36*(0.25+life))+(e%2?1:-1)*life*f.r*0.20;
+    double ey=f.y-f.r*0.35-life*f.r*2.5;
+    double fade=std::sin(life*3.14159265);
+    double er=std::max(1.8,f.r*0.036*(1.0-0.55*life));
+    canvas->drawGlow(ex,ey,er*2.2,er*2.2,Colorf(1.0f,0.78f,0.28f,float(0.85*fade)));
+   }
+  }
+  // Pronounced flickering firelight reflection on the wet stone puddle at the Viking's feet
+  double pf1=0.38+0.36*(0.5+0.5*std::sin(t*3.1+0.8))+0.26*(0.5+0.5*std::sin(t*6.5+2.4));
+  double pf2=0.30+0.42*(0.5+0.5*std::sin(t*3.9+2.1))+0.28*(0.5+0.5*std::sin(t*7.8+0.5));
+  double psway=std::sin(t*2.4+1.1)*6.0;
+  canvas->drawGlow(805+psway,896,135*(0.82+0.24*pf1),38*(0.82+0.22*pf1),Colorf(1.0f,0.46f,0.08f,float(0.68*pf1)));
+  canvas->drawGlow(802-psway*0.6,912,82*(0.80+0.28*pf2),20*(0.80+0.25*pf2),Colorf(1.0f,0.86f,0.38f,float(0.82*pf2)));
+  canvas->drawGlow(824+psway*0.8,948,62*(0.82+0.24*pf1),16*(0.82+0.22*pf1),Colorf(1.0f,0.58f,0.14f,float(0.54*pf1)));
+ }
+ void backdropKnotwork(){
+  Colorf bronze(0.267f,0.227f,0.169f);
+  canvas->line({10,0},{10,1024},bronze);canvas->line({11,0},{11,1024},bronze);
+  canvas->line({39,0},{39,1024},bronze);canvas->line({40,0},{40,1024},bronze);
+  for(double y=-50;y<1024;y+=96){
+   const double s1[6][2]={{15,y},{32,y+18},{15,y+37},{32,y+56},{15,y+75},{32,y+94}};
+   const double s2[6][2]={{31,y},{16,y+17},{31,y+34},{16,y+51},{31,y+68},{16,y+85}};
+   for(int j=0;j<5;++j){
+    canvas->line({s1[j][0],s1[j][1]},{s1[j+1][0],s1[j+1][1]},bronze);
+    canvas->line({s2[j][0],s2[j][1]},{s2[j+1][0],s2[j+1][1]},bronze);
+   }
+  }
+ }
+ void panel(Rect r,float alpha=.91f,bool ornament=true){
+  // Matches Android RuneMenuView.Iron panel style: forged iron fill, 4-sided bronze/gold border, 4-corner Norse knotwork.
+  canvas->fillRect(r,Colorf(0.063f,0.078f,0.082f,alpha));
+  canvas->fillRect({r.x+2,r.y+2,std::max(0.0,r.width-4),std::min(r.height*0.33,24.0)},Colorf(0.18f,0.20f,0.21f,0.16f));
+  Colorf border=ornament?Colorf(0.471f,0.376f,0.267f):Colorf(0.243f,0.255f,0.251f);
+  strokeRect(r,border,false);
+  if(ornament && r.width>=120 && r.height>=64)cornerOrnaments(r,border);
+ }
  void button(std::string id,Rect r,const std::string& name,std::function<void()> action,bool selected=false,bool enabled=true){
-  bool hot=focus==id||r.contains(mouse);panel(r,hot?.97f:.83f);if(hot||selected){canvas->fillRect({r.x,r.y,4,r.height},gold);canvas->line(r.topLeft(),r.topRight(),gold);}text(r.x+22,r.y+r.height*.5+9,name,24,enabled?(hot||selected?gold:ivory):muted,r.width-42);if(enabled)hits.push_back({r,std::move(id),std::move(action)});
+  // Matches Android RuneMenuView.Iron button style: forged iron/amber fill, 4-sided border, corner flourishes on active/large buttons, centered Ivory/Gold text.
+  bool hot=enabled&&(focus==id||r.contains(mouse));
+  bool bright=hot||selected;
+  Colorf fill=bright?Colorf(0.220f,0.165f,0.075f,0.89f):Colorf(0.063f,0.078f,0.082f,0.91f);
+  canvas->fillRect(r,fill);
+  canvas->fillRect({r.x+2,r.y+2,std::max(0.0,r.width-4),std::min(r.height*0.33,20.0)},bright?Colorf(0.45f,0.34f,0.16f,0.14f):Colorf(0.18f,0.20f,0.21f,0.14f));
+  Colorf border=bright?gold:Colorf(0.471f,0.376f,0.267f);
+  strokeRect(r,border,bright);
+  if(r.width>=140 && r.height>=58)cornerOrnaments(r,border);
+  int fontSize=25;
+  double maxW=std::max(20.0,r.width-32);
+  double tw=canvas->measureText(font(fontSize),name).width;
+  double tx=tw<maxW?(r.x+(r.width-tw)*0.5):(r.x+16);
+  text(tx,r.y+r.height*.5+9,name,fontSize,enabled?(bright?gold:ivory):muted,maxW);
+  if(enabled)hits.push_back({r,std::move(id),std::move(action)});
  }
  Navigation location()const{return {page,tab,section,focus,scroll,campaign};}
  void go(const std::string& p){if(p=="home")history.clear();else if(p!=page)history.push_back(location());page=p;scroll=0;focus.clear();pressed.clear();message.clear();LogMessage("DESKTOP_MENU page="+p);}
  void openSection(const std::string& id){if(id=="combat"){go(RuneMultiplayer::Active?"match-laws":"campaign-laws");return;}history.push_back(location());section=id;scroll=0;focus.clear();helpKey.clear();}
  void chooseCategory(const std::string& id){while(!history.empty()&&history.back().page=="settings")history.pop_back();tab=id;section.clear();scroll=0;focus.clear();helpKey.clear();}
 
- void save(){auto j=JsonValue::object();j["playerName"]=JsonValue::string(RuneMultiplayer::GetPlayerName());j["normalMovesDefaultV2"]=JsonValue::boolean(true);j["campaignLaws"]=JsonValue::number(campaignLaws);j["hostLaws"]=JsonValue::number(host.laws);j["hostPhysics"]=JsonValue::number(host.physics);for(auto& s:options)j[s.key=="snow"?"snowOverride":s.key]=JsonValue::number(s.value);j["character"]=JsonValue::number(RuneCharacters::Multiplayer);j["campaignCharacter"]=JsonValue::number(RuneCharacters::Campaign);j["lastKey"]=JsonValue::string(session.LastKey);j["hostName"]=JsonValue::string(host.name);auto temp=config;temp+=".tmp";std::ofstream f(temp,std::ios::binary);f<<j.to_json();f.close();if(!f||!MoveFileExW(temp.c_str(),config.c_str(),MOVEFILE_REPLACE_EXISTING|MOVEFILE_WRITE_THROUGH))message="Settings could not be saved.";}
+ void save(){auto j=JsonValue::object();j["playerName"]=JsonValue::string(RuneMultiplayer::GetPlayerName());j["normalMovesDefaultV2"]=JsonValue::boolean(true);j["campaignLaws"]=JsonValue::number(campaignLaws);j["hostLaws"]=JsonValue::number(host.laws);j["hostPhysics"]=JsonValue::number(host.physics);for(auto& s:options)j[s.key=="snow"?"snowOverride":s.key]=JsonValue::number(s.value);j["character"]=JsonValue::number(RuneCharacters::Multiplayer);j["campaignCharacter"]=JsonValue::number(RuneCharacters::Campaign);j["lastKey"]=JsonValue::string(session.LastKey);j["hostName"]=JsonValue::string(host.name);auto temp=config;temp+=".tmp";std::ofstream f(temp,std::ios::binary);f<<j.to_json();f.close();if(!f||!replaceFile(temp,config))message="Settings could not be saved.";}
  void apply(){
   RuneBattleLaws::Campaign=campaignLaws & ~RuneBattleLaws::Leap;
   RuneShadows::RequestedBudget=commandline->GetArgInt("","--shadow-lights",RuneShadows::ChoiceBudget(v("shadowLights")));
   RuneMultiplayer::ShowPlayerNames=v("playerNames");RuneMultiplayer::Diagnostics=v("networkDiagnostics");RuneMultiplayer::AdaptiveSmoothing=v("networkSmoothing");VisualComparison::RequestedUpscale=v("resolution");VisualComparison::RequestedMode=v("bloom");VisualComparison::RequestedClarity=v("sharp")|(v("filter")<<2)|(v("shadow")<<3);
-  int lighting=v("pixelLighting");VisualComparison::RequestedWorldFeatures=v("environment")|(v("hrtf")<<3)|(v("detail")?2:0)|(v("depth")?4:0)|(v("detail")<<4)|(v("depth")<<6)|(lighting==2?768:lighting<<8)|(v("materialMaps")<<10)|(v("water")?2048:0)|(v("water")==2?8192:0)|((v("shadowLights")>0?1:0)<<12)|(v("ambientOcclusion")<<14)|(v("materialLighting")<<16)|(v("environmentProbes")<<17);
-  VisualComparison::RequestedTexturePack=v("texturePack");RuneMenu::Antialias=v("aa");RuneMenu::TargetFps=v("fps");RuneMenu::Pacing=v("pacing");RuneMenu::Master=v("master");RuneMenu::Music=v("music");RuneMenu::Effects=v("effects");RuneMenu::Difficulty=v("difficulty");
+  int lighting=v("pixelLighting");VisualComparison::RequestedWorldFeatures=v("environment")|(v("hrtf")<<3)|(v("detail")?2:0)|(v("depth")?4:0)|(v("detail")<<4)|(v("depth")<<6)|(lighting?768:0)|(v("materialMaps")<<10)|(v("water")?2048:0)|(v("water")==2?8192:0)|((v("shadowLights")>0?1:0)<<12)|(v("ambientOcclusion")<<14)|(v("materialLighting")<<16)|(v("environmentProbes")<<17);
+  VisualComparison::RequestedTexturePack=v("texturePack");RuneMenu::Antialias=v("aa");RuneMenu::CurrentTargetFps=v("fps");RuneMenu::CurrentPacing=v("pacing");RuneMenu::TargetFps=v("fps");RuneMenu::Pacing=v("pacing");RuneMenu::Master=v("master");RuneMenu::Music=v("music");RuneMenu::Effects=v("effects");RuneMenu::Difficulty=v("difficulty");
   RuneHud::Enabled=v("hudStyle")!=0;
   RuneView::FieldOfView=v("fov");RuneView::AutomaticAspect=v("wideView");RunePhysics::RequestedMode=commandline->GetArgInt("","--rune-physics",v("physics"));RuneKick::Enabled=true;RuneBash::Enabled=true;RuneBloodlust::Enabled=true;RuneBloodlust::AllowNormal=true;RuneDualWield::Enabled=true;RuneTactics::Enabled=true;RuneVisualEffects::Enabled=v("fireEffects");RuneGore::Enabled=v("gore");RuneSnow::Mode=v("snow")-1;GameFeedback::SetEnabled(v("rumble")!=0);
   if(comparing){VisualComparison::RequestedMode=0;VisualComparison::RequestedClarity=0;VisualComparison::RequestedWorldFeatures=v("environment")|(v("hrtf")<<3);VisualComparison::RequestedTexturePack=0;RuneVisualEffects::Enabled=false;RuneGore::Enabled=false;RuneSnow::Mode=RuneSnow::Original;}
   if(fullscreen!=(v("fullscreen")!=0)){game->window->ToggleWindowFullscreen(fullscreen?Size(1280,800):Size(game->window->GetNativePixelWidth(),game->window->GetNativePixelHeight()));fullscreen=v("fullscreen")!=0;}
  }
- void change(const std::string& key,int value){if(hostControlled(key))return;comparing=false;auto& s=get(key);s.value=std::clamp(value,s.minimum,s.maximum);if(key=="soundRemaster")message="Restart Open Rune to apply the sound effects setting.";apply();save();LogMessage("DESKTOP_SETTING "+key+"="+std::to_string(s.value));}
+ void change(const std::string& key,int value){if(hostControlled(key))return;comparing=false;auto& s=get(key);int prev=s.value;s.value=std::clamp(value,s.minimum,s.maximum);if(key=="soundRemaster")message="Restart Open Rune to apply the sound effects setting.";if(key=="water"&&(prev==3||s.value==3))message="Restart Open Rune after switching to or from Crest water.";apply();save();LogMessage("DESKTOP_SETTING "+key+"="+std::to_string(s.value));}
  void open(){RuneMenu::Open=true;RuneMenu::Covered=true;if(game->NetworkFocusLost)game->NetworkFocusLost();go("home");}
  void close(){if(title&&!RuneMultiplayer::Active)return;RuneMenu::Open=false;RuneMenu::Covered=false;game->viewport->bShowWindowsMouse()=false;game->window->LockCursor();}
  void ask(const std::string& str,std::function<void()> action,const std::string& label="Confirm"){
@@ -159,6 +349,7 @@ struct State {
   return fs::is_regular_file(textureGame()/"TexturePacks/OpenRune-release/index.tsv",error);
  }
  void startTextureDownload(int quality) {
+#ifdef _WIN32
   const auto folder=fs::u8path(OS::executable_path());
   const auto installer=folder/L"Prepare Textures.ps1";
   std::error_code error;
@@ -183,6 +374,10 @@ struct State {
   textureProcess=process.hProcess;
   pendingTextureQuality=quality;
   message="Preparing WIP textures. You can keep playing.";
+#else
+  (void)quality;
+  message="Automatic WIP texture download is currently Windows/Android only. Place TexturePacks/OpenRune-release in your game folder to enable it.";
+#endif
  }
  void selectTextureArtwork(int quality) {
   chooseTextureQuality=false;focus.clear();pressed.clear();
@@ -191,14 +386,17 @@ struct State {
    change("texturePack",quality);
    return;
   }
+#ifdef _WIN32
   if(textureProcess){
    pendingTextureQuality=quality;
    return;
   }
+#endif
   ask("Download WIP textures? About 9.1 GB on an unmetered connection. Includes both unfinished 2× and 4× tiers. Original stays active while it installs.",
       [this,quality]{startTextureDownload(quality);},"Download");
  }
  void pollTextureDownload(){
+#ifdef _WIN32
   if(!textureProcess||WaitForSingleObject(textureProcess,0)!=WAIT_OBJECT_0)return;
   CloseHandle(textureProcess);textureProcess=nullptr;
   int quality=pendingTextureQuality;pendingTextureQuality=0;
@@ -212,6 +410,7 @@ struct State {
    if(message.starts_with("\xef\xbb\xbf"))message.erase(0,3);
    if(!message.empty()&&message.back()=='\r')message.pop_back();
   }
+#endif
  }
  void request(int action){if((action==7||action==4)&&commandline->HasArg("","--save-directory")){int slot=action==4?10:RuneMenu::Slot.load();if(!fs::is_regular_file(game->packages->GetSaveFolderPath()/("Save"+std::to_string(slot)+".mapname"))){message="This test save is missing its map metadata.";return;}}if(RuneCombat::Request(action)){pending=true;message="Please wait…";}else message="The game is not ready yet.";}
  void chooseName(std::function<void()> next={}){input("Player name · 1–24 characters",RuneMultiplayer::GetPlayerName(),[this,next](std::string name){if(!RuneMultiplayer::SetPlayerName(name))throw std::runtime_error("Use 1–24 letters/numbers, spaces, apostrophe, dot, hyphen or underscore.");save();if(next)next();});}
@@ -231,6 +430,7 @@ struct State {
 };
 std::unique_ptr<State> state;
 void State::controller(){
+#ifdef _WIN32
  if(!getPad)return;DWORD foregroundPid=0;GetWindowThreadProcessId(GetForegroundWindow(),&foregroundPid);
  XINPUT_STATE current{};int found=-1;if(foregroundPid==GetCurrentProcessId())for(int i=0;i<4;++i)if(getPad(i,&current)==ERROR_SUCCESS){found=i;break;}
  if(found!=pad){if(setPad&&pad>=0){XINPUT_VIBRATION zero{};setPad(pad,&zero);}pad=found;rumbleEnd=0;}
@@ -240,19 +440,27 @@ void State::controller(){
  bool menu=RuneMenu::Open;bool lt=found>=0&&current.Gamepad.bLeftTrigger>80,rt=found>=0&&current.Gamepad.bRightTrigger>80;
  if(menu){mapped(XINPUT_GAMEPAD_A,IK_Enter);mapped(XINPUT_GAMEPAD_B,IK_Escape);RuneController::Set({});
   int direction=(next&XINPUT_GAMEPAD_DPAD_UP)||current.Gamepad.sThumbLY>20000?IK_Up:(next&XINPUT_GAMEPAD_DPAD_DOWN)||current.Gamepad.sThumbLY<-20000?IK_Down:(next&XINPUT_GAMEPAD_DPAD_LEFT)||current.Gamepad.sThumbLX<-20000?IK_Left:(next&XINPUT_GAMEPAD_DPAD_RIGHT)||current.Gamepad.sThumbLX>20000?IK_Right:0;
-  auto now=GetTickCount64();if(direction&&(direction!=padDirection||now>=padRepeat)){game->OnWindowKeyDown((EInputKey)direction);game->OnWindowKeyUp((EInputKey)direction);padRepeat=now+(direction==padDirection?160:350);}padDirection=direction;
+  auto now=nowMs();if(direction&&(direction!=padDirection||now>=padRepeat)){game->OnWindowKeyDown((EInputKey)direction);game->OnWindowKeyUp((EInputKey)direction);padRepeat=now+(direction==padDirection?160:350);}padDirection=direction;
  }else{mapped(XINPUT_GAMEPAD_A,IK_Space);mapped(XINPUT_GAMEPAD_B,IK_Ctrl);mapped(XINPUT_GAMEPAD_Y,IK_Q);mapped(XINPUT_GAMEPAD_LEFT_SHOULDER,IK_E);mapped(XINPUT_GAMEPAD_LEFT_THUMB,IK_Ctrl);mapped(XINPUT_GAMEPAD_RIGHT_THUMB,IK_F);
   input(IK_LeftMouse,rightTrigger||(buttons&XINPUT_GAMEPAD_X),rt||(next&XINPUT_GAMEPAD_X));input(IK_RightMouse,leftTrigger,lt);
   auto axis=[](SHORT raw){float a=raw/32767.0f;return std::abs(a)<.22f?0.0f:std::copysign(std::min(1.0f,(std::abs(a)-.22f)/.78f),a);};
   RuneController::Set({axis(current.Gamepad.sThumbLX),axis(current.Gamepad.sThumbLY),axis(current.Gamepad.sThumbRX)*LookScale(),axis(current.Gamepad.sThumbRY)*LookScale()*(InvertLook()?-1:1)});
  }
  buttons=next;leftTrigger=lt;rightTrigger=rt;
- auto pulse=GameFeedback::Poll();auto now=GetTickCount64();if(setPad&&pad>=0){if(pulse.ms&&v("rumble")&&(now>=rumbleEnd||pulse.priority>=rumblePriority)){float strength=v("rumbleStrength")/100.0f;XINPUT_VIBRATION motors{(WORD)(65535*pulse.low*strength),(WORD)(65535*pulse.high*strength)};setPad(pad,&motors);rumbleEnd=now+pulse.ms;rumblePriority=pulse.priority;}else if(rumbleEnd&&(now>=rumbleEnd||!v("rumble")||(menu&&rumblePriority!=100))){XINPUT_VIBRATION zero{};setPad(pad,&zero);rumbleEnd=0;}}
+ auto pulse=GameFeedback::Poll();auto now=nowMs();if(setPad&&pad>=0){if(pulse.ms&&v("rumble")&&(now>=rumbleEnd||pulse.priority>=rumblePriority)){float strength=v("rumbleStrength")/100.0f;XINPUT_VIBRATION motors{(WORD)(65535*pulse.low*strength),(WORD)(65535*pulse.high*strength)};setPad(pad,&motors);rumbleEnd=now+pulse.ms;rumblePriority=pulse.priority;}else if(rumbleEnd&&(now>=rumbleEnd||!v("rumble")||(menu&&rumblePriority!=100))){XINPUT_VIBRATION zero{};setPad(pad,&zero);rumbleEnd=0;}}
+#endif
 }
 void State::draw(){
  hits.clear();auto& c=*canvas;const bool landing=page=="home";
- c.drawImage(landing?home:settings,{0,0,1536,1024});c.fillRect({0,0,1536,1024},Colorf(0,0,0,.20f));
- if(landing){c.drawImage(mark,{84,45,128,128});text(235,125,"OPEN RUNE",64,gold);if(!title||RuneMenu::PlayerDead)text(88,238,RuneMenu::PlayerDead?"FALLEN IN BATTLE":"PAUSED",24,muted);
+ const bool hasOverlay=!modal.empty()||bool(acceptText)||chooseTextureQuality||character>=0;
+ c.drawImage(landing?home:settings,{0,0,1536,1024});
+ if(landing)drawMenuFires();
+ c.fillRect({0,0,1536,1024},Colorf(0,0,0,landing?.20f:.34f));
+ backdropKnotwork();
+ if(!landing && !hasOverlay){c.fillRect({0,902,1536,122},Colorf(0.043f,0.063f,0.067f,0.93f));c.line({0,902},{1536,902},Colorf(0.30f,0.25f,0.18f));}
+ if(hasOverlay){
+  // Modal overlays hide underlying menu buttons completely so nothing bleeds through.
+ } else if(landing){c.drawImage(mark,{84,45,128,128});text(235,125,"OPEN RUNE",64,gold);if(!title||RuneMenu::PlayerDead)text(88,238,RuneMenu::PlayerDead?"FALLEN IN BATTLE":"PAUSED",24,muted);
   double y=title&&!RuneMenu::PlayerDead?234:286;auto item=[&](std::string id,std::string label,std::function<void()> fn){button(id,{84,y,510,75},label,fn);y+=88;};
   if(RuneMultiplayer::Active){item("resume","Return to match",[this]{close();});if(RuneMenu::PlayerDead)item("respawn","Respawn",[this]{RuneMultiplayer::Respawn=true;close();});item("multiplayer","Match & hosting",[this]{go("multiplayer");});}
   else {if(title&&latestSave>=0)item("continue","Continue",[this]{RuneMenu::Slot=latestSave;request(7);});if(!title&&!RuneMenu::PlayerDead)item("resume","Continue",[this]{close();});if(RuneMenu::PlayerDead)item("retry","Retry checkpoint",[this]{request(4);});item("new","New campaign",[this]{go("campaign-new-laws");});item("load","Load game",[this]{go("load");});if(!title&&!RuneMenu::PlayerDead)item("save","Save game",[this]{go("save");});item("multiplayer","Multiplayer",[this]{go("multiplayer");});}
@@ -271,10 +479,10 @@ void State::draw(){
     bool locked=lawLocked(i),checked=(RuneBattleLaws::Effective(mask)&law.bit)!=0;std::string id="law:"+std::to_string(i);bool hot=focus==id||(Rect(84,y,1320,166).contains(mouse)&&mouse.y>=LawTop&&mouse.y<LawTop+LawViewport);
     panel({84,y,1320,166},.96f);if(hot){c.line({84,y},{1404,y},gold);c.fillRect({84,y,4,166},gold);}
     lawIcon(i,140,y+79,locked);text(202,y+43,law.name,28,locked?muted:ivory,1050);
-    std::string constraint=law.bit==RuneBattleLaws::Cross&&!(mask&RuneBattleLaws::Dual)?"Requires dual wield":multiplayer&&law.bit==RuneBattleLaws::Tactics?"Campaign only":!multiplayer&&law.bit==RuneBattleLaws::Leap?"Disabled in campaign":readonly?"Host rule":"";
+    std::string constraint=!multiplayer&&(law.bit&RuneBattleLaws::CampaignLocked)!=0?"Disabled in campaign":(law.bit==RuneBattleLaws::Cross||law.bit==RuneBattleLaws::DualSwords)&&!(mask&RuneBattleLaws::Dual)?"Requires dual wield":multiplayer&&law.bit==RuneBattleLaws::Tactics?"Campaign only":readonly?"Host rule":"";
     wrap(202,y+82,(constraint.empty()?"":constraint+" · ")+law.description,1050,23,3,muted);
     c.fillRect({1280,y+56,74,34},checked?Colorf(.38f,.26f,.14f):Colorf(.15f,.17f,.18f));c.fillRect({checked?1320.0:1286.0,y+60,26,26},locked?muted:checked?gold:ivory);
-    if(!locked)hits.push_back({{84,std::max(y,double(LawTop)),1320,std::min(y+166,double(LawTop+LawViewport))-std::max(y,double(LawTop))},id,[this,multiplayer,law]{if(multiplayer){host.laws^=law.bit;host.normalBloodlust=(host.laws&RuneBattleLaws::Normal)!=0;}else{campaignLaws^=law.bit;campaignLaws&=~RuneBattleLaws::Leap;apply();}save();}});
+    if(!locked)hits.push_back({{84,std::max(y,double(LawTop)),1320,std::min(y+166,double(LawTop+LawViewport))-std::max(y,double(LawTop))},id,[this,multiplayer,law]{if(multiplayer){host.laws^=law.bit;host.normalBloodlust=(host.laws&RuneBattleLaws::Normal)!=0;}else{campaignLaws^=law.bit;campaignLaws&=~RuneBattleLaws::CampaignLocked;apply();}save();}});
    }
    c.popClip();double thumb=double(LawViewport)*LawViewport/(int(RuneBattleLaws::Entries.size())*LawHeight),thumbY=LawTop+(LawViewport-thumb)*scroll/LawMax;c.fillRect({1420,LawTop,8,LawViewport},Colorf(.14f,.16f,.16f));c.fillRect({1420,thumbY,8,thumb},gold);
    text(350,950,readonly?"Rules are set by the host":"Applies to players and eligible enemies",22,muted,580);
@@ -296,9 +504,13 @@ void State::draw(){
     if(section=="campaign")button("campaign-character",{382,410,710,72},"Campaign character & skin",[this]{campaign=true;go("characters");});
     if(section=="gamepad")wrap(402,250,pad>=0?"Controller connected. Left stick moves; right stick looks. A jumps, B crouches, X / RT attacks, LT blocks. Left-stick click uses; Y throws; LB activates Rune Power; right-stick click kicks. Double-tap Block to bash. Start pauses.":"No active controller detected. Connect a controller to use the gamepad bindings. Vibration settings are under Controls → Vibration.",650,25,12);
     if(section=="input")wrap(402,445,"WASD move · mouse look · Space jump · left mouse attack · right mouse block · Ctrl use · Q throw · E Rune Power · F kick · Escape menu",650,23,6);
-    if(section=="vibration")button("test-rumble",{382,470,710,72},"Test vibration",[this]{if(setPad&&pad>=0){XINPUT_VIBRATION motors{(WORD)(v("rumbleStrength")*655), (WORD)(v("rumbleStrength")*655)};setPad(pad,&motors);rumbleEnd=GetTickCount64()+400;rumblePriority=100;}});
+    if(section=="vibration")button("test-rumble",{382,470,710,72},"Test vibration",[this]{
+#ifdef _WIN32
+     if(setPad&&pad>=0){XINPUT_VIBRATION motors{(WORD)(v("rumbleStrength")*655), (WORD)(v("rumbleStrength")*655)};setPad(pad,&motors);rumbleEnd=nowMs()+400;rumblePriority=100;}
+#endif
+    });
     if(section=="updates") {auto r=RuneUpdates::Current();text(402,238,RuneUpdates::Identity(),20,gold,670);wrap(402,290,r.message,650,24,3);button("check-updates",{382,380,340,68},r.busy?"Checking…":"Check for updates",[]{RuneUpdates::Check(true);},false,!r.busy);button("auto-updates",{740,380,352,68},RuneUpdates::Automatic()?"Startup checks: On":"Startup checks: Off",[]{RuneUpdates::SetAutomatic(!RuneUpdates::Automatic());});button("release-page",{382,470,710,68},r.available?"View update & downloads":"Open releases page",[this,r]{if(!RuneUpdates::OpenPage(r.url.empty()?"https://github.com/Mokomis/open-rune/releases":r.url))message="Could not open your browser.";});wrap(402,590,r.notes.empty()?"Only published stable releases are offered. Network protocol and gameplay rules must match the host. Saves, settings and game files are kept separate from updates.":r.notes,650,22,8);}
-    if(section=="support"){button("notices",{382,220,710,76},"Open licenses & notices",[this]{auto p=fs::path(OS::executable_path())/"licenses";ShellExecuteW(nullptr,L"open",p.c_str(),nullptr,nullptr,SW_SHOWNORMAL);});wrap(402,410,"Open Rune · SurrealEngine fork. Requires your original Rune game files. Original assets remain the property of their owners.",650,26,6);}
+    if(section=="support"){button("notices",{382,220,710,76},"Open licenses & notices",[this]{auto p=fs::path(OS::executable_path())/"licenses";openFolder(p);});wrap(402,410,"Open Rune · SurrealEngine fork. Requires your original Rune game files. Original assets remain the property of their owners.",650,26,6);}
     if(!keys.empty())button("restore",{382,912,300,64},"Reset this section",[this]{ask("Reset only the controls in this section? Other settings and layouts are kept.",[this]{for(auto& k:category(tab))if(!hostControlled(k)){auto& option=get(k);option.value=option.initial;}comparing=false;apply();save();});});
    }
    const float fractions[]={1,.75f,.5f,.25f};float fraction=fractions[v("resolution")];panel({708,916,728,58});text(720,950,std::to_string((int)std::round(game->window->GetNativePixelWidth()*fraction))+" × "+std::to_string((int)std::round(game->window->GetNativePixelHeight()*fraction))+" scene  /  "+std::to_string(game->window->GetNativePixelWidth())+" × "+std::to_string(game->window->GetNativePixelHeight())+" display",18,muted,720);
@@ -372,23 +584,23 @@ void State::draw(){
   }else if(page=="about"){
    panel({84,160,1350,700});text(112,220,"Open Rune",40,gold);wrap(112,278,"An independent recreation of Rune using Surreal Engine, with modern rendering, controls and multiplayer. Requires your own original Rune game data. Not affiliated with the original game's owners.",1260,25,4);
    wrap(112,440,"Credits, licenses, third-party notices and applicable source offers are included beside the executable. Original game artwork and data remain subject to their original terms.",1260,24,4);
-   button("notices",{112,620,650,76},"Open licenses & notices folder",[this]{auto p=fs::path(OS::executable_path())/"licenses";if(!fs::is_directory(p))throw std::runtime_error("The licenses folder is missing from this build.");ShellExecuteW(nullptr,L"open",p.c_str(),nullptr,nullptr,SW_SHOWNORMAL);});
+   button("notices",{112,620,650,76},"Open licenses & notices folder",[this]{auto p=fs::path(OS::executable_path())/"licenses";if(!fs::is_directory(p))throw std::runtime_error("The licenses folder is missing from this build.");openFolder(p);});
   }
  }
  if(comparing)button("restore-preview",{1030,94,400,60},"Restore my visuals",[this]{comparing=false;apply();});
  if(!message.empty()) {panel({84,850,946,46});text(100,881,message,20,gold,910);}
  if(session.Busy())text(650,115,session.Message,22,gold,760);
- if(character>=0){hits.clear();c.fillRect({0,0,1536,1024},Colorf(0,0,0,.86f));panel({330,40,876,940});auto& m=openrune::Characters[character];text(390,110,m.name,40,gold,750);drawCharacter(character,skin,{512,139,512,597},true);text(390,779,"Drag to rotate  ·  "+std::string(openrune::skinName({(uint8_t)character,(uint8_t)skin})),23,muted,740);if(m.skins>1)button("skin",{390,810,350,64},"Next skin",[this]{skin=(skin+1)%openrune::Characters[character].skins;});button("choose-skin",{760,810,380,64},"Select warrior",[this]{int packed=character|(skin<<8);if(campaign)RuneCharacters::Campaign=packed;else RuneCharacters::Multiplayer=packed;save();message="Character and skin selected.";character=-1;});button("close-preview",{390,900,350,54},"Back",[this]{character=-1;});}
- if(acceptText){hits.clear();c.fillRect({0,0,1536,1024},Colorf(0,0,0,.88f));panel({220,280,1096,440});text(260,350,editTitle,30,gold,1010);panel({260,390,1016,100});text(280,453,edit+"|",26,ivory,976);text(260,535,"Type to edit · Ctrl+A clears · Ctrl+V pastes · Enter confirms",20,muted,1010);if(!message.empty())text(260,575,message,20,gold,1010);button("input-ok",{950,600,326,68},"Confirm",[this]{confirmInput();});button("input-cancel",{260,600,300,68},"Cancel",[this]{acceptText={};});}
+ if(character>=0){hits.clear();c.fillRect({0,0,1536,1024},Colorf(0,0,0,.92f));panel({330,40,876,940},1.0f);auto& m=openrune::Characters[character];text(390,110,m.name,40,gold,750);drawCharacter(character,skin,{512,139,512,597},true);text(390,779,"Drag to rotate  ·  "+std::string(openrune::skinName({(uint8_t)character,(uint8_t)skin})),23,muted,740);if(m.skins>1)button("skin",{390,810,350,64},"Next skin",[this]{skin=(skin+1)%openrune::Characters[character].skins;});button("choose-skin",{760,810,380,64},"Select warrior",[this]{int packed=character|(skin<<8);if(campaign)RuneCharacters::Campaign=packed;else RuneCharacters::Multiplayer=packed;save();message="Character and skin selected.";character=-1;});button("close-preview",{390,900,350,54},"Back",[this]{character=-1;});}
+ if(acceptText){hits.clear();c.fillRect({0,0,1536,1024},Colorf(0,0,0,.94f));panel({220,280,1096,440},1.0f);text(260,350,editTitle,30,gold,1010);panel({260,390,1016,100},1.0f,false);text(280,453,edit+"|",26,ivory,976);text(260,535,"Type to edit · Ctrl+A clears · Ctrl+V pastes · Enter confirms",20,muted,1010);if(!message.empty())text(260,575,message,20,gold,1010);button("input-ok",{950,600,326,68},"Confirm",[this]{confirmInput();});button("input-cancel",{260,600,300,68},"Cancel",[this]{acceptText={};});}
  if(chooseTextureQuality){
-  hits.clear();c.fillRect({0,0,1536,1024},Colorf(0,0,0,.88f));panel({320,250,896,520});
+  hits.clear();c.fillRect({0,0,1536,1024},Colorf(0,0,0,.94f));panel({320,250,896,520},1.0f);
   text(366,334,"Texture artwork",34,gold);
   for(int i=0;i<3;++i)
    button("texture-choice:"+std::to_string(i),{366,382+84.0*i,800,68},get("texturePack").choices.at(i),
        [this,i]{selectTextureArtwork(i);},v("texturePack")==i);
   button("texture-choices-back",{366,670,310,64},"Cancel",[this]{back();});
  }
- if(!modal.empty()){hits.clear();c.fillRect({0,0,1536,1024},Colorf(0,0,0,.88f));panel({270,300,996,370});wrap(310,380,modal,910,29,4);button("confirm",{890,560,330,68},confirmLabel,[this]{auto fn=confirmed;modal.clear();confirmed={};fn();});button("dismiss",{310,560,330,68},"Cancel",[this]{back();});}
+ if(!modal.empty()){hits.clear();c.fillRect({0,0,1536,1024},Colorf(0,0,0,.94f));panel({270,300,996,370},1.0f);wrap(310,380,modal,910,29,4);button("confirm",{890,560,330,68},confirmLabel,[this]{auto fn=confirmed;modal.clear();confirmed={};fn();});button("dismiss",{310,560,330,68},"Cancel",[this]{back();});}
 }
 }
 
@@ -400,14 +612,16 @@ void Start(Engine& game,bool title){if(!game.LaunchInfo.IsRune())return;RuneUpda
  try{if(fs::is_regular_file(s.config)){auto j=JsonValue::parse(File::read_all_text(s.config.string()));RuneMultiplayer::SetPlayerName(j["playerName"].to_string());for(auto& x:s.options)if(j[x.key=="snow"?"snowOverride":x.key].type()==JsonType::number)x.value=std::clamp(j[x.key=="snow"?"snowOverride":x.key].to_int(),x.minimum,x.maximum);if(!j["normalMovesDefaultV2"].to_boolean())s.get("normalBloodlust").value=1;uint32_t migrated=RuneBattleLaws::DefaultCampaign;
  for(auto pair:{std::pair{"kick",RuneBattleLaws::Kick},{"bash",RuneBattleLaws::Bash},{"dualWield",RuneBattleLaws::Dual},{"tactics",RuneBattleLaws::Tactics},{"normalBloodlust",RuneBattleLaws::Normal}})if(!s.v(pair.first))migrated&=~pair.second;
  if(!s.v("bloodlustMoves"))migrated&=~RuneBattleLaws::Rush;
- s.campaignLaws=j["campaignLaws"].type()==JsonType::number?uint32_t(j["campaignLaws"].to_int())&RuneBattleLaws::All&~RuneBattleLaws::Leap:migrated;
+ s.campaignLaws=j["campaignLaws"].type()==JsonType::number?uint32_t(j["campaignLaws"].to_int())&RuneBattleLaws::All&~RuneBattleLaws::CampaignLocked:migrated;
  if(j["hostLaws"].type()==JsonType::number)s.host.laws=uint32_t(j["hostLaws"].to_int())&RuneBattleLaws::All;
  if(j["hostPhysics"].type()==JsonType::number)s.host.physics=std::clamp(j["hostPhysics"].to_int(),0,2);
  s.host.normalBloodlust=(s.host.laws&RuneBattleLaws::Normal)!=0;
  int multiplayer=j["character"].to_int();if(openrune::validCharacter({(uint8_t)(multiplayer&255),(uint8_t)((multiplayer>>8)&255)}))RuneCharacters::Multiplayer=multiplayer;if(j["campaignCharacter"].type()==JsonType::number){int campaign=j["campaignCharacter"].to_int();if(campaign==-1||openrune::validCharacter({(uint8_t)(campaign&255),(uint8_t)((campaign>>8)&255)}))RuneCharacters::Campaign=campaign;}s.session.LastKey=j["lastKey"].to_string();auto name=j["hostName"].to_string();if(!name.empty())s.host.name=name;}}
  catch(const std::exception& e){s.message="Could not read saved menu settings; using defaults.";LogMessage(e.what());}
+#ifdef _WIN32
  s.xinput=LoadLibraryExW(L"xinput1_4.dll",nullptr,LOAD_LIBRARY_SEARCH_SYSTEM32);
  if(s.xinput){s.getPad=(decltype(s.getPad))GetProcAddress(s.xinput,"XInputGetState");s.setPad=(decltype(s.setPad))GetProcAddress(s.xinput,"XInputSetState");}
+#endif
  s.canvas=std::make_unique<MenuCanvas>(game.window->GetRenderDevice());s.home=Image::LoadResource("menu-background.png");s.settings=Image::LoadResource("settings-background.png");s.mark=Image::LoadResource("open-rune-mark.png");s.fullscreen=game.window->IsFullscreen();
  if(commandline->HasArg("","--desktop-menu-probe")){
   if(!commandline->HasArg("","--save-directory"))throw std::runtime_error("Menu probe requires isolated saves.");
@@ -422,6 +636,10 @@ std::string StatusText(const Engine& game){
  if(!Enabled(game)||!state->v("counter")||RuneMenu::Open)return {};
  auto d=game.window->GetRenderDevice();return "FPS "+std::to_string((int)std::round(VisualComparison::EngineFps.load()))+"  |  "+(d->UpscaleSGSR?"Software ":"Native ")+std::to_string((int)std::round(d->ResolutionScale*100))+"%";
 }
+bool DeathOverlay(const Engine& game,bool& hovered){
+ if(!Enabled(game)||RuneMenu::Open||!RuneMenu::PlayerDead)return false;
+ hovered=state->deathHover;return true;
+}
 void Tick(Engine& game){if(!Enabled(game))return;auto& s=*state;try{
  if(!s.probe.empty()){
   auto command=s.probe/"command.json";
@@ -432,12 +650,16 @@ void Tick(Engine& game){if(!Enabled(game))return;auto& s=*state;try{
    else if(action=="quit")game.quit=true;
   }}
   auto j=JsonValue::object();j["playerName"]=JsonValue::string(RuneMultiplayer::GetPlayerName());j["playerNamesVisible"]=JsonValue::boolean(RuneMultiplayer::ShowPlayerNames);j["inputActive"]=JsonValue::boolean(bool(s.acceptText));j["inputTitle"]=JsonValue::string(s.editTitle);j["inputValue"]=JsonValue::string(s.edit);j["id"]=JsonValue::number(s.probeId);j["page"]=JsonValue::string(s.page);j["section"]=JsonValue::string(s.section);j["tab"]=JsonValue::string(s.tab);j["focus"]=JsonValue::string(s.focus);j["comparing"]=JsonValue::boolean(s.comparing);j["campaignLaws"]=JsonValue::number(s.campaignLaws);j["hostLaws"]=JsonValue::number(s.host.laws);j["effectiveLaws"]=JsonValue::number(RuneBattleLaws::Mask());j["lawsScroll"]=JsonValue::number(s.scroll);j["hostNormalMoves"]=JsonValue::boolean(s.host.normalBloodlust);j["hostMaps"]=JsonValue::array();for(const auto& m:s.host.maps)j["hostMaps"].items().push_back(JsonValue::string(m));j["message"]=JsonValue::string(s.message);j["discovery"]=JsonValue::string(s.session.Message);j["hosting"]=JsonValue::boolean(s.session.Hosting());j["bots"]=JsonValue::number(s.session.BotCount());j["active"]=JsonValue::boolean(RuneMultiplayer::Active);j["status"]=JsonValue::string(RuneMultiplayer::GetStatus());j["hostKey"]=JsonValue::string(s.session.HostKey);j["rows"]=s.session.Rows;j["hits"]=JsonValue::array();for(auto& h:s.hits)j["hits"].items().push_back(JsonValue::string(h.id));j["open"]=JsonValue::boolean(RuneMenu::Open);j["aa"]=JsonValue::number(game.window->GetRenderDevice()->AntialiasMode);j["scale"]=JsonValue::number(game.window->GetRenderDevice()->ResolutionScale);j["shadowBudget"]=JsonValue::number(RuneShadows::Budget(game.window->GetRenderDevice()->WorldFeatures));j["worldFeatures"]=JsonValue::number(game.window->GetRenderDevice()->WorldFeatures);j["character"]=JsonValue::number(RuneCharacters::Multiplayer);j["campaignCharacter"]=JsonValue::number(RuneCharacters::Campaign);j["settings"]=JsonValue::object();for(auto& option:s.options)j["settings"][option.key]=JsonValue::number(option.value);
-  std::ofstream f(s.probe/"state.tmp");f<<j.to_json();f.close();MoveFileExW((s.probe/"state.tmp").c_str(),(s.probe/"state.json").c_str(),MOVEFILE_REPLACE_EXISTING);
+  std::ofstream f(s.probe/"state.tmp");f<<j.to_json();f.close();replaceFile(s.probe/"state.tmp",s.probe/"state.json");
  }
  s.pollTextureDownload();s.scanSaves();s.controller();s.session.Tick();auto invite=s.session.TakeInvite();if(!invite.empty())s.identified([&s,invite]{if(RuneMultiplayer::Join(invite)){s.title=false;s.lastInvitation=invite;s.save();s.close();}else s.message="Already connected to a match.";});
  bool active=RuneMultiplayer::Active;if(active&&!s.wasActive)s.apply();if(s.wasActive&&!active){s.apply();s.title=true;s.open();s.go("multiplayer");s.message=RuneMultiplayer::GetStatus();}s.wasActive=active;
  if(s.pending){int result=RuneCombat::SessionResult.exchange(0);if(result){s.pending=false;if(result==2||result==5){s.title=false;s.close();}else s.message=result==1?"Saved.":result==3?"That save slot is empty.":"Cannot save during a cinematic, after death or in multiplayer.";}}
- bool dead=RuneMenu::PlayerDead;if(dead&&!s.previousDead&&!RuneMenu::Open)s.open();s.previousDead=dead;if(RuneMenu::Open){RuneMenu::Covered=true;game.viewport->bShowWindowsMouse()=true;game.viewport->bWindowsMouseAvailable()=true;game.window->UnlockCursor();}
+ bool dead=RuneMenu::PlayerDead;
+ if(RuneMenu::Open){RuneMenu::Covered=true;game.viewport->bShowWindowsMouse()=true;game.viewport->bWindowsMouseAvailable()=true;game.window->UnlockCursor();s.deathHover=false;s.deathPressed=false;}
+ else if(dead){game.viewport->bShowWindowsMouse()=true;game.viewport->bWindowsMouseAvailable()=true;game.window->UnlockCursor();}
+ else if(s.previousDead){game.viewport->bShowWindowsMouse()=false;game.window->LockCursor();s.deathHover=false;s.deathPressed=false;}
+ s.previousDead=dead;
  auto now=std::chrono::steady_clock::now();float dt=std::min(.05f,std::chrono::duration<float>(now-s.last).count());s.last=now;if(!s.rotating&&s.character>=0){s.yaw+=s.spin*dt;s.spin*=std::exp(-3.0f*dt);}
  }catch(const std::exception& e){s.message=e.what();LogMessage("DESKTOP_MENU_ERROR "+s.message);}}
 bool Draw(Engine& game){if(!Enabled(game)||!RuneMenu::Open)return false;auto& s=*state;auto d=game.window->GetRenderDevice();int w=game.window->GetNativePixelWidth(),h=game.window->GetNativePixelHeight();if(w<=0||h<=0)return true;s.scale=std::min(w/1536.0,h/1024.0);s.offset={(w/s.scale-1536)*.5,(h/s.scale-1024)*.5};s.canvas->configure(w,h,s.scale,s.offset);struct Restore {
@@ -447,15 +669,37 @@ bool Draw(Engine& game){if(!Enabled(game)||!RuneMenu::Open)return false;auto& s=
  d->ResolutionScale=1;d->AdaptiveSharpness=0;d->ShadowLift=0;d->UpscaleSGSR=false;d->VisualEnhanced=false;d->Bloom=false;d->WorldFeatures=0;s.canvas->begin(Colorf(0,0,0));try{s.draw();}catch(...){s.canvas->end();throw;}s.canvas->end();
  if(!s.probe.empty()){auto trigger=s.probe/"capture";if(fs::exists(trigger)){fs::remove(trigger);std::vector<TextureColor> pixels((size_t)w*h);d->ReadPixels(pixels.data());std::ofstream f(s.probe/"frame.ppm",std::ios::binary);f<<"P6\n"<<w<<' '<<h<<"\n255\n";std::vector<char> rgb(pixels.size()*3);size_t i=0;for(auto p:pixels){rgb[i++]=p.R;rgb[i++]=p.G;rgb[i++]=p.B;}f.write(rgb.data(),rgb.size());}}
  return true;}
-bool Mouse(Engine& game,const Point& pos,int action,int key){if(!Enabled(game)||!RuneMenu::Open)return false;auto& s=*state;Point old=s.mouse;s.mouse={pos.x*game.window->GetDpiScale()/s.scale-s.offset.x,pos.y*game.window->GetDpiScale()/s.scale-s.offset.y};
+bool Mouse(Engine& game,const Point& pos,int action,int key){if(!Enabled(game))return false;auto& s=*state;
+ if(!RuneMenu::Open){
+  if(!RuneMenu::PlayerDead)return false;
+  int w=game.window->GetNativePixelWidth(),h=game.window->GetNativePixelHeight();
+  if(w<=0||h<=0)return true;
+  double sc=std::min(w/1536.0,h/1024.0);
+  Point off{(w/sc-1536)*.5,(h/sc-1024)*.5};
+  Point m{pos.x*game.window->GetDpiScale()/sc-off.x,pos.y*game.window->GetDpiScale()/sc-off.y};
+  Rect btn(648,480,240,64);
+  s.deathHover=btn.contains(m);
+  if(action==1&&key==IK_LeftMouse)s.deathPressed=s.deathHover;
+  if(action==2&&key==IK_LeftMouse){
+   bool trigger=s.deathPressed&&s.deathHover;s.deathPressed=false;
+   if(trigger){if(RuneMultiplayer::Active)RuneMultiplayer::Respawn=true;else s.request(4);}
+  }
+  return true;
+ }
+ Point old=s.mouse;s.mouse={pos.x*game.window->GetDpiScale()/s.scale-s.offset.x,pos.y*game.window->GetDpiScale()/s.scale-s.offset.y};
  if(action==0&&s.rotating){float delta=(float)(s.mouse.x-old.x)*.018f;s.yaw+=delta;s.spin=std::clamp(delta*90.0f,-15.0f,15.0f);return true;}
  if(s.laws()&&s.dragging=="laws-scroll"&&(action==0||action==2)){double thumb=double(s.LawViewport)*s.LawViewport/(int(RuneBattleLaws::Entries.size())*s.LawHeight);s.scroll=std::clamp(int((s.mouse.y-s.LawTop-thumb*.5)/(s.LawViewport-thumb)*s.LawMax),0,s.LawMax);if(action==2)s.dragging.clear();return true;}
  if(s.laws()&&action==1&&key==IK_LeftMouse&&Rect(1412,s.LawTop,24,s.LawViewport).contains(s.mouse)){s.dragging="laws-scroll";double thumb=double(s.LawViewport)*s.LawViewport/(int(RuneBattleLaws::Entries.size())*s.LawHeight);s.scroll=std::clamp(int((s.mouse.y-s.LawTop-thumb*.5)/(s.LawViewport-thumb)*s.LawMax),0,s.LawMax);return true;}
  if(action==3){s.scroll=std::clamp(s.scroll+(s.laws()?96:1)*(key==IK_MouseWheelDown?1:-1),0,s.laws()?s.LawMax:100000);return true;}
  if(action==1&&key==IK_LeftMouse){if(s.character>=0&&Rect(460,130,620,620).contains(s.mouse)){s.rotating=true;s.spin=0;return true;}s.pressed.clear();for(auto& h:s.hits)if(h.box.contains(s.mouse)){s.pressed=h.id;s.focus=h.id;break;}}
  if(action==2&&key==IK_LeftMouse){if(s.rotating){s.rotating=false;return true;}for(auto& h:s.hits)if(h.id==s.pressed&&h.box.contains(s.mouse)){auto fn=h.action;s.pressed.clear();try{fn();}catch(const std::exception& e){s.message=e.what();}break;}s.pressed.clear();}return true;}
-bool Key(Engine& game,int key,bool down){if(!Enabled(game))return false;auto& s=*state;if(!RuneMenu::Open){if(key==IK_Escape&&down){s.open();return true;}return false;}if(!down)return true;
- try{if(key==IK_Escape){s.back();return true;}if(s.acceptText){if(key==IK_Backspace&&!s.edit.empty()){unsigned char c;do{c=(unsigned char)s.edit.back();s.edit.pop_back();}while((c&192)==128&&!s.edit.empty());}else if(key==IK_Enter){s.confirmInput();}else if(key==IK_A&&(GetKeyState(VK_CONTROL)&0x8000))s.edit.clear();else if(key==IK_V&&(GetKeyState(VK_CONTROL)&0x8000)){auto text=game.window->GetClipboardText();if(s.edit.size()+text.size()<=4096)s.edit+=text;}return true;}
+bool Key(Engine& game,int key,bool down){if(!Enabled(game))return false;auto& s=*state;if(key==IK_Ctrl)s.ctrlDown=down;if(!RuneMenu::Open){if(key==IK_Escape&&down){s.open();return true;}if(RuneMenu::PlayerDead&&down&&(key==IK_Space||key==IK_Enter)){if(RuneMultiplayer::Active)RuneMultiplayer::Respawn=true;else s.request(4);return true;}return false;}if(!down)return true;
+#ifdef _WIN32
+ const bool ctrl=(GetKeyState(VK_CONTROL)&0x8000)!=0;
+#else
+ const bool ctrl=s.ctrlDown;
+#endif
+ try{if(key==IK_Escape){s.back();return true;}if(s.acceptText){if(key==IK_Backspace&&!s.edit.empty()){unsigned char c;do{c=(unsigned char)s.edit.back();s.edit.pop_back();}while((c&192)==128&&!s.edit.empty());}else if(key==IK_Enter){s.confirmInput();}else if(key==IK_A&&ctrl)s.edit.clear();else if(key==IK_V&&ctrl){auto text=game.window->GetClipboardText();if(s.edit.size()+text.size()<=4096)s.edit+=text;}return true;}
  if(key==IK_PageDown||key==IK_PageUp){s.scroll=std::max(0,s.scroll+(key==IK_PageDown?1:-1)*(s.laws()?500:5));return true;}
  if(s.laws()&&s.focus.starts_with("law:")&&(key==IK_Down||key==IK_Up)){
   int step=key==IK_Down?1:-1,i=std::stoi(s.focus.substr(4))+step;while(i>=0&&i<int(RuneBattleLaws::Entries.size())&&s.lawLocked(i))i+=step;if(i>=0&&i<int(RuneBattleLaws::Entries.size())){s.focus="law:"+std::to_string(i);s.revealLaw(i);s.mouse={-100,-100};return true;}
@@ -470,5 +714,11 @@ bool Key(Engine& game,int key,bool down){if(!Enabled(game))return false;auto& s=
  }
  if(key==IK_Enter||key==IK_Space)for(auto& h:s.hits)if(h.id==s.focus){auto fn=h.action;fn();break;}
  }catch(const std::exception& e){s.message=e.what();}return true;}
-bool Text(Engine& game,const std::string& chars){if(!Enabled(game)||!RuneMenu::Open)return false;auto& s=*state;if(s.acceptText&&!(GetKeyState(VK_CONTROL)&0x8000))for(unsigned char c:chars)if(c>=32&&c!=127&&s.edit.size()<4096)s.edit+=(char)c;return true;}
+bool Text(Engine& game,const std::string& chars){if(!Enabled(game)||!RuneMenu::Open)return false;auto& s=*state;
+#ifdef _WIN32
+ const bool ctrl=(GetKeyState(VK_CONTROL)&0x8000)!=0;
+#else
+ const bool ctrl=s.ctrlDown;
+#endif
+ if(s.acceptText&&!ctrl)for(unsigned char c:chars)if(c>=32&&c!=127&&s.edit.size()<4096)s.edit+=(char)c;return true;}
 }

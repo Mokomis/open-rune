@@ -1,0 +1,56 @@
+Game: Rune Classic (Version: 1.11)
+Loaded Engine settings
+Loaded key bindings
+SHA1Sums of some system files:
+Core.u: 855ddda943e614473ad4d07707745eededf61e16
+Engine.u: 068b818ffbbfa7d698715c1fb727ea521285b3f5
+ANDROID_PACING extension=VK_GOOGLE_display_timing
+RUNE_VULKAN_OVERLAP enabled=1
+Vulkan device: Adreno (TM) 829
+Vulkan device type: integrated gpu
+Vulkan version: 1.4.295 (api) 512.842.44 (driver)
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+Audio device initialized
+Loaded level Entry.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Entry.Mutator0
+Loaded level DM-Hildir.run with game class RuneMultiPlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is DM-Hildir.Mutator1
+Login: Ragnar
+Logged in pawn Ragnar
+RUNE_UPSCALE mode=native scale=1.000000
+RUNE_VISUAL mode=original
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000
+Unknown command: LANGUAGE
+Unknown command: LANGUAGE
+Unknown command: ISADDON
+ANDROID_SWAPCHAIN requested=2520x1680 current=2520x1680 buffer=1680x2520 transform=2
+ANDROID_PACING active=1 initialized=1 target_fps=120 refresh_ns=11111111 library=androidx-2.1.3
+ANDROID_PRESENT images=5 mode=1
+RUNE_WEAPON_BEGIN action=throw class=handaxe
+RUNE_WEAPON_STATE frame=120 state=Active carried=1 attached=1 physics=0 distance=0.000000 equipped=1
+RUNE_WEAPON_STATE frame=180 state=Settling carried=0 attached=0 physics=2 distance=269.722015 equipped=0
+RUNE_WEAPON_STATE frame=240 state=Settling carried=0 attached=0 physics=2 distance=481.916840 equipped=0
+RUNE_WEAPON_STATE frame=300 state=Settling carried=0 attached=0 physics=2 distance=563.344666 equipped=0
+RUNE_WEAPON_STATE frame=360 state=Settling carried=0 attached=0 physics=2 distance=559.730713 equipped=0
+RUNE_WEAPON_STATE frame=420 state=Pickup carried=0 attached=0 physics=0 distance=560.125854 equipped=0
+RUNE_WEAPON_STATE frame=480 state=Pickup carried=0 attached=0 physics=0 distance=560.125854 equipped=0
+RUNE_WEAPON_STATE frame=540 state=Pickup carried=0 attached=0 physics=0 distance=560.125854 equipped=0
+RUNE_WEAPON_STATE frame=600 state=Pickup carried=0 attached=0 physics=0 distance=560.125854 equipped=0
+RUNE_STATS backend=offline-session persistence=none steam_sync=0
+RUNE_WEAPON_STATE frame=660 state=Sleeping carried=0 attached=0 physics=0 distance=560.125854 equipped=1
+RUNE_WEAPON_STATE frame=720 state=Sleeping carried=0 attached=0 physics=0 distance=560.125854 equipped=1
+RUNE_WEAPON_STATE frame=780 state=Sleeping carried=0 attached=0 physics=0 distance=560.125854 equipped=1
+RUNE_WEAPON_STATE frame=840 state=Sleeping carried=0 attached=0 physics=0 distance=560.125854 equipped=1
+RUNE_WEAPON_STATE frame=900 state=Sleeping carried=0 attached=0 physics=0 distance=560.125854 equipped=1
+RUNE_WEAPON_OK action=throw moved=563.344666 picked_up=1 attached=1
+RUNE_WEAPON_STATE frame=960 state=Sleeping carried=0 attached=0 physics=0 distance=560.125854 equipped=1
+RUNE_WEAPON_STATE frame=1020 state=Sleeping carried=0 attached=0 physics=0 distance=560.125854 equipped=1
+RUNE_WEAPON_STATE frame=1080 state=Sleeping carried=0 attached=0 physics=0 distance=560.125854 equipped=1
+BOUNDED_RUN_COMPLETE
+Shutting down...
+Saving configurations...
+Closing window...
+Audio device has been shut down

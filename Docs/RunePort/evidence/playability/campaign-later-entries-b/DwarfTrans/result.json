@@ -1,0 +1,31 @@
+{
+  "map": "DwarfTrans",
+  "passed_entry": true,
+  "observed_seconds": 23.2,
+  "states": [
+    [
+      "DwarfTrans.run",
+      "PlayerWalking"
+    ],
+    [
+      "DwarfTrans.run",
+      "Scripting"
+    ]
+  ],
+  "player_died": false,
+  "presented_fps": 119.29811154750013,
+  "natural_target": null,
+  "reached_target": null,
+  "error": "",
+  "observed_existing_run": false,
+  "msaa_override": 2,
+  "discard_hit_override": null,
+  "inpass_resolve_override": null,
+  "omit_hit_override": null,
+  "coverage": "stationary entry and original scripts; not traversal or complete level validation",
+  "compatibility_warnings": [
+    "Unknown command: ISADDON",
+    "Unknown command: LANGUAGE"
+  ],
+  "native_4x_verified": true
+}

@@ -1,0 +1,20 @@
+PORT 59370
+PORT2 50790
+SERVER_HIT move=1 health=93 id=1
+SERVER_HIT move=2 health=90 id=2
+PASS ENGINE_DUEL_SERVER kick=1 bash=1 final_health=90
+Loaded level DM-Hildir.run with game class RuneMultiPlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=?game=RuneI.RuneMultiPlayer
+Base Mutator is DM-Hildir.Mutator0
+Login: PeerOne
+Logged in pawn Ragnar
+Login: PeerTwo
+Logged in pawn Ragnar
+Getting None, None, None, None
+RUNE_KICK_START actor=Ragnar player=1
+RUNE_KICK_HIT attacker=Ragnar target=Ragnar blocked=0 health_before=100 health_after=93 weight=1.000000
+RUNE_BASH_START actor=Ragnar
+RUNE_BASH_STUN actor=Ragnar
+RUNE_BASH_HIT attacker=Ragnar target=Ragnar blocked=0 stagger=1 resistant=0 health_before=93 health_after=90
+RUNE_BASH_STUN_END actor=Ragnar seconds=0.383333 state=PlayerWalking
+Audio device has been shut down

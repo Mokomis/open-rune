@@ -1,0 +1,27 @@
+Loaded level DM-Hildir.run with game class RuneMultiPlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=?game=RuneI.RuneMultiPlayer
+Base Mutator is DM-Hildir.Mutator0
+Login: Player 1
+Logged in pawn Ragnar
+Login: Player 2
+Logged in pawn Ragnar
+Getting None, None, None, None
+OPEN_RUNE_SERVER_READY players=2 map=DM-Hildir invitations=/var/folders/xm/35tgq_414yj4b_kl17klqhkm0000gn/T/open-rune-android-match-id5dtovt/invitations
+OPEN_RUNE_PLAYER_JOINED id=1
+OPEN_RUNE_PLAYER_JOINED id=2
+OPEN_RUNE_MATCH_STARTED
+RUNE_KICK_START actor=Ragnar player=1
+OPEN_RUNE_ACTION player=1 kind=4 accepted=1
+RUNE_KICK_HIT attacker=Ragnar target=Ragnar blocked=0 health_before=100 health_after=93 weight=1.000000
+OPEN_RUNE_CONTACT move=1 contact=3 health=93
+OPEN_RUNE_ACTION player=1 kind=8 accepted=1
+OPEN_RUNE_ACTION player=1 kind=7 accepted=1
+RUNE_STATS backend=offline-session persistence=none steam_sync=0
+OPEN_RUNE_TEST_DEATH health=0
+OPEN_RUNE_ACTION player=2 kind=9 accepted=1
+OPEN_RUNE_ACTION player=2 kind=1 accepted=1
+OPEN_RUNE_ACTION player=2 kind=7 accepted=1
+OPEN_RUNE_ACTION player=2 kind=6 accepted=1
+OPEN_RUNE_PLAYER_LEFT id=1
+OPEN_RUNE_SERVER_STOP ticks=6878 snapshots=3439 actions=7 contacts=1
+Audio device has been shut down

@@ -1,0 +1,56 @@
+{
+  "hardware75_hud_label_checked": true,
+  "software75_hud_label_checked": true,
+  "menu_explanation_visually_checked": true,
+  "installed_apk_sha256": "b6b156ed39c1a283cd71a5985d7f9cb64acfaabeeccba98d9e8720c3ec6d31da",
+  "save_file_changes_during_handoff": {
+    "files/validation-saves/campaign-village-ledge/Save10.rsa": {
+      "before": "d63dca07098b19c8c85ba2b41dcc6e30b260cf8b29e4986bb29498cd9c9f62bd",
+      "after": "f6dc57a6d16b99168f8056f90ea019c8622e0df608917a45ce3db7d3fc1289bf"
+    },
+    "files/validation-saves/campaign-village-ledge/Save10.rsa.old": {
+      "before": "e986cc06eeb83e2696ae87aa491d536dcb8b5d08864b0fe215c5c0bcbc749cce",
+      "after": "d63dca07098b19c8c85ba2b41dcc6e30b260cf8b29e4986bb29498cd9c9f62bd"
+    }
+  },
+  "preference_changes_during_handoff": {
+    "menu.depth": {
+      "before": [
+        "int",
+        "3",
+        null
+      ],
+      "after": [
+        "int",
+        "2",
+        null
+      ]
+    },
+    "worldFeatures": {
+      "before": [
+        "int",
+        "8183",
+        null
+      ],
+      "after": [
+        "int",
+        "8103",
+        null
+      ]
+    },
+    "menu.detail": {
+      "before": [
+        "int",
+        "3",
+        null
+      ],
+      "after": [
+        "int",
+        "2",
+        null
+      ]
+    }
+  },
+  "preference_or_save_restore_performed": false,
+  "note": "Checkpoint and .old rotated; latest version retained. Before/after archives remain in local outputs/scaling-labels. Other eight save hashes unchanged. Do not claim exact preference or save preservation. Latest Hardware 50%, 4x retained."
+}

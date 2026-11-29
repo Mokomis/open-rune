@@ -1,0 +1,4 @@
+RUNE_UPSCALE mode=native scale=1.000000
+RUNE_WORLD_FEATURES code=167
+RUNE_MENU pacing=1 target_fps=30
+RUNE_ENDURANCE_ACTIVE frame=600 player_damage=360 enemy_damage=30

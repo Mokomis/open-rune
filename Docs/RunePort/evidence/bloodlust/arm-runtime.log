@@ -1,0 +1,12 @@
+BLOOD_LANE -1625.25,1622.65,-213 jumpZ=425 groundSpeed=315 dir=1,0
+BLOOD_LEAP_OK distance=554.564 height=171.073
+CHARGE_GATE state=PlayerWalking physics=1 ready=3 strength=100 active=1 proxy=Idle shield=1 kick=0 bash=0
+CHARGE_RESULT phase=0 state=PlayerWalking physics=1 hits=1 damage=15 travel=187
+BLOOD_CHARGE_OK hits=1 damage=15 travel=187
+BLOOD_BLOCK_OK travel=87
+BLOOD_WALL_OK travel=76
+ENEMY_RAGE health=850 rage=100 hidden=0 eligible=1
+RUNE_PARTICLE_UNSUPPORTED class=WeaponSwipeBlue feature=generic-particle-update
+BLOOD_AI_DECISION_OK
+BLOOD_ENEMY_OK rage gain, charge windup, charge and leap completion
+BLOOD_RUNTIME_OK gates, leap, charge, shield stop, enemy rage, save cancellation

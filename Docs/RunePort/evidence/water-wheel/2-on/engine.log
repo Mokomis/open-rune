@@ -1,0 +1,347 @@
+Game: Rune Classic (Version: 1.11)
+Loaded Engine settings
+Loaded key bindings
+SHA1Sums of some system files:
+Core.u: 855ddda943e614473ad4d07707745eededf61e16
+Engine.u: 068b818ffbbfa7d698715c1fb727ea521285b3f5
+ANDROID_PACING extension=VK_GOOGLE_display_timing
+RUNE_TEXTURE_FILTER requested=8.000000 applied=8.000000
+RUNE_VULKAN_INPASS_RESOLVE enabled=0
+RUNE_VULKAN_OMIT_HIT enabled=1
+RUNE_VULKAN_DISCARD_HIT enabled=0
+RUNE_VULKAN_OVERLAP enabled=1
+Vulkan device: Adreno (TM) 829
+Vulkan device type: integrated gpu
+Vulkan version: 1.4.295 (api) 512.842.44 (driver)
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+RUNE_AUDIO_EFX available=1
+Audio device initialized
+Loaded level Entry.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Entry.Mutator0
+Loaded level Dwarf1wwheel.run with game class SinglePlayerLeather
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Dwarf1wwheel.Mutator1
+Team 0
+Login: Ragnar
+Logged in pawn Ragnar
+All inventory from Ragnar is accepted
+AutoSave Checkpoint at Level Start
+RUNE_UPSCALE mode=native scale=1.000000
+RUNE_WORLD_FEATURES code=8103
+RUNE_CLARITY code=31 sharp=3 shadows=3 anisotropy=16.000000
+RUNE_VISUAL mode=enhanced
+RUNE_MENU msaa=2
+RUNE_MENU pacing=1 target_fps=120
+RUNE_FIXED_VIEW value=-1450 -2000 -650 52200 -3500
+RUNE_AUDIO_HRTF requested=0 active=0 reset=1
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+RUNE_AUDIO_ENV enabled=1 zone=8 wet=0.000000 decay=0.700000
+RUNE_AUDIO_OCCLUSION channel=13 blocked=1
+RUNE_AUDIO_OCCLUSION channel=14 blocked=1
+RUNE_MENU_AUDIO master=100 music=63 effects=75
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000 samples=4
+Unknown command: LANGUAGE
+RUNE_PIXEL_MESH class=Ragnar lights=3
+RUNE_DYNAMIC_SHADOW light=Light188 slot=0 count=2 surfaces=103 actors=1 size=1024
+RUNE_DYNAMIC_SHADOW light=Light201 slot=1 count=2 surfaces=127 actors=0 size=1024
+RUNE_PIXEL_SURFACE kind=baked lights=3
+RUNE_MATERIAL_MAP texture=GothicDwarf.MetalDwarfWall profile=3 size=256x256
+RUNE_MATERIAL_MAP texture=Metals.METAL6_c profile=3 size=128x128
+RUNE_MATERIAL_GENERATED package=rock texture=Rock59b_d size=256x256
+RUNE_MATERIAL_MAP texture=rock.Rock59b_d profile=1 size=256x256
+RUNE_MATERIAL_MAP texture=Metals.METAL19_d profile=3 size=256x256
+RUNE_MATERIAL_MAP texture=Metals.METAL2_c profile=3 size=128x128
+RUNE_MATERIAL_MAP texture=Metals.METAL6_d profile=3 size=256x256
+RUNE_MATERIAL_GENERATED package=rock texture=Rock54_d size=256x256
+RUNE_MATERIAL_MAP texture=rock.Rock54_d profile=1 size=256x256
+RUNE_MATERIAL_GENERATED package=rock texture=stag6 size=256x256
+RUNE_MATERIAL_MAP texture=rock.stag6 profile=1 size=256x256
+RUNE_MATERIAL_GENERATED package=rock texture=Rock62_d size=256x256
+RUNE_MATERIAL_MAP texture=rock.Rock62_d profile=1 size=256x256
+RUNE_MATERIAL_MAP texture=Metals.METAL12_d profile=3 size=256x256
+RUNE_MATERIAL_MAP texture=GothicDwarf.DSTONEFLOOR_151 profile=1 size=256x256
+RUNE_MATERIAL_GENERATED package=rock texture=Rock66_d size=256x256
+RUNE_MATERIAL_MAP texture=rock.Rock66_d profile=1 size=256x256
+RUNE_MATERIAL_MAP texture=Metals.METAL5_d profile=3 size=256x256
+RUNE_MATERIAL_GENERATED package=rock texture=Rock45_d size=256x256
+RUNE_MATERIAL_MAP texture=rock.Rock45_d profile=1 size=256x256
+RUNE_MATERIAL_GENERATED package=rock texture=Rock67b_d size=256x256
+RUNE_MATERIAL_MAP texture=rock.Rock67b_d profile=1 size=256x256
+RUNE_MATERIAL_GENERATED package=rock texture=Rock60_d size=256x256
+RUNE_MATERIAL_MAP texture=rock.Rock60_d profile=1 size=256x256
+RUNE_MATERIAL_MAP texture=MetalDwarf.MPATCHDECAL_01 profile=3 size=256x256
+RUNE_MATERIAL_MAP texture=MetalDwarf.PANEL02 profile=3 size=256x256
+RUNE_MATERIAL_MAP texture=Snowice.Ice3 profile=0 size=256x256
+RUNE_MATERIAL_GENERATED package=rock texture=stag19 size=256x256
+RUNE_MATERIAL_MAP texture=rock.stag19 profile=1 size=256x256
+RUNE_MATERIAL_GENERATED package=rock texture=stag3 size=256x256
+RUNE_MATERIAL_MAP texture=rock.stag3 profile=1 size=256x256
+RUNE_MATERIAL_GENERATED package=rock texture=ROCK43_d size=256x256
+RUNE_MATERIAL_MAP texture=rock.ROCK43_d profile=1 size=256x256
+RUNE_MATERIAL_GENERATED package=rock texture=stag2 size=256x256
+RUNE_MATERIAL_MAP texture=rock.stag2 profile=1 size=256x256
+RUNE_MATERIAL_MAP texture=GothicDwarf.GothStone profile=1 size=256x256
+RUNE_MATERIAL_GENERATED package=Brckston texture=Brck14_d size=256x256
+RUNE_MATERIAL_MAP texture=Brckston.Brck14_d profile=1 size=256x256
+RUNE_MATERIAL_MAP texture=GothicDwarf.Wall07 profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=GothicDwarf.stonewall profile=1 size=256x256
+RUNE_MATERIAL_MAP texture=GothicDwarf.Wall06 profile=4 size=256x256
+RUNE_MATERIAL_MAP texture=Metals.METAL10_d profile=3 size=256x256
+RUNE_MATERIAL_MAP texture=Metals.METAL4_c profile=3 size=128x128
+RUNE_MATERIAL_MAP texture=Metals.METAL1_c profile=3 size=128x128
+RUNE_MATERIAL_MAP texture=Metals.METAL11_c profile=3 size=128x128
+RUNE_MATERIAL_GENERATED package=rock texture=Rock57_d size=256x256
+RUNE_MATERIAL_MAP texture=rock.Rock57_d profile=1 size=256x256
+RUNE_MATERIAL_GENERATED package=rock texture=Rock15_d size=256x256
+RUNE_MATERIAL_MAP texture=rock.Rock15_d profile=1 size=256x256
+RUNE_MATERIAL_MAP texture=Fluid.WATER3_d profile=0 size=128x128
+RUNE_PIXEL_MESH class=manowar lights=6
+RUNE_MATERIAL_MAP texture=Metals.METAL12_c profile=3 size=128x128
+RUNE_MATERIAL_MAP texture=Metals.METAL5_c profile=3 size=128x128
+RUNE_PIXEL_SURFACE kind=dynamic_mover lights=2
+RUNE_MATERIAL_MAP texture=Metals.METAL13_c profile=3 size=128x128
+RUNE_MATERIAL_MAP texture=Metals.METAL16_d profile=3 size=256x256
+RUNE_MATERIAL_MAP texture=Metals.METAL17_d profile=3 size=256x256
+RUNE_MATERIAL_MAP texture=MetalDwarf.PANEL06 profile=3 size=256x256
+RUNE_MATERIAL_MAP texture=Metals.METAL1_d profile=3 size=256x256
+RUNE_PIXEL_MESH class=PineTreeSnow lights=4
+RUNE_MATERIAL_MAP texture=plants.PineTreepine_snow profile=0 size=256x256
+RUNE_PIXEL_MESH class=Lizard lights=4
+RUNE_MATERIAL_MAP texture=creatures.Lizardlizard profile=0 size=128x256
+RUNE_PIXEL_MESH class=VikingShield2 lights=3
+RUNE_MATERIAL_MAP texture=weapons.VikingShieldviking_shield3 profile=3 size=128x128
+RUNE_PIXEL_MESH class=Skull lights=5
+RUNE_MATERIAL_MAP texture=objects.SkullSKULL profile=0 size=128x128
+RUNE_PIXEL_MESH class=Skin lights=0
+RUNE_MATERIAL_MAP texture=MetalDwarf.METALWALL profile=3 size=256x256
+RUNE_PIXEL_MESH class=RuneOfPowerRefill lights=7
+RUNE_MATERIAL_MAP texture=objects.Rune5rune5 profile=0 size=128x128
+RUNE_PIXEL_MESH class=WaterloggedShield lights=3
+RUNE_MATERIAL_MAP texture=weapons.VikingShieldviking_shield profile=3 size=128x128
+RUNE_PIXEL_MESH class=Drum1 lights=4
+RUNE_MATERIAL_MAP texture=objects.Drumdrum profile=0 size=128x128
+RUNE_PIXEL_MESH class=GoblinTorch lights=6
+RUNE_MATERIAL_MAP texture=objects.GoblinTorchgob_torch profile=4 size=128x128
+RUNE_PIXEL_MESH class=BabyCrab lights=4
+RUNE_MATERIAL_MAP texture=creatures.GiantCrabcrab3 profile=4 size=256x256
+RUNE_PIXEL_MESH class=LegOMeat2 lights=4
+RUNE_MATERIAL_MAP texture=objects.LegOMeatleg_o_meat profile=0 size=64x64
+RUNE_PIXEL_MESH class=Keg lights=7
+RUNE_MATERIAL_MAP texture=objects.Barrelbarrel profile=0 size=128x128
+RUNE_PIXEL_MESH class=Tstadt_torchWithFire lights=2
+RUNE_MATERIAL_MAP texture=objects.Tstadt_torchtorch profile=0 size=128x128
+RUNE_PIXEL_MESH class=StoolDwarf lights=8
+RUNE_MATERIAL_MAP texture=objects.DwarfStoolstool profile=4 size=128x128
+RUNE_PIXEL_MESH class=LokiSconce1 lights=8
+RUNE_MATERIAL_MAP texture=objects.LokiSconcedish_antler profile=0 size=128x128
+RUNE_PIXEL_MESH class=HelTorch lights=0
+RUNE_MATERIAL_MAP texture=MetalDwarf.METALFURNACEPAN profile=3 size=256x256
+RUNE_PIXEL_MESH class=pump lights=3
+RUNE_MATERIAL_MAP texture=objects.Triggertrigger profile=0 size=256x256
+RUNE_PIXEL_MESH class=Fruit_Tree lights=4
+RUNE_MATERIAL_MAP texture=plants.Fruit_Treefruittree2 profile=0 size=256x256
+RUNE_PIXEL_MESH class=Bush lights=2
+RUNE_MATERIAL_MAP texture=plants.Bushbush profile=0 size=256x256
+RUNE_PIXEL_MESH class=Sappling lights=3
+RUNE_MATERIAL_MAP texture=plants.Sapplinga profile=0 size=256x256
+RUNE_PIXEL_MESH class=HealthFruit2 lights=5
+RUNE_MATERIAL_MAP texture=objects.Fruitfruit_gr profile=0 size=64x64
+RUNE_PIXEL_MESH class=HealthFruit1 lights=3
+RUNE_MATERIAL_MAP texture=objects.Fruitfruit_red profile=0 size=64x64
+RUNE_MATERIAL_MAP texture=creatures.manowarmowbright profile=0 size=256x256
+RUNE_WATER_BUDGET rendered=1 reused=0 size=512 time=0.000000
+RUNE_WATER_REFLECTION height=-1008.000000 surfaces=638 actors=92
+RUNE_MATERIAL_MAP texture=MetalDwarf.PANEL05 profile=3 size=256x256
+RUNE_MATERIAL_MAP texture=Fluid.WATER8_d profile=0 size=128x128
+Unknown command: LANGUAGE
+Unknown command: ISADDON
+ANDROID_SWAPCHAIN requested=2520x1680 current=2520x1680 buffer=1680x2520 transform=2
+ANDROID_PACING active=1 initialized=1 target_fps=120 refresh_ns=8333333 library=androidx-2.1.3
+ANDROID_PRESENT images=5 mode=1
+RUNE_TEXTURE_FILTER requested=16.000000 applied=16.000000
+RUNE_PARTICLE_UNSUPPORTED class=BubbleSystemOneShot feature=relative-emitter-transform
+RUNE_AUDIO_ENV enabled=1 zone=13 wet=0.250000 decay=0.600000
+RUNE_AUDIO_OCCLUSION channel=10 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_PIXEL_MESH class=DealieFish lights=5
+RUNE_WATER_REFLECTION height=-1008.000000 surfaces=638 actors=89
+RUNE_WATER_REFLECTION height=-1008.000000 surfaces=638 actors=88
+RUNE_MATERIAL_MAP texture=creatures.manowarmowdim profile=0 size=256x256
+RUNE_PIXEL_MESH class=boneclub lights=8
+RUNE_MATERIAL_MAP texture=weapons.GoblinClubgoblin_spikeclub profile=4 size=128x256
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_PIXEL_MESH class=ManowarEffect lights=5
+RUNE_MATERIAL_MAP texture=objects.Hemispheresphere profile=0 size=128x128
+RUNE_AUDIO_OCCLUSION channel=12 blocked=1
+RUNE_AUDIO_OCCLUSION channel=7 blocked=1
+RUNE_AUDIO_OCCLUSION channel=5 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_WATER_BUDGET rendered=120 reused=7 size=512 time=5.837093
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=3 blocked=1
+RUNE_AUDIO_OCCLUSION channel=3 blocked=1
+RUNE_AUDIO_OCCLUSION channel=2 blocked=1
+RUNE_WATER_BUDGET rendered=240 reused=8 size=512 time=10.091599
+RUNE_AUDIO_OCCLUSION channel=2 blocked=1
+RUNE_AUDIO_OCCLUSION channel=2 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=3 blocked=1
+RUNE_AUDIO_OCCLUSION channel=3 blocked=1
+RUNE_AUDIO_OCCLUSION channel=3 blocked=1
+RUNE_AUDIO_OCCLUSION channel=3 blocked=1
+RUNE_AUDIO_OCCLUSION channel=3 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_WATER_BUDGET rendered=360 reused=15 size=512 time=14.724652
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_VULKAN_PROFILE uploads_ms=2.314577 acquire_ms=0.060555 encode_ms=0.032822 submit_ms=0.334406 present_ms=0.371629 fence_ms=6.461161 gpu_interval_ms=28.987114 gpu_wait_ms=0.000654 gpu_scene_ms=27.704827 gpu_present_ms=1.281633 gpu_samples=400
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_RENDER_PROFILE scene_ms=17.287423 unlock_ms=9.799725
+RUNE_PROFILE frames=400 fps=27.510469 mean_ms=36.349799 p50_ms=35.760104 p95_ms=41.461771 pacing_ms=0.000086 tick_ms=9.258859 render_ms=27.090854
+RUNE_PARTICLE_PROFILE tick_ms=1.007461 bounds_ms=0.139830 draw_ms=0.117688
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_WATER_BUDGET rendered=480 reused=25 size=512 time=19.516373
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=3 blocked=1
+RUNE_AUDIO_OCCLUSION channel=3 blocked=1
+RUNE_AUDIO_OCCLUSION channel=3 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=3 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=3 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=3 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=3 blocked=1
+RUNE_AUDIO_OCCLUSION channel=3 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=3 blocked=1
+RUNE_AUDIO_OCCLUSION channel=3 blocked=1
+RUNE_AUDIO_OCCLUSION channel=3 blocked=1
+RUNE_AUDIO_OCCLUSION channel=3 blocked=1
+RUNE_AUDIO_OCCLUSION channel=3 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=3 blocked=1
+RUNE_WATER_BUDGET rendered=600 reused=30 size=512 time=24.264015
+RUNE_AUDIO_OCCLUSION channel=3 blocked=1
+RUNE_AUDIO_OCCLUSION channel=3 blocked=1
+RUNE_AUDIO_OCCLUSION channel=3 blocked=1
+RUNE_AUDIO_OCCLUSION channel=3 blocked=1
+RUNE_AUDIO_OCCLUSION channel=3 blocked=1
+RUNE_AUDIO_OCCLUSION channel=3 blocked=1
+RUNE_AUDIO_OCCLUSION channel=3 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=3 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=3 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=3 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=11 blocked=1
+RUNE_AUDIO_OCCLUSION channel=3 blocked=1
+RUNE_AUDIO_OCCLUSION channel=3 blocked=1
+RUNE_AUDIO_OCCLUSION channel=3 blocked=1
+RUNE_AUDIO_OCCLUSION channel=3 blocked=1
+RUNE_AUDIO_OCCLUSION channel=3 blocked=1
+RUNE_AUDIO_OCCLUSION channel=3 blocked=1

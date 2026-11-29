@@ -1,0 +1,172 @@
+{
+  "combat": {
+    "reference": {
+      "profiles": [
+        "RUNE_VULKAN_PROFILE uploads_ms=0.009942 acquire_ms=0.026033 encode_ms=0.015902 submit_ms=0.148219 present_ms=0.197585 fence_ms=3.434587 gpu_interval_ms=12.968384 gpu_wait_ms=0.000349 gpu_scene_ms=12.272247 gpu_present_ms=0.695789 gpu_samples=600",
+        "RUNE_RENDER_PROFILE scene_ms=7.892550 unlock_ms=3.992463",
+        "RUNE_PROFILE frames=600 fps=72.455368 mean_ms=13.801600 p50_ms=13.628854 p95_ms=15.237656 pacing_ms=0.000073 tick_ms=1.914670 render_ms=11.886857"
+      ],
+      "display": {
+        "layer": "24863f3 SurfaceView[org.runeclassic.port/org.runeclassic.port.MainActivity](BLAST)#2529",
+        "frames": 954,
+        "seconds": 13.182874161,
+        "presented_fps": 72.29076060054791,
+        "median_ms": 13.891354,
+        "p95_ms": 13.892135,
+        "p99_ms": 20.837291,
+        "max_ms": 20.838437,
+        "intervals_over_50ms": 0,
+        "surface_refresh_period_ns": "6944444",
+        "clock_samples": [
+          {
+            "sample": 0,
+            "gpu_hz": "1150000000",
+            "gpu_max_hz": "1225000000",
+            "gpu_busy": "96 %",
+            "cpu0_khz": "2476800",
+            "cpu0_max_khz": "3321600",
+            "cpu6_khz": "1497600",
+            "cpu6_max_khz": "3801600"
+          },
+          {
+            "sample": 4,
+            "gpu_hz": "1150000000",
+            "gpu_max_hz": "1150000000",
+            "gpu_busy": "95 %",
+            "cpu0_khz": "2611200",
+            "cpu0_max_khz": "3321600",
+            "cpu6_khz": "2227200",
+            "cpu6_max_khz": "3801600"
+          },
+          {
+            "sample": 8,
+            "gpu_hz": "1075000000",
+            "gpu_max_hz": "1225000000",
+            "gpu_busy": "95 %",
+            "cpu0_khz": "2841600",
+            "cpu0_max_khz": "3321600",
+            "cpu6_khz": "806400",
+            "cpu6_max_khz": "3801600"
+          },
+          {
+            "sample": 12,
+            "gpu_hz": "1150000000",
+            "gpu_max_hz": "1225000000",
+            "gpu_busy": "94 %",
+            "cpu0_khz": "2611200",
+            "cpu0_max_khz": "3321600",
+            "cpu6_khz": "806400",
+            "cpu6_max_khz": "3801600"
+          },
+          {
+            "sample": 16,
+            "gpu_hz": "1075000000",
+            "gpu_max_hz": "1225000000",
+            "gpu_busy": "94 %",
+            "cpu0_khz": "3129600",
+            "cpu0_max_khz": "3321600",
+            "cpu6_khz": "1862400",
+            "cpu6_max_khz": "3801600"
+          },
+          {
+            "sample": 20,
+            "gpu_hz": "1075000000",
+            "gpu_max_hz": "1225000000",
+            "gpu_busy": "95 %",
+            "cpu0_khz": "3129600",
+            "cpu0_max_khz": "3321600",
+            "cpu6_khz": "806400",
+            "cpu6_max_khz": "3801600"
+          }
+        ],
+        "hwc_fps_lines": [
+          "FPS min:144 max:144 cur:144 TransferTime: 5963us Min TransferTime: 5963us Max TransferTime: 0us AllowedModeSwitch: 15 PanelModeCaps: 0x2 MaxBrightness:4094"
+        ]
+      }
+    },
+    "optimized": {
+      "profiles": [
+        "RUNE_VULKAN_PROFILE uploads_ms=0.008438 acquire_ms=0.023403 encode_ms=0.014866 submit_ms=0.138365 present_ms=0.185854 fence_ms=3.344437 gpu_interval_ms=11.875844 gpu_wait_ms=0.000366 gpu_scene_ms=11.159547 gpu_present_ms=0.715931 gpu_samples=600",
+        "RUNE_RENDER_PROFILE scene_ms=7.037671 unlock_ms=3.849653",
+        "RUNE_PROFILE frames=600 fps=79.692632 mean_ms=12.548212 p50_ms=12.492708 p95_ms=13.559792 pacing_ms=0.000078 tick_ms=1.659251 render_ms=10.888882"
+      ],
+      "display": {
+        "layer": "24863f3 SurfaceView[org.runeclassic.port/org.runeclassic.port.MainActivity](BLAST)#2565",
+        "frames": 1007,
+        "seconds": 13.127697495,
+        "presented_fps": 76.6318694030815,
+        "median_ms": 13.891667,
+        "p95_ms": 13.89224,
+        "p99_ms": 13.892655,
+        "max_ms": 20.838698,
+        "intervals_over_50ms": 0,
+        "surface_refresh_period_ns": "6944444",
+        "clock_samples": [
+          {
+            "sample": 0,
+            "gpu_hz": "1150000000",
+            "gpu_max_hz": "1225000000",
+            "gpu_busy": "95 %",
+            "cpu0_khz": "3129600",
+            "cpu0_max_khz": "3321600",
+            "cpu6_khz": "806400",
+            "cpu6_max_khz": "3801600"
+          },
+          {
+            "sample": 4,
+            "gpu_hz": "1150000000",
+            "gpu_max_hz": "1225000000",
+            "gpu_busy": "95 %",
+            "cpu0_khz": "3033600",
+            "cpu0_max_khz": "3321600",
+            "cpu6_khz": "806400",
+            "cpu6_max_khz": "3801600"
+          },
+          {
+            "sample": 8,
+            "gpu_hz": "1075000000",
+            "gpu_max_hz": "1225000000",
+            "gpu_busy": "95 %",
+            "cpu0_khz": "2841600",
+            "cpu0_max_khz": "3321600",
+            "cpu6_khz": "1017600",
+            "cpu6_max_khz": "2688000"
+          },
+          {
+            "sample": 12,
+            "gpu_hz": "1075000000",
+            "gpu_max_hz": "1225000000",
+            "gpu_busy": "95 %",
+            "cpu0_khz": "2188800",
+            "cpu0_max_khz": "3321600",
+            "cpu6_khz": "806400",
+            "cpu6_max_khz": "3801600"
+          },
+          {
+            "sample": 16,
+            "gpu_hz": "1075000000",
+            "gpu_max_hz": "1225000000",
+            "gpu_busy": "96 %",
+            "cpu0_khz": "1267200",
+            "cpu0_max_khz": "3321600",
+            "cpu6_khz": "1862400",
+            "cpu6_max_khz": "3436800"
+          },
+          {
+            "sample": 20,
+            "gpu_hz": "1150000000",
+            "gpu_max_hz": "1225000000",
+            "gpu_busy": "95 %",
+            "cpu0_khz": "3129600",
+            "cpu0_max_khz": "3321600",
+            "cpu6_khz": "806400",
+            "cpu6_max_khz": "3801600"
+          }
+        ],
+        "hwc_fps_lines": [
+          "FPS min:144 max:144 cur:144 TransferTime: 5963us Min TransferTime: 5963us Max TransferTime: 0us AllowedModeSwitch: 15 PanelModeCaps: 0x2 MaxBrightness:4094"
+        ]
+      }
+    }
+  }
+}

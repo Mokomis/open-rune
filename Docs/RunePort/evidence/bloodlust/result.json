@@ -1,0 +1,34 @@
+{
+  "desktop_runtime": "PASS",
+  "arm_runtime": "PASS",
+  "ai_decision": true,
+  "ordinary_regressions": [
+    "dual",
+    "DarkViking",
+    "GoblinWarrior",
+    "Dwarf"
+  ],
+  "native_resolution": [
+    2520,
+    1680
+  ],
+  "msaa": 4,
+  "touch": {
+    "leap": {
+      "passed": true,
+      "input": "real visible Android touch view dispatch",
+      "full_meter_once": true
+    },
+    "charge": {
+      "passed": true,
+      "input": "real visible Android touch view dispatch",
+      "full_meter_once": true
+    }
+  },
+  "presented_fps": 72.52392775404616,
+  "scope": "Bounded arena and touch checks, local play only; not campaign-wide or sustained combat",
+  "apk_sha256": "7a6c2561dd8e3df6cb4eefcd97ea85a00683c09f0e60f9b3153c102a37e1891b",
+  "handoff": "Fresh isolated DM-Hildir session paused, bloodlust 99%, shield equipped; no automatic touch gestures",
+  "enemy_spawn": "DarkViking at fixture frame 600 after resume",
+  "final_apk_touch_change": "Skip invalidation of unavailable cues; Android view cue-mask checks included"
+}

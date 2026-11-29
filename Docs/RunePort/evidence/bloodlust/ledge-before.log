@@ -1,0 +1,18 @@
+Loaded level DM-Hildir.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=?game=RuneI.RuneSinglePlayer
+Base Mutator is DM-Hildir.Mutator0
+Team 0
+Login: Ragnar
+Logged in pawn Ragnar
+All inventory from Ragnar is accepted
+AutoSave Checkpoint at Level Start
+RUNE_BLOOD_LEAP actor=Ragnar0
+STAIR_LEAP_START y=1124 limit=150
+STAIR_LEAP_RESULT grabbed=0 highest=10.9931 at=-314.353,971.036,-213 state=PlayerWalking
+RUNE_BLOOD_LEAP actor=Ragnar0
+STAIR_LEAP_START y=1200 limit=150
+STAIR_LEAP_RESULT grabbed=0 highest=10.9931 at=-314.353,1047.04,-213 state=PlayerWalking
+RUNE_BLOOD_LEAP actor=Ragnar0
+STAIR_LEAP_START y=1280 limit=300
+STAIR_LEAP_RESULT grabbed=0 highest=10.9931 at=-304.169,980.722,-213 state=PlayerWalking
+Audio device has been shut down

@@ -1,0 +1,6 @@
+{
+  "autonomous_starts": 3,
+  "autonomous_hits": 3,
+  "passed": true,
+  "endurance_health": 1000
+}

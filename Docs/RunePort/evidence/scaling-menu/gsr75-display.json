@@ -1,0 +1,47 @@
+{
+  "layer": "cc6bf2 SurfaceView[org.runeclassic.port/org.runeclassic.port.MainActivity](BLAST)#28011",
+  "frames": 832,
+  "seconds": 6.984654372,
+  "presented_fps": 118.97510681864274,
+  "median_ms": 8.334947,
+  "p95_ms": 8.335313,
+  "p99_ms": 8.335521,
+  "max_ms": 16.670208,
+  "intervals_over_50ms": 0,
+  "surface_refresh_period_ns": "8333333",
+  "clock_samples": [
+    {
+      "sample": 0,
+      "gpu_hz": "1225000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "78 %",
+      "cpu0_khz": "2611200",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "3801600",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 4,
+      "gpu_hz": "1225000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "77 %",
+      "cpu0_khz": "2476800",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "2227200",
+      "cpu6_max_khz": "3801600"
+    },
+    {
+      "sample": 8,
+      "gpu_hz": "1150000000",
+      "gpu_max_hz": "1225000000",
+      "gpu_busy": "77 %",
+      "cpu0_khz": "3129600",
+      "cpu0_max_khz": "3321600",
+      "cpu6_khz": "806400",
+      "cpu6_max_khz": "3801600"
+    }
+  ],
+  "hwc_fps_lines": [
+    "FPS min:120 max:120 cur:120 TransferTime: 5963us Min TransferTime: 5963us Max TransferTime: 0us AllowedModeSwitch: 15 PanelModeCaps: 0x2 MaxBrightness:4094"
+  ]
+}

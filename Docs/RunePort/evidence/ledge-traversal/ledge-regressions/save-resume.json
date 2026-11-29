@@ -1,0 +1,6 @@
+{
+  "case": "save-resume",
+  "passed": true,
+  "frames": 600,
+  "assertion": "RUNE_SAVE_RESUME_OK"
+}

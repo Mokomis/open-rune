@@ -1,0 +1,197 @@
+[
+  {
+    "map": "Goblin2",
+    "passed_entry": true,
+    "observed_seconds": 22.76,
+    "states": [
+      [
+        "Goblin2.run",
+        "PlayerWalking"
+      ],
+      [
+        "Goblin2.run",
+        "Scripting"
+      ]
+    ],
+    "player_died": false,
+    "presented_fps": 119.17028348002749,
+    "natural_target": null,
+    "reached_target": null,
+    "error": "",
+    "observed_existing_run": false,
+    "msaa_override": 2,
+    "discard_hit_override": null,
+    "inpass_resolve_override": null,
+    "omit_hit_override": null,
+    "coverage": "stationary entry and original scripts; not traversal or complete level validation",
+    "compatibility_warnings": [
+      "Unknown command: ISADDON",
+      "Unknown command: LANGUAGE"
+    ],
+    "native_4x_verified": true
+  },
+  {
+    "map": "TrialPit",
+    "passed_entry": true,
+    "observed_seconds": 23.36,
+    "states": [
+      [
+        "TrialPit.run",
+        "Scripting"
+      ]
+    ],
+    "player_died": false,
+    "presented_fps": 118.62153502729726,
+    "natural_target": null,
+    "reached_target": null,
+    "error": "",
+    "observed_existing_run": false,
+    "msaa_override": 2,
+    "discard_hit_override": null,
+    "inpass_resolve_override": null,
+    "omit_hit_override": null,
+    "coverage": "stationary entry and original scripts; not traversal or complete level validation",
+    "compatibility_warnings": [
+      "RUNE_PARTICLE_UNSUPPORTED class=WeaponSwipeBlue feature=generic-particle-update",
+      "Unimplemented: ActorReachable called for unsupported physics mode",
+      "Unknown command: ISADDON",
+      "Unknown command: LANGUAGE"
+    ],
+    "native_4x_verified": true
+  },
+  {
+    "map": "BeetleFly",
+    "passed_entry": true,
+    "observed_seconds": 22.81,
+    "states": [
+      [
+        "BeetleFly.run",
+        "Scripting"
+      ]
+    ],
+    "player_died": false,
+    "presented_fps": 119.16856645147095,
+    "natural_target": null,
+    "reached_target": null,
+    "error": "",
+    "observed_existing_run": false,
+    "msaa_override": 2,
+    "discard_hit_override": null,
+    "inpass_resolve_override": null,
+    "omit_hit_override": null,
+    "coverage": "stationary entry and original scripts; not traversal or complete level validation",
+    "compatibility_warnings": [
+      "Unknown command: ISADDON",
+      "Unknown command: LANGUAGE"
+    ],
+    "native_4x_verified": true
+  },
+  {
+    "map": "ThorApproach",
+    "passed_entry": true,
+    "observed_seconds": 24.06,
+    "states": [
+      [
+        "ThorApproach.run",
+        "PlayerWalking"
+      ]
+    ],
+    "player_died": false,
+    "presented_fps": 119.03952691537353,
+    "natural_target": null,
+    "reached_target": null,
+    "error": "",
+    "observed_existing_run": false,
+    "msaa_override": 2,
+    "discard_hit_override": null,
+    "inpass_resolve_override": null,
+    "omit_hit_override": null,
+    "coverage": "stationary entry and original scripts; not traversal or complete level validation",
+    "compatibility_warnings": [
+      "Unknown command: ISADDON",
+      "Unknown command: LANGUAGE"
+    ],
+    "native_4x_verified": true
+  },
+  {
+    "map": "Thor1",
+    "passed_entry": true,
+    "observed_seconds": 22.83,
+    "states": [
+      [
+        "Thor1.run",
+        "Scripting"
+      ]
+    ],
+    "player_died": false,
+    "presented_fps": 118.96590753756206,
+    "natural_target": null,
+    "reached_target": null,
+    "error": "",
+    "observed_existing_run": false,
+    "msaa_override": 2,
+    "discard_hit_override": null,
+    "inpass_resolve_override": null,
+    "omit_hit_override": null,
+    "coverage": "stationary entry and original scripts; not traversal or complete level validation",
+    "compatibility_warnings": [
+      "Unknown command: ISADDON",
+      "Unknown command: LANGUAGE"
+    ],
+    "native_4x_verified": true
+  },
+  {
+    "map": "THORmap3",
+    "passed_entry": true,
+    "observed_seconds": 22.94,
+    "states": [
+      [
+        "THORmap3.run",
+        "PlayerWalking"
+      ]
+    ],
+    "player_died": false,
+    "presented_fps": 119.64719428688264,
+    "natural_target": null,
+    "reached_target": null,
+    "error": "",
+    "observed_existing_run": false,
+    "msaa_override": 2,
+    "discard_hit_override": null,
+    "inpass_resolve_override": null,
+    "omit_hit_override": null,
+    "coverage": "stationary entry and original scripts; not traversal or complete level validation",
+    "compatibility_warnings": [
+      "Unknown command: ISADDON",
+      "Unknown command: LANGUAGE"
+    ],
+    "native_4x_verified": true
+  },
+  {
+    "map": "ThorMap4A",
+    "passed_entry": true,
+    "observed_seconds": 23.06,
+    "states": [
+      [
+        "ThorMap4A.run",
+        "PlayerWalking"
+      ]
+    ],
+    "player_died": false,
+    "presented_fps": 119.40508408312787,
+    "natural_target": null,
+    "reached_target": null,
+    "error": "",
+    "observed_existing_run": false,
+    "msaa_override": 2,
+    "discard_hit_override": null,
+    "inpass_resolve_override": null,
+    "omit_hit_override": null,
+    "coverage": "stationary entry and original scripts; not traversal or complete level validation",
+    "compatibility_warnings": [
+      "Unknown command: ISADDON",
+      "Unknown command: LANGUAGE"
+    ],
+    "native_4x_verified": true
+  }
+]

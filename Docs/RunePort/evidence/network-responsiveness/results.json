@@ -1,0 +1,53 @@
+{
+  "date": "2026-10-26",
+  "protocol": 10,
+  "snapshot_version": 5,
+  "native_rules": 10,
+  "release_test_groups": 12,
+  "sanitized_test_groups": 12,
+  "engine_melee_cases": 11,
+  "engine_collision_steps": {
+    "moved": 2044,
+    "blocked": 836
+  },
+  "movement_prediction": "grounded walking only; 350 ms/64 step bounded replay",
+  "defense_window": "two server ticks and at least 33 ms; late-defense cutoff stays 33 ms during stalls",
+  "android_gameplay": {
+    "frames": 4668,
+    "worlds": 1600,
+    "contacts": 1,
+    "death": true,
+    "respawn_life": 2,
+    "predicted_frames": 2093,
+    "max_correction_units": 21.8699,
+    "fps_scope": "Not a matched performance result: USB system dialog and death menu covered portions of this run"
+  },
+  "remaining": "Human latency fairness playtest, other locomotion prediction, attack prediction/rewind, broader multiplayer features",
+  "apk_sha256": "700ce8d46a1934c50e0e8d6f02bb988b8c14d633466589d59c7b94027d534075",
+  "android_native_comparison": {
+    "prediction_on": {
+      "presented_fps": 89.10941741656157,
+      "seconds": 13.051370256,
+      "frames": 1164,
+      "p95_ms": 13.885001,
+      "p99_ms": 13.885261,
+      "max_ms": 20.825937,
+      "intervals_over_50ms": 0,
+      "profile": "OPEN_RUNE_CLIENT_PROFILE frames=900 fps=89.207728 mean_ms=11.209791 p95_ms=11.851770 input_ms=0.011716 network_ms=0.167260 presentation_ms=0.290032 render_ms=10.740351 pacing_ms=0.000432 entities=27 camera=-1714.423218,1713.299194,-178.000000,57032,0 world_features=8103 msaa=2 scale=1.000000"
+    },
+    "prediction_off": {
+      "presented_fps": 89.36675637667206,
+      "seconds": 13.05854713,
+      "frames": 1168,
+      "p95_ms": 13.885155,
+      "p99_ms": 13.885313,
+      "max_ms": 20.827136,
+      "intervals_over_50ms": 0,
+      "profile": "OPEN_RUNE_CLIENT_PROFILE frames=900 fps=89.033335 mean_ms=11.231748 p95_ms=11.992552 input_ms=0.010622 network_ms=0.086477 presentation_ms=0.177246 render_ms=10.956841 pacing_ms=0.000563 entities=27 camera=-1714.423218,1713.299194,-178.000000,57032,0 world_features=8103 msaa=2 scale=1.000000"
+    },
+    "settings": "2520x1680, native 100%, 4x MSAA, world effects 8103, 144 Hz panel; same fixed camera"
+  },
+  "normal_save_hashes_preserved": true,
+  "preferences_hash_preserved": true,
+  "refresh_rule_preserved": true
+}

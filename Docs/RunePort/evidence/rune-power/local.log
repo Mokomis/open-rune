@@ -1,0 +1,6 @@
+RUNE_POWER_PICKUP_BEGIN state=Pickup valid=1 maximum=100 value=100.000000
+RUNE_POWER_PICKUP_AFTER maximum=200 meter=200
+RUNE_POWER_PICKUP_OK maximum_before=100 maximum_after=200 meter=200
+RUNE_POWER_ACTIVATE key=E meter_before=200 cost=25
+RUNE_POWER_ACTIVATION_OK meter_after=175 powered=1
+RUNE_POWER_REFILL_OK meter_before=175 meter_after=200

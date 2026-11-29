@@ -1,0 +1,14 @@
+{
+  "fixture": "dual",
+  "platform": "Android + macOS",
+  "latency_each_way_ms": 0,
+  "expected_observed_mask": 7,
+  "profiles": [
+    [
+      "OPEN_RUNE_CLIENT_PROFILE frames=900 fps=59.457904 mean_ms=16.818622 p95_ms=18.135334 input_ms=0.132242 network_ms=0.276886 presentation_ms=0.381382 render_ms=15.893215 pacing_ms=0.134897 entities=40 camera=443.625000,297.375000,78.000000,49152,0 world_features=0 msaa=2 scale=1.000000"
+    ],
+    [
+      "OPEN_RUNE_CLIENT_PROFILE frames=900 fps=96.418013 mean_ms=10.371506 p95_ms=11.091407 input_ms=0.006147 network_ms=0.117744 presentation_ms=0.174952 render_ms=9.980180 pacing_ms=0.092484 entities=40 camera=443.625000,-147.625000,78.000000,16384,0 world_features=8103 msaa=2 scale=1.000000"
+    ]
+  ]
+}

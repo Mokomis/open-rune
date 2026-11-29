@@ -1,0 +1,62 @@
+{
+  "date": "2026-10-26",
+  "host": "Darwin",
+  "machine": "arm64",
+  "dependency": {
+    "name": "Mbed TLS",
+    "version": "3.6.7",
+    "archive_sha256": "a7e8bcbec0e6f761b4af24f25677626b35f762f68eef79c08677a363212d11f6"
+  },
+  "validation": {
+    "ctest_groups": 7,
+    "security_clock_checks": 16238,
+    "contract_checks": 1495,
+    "security_mutations_detected": 4,
+    "foundation_mutations_detected": 4,
+    "android": "ARM64/API 28 cross-build passed; ADB reported no connected devices; not executed"
+  },
+  "fuzz": {
+    "security": {
+      "number_of_executed_units": "408257",
+      "average_exec_per_sec": "13169",
+      "new_units_added": "181",
+      "slowest_unit_time_sec": "0",
+      "peak_rss_mb": "378"
+    },
+    "protocol": {
+      "number_of_executed_units": "44199",
+      "average_exec_per_sec": "2762",
+      "new_units_added": "81",
+      "slowest_unit_time_sec": "0",
+      "peak_rss_mb": "548"
+    }
+  },
+  "sources": {
+    "Network/CMakeLists.txt": "ef8155a8b6bdf423a66c16e4907499194502a68306b5dabaaac3c6c96f775659",
+    "Network/README.md": "e010153b96af2d5fb5ee54a305959e7bf86bcd41827ee57f3c017077abc5bbdd",
+    "Network/include/openrune/net/ClockSync.h": "37e8c691e2097b2e60fd1259db2703d2f8c1bc53a6d522cf622bc6b170b03321",
+    "Network/include/openrune/net/Protocol.h": "231a5f6995555c85d148e5cb1514a3f77e6e19b5238efb2b88f51b2ba4619b00",
+    "Network/include/openrune/net/SecureChannel.h": "42dd65acda59e631eb5366882e670548bb55f5e50ecf6db027a370e55698fae1",
+    "Network/include/openrune/net/SecureSession.h": "1d79462f5d961a17b5eff2b0007fc9206e40107a20aad24f7147cac9bb5a0ba6",
+    "Network/include/openrune/net/Transport.h": "4788233020a0b8e8040cc2ea2d84282dc2f48e33b28f92c537144ae829bbd573",
+    "Network/src/ClockSync.cpp": "b6f64e3f33c6e83f2cfa31f146125dc5c823c846626964e1480a1b566db284d1",
+    "Network/src/Protocol.cpp": "c123679f6ad4720d680ba0fdb354a6c241f4b08d9ce652af947ba097cc02d955",
+    "Network/src/SecureChannel.cpp": "0065b7505a998214bb9529e8d3840ad1f62b15dc6fb6ac63e78245dcc40c75ca",
+    "Network/src/SecureSession.cpp": "86669302410da3920963ad653e58aecfbe701816f3d63590715b6024936c7f4f",
+    "Network/src/Transport.cpp": "6eeed7edbfc6d79e89552ef24db3c6347ea088db65d791f7d8606d0658ec4124",
+    "Network/tests/FuzzDecode.cpp": "99c7bdbc75325805678d782ec88b2bf2507c8335714413edb47aa517f34fe21c",
+    "Network/tests/FuzzSecurity.cpp": "7e967144a739410eadb5c6bcbed4b75fd2dcadcc39756f0a91552ee4d692954a",
+    "Network/tests/NetTests.cpp": "4f8b05fde474e12a499b2c2d497a1683b4d78dc15be103dba41281d4b98e971e",
+    "Network/tests/SecurityTests.cpp": "f3e370eee4974b74ce69498ff556938ab71eecc1f333ef943e856299a744912c",
+    "Network/tests/UdpPeer.cpp": "d23e406748aa582de64a0c66e9eae6abc147d2454e3d68a32495780121010f7c",
+    "Network/tests/mutation_smoke.py": "ddb4624308c059394f8d5aa34300e5832229300c9191d04253631f1e9a01a83e",
+    "Network/tests/security_mutations.py": "5ba95267bc65b1f90122998a967bce2f3cc2ffd9d1ec2ab2e751def0203df775",
+    "Network/tests/udp_loopback.py": "433adebbae89d949d8ba07182b4ae99adf4b5b87c060dd2a1d5658eab48a154a",
+    "Network/tests/wire_reference.py": "f1f863a8dad42a590b34ab9d657e309bb88df1c8715b7bdd8d1f1782a6ced0f5",
+    "Network/thirdparty-notices/Everest-README.md": "96a16739f1453480c84b1c787f0d48ea15c1d307af0a2e9baea4d98b0f1d83f2",
+    "Network/thirdparty-notices/MbedTLS-LICENSE.txt": "9b405ef4c89342f5eae1dd828882f931747f71001cfba7d114801039b52ad09b",
+    "Network/thirdparty-notices/MbedTLS-framework-LICENSE.txt": "11402351e38392230bb8934ba1095c0c0049a296c0f8821f76e4672dff54b490",
+    "Network/thirdparty-notices/README.md": "e3c68d2a6022f19d2e35bb91648c41d32f45712bcf7f8cc8939ecebd2132ae7f",
+    "Network/thirdparty-notices/p256-m-README.md": "9708f7be7a7775254eacf8d7b3b2961e0905d203bda67c8be95e61c471664e39"
+  }
+}

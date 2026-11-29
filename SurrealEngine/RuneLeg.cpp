@@ -281,9 +281,11 @@ void Draw(VisibleFrame* frame){
  std::set<int> seen;auto texture=RuneEffects::Texture(0,false);int count=0;
  for(auto* a:engine->Level->Actors){auto* p=UObject::TryCast<UPawn>(a);int side=Missing(p);if(side<0 || p->bHidden() || length(p->Location()-frame->ViewLocation.xyz())>1200 || ++count>24)continue;
   seen.insert(p->Index);auto& w=wounds[p->Index];if(w.pawn!=p)w={p,now,now};auto r=anatomy(p);if(!r.valid)continue;auto* m=UObject::Cast<USkelModel>(GetRuneDisplayMesh(p));auto bones=m->ActorJointMatrices(p);auto world=GetRuneMeshToWorld(p);auto hip=Point(world*bones[r.hip[side]]),knee=Point(world*bones[r.knee[side]]);auto axis=knee-hip;if(length(axis)<.01f)continue;axis=normalize(axis);
-  vec3 u=normalize(std::abs(axis.z)<.9f?cross(axis,vec3(0,0,1)):cross(axis,vec3(0,1,0))),v=cross(axis,u);vec3 color=RuneBloodPresentation::BloodColor();
+  vec3 u=normalize(std::abs(axis.z)<.9f?cross(axis,vec3(0,0,1)):cross(axis,vec3(0,1,0))),v=cross(axis,u);
+  const bool ichor=RuneBreath::IchorUndead(p);
+  vec3 color=ichor?RuneBloodPresentation::IchorColor():RuneBloodPresentation::BloodColor();
   auto name=p->Class->Name.ToString();if(name.find("Sark")!=std::string::npos)color={.055f,.24f,.025f};
-  if(frame->EffectQuadBudget>0)RuneEffects::Quad(frame,texture,hip+axis*2.f,u*(6.f*p->DrawScale()),v*(7.f*p->DrawScale()),color*.65f,1,PF_Highlighted);
+  if(frame->EffectQuadBudget>0)RuneEffects::Quad(frame,texture,hip+axis*2.f,u*(6.f*p->DrawScale()),v*(7.f*p->DrawScale()),ichor?color:color*.65f,1,PF_Highlighted);
   if(now>=w.dropAt){w.dropAt=now+.3;if(drops.size()<48)drops.push_back({hip+axis*3.f,axis*18.f+p->Velocity()*.1f+vec3(0,0,-25),color,now});}
   if(now>=w.markAt){w.markAt=now+(length(p->Velocity().xy())>15?.6:1.5);RuneGore::BleedMark(hip,color);}
  }

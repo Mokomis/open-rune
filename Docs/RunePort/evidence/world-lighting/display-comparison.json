@@ -1,0 +1,44 @@
+[
+  {
+    "per_pixel": false,
+    "native": true,
+    "msaa": 4,
+    "display": {
+      "layer": "cc6bf2 SurfaceView[org.runeclassic.port/org.runeclassic.port.MainActivity](BLAST)#25369",
+      "frames": 1709,
+      "seconds": 14.279458432,
+      "presented_fps": 119.6123794283685,
+      "median_ms": 8.331094,
+      "p95_ms": 8.331458,
+      "p99_ms": 8.331563,
+      "max_ms": 16.662343,
+      "intervals_over_50ms": 0,
+      "surface_refresh_period_ns": "8333333",
+      "clock_samples": [],
+      "hwc_fps_lines": [
+        "FPS min:120 max:120 cur:120 TransferTime: 5963us Min TransferTime: 5963us Max TransferTime: 0us AllowedModeSwitch: 15 PanelModeCaps: 0x2 MaxBrightness:4094"
+      ]
+    }
+  },
+  {
+    "per_pixel": true,
+    "native": true,
+    "msaa": 4,
+    "display": {
+      "layer": "cc6bf2 SurfaceView[org.runeclassic.port/org.runeclassic.port.MainActivity](BLAST)#25405",
+      "frames": 1716,
+      "seconds": 14.396666452,
+      "presented_fps": 119.12479918306022,
+      "median_ms": 8.331406,
+      "p95_ms": 8.331927,
+      "p99_ms": 8.332135,
+      "max_ms": 16.663541,
+      "intervals_over_50ms": 0,
+      "surface_refresh_period_ns": "8333333",
+      "clock_samples": [],
+      "hwc_fps_lines": [
+        "FPS min:120 max:120 cur:120 TransferTime: 5963us Min TransferTime: 5963us Max TransferTime: 0us AllowedModeSwitch: 15 PanelModeCaps: 0x2 MaxBrightness:4094"
+      ]
+    }
+  }
+]

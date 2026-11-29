@@ -1,0 +1,21 @@
+[  1%] Built target SurrealVideo
+[  3%] Built target zipdir
+[  4%] Built target common
+[  4%] Built target Resources
+[ 12%] Built target surrealgpu
+[ 22%] Built target OpenAL
+[ 29%] Built target surrealwidgets
+[ 50%] Built target openmpt
+[ 50%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Engine.cpp.o
+/Users/rwillmore/Documents/Codex/2026-10-23/rune/work/SurrealEngine/SurrealEngine/Engine.cpp:1872:90: warning: result of comparison of constant 256 with expression of type 'EInputKey' is always true [-Wtautological-constant-out-of-range-compare]
+ 1872 |                 if ((type == EInputType::IST_Press || type == EInputType::IST_Axis) && key >= 0 && key < 256)
+      |                                                                                                    ~~~ ^ ~~~
+1 warning generated.
+[ 50%] Linking CXX static library libSurrealCommon.a
+ranlib: warning: 'libSurrealCommon.a(Precomp.cpp.o)' has no symbols
+ranlib: warning: 'libSurrealCommon.a(VisiblePortal.cpp.o)' has no symbols
+ranlib: warning: 'libSurrealCommon.a(Precomp.cpp.o)' has no symbols
+ranlib: warning: 'libSurrealCommon.a(VisiblePortal.cpp.o)' has no symbols
+[100%] Built target SurrealCommon
+[100%] Linking CXX executable SurrealEngine.app/Contents/MacOS/SurrealEngine
+[100%] Built target SurrealEngine

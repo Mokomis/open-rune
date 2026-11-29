@@ -1,0 +1,7 @@
+{
+  "package": "org.runeclassic.port",
+  "apk_sha256": "a90efe5ebba475485ab1fc8e99b938913d3784f3873b75e15913e10ee1d8878b",
+  "installed_sha256": "a90efe5ebba475485ab1fc8e99b938913d3784f3873b75e15913e10ee1d8878b",
+  "validation_layer_packaged": false,
+  "cas_license_packaged": true
+}

@@ -1,0 +1,13 @@
+{
+  "apk_sha256": "bb360ddda247cc94539e38d52262f9b40b1de9b92c479b525f881da1ba9efc76",
+  "package": "org.runeclassic.port",
+  "saves_unchanged": true,
+  "existing_preferences_unchanged": true,
+  "refresh_rule_unchanged": true,
+  "native_dimensions": [
+    2520,
+    1680
+  ],
+  "msaa": 4,
+  "normal_and_campaign_save_files": 10
+}

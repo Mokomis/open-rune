@@ -1,0 +1,16 @@
+{
+  "layer": "cc6bf2 SurfaceView[org.runeclassic.port/org.runeclassic.port.MainActivity](BLAST)#25887",
+  "frames": 1663,
+  "seconds": 14.598952807,
+  "presented_fps": 113.8437819459964,
+  "median_ms": 8.33276,
+  "p95_ms": 16.664845,
+  "p99_ms": 16.665781,
+  "max_ms": 16.666458,
+  "intervals_over_50ms": 0,
+  "surface_refresh_period_ns": "8333333",
+  "clock_samples": [],
+  "hwc_fps_lines": [
+    "FPS min:120 max:120 cur:120 TransferTime: 5963us Min TransferTime: 5963us Max TransferTime: 0us AllowedModeSwitch: 15 PanelModeCaps: 0x2 MaxBrightness:4094"
+  ]
+}

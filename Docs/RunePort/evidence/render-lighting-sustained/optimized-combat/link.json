@@ -1,0 +1,11 @@
+{
+  "added_rtt_ms": 100,
+  "jitter_ms_each_way": 5,
+  "stats": {
+    "received": 65519,
+    "forwarded": 65519,
+    "dropped": 0,
+    "duplicated": 0,
+    "peak_queue": 19
+  }
+}

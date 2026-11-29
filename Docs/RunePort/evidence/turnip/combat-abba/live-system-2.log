@@ -1,0 +1,17 @@
+RUNE_VULKAN_LOADER requested=system loaded=1
+ANDROID_PACING extension=VK_GOOGLE_display_timing
+RUNE_VULKAN_DRIVER gpu=Adreno (TM) 829 id=8 name=Qualcomm Technologies Inc. Adreno Vulkan Driver info=Driver Build: 718a07726a, Ic95db9d944, 1780021672
+RUNE_WORLD_FEATURES code=8103
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000 samples=4
+ANDROID_PACING active=1 initialized=1 target_fps=144 refresh_ns=6944443 library=androidx-2.1.3
+RUNE_ENDURANCE_BEGIN synthetic=1 health_and_durability_replenished=1
+RUNE_ENDURANCE_ACTIVE frame=600 player_damage=20 enemy_damage=30
+RUNE_VULKAN_PROFILE uploads_ms=0.006317 acquire_ms=0.019426 encode_ms=0.012054 submit_ms=0.116182 present_ms=0.161415 fence_ms=2.344018 gpu_interval_ms=9.927960 gpu_wait_ms=0.000348 gpu_scene_ms=9.238722 gpu_present_ms=0.688890 gpu_samples=600
+RUNE_RENDER_PROFILE scene_ms=6.345192 unlock_ms=2.775294
+RUNE_PROFILE frames=600 fps=94.386036 mean_ms=10.594788 p50_ms=10.303177 p95_ms=12.233177 pacing_ms=0.000047 tick_ms=1.473099 render_ms=9.121641
+RUNE_ENDURANCE_ACTIVE frame=1200 player_damage=100 enemy_damage=30
+RUNE_ENDURANCE_ACTIVE frame=1800 player_damage=180 enemy_damage=30
+RUNE_ENDURANCE_ACTIVE frame=2400 player_damage=260 enemy_damage=30
+RUNE_ENDURANCE_ACTIVE frame=3000 player_damage=320 enemy_damage=30
+RUNE_ENDURANCE_ACTIVE frame=3600 player_damage=400 enemy_damage=30
+RUNE_ENDURANCE_ACTIVE frame=4200 player_damage=460 enemy_damage=30

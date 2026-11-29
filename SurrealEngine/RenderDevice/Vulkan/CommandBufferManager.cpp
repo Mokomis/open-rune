@@ -110,7 +110,11 @@ void CommandBufferManager::SubmitCommands(bool present, int presentWidth, int pr
 				LogMessage("RUNE_VULKAN_SURFACE recreated=1");
 			}
 			int imageCount = renderer->UseVSync ? 2 : 3;
-#ifdef __ANDROID__
+#ifdef __APPLE__
+			// macOS WindowServer holds one CAMetalLayer drawable for scanout;
+			// triple buffering prevents double-buffered VSync stalls on frame spikes.
+			imageCount = clamp(commandline->GetArgInt("", "--swapchain-images", 3), 2, 3);
+#elif defined(__ANDROID__)
 			// Diagnostic override for presentation-buffer comparisons. Keep the
 			// existing default: requesting three did not improve this device's run.
 			imageCount = clamp(commandline->GetArgInt("", "--swapchain-images", 2), 2, 4);

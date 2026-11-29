@@ -1,0 +1,29 @@
+{
+  "settings": {
+    "join_delay": 10,
+    "uplink_ms": 0,
+    "downlink_ms": 0,
+    "jitter_ms": 0,
+    "loss": 0,
+    "duplicate": 0,
+    "outage_after": 0,
+    "outage_seconds": 0,
+    "expect_disconnect": false
+  },
+  "links": [
+    {
+      "received": 7872,
+      "forwarded": 7872,
+      "dropped": 0,
+      "duplicated": 0,
+      "peak_queue": 3
+    },
+    {
+      "received": 6438,
+      "forwarded": 6438,
+      "dropped": 0,
+      "duplicated": 0,
+      "peak_queue": 4
+    }
+  ]
+}

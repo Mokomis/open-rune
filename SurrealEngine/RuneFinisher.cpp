@@ -100,7 +100,7 @@ ReplayScope::ReplayScope(UActor* w,UPawn* t,bool o,bool d):weapon(w),target(t),o
 ReplayScope::~ReplayScope(){replay=previous;}
 unsigned Hands(UPawn* a){
     if(!live(a) || !a->Weapon() || a->finisherPoseStart<0 ||
-       (!a->finisherHeld && (a->finisherWithdraw>=0?engine->TotalTime-a->finisherWithdraw>=.16:engine->TotalTime-a->finisherPoseStart>=PoseSeconds)) || engine->TotalTime<a->finisherPoseStart)return 0;
+       (!a->finisherHeld && (a->finisherWithdraw>=0?engine->TotalTime-a->finisherWithdraw>=.22:engine->TotalTime-a->finisherPoseStart>=PoseSeconds)) || engine->TotalTime<a->finisherPoseStart)return 0;
     return a->finisherHands!=1 && !RuneDualWield::Equipped(a)?0:a->finisherHands;
 }
 unsigned PoseCode(UPawn* a){
@@ -113,7 +113,7 @@ void PresentHands(UPawn* a,unsigned code,bool held){
     if(!hands && a->finisherHeld){
         a->finisherHeld=false;a->finisherWithdraw=engine->TotalTime;return;
     }
-    if(!hands && a->finisherWithdraw>=0 && engine->TotalTime-a->finisherWithdraw<.16)return;
+    if(!hands && a->finisherWithdraw>=0 && engine->TotalTime-a->finisherWithdraw<.22)return;
     if(a->finisherHands!=hands || a->finisherCut!=cut || (hands && a->finisherWithdraw>=0))
         a->finisherPoseStart=hands?engine->TotalTime:-1;
     a->finisherWithdraw=-1;
@@ -129,7 +129,7 @@ bool Swipe(UFunction* fn,UObject* instance,const ArrayView<ExpressionValue>& arg
         auto* actor=UObject::TryCast<UActor>(instance);
         auto* p=UObject::TryCast<UPawn>(actor);
         if(!p && actor)p=UObject::TryCast<UPawn>(actor->Owner());
-        if(p && (p->finisherHeld || (p->finisherWithdraw>=0 && engine->TotalTime-p->finisherWithdraw<.16))){
+        if(p && (p->finisherHeld || (p->finisherWithdraw>=0 && engine->TotalTime-p->finisherWithdraw<.22))){
             out=ExpressionValue::BoolValue(false);return true;
         }
     }
@@ -229,9 +229,15 @@ void AfterCall(UFunction* fn,UObject* obj,const ArrayView<ExpressionValue>& args
     result=ExpressionValue::IntValue(std::max(admitted,victim->Health()));
     const int part=args[0].ToInt(),sever=args[2].ToInt();
     auto style=Style(active->weapon);
-    if(style==Family::Sword && active->weapon->GetStateName()!="Throw" && !(part>=1 && part<=9 && sever>0))
+    const bool pairedSwords=style==Family::Sword && active->weapon->GetStateName()!="Throw" &&
+        RuneDualWield::Equipped(active->attacker) && active->attacker->Weapon() &&
+        Style(active->attacker->Weapon())==Family::Sword && active->attacker->Dual.offhand &&
+        Style(active->attacker->Dual.offhand)==Family::Sword;
+    // Dual-wielding two swords favors the dramatic double chest impale on non-decapitating kills.
+    const bool severCut=part>=1 && part<=9 && sever>0 && (!pairedSwords || part==1);
+    if(style==Family::Sword && active->weapon->GetStateName()!="Throw" && !severCut)
         AimThrust(active->attacker,victim);
-    if((style==Family::Axe || style==Family::Sword) && part>=1 && part<=9 && sever>0){
+    if((style==Family::Axe || style==Family::Sword) && severCut){
         active->cut=true;
         if(!CallEvent(victim,"BodyPartSeverable",{ExpressionValue::IntValue(part)}).ToBool()){
             if(part>=6 && part<=9 && !engine->packages->FindClass("Engine.GameInfo")->GetDefaultObject<UGameInfo>()->GetBool("bLowGore"))
@@ -263,9 +269,9 @@ void ApplyPose(const USkelModel& m,UActor* actor,Array<RuneJointPose>& pose){
         auto bones=m.JointMatrices(pose);
         auto center=JointPoint(bones[chest]);
         focus=center+offset(vec3(45,0,0));
-        if(std::abs(p->finisherPoseStart-p->finisherAimTime)<.24){
+        if(std::abs(p->finisherPoseStart-p->finisherAimTime)<.24 || supporting){
             auto local=InverseAffine(GetRuneMeshToWorld(p))*vec4(p->finisherAimWorld,1);
-            if(length(local.xyz()-center)<95.f)focus=local.xyz();
+            if(length(local.xyz()-center)<135.f)focus=local.xyz();
         }
         // Use a short forward step and lean from the waist. The capsule, blade
         // length and original arm lengths are unchanged.
@@ -307,7 +313,7 @@ void ApplyPose(const USkelModel& m,UActor* actor,Array<RuneJointPose>& pose){
         weight=Smooth((age+.014f)/.055f)*(1.f-Smooth((age-.18f)/.24f));
         if(p->finisherHeld || p->finisherWithdraw>=0){
             weight=Smooth((age+.014f)/.065f);
-            if(p->finisherWithdraw>=0)weight*=1.f-Smooth(float(engine->TotalTime-p->finisherWithdraw)/.16f);
+            if(p->finisherWithdraw>=0)weight*=1.f-Smooth(float(engine->TotalTime-p->finisherWithdraw)/.22f);
             focus+=offset(vec3(0,0,-3.f));
         }else focus+=offset(vec3(0,0,-3.f-std::min(10.f,320.f*age*age)));
     }
@@ -331,8 +337,9 @@ void ApplyPose(const USkelModel& m,UActor* actor,Array<RuneJointPose>& pose){
         int shoulder=Joint(m,left?"lshouldb":"rshouldb");
         if(shoulder<0)shoulder=Joint(m,left?"lshould":"rshould");
         if(driving && thrust){
-            auto through=focus+offset(vec3(0,p->finisherHands==3?side*4.f:0.f,p->finisherHands==3?side*2.f:0.f));
-            wristTarget=through+offset(vec3(-12.f,side*2.f,0));
+            const bool pairedLift=supporting && p->finisherHands==3;
+            auto through=focus+offset(vec3(0,p->finisherHands==3?side*5.f:0.f,p->finisherHands==3?side*2.f:0.f));
+            wristTarget=through+offset(vec3(pairedLift?-14.f:-12.f,side*(pairedLift?5.f:2.f),pairedLift?-8.f:0.f));
             auto elbow=Joint(m,left?"lelbow":"relbow");
             if(shoulder>0 && elbow>0){
                 auto reach=RuneIK::TwoBone(JointPoint(bones[shoulder]),JointPoint(bones[elbow]),JointPoint(bones[wrist]),wristTarget,center+offset(vec3(0,side*30.f,-9.f)));

@@ -17,13 +17,14 @@ struct Column {int x=0,y=0,band=0;bool valid=false,open=false;float bottom=0,top
 struct Weather {
     static constexpr int Width=21,Radius=10;
     std::array<Column,Width*Width> cells{};
-    bool sky=false;int reported=-1;unsigned frames=0;double cpu=0,fallTime=0,lastTime=-1;unsigned quads=0,traces=0;
+    bool sky=false,authoredSnow=false;int reported=-1;unsigned frames=0;double cpu=0,fallTime=0,lastTime=-1;unsigned quads=0,traces=0;
 };
 inline Weather weather;
 inline void Reset() {
     weather={};
     if(!engine->LaunchInfo.IsRune() || !engine->Level || !engine->Level->Model)return;
     for(auto& s:engine->Level->Model->Surfaces)if(s.PolyFlags&PF_FakeBackdrop){weather.sky=true;break;}
+    for(auto* a:engine->Level->Actors)if(a && !a->bDeleteMe() && a->IsA("Snow")){weather.authoredSnow=true;break;}
 }
 inline CollisionHit Cast(vec3 from,vec3 to) {
     TraceFlags flags;flags.world=true;
@@ -66,6 +67,8 @@ struct Flake {vec3 p;float size,opacity,light,depth;};
 inline void Draw(VisibleFrame* frame) {
     if(Mode.load()==Original || !weather.sky || frame->ShadowView || frame->PortalDepth || frame->MirrorFlag || !engine->LaunchInfo.IsRune())return;
     auto conditions=Current(engine->TotalTime);auto style=Style(conditions);int mode=conditions.to;
+    // Maps with authored Snow emitters should always maintain heavy snowfall in Automatic mode.
+    if(Mode.load()==Automatic && weather.authoredSnow){style=Style(Heavy);mode=Heavy;}
     if(Mode.load()!=0 && commandline->HasArg("","--snow-blizzard")){style=Style(Heavy);mode=Heavy;}
     double now=engine->TotalTime;double dt=weather.lastTime<0?0:std::clamp(now-weather.lastTime,0.0,.25);weather.lastTime=now;
     // Integrate fall speed: blending wind/snow levels must not teleport flakes.
@@ -111,13 +114,13 @@ inline void Draw(VisibleFrame* frame) {
             if(sheltered)continue;
             vec3 delta=p-eye;float depth=dot(delta,frame->ViewRotation.XAxis);
             if(depth<35 || depth>650)continue;
-            float size=(.65f+Unit(h+6)*1.35f)*(1+.45f*blizzard);
+            float size=(.85f+Unit(h+6)*1.55f)*(1+.45f*blizzard);
             float extent=size*(1+1.5f*blizzard);
             if(std::abs(dot(delta,frame->ViewRotation.YAxis))>depth*tanX+extent || std::abs(dot(delta,frame->ViewRotation.ZAxis))>depth*tanY+extent)continue;
             float fade=std::min({std::clamp((depth-35)/45.f,0.f,1.f),std::clamp((650-depth)/160.f,0.f,1.f),std::clamp((384-std::abs(delta.z))/80.f,0.f,1.f),std::clamp((p.z-c.bottom)/15.f,0.f,1.f),std::clamp((c.top-p.z)/20.f,0.f,1.f)});
             if(fade<=.01f)continue;
             float membership=std::clamp(style.count-float(i),0.f,1.f);
-            flakes.push_back({p,size,fade*membership*(.5f+.35f*Unit(h+7)),std::max(c.light,.78f*blizzard),depth});
+            flakes.push_back({p,size,fade*membership*(.62f+.34f*Unit(h+7)),std::max(c.light,.78f*blizzard),depth});
         }
     }
     std::sort(flakes.begin(),flakes.end(),[](auto a,auto b){return a.depth>b.depth;});

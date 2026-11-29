@@ -1,0 +1,157 @@
+[  8%] Built target sdl_headers_copy
+[  8%] Generating SurrealEngine.pk3
+[  9%] Built target SurrealVideo
+Zipping /Users/rwillmore/Documents/Codex/2026-10-23/rune/work/SurrealEngine/build-android/SurrealEngine.pk3
+[ 10%] Built target common
+[ 10%] Built target Resources
+[ 28%] Built target SDL2
+[ 33%] Built target surrealgpu
+[ 41%] Built target OpenAL
+[ 47%] Built target surrealwidgets
+[ 63%] Built target openmpt
+[ 63%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/EditorApp.cpp.o
+[ 64%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/GameApp.cpp.o
+[ 64%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Resources/Mesh/USkelModel.cpp.o
+[ 64%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NRune.cpp.o
+[ 64%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/DebuggerApp.cpp.o
+[ 64%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Engine.cpp.o
+[ 64%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/GameWindow.cpp.o
+/Users/rwillmore/Documents/Codex/2026-10-23/rune/work/SurrealEngine/SurrealEngine/Engine.cpp:1951:90: warning: result of comparison of constant 256 with expression of type 'EInputKey' is always true [-Wtautological-constant-out-of-range-compare]
+ 1951 |                 if ((type == EInputType::IST_Press || type == EInputType::IST_Axis) && key >= 0 && key < 256)
+      |                                                                                                    ~~~ ^ ~~~
+[ 64%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Commandlet/Native/NativeCommandlet.cpp.o
+[ 64%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Commandlet/ExportCommandlet.cpp.o
+[ 64%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Commandlet/Debug/CollisionCommandlet.cpp.o
+[ 64%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Commandlet/VM/TraceCommandlet.cpp.o
+/Users/rwillmore/Documents/Codex/2026-10-23/rune/work/SurrealEngine/SurrealEngine/Commandlet/VM/TraceCommandlet.cpp:97:9: warning: implicit capture of 'this' with a capture default of '=' is deprecated [-Wdeprecated-this-capture]
+   97 |                                                                 PrintColumn(console, instance->Name.ToString(), instance->Class->Name.ToString(), false);
+      |                                                                 ^
+/Users/rwillmore/Documents/Codex/2026-10-23/rune/work/SurrealEngine/SurrealEngine/Commandlet/VM/TraceCommandlet.cpp:79:40: note: add an explicit capture of 'this' to capture '*this' by reference
+   79 |                         Frame::AddTrace(nameChunks.back(), [=](UFunction* func, UObject* instance, const ArrayView<ExpressionValue>& args) {
+      |                                                             ^
+      |                                                              , this
+[ 64%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Commandlet/VM/BreakpointCommandlet.cpp.o
+[ 65%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Commandlet/VM/PrintCommandlet.cpp.o
+[ 65%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Render/VisibleActor.cpp.o
+[ 65%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Render/VisibleBrush.cpp.o
+[ 65%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Render/VisibleCorona.cpp.o
+1 warning generated.
+[ 65%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Render/VisibleDecal.cpp.o
+[ 65%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Render/VisibleFrame.cpp.o
+[ 65%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Render/VisibleMesh.cpp.o
+[ 65%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Render/VisibleNode.cpp.o
+[ 65%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Render/VisibleSprite.cpp.o
+[ 65%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Render/RenderSubsystem.cpp.o
+[ 65%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Render/RenderCanvas.cpp.o
+[ 65%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Render/RenderScene.cpp.o
+1 warning generated.
+[ 65%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Render/RenderWindow.cpp.o
+[ 65%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/VM/Frame.cpp.o
+[ 66%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/VM/Bytecode.cpp.o
+[ 66%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/VM/ExpressionEvaluator.cpp.o
+[ 66%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/VM/Iterator.cpp.o
+[ 66%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Audio/AudioDevice.cpp.o
+[ 66%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NScriptedTexture.cpp.o
+[ 66%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NPawn.cpp.o
+[ 66%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NGameInfo.cpp.o
+[ 66%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NActor.cpp.o
+[ 66%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NStatLog.cpp.o
+[ 66%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NStatLogFile.cpp.o
+[ 66%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NLevelInfo.cpp.o
+[ 66%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NConsole.cpp.o
+[ 66%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NCanvas.cpp.o
+[ 66%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NPlayerPawn.cpp.o
+[ 66%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NDecal.cpp.o
+[ 66%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Native/NObject.cpp.o
+[ 66%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/RenderDevice.cpp.o
+[ 67%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/Vulkan/BufferManager.cpp.o
+[ 67%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/Vulkan/CommandBufferManager.cpp.o
+[ 67%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/Vulkan/DescriptorSetManager.cpp.o
+[ 67%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/Vulkan/FileResource.cpp.o
+[ 67%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/Vulkan/FramebufferManager.cpp.o
+[ 67%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/Vulkan/RenderPassManager.cpp.o
+[ 67%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/Vulkan/SamplerManager.cpp.o
+[ 67%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/Vulkan/SceneTextures.cpp.o
+[ 67%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/Vulkan/ShaderManager.cpp.o
+[ 67%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/Vulkan/TextureManager.cpp.o
+[ 68%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/Vulkan/TextureUploader.cpp.o
+[ 68%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/Vulkan/UploadManager.cpp.o
+[ 68%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/Vulkan/VulkanRenderDevice.cpp.o
+[ 68%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/OpenGL/GLRenderDevice.cpp.o
+[ 68%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/OpenGL/GLTextureManager.cpp.o
+[ 68%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/OpenGL/GLTextureUploader.cpp.o
+[ 68%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/RenderDevice/OpenGL/GLUploadManager.cpp.o
+[ 68%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/ObjectTravelInfo.cpp.o
+[ 68%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/UnrealURL.cpp.o
+[ 68%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/ConSys/UConversation.cpp.o
+[ 68%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Core/UClass.cpp.o
+[ 68%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Core/UObject.cpp.o
+[ 68%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Core/UStruct.cpp.o
+[ 68%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/DeusEx/UDeusExPlayer.cpp.o
+[ 68%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/DeusEx/UGameDirectory.cpp.o
+[ 68%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/DeusExText/UDeusExTextParser.cpp.o
+[ 69%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/USurrealClient.cpp.o
+[ 69%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/UActor.cpp.o
+[ 69%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/UActor_Animation.cpp.o
+[ 69%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/UActor_Base.cpp.o
+[ 69%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/UActor_Conversation.cpp.o
+[ 69%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/UActor_Phys.cpp.o
+[ 69%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/UActor_PhysFalling.cpp.o
+[ 69%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/UActor_PhysFlying.cpp.o
+[ 69%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/UActor_PhysInterpolating.cpp.o
+[ 70%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/UActor_PhysMovingBrush.cpp.o
+[ 70%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/UActor_PhysProjectile.cpp.o
+[ 70%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/UActor_PhysRolling.cpp.o
+[ 70%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/UActor_PhysSwimming.cpp.o
+[ 70%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/UActor_PhysTrailer.cpp.o
+[ 70%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/UActor_PhysWalking.cpp.o
+[ 70%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/UActor_Render.cpp.o
+[ 70%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/UActor_Touch.cpp.o
+[ 71%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/UActor_Zone.cpp.o
+[ 71%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/Pawn/UPawn_AI.cpp.o
+[ 71%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/Pawn/UPawn_Path.cpp.o
+[ 71%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/Pawn/UPawn_Tick.cpp.o
+[ 71%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/Pawn/UPawn_Zone.cpp.o
+[ 71%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Actors/Pawn/UPlayerPawn.cpp.o
+[ 71%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Resources/USound.cpp.o
+[ 71%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Resources/Level/ULevel.cpp.o
+[ 71%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Resources/Level/UModel.cpp.o
+[ 71%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Resources/Mesh/UAnimation.cpp.o
+[ 71%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Resources/Mesh/UStaticMesh.cpp.o
+[ 71%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Resources/Textures/UScriptedTexture.cpp.o
+[ 72%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Subsystems/USurrealAudioDevice.cpp.o
+[ 72%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Subsystems/USurrealNetworkDevice.cpp.o
+[ 72%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Engine/Subsystems/USurrealRenderDevice.cpp.o
+[ 72%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Extension/UPlayerPawnExt.cpp.o
+[ 72%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Extension/Flags/UFlagBase.cpp.o
+[ 72%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Extension/Windows/UComputerWindow.cpp.o
+[ 72%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Extension/Windows/UGC.cpp.o
+[ 72%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Extension/Windows/UListWindow.cpp.o
+[ 72%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Extension/Windows/UScaleWindow.cpp.o
+[ 72%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Extension/Windows/UScrollAreaWindow.cpp.o
+[ 72%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Extension/Windows/UViewportWindow.cpp.o
+[ 72%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Extension/Windows/UWindow.cpp.o
+[ 72%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Extension/Windows/TabGroup/URootWindow.cpp.o
+[ 72%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Extension/Windows/Text/UCheckboxWindow.cpp.o
+[ 72%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Extension/Windows/Text/UEditWindow.cpp.o
+[ 72%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Extension/Windows/Text/ULargeTextWindow.cpp.o
+[ 72%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Extension/Windows/Text/UTextLogWindow.cpp.o
+[ 72%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/Extension/Windows/Text/UTextWindow.cpp.o
+[ 72%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/IpDrv/UInternetLink.cpp.o
+[ 72%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/IpDrv/UTcpLink.cpp.o
+[ 72%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/IpDrv/UUdpLink.cpp.o
+[ 72%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Packages/RMusicPlayer/URMusic_Player.cpp.o
+[ 72%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Light/LightSystem.cpp.o
+[ 72%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Light/LightSystem_Light.cpp.o
+[ 73%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Light/LightSystem_Fog.cpp.o
+[ 73%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Light/LightmapBuilder.cpp.o
+[ 73%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/Light/FogmapBuilder.cpp.o
+[ 73%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/UI/ErrorWindow/ErrorWindow.cpp.o
+[ 73%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/UI/Editor/EditorMainWindow.cpp.o
+[ 73%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/UI/Editor/Editor2DViewport.cpp.o
+[ 73%] Building CXX object CMakeFiles/SurrealCommon.dir/SurrealEngine/UI/Editor/Editor3DViewport.cpp.o
+[ 73%] Linking CXX static library libSurrealCommon.a
+[100%] Built target SurrealCommon
+[100%] Building CXX object CMakeFiles/runeclassic.dir/Android/MainAndroid.cpp.o
+[100%] Linking CXX shared library libruneclassic.so
+[100%] Built target runeclassic

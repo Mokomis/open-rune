@@ -1,0 +1,13 @@
+{
+  "apk_sha256": "6d88027c89ea74c2f3d14df667f1f69860e7849896218b0ed0598fa611f44c7a",
+  "existing_save_files_verified": 196,
+  "existing_saves_unchanged": true,
+  "preferences_unchanged": true,
+  "desktop_build": "passed",
+  "android_build": "passed",
+  "native_resolution": [
+    2520,
+    1680
+  ],
+  "msaa_samples": 4
+}

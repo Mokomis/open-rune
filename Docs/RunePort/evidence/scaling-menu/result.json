@@ -1,0 +1,8 @@
+{
+  "native_system75_system50_gsr50_gsr75_live": true,
+  "actual_render_dimensions": true,
+  "shared_video_enhancements": true,
+  "restart_system50": true,
+  "native_roundtrip": true,
+  "msaa": 4
+}

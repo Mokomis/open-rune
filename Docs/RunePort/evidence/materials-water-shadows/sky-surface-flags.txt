@@ -1,0 +1,16 @@
+RUNE_SKY_SURFACE name=Sky.cloudbase02 flags=0 textureflags=0 x=-3764 y=-6632 z=3296 nz=-5.59363e-15
+RUNE_SKY_SURFACE name=Sky.cloudbase02 flags=0 textureflags=0 x=-3764 y=-8944 z=3072 nz=-1.55987e-07
+RUNE_SKY_SURFACE name=Sky.cloudbase025 flags=512 textureflags=0 x=460 y=2436 z=3712.45 nz=-0.995175
+RUNE_SKY_SURFACE name=Sky.cloudbase02 flags=0 textureflags=0 x=-3764 y=-6632 z=3296 nz=-4.69228e-08
+RUNE_SKY_SURFACE name=Sky.treetest flags=42 textureflags=2 x=-4576.51 y=-7454.03 z=3072 nz=0
+RUNE_SKY_SURFACE name=Sky.Tslope_01 flags=42 textureflags=2 x=-4813.03 y=-7356.07 z=3072 nz=0
+RUNE_SKY_SURFACE name=Sky.treetest flags=42 textureflags=2 x=-4340 y=-7552 z=3072 nz=-4.69228e-08
+RUNE_SKY_SURFACE name=Sky.treetest flags=42 textureflags=2 x=-4340 y=-7808 z=3072 nz=-4.69228e-08
+RUNE_SKY_SURFACE name=Sky.treetest flags=42 textureflags=2 x=-4340 y=-8064 z=3072 nz=0
+RUNE_SKY_SURFACE name=Sky.Tslope_01 flags=42 textureflags=2 x=-4576.51 y=-8161.97 z=3072 nz=0
+RUNE_SKY_SURFACE name=Sky.DaymountA flags=131114 textureflags=2 x=-4196 y=-8172 z=3072 nz=0
+RUNE_SKY_SURFACE name=Sky.DaymountB flags=131114 textureflags=2 x=-4432.51 y=-8269.97 z=3072 nz=0
+RUNE_SKY_SURFACE name=Sky.TESTAAA flags=131114 textureflags=2 x=-4128 y=-7564 z=3116 nz=-4.69228e-08
+RUNE_SKY_SURFACE name=Sky.TESTAAA flags=131114 textureflags=2 x=-4128 y=-7820 z=3116 nz=-4.69228e-08
+RUNE_SKY_SURFACE name=Sky.treetest flags=42 textureflags=2 x=-4440.51 y=-7374.03 z=3116 nz=0
+RUNE_SKY_SURFACE name=Sky.treetest flags=42 textureflags=2 x=-4677.03 y=-7276.07 z=3116 nz=0

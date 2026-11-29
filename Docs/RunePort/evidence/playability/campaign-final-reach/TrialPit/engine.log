@@ -1,0 +1,104 @@
+Game: Rune Classic (Version: 1.11)
+Loaded Engine settings
+Loaded key bindings
+SHA1Sums of some system files:
+Core.u: 855ddda943e614473ad4d07707745eededf61e16
+Engine.u: 068b818ffbbfa7d698715c1fb727ea521285b3f5
+ANDROID_PACING extension=VK_GOOGLE_display_timing
+RUNE_VULKAN_INPASS_RESOLVE enabled=0
+RUNE_VULKAN_OMIT_HIT enabled=1
+RUNE_VULKAN_DISCARD_HIT enabled=0
+RUNE_VULKAN_OVERLAP enabled=1
+Vulkan device: Adreno (TM) 829
+Vulkan device type: integrated gpu
+Vulkan version: 1.4.295 (api) 512.842.44 (driver)
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus not supported
+Audio device initialized
+Loaded level Entry.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is Entry.Mutator0
+Loaded level TrialPit.run with game class SinglePlayerTrialNoWeapons
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=
+Base Mutator is TrialPit.Mutator1
+Team 0
+Login: Ragnar
+Logged in pawn TrialPitRagnar
+All inventory from Ragnar is rejected
+AutoSave Checkpoint at Level Start
+RUNE_UPSCALE mode=native scale=1.000000
+RUNE_VISUAL mode=original
+ANDROID_RENDER_TARGET size=2520x1680 scale=1.000000 samples=4
+Unknown command: LANGUAGE
+Unknown command: LANGUAGE
+Unknown command: ISADDON
+ANDROID_SWAPCHAIN requested=2520x1680 current=2520x1680 buffer=1680x2520 transform=8
+ANDROID_PACING active=1 initialized=1 target_fps=120 refresh_ns=8333333 library=androidx-2.1.3
+ANDROID_PRESENT images=5 mode=1
+RUNE_CAMERA frame=60 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=555.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint2 path_alpha=0.725483 path_active=1
+RUNE_CAMERA frame=120 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=555.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint2 path_alpha=0.867424 path_active=1
+RUNE_CAMERA frame=180 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=555.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint2 path_alpha=0.955950 path_active=1
+RUNE_CAMERA frame=240 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=555.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint13 path_alpha=0.012456 path_active=1
+RUNE_CAMERA frame=300 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=555.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint13 path_alpha=0.069453 path_active=1
+RUNE_CAMERA frame=360 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=555.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint13 path_alpha=0.139999 path_active=1
+RUNE_CAMERA frame=420 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=555.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint13 path_alpha=0.226257 path_active=1
+RUNE_CAMERA frame=480 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=555.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint13 path_alpha=0.325642 path_active=1
+RUNE_CAMERA frame=540 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=555.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint13 path_alpha=0.441338 path_active=1
+RUNE_CAMERA frame=600 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=555.000000 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint13 path_alpha=0.585749 path_active=1
+RUNE_CAMERA frame=660 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=545.077393 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint13 path_alpha=0.767061 path_active=1
+RUNE_CAMERA frame=720 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=511.864136 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint13 path_alpha=0.983680 path_active=1
+RUNE_CAMERA frame=780 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=460.891083 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint3 path_alpha=0.223913 path_active=1
+RUNE_CAMERA frame=840 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=397.819855 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint3 path_alpha=0.462815 path_active=1
+RUNE_CAMERA frame=900 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=326.826630 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint3 path_alpha=0.704506 path_active=1
+RUNE_CAMERA frame=960 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=252.800079 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint3 path_alpha=0.950401 path_active=1
+RUNE_CAMERA frame=1020 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=181.586609 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint4 path_alpha=0.189018 path_active=1
+RUNE_CAMERA frame=1080 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=119.934357 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint4 path_alpha=0.396911 path_active=1
+RUNE_CAMERA frame=1140 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=75.415131 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint4 path_alpha=0.572575 path_active=1
+RUNE_CAMERA frame=1200 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=52.625610 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint4 path_alpha=0.725088 path_active=1
+RUNE_CAMERA frame=1260 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=50.999664 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint4 path_alpha=0.858453 path_active=1
+RUNE_CAMERA frame=1320 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=50.999664 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint4 path_alpha=0.971179 path_active=1
+RUNE_CAMERA frame=1380 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=50.999664 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint5 path_alpha=0.075717 path_active=1
+RUNE_CAMERA frame=1440 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=50.999664 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint5 path_alpha=0.193653 path_active=1
+RUNE_CAMERA frame=1500 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=50.999664 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint5 path_alpha=0.330181 path_active=1
+RUNE_CAMERA frame=1560 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=50.999664 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint5 path_alpha=0.491314 path_active=1
+RUNE_CAMERA frame=1620 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=50.999664 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint5 path_alpha=0.678536 path_active=1
+RUNE_PARTICLE_UNSUPPORTED class=WeaponSwipeBlue feature=generic-particle-update
+RUNE_CAMERA frame=1680 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=50.999664 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint5 path_alpha=0.895866 path_active=1
+RUNE_CAMERA frame=1740 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=50.999664 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint6 path_alpha=0.130242 path_active=1
+RUNE_CAMERA frame=1800 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=50.999664 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint6 path_alpha=0.333377 path_active=1
+RUNE_VULKAN_PROFILE uploads_ms=0.168336 acquire_ms=0.016875 encode_ms=0.011734 submit_ms=0.115685 present_ms=2.145679 fence_ms=0.218998 gpu_interval_ms=5.858041 gpu_wait_ms=0.000457 gpu_scene_ms=5.359184 gpu_present_ms=0.498400 gpu_samples=1800
+RUNE_RENDER_PROFILE scene_ms=4.050814 unlock_ms=2.712704
+RUNE_CAMERA frame=1860 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=50.999664 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint6 path_alpha=0.522255 path_active=1
+RUNE_PROFILE frames=1800 fps=121.956407 mean_ms=8.199651 p50_ms=8.316510 p95_ms=8.596407 pacing_ms=0.000046 tick_ms=1.434851 render_ms=6.764754
+RUNE_PARTICLE_PROFILE tick_ms=0.252662 bounds_ms=0.018639 draw_ms=0.008772
+RUNE_CAMERA frame=1920 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=50.999664 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint6 path_alpha=0.681911 path_active=1
+RUNE_CAMERA frame=1980 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=50.999664 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint6 path_alpha=0.819215 path_active=1
+RUNE_CAMERA frame=2040 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=50.999664 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint6 path_alpha=0.939352 path_active=1
+RUNE_CAMERA frame=2100 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=50.999664 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint7 path_alpha=0.041487 path_active=1
+RUNE_CAMERA frame=2160 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=50.999664 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint7 path_alpha=0.155979 path_active=1
+RUNE_CAMERA frame=2220 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=50.999664 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint7 path_alpha=0.286559 path_active=1
+RUNE_CAMERA frame=2280 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=50.999664 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint7 path_alpha=0.440635 path_active=1
+RUNE_CAMERA frame=2340 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=50.999664 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint7 path_alpha=0.619674 path_active=1
+RUNE_CAMERA frame=2400 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=50.999664 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint7 path_alpha=0.816320 path_active=1
+RUNE_CAMERA frame=2460 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=50.999664 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint8 path_alpha=0.051236 path_active=1
+RUNE_CAMERA frame=2520 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=50.999664 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint8 path_alpha=0.297048 path_active=1
+RUNE_CAMERA frame=2580 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=50.999664 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint8 path_alpha=0.551261 path_active=1
+RUNE_CAMERA frame=2640 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=50.999664 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint8 path_alpha=0.801308 path_active=1
+RUNE_CAMERA frame=2700 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=50.999664 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint9 path_alpha=0.055654 path_active=1
+RUNE_CAMERA frame=2760 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=50.999664 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint9 path_alpha=0.305625 path_active=1
+RUNE_CAMERA frame=2820 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=50.999664 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint9 path_alpha=0.551466 path_active=1
+RUNE_CAMERA frame=2880 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=50.999664 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint9 path_alpha=0.798803 path_active=1
+RUNE_CAMERA frame=2940 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=50.999664 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint11 path_alpha=0.048041 path_active=1
+RUNE_CAMERA frame=3000 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=50.999664 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint11 path_alpha=0.325096 path_active=1
+RUNE_CAMERA frame=3060 map=TrialPit.run state=Scripting physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=50.999664 health=100 view_pitch=0 camera=CineCamera0 point=CineInterpolationPoint11 path_alpha=0.641184 path_active=1
+RUNE_CAMERA frame=3120 map=TrialPit.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=50.999664 health=100 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=3180 map=TrialPit.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=50.999664 health=100 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=3240 map=TrialPit.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=50.999664 health=100 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=3300 map=TrialPit.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=50.999664 health=100 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=3360 map=TrialPit.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=50.999664 health=100 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=3420 map=TrialPit.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=50.999664 health=100 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=3480 map=TrialPit.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=50.999664 health=100 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=3540 map=TrialPit.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=50.999664 health=100 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=3600 map=TrialPit.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=50.999664 health=100 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=3660 map=TrialPit.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=50.999664 health=100 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0
+RUNE_CAMERA frame=3720 map=TrialPit.run state=PlayerWalking physics=1 distance=180.000000 alpha=1.000000 fading=0 actor_yaw=-54576 view_yaw=-54576 x=-518.954163 y=-2670.923584 z=50.999664 health=100 view_pitch=0 camera=None point=None path_alpha=0.000000 path_active=0

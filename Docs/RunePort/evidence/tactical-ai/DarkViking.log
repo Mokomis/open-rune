@@ -1,0 +1,25 @@
+Loaded level DM-Hildir.run with game class RuneSinglePlayer
+InitGame: ?Name=Ragnar?Class=Runei.Ragnar?team=0?skin=0?Face=?Voice=?OverrideClass=?game=RuneI.RuneSinglePlayer?Difficulty=1
+Base Mutator is DM-Hildir.Mutator0
+Team 0
+Login: Ragnar
+Logged in pawn Ragnar
+All inventory from Ragnar is accepted
+AutoSave Checkpoint at Level Start
+RUNE_PARTICLE_UNSUPPORTED class=WeaponSwipeBlue feature=generic-particle-update
+TACTICS_ENCOUNTER class=DarkViking decisions=58 attacks=10 moves=10 player_health=9800 state=Fighting
+RUNE_KICK_START actor=DarkViking player=0
+RUNE_KICK_HIT attacker=DarkViking target=Ragnar blocked=0 health_before=9940 health_after=9935 weight=1.000000
+TACTICS_KICK choices=1 hits=1
+BASH_READY active=1 enemy_shield=1 player_state=PlayerWalking range=60
+RUNE_BASH_START actor=DarkViking
+RUNE_BASH_HIT attacker=DarkViking target=Ragnar blocked=1 stagger=0 resistant=0 health_before=9980 health_after=9980
+TACTICS_BASH choices=1 hits=1 blocked=1 target_block=1 attacks=0 distance=82.2705 visible=2.4 state=Fighting phase=0 pending=0 anim=StrafeRight frame=0.133333 rate=1.33333 age=0.666666 blocking_for=2.3
+TACTICS_DEFENSE first_block_seconds=0.391667 visible=0.8 threat=0.7 active=1 attacks=0
+TACTICS_SAVE restored_attacks=11 state=Fighting
+TACTICS_GROUP_MEMBER name=DarkViking0 attacks=34 decisions=171 moves=18 visible=17.1 can_see=1 reach=60 xyz=-1572.43,1549.18,-209.002 state=Fighting distance=91.1908
+TACTICS_GROUP_MEMBER name=DarkViking1 attacks=18 decisions=132 moves=9 visible=10.8 can_see=1 reach=60 xyz=-1538.94,1629.31,-209 state=Fighting distance=89.1022
+TACTICS_GROUP_MEMBER name=DarkViking2 attacks=23 decisions=115 moves=0 visible=11.5 can_see=1 reach=60 xyz=-1682.89,1680.03,-209 state=Fighting distance=80.4845
+TACTICS_GROUP participants=3 attacks=75 max_committed=2
+TACTICS_RUNTIME_OK class=DarkViking authority, original toggle, boss and scripted-state guards
+Audio device has been shut down

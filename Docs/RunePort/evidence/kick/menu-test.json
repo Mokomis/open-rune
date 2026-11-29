@@ -1,0 +1,6 @@
+{
+  "shared_toggle": true,
+  "off_persists_after_restart": true,
+  "off_disables_touch_and_controller": true,
+  "on_restores_touch": true
+}

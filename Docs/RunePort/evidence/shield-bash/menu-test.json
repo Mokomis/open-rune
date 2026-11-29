@@ -1,0 +1,6 @@
+{
+  "shared_toggle": true,
+  "off_persists_after_restart": true,
+  "off_disables_bash_keeps_block": true,
+  "on_restores_touch": true
+}

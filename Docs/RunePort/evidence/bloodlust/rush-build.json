@@ -1,0 +1,13 @@
+{
+  "apk_sha256": "4975c674b5c229be576295eb9e69622da5371c70e6e69e8cbd0a6cbbbfbfe8f5",
+  "device": "99cc517a",
+  "native_resolution": "2520x1680",
+  "msaa": 4,
+  "refresh_rule": 4,
+  "tests": [
+    "desktop bloodlust",
+    "desktop dual regression",
+    "ARM bloodlust",
+    "Android touch leap and charge"
+  ]
+}

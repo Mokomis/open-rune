@@ -1,0 +1,11 @@
+{
+  "case": "unblocked",
+  "seed": 1,
+  "frames": 1200,
+  "samples": 17,
+  "player_min_health": 0,
+  "enemy_min_health": 70,
+  "player_died": true,
+  "enemy_died": false,
+  "passed": true
+}

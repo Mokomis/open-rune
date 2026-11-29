@@ -1,0 +1,19 @@
+Test project /Users/rwillmore/Documents/Codex/2026-10-23/rune/work/SurrealEngine/build-net-release
+    Start 7: net_dtls_loopback
+    Start 4: net_soak
+1/7 Test #4: net_soak .........................   Passed    1.83 sec
+    Start 6: net_udp_loopback
+2/7 Test #7: net_dtls_loopback ................   Passed    3.23 sec
+    Start 5: net_independent_wire
+3/7 Test #6: net_udp_loopback .................   Passed    1.45 sec
+    Start 1: net_authentication_clocks
+4/7 Test #5: net_independent_wire .............   Passed    0.22 sec
+    Start 3: net_impairments
+5/7 Test #1: net_authentication_clocks ........   Passed    0.22 sec
+    Start 2: net_contract
+6/7 Test #2: net_contract .....................   Passed    0.00 sec
+7/7 Test #3: net_impairments ..................   Passed    0.14 sec
+
+100% tests passed out of 7
+
+Total Test time (real) =   3.60 sec
