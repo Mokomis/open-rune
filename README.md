@@ -98,7 +98,8 @@ Open Rune rebuilds *Rune Classic* on a modern native engine while preserving the
 - **Unified Norse Knotwork UI & Animated Main Menu:** Braided iron knotwork interface across macOS, Windows, and Android, featuring live additive flickering main-menu flames, wet-stone puddle reflections, and solid opaque confirmation dialogs.
 - **Native Platform HUD & In-World Respawn:** CoreGraphics/CoreText HUD on macOS, GDI+ HUD on Windows, customizable View HUD on Android, and an in-world multiplayer **Respawn** button instead of a full-screen menu interruption.
 - **Remastered Audio:** Environmental EFX reverb, sound muffling, and optional HRTF headphone spatial audio.
-- **Full Controller, Mouse & Touch Support:** Lossless sub-pixel mouse input, gamepad support with rumble, and customizable dual-stick touch controls on Android.
+- **Haptic & Rumble Feedback:** Event-driven vibration for weapon hits, incoming damage, shield blocks, kicks, shield bashes, heavy landings, and item pickups, with an on/off toggle and strength slider (XInput dual-motor gamepad rumble on Windows; controller and device vibration on Android).
+- **Full Controller, Mouse & Touch Support:** Lossless sub-pixel mouse input, gamepad support, and customizable dual-stick touch controls on Android.
 
 ## Play the campaign or host a match
 
