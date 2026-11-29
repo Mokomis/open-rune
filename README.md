@@ -5,15 +5,17 @@
 <h1 align="center">Open Rune</h1>
 
 <p align="center">
-  Rune Classic on native Windows and Android, with new combat, physics, multiplayer and graphics options.
+  Rune Classic on native macOS, Windows and Android, with new combat, physics, multiplayer and graphics options.
 </p>
 
 <p align="center">
-  <a href="https://github.com/Mokomis/open-rune/releases/download/v1.0.2/open-rune-1.0.2-windows-x64-client.zip"><strong>Download for Windows</strong></a>
+  <a href="https://github.com/Mokomis/open-rune/releases/download/v1.0.3/open-rune-1.0.3-macos-arm64.zip"><strong>Download for macOS</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/Mokomis/open-rune/releases/download/v1.0.2/open-rune-1.0.2-android-arm64.apk"><strong>Download for Android</strong></a>
+  <a href="https://github.com/Mokomis/open-rune/releases/download/v1.0.3/open-rune-1.0.3-windows-x64-client.zip"><strong>Download for Windows</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/Mokomis/open-rune/releases/tag/v1.0.2">Release notes</a>
+  <a href="https://github.com/Mokomis/open-rune/releases/download/v1.0.3/open-rune-1.0.3-android-arm64.apk"><strong>Download for Android</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/Mokomis/open-rune/releases/tag/v1.0.3">Release notes</a>
 </p>
 
 [![Ragnar dual wielding a Viking short sword and Roman sword on Thorstadt, with WIP 4× character and scenery textures](screenshots/ragnar-dual-swords-wip-4x.jpg)](screenshots/ragnar-dual-swords-wip-4x.jpg)
@@ -22,29 +24,32 @@
 
 This started with a simple question. Could I get *Rune Classic* running natively on Android and keep the parts of the game I still love?
 
-Open Rune grew into a native Windows client and dedicated server, an Android port, and a collection of optional changes to combat, movement, physics and presentation. I led the project using ChatGPT and Claude for development, with a local Qwen worker assisting some investigations.
+Open Rune grew into native macOS Apple Silicon and Windows clients, a Windows dedicated server, an Android port, and a collection of optional changes to combat, movement, physics and presentation. I led the project using ChatGPT and Claude for development, with a local Qwen worker assisting some investigations.
 
 **You need your own copy of Rune Classic.** First-time setup imports its maps, scripts, models, textures and sounds into Open Rune's data folder. [Get Rune Classic on Steam](https://store.steampowered.com/app/210950/Rune_Classic/).
 
 ## Start playing
 
-**Current release — Open Rune 1.0.2, build 38**
+**Current release — Open Rune 1.0.3, build 39**
 
 | Platform | Download | First launch |
 | --- | --- | --- |
-| Windows x64 | [Client ZIP, about 21 MB](https://github.com/Mokomis/open-rune/releases/download/v1.0.2/open-rune-1.0.2-windows-x64-client.zip) | Extract the ZIP and run **Start Open Rune.cmd**. |
-| Android ARM64 | [APK, about 130 MB](https://github.com/Mokomis/open-rune/releases/download/v1.0.2/open-rune-1.0.2-android-arm64.apk) | Install the APK and open **Open Rune**. |
-| Windows dedicated server | [Server ZIP](https://github.com/Mokomis/open-rune/releases/download/v1.0.2/open-rune-1.0.2-windows-x64-dedicated-server.zip) | Extract it and follow the included hosting README. |
+| macOS Apple Silicon (ARM64) | [App ZIP, about 71 MB](https://github.com/Mokomis/open-rune/releases/download/v1.0.3/open-rune-1.0.3-macos-arm64.zip) | Extract the ZIP, drag **Open Rune.app** to Applications, and open it. |
+| Windows x64 | [Client ZIP, about 24 MB](https://github.com/Mokomis/open-rune/releases/download/v1.0.3/open-rune-1.0.3-windows-x64-client.zip) | Extract the ZIP and run **Start Open Rune.cmd**. |
+| Android ARM64 | [APK, about 124 MB](https://github.com/Mokomis/open-rune/releases/download/v1.0.3/open-rune-1.0.3-android-arm64.apk) | Install the APK and open **Open Rune**. |
+| Windows dedicated server | [Server ZIP](https://github.com/Mokomis/open-rune/releases/download/v1.0.3/open-rune-1.0.3-windows-x64-dedicated-server.zip) | Extract it and follow the included hosting README. |
 
 1. Choose **Use an existing Rune installation** in the setup screen. It also offers a Steam purchase link.
 2. Select the complete Rune Classic folder. On Android, copy that folder into accessible device storage first.
 3. Let the import finish, then begin a campaign or open **Multiplayer**.
 
+macOS bundles MoltenVK (Vulkan over Metal), OpenAL, SurrealVideo and its own Node.js HyperDHT discovery runtime in a self-contained app bundle. Because the app is ad-hoc signed rather than notarized, right-click **Open Rune.app** → **Open** (or allow it in **System Settings → Privacy & Security**) on first launch.
+
 Windows needs a Vulkan-capable graphics driver. If Windows reports a missing Microsoft runtime DLL, install the Microsoft Visual C++ x64 Redistributable. Internet hosting and **Find games** on Windows use a separately installed Node.js x64 runtime. Android bundles its discovery runtime. The Windows dedicated-server launcher also uses Python 3.
 
 Install Android updates over the existing app to retain its data. The in-game update checker links to newer GitHub releases for manual installation.
 
-The published clients are Windows and Android. A macOS development client has been used for testing; macOS distribution and Linux client/server releases are future work.
+The published clients are macOS Apple Silicon (ARM64), Windows x64 and Android ARM64. Linux client/server releases are future work.
 
 ## Play the campaign or host a match
 
@@ -52,14 +57,14 @@ The published clients are Windows and Android. A macOS development client has be
 
 Choose the original story character or select from **36 original character entries and 37 character/skin combinations**. The browser has animated cards, larger previews and skin selection. Campaign character choice applies when starting a new campaign; existing saves retain their character.
 
-Multiplayer supports **Deathmatch, Team Deathmatch, Arena and HeadBall**, using compatible original maps. Windows and Android players can join the same Open Rune match.
+Multiplayer supports **Deathmatch, Team Deathmatch, Arena and HeadBall**, using compatible original maps. macOS, Windows and Android players can join the same Open Rune match.
 
-- **Host and play** from the client, or use the Windows dedicated server.
+- **Host and play** from any client, or use the Windows dedicated server.
 - Set a server name, mode, maps, rotation, limits, starting bots and Laws of Battle before hosting.
-- Add or remove bots during a hosted match. Bots use random character appearances and Nordic-flavored names.
+- Add or remove bots during a hosted match. Tactical bots use weapon-measured reach, whiff punishes, one-on-one defense, target selection and closing-velocity swing timing, with random character appearances and Nordic-flavored names.
 - Use **Find games** for public HyperDHT discovery, or join with a shared invitation.
 - Keep a player name across matches. Team-colored overhead names identify allies and opponents. Hiding names keeps the team markers; **[BOT]** appears in the scoreboard.
-- Connection recovery, movement prediction and adaptive smoothing help with interruptions and irregular updates.
+- Jump tarp bounce pads (`JointTouchedBy`), an in-world **Respawn** button on death, connection recovery, movement prediction and adaptive smoothing keep matches responsive.
 
 The current participant limit is **16, including bots**. Host and client must have compatible gameplay and network versions. Original Rune servers use a different networking protocol.
 
@@ -130,15 +135,15 @@ The themed settings menus group each feature under Video, Audio, Controls, Inter
 
 | Area | Options and changes |
 | --- | --- |
-| Lighting | Original, per-pixel and remastered lighting; nearby moving shadows with up to eight shadow-casting lights on Windows and Android; physical material response and local environment lighting. |
-| Surfaces | Material maps, surface detail and depth, adaptive sharpening, up to 16× anisotropic filtering, shadow/midtone tuning and optional ambient occlusion. |
-| Water | Original and Enhanced water, plus experimental native Crest waves, refraction and underwater distortion. |
-| Effects | Fuller fire, embers, combat impacts, gore and persistent blood stains. |
+| Lighting | Original and Remastered lighting; nearby moving shadows (three nearby by default, up to eight shadow-casting lights across macOS, Windows and Android); Physical GGX material response and local environment probes. |
+| Surfaces | Material maps, surface detail and depth, adaptive sharpening, up to 16× anisotropic filtering, shadow/midtone tuning, Enhanced bloom and optional ambient occlusion. |
+| Water | Original and Enhanced water, plus experimental native **Crest** 3D FFT waves, refraction and underwater distortion on macOS, Windows and Android. |
+| Effects | Fuller fire, embers, combat impacts, gore and persistent blood stains, plus animated additive main-menu flames and wet-stone reflections. |
 | Weather | Changing Clear, Light and Heavy snowfall in outdoor areas. Each client can follow automatic weather or force Off, Light or Heavy. |
-| Display | Widescreen framing, a field-of-view slider, selectable frame-rate targets and Off/2×/4× MSAA. Android also has refresh-rate requests and frame pacing. |
-| Android scaling | Native, 75%, 50% or 25% rendering with Hardware Scaling or Snapdragon GSR. The settings show the active resolution and scaling method. |
+| Display & pacing | Widescreen framing, a field-of-view slider, selectable frame-rate targets, Off/2×/4× MSAA, and frame pacing. macOS uses overlapped submission, triple-buffered Metal VSync and lossless sub-pixel mouse accumulation; Android adds refresh-rate requests and Swappy frame pacing. |
+| Scaling | Native, 75%, 50% or 25% rendering with Hardware Scaling or Snapdragon GSR. The settings show the active resolution and scaling method. |
 | Audio | Environmental reverb, sound muffling and optional headphone spatial audio. |
-| Input and HUD | Keyboard/mouse navigation, controller support and device-dependent rumble. Android has movable/resizable HUD elements, horizontal or vertical meters, two touch sticks and movable/resizable touch buttons. |
+| Input and HUD | Unified Norse knotwork iron menus with solid opaque confirmation dialogs, native HUD rendering (CoreGraphics/CoreText on macOS, GDI+ on Windows, Android View HUD), an in-world multiplayer **Respawn** button, keyboard/mouse navigation, controller support and device-dependent rumble. Android adds movable/resizable HUD elements, horizontal or vertical meters, two touch sticks and movable/resizable touch buttons. |
 
 Touch controls hide when a physical controller is connected, while Menu stays available. Double-tapping the center of the right touch stick also jumps.
 
@@ -181,7 +186,7 @@ These captures show development builds. Select an image to see it at full size.
 
 ## How this was built
 
-Open Rune builds on **SurrealEngine**, an open-source reimplementation of the engine used by games from the Unreal Engine 1 era. Our fork runs Rune Classic's original content and UnrealScript through a native C++ engine, compiled for Windows x64 and Android ARM64, with Vulkan rendering.
+Open Rune builds on **SurrealEngine**, an open-source reimplementation of the engine used by games from the Unreal Engine 1 era. Our fork runs Rune Classic's original content and UnrealScript through a native C++ engine, compiled for macOS ARM64 (Metal via MoltenVK), Windows x64 and Android ARM64, with Vulkan rendering.
 
 The work combines source development with investigation of original-game behavior and binaries to recover missing engine contracts. New native systems handle networking, interface, input, rendering and optional combat. Jolt supplies the rigid-body physics backend. The water implementation adapts the MIT-licensed Crest 4.23.0 spectrum and FFT work to Vulkan.
 
@@ -191,6 +196,8 @@ AI-assisted work was checked through builds, native gameplay tests, repeatable i
 
 | Release | Included updates |
 | --- | --- |
+| **1.0.3 · build 39** | Native macOS Apple Silicon (ARM64) client with CoreGraphics/CoreText HUD and bundled MoltenVK/OpenAL/HyperDHT; unified Norse knotwork UI, animated additive main-menu flames with puddle reflections, in-world multiplayer Respawn button and solid opaque modals; desktop Crest 3D FFT water and raised visual defaults; macOS triple-buffered Metal VSync, overlapped frame submission, persistent multiplayer frame pacing and smoothed jump IK; and six upstream SurrealEngine stability backports. |
+| **1.0.2 · build 38** | Fixed jump tarp bounce pads (`JointTouchedBy`); stronger tactical multiplayer bots (weapon-measured reach, whiff punishes, one-on-one defense, target selection and closing-velocity swing timing); slow-peer isolation and leg-sever disconnect fix; and Android in-game multiplayer Respawn button. |
 | **1.0.1 · build 27** | Permission before a WIP texture download, a displayed download size, Cancel retaining the current artwork, and automatic application of the selected tier when installation finishes. |
 | **1.0.0 · build 26** | Consolidated combat, character, physics, rendering and multiplayer updates; first-run game-file import; all approved 2×/4× remasters; and a host-join fix for intermission and map rotation. |
 
