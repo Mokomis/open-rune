@@ -58,6 +58,7 @@ final class RuneHostBots implements AutoCloseable {
         if(closed)return;
         boolean pending=false;
         for(Bot b:new ArrayList<>(bots)){
+            if(b.discovery!=null&&b.discovery.phase.equals("lost")){fail(b,"A bot made room for a joining player.");continue;}
             if(!b.joined){
                 pending=true;
                 try{
@@ -102,7 +103,7 @@ final class RuneHostBots implements AutoCloseable {
                             try{String[] lines=new String(Files.readAllBytes(invitation.toPath()),StandardCharsets.UTF_8).trim().split("\\s+");bot.slot=Integer.parseInt(lines[4]);bot.bind(invitation);}
                             catch(Exception e){fail(bot,"Could not start bot: "+e.getMessage());}
                         }
-                    });bot.discovery.command("join",hostKey);
+                    });bot.discovery.command("join",hostKey,true);
                 }else{bot.slot=slot;bot.bind(new File(session,"invitations/player"+slot+".rune-invite"));}
             }catch(Exception|LinkageError e){fail(bot,"Could not start bot: "+e.getMessage());}
         }catch(Exception e){message="Waiting for host player slots…";}

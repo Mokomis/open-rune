@@ -54,9 +54,14 @@ class Discovery {
       }
     }
   }
+  isBotSlot(slot, state) {
+    const lease=this.leases.get(slot)
+    if(lease)return Boolean(lease.bot)
+    return Array.isArray(state.bots)&&state.bots.includes(slot)
+  }
   available(state) {
     this.expire(state);let n=0
-    for(let slot=this.options.firstSlot===1?1:2;slot<=state.capacity;slot++)if(!this.leases.has(slot)&&!state.occupied.includes(slot))n++
+    for(let slot=this.options.firstSlot===1?1:2;slot<=state.capacity;slot++)if((!this.leases.has(slot)&&!state.occupied.includes(slot))||this.isBotSlot(slot,state))n++
     return n
   }
   async host() {
@@ -83,11 +88,20 @@ class Discovery {
       let entry=[...this.leases].find(([slot,l])=>l.owner===remote)
       if(entry&&entry[1].socket&&!entry[1].socket.destroyed)throw new Error('Already connected to this match.')
       if(!entry) {
+        const isBot=Boolean(request.bot)
         const first=this.options.firstSlot===1?1:2
-        const slot=Array.from({length:state.capacity-first+1},(_,i)=>i+first).find(i=>!this.leases.has(i)&&!state.occupied.includes(i))
+        const candidates=Array.from({length:state.capacity-first+1},(_,i)=>i+first)
+        let slot=candidates.find(i=>!this.leases.has(i)&&!state.occupied.includes(i))
+        if(!slot&&!isBot) {
+          slot=[...candidates].reverse().find(i=>this.isBotSlot(i,state))
+          if(slot) {
+            const prev=this.leases.get(slot)
+            if(prev){if(prev.socket)prev.socket.destroy();closeUdp(prev.udp);this.leases.delete(slot)}
+          }
+        }
         if(!slot)throw new Error('This match is full. Try again shortly.')
         // Reserve before any await: concurrent joins must never receive the same slot.
-        const lease={owner:remote,socket,until:Infinity,lastGame:Date.now(),udp:null};this.leases.set(slot,lease);entry=[slot,lease]
+        const lease={owner:remote,socket,until:Infinity,lastGame:Date.now(),udp:null,bot:isBot};this.leases.set(slot,lease);entry=[slot,lease]
         try {
           const file=path.join(this.options.directory,'player'+slot+'.rune-invite')
           const fields=p.invitation(fs.readFileSync(file,'utf8'))
@@ -140,14 +154,14 @@ class Discovery {
     return {timedOut,candidates:seen.size}
   }
   leave() {if(this.pendingJoin){this.pendingJoin.destroy();this.pendingJoin=null}if(this.client){this.client.detach();this.client.socket.destroy();closeUdp(this.client.udp);this.client=null}}
-  async join(key, onClose=()=>{}) {
+  async join(key, onClose=()=>{}, options={}) {
     if(!p.KEY.test(key))throw new Error('Invalid host identity.')
     this.cancelSearch();this.leave()
     const socket=this.track(this.dht.connect(p.b.from(key,'hex')));this.pendingJoin=socket;socket.setKeepAlive(3000);socket.setTimeout(15000)
     let datagram
     try {
       const nonce=p.random(16).toString('hex'),response=p.frame(socket,15000)
-      p.send(socket,{protocol:p.PROTOCOL,nonce,action:'join'})
+      p.send(socket,{protocol:p.PROTOCOL,nonce,action:'join',...(options.bot?{bot:true}:{})})
       const reply=await response
       if(reply.error)throw new Error(typeof reply.error==='string'?reply.error.slice(0,100):'Host refused the join.')
       p.status(reply,nonce,key)

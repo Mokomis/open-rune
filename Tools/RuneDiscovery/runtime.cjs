@@ -27,7 +27,7 @@ async function command(c){
       if(mine===generation){state.phase='results';state.message=result.timedOut?'Search timed out. Showing hosts that replied.':state.rows.length?'Choose a game to join.':'No games replied. Refresh to search again.';publish()}
     }else if(c.action==='join'){
       state.phase='joining';state.message='Connecting to the host…';state.key=c.key;publish()
-      const result=await peer.join(c.key,()=>{if(mine===generation&&!closed){state.phase='lost';state.message='Peer connection lost. Rejoin from Multiplayer.';publish()}})
+      const result=await peer.join(c.key,()=>{if(mine===generation&&!closed){state.phase='lost';state.message='Peer connection lost. Rejoin from Multiplayer.';publish()}},{bot:Boolean(c.bot)})
       if(mine!==generation){peer.leave();return}
       atomic(path.join(config.control,'joined.rune-invite'),result.invitation)
       state.phase='joined';state.message='Connected to '+result.host;state.key=result.key;state.joinId=c.id;state.slot=result.slot;publish()

@@ -47,6 +47,17 @@ test('real DHT discovery, concurrent leases, datagram boundaries and stale host 
     const replacement=await clients[2].join(host.key)
     assert.equal(replacement.slot,joins[0].slot)
     assert.notEqual(p.invitation(replacement.invitation)[7],p.invitation(rejoined.invitation)[7])
+    // Verify a connecting human bumps a bot when all slots are full.
+    clients[2].leave();await pause(100)
+    const freed=host.leases.get(replacement.slot);freed.until=0;freed.lastGame=0;host.expire()
+    let botClosed=false
+    const botJoin=await clients[0].join(host.key,()=>{botClosed=true},{bot:true})
+    assert.equal(host.available(host.game()),1)
+    await assert.rejects(clients[2].join(host.key,()=>{},{bot:true}),/full/)
+    const humanBump=await clients[2].join(host.key)
+    assert.equal(humanBump.slot,botJoin.slot)
+    assert.notEqual(p.invitation(humanBump.invitation)[7],p.invitation(botJoin.invitation)[7])
+    await pause(150);assert.equal(botClosed,true)
     await host.close();rows=[];await clients[2].browse(r=>rows.push(r),4000);assert.equal(rows.length,0)
   }finally{clearInterval(timer);for(const s of sockets)s.close();for(const c of clients)await c.close();if(!host.stopped)await host.close();for(const h of hosts)h.close();await net.destroy();fs.rmSync(directory,{recursive:true,force:true})}
 })

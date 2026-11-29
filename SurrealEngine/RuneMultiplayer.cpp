@@ -522,7 +522,9 @@ void RunRuneMultiplayerServer(Engine& game,const std::string& directory)
             const auto count=std::count_if(slots.begin(),slots.end(),[](const auto& s){return s->joined;});
             out<<"{\"ready\":true,\"protocol\":"<<ProtocolVersion<<",\"updated\":"<<updated<<",\"map\":\""<<maps[mapIndex]
                 <<"\",\"mode\":\""<<modeName(mode)<<"\",\"players\":"<<count<<",\"capacity\":"<<playerCount<<",\"occupied\":[";
-            bool comma=false;for(const auto& s:slots)if(s->session){if(comma)out<<',';out<<s->invite.owned.id;comma=true;}out<<"]}";out.close();
+            bool comma=false;for(const auto& s:slots)if(s->session){if(comma)out<<',';out<<s->invite.owned.id;comma=true;}
+            out<<"],\"bots\":[";
+            comma=false;for(const auto& s:slots)if(s->session&&s->bot){if(comma)out<<',';out<<s->invite.owned.id;comma=true;}out<<"]}";out.close();
 #ifdef _WIN32
             // Unlike POSIX rename, std::filesystem::rename does not replace on Windows.
             MoveFileExW(std::filesystem::path(file.string()+".tmp").c_str(),file.c_str(),MOVEFILE_REPLACE_EXISTING|MOVEFILE_WRITE_THROUGH);
@@ -535,6 +537,20 @@ void RunRuneMultiplayerServer(Engine& game,const std::string& directory)
             slot->socket.receive([&](const sockaddr_in& source,std::span<const uint8_t> bytes)
             {
                 hostActivity=true;
+                if(discoverable && slot->session && slot->bot && bytes.size()>=25 && bytes[0]==22 && bytes[13]==1 && !sameAddress(source,slot->address))
+                {
+                    // Discovery rotated this bot's slot credentials to admit a connecting human player.
+                    try {
+                        auto fresh=readInvite((std::filesystem::path(directory)/("player"+std::to_string(slot->invite.owned.id)+".rune-invite")).string());
+                        if(fresh.identity!=slot->invite.identity && fresh.owned==slot->invite.owned && fresh.port==slot->invite.port && fresh.map==slot->invite.map &&
+                            fresh.players==slot->invite.players && fresh.mode==slot->invite.mode && fresh.teams==slot->invite.teams &&
+                            fresh.laws==slot->invite.laws && fresh.arenaTeamSize==slot->invite.arenaTeamSize && fresh.limbsScore==slot->invite.limbsScore)
+                        {
+                            std::cout<<"OPEN_RUNE_BOT_BUMPED id="<<slot->invite.owned.id<<std::endl;
+                            retire(size_t(&slot-&slots[0]));
+                        }
+                    }catch(...){}
+                }
                 if(!slot->session)
                 {
                     if(bytes.size()<25 || bytes[0]!=22 || bytes[13]!=1)return; // Only a DTLS ClientHello may claim a vacant slot.

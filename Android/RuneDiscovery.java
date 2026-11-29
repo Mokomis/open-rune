@@ -65,10 +65,11 @@ final class RuneDiscovery {
         handler.postDelayed(this,250);
     }};
     boolean busy(){return phase.equals("searching")||phase.equals("joining");}
-    void command(String action,String hostKey){
+    void command(String action,String hostKey){command(action,hostKey,false);}
+    void command(String action,String hostKey,boolean bot){
         if(closed)return;
         try{
-            JSONObject value=new JSONObject();value.put("id",++commandId);value.put("action",action);if(hostKey!=null)value.put("key",hostKey);
+            JSONObject value=new JSONObject();value.put("id",++commandId);value.put("action",action);if(hostKey!=null)value.put("key",hostKey);if(bot)value.put("bot",true);
             write(new File(control,"command.json"),value.toString().getBytes(StandardCharsets.UTF_8));
             if(action.equals("browse")){rows=new JSONArray();phase="searching";message="Searching for games…";}
             if(action.equals("join")){phase="joining";message="Connecting to the host…";}

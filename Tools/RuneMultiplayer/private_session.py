@@ -84,7 +84,7 @@ def main():
         if not shutil.which('node'):raise RuntimeError('Node.js is required for desktop discovery')
         root=a.session/'discovery';root.mkdir(mode=0o700)
         config={'control':str(root)}
-        if directory:config.update(directory=str(directory),firstSlot=(1 if a.headless else 2)+a.bots)
+        if directory:config.update(directory=str(directory),firstSlot=1 if a.headless else 2)
         (root/'config.json').write_text(json.dumps(config))
         log=(root/'runtime.log').open('x');logs.append(log)
         process=subprocess.Popen(['node',str(Path(__file__).resolve().parents[1]/'RuneDiscovery/runtime.cjs'),str(root/'config.json')],stdout=log,stderr=subprocess.STDOUT)
@@ -133,8 +133,10 @@ def main():
             client=launch('player',[f'--rune-join={invite}',f'--rune-net-seconds={a.seconds}',*(['--rune-net-bot'] if a.client_bot else [])])
             print(f'Joining. Session log: {a.session/"player"/"session.log"}',flush=True)
         while not stopping:
-            for bot in bots:
-                if bot.poll() is not None and bot.returncode:raise RuntimeError('A bot disconnected with an error; see its session.log')
+            for bot in list(bots):
+                if bot.poll() is not None:
+                    bots.remove(bot)
+                    if bot.returncode:print(f'A bot disconnected (exit {bot.returncode}); slot freed for players.',flush=True)
             if discovery is not None and discovery.poll() is not None:raise RuntimeError('Discovery transport stopped; see discovery/runtime.log')
             if client is not None and client.poll() is not None:
                 if client.returncode:raise RuntimeError('Player session failed; see player/session.log')

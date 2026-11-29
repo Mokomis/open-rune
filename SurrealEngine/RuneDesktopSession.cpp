@@ -219,20 +219,26 @@ void RuneDesktopSession::Tick(){if(Clock::now()-impl->lastPoll<std::chrono::mill
   // Join through the same admission path as human players. Public bots receive
   // leased slots so simultaneous Internet joins cannot steal their invitations.
   bool pending=false;
-  for(auto it=impl->bots.begin();it!=impl->bots.end();){auto& b=**it;bool failed=false;
+  for(auto it=impl->bots.begin();it!=impl->bots.end();){auto& b=**it;bool failed=false,bumped=false;
    try{if(b.starting){pending=true;
     if(Clock::now()-b.began>std::chrono::seconds(40))failed=true;
     else if(impl->config.publicGame){
      auto state=readJson(b.root/"discovery/state.json");auto phase=state["phase"].to_string();
-     if(phase=="error"||!b.discovery.running())failed=true;
+     if(phase=="error"||phase=="lost"||!b.discovery.running())failed=true;
      else if(phase=="joined"){
       b.slot=state["slot"].to_int();
       b.client.launch(impl->exe,{"--direct","--no-desktop-menu","--rune-net-bot","--rune-net-seconds=0","--rune-join="+(b.root/"discovery/joined.rune-invite").string(),"--save-directory="+(b.root/"saves").string(),impl->gameRoot},b.root/"client");b.starting=false;
      }
     }
-   }else if(!b.client.running()||(impl->config.publicGame&&!b.discovery.running()))failed=true;
+   }else{
+    if(impl->config.publicGame&&b.discovery.running()){
+     auto state=readJson(b.root/"discovery/state.json");
+     if(state["phase"].to_string()=="lost"){bumped=true;failed=true;}
+    }
+    if(!b.client.running()||(impl->config.publicGame&&!b.discovery.running()))failed=true;
+   }
    }catch(const std::exception& e){failed=true;LogMessage("DESKTOP_BOT_ERROR "+std::string(e.what()));}
-   if(failed){it=impl->bots.erase(it);Message="A bot could not join or disconnected. Check capacity and try Add bot again.";}
+   if(failed){it=impl->bots.erase(it);Message=bumped?"A bot made room for a joining player.":"A bot could not join or disconnected. Check capacity and try Add bot again.";}
    else ++it;
   }
   if(impl->queuedBots&&!pending){
@@ -246,7 +252,7 @@ void RuneDesktopSession::Tick(){if(Clock::now()-impl->lastPoll<std::chrono::mill
     if(impl->config.publicGame){
      auto dir=b->root/"discovery";fs::create_directories(dir);auto c=JsonValue::object();c["control"]=JsonValue::string(dir.string());writeJson(dir/"config.json",c);
      b->discovery.launch(node(),{runtime().string(),(dir/"config.json").string()},dir);
-     c=JsonValue::object();c["id"]=JsonValue::number(1);c["action"]=JsonValue::string("join");c["key"]=JsonValue::string(HostKey);writeJson(dir/"command.json",c);
+     c=JsonValue::object();c["id"]=JsonValue::number(1);c["action"]=JsonValue::string("join");c["key"]=JsonValue::string(HostKey);c["bot"]=JsonValue::boolean(true);writeJson(dir/"command.json",c);
     }else{
      b->slot=slot;
      // Private invitations advertise the LAN address, also reachable locally.
