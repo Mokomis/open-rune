@@ -7,6 +7,7 @@
 #include "Utils/Logger.h"
 #include <fstream>
 #include <chrono>
+#include <cstring>
 #include <sstream>
 #ifdef _WIN32
 #include <sddl.h>
