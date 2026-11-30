@@ -5,13 +5,15 @@
 <h1 align="center">Open Rune</h1>
 
 <p align="center">
-  Rune Classic on native macOS, Windows and Android, with new combat, physics, multiplayer and graphics options.
+  Rune Classic on native macOS, Windows, Linux and Android, with new combat, physics, multiplayer and graphics options.
 </p>
 
 <p align="center">
   <a href="https://github.com/Mokomis/open-rune/releases/download/v1.0.4/open-rune-1.0.4-macos-arm64.zip"><strong>Download for macOS</strong></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/Mokomis/open-rune/releases/download/v1.0.4/open-rune-1.0.4-windows-x64-client.zip"><strong>Download for Windows</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/Mokomis/open-rune/releases/download/v1.0.4/open-rune-1.0.4-linux-x64-client.tar.gz"><strong>Download for Linux</strong></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/Mokomis/open-rune/releases/download/v1.0.4/open-rune-1.0.4-android-arm64.apk"><strong>Download for Android</strong></a>
   &nbsp;·&nbsp;
@@ -24,7 +26,7 @@
 
 This started with a simple question. Could I get *Rune Classic* running natively on Android and keep the parts of the game I still love?
 
-Open Rune grew into native macOS Apple Silicon and Windows clients, a Windows dedicated server, an Android port, and a collection of optional changes to combat, movement, physics and presentation. I led the project using ChatGPT and Claude for development, with a local Qwen worker assisting some investigations.
+Open Rune grew into native macOS Apple Silicon, Windows, and Linux clients, Windows and Linux dedicated servers, an Android port, and a collection of optional changes to combat, movement, physics and presentation. I led the project using ChatGPT and Claude for development, with a local Qwen worker assisting some investigations.
 
 **You need your own copy of Rune Classic.** First-time setup imports its maps, scripts, models, textures and sounds into Open Rune's data folder. [Get Rune Classic on Steam](https://store.steampowered.com/app/210950/Rune_Classic/).
 
@@ -36,8 +38,10 @@ Open Rune grew into native macOS Apple Silicon and Windows clients, a Windows de
 | --- | --- | --- |
 | macOS Apple Silicon (ARM64) | [App ZIP, about 71 MB](https://github.com/Mokomis/open-rune/releases/download/v1.0.4/open-rune-1.0.4-macos-arm64.zip) | Extract the ZIP, drag **Open Rune.app** to Applications, and open it. |
 | Windows x64 | [Client ZIP, about 24 MB](https://github.com/Mokomis/open-rune/releases/download/v1.0.4/open-rune-1.0.4-windows-x64-client.zip) | Extract the ZIP and run **Start Open Rune.cmd**. |
+| Linux x64 | [Client tar.gz, about 53 MB](https://github.com/Mokomis/open-rune/releases/download/v1.0.4/open-rune-1.0.4-linux-x64-client.tar.gz) | Extract the archive and run `./open-rune.sh` (Ubuntu 22.04+ / glibc 2.35+, Vulkan, SDL2, OpenAL). |
 | Android ARM64 | [APK, about 124 MB](https://github.com/Mokomis/open-rune/releases/download/v1.0.4/open-rune-1.0.4-android-arm64.apk) | Install the APK and open **Open Rune**. |
 | Windows dedicated server | [Server ZIP](https://github.com/Mokomis/open-rune/releases/download/v1.0.4/open-rune-1.0.4-windows-x64-dedicated-server.zip) | Extract it and follow the included hosting README. |
+| Linux dedicated server | [Server tar.gz](https://github.com/Mokomis/open-rune/releases/download/v1.0.4/open-rune-1.0.4-linux-x64-dedicated-server.tar.gz) | Extract it and run `./start-server.sh /path/to/Rune --public --mode dm --players 12 --bots 4`. |
 
 1. Choose **Use an existing Rune installation** in the setup screen. It also offers a Steam purchase link.
 2. Select the complete Rune Classic folder. On Android, copy that folder into accessible device storage first.
@@ -49,7 +53,7 @@ Windows needs a Vulkan-capable graphics driver. If Windows reports a missing Mic
 
 Install Android updates over the existing app to retain its data. The in-game update checker links to newer GitHub releases for manual installation.
 
-The published clients are macOS Apple Silicon (ARM64), Windows x64 and Android ARM64. Linux client/server releases are future work.
+Linux x64 builds are compiled on Ubuntu 22.04 (glibc 2.35+) with bundled HyperDHT `discovery/` modules. Install `libsdl2-2.0-0`, `libopenal1`, `libvulkan1`, and `nodejs` (plus `python3` for the dedicated server launcher). Linux builds are CI-compiled and discovery-tested; graphical desktop testing on Linux is still community-verified.
 
 ## What Open Rune adds over original Rune Classic
 
