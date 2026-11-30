@@ -1223,9 +1223,8 @@ void RunRuneMultiplayerClient(Engine& game,const std::string& invitationFile)
             }
         }
 
-#if defined(__ANDROID__) || defined(_WIN32) || defined(__APPLE__)
         // Android also publishes these values to its overlay when Original is selected.
-#if defined(_WIN32) || defined(__APPLE__)
+#ifndef __ANDROID__
         if (RuneHud::Enabled)
 #endif
         {
@@ -1245,7 +1244,7 @@ void RunRuneMultiplayerClient(Engine& game,const std::string& invitationFile)
             }
             values[11]=VisualComparison::EngineFps.load();
             std::string message=status;
-#if defined(_WIN32) || defined(__APPLE__)
+#ifndef __ANDROID__
             if(player && player->Health()<=0)message+="\nYou died — Click Respawn or press Space / Enter";
             if(mouseReleased)message+="\nControls released — Escape to resume";
             if(nowMs()<feedbackUntil)message+="\n"+feedbackText;
@@ -1258,7 +1257,6 @@ void RunRuneMultiplayerClient(Engine& game,const std::string& invitationFile)
             RuneHud::Score=scoreText;
             return;
         }
-#endif
         auto draw=[&](float y,const std::string& text,vec4 color)
         {float x=20,dx=0,dy=0;game.render->DrawText(game.canvas->SmallFont(),color,0,0,x,y,dx,dy,false,text,0,false);};
         draw(18,"OPEN RUNE  /  MULTIPLAYER",vec4(0.91f,0.68f,0.30f,1));

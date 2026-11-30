@@ -6,7 +6,7 @@
 
 // UI reads a copy only. Live UObject pointers and draw scopes stay on the engine thread.
 namespace RuneHud {
-#if defined(_WIN32) || defined(__APPLE__)
+#if !defined(__ANDROID__)
 inline std::atomic<bool> Enabled{true};
 #else
 inline std::atomic<bool> Enabled{false};

@@ -53,7 +53,7 @@ Windows needs a Vulkan-capable graphics driver. If Windows reports a missing Mic
 
 Install Android updates over the existing app to retain its data. The in-game update checker links to newer GitHub releases for manual installation.
 
-Linux x64 builds are compiled on Ubuntu 22.04 (glibc 2.35+) with bundled HyperDHT `discovery/` modules. Install `libsdl2-2.0-0`, `libopenal1`, `libvulkan1`, and `nodejs` (plus `python3` for the dedicated server launcher). Linux builds are CI-compiled and discovery-tested; graphical desktop testing on Linux is still community-verified.
+Linux x64 builds are compiled on Ubuntu 22.04 (glibc 2.35+) with the full Open Rune HUD and bundled HyperDHT `discovery/` modules. Install `libsdl2-2.0-0`, `libopenal1`, `libvulkan1`, `libcairo2`, and `nodejs` (plus `python3` for the dedicated server launcher). Linux builds are CI-compiled and discovery-tested; graphical desktop testing on Linux is still community-verified.
 
 ## What Open Rune adds over original Rune Classic
 

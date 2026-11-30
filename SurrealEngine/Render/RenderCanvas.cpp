@@ -29,7 +29,7 @@
 #include "RuneHud.h"
 #ifdef _WIN32
 #include "WindowsRuneHud.h"
-#elif defined(__APPLE__)
+#elif !defined(__ANDROID__)
 #include "MacRuneHud.h"
 #endif
 #include "RenderDevice/VisualComparison.h"
@@ -134,27 +134,24 @@ void RenderSubsystem::PostRender()
 #ifdef _WIN32
         if (RuneHud::Enabled) WindowsRuneHud::draw(*this,Canvas.Frame.X,Canvas.Frame.Y,RuneHud::Values,RuneHud::Messages,RuneDesktopMenu::StatusText(*engine),RuneHud::Score);
         {bool hov=false;if(RuneDesktopMenu::DeathOverlay(*engine,hov))WindowsRuneHud::drawDeathOverlay(*this,Canvas.Frame.X,Canvas.Frame.Y,true,hov);}
-#elif defined(__APPLE__)
+#elif !defined(__ANDROID__)
         if (RuneHud::Enabled) MacRuneHud::draw(*this,Canvas.Frame.X,Canvas.Frame.Y,RuneHud::Values,RuneHud::Messages,RuneDesktopMenu::StatusText(*engine),RuneHud::Score);
         {bool hov=false;if(RuneDesktopMenu::DeathOverlay(*engine,hov))MacRuneHud::drawDeathOverlay(*this,Canvas.Frame.X,Canvas.Frame.Y,true,hov);}
 #endif
         return;
     }
 #endif
-#if defined(__ANDROID__) || defined(_WIN32) || defined(__APPLE__)
     auto player = engine->viewport->Actor();
     RuneHud::LocalHud = RuneHud::Enabled.load() && engine->LaunchInfo.IsRune() && player ? player->myHUD() : nullptr;
     RuneHud::Mask = 0;
     RuneHud::FrameMessages.clear();
     RuneHud::FrameScore.clear();
-#endif
 	Device->SetSceneNode(&Canvas.Frame);
 	if (engine->viewport->Actor())
 		CallEvent(engine->viewport->Actor(), EventName::PostRender, { ExpressionValue::ObjectValue(engine->canvas) });
-#if !defined(_WIN32) && !defined(__APPLE__)
+#ifdef __ANDROID__
 	CallEvent(engine->console, EventName::PostRender, { ExpressionValue::ObjectValue(engine->canvas) });
 #endif
-#if defined(__ANDROID__) || defined(_WIN32) || defined(__APPLE__)
     if (RuneHud::Enabled.load() && engine->LaunchInfo.IsRune()) {
         std::array<float,12> values{};
         if (player && RuneHud::LocalHud) {
@@ -175,7 +172,7 @@ void RenderSubsystem::PostRender()
         values[11] = VisualComparison::EngineFps.load();
 #ifdef _WIN32
         if (RuneHud::LocalHud) WindowsRuneHud::draw(*this,Canvas.Frame.X,Canvas.Frame.Y,values,RuneHud::FrameMessages,RuneDesktopMenu::StatusText(*engine),RuneHud::FrameScore);
-#elif defined(__APPLE__)
+#elif !defined(__ANDROID__)
         if (RuneHud::LocalHud) MacRuneHud::draw(*this,Canvas.Frame.X,Canvas.Frame.Y,values,RuneHud::FrameMessages,RuneDesktopMenu::StatusText(*engine),RuneHud::FrameScore);
 #else
         std::lock_guard<std::mutex> lock(RuneHud::Mutex);
@@ -185,11 +182,10 @@ void RenderSubsystem::PostRender()
 #endif
     }
     RuneHud::LocalHud = nullptr;
-#endif
 #ifdef _WIN32
     {bool hov=false;if(RuneDesktopMenu::DeathOverlay(*engine,hov))WindowsRuneHud::drawDeathOverlay(*this,Canvas.Frame.X,Canvas.Frame.Y,false,hov);}
 	CallEvent(engine->console, EventName::PostRender, { ExpressionValue::ObjectValue(engine->canvas) });
-#elif defined(__APPLE__)
+#elif !defined(__ANDROID__)
     {bool hov=false;if(RuneDesktopMenu::DeathOverlay(*engine,hov))MacRuneHud::drawDeathOverlay(*this,Canvas.Frame.X,Canvas.Frame.Y,false,hov);}
 	CallEvent(engine->console, EventName::PostRender, { ExpressionValue::ObjectValue(engine->canvas) });
 #endif
