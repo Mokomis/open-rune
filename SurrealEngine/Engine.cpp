@@ -291,7 +291,7 @@ void Engine::Run()
 	int sessionSaveSlot=9;
 	bool menuWasOpen=false, coveredWasOpen=false;
 	bool titleIdle=commandline->HasArg("", "--menu-title");
-    #if (defined(_WIN32) || defined(__APPLE__)) && defined(OPENRUNE_ENABLE_NETWORK)
+    #if !defined(__ANDROID__) && defined(OPENRUNE_ENABLE_NETWORK)
     const bool desktopDiagnostic=commandline->HasArgPrefix("--probe") || commandline->HasArgPrefix("--rune-") || commandline->HasArg("","--maxframes") || commandline->HasArg("","--profile-frames") || commandline->HasArg("","--capture-frame");
     const bool desktopRequested=commandline->HasArg("","--desktop-menu");
     if(desktopRequested || (!desktopDiagnostic && !commandline->HasArg("","--no-desktop-menu"))) {

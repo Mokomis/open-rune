@@ -21,6 +21,7 @@
 #include "Utils/CommandLine.h"
 #include "Utils/Logger.h"
 #include "Packages/Core/UClass.h"
+#include <cstring>
 #include <set>
 
 // Shared by characters, equipment and lit world meshes. Unlit materials bypass it.

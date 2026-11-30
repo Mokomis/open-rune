@@ -727,15 +727,15 @@ bool RuneNetworkAuthority::capture(World& out)
             }
     for(auto [id,a]:actors)
         if(a && !a->bDeleteMe() && UObject::TryCast<UPawn>(a))
-            for(auto name:{"Weapon","Shield"})if(auto* equipment=object(a,name))if(!track(equipment))return fault("track equipment",equipment);
-    for(auto [id,a]:actors)if(auto* p=UObject::TryCast<UPawn>(a);p && RuneDualWield::Equipped(p))
+            for(auto name:{"Weapon","Shield"})if(auto* equipment=object(a,name);equipment && !equipment->bDeleteMe() && equipment->XLevel()==game.Level)if(!track(equipment))return fault("track equipment",equipment);
+    for(auto [id,a]:actors)if(auto* p=UObject::TryCast<UPawn>(a);p && RuneDualWield::Equipped(p) && !p->Dual.offhand->bDeleteMe() && p->Dual.offhand->XLevel()==game.Level)
         if(!track(p->Dual.offhand))return fault("track offhand",p->Dual.offhand);
     // Hidden stowed inventory still belongs to the authoritative owner.
     for(const auto& [peer,player]:players) {
         (void)peer;std::set<UActor*> visited;
         for(auto* item=object(player.pawn,"Inventory");item;item=object(item,"Inventory")) {
             if(visited.size()>=64 || !visited.insert(item).second)return fault("inventory cycle or limit",item);
-            if(!track(item))return fault("track inventory",item);
+            if(!item->bDeleteMe() && item->XLevel()==game.Level && !track(item))return fault("track inventory",item);
         }
     }
     for(const auto& [id,a]:actors)if(UObject::TryCast<USkelModel>(GetRuneDisplayMesh(a)))for(uint8_t first:{0,8}) {

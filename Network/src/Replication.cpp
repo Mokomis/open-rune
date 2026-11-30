@@ -516,7 +516,7 @@ bool decodeMatchContract(uint32_t epoch,std::span<const uint8_t> bytes,MatchCont
     if(bytes.size()<9+2+2+4+1+1+68 || bytes.size()>9+2+2+4+1+48+68)return false;
     Reader r{bytes};if(!r.header(5,epoch))return false;
     MatchContract m;m.tickHz=r.get<uint16_t>();m.maxPlayers=r.get<uint16_t>();m.rulesRevision=r.get<uint32_t>();
-    auto n=r.get<uint8_t>();if(!r.ok || !n || n>48 || bytes.size()!=9+2+2+4+1+n+68)return false;
+    auto n=r.get<uint8_t>();if(!r.ok || !n || n>48 || bytes.size()!=size_t(9+2+2+4+1+n+68))return false;
     m.map.assign(reinterpret_cast<const char*>(bytes.data()+r.at),n);r.at+=n;
     std::copy_n(bytes.data()+r.at,32,m.gameplayHash.begin());r.at+=32;
     std::copy_n(bytes.data()+r.at,32,m.mapHash.begin());r.at+=32;

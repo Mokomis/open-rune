@@ -2,7 +2,7 @@
 #include <string>
 class Engine;class Point;
 namespace RuneDesktopMenu {
-#if (defined(_WIN32) || defined(__APPLE__)) && defined(OPENRUNE_ENABLE_NETWORK)
+#if !defined(__ANDROID__) && defined(OPENRUNE_ENABLE_NETWORK)
 bool Enabled(const Engine&);void Start(Engine&,bool);void Tick(Engine&);bool Draw(Engine&);
 bool Mouse(Engine&,const Point&,int,int=0);bool Key(Engine&,int,bool);bool Text(Engine&,const std::string&);
 std::string StatusText(const Engine&);void Stop(Engine&);float LookScale();bool InvertLook();

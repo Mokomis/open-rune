@@ -115,10 +115,11 @@ void RenderSubsystem::DrawScene()
                         if(found==receivers.end() || score>found->second)receivers[light]=score;
                     }
                 }
-                for(auto& [light,receiver]:receivers) {
-                    float score=receiver;
+                for(auto& entry:receivers) {
+                    auto* light=entry.first;
+                    float score=entry.second;
                     for(auto* previous:ShadowLights)if(light==previous){score*=1.3f;break;}
-                    auto existing=std::find_if(candidates.begin(),candidates.end(),[&](const auto& c){return c.second==light;});
+                    auto existing=std::find_if(candidates.begin(),candidates.end(),[light](const auto& c){return c.second==light;});
                     if(existing!=candidates.end())existing->first=std::max(existing->first,score);
                     else if(score>.005f)candidates.emplace_back(score,light);
                 }

@@ -922,11 +922,31 @@ void RunRuneMultiplayerServer(Engine& game,const std::string& directory)
             {
                 auto captureStart=diagnostics?std::chrono::steady_clock::now():std::chrono::steady_clock::time_point{};
                 require(authority->capture(world),"world capture failed");
-                for(size_t i=0;i<slots.size();++i)if(slots[i]->joined)require(slots[i]->peer->snapshots.capture(world,tick+1,authority->movementAck(i+1)),"snapshot enqueue failed");
+                const bool sendBots=(tick%4==0);
+                World botWorld;
+                bool botWorldBuilt=false;
+                for(size_t i=0;i<slots.size();++i)if(slots[i]->joined) {
+                    if(slots[i]->bot) {
+                        if(!sendBots)continue;
+                        if(!botWorldBuilt) {
+                            botWorld.reserve(world.size());
+                            for(const auto& e:world) {
+                                if(e.kind==EntityKind::Debris || e.kind==EntityKind::Effect)continue;
+                                auto copy=e;
+                                if(copy.kind==EntityKind::Corpse)copy.physical={};
+                                botWorld.push_back(std::move(copy));
+                            }
+                            botWorldBuilt=true;
+                        }
+                        require(slots[i]->peer->snapshots.capture(botWorld,tick+1,authority->movementAck(i+1)),"bot snapshot enqueue failed");
+                    } else {
+                        require(slots[i]->peer->snapshots.capture(world,tick+1,authority->movementAck(i+1)),"snapshot enqueue failed");
+                    }
+                }
                 ++snapshots;
                 if(diagnostics){stageSnapshotMs+=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-captureStart).count();++stageSnapshots;}
             }
-            for(auto& cue:authority->drainSounds())for(auto& slot:slots)if(slot->joined && slot->pawn) {
+            for(auto& cue:authority->drainSounds())for(auto& slot:slots)if(slot->joined && slot->pawn && !slot->bot) {
                 vec3 at(float(cue.position[0])/8,float(cue.position[1])/8,float(cue.position[2])/8);
                 if(length(at-slot->pawn->Location())<=cue.radius+200.f)slot->peer->publishSound(cue);
             }

@@ -1,0 +1,115 @@
+name: Linux x64 Client & Dedicated Server
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Package version label (e.g. 1.0.4)"
+        required: false
+        default: "1.0.4"
+
+jobs:
+  build-linux-x64:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            cmake ninja-build clang-15 pkg-config \
+            libsdl2-dev libx11-dev libopenal-dev libasound2-dev libvulkan-dev \
+            python3 zip
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Configure CMake
+        run: |
+          cmake -B build-linux -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_C_COMPILER=clang-15 \
+            -DCMAKE_CXX_COMPILER=clang++-15 \
+            -DOPENRUNE_ENABLE_NETWORK=ON \
+            -DPK3_QUIET_ZIPDIR=ON
+
+      - name: Build SurrealEngine
+        run: |
+          cmake --build build-linux --target SurrealEngine -j "$(nproc)"
+
+      - name: Verify binary linkage
+        run: |
+          ls -lh build-linux/SurrealEngine build-linux/SurrealEngine.pk3 build-linux/libSurrealVideo.so
+          ldd build-linux/SurrealEngine
+
+      - name: Install and test HyperDHT discovery runtime
+        working-directory: Tools/RuneDiscovery
+        run: |
+          npm ci
+          node --test test.cjs
+
+      - name: Package Linux x64 client and dedicated server
+        env:
+          VERSION: ${{ github.event.inputs.version || '1.0.4' }}
+        run: |
+          mkdir -p dist/client dist/server dist/out
+
+          # Copy stripped binaries and resources
+          for target in dist/client dist/server; do
+            cp build-linux/SurrealEngine "$target/SurrealEngine"
+            cp build-linux/SurrealEngine.pk3 "$target/SurrealEngine.pk3"
+            cp build-linux/libSurrealVideo.so "$target/libSurrealVideo.so"
+            strip "$target/SurrealEngine" "$target/libSurrealVideo.so"
+            mkdir -p "$target/discovery"
+            cp Tools/RuneDiscovery/*.cjs Tools/RuneDiscovery/package.json Tools/RuneDiscovery/package-lock.json "$target/discovery/"
+            cp -a Tools/RuneDiscovery/node_modules "$target/discovery/node_modules"
+            if [ -f NOTICE.txt ]; then cp NOTICE.txt "$target/NOTICE.txt"; fi
+          done
+
+          # Client launcher helper
+          cat <<'EOF' > dist/client/open-rune.sh
+          #!/usr/bin/env bash
+          set -euo pipefail
+          DIR="$(cd "$(dirname "$0")" && pwd)"
+          exec "$DIR/SurrealEngine" "$@"
+          EOF
+          chmod +x dist/client/open-rune.sh
+
+          # Dedicated server scripts
+          mkdir -p dist/server/Tools/RuneMultiplayer
+          cp Tools/RuneMultiplayer/private_session.py dist/server/Tools/RuneMultiplayer/private_session.py
+          ln -s ../discovery dist/server/Tools/RuneDiscovery
+          cat <<'EOF' > dist/server/start-server.sh
+          #!/usr/bin/env bash
+          set -euo pipefail
+          DIR="$(cd "$(dirname "$0")" && pwd)"
+          if [ $# -lt 1 ]; then
+            echo "Usage: $0 <path-to-rune-classic-game-folder> [extra private_session.py args...]"
+            echo "Example: $0 /path/to/Rune --public --mode dm --players 12 --bots 4 --maps DM-Hildir,DM-Arena"
+            exit 1
+          fi
+          GAME_DIR="$1"
+          shift
+          exec python3 "$DIR/Tools/RuneMultiplayer/private_session.py" \
+            --headless \
+            --binary "$DIR/SurrealEngine" \
+            --game "$GAME_DIR" \
+            "$@"
+          EOF
+          chmod +x dist/server/start-server.sh
+
+          tar -C dist/client -czf "dist/out/open-rune-${VERSION}-linux-x64-client.tar.gz" .
+          tar -C dist/server -czf "dist/out/open-rune-${VERSION}-linux-x64-dedicated-server.tar.gz" .
+          (cd dist/out && sha256sum *.tar.gz > SHA256SUMS-linux.txt)
+          ls -lh dist/out
+          cat dist/out/SHA256SUMS-linux.txt
+
+      - name: Upload Linux packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: open-rune-linux-x64
+          path: dist/out/*

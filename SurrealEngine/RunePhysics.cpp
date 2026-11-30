@@ -395,7 +395,12 @@ bool reserveBody(bool living) {
     }
   if (living && awakePawns >= 16)
     return false;
-  if ((!living && corpses >= 12) || active >= 40) {
+  size_t maxCorpses = 12;
+#ifdef OPENRUNE_ENABLE_NETWORK
+  if (engine && engine->NetworkCombatAuthority)
+    maxCorpses = 6;
+#endif
+  if ((!living && corpses >= maxCorpses) || active >= 40) {
     if (!oldest)
       return false;
     retiredBodies.insert(oldest);
@@ -1722,6 +1727,18 @@ void Tick(ULevel *level, float elapsed, bool paused) {
         }
         if (s.age > 6)
           finish.push_back(a);
+      } else if (!s.prop && !s.impaler) {
+#ifdef OPENRUNE_ENABLE_NETWORK
+        if (engine && engine->NetworkCombatAuthority) {
+          if (length(t.velocity) < 12.f)
+            s.still += dt;
+          else
+            s.still = 0;
+          if (s.still > .75f)
+            for (auto &part : s.parts)
+              world->sleep(part.body);
+        }
+#endif
       }
     }
     for (auto *a : finish)
