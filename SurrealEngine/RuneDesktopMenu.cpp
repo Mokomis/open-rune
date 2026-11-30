@@ -47,6 +47,7 @@ extern char** environ;
 #include <functional>
 #include <sstream>
 #include <cmath>
+#include <cstring>
 
 namespace RuneDesktopMenu {
 namespace {

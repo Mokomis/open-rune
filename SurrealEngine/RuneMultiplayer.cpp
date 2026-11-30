@@ -28,6 +28,7 @@
 #include "RuneFeedback.h"
 #include "Packages/Engine/Resources/USound.h"
 #include "RuneKick.h"
+#include <cstring>
 #include "RuneBash.h"
 #include "RenderDevice/VisualComparison.h"
 #ifdef __ANDROID__

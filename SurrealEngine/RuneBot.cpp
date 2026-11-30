@@ -431,8 +431,9 @@ vec3 Brain::navigate(Engine& game, UPlayerPawn* p, vec3 goal, uint64_t now)
                 neighbors.push_back({length(points[j]-points[i]),j});
             std::sort(neighbors.begin(),neighbors.end());
             if(neighbors.size()>8)neighbors.resize(8);
-            for(auto [distance,j]:neighbors) {
-                if(std::any_of(links[i].begin(),links[i].end(),[&](const Link& l){return l.to==j;}))continue;
+            for(auto& nb:neighbors) {
+                float distance=nb.first;int j=nb.second;
+                if(std::any_of(links[i].begin(),links[i].end(),[j](const Link& l){return l.to==j;}))continue;
                 auto at=points[i];bool walkable=true;int steps=std::max(1,int(std::ceil(flat(points[j]-at)/16.f)));
                 for(int k=1;k<=steps;++k) {
                     if(++floorSamples>8192){walkable=false;break;}
