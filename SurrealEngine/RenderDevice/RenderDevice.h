@@ -142,6 +142,9 @@ public:
     virtual void SetLightShadowStrength(int slot,float strength) {}
     virtual bool IsShadowPass() const { return false; }
 	virtual void DrawGouraudPolygon(SceneNode* Frame, TextureInfo& Info, const GouraudVertex* Pts, int NumPts, uint32_t PolyFlags) = 0;
+	virtual void DrawGouraudTriangles(SceneNode* Frame, TextureInfo& Info, const GouraudVertex* Pts, int NumVerts, uint32_t PolyFlags) {
+		for (int i = 0; i + 2 < NumVerts; i += 3) DrawGouraudPolygon(Frame, Info, Pts + i, 3, PolyFlags);
+	}
 	virtual void DrawTile(SceneNode* Frame, TextureInfo& Info, float X, float Y, float XL, float YL, float U, float V, float UL, float VL, float Z, vec4 Color, vec4 Fog, uint32_t PolyFlags) = 0;
 	virtual void Draw3DLine(SceneNode* Frame, vec4 Color, uint32_t LineFlags, vec3 P1, vec3 P2) = 0;
 	virtual void Draw2DLine(SceneNode* Frame, vec4 Color, uint32_t LineFlags, vec3 P1, vec3 P2) = 0;

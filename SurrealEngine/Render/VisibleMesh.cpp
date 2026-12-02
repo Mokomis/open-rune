@@ -224,11 +224,18 @@ bool VisibleMesh::DrawMesh(VisibleFrame* frame, UActor* actor, UActor* lightLoca
 			for (size_t vi = 0; vi < vertCount; ++vi)
 				cachedPos[vi] = (ObjectToWorld * vec4(mesh->Verts[vi], 1.0f)).xyz();
 		}
-		GouraudVertex vertices[3];
-		for (int i = 0; i < 3; ++i) { vertices[i].Opacity = opacity; vertices[i].CameraFade = cameraFade; }
-		UTexture* lastTex = nullptr;
+		static thread_local std::vector<GouraudVertex> batch;
+		batch.clear();
+		UTexture* batchTex = nullptr;
+		uint32_t batchFlags = 0;
 		TextureInfo texinfo;
 		float uscale = 1.0f, vscale = 1.0f;
+		auto flushShadow = [&]() {
+			if (!batch.empty()) {
+				frame->Device->DrawGouraudTriangles(&frame->Frame, texinfo, batch.data(), (int)batch.size(), batchFlags);
+				batch.clear();
+			}
+		};
 		size_t legTriangle = 0;
 		for (const MeshTri& tri : mesh->Tris)
 		{
@@ -240,21 +247,34 @@ bool VisibleMesh::DrawMesh(VisibleFrame* frame, UActor* actor, UActor* lightLoca
 			UTexture* tex = (renderflags & PF_Environment) ? engine->render->Mesh.envmap : engine->render->Mesh.textures[tri.TextureIndex];
 			if (!tex) continue;
 			const bool masked = (renderflags & PF_Masked) != 0;
-			if (masked && tex != lastTex)
+			const uint32_t keyFlags = masked ? PF_Masked : 0u;
+			UTexture* keyTex = masked ? tex : nullptr;
+			if (!batch.empty() && (keyFlags != batchFlags || keyTex != batchTex))
+				flushShadow();
+			if (batch.empty())
 			{
-				lastTex = tex;
-				engine->render->UpdateTexture(tex);
-				engine->render->UpdateTextureInfo(texinfo, tex);
-				uscale = (tex->UsedMipmaps.front().Width) * (1.0f / 255.0f);
-				vscale = (tex->UsedMipmaps.front().Height) * (1.0f / 255.0f);
+				batchFlags = keyFlags;
+				batchTex = keyTex;
+				if (masked)
+				{
+					engine->render->UpdateTexture(tex);
+					engine->render->UpdateTextureInfo(texinfo, tex);
+					uscale = (tex->UsedMipmaps.front().Width) * (1.0f / 255.0f);
+					vscale = (tex->UsedMipmaps.front().Height) * (1.0f / 255.0f);
+				}
 			}
+			size_t baseIdx = batch.size();
+			batch.resize(baseIdx + 3);
+			GouraudVertex* vertices = batch.data() + baseIdx;
 			if (fastPos)
 			{
 				for (int i = 0; i < 3; ++i)
 				{
 					size_t vi = tri.Indices[i];
-					if (vi >= vertCount) return false;
+					if (vi >= vertCount) { batch.resize(baseIdx); return false; }
 					vertices[i].Point = cachedPos[vi];
+					vertices[i].Opacity = opacity;
+					vertices[i].CameraFade = cameraFade;
 					if (masked) vertices[i].UV = { tri.UV[i].x * uscale, tri.UV[i].y * vscale };
 				}
 			}
@@ -265,22 +285,24 @@ bool VisibleMesh::DrawMesh(VisibleFrame* frame, UActor* actor, UActor* lightLoca
 					size_t vindex = tri.Indices[i];
 					size_t vindex0 = vindex + vertexOffsets[0];
 					size_t vindex1 = vindex + vertexOffsets[1];
-					if (vindex0 >= vertCount || vindex1 >= vertCount) return false;
+					if (vindex0 >= vertCount || vindex1 >= vertCount) { batch.resize(baseIdx); return false; }
 					vec3 vertex = !hasFat
 						? ((t0 == 0.0f) ? mesh->Verts[vindex0] : mix(mesh->Verts[vindex0], mesh->Verts[vindex1], t0))
 						: mix(mesh->Verts[vindex0] + mesh->Normals[vindex0] * fatness, mesh->Verts[vindex1] + mesh->Normals[vindex1] * fatness, t0);
 					if (t1 != 0.0f)
 					{
 						size_t vindex2 = vindex + vertexOffsets[2];
-						if (vindex2 >= vertCount) return false;
+						if (vindex2 >= vertCount) { batch.resize(baseIdx); return false; }
 						vertex = mix(vertex, hasFat ? (mesh->Verts[vindex2] + mesh->Normals[vindex2] * fatness) : mesh->Verts[vindex2], t1);
 					}
 					vertices[i].Point = (ObjectToWorld * vec4(vertex, 1.0f)).xyz();
+					vertices[i].Opacity = opacity;
+					vertices[i].CameraFade = cameraFade;
 					if (masked) vertices[i].UV = { tri.UV[i].x * uscale, tri.UV[i].y * vscale };
 				}
 			}
-			frame->Device->DrawGouraudPolygon(&frame->Frame, texinfo, vertices, 3, renderflags);
 		}
+		flushShadow();
 		return false;
 	}
 
@@ -314,16 +336,18 @@ bool VisibleMesh::DrawMesh(VisibleFrame* frame, UActor* actor, UActor* lightLoca
 		}
 	}
 
-	GouraudVertex vertices[3];
-	for (int i = 0; i < 3; ++i)
-	{
-		vertices[i].Lighting = pixelLighting;
-		vertices[i].Opacity = opacity;
-		vertices[i].CameraFade = cameraFade;
-	}
-	UTexture* lastTex = nullptr;
+	static thread_local std::vector<GouraudVertex> batch;
+	batch.clear();
+	UTexture* batchTex = nullptr;
+	uint32_t batchFlags = 0;
 	TextureInfo texinfo;
 	float uscale = 1.0f, vscale = 1.0f;
+	auto flushMain = [&]() {
+		if (!batch.empty()) {
+			frame->Device->DrawGouraudTriangles(&frame->Frame, texinfo, batch.data(), (int)batch.size(), batchFlags);
+			batch.clear();
+		}
+	};
 	size_t legTriangle = 0;
 	for (const MeshTri& tri : mesh->Tris)
 	{
@@ -348,9 +372,13 @@ bool VisibleMesh::DrawMesh(VisibleFrame* frame, UActor* actor, UActor* lightLoca
 			continue;
 		}
 
-		if (tex != lastTex)
+		uint32_t drawFlags = renderflags | PF_RenderFog;
+		if (!batch.empty() && (tex != batchTex || drawFlags != batchFlags))
+			flushMain();
+		if (batch.empty())
 		{
-			lastTex = tex;
+			batchTex = tex;
+			batchFlags = drawFlags;
 			engine->render->UpdateTexture(tex);
 			engine->render->UpdateTextureInfo(texinfo, tex);
 			if (runeMaterials) { if (hoistGore) RuneGore::Material(texinfo, goreMaterial); else RuneGore::Material(texinfo, actor); }
@@ -358,16 +386,22 @@ bool VisibleMesh::DrawMesh(VisibleFrame* frame, UActor* actor, UActor* lightLoca
 			vscale = (tex->UsedMipmaps.front().Height) * (1.0f / 255.0f);
 		}
 
+		size_t baseIdx = batch.size();
+		batch.resize(baseIdx + 3);
+		GouraudVertex* vertices = batch.data() + baseIdx;
 		const bool usePixelLight = pixelLighting && !(renderflags & (PF_Unlit | PF_Modulated));
 		if (fastVerts)
 		{
 			for (int i = 0; i < 3; ++i)
 			{
 				size_t vi = tri.Indices[i];
-				if (vi >= vertCount) return false;
+				if (vi >= vertCount) { batch.resize(baseIdx); return false; }
 				vertices[i].Point = cachedPos[vi];
 				vertices[i].Normal = cachedNorm[vi];
 				vertices[i].UV = { tri.UV[i].x * uscale, tri.UV[i].y * vscale };
+				vertices[i].Lighting = pixelLighting;
+				vertices[i].Opacity = opacity;
+				vertices[i].CameraFade = cameraFade;
 				vertices[i].Light = usePixelLight ? vec3(1.0f) : vertexLight.GetVertexLight(vertices[i].Point, vertices[i].Normal, !!(renderflags & PF_Unlit), !!(renderflags & PF_TwoSided));
 				vertices[i].Fog = cachedFog[vi];
 			}
@@ -379,7 +413,7 @@ bool VisibleMesh::DrawMesh(VisibleFrame* frame, UActor* actor, UActor* lightLoca
 				size_t vindex = tri.Indices[i];
 				size_t vindex0 = vindex + vertexOffsets[0];
 				size_t vindex1 = vindex + vertexOffsets[1];
-				if (vindex0 >= vertCount || vindex1 >= vertCount) return false;
+				if (vindex0 >= vertCount || vindex1 >= vertCount) { batch.resize(baseIdx); return false; }
 				const vec3& v0 = mesh->Verts[vindex0];
 				const vec3& v1 = mesh->Verts[vindex1];
 				const vec3& n0 = mesh->Normals[vindex0];
@@ -389,7 +423,7 @@ bool VisibleMesh::DrawMesh(VisibleFrame* frame, UActor* actor, UActor* lightLoca
 				if (t1 != 0.0f)
 				{
 					size_t vindex2 = vindex + vertexOffsets[2];
-					if (vindex2 >= vertCount) return false;
+					if (vindex2 >= vertCount) { batch.resize(baseIdx); return false; }
 					const vec3& v2 = mesh->Verts[vindex2];
 					const vec3& n2 = mesh->Normals[vindex2];
 					vertex = mix(vertex, v2 + n2 * fatness, t1);
@@ -398,6 +432,9 @@ bool VisibleMesh::DrawMesh(VisibleFrame* frame, UActor* actor, UActor* lightLoca
 				vertices[i].Point = (ObjectToWorld * vec4(vertex, 1.0f)).xyz();
 				vertices[i].Normal = normalize(ObjectNormalToWorld * normal);
 				vertices[i].UV = { tri.UV[i].x * uscale, tri.UV[i].y * vscale };
+				vertices[i].Lighting = pixelLighting;
+				vertices[i].Opacity = opacity;
+				vertices[i].CameraFade = cameraFade;
 				vertices[i].Light = usePixelLight ? vec3(1.0f) : vertexLight.GetVertexLight(vertices[i].Point, vertices[i].Normal, !!(renderflags & PF_Unlit), !!(renderflags & PF_TwoSided));
 				vertices[i].Fog = vertexLight.GetVertexFog(vertices[i].Point);
 			}
@@ -413,10 +450,8 @@ bool VisibleMesh::DrawMesh(VisibleFrame* frame, UActor* actor, UActor* lightLoca
 				vertices[i].UV = { (p.x + 1.0f) * 128.0f * uscale, (p.y + 1.0f) * 128.0f * vscale };
 			}
 		}
-
-		renderflags |= PF_RenderFog;
-		frame->Device->DrawGouraudPolygon(&frame->Frame, texinfo, vertices, 3, renderflags);
 	}
+	flushMain();
 	return needTranslucentPass;
 }
 

@@ -79,6 +79,12 @@ void ULevel::TickActor(float elapsed, UActor* actor)
 	// Mark actor as ticked
 	actor->bTicked() = ticked;
 
+	if (actor->bStatic() && actor->Physics() == PHYS_None && actor->TimerRate() == 0.0f &&
+		!actor->StateFrame && actor->AnimRate() == 0.0f && actor->TweenRate() == 0.0f &&
+		(int)actor->DrawType() != 8 && actor->RuneDynamics.empty() &&
+		!actor->IsEventEnabled(EventName::Tick) && actor->LifeSpan() == 0.0f)
+		return;
+
 	// Tick the actor for this turn
 	actor->Tick(elapsed);
 

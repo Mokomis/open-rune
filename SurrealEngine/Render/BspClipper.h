@@ -68,6 +68,6 @@ private:
 	float weightsbuffer[max_additional_vertices * 3 * 2];
 	float* weights = nullptr;
 
-	const int ViewportWidth = 2048;
-	const int ViewportHeight = 1080;
+	const int ViewportWidth = 640;
+	const int ViewportHeight = 360;
 };

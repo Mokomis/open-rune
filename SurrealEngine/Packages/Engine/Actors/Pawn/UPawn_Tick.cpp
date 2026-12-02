@@ -165,8 +165,8 @@ void UPawn::Tick(float elapsed)
 				//search every pawn in the map, if they are visible fire the related event
 				for (UPawn* other = Level()->PawnList(); other; other = other->nextPawn())
 				{
-					//skip self, dead pawns and the currenty chosen enemy (handeld by the if(Enemy()) branch)
-					if (other == this || other == Enemy() || other->Health() <= 0)
+					//skip non-players, self, dead pawns and the currently chosen enemy (handled by the if(Enemy()) branch)
+					if (!other->bIsPlayer() || other == this || other == Enemy() || other->Health() <= 0)
 						continue;
 					//if the enemy pawn is visible, notify the Unreal scrip about it
 					if (CanSee(other))

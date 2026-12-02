@@ -151,12 +151,12 @@ bool BspClipper::IsAABBVisible(const BBox& bbox)
 
 	// Check if any of it can be seen:
 
-	int topY = std::max((int)(min2d.y + 0.5f), 0);
-	int bottomY = std::min((int)(max2d.y + 0.5f), ViewportHeight);
+	int topY = std::max((int)min2d.y - 1, 0);
+	int bottomY = std::min((int)max2d.y + 2, ViewportHeight);
 	if (topY >= bottomY)
 		return false;
-	int x0 = clamp((int)min2d.x, 0, ViewportWidth);
-	int x1 = clamp((int)max2d.x, 0, ViewportWidth);
+	int x0 = clamp((int)min2d.x - 1, 0, ViewportWidth);
+	int x1 = clamp((int)max2d.x + 2, 0, ViewportWidth);
 	if (x0 >= x1)
 		return false;
 	for (int y = topY; y < bottomY; y++)

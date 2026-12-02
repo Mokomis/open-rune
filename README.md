@@ -53,7 +53,7 @@ Windows needs a Vulkan-capable graphics driver. If Windows reports a missing Mic
 
 Install Android updates over the existing app to retain its data. The in-game update checker links to newer GitHub releases for manual installation.
 
-Linux x64 builds are compiled on Ubuntu 22.04 (glibc 2.35+) with the full Open Rune HUD and bundled HyperDHT `discovery/` modules. Install `libsdl2-2.0-0`, `libopenal1`, `libvulkan1`, `libcairo2`, and `nodejs` (plus `python3` for the dedicated server launcher). Linux builds are CI-compiled and discovery-tested; graphical desktop testing on Linux is still community-verified.
+Linux x64 builds are compiled on Ubuntu 22.04 (glibc 2.35+) with the full Open Rune HUD and bundled HyperDHT `discovery/` modules. Install `libsdl2-2.0-0`, `libopenal1`, `libvulkan1`, `libcairo2`, and `nodejs` (plus `python3` for the dedicated server launcher). On Steam Deck (`SteamDeck=1`), Open Rune automatically uses a Steam Deck shadow profile (1 dynamic shadow light by default, overridable in Settings) alongside CPU-optimized mesh batching, fast shadows, and multi-threaded map-load environment probes. Linux builds are CI-compiled and discovery-tested; graphical desktop testing on Linux is still community-verified.
 
 ## What Open Rune adds over original Rune Classic
 
@@ -62,7 +62,7 @@ Open Rune rebuilds *Rune Classic* on a modern native engine while preserving the
 ### Engine & Platforms
 - **Modern 64-bit C++20 Engine (SurrealEngine Fork):** Replaces the 2000-era 32-bit Direct3D/OpenGL Unreal Engine 1 binary with a native C++20 engine that runs your original Rune Classic game files directly.
 - **Native Vulkan Renderer (Metal via MoltenVK on macOS):** Overlapped frame submission, triple-buffered Metal VSync on macOS, Swappy frame pacing on Android, and native high-DPI, widescreen, and FOV support.
-- **Cross-Platform Native Clients & Cross-Play:** Native clients for **macOS Apple Silicon (ARM64)**, **Windows x64** (client + dedicated server), and **Android ARM64**, all able to play together in the same match.
+- **Cross-Platform Native Clients & Cross-Play:** Native clients for **macOS Apple Silicon (ARM64)**, **Windows x64** (client + dedicated server), **Linux x64** (client + dedicated server, with Steam Deck auto-profile), and **Android ARM64**, all able to play together in the same match.
 - **Stability & Camera Polish:** Close-camera occlusion fading, smoother stair/ceiling recovery, and upstream SurrealEngine stability, physics, and lighting fixes.
 
 ### Graphics, Lighting & Atmosphere

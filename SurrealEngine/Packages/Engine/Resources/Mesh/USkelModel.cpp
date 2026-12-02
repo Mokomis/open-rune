@@ -15,6 +15,8 @@
 #include "Math/coords.h"
 #include "Packages/Engine/Actors/UActor.h"
 #include "Engine.h"
+#include "Render/RenderSubsystem.h"
+#include <unordered_map>
 #include "Packages/Engine/Resources/Textures/UTexture.h"
 #include "Packages/Engine/Resources/Level/ULevel.h"
 #include "Packages/Engine/Actors/Info/UZoneInfo.h"
@@ -198,6 +200,18 @@ void USkelModel::TickDynamics(UActor* actor, float elapsed) const
 	if(!std::isfinite(elapsed) || elapsed<=0) return;
 	InitializeDynamics(actor);
 	if(actor->RuneDynamics.empty()) return;
+	bool needsUpdate=false;
+	for(size_t j=0;j<actor->RuneDynamics.size() && j<50;j++)
+	{
+		const auto& st=actor->RuneDynamics[j];
+		if(st.Flags&0x82){needsUpdate=true;break;}
+		if(st.Flags&4)
+		{
+			if(st.Position!=st.Target || st.Velocity!=vec3(0.0f) || st.Rotation!=st.RotationTarget || st.RotationVelocity!=Rotator(0,0,0))
+			{needsUpdate=true;break;}
+		}
+	}
+	if(!needsUpdate) return;
 	// Refresh animation targets and the current joint coordinate frames before
 	// integrating; this also makes impulses independent of render visibility.
 	auto bones=ActorJointMatrices(actor);
@@ -309,10 +323,13 @@ void UpdateRuneAttachments(UActor* actor)
 		if(!child || child->bDeleteMe() || child->GetUObject("AttachParent")!=actor) continue;
 		vec3 position=(world*RuneDualWield::Attachment(*model,actor,child,bones)*vec4(0,0,0,1)).xyz();
         if(RuneCorpse::CustomTransform(child))position=(RuneCorpse::MeshToWorld(child)*vec4(child->CorpseBody.center,1)).xyz();
-		// TickSkeleton uses FarMoveActor with collision placement checks disabled.
-		child->XLevel()->Collision.RemoveFromCollision(child);
-		child->Location()=position;
-		child->XLevel()->Collision.AddToCollision(child);
+		if (child->Location() != position)
+		{
+			// TickSkeleton uses FarMoveActor with collision placement checks disabled.
+			child->XLevel()->Collision.RemoveFromCollision(child);
+			child->Location()=position;
+			child->XLevel()->Collision.AddToCollision(child);
+		}
 	}
 }
 
@@ -577,6 +594,31 @@ void USkelModel::PrepareMesh(int variant, NameString sequence, float frame, UAct
     const auto* geometry=actor?GetRuneGeometry(actor):this;
     if(!geometry || geometry->Meshes.empty() || Sequences.empty())return;
     if(variant<0 || variant>=int(geometry->Meshes.size()))variant=0;
+    struct SkelFrameCache {
+        const USkelModel* model = nullptr;
+        const USkelModel* geometry = nullptr;
+        int variant = -1;
+        NameString sequence;
+        float frame = -1.0f;
+        Array<vec3> verts, normals;
+        Array<MeshTri> tris;
+        Array<UTexture*> textures;
+    };
+    static thread_local int cachedFrameId = -1;
+    static thread_local std::unordered_map<UActor*, SkelFrameCache> frameCache;
+    const int curFrameId = (engine && engine->render) ? engine->render->TextureFrameCounter : -1;
+    if (curFrameId != cachedFrameId) { cachedFrameId = curFrameId; frameCache.clear(); }
+    if (actor && curFrameId >= 0) {
+        auto it = frameCache.find(actor);
+        if (it != frameCache.end() && it->second.model == this && it->second.geometry == geometry &&
+            it->second.variant == variant && it->second.sequence == sequence && it->second.frame == frame) {
+            Verts = it->second.verts;
+            Normals = it->second.normals;
+            Tris = it->second.tris;
+            Textures = it->second.textures;
+            return;
+        }
+    }
     const auto& m=geometry->Meshes[variant];
 	size_t seq=0;
 	for (size_t i=0;i<Sequences.size();i++) if (Sequences[i].Info.Name==sequence) { seq=i; break; }
@@ -618,4 +660,10 @@ void USkelModel::PrepareMesh(int variant, NameString sequence, float frame, UAct
 	for (auto& n:Normals) { float len=length(n); n=len>0 ? n/len : vec3(0,0,1); }
 	Textures.resize(16);
 	for (int i=0;i<16;i++) Textures[i]=m.SkinNames[i].IsNone() ? nullptr : UObject::TryCast<UTexture>(geometry->package->GetUObject("Texture",m.SkinNames[i]));
+    if (actor && curFrameId >= 0) {
+        auto& entry = frameCache[actor];
+        entry.model = this; entry.geometry = geometry; entry.variant = variant;
+        entry.sequence = sequence; entry.frame = frame;
+        entry.verts = Verts; entry.normals = Normals; entry.tris = Tris; entry.textures = Textures;
+    }
 }

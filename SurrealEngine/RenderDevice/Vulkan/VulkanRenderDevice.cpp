@@ -924,6 +924,147 @@ void VulkanRenderDevice::DrawComplexSurface(SceneNode* Frame, SurfaceInfo& Surfa
 	Stats.ComplexSurfaces++;
 }
 
+void VulkanRenderDevice::DrawGouraudTriangles(SceneNode* Frame, TextureInfo& Info, const GouraudVertex* Pts, int NumVerts, uint32_t PolyFlags)
+{
+	if (NumVerts < 3) return;
+	if (DrawingShadow)
+	{
+		if (PolyFlags & (PF_Invisible | PF_Translucent | PF_Modulated | PF_FakeBackdrop)) return;
+		if (Pts[0].Opacity < 1.0f && !Pts[0].CameraFade) return;
+		SetPipeline(&ShadowPipeline);
+		const bool masked = (PolyFlags & PF_Masked) != 0;
+		ivec4 binds(0);
+		float um = 0.0f, vm = 0.0f;
+		if (masked)
+		{
+			auto* texture = Textures->GetTexture(&Info, true);
+			binds = GetTextureIndexes(PolyFlags, texture);
+			um = GetUMult(Info);
+			vm = GetVMult(Info);
+		}
+		auto alloc = ReserveVertices(NumVerts, NumVerts);
+		if (!alloc.vptr) return;
+		SceneVertex* vptr = alloc.vptr;
+		uint32_t* iptr = alloc.iptr;
+		uint32_t vpos = alloc.vpos;
+		const int vflags = masked ? 1 : 0;
+		for (int i = 0; i < NumVerts; ++i)
+		{
+			auto& v = vptr[i];
+			v = {};
+			v.Position = Pts[i].Point;
+			if (masked) v.TexCoord = vec2(Pts[i].UV.x * um, Pts[i].UV.y * vm);
+			v.Flags = vflags;
+			v.TextureBinds = binds;
+			iptr[i] = vpos + i;
+		}
+		UseVertices(NumVerts, NumVerts);
+		return;
+	}
+
+	PolyFlags = ApplyPrecedenceRules(PolyFlags);
+	bool alphaFade = Pts[0].Opacity < 1.0f;
+	bool cameraFade = alphaFade && Pts[0].CameraFade;
+	if (cameraFade)
+		PolyFlags = (PolyFlags & ~(PF_Highlighted | PF_Translucent | PF_Modulated)) | PF_Occlude;
+	else if (alphaFade)
+		PolyFlags = (PolyFlags & ~(PF_Occlude | PF_Translucent | PF_Modulated)) | PF_Highlighted;
+
+	SetPipeline(RenderPasses->GetPipeline(PolyFlags, false, cameraFade));
+	CachedTexture* tex = Textures->GetTexture(&Info, !!(PolyFlags & PF_Masked));
+	ivec4 textureBinds = GetTextureIndexes(PolyFlags, tex);
+
+	float UMult = GetUMult(Info);
+	float VMult = GetVMult(Info);
+	int flags = (PolyFlags & (PF_RenderFog | PF_Translucent | PF_Modulated)) == PF_RenderFog ? 16 : 0;
+	if (cameraFade) flags |= 256;
+	else if (alphaFade) flags |= 128;
+	if ((PolyFlags & (PF_Translucent | PF_Modulated)) == 0 && LightMode == 2) flags |= 32;
+
+	bool pixelLight = (WorldFeatures & 256) && Pts[0].Lighting && !(PolyFlags & (PF_Unlit | PF_Modulated));
+	if (pixelLight && Buffers->MeshLightCount == BufferManager::MaxMeshLights) FlushDrawBatchAndWait();
+	int materialMap = 0;
+	if (pixelLight && (WorldFeatures & 1024)) materialMap = DescriptorSets->GetTextureArrayIndex(0, Textures->GetMaterialMap(&Info));
+	int responseMap = materialMap ? DescriptorSets->GetTextureArrayIndex(0, Textures->GetMaterialResponseMap(&Info)) : 0;
+
+	auto alloc = ReserveVertices(NumVerts, NumVerts);
+	if (!alloc.vptr) return;
+
+	if (pixelLight)
+	{
+		const auto& src = *Pts[0].Lighting;
+		MeshLightPacket packet{};
+		packet.Material = GetMaterialResponse(&Info);
+		packet.Material.w = (WorldFeatures & 65536) ? 1.0f : 0.0f;
+		if (packet.Material.w > 0) packet.Material.y = std::sqrt(std::sqrt(2.0f / (packet.Material.y + 2.0f)));
+		if ((WorldFeatures & (512 | 131072)) == (512 | 131072))
+			std::copy(src.Environment.Lobes.begin(), src.Environment.Lobes.end(), packet.Environment);
+		packet.MaterialMaps = ivec4(materialMap, materialMap ? 1 : 0, responseMap, responseMap ? 1 : 0);
+		packet.ViewCamera = vec4(CurrentLightingCamera, 1);
+		packet.AmbientScale = vec4(src.AmbientColor, src.ScaleGlow);
+		packet.Meta = ivec4(std::clamp(src.NumLights, 0, 8), 0, 0, 0);
+		for (int i = 0; i < packet.Meta.x; i++)
+		{
+			packet.Lights[i].PositionRadius = vec4(src.Lights[i].Location, src.Lights[i].InvRadiusSquared);
+			packet.Lights[i].Color = vec4(src.Lights[i].Color, 0.0f);
+			for (int slot = 0; slot < RuneShadows::Capacity; ++slot)
+			{
+				const auto& shadow = Buffers->ShadowLighting->Shadows[slot];
+				vec3 delta = src.Lights[i].Location - shadow.LightPosition.xyz();
+				if (shadow.LightPosition.w > 0 && dot(delta, delta) < 0.25f) { packet.Meta.w |= std::bit_cast<int32_t>(RuneShadows::Slots::Encode(i, slot)); break; }
+			}
+		}
+		int index = Buffers->MeshLightCount - 1;
+		if (index < 0 || std::memcmp(&packet, &Buffers->MeshLights[index], sizeof(packet)) != 0)
+		{
+			index = Buffers->MeshLightCount++;
+			Buffers->MeshLights[index] = packet;
+		}
+		textureBinds.y = index;
+		flags |= 65536;
+		if (PolyFlags & PF_TwoSided) flags |= 131072;
+	}
+
+	SceneVertex* vptr = alloc.vptr;
+	uint32_t* iptr = alloc.iptr;
+	uint32_t vpos = alloc.vpos;
+	if (PolyFlags & PF_Modulated)
+	{
+		for (int i = 0; i < NumVerts; i++)
+		{
+			const GouraudVertex* P = &Pts[i];
+			SceneVertex* vertex = &vptr[i];
+			vertex->Flags = flags;
+			vertex->Position = P->Point;
+			vertex->TexCoord = vec2(P->UV.x * UMult, P->UV.y * VMult);
+			vertex->TexCoord2 = vec2(P->Fog.x, P->Fog.y);
+			vertex->TexCoord3 = vec2(P->Fog.z, P->Fog.w);
+			vertex->TexCoord4 = vec2(0.0f);
+			vertex->Color = vec4(1.0f, 1.0f, 1.0f, P->Opacity);
+			vertex->TextureBinds = textureBinds;
+			iptr[i] = vpos + i;
+		}
+	}
+	else
+	{
+		for (int i = 0; i < NumVerts; i++)
+		{
+			const GouraudVertex* P = &Pts[i];
+			SceneVertex* vertex = &vptr[i];
+			vertex->Flags = flags;
+			vertex->Position = P->Point;
+			vertex->TexCoord = vec2(P->UV.x * UMult, P->UV.y * VMult);
+			vertex->TexCoord2 = vec2(P->Fog.x, P->Fog.y);
+			vertex->TexCoord3 = vec2(P->Fog.z, P->Fog.w);
+			vertex->TexCoord4 = vec2(P->Normal.x, P->Normal.y);
+			vertex->Color = vec4(P->Light.x, P->Light.y, P->Light.z, pixelLight ? P->Normal.z : P->Opacity);
+			vertex->TextureBinds = textureBinds;
+			iptr[i] = vpos + i;
+		}
+	}
+	UseVertices(NumVerts, NumVerts);
+}
+
 void VulkanRenderDevice::DrawGouraudPolygon(SceneNode* Frame, TextureInfo& Info, const GouraudVertex* Pts, int NumPts, uint32_t PolyFlags)
 {
 	if (NumPts < 3) return; // This can apparently happen!!
