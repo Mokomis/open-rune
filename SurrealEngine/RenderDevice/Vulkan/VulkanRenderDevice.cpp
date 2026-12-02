@@ -142,7 +142,7 @@ VulkanRenderDevice::VulkanRenderDevice(Widget* InViewport)
 		Textures.reset(new TextureManager(this));
 		Buffers.reset(new BufferManager(this));
 		int defaultOverlap = 0;
-#if defined(__ANDROID__) || defined(__APPLE__)
+#if defined(__ANDROID__) || defined(__APPLE__) || defined(__linux__)
 		defaultOverlap = 1;
 #endif
 		PreferMailbox = commandline->GetArgInt("", "--render-mailbox", defaultOverlap) != 0;
@@ -198,6 +198,16 @@ VulkanRenderDevice::VulkanRenderDevice(Widget* InViewport)
 		std::string driverVersion = std::to_string(VK_VERSION_MAJOR(props.driverVersion)) + "." + std::to_string(VK_VERSION_MINOR(props.driverVersion)) + "." + std::to_string(VK_VERSION_PATCH(props.driverVersion));
 
 		LogMessage(std::string("Vulkan device: ") + props.deviceName);
+		{
+			std::string devLower = props.deviceName;
+			for (char& c : devLower) c = (char)std::tolower((unsigned char)c);
+			if (devLower.find("vangogh") != std::string::npos || devLower.find("custom gpu 0932") != std::string::npos ||
+				devLower.find("sephiroth") != std::string::npos || devLower.find("galileo") != std::string::npos)
+			{
+				RuneShadows::DetectedSteamDeckGpu.store(true);
+				LogMessage("RUNE_STEAM_DECK_PROFILE active=1 source=vulkan_gpu");
+			}
+		}
 #ifdef __ANDROID__
         VkPhysicalDeviceDriverProperties driver = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DRIVER_PROPERTIES};
         VkPhysicalDeviceProperties2 properties = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PROPERTIES_2};

@@ -14,7 +14,12 @@ inline constexpr int Capacity=3,Columns=3,Rows=1;
 inline constexpr int TileSize=1024;
 inline std::atomic<int> RequestedBudget{0}; // zero: legacy world-feature setting
 inline constexpr int ChoiceBudget(int choice){constexpr int counts[]={1,3,4,6,8};return counts[std::clamp(choice,0,4)];}
-inline bool IsSteamDeck(){static const bool deck=[](){const char* v=std::getenv("SteamDeck");return v && v[0]=='1' && v[1]=='\0';}();return deck;}
+inline std::atomic<bool> DetectedSteamDeckGpu{false};
+inline bool IsSteamDeck(){
+    if(DetectedSteamDeckGpu.load())return true;
+    static const bool deckEnv=[](){const char* v=std::getenv("SteamDeck");return v && v[0]=='1' && v[1]=='\0';}();
+    return deckEnv;
+}
 inline int Budget(int worldFeatures){int requested=RequestedBudget.load();if(requested>0)return std::clamp(requested,1,Capacity);if(IsSteamDeck())return 1;return std::clamp((worldFeatures&4096)?3:1,1,Capacity);}
 
 template<int Count> struct SlotLayout {
