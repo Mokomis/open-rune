@@ -36,12 +36,6 @@ bool VisibleBrush::Draw(VisibleFrame* frame, UActor* actor, bool translucentPass
 			needTranslucentPass = true;
 	}
 
-	for (const Poly& poly : brush->Polys->Polys)
-	{
-		if (DrawBrushPoly(frame, brush, poly, 1, mover, translucentPass))
-			needTranslucentPass = true;
-	}
-
 	frame->Device->SetSceneNode(&frame->Frame);
 	return needTranslucentPass;
 }

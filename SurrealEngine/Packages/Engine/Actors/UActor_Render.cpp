@@ -16,10 +16,38 @@
 void UActor::UpdateBspInfo()
 {
     static const bool runePoseBounds=commandline->GetArgInt("","--rune-pose-bounds",1)!=0;
+	EDrawType dt = (EDrawType)DrawType();
+	const vec3 curLoc = Location();
+	const Rotator curRot = Rotation();
+	const float curScale = DrawScale();
+	const float curAnimFrame = AnimFrame();
+	const NameString curAnimSeq = AnimSequence();
+	const bool curHidden = bHidden();
+	void* curMesh = (dt == DT_Mesh || (engine->LaunchInfo.IsRune() && (int)dt == 6)) ? (void*)GetRuneDisplayMesh(this) : nullptr;
+	const bool canCache = (dt != DT_Brush && (int)dt != 8 && !bCarriedItem() && !(engine->LaunchInfo.IsRune() && RuneCorpse::Posed(this)));
+	if (canCache && BspInfo.Node && BspInfo.CacheValid &&
+		BspInfo.CachedDrawType == (uint8_t)dt && BspInfo.CachedHidden == curHidden &&
+		BspInfo.CachedLoc == curLoc && BspInfo.CachedRot == curRot &&
+		BspInfo.CachedScale == curScale && BspInfo.CachedMesh == curMesh &&
+		BspInfo.CachedAnimFrame == curAnimFrame && BspInfo.CachedAnimSeq == curAnimSeq)
+	{
+		return;
+	}
+	BspInfo.CacheValid = canCache;
+	if (canCache)
+	{
+		BspInfo.CachedLoc = curLoc;
+		BspInfo.CachedRot = curRot;
+		BspInfo.CachedScale = curScale;
+		BspInfo.CachedAnimFrame = curAnimFrame;
+		BspInfo.CachedAnimSeq = curAnimSeq;
+		BspInfo.CachedMesh = curMesh;
+		BspInfo.CachedDrawType = (uint8_t)dt;
+		BspInfo.CachedHidden = curHidden;
+	}
 	// Figure out where the actor is visually located in the world
 	BBox bbox;
-	EDrawType dt = (EDrawType)DrawType();
-	UTexture* sprite = GetActorSpriteTexture(this, engine->LaunchInfo.IsRune());
+	UTexture* sprite = (dt == DT_Sprite || dt == DT_SpriteAnimOnce) ? GetActorSpriteTexture(this, engine->LaunchInfo.IsRune()) : nullptr;
 	if ((int)dt == 8 && RuneParticles::IsSystem(this))
 	{
 		bbox = RuneParticles::Bounds(this);

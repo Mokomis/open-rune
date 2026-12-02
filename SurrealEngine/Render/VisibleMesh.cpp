@@ -47,7 +47,8 @@ bool VisibleMesh::DrawMesh(VisibleFrame* frame, UActor* actor, bool wireframe, b
 		rune->PrepareMesh(actor->GetByte("SkelMesh"),actor->AnimSequence().IsNone() ? actor->RuneResetSequence : actor->AnimSequence(),actor->AnimFrame(),actor);
 
 	engine->render->Stats.Actors++;
-	engine->Level->Light.UpdateLightList(actor);
+	if (!frame->Device->IsShadowPass())
+		engine->Level->Light.UpdateLightList(actor);
 
 	// DrawDebugInfo(frame, actor);
 
@@ -205,6 +206,84 @@ bool VisibleMesh::DrawMesh(VisibleFrame* frame, UActor* actor, UActor* lightLoca
 	if (actor->bNoSmooth()) polyflags |= PF_NoSmooth;
 	if (actor->bUnlit() || actor->Region().ZoneNumber == 0) polyflags |= PF_Unlit;
 
+	const bool isSkel = (UObject::TryCast<USkelModel>(mesh) != nullptr);
+	const int* groupFlags = isSkel ? static_cast<int*>(actor->GetProperty("SkelGroupFlags")) : nullptr;
+	const auto* legFaces = RuneLeg::TriangleMask(actor);
+	const bool hasFat = (fatness != 0.0f);
+	const size_t texCount = mesh->Textures.size();
+	const size_t vertCount = mesh->Verts.size();
+
+	if (frame->Device->IsShadowPass())
+	{
+		if (opacity < 1.0f && !cameraFade) return false;
+		static thread_local std::vector<vec3> cachedPos;
+		const bool fastPos = isSkel && t0 == 0.0f && t1 == 0.0f && !hasFat && vertexOffsets[0] == 0;
+		if (fastPos)
+		{
+			cachedPos.resize(vertCount);
+			for (size_t vi = 0; vi < vertCount; ++vi)
+				cachedPos[vi] = (ObjectToWorld * vec4(mesh->Verts[vi], 1.0f)).xyz();
+		}
+		GouraudVertex vertices[3];
+		for (int i = 0; i < 3; ++i) { vertices[i].Opacity = opacity; vertices[i].CameraFade = cameraFade; }
+		UTexture* lastTex = nullptr;
+		TextureInfo texinfo;
+		float uscale = 1.0f, vscale = 1.0f;
+		size_t legTriangle = 0;
+		for (const MeshTri& tri : mesh->Tris)
+		{
+			const auto legIndex = legTriangle++;
+			if (legFaces && legIndex < legFaces->size() && !(*legFaces)[legIndex]) continue;
+			if (tri.TextureIndex >= texCount) continue;
+			uint32_t renderflags = groupFlags ? ((uint32_t)groupFlags[tri.TextureIndex] | polyflags) : (tri.PolyFlags | polyflags);
+			if (renderflags & (PF_Invisible | PF_Translucent | PF_Modulated | PF_Highlighted)) continue;
+			UTexture* tex = (renderflags & PF_Environment) ? engine->render->Mesh.envmap : engine->render->Mesh.textures[tri.TextureIndex];
+			if (!tex) continue;
+			const bool masked = (renderflags & PF_Masked) != 0;
+			if (masked && tex != lastTex)
+			{
+				lastTex = tex;
+				engine->render->UpdateTexture(tex);
+				engine->render->UpdateTextureInfo(texinfo, tex);
+				uscale = (tex->UsedMipmaps.front().Width) * (1.0f / 255.0f);
+				vscale = (tex->UsedMipmaps.front().Height) * (1.0f / 255.0f);
+			}
+			if (fastPos)
+			{
+				for (int i = 0; i < 3; ++i)
+				{
+					size_t vi = tri.Indices[i];
+					if (vi >= vertCount) return false;
+					vertices[i].Point = cachedPos[vi];
+					if (masked) vertices[i].UV = { tri.UV[i].x * uscale, tri.UV[i].y * vscale };
+				}
+			}
+			else
+			{
+				for (int i = 0; i < 3; ++i)
+				{
+					size_t vindex = tri.Indices[i];
+					size_t vindex0 = vindex + vertexOffsets[0];
+					size_t vindex1 = vindex + vertexOffsets[1];
+					if (vindex0 >= vertCount || vindex1 >= vertCount) return false;
+					vec3 vertex = !hasFat
+						? ((t0 == 0.0f) ? mesh->Verts[vindex0] : mix(mesh->Verts[vindex0], mesh->Verts[vindex1], t0))
+						: mix(mesh->Verts[vindex0] + mesh->Normals[vindex0] * fatness, mesh->Verts[vindex1] + mesh->Normals[vindex1] * fatness, t0);
+					if (t1 != 0.0f)
+					{
+						size_t vindex2 = vindex + vertexOffsets[2];
+						if (vindex2 >= vertCount) return false;
+						vertex = mix(vertex, hasFat ? (mesh->Verts[vindex2] + mesh->Normals[vindex2] * fatness) : mesh->Verts[vindex2], t1);
+					}
+					vertices[i].Point = (ObjectToWorld * vec4(vertex, 1.0f)).xyz();
+					if (masked) vertices[i].UV = { tri.UV[i].x * uscale, tri.UV[i].y * vscale };
+				}
+			}
+			frame->Device->DrawGouraudPolygon(&frame->Frame, texinfo, vertices, 3, renderflags);
+		}
+		return false;
+	}
+
 	bool needTranslucentPass = false;
 
 	UZoneInfo* zoneActor = engine->GetZoneActor(actor->Region().ZoneNumber);
@@ -213,30 +292,50 @@ bool VisibleMesh::DrawMesh(VisibleFrame* frame, UActor* actor, UActor* lightLoca
 	lightsys->InitVertexLight(vertexLight, lightLocationActor, zoneActor);
 	const VertexLight* pixelLighting = RunePixelLighting(frame, actor, vertexLight);
 
-    // A gore/limb classification belongs to the actor, not to each triangle.
-    // Keep a launch-time comparison switch for identical-image A/B profiling.
-    static const bool defaultHoistGore=commandline->GetArgInt("","--render-hoist-gore-material",1)!=0;
-    const bool hoistGore=RuneGore::MaterialBatchOverride<0?defaultHoistGore:RuneGore::MaterialBatchOverride!=0;
-    const bool runeMaterials=engine->LaunchInfo.IsRune();
-    const auto goreMaterial=hoistGore && runeMaterials?RuneGore::ActorMaterial(actor):RuneGore::MaterialState{};
+	static const bool defaultHoistGore=commandline->GetArgInt("","--render-hoist-gore-material",1)!=0;
+	const bool hoistGore=RuneGore::MaterialBatchOverride<0?defaultHoistGore:RuneGore::MaterialBatchOverride!=0;
+	const bool runeMaterials=engine->LaunchInfo.IsRune();
+	const auto goreMaterial=hoistGore && runeMaterials?RuneGore::ActorMaterial(actor):RuneGore::MaterialState{};
+
+	static thread_local std::vector<vec3> cachedPos, cachedNorm;
+	static thread_local std::vector<vec4> cachedFog;
+	const bool fastVerts = isSkel && t0 == 0.0f && t1 == 0.0f && !hasFat && vertexOffsets[0] == 0;
+	if (fastVerts)
+	{
+		cachedPos.resize(vertCount);
+		cachedNorm.resize(vertCount);
+		cachedFog.resize(vertCount);
+		for (size_t vi = 0; vi < vertCount; ++vi)
+		{
+			vec3 pt = (ObjectToWorld * vec4(mesh->Verts[vi], 1.0f)).xyz();
+			cachedPos[vi] = pt;
+			cachedNorm[vi] = normalize(ObjectNormalToWorld * mesh->Normals[vi]);
+			cachedFog[vi] = vertexLight.GetVertexFog(pt);
+		}
+	}
+
 	GouraudVertex vertices[3];
-	const auto* legFaces=RuneLeg::TriangleMask(actor);size_t legTriangle=0;
+	for (int i = 0; i < 3; ++i)
+	{
+		vertices[i].Lighting = pixelLighting;
+		vertices[i].Opacity = opacity;
+		vertices[i].CameraFade = cameraFade;
+	}
+	UTexture* lastTex = nullptr;
+	TextureInfo texinfo;
+	float uscale = 1.0f, vscale = 1.0f;
+	size_t legTriangle = 0;
 	for (const MeshTri& tri : mesh->Tris)
 	{
-        const auto legIndex=legTriangle++;if(legFaces && legIndex<legFaces->size() && !(*legFaces)[legIndex])continue;
-		if (tri.TextureIndex >= mesh->Textures.size())
-			continue;
+		const auto legIndex = legTriangle++;
+		if (legFaces && legIndex < legFaces->size() && !(*legFaces)[legIndex]) continue;
+		if (tri.TextureIndex >= texCount) continue;
 
-		uint32_t renderflags = tri.PolyFlags | polyflags;
-		if (UObject::TryCast<USkelModel>(mesh))
-		{
-			auto* groupFlags=static_cast<int*>(actor->GetProperty("SkelGroupFlags"));
-			renderflags=(uint32_t)groupFlags[tri.TextureIndex]|polyflags;
-			if (renderflags&PF_Invisible) continue;
-		}
+		uint32_t renderflags = groupFlags ? ((uint32_t)groupFlags[tri.TextureIndex] | polyflags) : (tri.PolyFlags | polyflags);
+		if (isSkel && (renderflags & PF_Invisible)) continue;
+
 		UTexture* tex = (renderflags & PF_Environment) ? engine->render->Mesh.envmap : engine->render->Mesh.textures[tri.TextureIndex];
-		if (!tex)
-			continue;
+		if (!tex) continue;
 
 		bool isTranslucent = !cameraFade && (opacity < 1.0f || (renderflags & (PF_Translucent | PF_Modulated | PF_Highlighted)) != 0);
 		if (isTranslucent && !translucentPass)
@@ -246,75 +345,76 @@ bool VisibleMesh::DrawMesh(VisibleFrame* frame, UActor* actor, UActor* lightLoca
 		}
 		else if (!isTranslucent && translucentPass)
 		{
-			// We already drew the opaque surface
 			continue;
 		}
 
-		engine->render->UpdateTexture(tex);
-
-		TextureInfo texinfo;
-		engine->render->UpdateTextureInfo(texinfo, tex);
-        if(runeMaterials){if(hoistGore)RuneGore::Material(texinfo,goreMaterial);else RuneGore::Material(texinfo,actor);}
-
-		float uscale = (tex ? tex->UsedMipmaps.front().Width : 256) * (1.0f / 255.0f);
-		float vscale = (tex ? tex->UsedMipmaps.front().Height : 256) * (1.0f / 255.0f);
-
-		vec3 normals[3];
-		for (int i = 0; i < 3; i++)
+		if (tex != lastTex)
 		{
-			size_t vindex = tri.Indices[i];
-			size_t vindex0 = vindex + vertexOffsets[0];
-			size_t vindex1 = vindex + vertexOffsets[1];
+			lastTex = tex;
+			engine->render->UpdateTexture(tex);
+			engine->render->UpdateTextureInfo(texinfo, tex);
+			if (runeMaterials) { if (hoistGore) RuneGore::Material(texinfo, goreMaterial); else RuneGore::Material(texinfo, actor); }
+			uscale = (tex->UsedMipmaps.front().Width) * (1.0f / 255.0f);
+			vscale = (tex->UsedMipmaps.front().Height) * (1.0f / 255.0f);
+		}
 
-			if (vindex0 >= mesh->Verts.size() || vindex1 >= mesh->Verts.size())
-				return false; // out of bounds
-
-			const vec3& v0 = mesh->Verts[vindex0];
-			const vec3& v1 = mesh->Verts[vindex1];
-			const vec3& n0 = mesh->Normals[vindex0];
-			const vec3& n1 = mesh->Normals[vindex1];
-			vec3 vertex = mix(v0 + n0 * fatness, v1 + n1 * fatness, t0);
-			vec3 normal = mix(n0, n1, t0);
-			if (t1 != 0.0f)
+		const bool usePixelLight = pixelLighting && !(renderflags & (PF_Unlit | PF_Modulated));
+		if (fastVerts)
+		{
+			for (int i = 0; i < 3; ++i)
 			{
-				size_t vindex2 = vindex + vertexOffsets[2];
-				if (vindex2 >= mesh->Verts.size())
-					return false; // out of bounds
-
-				const vec3& v2 = mesh->Verts[vindex2];
-				const vec3& n2 = mesh->Normals[vindex2];
-				vertex = mix(vertex, v2 + n2 * fatness, t1);
-				normal = mix(normal, n2, t1);
+				size_t vi = tri.Indices[i];
+				if (vi >= vertCount) return false;
+				vertices[i].Point = cachedPos[vi];
+				vertices[i].Normal = cachedNorm[vi];
+				vertices[i].UV = { tri.UV[i].x * uscale, tri.UV[i].y * vscale };
+				vertices[i].Light = usePixelLight ? vec3(1.0f) : vertexLight.GetVertexLight(vertices[i].Point, vertices[i].Normal, !!(renderflags & PF_Unlit), !!(renderflags & PF_TwoSided));
+				vertices[i].Fog = cachedFog[vi];
 			}
-
-			vertices[i].Point = (ObjectToWorld * vec4(vertex, 1.0f)).xyz();
-			vertices[i].UV = { tri.UV[i].x * uscale, tri.UV[i].y * vscale };
-			normals[i] = normalize(ObjectNormalToWorld * normal);
+		}
+		else
+		{
+			for (int i = 0; i < 3; ++i)
+			{
+				size_t vindex = tri.Indices[i];
+				size_t vindex0 = vindex + vertexOffsets[0];
+				size_t vindex1 = vindex + vertexOffsets[1];
+				if (vindex0 >= vertCount || vindex1 >= vertCount) return false;
+				const vec3& v0 = mesh->Verts[vindex0];
+				const vec3& v1 = mesh->Verts[vindex1];
+				const vec3& n0 = mesh->Normals[vindex0];
+				const vec3& n1 = mesh->Normals[vindex1];
+				vec3 vertex = mix(v0 + n0 * fatness, v1 + n1 * fatness, t0);
+				vec3 normal = mix(n0, n1, t0);
+				if (t1 != 0.0f)
+				{
+					size_t vindex2 = vindex + vertexOffsets[2];
+					if (vindex2 >= vertCount) return false;
+					const vec3& v2 = mesh->Verts[vindex2];
+					const vec3& n2 = mesh->Normals[vindex2];
+					vertex = mix(vertex, v2 + n2 * fatness, t1);
+					normal = mix(normal, n2, t1);
+				}
+				vertices[i].Point = (ObjectToWorld * vec4(vertex, 1.0f)).xyz();
+				vertices[i].Normal = normalize(ObjectNormalToWorld * normal);
+				vertices[i].UV = { tri.UV[i].x * uscale, tri.UV[i].y * vscale };
+				vertices[i].Light = usePixelLight ? vec3(1.0f) : vertexLight.GetVertexLight(vertices[i].Point, vertices[i].Normal, !!(renderflags & PF_Unlit), !!(renderflags & PF_TwoSided));
+				vertices[i].Fog = vertexLight.GetVertexFog(vertices[i].Point);
+			}
 		}
 
 		if (renderflags & PF_Environment)
 		{
 			mat3 rotmat = mat3(frame->Frame.WorldToView * frame->Frame.ObjectToWorld);
-			for (int i = 0; i < 3; i++)
+			for (int i = 0; i < 3; ++i)
 			{
 				vec3 v = normalize(vertices[i].Point);
-				vec3 p = rotmat * reflect(v, normals[i]);
+				vec3 p = rotmat * reflect(v, vertices[i].Normal);
 				vertices[i].UV = { (p.x + 1.0f) * 128.0f * uscale, (p.y + 1.0f) * 128.0f * vscale };
 			}
 		}
 
-		for (int i = 0; i < 3; i++)
-		{
-			vertices[i].Normal = normals[i];
-			vertices[i].Lighting = pixelLighting;
-			vertices[i].Light = pixelLighting && !(renderflags & (PF_Unlit | PF_Modulated)) ? vec3(1.0f) : vertexLight.GetVertexLight(vertices[i].Point, normals[i], !!(renderflags & PF_Unlit), !!(renderflags & PF_TwoSided));
-			vertices[i].Fog = vertexLight.GetVertexFog(vertices[i].Point);
-			vertices[i].Opacity = opacity;
-			vertices[i].CameraFade = cameraFade;
-		}
-
 		renderflags |= PF_RenderFog;
-
 		frame->Device->DrawGouraudPolygon(&frame->Frame, texinfo, vertices, 3, renderflags);
 	}
 	return needTranslucentPass;

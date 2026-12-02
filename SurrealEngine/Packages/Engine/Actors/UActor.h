@@ -595,6 +595,15 @@ public:
 		BspNode* Node = nullptr;
 		UActor* Prev = nullptr;
 		UActor* Next = nullptr;
+		bool CacheValid = false;
+		vec3 CachedLoc = { 0.0f };
+		Rotator CachedRot = { 0, 0, 0 };
+		float CachedScale = 0.0f;
+		float CachedAnimFrame = -1.0f;
+		NameString CachedAnimSeq;
+		void* CachedMesh = nullptr;
+		uint8_t CachedDrawType = 255;
+		bool CachedHidden = false;
 	} BspInfo;
 
 	// Tweening animation state

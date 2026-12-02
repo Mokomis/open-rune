@@ -20,6 +20,7 @@
 #include <atomic>
 #include <bit>
 #include <future>
+#include <thread>
 #include <chrono>
 #include <set>
 #include <tuple>
@@ -156,8 +157,9 @@ void LightSystem::PrepareEnvironmentProbes()
     // The only parallel phase is read-only tracing. Cache population and
     // floating-point accumulation execute on the caller in original order.
     constexpr size_t maxParallelProbes=8192;
-    int defaultWorkers=0;
+    int defaultWorkers=1;
 #ifdef __ANDROID__
+    defaultWorkers=0;
     const auto* renderer=dynamic_cast<const VulkanRenderDevice*>(engine->render->Device);
     if (renderer && UsesQualifiedShaderDefaults(*renderer->Device)) defaultWorkers=1;
 #endif
@@ -177,15 +179,20 @@ void LightSystem::PrepareEnvironmentProbes()
                     results[index]=traceProbe(probes[index].position,tracer);
             }
         };
-        std::future<void> helper;
-        try {
-            helper=std::async(std::launch::async,traceBatch);
-        } catch (const std::system_error&) {
-            // A host that cannot create a helper can trace on the caller.
+        unsigned hw = std::thread::hardware_concurrency();
+        unsigned wantWorkers = hw > 2 ? std::min<unsigned>(6u, hw - 1u) : 1u;
+        std::vector<std::future<void>> helpers;
+        helpers.reserve(wantWorkers);
+        for (unsigned w = 0; w < wantWorkers; ++w) {
+            try {
+                helpers.push_back(std::async(std::launch::async, traceBatch));
+            } catch (const std::system_error&) {
+                break;
+            }
         }
-        usedWorker=helper.valid();
+        usedWorker = !helpers.empty();
         traceBatch();
-        if (usedWorker) helper.get();
+        for (auto& h : helpers) h.get();
         for (size_t i=0; i<probes.size(); ++i) publish(probes[i],results[i]);
     } else {
         TraceRayModel tracer;

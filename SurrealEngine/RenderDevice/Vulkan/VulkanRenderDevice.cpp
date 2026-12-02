@@ -635,14 +635,23 @@ void VulkanRenderDevice::DrawComplexSurface(SceneNode* Frame, SurfaceInfo& Surfa
     if (DrawingShadow)
     {
         if (!Surface.Texture || (PolyFlags & (PF_Invisible | PF_FakeBackdrop | PF_Portal | PF_Translucent | PF_Modulated))) return;
-        std::vector<GouraudVertex> vertices(Facet.VertexCount);
+        GouraudVertex stackVerts[64];
+        std::vector<GouraudVertex> heapVerts;
+        GouraudVertex* vertices = stackVerts;
+        if (Facet.VertexCount > 64) { heapVerts.resize(Facet.VertexCount); vertices = heapVerts.data(); }
+        const bool masked = (PolyFlags & PF_Masked) != 0;
         for (int i=0; i<Facet.VertexCount; ++i)
         {
             vertices[i].Point = Facet.Vertices[i];
-            vec3 delta = Facet.Vertices[i] - Facet.MapCoords.Origin;
-            vertices[i].UV = vec2(dot(Facet.MapCoords.XAxis,delta)-Surface.Texture->Pan.x, dot(Facet.MapCoords.YAxis,delta)-Surface.Texture->Pan.y);
+            vertices[i].Opacity = 1.0f;
+            vertices[i].CameraFade = false;
+            if (masked)
+            {
+                vec3 delta = Facet.Vertices[i] - Facet.MapCoords.Origin;
+                vertices[i].UV = vec2(dot(Facet.MapCoords.XAxis,delta)-Surface.Texture->Pan.x, dot(Facet.MapCoords.YAxis,delta)-Surface.Texture->Pan.y);
+            }
         }
-        DrawShadowPolygon(*Surface.Texture, vertices.data(), Facet.VertexCount, PolyFlags);
+        DrawShadowPolygon(*Surface.Texture, vertices, Facet.VertexCount, PolyFlags);
         return;
     }
 
@@ -928,57 +937,102 @@ void VulkanRenderDevice::DrawGouraudPolygon(SceneNode* Frame, TextureInfo& Info,
 	else if (alphaFade)
 		PolyFlags = (PolyFlags & ~(PF_Occlude | PF_Translucent | PF_Modulated)) | PF_Highlighted;
 
-	SetPipeline(RenderPasses->GetPipeline(PolyFlags, false, cameraFade));
-
-	CachedTexture* tex = Textures->GetTexture(&Info, !!(PolyFlags & PF_Masked));
-	ivec4 textureBinds = GetTextureIndexes(PolyFlags, tex);
-
-	float UMult = GetUMult(Info);
-	float VMult = GetVMult(Info);
-	int flags = (PolyFlags & (PF_RenderFog | PF_Translucent | PF_Modulated)) == PF_RenderFog ? 16 : 0;
-	if (cameraFade) flags |= 256;
-	else if (alphaFade) flags |= 128;
-
-	if ((PolyFlags & (PF_Translucent | PF_Modulated)) == 0 && LightMode == 2) flags |= 32;
-
 	bool pixelLight = (WorldFeatures & 256) && Pts[0].Lighting && !(PolyFlags & (PF_Unlit | PF_Modulated));
-	if (pixelLight && Buffers->MeshLightCount == BufferManager::MaxMeshLights) FlushDrawBatchAndWait();
-	int materialMap=0;
-    if(pixelLight && (WorldFeatures&1024)) materialMap=DescriptorSets->GetTextureArrayIndex(0,Textures->GetMaterialMap(&Info));
-    int responseMap=materialMap?DescriptorSets->GetTextureArrayIndex(0,Textures->GetMaterialResponseMap(&Info)):0;
-    auto alloc = ReserveVertices(NumPts, (NumPts - 2) * 3);
-	if (pixelLight && alloc.vptr)
+	struct GouraudStateCache {
+		VulkanRenderDevice* dev = nullptr;
+		uint64_t cacheId = 0;
+		const void* texturePtr = nullptr;
+		const void* lightingPtr = nullptr;
+		uint32_t polyFlags = 0;
+		int worldFeatures = 0;
+		int lightMode = -1;
+		bool alphaFade = false, cameraFade = false, pixelLight = false, wetGore = false;
+		int meshLightCount = 0;
+		PipelineState* pipeline = nullptr;
+		ivec4 textureBinds = ivec4(0);
+		float uMult = 0.0f, vMult = 0.0f;
+		int flags = 0;
+	};
+	static thread_local GouraudStateCache gc;
+	bool cacheHit = !Info.bRealtimeChanged && gc.dev == this && gc.cacheId == Info.CacheID &&
+		gc.texturePtr == Info.Texture && gc.lightingPtr == Pts[0].Lighting &&
+		gc.polyFlags == PolyFlags && gc.worldFeatures == WorldFeatures && gc.lightMode == LightMode &&
+		gc.alphaFade == alphaFade && gc.cameraFade == cameraFade && gc.pixelLight == pixelLight &&
+		gc.wetGore == Info.WetGore && gc.meshLightCount == Buffers->MeshLightCount &&
+		gc.pipeline == Batch.Pipeline && Batch.SceneIndexStart < SceneIndexPos &&
+		(!pixelLight || Buffers->MeshLightCount > 0);
+
+	ivec4 textureBinds;
+	float UMult, VMult;
+	int flags;
+	decltype(ReserveVertices(0, 0)) alloc{};
+	if (cacheHit)
 	{
-		const auto& src = *Pts[0].Lighting;
-		MeshLightPacket packet{};
-		packet.Material = GetMaterialResponse(&Info);
-        packet.Material.w=(WorldFeatures&65536)?1.0f:0.0f;
-        if(packet.Material.w>0)packet.Material.y=std::sqrt(std::sqrt(2.0f/(packet.Material.y+2.0f)));
-        if((WorldFeatures&(512|131072))==(512|131072))
-            std::copy(src.Environment.Lobes.begin(),src.Environment.Lobes.end(),packet.Environment);
-        packet.MaterialMaps=ivec4(materialMap,materialMap?1:0,responseMap,responseMap?1:0);
-        packet.ViewCamera=vec4(CurrentLightingCamera,1);
-        packet.AmbientScale = vec4(src.AmbientColor, src.ScaleGlow);
-		packet.Meta = ivec4(std::clamp(src.NumLights, 0, 8), 0, 0, 0);
-		for (int i = 0; i < packet.Meta.x; i++)
+		textureBinds = gc.textureBinds;
+		UMult = gc.uMult;
+		VMult = gc.vMult;
+		flags = gc.flags;
+		alloc = ReserveVertices(NumPts, (NumPts - 2) * 3);
+	}
+	else
+	{
+		SetPipeline(RenderPasses->GetPipeline(PolyFlags, false, cameraFade));
+
+		CachedTexture* tex = Textures->GetTexture(&Info, !!(PolyFlags & PF_Masked));
+		textureBinds = GetTextureIndexes(PolyFlags, tex);
+
+		UMult = GetUMult(Info);
+		VMult = GetVMult(Info);
+		flags = (PolyFlags & (PF_RenderFog | PF_Translucent | PF_Modulated)) == PF_RenderFog ? 16 : 0;
+		if (cameraFade) flags |= 256;
+		else if (alphaFade) flags |= 128;
+
+		if ((PolyFlags & (PF_Translucent | PF_Modulated)) == 0 && LightMode == 2) flags |= 32;
+
+		if (pixelLight && Buffers->MeshLightCount == BufferManager::MaxMeshLights) FlushDrawBatchAndWait();
+		int materialMap=0;
+		if(pixelLight && (WorldFeatures&1024)) materialMap=DescriptorSets->GetTextureArrayIndex(0,Textures->GetMaterialMap(&Info));
+		int responseMap=materialMap?DescriptorSets->GetTextureArrayIndex(0,Textures->GetMaterialResponseMap(&Info)):0;
+		alloc = ReserveVertices(NumPts, (NumPts - 2) * 3);
+		if (pixelLight && alloc.vptr)
 		{
-			packet.Lights[i].PositionRadius = vec4(src.Lights[i].Location, src.Lights[i].InvRadiusSquared);
-			packet.Lights[i].Color = vec4(src.Lights[i].Color, 0.0f);
-            for(int slot=0;slot<RuneShadows::Capacity;++slot) {
-                const auto& shadow=Buffers->ShadowLighting->Shadows[slot];
-                vec3 delta=src.Lights[i].Location-shadow.LightPosition.xyz();
-                if(shadow.LightPosition.w>0 && dot(delta,delta)<0.25f) { packet.Meta.w|=std::bit_cast<int32_t>(RuneShadows::Slots::Encode(i,slot)); break; }
-            }
+			const auto& src = *Pts[0].Lighting;
+			MeshLightPacket packet{};
+			packet.Material = GetMaterialResponse(&Info);
+			packet.Material.w=(WorldFeatures&65536)?1.0f:0.0f;
+			if(packet.Material.w>0)packet.Material.y=std::sqrt(std::sqrt(2.0f/(packet.Material.y+2.0f)));
+			if((WorldFeatures&(512|131072))==(512|131072))
+				std::copy(src.Environment.Lobes.begin(),src.Environment.Lobes.end(),packet.Environment);
+			packet.MaterialMaps=ivec4(materialMap,materialMap?1:0,responseMap,responseMap?1:0);
+			packet.ViewCamera=vec4(CurrentLightingCamera,1);
+			packet.AmbientScale = vec4(src.AmbientColor, src.ScaleGlow);
+			packet.Meta = ivec4(std::clamp(src.NumLights, 0, 8), 0, 0, 0);
+			for (int i = 0; i < packet.Meta.x; i++)
+			{
+				packet.Lights[i].PositionRadius = vec4(src.Lights[i].Location, src.Lights[i].InvRadiusSquared);
+				packet.Lights[i].Color = vec4(src.Lights[i].Color, 0.0f);
+				for(int slot=0;slot<RuneShadows::Capacity;++slot) {
+					const auto& shadow=Buffers->ShadowLighting->Shadows[slot];
+					vec3 delta=src.Lights[i].Location-shadow.LightPosition.xyz();
+					if(shadow.LightPosition.w>0 && dot(delta,delta)<0.25f) { packet.Meta.w|=std::bit_cast<int32_t>(RuneShadows::Slots::Encode(i,slot)); break; }
+				}
+			}
+			int index = Buffers->MeshLightCount - 1;
+			if (index < 0 || std::memcmp(&packet, &Buffers->MeshLights[index], sizeof(packet)) != 0)
+			{
+				index = Buffers->MeshLightCount++;
+				Buffers->MeshLights[index] = packet;
+			}
+			textureBinds.y = index;
+			flags |= 65536;
+			if (PolyFlags & PF_TwoSided) flags |= 131072;
 		}
-		int index = Buffers->MeshLightCount - 1;
-		if (index < 0 || std::memcmp(&packet, &Buffers->MeshLights[index], sizeof(packet)) != 0)
+		if (alloc.vptr && !Info.bRealtimeChanged)
 		{
-			index = Buffers->MeshLightCount++;
-			Buffers->MeshLights[index] = packet;
+			gc = {this, Info.CacheID, Info.Texture, Pts[0].Lighting, PolyFlags, WorldFeatures, LightMode,
+				alphaFade, cameraFade, pixelLight, Info.WetGore, Buffers->MeshLightCount, Batch.Pipeline,
+				textureBinds, UMult, VMult, flags};
 		}
-		textureBinds.y = index;
-		flags |= 65536;
-		if (PolyFlags & PF_TwoSided) flags |= 131072;
 	}
 
 	if (alloc.vptr)

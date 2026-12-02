@@ -105,16 +105,24 @@ void VulkanRenderDevice::DrawShadowPolygon(TextureInfo& info, const GouraudVerte
     // not become opaque blockers. The alpha-tested texture keeps foliage holes.
     if (pts[0].Opacity < 1.0f && !pts[0].CameraFade) return;
     SetPipeline(&ShadowPipeline);
-    auto* texture = Textures->GetTexture(&info, (flags & PF_Masked) != 0);
-    ivec4 binds = GetTextureIndexes(flags, texture);
+    const bool masked = (flags & PF_Masked) != 0;
+    ivec4 binds(0);
+    float um = 0.0f, vm = 0.0f;
+    if (masked)
+    {
+        auto* texture = Textures->GetTexture(&info, true);
+        binds = GetTextureIndexes(flags, texture);
+        um = GetUMult(info);
+        vm = GetVMult(info);
+    }
     auto alloc = ReserveVertices(count, (count-2)*3);
     if (!alloc.vptr) return;
     for (int i=0; i<count; ++i)
     {
         auto& v = alloc.vptr[i]; v = {};
         v.Position = pts[i].Point;
-        v.TexCoord = vec2(pts[i].UV.x * GetUMult(info), pts[i].UV.y * GetVMult(info));
-        v.Flags = (flags & PF_Masked) ? 1 : 0; v.TextureBinds = binds;
+        if (masked) v.TexCoord = vec2(pts[i].UV.x * um, pts[i].UV.y * vm);
+        v.Flags = masked ? 1 : 0; v.TextureBinds = binds;
     }
     for (int i=2; i<count; ++i)
     {
