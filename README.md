@@ -9,15 +9,15 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Mokomis/open-rune/releases/download/v1.0.4/open-rune-1.0.4-macos-arm64.zip"><strong>Download for macOS</strong></a>
+  <a href="https://github.com/Mokomis/open-rune/releases/download/v1.0.5/open-rune-1.0.5-macos-arm64.zip"><strong>Download for macOS</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/Mokomis/open-rune/releases/download/v1.0.4/open-rune-1.0.4-windows-x64-client.zip"><strong>Download for Windows</strong></a>
+  <a href="https://github.com/Mokomis/open-rune/releases/download/v1.0.5/open-rune-1.0.5-windows-x64-client.zip"><strong>Download for Windows</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/Mokomis/open-rune/releases/download/v1.0.4/open-rune-1.0.4-linux-x64-client.tar.gz"><strong>Download for Linux</strong></a>
+  <a href="https://github.com/Mokomis/open-rune/releases/download/v1.0.5/open-rune-1.0.5-linux-x64-client.tar.gz"><strong>Download for Linux</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/Mokomis/open-rune/releases/download/v1.0.4/open-rune-1.0.4-android-arm64.apk"><strong>Download for Android</strong></a>
+  <a href="https://github.com/Mokomis/open-rune/releases/download/v1.0.5/open-rune-1.0.5-android-arm64.apk"><strong>Download for Android</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/Mokomis/open-rune/releases/tag/v1.0.4">Release notes</a>
+  <a href="https://github.com/Mokomis/open-rune/releases/tag/v1.0.5">Release notes</a>
 </p>
 
 [![Ragnar dual wielding a Viking short sword and Roman sword on Thorstadt, with WIP 4× character and scenery textures](screenshots/ragnar-dual-swords-wip-4x.jpg)](screenshots/ragnar-dual-swords-wip-4x.jpg)
@@ -32,16 +32,16 @@ Open Rune grew into native macOS Apple Silicon, Windows, and Linux clients, Wind
 
 ## Start playing
 
-**Current release: Open Rune 1.0.4, build 40**
+**Current release: Open Rune 1.0.5, build 41**
 
 | Platform | Download | First launch |
 | --- | --- | --- |
-| macOS Apple Silicon (ARM64) | [App ZIP, about 71 MB](https://github.com/Mokomis/open-rune/releases/download/v1.0.4/open-rune-1.0.4-macos-arm64.zip) | Extract the ZIP, drag **Open Rune.app** to Applications, and open it. |
-| Windows x64 | [Client ZIP, about 24 MB](https://github.com/Mokomis/open-rune/releases/download/v1.0.4/open-rune-1.0.4-windows-x64-client.zip) | Extract the ZIP and run **Start Open Rune.cmd**. |
-| Linux x64 | [Client tar.gz, about 53 MB](https://github.com/Mokomis/open-rune/releases/download/v1.0.4/open-rune-1.0.4-linux-x64-client.tar.gz) | Extract the archive and run `./open-rune.sh` (Ubuntu 22.04+ / glibc 2.35+, Vulkan, SDL2, OpenAL). |
-| Android ARM64 | [APK, about 124 MB](https://github.com/Mokomis/open-rune/releases/download/v1.0.4/open-rune-1.0.4-android-arm64.apk) | Install the APK and open **Open Rune**. |
-| Windows dedicated server | [Server ZIP](https://github.com/Mokomis/open-rune/releases/download/v1.0.4/open-rune-1.0.4-windows-x64-dedicated-server.zip) | Extract it and follow the included hosting README. |
-| Linux dedicated server | [Server tar.gz](https://github.com/Mokomis/open-rune/releases/download/v1.0.4/open-rune-1.0.4-linux-x64-dedicated-server.tar.gz) | Extract it and run `./start-server.sh /path/to/Rune --public --mode dm --players 12 --bots 4`. |
+| macOS Apple Silicon (ARM64) | [App ZIP, about 71 MB](https://github.com/Mokomis/open-rune/releases/download/v1.0.5/open-rune-1.0.5-macos-arm64.zip) | Extract the ZIP, drag **Open Rune.app** to Applications, and open it. |
+| Windows x64 | [Client ZIP, about 24 MB](https://github.com/Mokomis/open-rune/releases/download/v1.0.5/open-rune-1.0.5-windows-x64-client.zip) | Extract the ZIP and run **Start Open Rune.cmd**. |
+| Linux x64 | [Client tar.gz, about 53 MB](https://github.com/Mokomis/open-rune/releases/download/v1.0.5/open-rune-1.0.5-linux-x64-client.tar.gz) | Extract the archive and run `./open-rune.sh` (Ubuntu 22.04+ / glibc 2.35+, Vulkan, SDL2, OpenAL). |
+| Android ARM64 | [APK, about 124 MB](https://github.com/Mokomis/open-rune/releases/download/v1.0.5/open-rune-1.0.5-android-arm64.apk) | Install the APK and open **Open Rune**. |
+| Windows dedicated server | [Server ZIP](https://github.com/Mokomis/open-rune/releases/download/v1.0.5/open-rune-1.0.5-windows-x64-dedicated-server.zip) | Extract it and follow the included hosting README. |
+| Linux dedicated server | [Server tar.gz](https://github.com/Mokomis/open-rune/releases/download/v1.0.5/open-rune-1.0.5-linux-x64-dedicated-server.tar.gz) | Extract it and run `./start-server.sh /path/to/Rune --public --mode dm --players 12 --bots 4`. |
 
 1. Choose **Use an existing Rune installation** in the setup screen. It also offers a Steam purchase link.
 2. Select the complete Rune Classic folder. On Android, copy that folder into accessible device storage first.
@@ -250,7 +250,7 @@ AI-assisted work was checked through builds, native gameplay tests, repeatable i
 
 | Release | Included updates |
 | --- | --- |
-| **1.0.4 · build 40** | Automatic bot bumping: connecting human players automatically replace a bot when joining a full match across macOS, Windows, Android and dedicated servers, and **Find games** counts bumpable bot slots as open for humans. |
+| **1.0.5 · build 41** | Automatic bot bumping: connecting human players automatically replace a bot when joining a full match across macOS, Windows, Android and dedicated servers, and **Find games** counts bumpable bot slots as open for humans. |
 | **1.0.3 · build 39** | Native macOS Apple Silicon (ARM64) client with CoreGraphics/CoreText HUD and bundled MoltenVK/OpenAL/HyperDHT; unified Norse knotwork UI, animated additive main-menu flames with puddle reflections, in-world multiplayer Respawn button and solid opaque modals; desktop Crest 3D FFT water and raised visual defaults; macOS triple-buffered Metal VSync, overlapped frame submission, persistent multiplayer frame pacing and smoothed jump IK; and six upstream SurrealEngine stability backports. |
 | **1.0.2 · build 38** | Stronger tactical multiplayer bots (weapon-measured reach, whiff punishes, one-on-one defense, target selection and closing-velocity swing timing); slow-peer isolation and leg-sever disconnect fix; and Android in-game multiplayer Respawn button. |
 | **1.0.1 · build 27** | Permission before a WIP texture download, a displayed download size, Cancel retaining the current artwork, and automatic application of the selected tier when installation finishes. |
