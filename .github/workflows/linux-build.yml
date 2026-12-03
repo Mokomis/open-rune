@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Package version label (e.g. 1.0.5)"
+        description: "Package version label (e.g. 1.0.6)"
         required: false
-        default: "1.0.5"
+        default: "1.0.6"
 
 jobs:
   build-linux-x64:
@@ -54,7 +54,7 @@ jobs:
 
       - name: Package Linux x64 client and dedicated server
         env:
-          VERSION: ${{ github.event.inputs.version || '1.0.5' }}
+          VERSION: ${{ github.event.inputs.version || '1.0.6' }}
         run: |
           mkdir -p dist/client dist/server dist/out
 
