@@ -90,6 +90,14 @@ public:
 	void TickDynamics(UActor* actor, float elapsed) const;
 	void ApplyDynamicPose(UActor* actor, Array<RuneJointPose>& pose) const;
 	Array<vec3> SkinFrame(size_t mesh, size_t sequence, int frame, UActor* actor = nullptr) const;
+	struct SkelPreparedView
+	{
+		const Array<vec3>* Verts = nullptr;
+		const Array<vec3>* Normals = nullptr;
+		const Array<MeshTri>* Tris = nullptr;
+		const Array<UTexture*>* Textures = nullptr;
+	};
+	const SkelPreparedView* PrepareMeshView(int variant, NameString sequence, float frame, UActor* actor = nullptr);
 	void PrepareMesh(int variant, NameString sequence, float frame, UActor* actor = nullptr);
 	void ValidateAnimations() const;
 

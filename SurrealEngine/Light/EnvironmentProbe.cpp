@@ -17,9 +17,16 @@
 #include "Math/hsb.h"
 #include "Utils/Logger.h"
 #include "Utils/CommandLine.h"
+#include "Utils/File.h"
+#include "Package/Package.h"
 #include <atomic>
 #include <bit>
+#include <cstring>
+#include <filesystem>
+#include <fstream>
 #include <future>
+#include <iomanip>
+#include <sstream>
 #include <thread>
 #include <chrono>
 #include <set>
@@ -33,6 +40,93 @@ void LightSystem::PrepareEnvironmentProbes()
     auto start=std::chrono::steady_clock::now();
     auto* model=Level->Model;
     if(model->Nodes.empty()) return;
+
+    // Build a deterministic cache key from map geometry + static lights so
+    // subsequent loads of the same map skip raytracing completely.
+    const bool useProbeCache = commandline->GetArgInt("", "--environment-probe-cache", 1) != 0;
+    uint64_t cacheKey = 14695981039346656037ull;
+    std::filesystem::path probeCachePath;
+    if (useProbeCache)
+    {
+        auto mix64 = [&](uint64_t v) { cacheKey ^= v; cacheKey *= 1099511628211ull; };
+        auto mixF = [&](float v) { uint32_t b; std::memcpy(&b, &v, sizeof(b)); mix64(b); };
+        if (Level->package)
+        {
+            const std::string pkgName = Level->package->GetPackageName().ToString();
+            for (unsigned char c : pkgName) mix64(c);
+        }
+        mix64(model->Nodes.size());
+        mix64(model->Surfaces.size());
+        mix64(model->Points.size());
+        mix64(model->Leaves.size());
+        for (auto* actor : Level->Actors)
+        {
+            if (!actor || actor->bDeleteMe()) continue;
+            if (actor->LightType() != LT_None && actor->LightBrightness() > 0)
+            {
+                vec3 p = actor->Location();
+                mixF(p.x); mixF(p.y); mixF(p.z);
+                mix64((uint64_t(actor->LightBrightness()) << 24) | (uint64_t(actor->LightHue()) << 16) |
+                      (uint64_t(actor->LightSaturation()) << 8) | uint64_t(actor->LightRadius()));
+            }
+            if (auto* z = UObject::TryCast<UZoneInfo>(actor))
+            {
+                mix64((uint64_t(z->AmbientBrightness()) << 16) | (uint64_t(z->AmbientHue()) << 8) | uint64_t(z->AmbientSaturation()));
+            }
+        }
+        try {
+            std::ostringstream hex;
+            hex << std::hex << std::setw(16) << std::setfill('0') << cacheKey;
+            probeCachePath = Directory::localAppData() / "SurrealEngine" / ("envprobes-v1-" + hex.str() + ".bin");
+            std::error_code ec;
+            const auto fileSize = std::filesystem::file_size(probeCachePath, ec);
+            if (!ec && fileSize >= 24 && fileSize <= 16 * 1024 * 1024)
+            {
+                std::ifstream in(probeCachePath, std::ios::binary);
+                uint32_t magic = 0, version = 0, leafCount = 0, totalProbes = 0;
+                uint64_t savedKey = 0;
+                in.read(reinterpret_cast<char*>(&magic), 4);
+                in.read(reinterpret_cast<char*>(&version), 4);
+                in.read(reinterpret_cast<char*>(&savedKey), 8);
+                in.read(reinterpret_cast<char*>(&leafCount), 4);
+                in.read(reinterpret_cast<char*>(&totalProbes), 4);
+                if (in && magic == 0x45505242u && version == 1u && savedKey == cacheKey && totalProbes <= 32768u)
+                {
+                    std::map<int, std::vector<EnvironmentProbe>> loaded;
+                    uint32_t readProbes = 0;
+                    bool ok = true;
+                    for (uint32_t li = 0; li < leafCount && ok; ++li)
+                    {
+                        int32_t leafId = 0;
+                        uint32_t pCount = 0;
+                        in.read(reinterpret_cast<char*>(&leafId), 4);
+                        in.read(reinterpret_cast<char*>(&pCount), 4);
+                        if (!in || pCount > 64u) { ok = false; break; }
+                        auto& vec = loaded[leafId];
+                        vec.resize(pCount);
+                        for (uint32_t pi = 0; pi < pCount; ++pi)
+                        {
+                            in.read(reinterpret_cast<char*>(&vec[pi].Position), sizeof(vec3));
+                            in.read(reinterpret_cast<char*>(vec[pi].Light.Lobes.data()), sizeof(vec4) * 6);
+                            if (!in) { ok = false; break; }
+                            ++readProbes;
+                        }
+                    }
+                    if (ok && readProbes == totalProbes)
+                    {
+                        Environment.Leaves = std::move(loaded);
+                        double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start).count();
+                        LogMessage("RUNE_ENVIRONMENT_PROBES probes=" + std::to_string(totalProbes) +
+                            " leaves=" + std::to_string(Environment.Leaves.size()) +
+                            " rays=0 bake_ms=" + std::to_string(ms) + " frame_rays=0 helpers=0 cached=1");
+                        return;
+                    }
+                }
+            }
+        } catch (const std::exception&) {
+            probeCachePath.clear();
+        }
+    }
     // Loading/toggle work only. Never bake moving actors or brushes into the
     // environment: doors, combat, shadows and scripted lighting stay live.
     std::map<int,std::vector<vec3>> positions;
@@ -199,9 +293,51 @@ void LightSystem::PrepareEnvironmentProbes()
         for (const auto& probe : probes) publish(probe,traceProbe(probe.position,tracer));
     }
     const size_t count=probes.size(),rays=count*directions.size();
+    if (useProbeCache && !probeCachePath.empty() && count > 0)
+    {
+        try {
+            std::filesystem::create_directories(probeCachePath.parent_path());
+            auto tmpPath = probeCachePath;
+            tmpPath += ".tmp";
+            std::ofstream out(tmpPath, std::ios::binary | std::ios::trunc);
+            if (out)
+            {
+                const uint32_t magic = 0x45505242u, version = 1u;
+                const uint32_t leafCount = static_cast<uint32_t>(Environment.Leaves.size());
+                const uint32_t totalProbes = static_cast<uint32_t>(count);
+                out.write(reinterpret_cast<const char*>(&magic), 4);
+                out.write(reinterpret_cast<const char*>(&version), 4);
+                out.write(reinterpret_cast<const char*>(&cacheKey), 8);
+                out.write(reinterpret_cast<const char*>(&leafCount), 4);
+                out.write(reinterpret_cast<const char*>(&totalProbes), 4);
+                for (const auto& [leafId, entries] : Environment.Leaves)
+                {
+                    int32_t lid = leafId;
+                    uint32_t pCount = static_cast<uint32_t>(entries.size());
+                    out.write(reinterpret_cast<const char*>(&lid), 4);
+                    out.write(reinterpret_cast<const char*>(&pCount), 4);
+                    for (const auto& probe : entries)
+                    {
+                        out.write(reinterpret_cast<const char*>(&probe.Position), sizeof(vec3));
+                        out.write(reinterpret_cast<const char*>(probe.Light.Lobes.data()), sizeof(vec4) * 6);
+                    }
+                }
+                out.flush();
+                out.close();
+                std::error_code ec;
+                std::filesystem::rename(tmpPath, probeCachePath, ec);
+                if (ec)
+                {
+                    std::filesystem::remove(probeCachePath, ec);
+                    std::filesystem::rename(tmpPath, probeCachePath, ec);
+                }
+            }
+        } catch (const std::exception&) {
+        }
+    }
     double ms=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-start).count();
     LogMessage("RUNE_ENVIRONMENT_PROBES probes="+std::to_string(count)+" leaves="+std::to_string(Environment.Leaves.size())+
-        " rays="+std::to_string(rays)+" bake_ms="+std::to_string(ms)+" frame_rays=0 helpers="+std::to_string(usedWorker));
+        " rays="+std::to_string(rays)+" bake_ms="+std::to_string(ms)+" frame_rays=0 helpers="+std::to_string(usedWorker)+" cached=0");
     if (commandline->HasArg("", "--frame-benchmark")) {
         uint64_t signature=14695981039346656037ull;
         auto hashValue=[&](uint32_t bits) {

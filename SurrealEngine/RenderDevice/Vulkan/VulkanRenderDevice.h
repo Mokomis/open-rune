@@ -44,6 +44,12 @@ public:
     void SetLightShadowStrength(int slot,float strength) override {
         if(slot>=0 && slot<RuneShadows::Capacity)Buffers->ShadowLighting->Shadows[slot].LightPosition.w=std::clamp(strength,0.f,1.f);
     }
+    void KeepLightShadow(int slot, const mat4& worldToShadow, const vec3& light, const vec3& camera, float strength) override {
+        if (!(WorldFeatures & 512) || slot < 0 || slot >= RuneShadows::Capacity) return;
+        Buffers->ShadowLighting->Shadows[slot].WorldToShadow = worldToShadow;
+        Buffers->ShadowLighting->Shadows[slot].LightPosition = vec4(light, std::clamp(strength, 0.f, 1.f));
+        Buffers->ShadowLighting->CameraPosition = vec4(camera, 1.0f);
+    }
     bool IsShadowPass() const override { return DrawingShadow; }
     void PrepareApproximateWater(float, float) override;
     bool UsesModernWater() const override;

@@ -1530,32 +1530,49 @@ void Tick(ULevel *level, float elapsed, bool paused) {
         Prop(a, vec3(0));
     }
   }
+  if (states.empty() && puppets.empty()) {
+    accumulator = 0.0f;
+    return;
+  }
   accumulator = std::min(.15f, accumulator + elapsed);
   auto start = std::chrono::steady_clock::now();
+  // Collect live kinematic pawns and moving brushes once per frame instead of
+  // scanning the entire level->Actors list on every 60 Hz physics substep.
+  std::vector<UPawn *> activePawns;
+  std::vector<UBrush *> activeMovers;
+  if (accumulator >= 1.f / 60) {
+    for (auto *a : level->Actors) {
+      if (!a || a->bDeleteMe()) continue;
+      if (auto *p = UObject::TryCast<UPawn>(a)) {
+        if (authority(p) && p->Health() > 0 && !Controls(p) && !p->bHidden())
+          activePawns.push_back(p);
+      } else if (auto *brush = GetMovingBrush(a)) {
+        if ((brush->bBlockPlayers() || brush->bBlockActors()) && brush->Brush())
+          activeMovers.push_back(brush);
+      }
+    }
+  }
   while (accumulator >= 1.f / 60) {
     constexpr float dt = 1.f / 60;
     accumulator -= dt;
-    for (auto *a : level->Actors)
-      if (auto *p = UObject::TryCast<UPawn>(a); p && authority(p) &&
-                                                p->Health() > 0 &&
-                                                !Controls(p) && !p->bHidden()) {
-        auto it = proxies.find(p);
-        auto r = between({0, 1, 0}, {0, 0, 1});
-        if (it == proxies.end()) {
-          Description d;
-          d.position = p->Location();
-          d.capsule = true;
-          d.radius = p->CollisionRadius();
-          d.halfHeight = std::max(1.f, p->CollisionHeight() - d.radius);
-          d.rotation = r;
-          d.owner = uint64_t(uintptr_t(p));
-          d.motion = Motion::Kinematic;
-          auto h = world->create(d);
-          if (h != Invalid)
-            proxies[p] = h;
-        } else
-          world->kinematic(it->second, p->Location(), r, dt);
-      }
+    const auto pawnRot = between({0, 1, 0}, {0, 0, 1});
+    for (auto *p : activePawns) {
+      auto it = proxies.find(p);
+      if (it == proxies.end()) {
+        Description d;
+        d.position = p->Location();
+        d.capsule = true;
+        d.radius = p->CollisionRadius();
+        d.halfHeight = std::max(1.f, p->CollisionHeight() - d.radius);
+        d.rotation = pawnRot;
+        d.owner = uint64_t(uintptr_t(p));
+        d.motion = Motion::Kinematic;
+        auto h = world->create(d);
+        if (h != Invalid)
+          proxies[p] = h;
+      } else
+        world->kinematic(it->second, p->Location(), pawnRot, dt);
+    }
     for (auto it = proxies.begin(); it != proxies.end();)
       if (!it->first || it->first->bDeleteMe() || !live(it->first) ||
           Controls(it->first)) {
@@ -1563,27 +1580,24 @@ void Tick(ULevel *level, float elapsed, bool paused) {
         it = proxies.erase(it);
       } else
         ++it;
-    for (auto *a : level->Actors)
-      if (auto *brush = GetMovingBrush(a);
-          brush && !brush->bDeleteMe() &&
-          (brush->bBlockPlayers() || brush->bBlockActors()) && brush->Brush()) {
-        auto transform = GetMovingBrushTransform(brush);
-        auto it = movers.find(a);
-        if (it == movers.end()) {
-          auto triangles = geometry(brush->Brush());
-          auto rotation = rotationOf(transform);
-          auto scale = brush->MainScale().Scale;
-          for (auto &t : triangles)
-            for (auto *p : {&t.a, &t.b, &t.c})
-              *p = (*p - brush->PrePivot()) * scale;
-          auto h = world->mesh(triangles, brush->Location(), rotation,
-                               uint64_t(uintptr_t(brush)));
-          if (h != Invalid)
-            movers[a] = h;
-        } else
-          world->kinematic(it->second, brush->Location(), rotationOf(transform),
-                           dt);
-      }
+    for (auto *brush : activeMovers) {
+      auto transform = GetMovingBrushTransform(brush);
+      auto it = movers.find(brush);
+      if (it == movers.end()) {
+        auto triangles = geometry(brush->Brush());
+        auto rotation = rotationOf(transform);
+        auto scale = brush->MainScale().Scale;
+        for (auto &t : triangles)
+          for (auto *p : {&t.a, &t.b, &t.c})
+            *p = (*p - brush->PrePivot()) * scale;
+        auto h = world->mesh(triangles, brush->Location(), rotation,
+                             uint64_t(uintptr_t(brush)));
+        if (h != Invalid)
+          movers[brush] = h;
+      } else
+        world->kinematic(it->second, brush->Location(), rotationOf(transform),
+                         dt);
+    }
     for (auto &[a, s] : states)
       if (!s.replica && s.carrier) {
         auto *p = s.carrier;

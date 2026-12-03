@@ -13,7 +13,7 @@ class VisibleFrame
 {
 public:
 	void Process(const vec3& location, const mat4& worldToView, const Coords& viewRotation, bool mirrorFlag = false, int portalDepth = 0, const Array<PortalSpan>& portalSpans = {}, const vec4& portalPlane = vec4(0.0f, 0.0f, 0.0f, 1.0f));
-	void ProcessShadow(const vec3& light, const vec3& target, float radius);
+	void ProcessShadow(const vec3& light, const vec3& target, float radius, const std::vector<UActor*>* casterCandidates = nullptr);
     void DrawShadow();
     bool ShadowView = false;
     bool FastShadowCulling = false;

@@ -79,10 +79,12 @@ void ULevel::TickActor(float elapsed, UActor* actor)
 	// Mark actor as ticked
 	actor->bTicked() = ticked;
 
-	if (actor->bStatic() && actor->Physics() == PHYS_None && actor->TimerRate() == 0.0f &&
+	if (actor->Physics() == PHYS_None && actor->TimerRate() == 0.0f &&
 		!actor->StateFrame && actor->AnimRate() == 0.0f && actor->TweenRate() == 0.0f &&
 		(int)actor->DrawType() != 8 && actor->RuneDynamics.empty() &&
-		!actor->IsEventEnabled(EventName::Tick) && actor->LifeSpan() == 0.0f)
+		!actor->IsEventEnabled(EventName::Tick) && actor->LifeSpan() == 0.0f &&
+		!actor->bInterpolating() && !actor->CorpseBody.active &&
+		(actor->bStatic() || ((int)actor->DrawType() != DT_Mesh && !actor->bCarriedItem() && !UObject::TryCast<UPawn>(actor))))
 		return;
 
 	// Tick the actor for this turn
@@ -129,17 +131,25 @@ void ULevel::Tick(float elapsed, bool gamePaused)
 		}
 	}
 
-	Array<UActor*> newActorList;
-	newActorList.reserve(Actors.size());
+	bool hasDestroyed = false;
 	for (UActor* actor : Actors)
 	{
-		if (actor)
-		{
-			actor->Index = (int)newActorList.size();
-			newActorList.push_back(actor);
-		}
+		if (!actor) { hasDestroyed = true; break; }
 	}
-	Actors.swap(newActorList);
+	if (hasDestroyed)
+	{
+		Array<UActor*> newActorList;
+		newActorList.reserve(Actors.size());
+		for (UActor* actor : Actors)
+		{
+			if (actor)
+			{
+				actor->Index = (int)newActorList.size();
+				newActorList.push_back(actor);
+			}
+		}
+		Actors.swap(newActorList);
+	}
 
     RuneNavigation::Tick(this,elapsed,gamePaused);
     RunePhysics::Tick(this,elapsed,gamePaused);

@@ -8,6 +8,8 @@ class USkeletalMesh;
 struct MeshFace;
 class ULodMesh;
 class VisibleFrame;
+class USkelModel;
+class UTexture;
 
 struct BlendInfo
 {
@@ -31,9 +33,10 @@ private:
 	bool DrawLodMeshFace(VisibleFrame* frame, UActor* actor, UActor* lightLocationActor, ULodMesh* mesh, const Array<MeshFace>& faces, const mat4& ObjectToWorld, const mat3& ObjectNormalToWorld, int baseVertexOffset, const int* vertexOffsets, float t0, float t1, bool translucentPass);
 	bool DrawLodMeshFaceDX(VisibleFrame* frame, UActor* actor, UActor* lightLocationActor, ULodMesh* mesh, const Array<MeshFace>& faces, const mat4& ObjectToWorld, const mat3& ObjectNormalToWorld, int baseVertexOffset, const int* vertexOffsets, float t0, float t1, bool translucentPass, BlendInfo* blends, int blendCount);
 	bool DrawSkeletalMesh(VisibleFrame* frame, UActor* actor, UActor* lightLocationActor, USkeletalMesh* mesh, const mat4& ObjectToWorld, const mat3& ObjectNormalToWorld, bool translucentPass);
-	void SetupMeshTextures(UActor* actor, UMesh* mesh);
+	void SetupMeshTextures(UActor* actor, UMesh* mesh, const Array<UTexture*>* overrideTextures = nullptr);
 	void SetupLodMeshTextures(UActor* actor, ULodMesh* mesh);
 	void FindAttachmentPoints(ULodMesh* mesh, const mat4& ObjectToWorld, const int* vertexOffsets, float t0, float t1);
 
 	Array<vec3> attachmentTris;
+	const void* activeSkelView = nullptr;
 };

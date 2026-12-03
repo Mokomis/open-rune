@@ -19,6 +19,7 @@
 #include "Collision/TopLevel/CollisionHit.h"
 #include "Packages/Extension/Windows/UViewportWindow.h"
 #include "Packages/Extension/Windows/TabGroup/URootWindow.h"
+#include <cstring>
 
 void RenderSubsystem::DrawScene()
 {
@@ -150,28 +151,156 @@ void RenderSubsystem::DrawScene()
                 }
             }
             if(commandline->HasArg("","--trace-shadows")){static int lastBudget=-1,lastLimit=-1;if(lastBudget!=budget||lastLimit!=limit){LogMessage("RUNE_SHADOW_BUDGET requested="+std::to_string(budget)+" candidates="+std::to_string(candidates.size())+" active="+std::to_string(limit));lastBudget=budget;lastLimit=limit;}}
+            static const bool enableShadowCache = commandline->GetArgInt("", "--shadow-cache", 1) != 0 &&
+                commandline->GetArgInt("", "--shadow-grouping", 0) == 0;
+            static const bool shadowReceiverSel = commandline->GetArgInt("", "--shadow-receiver-selection", 1) != 0;
+            static const bool traceShadowTrans = commandline->HasArg("", "--trace-shadow-transitions");
+            struct CachedShadowSlot {
+                ULevel* level = nullptr;
+                RenderDevice* device = nullptr;
+                uint64_t rigidSig = 0;
+                uint64_t animSig = 0;
+                mat4 worldToShadow = mat4::identity();
+                bool valid = false;
+            };
+            static std::array<CachedShadowSlot, RuneShadows::Capacity> cachedShadows{};
+            static uint32_t shadowCacheFrame = 0;
+            ++shadowCacheFrame;
+
+            std::vector<UActor*> shadowCasters;
+            bool anyActiveShadow = false;
+            for (int slot = 0; slot < RuneShadows::Capacity; ++slot)
+                if (ShadowLights[slot]) { anyActiveShadow = true; break; }
+            if (anyActiveShadow)
+            {
+                shadowCasters.reserve(256);
+                for (auto* actor : engine->Level->Actors)
+                {
+                    if (!actor || actor->bDeleteMe() || actor->bHidden()) continue;
+                    int draw = actor->DrawType();
+                    if (draw != DT_Mesh && draw != 6 && draw != DT_Brush) continue;
+                    shadowCasters.push_back(actor);
+                }
+            }
+
+            std::array<bool, RuneShadows::Capacity> slotDirty{};
+            std::array<uint64_t, RuneShadows::Capacity> slotRigidSig{};
+            std::array<uint64_t, RuneShadows::Capacity> slotAnimSig{};
+            std::array<float, RuneShadows::Capacity> slotRadius{};
+            auto mix64 = [](uint64_t& h, uint64_t v) { h ^= v; h *= 1099511628211ull; };
+            auto mixF = [&](uint64_t& h, float v) { uint32_t b; std::memcpy(&b, &v, sizeof(b)); mix64(h, b); };
+
+            for (int slot = 0; slot < RuneShadows::Capacity; ++slot)
+            {
+                UActor* light = ShadowLights[slot];
+                if (!light) { cachedShadows[slot].valid = false; continue; }
+                float radius = std::min(light->WorldLightRadius(), 1800.0f);
+                slotRadius[slot] = radius;
+                vec3 target = player->Location() + vec3(0, 0, 12);
+                const bool pawnLit = std::find(player->TouchingLights.List.begin(), player->TouchingLights.List.end(), light) != player->TouchingLights.List.end();
+                if (ShadowAimLights[slot] != light)
+                {
+                    ShadowAimLights[slot] = light; ShadowAimTargets[slot] = target;
+                }
+                if (!shadowReceiverSel || pawnLit)
+                    ShadowAimTargets[slot] = target;
+
+                if (!enableShadowCache)
+                {
+                    slotDirty[slot] = true;
+                    continue;
+                }
+
+                // Compute the exact shadow frustum so casters behind/outside the
+                // 120-degree cone never invalidate this light's cached tile.
+                vec3 lpos = light->Location();
+                auto srot = Rotator::FromVector(ShadowAimTargets[slot] - lpos);
+                Coords sview = Coords::Rotation(srot);
+                mat4 w2v = Coords::ViewToRenderDev().ToMatrix() * sview.Inverse().ToMatrix() * Coords::Location(lpos).ToMatrix();
+                const float extent = std::tan(radians(60.0f)) * 2.0f;
+                mat4 proj = mat4::frustum(-extent, extent, -extent, extent, 2.0f, radius, handedness::left, clipzrange::zero_positive_w);
+                FrustumPlanes frustum(proj * w2v);
+
+                uint64_t hr = 14695981039346656037ull;
+                uint64_t ha = 14695981039346656037ull;
+                mix64(hr, reinterpret_cast<uintptr_t>(light));
+                mixF(hr, lpos.x); mixF(hr, lpos.y); mixF(hr, lpos.z);
+                mixF(hr, ShadowAimTargets[slot].x); mixF(hr, ShadowAimTargets[slot].y); mixF(hr, ShadowAimTargets[slot].z);
+                mixF(hr, radius);
+                const float rPad = radius + 256.0f;
+                const float rPad2 = rPad * rPad;
+                bool hasLiveCorpse = false;
+                for (auto* actor : shadowCasters)
+                {
+                    vec3 ap = actor->Location();
+                    vec3 d = ap - lpos;
+                    if (dot(d, d) > rPad2) continue;
+                    const BBox& box = actor->BspInfo.BoundingBox;
+                    if (box.min.x <= box.max.x && frustum.test(box) == IntersectionTestResult::outside) continue;
+                    if (actor->CorpseBody.active) { hasLiveCorpse = true; break; }
+                    mix64(hr, reinterpret_cast<uintptr_t>(actor));
+                    mixF(hr, ap.x); mixF(hr, ap.y); mixF(hr, ap.z);
+                    Rotator ar = actor->Rotation();
+                    mix64(hr, (uint64_t(uint32_t(ar.Pitch)) << 32) | uint32_t(ar.Yaw));
+                    mix64(hr, uint32_t(ar.Roll));
+                    mixF(hr, actor->DrawScale());
+                    mix64(hr, uint64_t(actor->Style()));
+
+                    // Animation & dynamic-joint sway tracked separately so secondary
+                    // lights can stagger idle-only refreshes without losing motion responsiveness.
+                    mix64(ha, reinterpret_cast<uintptr_t>(actor));
+                    mix64(ha, std::hash<std::string>{}(actor->AnimSequence().ToString()));
+                    mixF(ha, actor->AnimFrame());
+                    if (auto* proxy = UObject::TryCast<UActor>(actor->GetUObject("AnimProxy")))
+                    {
+                        mix64(ha, std::hash<std::string>{}(proxy->AnimSequence().ToString()));
+                        mixF(ha, proxy->AnimFrame());
+                    }
+                    if (!actor->RuneDynamics.empty())
+                    {
+                        for (const auto& ds : actor->RuneDynamics)
+                        {
+                            if (ds.Flags & 0x86)
+                            {
+                                mixF(ha, ds.Position.x); mixF(ha, ds.Position.y); mixF(ha, ds.Position.z);
+                            }
+                        }
+                    }
+                }
+                slotRigidSig[slot] = hr;
+                slotAnimSig[slot] = ha;
+                auto& cs = cachedShadows[slot];
+                if (!hasLiveCorpse && cs.valid && cs.level == engine->Level && cs.device == Device && cs.rigidSig == hr)
+                {
+                    if (cs.animSig == ha)
+                        slotDirty[slot] = false;
+                    else
+                        slotDirty[slot] = (slot == 0) || (((shadowCacheFrame + (uint32_t)slot) & 1u) == 0u);
+                }
+                else
+                {
+                    slotDirty[slot] = true;
+                }
+            }
+
             for(int slot=0;slot<RuneShadows::Capacity;++slot)
             {
                 UActor* light=ShadowLights[slot];
                 if(!light) continue;
-                VisibleFrame shadow; float radius=std::min(light->WorldLightRadius(),1800.0f);
-                vec3 target=player->Location()+vec3(0,0,12);
-                const bool pawnLit=std::find(player->TouchingLights.List.begin(),player->TouchingLights.List.end(),light)!=player->TouchingLights.List.end();
-                if(ShadowAimLights[slot]!=light) {
-                    ShadowAimLights[slot]=light;ShadowAimTargets[slot]=target;
+                if (!slotDirty[slot])
+                {
+                    Device->KeepLightShadow(slot, cachedShadows[slot].worldToShadow, light->Location(), engine->CameraLocation, strengths[slot]);
+                    continue;
                 }
-                // Keep the last lit-pawn projection when he steps out of a
-                // light. Continuing to aim at him would sweep the shadow cone
-                // away from exactly the scenery for which we retained it.
-                if(commandline->GetArgInt("","--shadow-receiver-selection",1)==0 || pawnLit)
-                    ShadowAimTargets[slot]=target;
-                shadow.ProcessShadow(light->Location(),ShadowAimTargets[slot],radius);
+                VisibleFrame shadow; float radius = slotRadius[slot];
+                shadow.ProcessShadow(light->Location(),ShadowAimTargets[slot],radius,&shadowCasters);
                 if(Device->BeginLightShadow(&shadow.Frame,light->Location(),engine->CameraLocation,radius,slot))
                 {
                     Device->SetLightShadowStrength(slot,strengths[slot]);
-                    bool more=false;for(int after=slot+1;after<RuneShadows::Capacity;++after)if(ShadowLights[after])more=true;
+                    bool more=false;for(int after=slot+1;after<RuneShadows::Capacity;++after)if(ShadowLights[after] && slotDirty[after])more=true;
                     shadow.DrawShadow(); Device->EndLightShadow(more);
-                    if(commandline->HasArg("","--trace-shadow-transitions"))
+                    cachedShadows[slot] = { engine->Level, Device, slotRigidSig[slot], slotAnimSig[slot], shadow.Frame.Projection * shadow.Frame.WorldToView, true };
+                    if(traceShadowTrans)
                         LogMessage("RUNE_DYNAMIC_SHADOW light="+light->Name.ToString()+" slot="+std::to_string(slot)+" count="+std::to_string(limit)+" surfaces="+std::to_string(shadow.OpaqueNodes.size())+" actors="+std::to_string(shadow.Actors.size())+" hidden="+std::to_string(bool(light->bHidden()))+" strength="+std::to_string(strengths[slot])+" pawn_visible="+std::to_string(shadow.IsBoxVisible(player->BspInfo.BoundingBox))+" receiver="+std::to_string(receivers.count(light))+" pawn_lit="+std::to_string(std::find(player->TouchingLights.List.begin(),player->TouchingLights.List.end(),light)!=player->TouchingLights.List.end())+" size=1024");
                 }
             }

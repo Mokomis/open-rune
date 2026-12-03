@@ -45,7 +45,7 @@ RenderPassManager::RenderPassManager(VulkanRenderDevice* renderer) : renderer(re
 #ifdef __ANDROID__
     const int defaultCache = UsesQualifiedShaderDefaults(*renderer->Device) ? 1 : 0;
 #else
-    constexpr int defaultCache = 0;
+    constexpr int defaultCache = 1;
 #endif
     if (commandline->GetArgInt("", "--render-pipeline-cache", defaultCache) != 0) {
         constexpr uintmax_t maxCacheBytes = 16 * 1024 * 1024;

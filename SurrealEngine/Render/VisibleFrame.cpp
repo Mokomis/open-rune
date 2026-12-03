@@ -591,10 +591,12 @@ Coords VisibleFrame::WarpRotationToOtherSide(UWarpZoneInfo* warpZone, Coords rot
 	return rotation;
 }
 
-void VisibleFrame::ProcessShadow(const vec3& light, const vec3& target, float radius)
+void VisibleFrame::ProcessShadow(const vec3& light, const vec3& target, float radius, const std::vector<UActor*>* casterCandidates)
 {
     ShadowView = true;
-    IndependentShadowCasters = commandline->GetArgInt("","--shadow-caster-scan",1)!=0;
+    static const bool defaultCasterScan = commandline->GetArgInt("","--shadow-caster-scan",1)!=0;
+    static const bool defaultFastCull = commandline->GetArgInt("", "--shadow-frustum-cull", 1) != 0;
+    IndependentShadowCasters = defaultCasterScan;
     Device = engine->render->Device;
     FrameCounter = engine->render->FrameCounter++;
     PortalDepth = 1; // all third-person geometry, without traversing portals
@@ -614,7 +616,7 @@ void VisibleFrame::ProcessShadow(const vec3& light, const vec3& target, float ra
     // Shadow views have no CPU occlusion intervals. Conservative frustum tests
     // avoid rasterizing thousands of software spans; Vulkan still clips/tests
     // the submitted caster geometry. Retain the reference path for comparison.
-    FastShadowCulling = commandline->GetArgInt("", "--shadow-frustum-cull", 1) != 0;
+    FastShadowCulling = defaultFastCull;
     if (FastShadowCulling) ShadowFrustum = FrustumPlanes(Frame.Projection * Frame.WorldToView);
     else Clipper.Setup(Frame.Projection * Frame.WorldToView, {}, vec4(0,0,0,1));
     // The light's frustum, not the player's visible set, supplies occluders.
@@ -622,11 +624,23 @@ void VisibleFrame::ProcessShadow(const vec3& light, const vec3& target, float ra
     // Moving actors may extend beyond their BSP node's static scenery bounds.
     // Test their own bounds independently of surface-subtree rejection.
     if(IndependentShadowCasters)
-        for(auto* actor:engine->Level->Actors)if(actor && !actor->bDeleteMe() && !actor->bHidden()) {
-            int draw=actor->DrawType();
-            if(draw!=DT_Mesh && draw!=6 && draw!=DT_Brush)continue;
-            VisibleActor visible;visible.Process(this,actor);
+    {
+        if (casterCandidates)
+        {
+            for (auto* actor : *casterCandidates)
+            {
+                VisibleActor visible; visible.Process(this, actor);
+            }
         }
+        else
+        {
+            for(auto* actor:engine->Level->Actors)if(actor && !actor->bDeleteMe() && !actor->bHidden()) {
+                int draw=actor->DrawType();
+                if(draw!=DT_Mesh && draw!=6 && draw!=DT_Brush)continue;
+                VisibleActor visible;visible.Process(this,actor);
+            }
+        }
+    }
 }
 
 void VisibleFrame::DrawShadow()

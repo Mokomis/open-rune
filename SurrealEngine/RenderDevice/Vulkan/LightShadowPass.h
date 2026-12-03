@@ -52,8 +52,18 @@ void VulkanRenderDevice::BeginShadowPass(bool continuation)
         VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_READ_BIT | VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT, VK_IMAGE_ASPECT_DEPTH_BIT)
         .Execute(cmd, continuation ? VK_PIPELINE_STAGE_LATE_FRAGMENT_TESTS_BIT : VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT,
             VK_PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT | VK_PIPELINE_STAGE_LATE_FRAGMENT_TESTS_BIT);
-    RenderPassBegin().RenderPass(continuation || ShadowSlot>0 ? ShadowPassContinue.get() : ShadowPass.get())
-        .Framebuffer(ShadowFramebuffer.get()).RenderArea(0, 0, ShadowSize*RuneShadows::Columns, ShadowSize*RuneShadows::Rows).AddClearDepthStencil(1, 0).Execute(cmd);
+    if (!continuation && !GroupShadowPasses)
+    {
+        const int tileX = (ShadowSlot % RuneShadows::Columns) * ShadowSize;
+        const int tileY = (ShadowSlot / RuneShadows::Columns) * ShadowSize;
+        RenderPassBegin().RenderPass(ShadowPass.get())
+            .Framebuffer(ShadowFramebuffer.get()).RenderArea(tileX, tileY, ShadowSize, ShadowSize).AddClearDepthStencil(1, 0).Execute(cmd);
+    }
+    else
+    {
+        RenderPassBegin().RenderPass(continuation || ShadowSlot>0 ? ShadowPassContinue.get() : ShadowPass.get())
+            .Framebuffer(ShadowFramebuffer.get()).RenderArea(0, 0, ShadowSize*RuneShadows::Columns, ShadowSize*RuneShadows::Rows).AddClearDepthStencil(1, 0).Execute(cmd);
+    }
     VkBuffer vb[] = { Buffers->SceneVertexBuffer->buffer }; VkDeviceSize offsets[] = {0};
     cmd->bindVertexBuffers(0, 1, vb, offsets);
     cmd->bindIndexBuffer(Buffers->SceneIndexBuffer->buffer, 0, VK_INDEX_TYPE_UINT32);

@@ -216,6 +216,10 @@ void USkelModel::TickDynamics(UActor* actor, float elapsed) const
 	// integrating; this also makes impulses independent of render visibility.
 	auto bones=ActorJointMatrices(actor);
 	mat4 world=GetRuneMeshToWorld(actor);
+	UFunction* accelFn = nullptr;
+	UFunction* springFn = nullptr;
+	bool lookedUpAccel = false, lookedUpSpring = false;
+	const bool lagAccel = actor->GetBool("bApplyLagToAccelerators");
 	for(size_t j=0;j<actor->RuneDynamics.size() && j<50;j++)
 	{
 		auto& state=actor->RuneDynamics[j]; if(!(state.Flags&0x86)) continue;
@@ -225,13 +229,14 @@ void USkelModel::TickDynamics(UActor* actor, float elapsed) const
 		Array<ExpressionValue> parms={ExpressionValue::IntValue((int)j),ExpressionValue::FloatValue(1),ExpressionValue::FloatValue(2000)};
 		if(state.Flags&0x82)
 		{
-			if(auto* function=FindEventFunction(actor,"GetAccelJointParms")) Frame::Call(function,actor,{parms.data(),parms.size()});
+			if(!lookedUpAccel) { accelFn = FindEventFunction(actor,"GetAccelJointParms"); lookedUpAccel = true; }
+			if(accelFn) Frame::Call(accelFn,actor,{parms.data(),parms.size()});
 			float damping=parms[1].ToFloat(), threshold=parms[2].ToFloat();
 			if(!std::isfinite(damping) || !std::isfinite(threshold)) continue;
 			vec3 previous=state.Position;
 			state.Velocity+=state.Target*elapsed;
 			state.Position+=state.Velocity*elapsed;
-			if(!(state.Flags&0x80) && actor->GetBool("bApplyLagToAccelerators")) state.Position+=worldToJoint*(-actor->Velocity())*elapsed;
+			if(!(state.Flags&0x80) && lagAccel) state.Position+=worldToJoint*(-actor->Velocity())*elapsed;
 			float magnitude=length(state.Position);
 			if(magnitude>1e-8f) state.Position*=state.Length/magnitude;
 			state.Velocity=(state.Position-previous)*((1.0f-damping)/elapsed);
@@ -244,7 +249,8 @@ void USkelModel::TickDynamics(UActor* actor, float elapsed) const
 		else if(state.Flags&4)
 		{
 			parms.push_back(ExpressionValue::VectorValue(vec3(0.0f)));
-			if(auto* function=FindEventFunction(actor,"GetSpringJointParms")) Frame::Call(function,actor,{parms.data(),parms.size()});
+			if(!lookedUpSpring) { springFn = FindEventFunction(actor,"GetSpringJointParms"); lookedUpSpring = true; }
+			if(springFn) Frame::Call(springFn,actor,{parms.data(),parms.size()});
 			float damping=parms[1].ToFloat(), spring=parms[2].ToFloat();
 			vec3 threshold=worldToJoint*parms[3].ToVector();
 			if(!std::isfinite(damping) || !std::isfinite(spring)) continue;
@@ -589,81 +595,194 @@ Array<vec3> USkelModel::SkinFrame(size_t mesh, size_t sequence, int frame, UActo
 	return result;
 }
 
-void USkelModel::PrepareMesh(int variant, NameString sequence, float frame, UActor* actor)
+static bool SameRuneJointPose(const Array<RuneJointPose>& a, const Array<RuneJointPose>& b)
+{
+    if (a.size() != b.size()) return false;
+    for (size_t i = 0; i < a.size(); ++i)
+    {
+        if (a[i].Position != b[i].Position || a[i].Scale != b[i].Scale ||
+            a[i].Rotation.Pitch != b[i].Rotation.Pitch ||
+            a[i].Rotation.Yaw != b[i].Rotation.Yaw ||
+            a[i].Rotation.Roll != b[i].Rotation.Roll)
+            return false;
+    }
+    return true;
+}
+
+const USkelModel::SkelPreparedView* USkelModel::PrepareMeshView(int variant, NameString sequence, float frame, UActor* actor)
 {
     const auto* geometry=actor?GetRuneGeometry(actor):this;
-    if(!geometry || geometry->Meshes.empty() || Sequences.empty())return;
-    if(variant<0 || variant>=int(geometry->Meshes.size()))variant=0;
-    struct SkelFrameCache {
+    if(!geometry || geometry->Meshes.empty() || Sequences.empty()) return nullptr;
+    if(variant<0 || variant>=int(geometry->Meshes.size())) variant=0;
+
+    struct TopoKey {
+        const USkelModel* geometry;
+        int variant;
+        bool operator==(const TopoKey& o) const { return geometry == o.geometry && variant == o.variant; }
+    };
+    struct TopoHash {
+        size_t operator()(const TopoKey& k) const { return std::hash<const void*>{}(k.geometry) ^ (size_t(k.variant) * 2654435761u); }
+    };
+    struct SkelTopoCache {
+        Array<MeshTri> tris;
+        Array<UTexture*> textures;
+    };
+    struct SkelActorCache {
         const USkelModel* model = nullptr;
         const USkelModel* geometry = nullptr;
         int variant = -1;
         NameString sequence;
         float frame = -1.0f;
+        int lastFrameId = -1;
+        bool hasInterpolatedPose = false;
+        Array<RuneJointPose> pose;
         Array<vec3> verts, normals;
-        Array<MeshTri> tris;
-        Array<UTexture*> textures;
+        SkelPreparedView view;
     };
-    static thread_local int cachedFrameId = -1;
-    static thread_local std::unordered_map<UActor*, SkelFrameCache> frameCache;
+
+    static thread_local ULevel* cachedLevel = nullptr;
+    static thread_local int lastPruneFrame = -1;
+    static thread_local std::unordered_map<TopoKey, SkelTopoCache, TopoHash> topoCache;
+    static thread_local std::unordered_map<UActor*, SkelActorCache> actorCache;
+    static thread_local SkelActorCache scratchCache;
+
+    ULevel* curLevel = engine ? engine->Level : nullptr;
+    if (curLevel != cachedLevel)
+    {
+        cachedLevel = curLevel;
+        topoCache.clear();
+        actorCache.clear();
+        lastPruneFrame = -1;
+    }
+
     const int curFrameId = (engine && engine->render) ? engine->render->TextureFrameCounter : -1;
-    if (curFrameId != cachedFrameId) { cachedFrameId = curFrameId; frameCache.clear(); }
-    if (actor && curFrameId >= 0) {
-        auto it = frameCache.find(actor);
-        if (it != frameCache.end() && it->second.model == this && it->second.geometry == geometry &&
-            it->second.variant == variant && it->second.sequence == sequence && it->second.frame == frame) {
-            Verts = it->second.verts;
-            Normals = it->second.normals;
-            Tris = it->second.tris;
-            Textures = it->second.textures;
-            return;
+    if (curFrameId >= 0 && lastPruneFrame != curFrameId && actorCache.size() > 1024 && (lastPruneFrame < 0 || curFrameId - lastPruneFrame >= 120))
+    {
+        lastPruneFrame = curFrameId;
+        for (auto it = actorCache.begin(); it != actorCache.end(); )
+        {
+            if (curFrameId - it->second.lastFrameId > 120) it = actorCache.erase(it);
+            else ++it;
         }
     }
-    const auto& m=geometry->Meshes[variant];
-	size_t seq=0;
-	for (size_t i=0;i<Sequences.size();i++) if (Sequences[i].Info.Name==sequence) { seq=i; break; }
-	float f=std::max(0.0f,frame)*Sequences[seq].Info.NumFrames;
-	int f0=(int)f%Sequences[seq].Info.NumFrames, f1=(f0+1)%Sequences[seq].Info.NumFrames;
-	float alpha=f-std::floor(f);
-    if(RuneAnimation::Interpolate) {
-        auto bones=JointMatrices(actor?ActorPose(actor):SampleFrame(seq,frame,true));
-        Verts.clear();Verts.reserve(m.Vertices.size());
-        for(const auto& v:m.Vertices) {
-            if(v.Joint[0]<0 || size_t(v.Joint[0])>=bones.size() || (v.Weight!=1 && (v.Joint[1]<0 || size_t(v.Joint[1])>=bones.size())))
+
+    auto& entry = (actor && curFrameId >= 0) ? actorCache[actor] : scratchCache;
+
+    // Fast path: exact same actor drawn again in the same frame (shadow passes + main + translucent)
+    if (actor && curFrameId >= 0 && entry.lastFrameId == curFrameId &&
+        entry.model == this && entry.geometry == geometry &&
+        entry.variant == variant && entry.sequence == sequence && entry.frame == frame &&
+        entry.view.Verts != nullptr)
+    {
+        return &entry.view;
+    }
+
+    // Topology + base textures depend only on (geometry, variant) — never per-frame!
+    TopoKey tkey{ geometry, variant };
+    auto tit = topoCache.find(tkey);
+    if (tit == topoCache.end())
+    {
+        const auto& m = geometry->Meshes[variant];
+        SkelTopoCache tc;
+        tc.tris.reserve(m.Triangles.size());
+        for (const auto& t : m.Triangles)
+        {
+            MeshTri tri = {};
+            tri.TextureIndex = t.Group;
+            tri.PolyFlags = m.GroupFlags[t.Group];
+            for (int i = 0; i < 3; i++) { tri.Indices[i] = t.Index[i]; tri.UV[i] = t.UV[i]; }
+            tc.tris.push_back(tri);
+        }
+        tc.textures.resize(16);
+        for (int i = 0; i < 16; i++)
+            tc.textures[i] = m.SkinNames[i].IsNone() ? nullptr : UObject::TryCast<UTexture>(geometry->package->GetUObject("Texture", m.SkinNames[i]));
+        tit = topoCache.emplace(tkey, std::move(tc)).first;
+    }
+    const SkelTopoCache& topo = tit->second;
+    const auto& m = geometry->Meshes[variant];
+
+    size_t seq = 0;
+    for (size_t i = 0; i < Sequences.size(); i++) if (Sequences[i].Info.Name == sequence) { seq = i; break; }
+
+    if (RuneAnimation::Interpolate)
+    {
+        auto pose = actor ? ActorPose(actor) : SampleFrame(seq, frame, true);
+        // Cross-frame pose cache hit: static props, idle characters, weapons, paused actors!
+        if (actor && curFrameId >= 0 && entry.hasInterpolatedPose &&
+            entry.model == this && entry.geometry == geometry && entry.variant == variant &&
+            entry.verts.size() == m.Vertices.size() && entry.view.Verts != nullptr &&
+            SameRuneJointPose(entry.pose, pose))
+        {
+            entry.lastFrameId = curFrameId;
+            entry.sequence = sequence;
+            entry.frame = frame;
+            entry.view.Tris = &topo.tris;
+            entry.view.Textures = &topo.textures;
+            return &entry.view;
+        }
+        auto bones = JointMatrices(pose);
+        entry.verts.clear();
+        entry.verts.reserve(m.Vertices.size());
+        for (const auto& v : m.Vertices)
+        {
+            if (v.Joint[0] < 0 || size_t(v.Joint[0]) >= bones.size() || (v.Weight != 1 && (v.Joint[1] < 0 || size_t(v.Joint[1]) >= bones.size())))
                 Exception::Throw("Rune substitute mesh has incompatible joints");
-            vec3 point=(bones[v.Joint[0]]*vec4(v.Point[0],1.0f)).xyz()*v.Weight;
-            if(v.Weight!=1) point+=(bones[v.Joint[1]]*vec4(v.Point[1],1.0f)).xyz()*(1-v.Weight);
-            Verts.push_back(point);
+            vec3 point = (bones[v.Joint[0]] * vec4(v.Point[0], 1.0f)).xyz() * v.Weight;
+            if (v.Weight != 1) point += (bones[v.Joint[1]] * vec4(v.Point[1], 1.0f)).xyz() * (1 - v.Weight);
+            entry.verts.push_back(point);
         }
-    } else {
-        const auto bones=JointMatrices(DecodeFrame(seq,f0,false,actor));
-        const auto next=JointMatrices(DecodeFrame(seq,f1,false,actor));
-        Verts.clear();Verts.reserve(m.Vertices.size());
-        for(const auto& v:m.Vertices) {
-            if(v.Joint[0]<0 || size_t(v.Joint[0])>=bones.size() || (v.Weight!=1 && (v.Joint[1]<0 || size_t(v.Joint[1])>=bones.size())))
+        entry.pose = std::move(pose);
+        entry.hasInterpolatedPose = true;
+    }
+    else
+    {
+        float f = std::max(0.0f, frame) * Sequences[seq].Info.NumFrames;
+        int f0 = (int)f % Sequences[seq].Info.NumFrames, f1 = (f0 + 1) % Sequences[seq].Info.NumFrames;
+        float alpha = f - std::floor(f);
+        const auto bones = JointMatrices(DecodeFrame(seq, f0, false, actor));
+        const auto next = JointMatrices(DecodeFrame(seq, f1, false, actor));
+        entry.verts.clear();
+        entry.verts.reserve(m.Vertices.size());
+        for (const auto& v : m.Vertices)
+        {
+            if (v.Joint[0] < 0 || size_t(v.Joint[0]) >= bones.size() || (v.Weight != 1 && (v.Joint[1] < 0 || size_t(v.Joint[1]) >= bones.size())))
                 Exception::Throw("Rune substitute mesh has incompatible joints");
-            auto skin=[&](const Array<mat4>& pose){auto point=(pose[v.Joint[0]]*vec4(v.Point[0],1)).xyz()*v.Weight;
-                if(v.Weight!=1)point+=(pose[v.Joint[1]]*vec4(v.Point[1],1)).xyz()*(1-v.Weight);return point;};
-            Verts.push_back(mix(skin(bones),skin(next),alpha));
+            auto skin = [&](const Array<mat4>& pose) {
+                auto point = (pose[v.Joint[0]] * vec4(v.Point[0], 1)).xyz() * v.Weight;
+                if (v.Weight != 1) point += (pose[v.Joint[1]] * vec4(v.Point[1], 1)).xyz() * (1 - v.Weight);
+                return point;
+            };
+            entry.verts.push_back(mix(skin(bones), skin(next), alpha));
         }
+        entry.hasInterpolatedPose = false;
     }
-	FrameVerts=(int)Verts.size(); AnimFrames=1;
-	Tris.clear(); Normals.assign(Verts.size(),vec3(0.0f));
-	for (const auto& t:m.Triangles)
-	{
-		MeshTri tri={}; tri.TextureIndex=t.Group; tri.PolyFlags=m.GroupFlags[t.Group];
-		for (int i=0;i<3;i++) { tri.Indices[i]=t.Index[i]; tri.UV[i]=t.UV[i]; }
-		Tris.push_back(tri);
-		vec3 n=cross(Verts[t.Index[1]]-Verts[t.Index[0]],Verts[t.Index[2]]-Verts[t.Index[0]]);
-		for (auto v:t.Index) Normals[v]+=n;
-	}
-	for (auto& n:Normals) { float len=length(n); n=len>0 ? n/len : vec3(0,0,1); }
-	Textures.resize(16);
-	for (int i=0;i<16;i++) Textures[i]=m.SkinNames[i].IsNone() ? nullptr : UObject::TryCast<UTexture>(geometry->package->GetUObject("Texture",m.SkinNames[i]));
-    if (actor && curFrameId >= 0) {
-        auto& entry = frameCache[actor];
-        entry.model = this; entry.geometry = geometry; entry.variant = variant;
-        entry.sequence = sequence; entry.frame = frame;
-        entry.verts = Verts; entry.normals = Normals; entry.tris = Tris; entry.textures = Textures;
+
+    entry.normals.assign(entry.verts.size(), vec3(0.0f));
+    for (const auto& t : m.Triangles)
+    {
+        vec3 n = cross(entry.verts[t.Index[1]] - entry.verts[t.Index[0]], entry.verts[t.Index[2]] - entry.verts[t.Index[0]]);
+        for (auto v : t.Index) entry.normals[v] += n;
     }
+    for (auto& n : entry.normals) { float len = length(n); n = len > 0 ? n / len : vec3(0, 0, 1); }
+
+    entry.model = this;
+    entry.geometry = geometry;
+    entry.variant = variant;
+    entry.sequence = sequence;
+    entry.frame = frame;
+    entry.lastFrameId = curFrameId;
+    entry.view = { &entry.verts, &entry.normals, &topo.tris, &topo.textures };
+    return &entry.view;
+}
+
+void USkelModel::PrepareMesh(int variant, NameString sequence, float frame, UActor* actor)
+{
+    const SkelPreparedView* view = PrepareMeshView(variant, sequence, frame, actor);
+    if (!view) return;
+    FrameVerts = (int)view->Verts->size();
+    AnimFrames = 1;
+    Verts = *view->Verts;
+    Normals = *view->Normals;
+    Tris = *view->Tris;
+    Textures = *view->Textures;
 }

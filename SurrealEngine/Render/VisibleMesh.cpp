@@ -28,7 +28,8 @@
 static const VertexLight* RunePixelLighting(VisibleFrame* frame, UActor* actor, VertexLight& light)
 {
     if (!frame->Device->UsesPixelMeshLighting() || !engine->LaunchInfo.IsRune()) return nullptr;
-    if ((frame->Device->WorldFeatures & 256) && commandline->HasArg("", "--trace-rune-combat"))
+    static const bool traceCombat = commandline->HasArg("", "--trace-rune-combat");
+    if ((frame->Device->WorldFeatures & 256) && traceCombat)
     {
         static std::set<std::string> traced;
         auto name = actor->Class->Name.ToString();
@@ -43,8 +44,9 @@ bool VisibleMesh::DrawMesh(VisibleFrame* frame, UActor* actor, bool wireframe, b
 	UMesh* mesh = GetRuneDisplayMesh(actor);
 	if (!mesh)
 		return false;
+	activeSkelView = nullptr;
 	if (auto* rune=UObject::TryCast<USkelModel>(mesh))
-		rune->PrepareMesh(actor->GetByte("SkelMesh"),actor->AnimSequence().IsNone() ? actor->RuneResetSequence : actor->AnimSequence(),actor->AnimFrame(),actor);
+		activeSkelView = rune->PrepareMeshView(actor->GetByte("SkelMesh"),actor->AnimSequence().IsNone() ? actor->RuneResetSequence : actor->AnimSequence(),actor->AnimFrame(),actor);
 
 	engine->render->Stats.Actors++;
 	if (!frame->Device->IsShadowPass())
@@ -161,10 +163,17 @@ bool VisibleMesh::DrawMesh(VisibleFrame* frame, UActor* actor, UActor* lightLoca
 		vertexOffsets[2] = seq->StartFrame * mesh->FrameVerts;
 	}
 
-	SetupMeshTextures(actor, mesh);
+	const auto* skelView = static_cast<const USkelModel::SkelPreparedView*>(activeSkelView);
+	const Array<vec3>& meshVerts = skelView ? *skelView->Verts : mesh->Verts;
+	const Array<vec3>& meshNormals = skelView ? *skelView->Normals : mesh->Normals;
+	const Array<MeshTri>& meshTris = skelView ? *skelView->Tris : mesh->Tris;
+	const Array<UTexture*>& meshTextures = skelView ? *skelView->Textures : mesh->Textures;
+
 	float opacity = 1.0f;
 	bool cameraFade = false;
-	if (!frame->ShadowView && engine->LaunchInfo.IsRune() && commandline->GetArgInt("", "--rune-camera-fade", 1) != 0)
+	static const bool enableCameraFade = commandline->GetArgInt("", "--rune-camera-fade", 1) != 0;
+	static const bool enableCameraCoverage = commandline->GetArgInt("", "--rune-camera-coverage", 1) != 0;
+	if (!frame->ShadowView && engine->LaunchInfo.IsRune() && enableCameraFade)
 	{
 		if (actor->Style() == STY_AlphaBlend)
 			opacity = clamp(actor->GetFloat("AlphaScale"), 0.0f, 1.0f);
@@ -175,7 +184,7 @@ bool VisibleMesh::DrawMesh(VisibleFrame* frame, UActor* actor, UActor* lightLoca
 		auto* localPawn = engine->viewport->Actor();
 		if (localPawn && localPawn->IsA("RunePlayer") && localPawn->GetBool("bClientSideAlpha") &&
 			(actor == localPawn || (actor->bCarriedItem() && actor->Owner() == localPawn)) &&
-			commandline->GetArgInt("", "--rune-camera-coverage", 1) != 0)
+			enableCameraCoverage)
 		{
 			cameraFade = opacity < 1.0f;
 			// Rune places the camera CurrentDist - 15 units behind its pivot.
@@ -203,15 +212,14 @@ bool VisibleMesh::DrawMesh(VisibleFrame* frame, UActor* actor, UActor* lightLoca
 	if (actor->bSelected()) polyflags |= PF_Selected;
 	if (actor->bMeshEnviroMap()) polyflags |= PF_Environment;
 	if (actor->bMeshCurvy()) polyflags |= PF_Flat;
-	if (actor->bNoSmooth()) polyflags |= PF_NoSmooth;
 	if (actor->bUnlit() || actor->Region().ZoneNumber == 0) polyflags |= PF_Unlit;
 
-	const bool isSkel = (UObject::TryCast<USkelModel>(mesh) != nullptr);
+	const bool isSkel = (skelView != nullptr) || (UObject::TryCast<USkelModel>(mesh) != nullptr);
 	const int* groupFlags = isSkel ? static_cast<int*>(actor->GetProperty("SkelGroupFlags")) : nullptr;
 	const auto* legFaces = RuneLeg::TriangleMask(actor);
 	const bool hasFat = (fatness != 0.0f);
-	const size_t texCount = mesh->Textures.size();
-	const size_t vertCount = mesh->Verts.size();
+	const size_t texCount = meshTextures.size();
+	const size_t vertCount = meshVerts.size();
 
 	if (frame->Device->IsShadowPass())
 	{
@@ -222,8 +230,10 @@ bool VisibleMesh::DrawMesh(VisibleFrame* frame, UActor* actor, UActor* lightLoca
 		{
 			cachedPos.resize(vertCount);
 			for (size_t vi = 0; vi < vertCount; ++vi)
-				cachedPos[vi] = (ObjectToWorld * vec4(mesh->Verts[vi], 1.0f)).xyz();
+				cachedPos[vi] = (ObjectToWorld * vec4(meshVerts[vi], 1.0f)).xyz();
 		}
+		bool shadowTexReady = false;
+		UTexture** skelSkins = isSkel ? static_cast<UTexture**>(actor->GetProperty("SkelGroupSkins")) : nullptr;
 		static thread_local std::vector<GouraudVertex> batch;
 		batch.clear();
 		UTexture* batchTex = nullptr;
@@ -237,16 +247,26 @@ bool VisibleMesh::DrawMesh(VisibleFrame* frame, UActor* actor, UActor* lightLoca
 			}
 		};
 		size_t legTriangle = 0;
-		for (const MeshTri& tri : mesh->Tris)
+		for (const MeshTri& tri : meshTris)
 		{
 			const auto legIndex = legTriangle++;
 			if (legFaces && legIndex < legFaces->size() && !(*legFaces)[legIndex]) continue;
 			if (tri.TextureIndex >= texCount) continue;
 			uint32_t renderflags = groupFlags ? ((uint32_t)groupFlags[tri.TextureIndex] | polyflags) : (tri.PolyFlags | polyflags);
 			if (renderflags & (PF_Invisible | PF_Translucent | PF_Modulated | PF_Highlighted)) continue;
-			UTexture* tex = (renderflags & PF_Environment) ? engine->render->Mesh.envmap : engine->render->Mesh.textures[tri.TextureIndex];
-			if (!tex) continue;
 			const bool masked = (renderflags & PF_Masked) != 0;
+			UTexture* tex = nullptr;
+			if (masked)
+			{
+				if (!shadowTexReady) { SetupMeshTextures(actor, mesh, &meshTextures); shadowTexReady = true; }
+				tex = (renderflags & PF_Environment) ? engine->render->Mesh.envmap : engine->render->Mesh.textures[tri.TextureIndex];
+				if (!tex) continue;
+			}
+			else if (isSkel && !(renderflags & PF_Environment))
+			{
+				UTexture* stex = (skelSkins && skelSkins[tri.TextureIndex]) ? skelSkins[tri.TextureIndex] : meshTextures[tri.TextureIndex];
+				if (!stex) continue;
+			}
 			const uint32_t keyFlags = masked ? PF_Masked : 0u;
 			UTexture* keyTex = masked ? tex : nullptr;
 			if (!batch.empty() && (keyFlags != batchFlags || keyTex != batchTex))
@@ -287,13 +307,13 @@ bool VisibleMesh::DrawMesh(VisibleFrame* frame, UActor* actor, UActor* lightLoca
 					size_t vindex1 = vindex + vertexOffsets[1];
 					if (vindex0 >= vertCount || vindex1 >= vertCount) { batch.resize(baseIdx); return false; }
 					vec3 vertex = !hasFat
-						? ((t0 == 0.0f) ? mesh->Verts[vindex0] : mix(mesh->Verts[vindex0], mesh->Verts[vindex1], t0))
-						: mix(mesh->Verts[vindex0] + mesh->Normals[vindex0] * fatness, mesh->Verts[vindex1] + mesh->Normals[vindex1] * fatness, t0);
+						? ((t0 == 0.0f) ? meshVerts[vindex0] : mix(meshVerts[vindex0], meshVerts[vindex1], t0))
+						: mix(meshVerts[vindex0] + meshNormals[vindex0] * fatness, meshVerts[vindex1] + meshNormals[vindex1] * fatness, t0);
 					if (t1 != 0.0f)
 					{
 						size_t vindex2 = vindex + vertexOffsets[2];
 						if (vindex2 >= vertCount) { batch.resize(baseIdx); return false; }
-						vertex = mix(vertex, hasFat ? (mesh->Verts[vindex2] + mesh->Normals[vindex2] * fatness) : mesh->Verts[vindex2], t1);
+						vertex = mix(vertex, hasFat ? (meshVerts[vindex2] + meshNormals[vindex2] * fatness) : meshVerts[vindex2], t1);
 					}
 					vertices[i].Point = (ObjectToWorld * vec4(vertex, 1.0f)).xyz();
 					vertices[i].Opacity = opacity;
@@ -306,6 +326,7 @@ bool VisibleMesh::DrawMesh(VisibleFrame* frame, UActor* actor, UActor* lightLoca
 		return false;
 	}
 
+	SetupMeshTextures(actor, mesh, &meshTextures);
 	bool needTranslucentPass = false;
 
 	UZoneInfo* zoneActor = engine->GetZoneActor(actor->Region().ZoneNumber);
@@ -329,9 +350,9 @@ bool VisibleMesh::DrawMesh(VisibleFrame* frame, UActor* actor, UActor* lightLoca
 		cachedFog.resize(vertCount);
 		for (size_t vi = 0; vi < vertCount; ++vi)
 		{
-			vec3 pt = (ObjectToWorld * vec4(mesh->Verts[vi], 1.0f)).xyz();
+			vec3 pt = (ObjectToWorld * vec4(meshVerts[vi], 1.0f)).xyz();
 			cachedPos[vi] = pt;
-			cachedNorm[vi] = normalize(ObjectNormalToWorld * mesh->Normals[vi]);
+			cachedNorm[vi] = normalize(ObjectNormalToWorld * meshNormals[vi]);
 			cachedFog[vi] = vertexLight.GetVertexFog(pt);
 		}
 	}
@@ -349,7 +370,7 @@ bool VisibleMesh::DrawMesh(VisibleFrame* frame, UActor* actor, UActor* lightLoca
 		}
 	};
 	size_t legTriangle = 0;
-	for (const MeshTri& tri : mesh->Tris)
+	for (const MeshTri& tri : meshTris)
 	{
 		const auto legIndex = legTriangle++;
 		if (legFaces && legIndex < legFaces->size() && !(*legFaces)[legIndex]) continue;
@@ -414,18 +435,18 @@ bool VisibleMesh::DrawMesh(VisibleFrame* frame, UActor* actor, UActor* lightLoca
 				size_t vindex0 = vindex + vertexOffsets[0];
 				size_t vindex1 = vindex + vertexOffsets[1];
 				if (vindex0 >= vertCount || vindex1 >= vertCount) { batch.resize(baseIdx); return false; }
-				const vec3& v0 = mesh->Verts[vindex0];
-				const vec3& v1 = mesh->Verts[vindex1];
-				const vec3& n0 = mesh->Normals[vindex0];
-				const vec3& n1 = mesh->Normals[vindex1];
+				const vec3& v0 = meshVerts[vindex0];
+				const vec3& v1 = meshVerts[vindex1];
+				const vec3& n0 = meshNormals[vindex0];
+				const vec3& n1 = meshNormals[vindex1];
 				vec3 vertex = mix(v0 + n0 * fatness, v1 + n1 * fatness, t0);
 				vec3 normal = mix(n0, n1, t0);
 				if (t1 != 0.0f)
 				{
 					size_t vindex2 = vindex + vertexOffsets[2];
 					if (vindex2 >= vertCount) { batch.resize(baseIdx); return false; }
-					const vec3& v2 = mesh->Verts[vindex2];
-					const vec3& n2 = mesh->Normals[vindex2];
+					const vec3& v2 = meshVerts[vindex2];
+					const vec3& n2 = meshNormals[vindex2];
 					vertex = mix(vertex, v2 + n2 * fatness, t1);
 					normal = mix(normal, n2, t1);
 				}
@@ -495,33 +516,35 @@ bool VisibleMesh::DrawLodMesh(VisibleFrame* frame, UActor* actor, UActor* lightL
 	return DrawLodMeshFace(frame, actor, lightLocationActor, mesh, mesh->Faces, ObjectToWorld, ObjectNormalToWorld, mesh->SpecialVerts, vertexOffsets, t0, t1, translucentPass);
 }
 
-void VisibleMesh::SetupMeshTextures(UActor* actor, UMesh* mesh)
+void VisibleMesh::SetupMeshTextures(UActor* actor, UMesh* mesh, const Array<UTexture*>* overrideTextures)
 {
-	if (engine->render->Mesh.textures.size() < mesh->Textures.size())
-		engine->render->Mesh.textures.resize(mesh->Textures.size());
+	const Array<UTexture*>& srcTextures = overrideTextures ? *overrideTextures : mesh->Textures;
+	if (engine->render->Mesh.textures.size() < srcTextures.size())
+		engine->render->Mesh.textures.resize(srcTextures.size());
 
 	engine->render->Mesh.envmap = nullptr;
 
-	for (int i = 0; i < (int)mesh->Textures.size(); i++)
+	const bool isSkel = (overrideTextures != nullptr) || (UObject::TryCast<USkelModel>(mesh) != nullptr);
+	UTexture** skelSkins = isSkel ? static_cast<UTexture**>(actor->GetProperty("SkelGroupSkins")) : nullptr;
+
+	for (int i = 0; i < (int)srcTextures.size(); i++)
 	{
-		// Multiskins always take precedent
-		UTexture* tex = nullptr;
-		if (UObject::TryCast<USkelModel>(mesh))
+		if (isSkel)
 		{
-			auto* skins=static_cast<UTexture**>(actor->GetProperty("SkelGroupSkins"));
-			engine->render->Mesh.textures[i]=skins[i] ? skins[i] : mesh->Textures[i];
+			engine->render->Mesh.textures[i] = (skelSkins && skelSkins[i]) ? skelSkins[i] : srcTextures[i];
 			continue;
 		}
-		tex = actor->GetMultiskin(i);
+		// Multiskins always take precedent
+		UTexture* tex = actor->GetMultiskin(i);
 		if (!tex)
 		{
 			// Skin acts as MultiSkin[0], unless the mesh group has no texture
-			if (!mesh->Textures[i] || i == 0)
+			if (!srcTextures[i] || i == 0)
 				tex = actor->Skin();
 
 			// Check mesh skin next
 			if (!tex)
-				tex = mesh->Textures[i];
+				tex = srcTextures[i];
 
 			// Check texture
 			if (!tex)
@@ -530,7 +553,7 @@ void VisibleMesh::SetupMeshTextures(UActor* actor, UMesh* mesh)
 			// Get the last multiskin
 			if (!tex)
 			{
-				for (int j = 0; j < mesh->Textures.size(); j++)
+				for (int j = 0; j < srcTextures.size(); j++)
 				{
 					UTexture* multiskin = actor->GetMultiskin(j);
 					if (multiskin)
@@ -538,12 +561,6 @@ void VisibleMesh::SetupMeshTextures(UActor* actor, UMesh* mesh)
 				}
 			}
 		}
-
-		//if (tex)
-		//{
-		//	tex = tex->GetAnimTexture();
-		//	Mesh.envmap = tex;
-		//}
 
 		engine->render->Mesh.textures[i] = tex;
 	}
