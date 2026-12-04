@@ -1049,9 +1049,10 @@ void VulkanRenderDevice::DrawGouraudTriangles(SceneNode* Frame, TextureInfo& Inf
 			vertex->TexCoord = vec2(P->UV.x * UMult, P->UV.y * VMult);
 			vertex->TexCoord2 = vec2(P->Fog.x, P->Fog.y);
 			vertex->TexCoord3 = vec2(P->Fog.z, P->Fog.w);
-			vertex->TexCoord4 = vec2(0.0f);
-			vertex->Color = vec4(1.0f, 1.0f, 1.0f, P->Opacity);
+			vertex->TexCoord4 = vec2(P->Opacity, 0.0f);
+			vertex->Color = vec4(1.0f, 1.0f, 1.0f, 1.0f);
 			vertex->TextureBinds = textureBinds;
+			vertex->Normal = P->Normal;
 			iptr[i] = vpos + i;
 		}
 	}
@@ -1066,9 +1067,10 @@ void VulkanRenderDevice::DrawGouraudTriangles(SceneNode* Frame, TextureInfo& Inf
 			vertex->TexCoord = vec2(P->UV.x * UMult, P->UV.y * VMult);
 			vertex->TexCoord2 = vec2(P->Fog.x, P->Fog.y);
 			vertex->TexCoord3 = vec2(P->Fog.z, P->Fog.w);
-			vertex->TexCoord4 = vec2(P->Normal.x, P->Normal.y);
-			vertex->Color = vec4(P->Light.x, P->Light.y, P->Light.z, pixelLight ? P->Normal.z : P->Opacity);
+			vertex->TexCoord4 = vec2(P->Opacity, 0.0f);
+			vertex->Color = vec4(P->Light.x, P->Light.y, P->Light.z, 1.0f);
 			vertex->TextureBinds = textureBinds;
+			vertex->Normal = P->Normal;
 			iptr[i] = vpos + i;
 		}
 	}
