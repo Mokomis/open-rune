@@ -25,6 +25,24 @@
 #include <set>
 
 // Shared by characters, equipment and lit world meshes. Unlit materials bypass it.
+// Dead bodies / ragdolls resting on the floor often have Location() touch Zone 0 (solid BSP).
+// Probe slightly above the floor so they keep real zone lighting instead of glowing PF_Unlit.
+static uint8_t ResolveActorLightZone(UActor* actor, bool& forceUnlit)
+{
+	uint8_t zone = actor->Region().ZoneNumber;
+	if (zone == 0 && actor->XLevel() && actor->XLevel()->Model)
+	{
+		for (float dz : { 16.0f, 36.0f, 56.0f })
+		{
+			uint8_t probed = actor->FindRegion(vec3(0.0f, 0.0f, dz)).ZoneNumber;
+			if (probed != 0) { zone = probed; break; }
+		}
+	}
+	const bool isBody = actor->IsA("Pawn") || actor->IsA("Carcass");
+	forceUnlit = actor->bUnlit() || (zone == 0 && !isBody);
+	return zone;
+}
+
 static const VertexLight* RunePixelLighting(VisibleFrame* frame, UActor* actor, VertexLight& light)
 {
     if (!frame->Device->UsesPixelMeshLighting() || !engine->LaunchInfo.IsRune()) return nullptr;
@@ -212,7 +230,9 @@ bool VisibleMesh::DrawMesh(VisibleFrame* frame, UActor* actor, UActor* lightLoca
 	if (actor->bSelected()) polyflags |= PF_Selected;
 	if (actor->bMeshEnviroMap()) polyflags |= PF_Environment;
 	if (actor->bMeshCurvy()) polyflags |= PF_Flat;
-	if (actor->bUnlit() || actor->Region().ZoneNumber == 0) polyflags |= PF_Unlit;
+	bool forceUnlit = false;
+	const uint8_t lightZone = ResolveActorLightZone(actor, forceUnlit);
+	if (forceUnlit) polyflags |= PF_Unlit;
 
 	const bool isSkel = (skelView != nullptr) || (UObject::TryCast<USkelModel>(mesh) != nullptr);
 	const int* groupFlags = isSkel ? static_cast<int*>(actor->GetProperty("SkelGroupFlags")) : nullptr;
@@ -329,7 +349,7 @@ bool VisibleMesh::DrawMesh(VisibleFrame* frame, UActor* actor, UActor* lightLoca
 	SetupMeshTextures(actor, mesh, &meshTextures);
 	bool needTranslucentPass = false;
 
-	UZoneInfo* zoneActor = engine->GetZoneActor(actor->Region().ZoneNumber);
+	UZoneInfo* zoneActor = engine->GetZoneActor(lightZone);
 
 	VertexLight vertexLight;
 	lightsys->InitVertexLight(vertexLight, lightLocationActor, zoneActor);
@@ -691,9 +711,11 @@ bool VisibleMesh::DrawLodMeshFace(VisibleFrame* frame, UActor* actor, UActor* li
 	if (actor->bMeshEnviroMap()) polyFlags |= PF_Environment;
 	if (actor->bMeshCurvy()) polyFlags |= PF_Flat;
 	if (actor->bNoSmooth()) polyFlags |= PF_NoSmooth;
-	if (actor->bUnlit() || actor->Region().ZoneNumber == 0) polyFlags |= PF_Unlit;
+	bool forceUnlit = false;
+	const uint8_t lightZone = ResolveActorLightZone(actor, forceUnlit);
+	if (forceUnlit) polyFlags |= PF_Unlit;
 
-	UZoneInfo* zoneActor = engine->GetZoneActor(actor->Region().ZoneNumber);
+	UZoneInfo* zoneActor = engine->GetZoneActor(lightZone);
 
 	VertexLight vertexLight;
 	lightsys->InitVertexLight(vertexLight, lightLocationActor, zoneActor);
@@ -927,11 +949,13 @@ bool VisibleMesh::DrawMeshDX(VisibleFrame* frame, UActor* actor, UActor* lightLo
 	if (actor->bMeshEnviroMap()) polyflags |= PF_Environment;
 	if (actor->bMeshCurvy()) polyflags |= PF_Flat;
 	if (actor->bNoSmooth()) polyflags |= PF_NoSmooth;
-	if (actor->bUnlit() || actor->Region().ZoneNumber == 0) polyflags |= PF_Unlit;
+	bool forceUnlit = false;
+	const uint8_t lightZone = ResolveActorLightZone(actor, forceUnlit);
+	if (forceUnlit) polyflags |= PF_Unlit;
 
 	bool needTranslucentPass = false;
 
-	UZoneInfo* zoneActor = engine->GetZoneActor(actor->Region().ZoneNumber);
+	UZoneInfo* zoneActor = engine->GetZoneActor(lightZone);
 
 	VertexLight vertexLight;
 	lightsys->InitVertexLight(vertexLight, lightLocationActor, zoneActor);
@@ -1184,9 +1208,11 @@ bool VisibleMesh::DrawLodMeshFaceDX(VisibleFrame* frame, UActor* actor, UActor* 
 	if (actor->bMeshEnviroMap()) polyFlags |= PF_Environment;
 	if (actor->bMeshCurvy()) polyFlags |= PF_Flat;
 	if (actor->bNoSmooth()) polyFlags |= PF_NoSmooth;
-	if (actor->bUnlit() || actor->Region().ZoneNumber == 0) polyFlags |= PF_Unlit;
+	bool forceUnlit = false;
+	const uint8_t lightZone = ResolveActorLightZone(actor, forceUnlit);
+	if (forceUnlit) polyFlags |= PF_Unlit;
 
-	UZoneInfo* zoneActor = engine->GetZoneActor(actor->Region().ZoneNumber);
+	UZoneInfo* zoneActor = engine->GetZoneActor(lightZone);
 
 	VertexLight vertexLight;
 	lightsys->InitVertexLight(vertexLight, lightLocationActor, zoneActor);
