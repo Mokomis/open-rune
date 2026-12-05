@@ -23,6 +23,7 @@ inline const std::vector<MenuSection>& RuneMenuSections(){
   {"connection","Connection smoothing","Adaptive interpolation for online play","Connection",{"networkSmoothing"},"Adaptive varies a bounded visual buffer for remote movement. Local controls remain responsive and damage/blocking remain authoritative. Counters are under About & support → Diagnostics."},
   {"diagnostics","Diagnostics","Optional network troubleshooting counters","Support",{"networkDiagnostics"},"Optional troubleshooting counters. Transmission timeouts are not a direct packet-loss measurement. Diagnostics do not change gameplay."},
   {"updates","Updates","Check for new Open Rune releases","Support",{},"Published stable releases only. Release versions are separate from network and gameplay compatibility. Open the release page for complete notes and downloads."},
+  {"crash-report","Report a bug / crash","Open a pre-filled GitHub issue or inspect last-crash.txt","Support",{},"Open Rune automatically saves crash details locally to last-crash.txt. Nothing is sent automatically; choose Report on GitHub to review and submit."},
   {"support","About & licenses","Open Rune info, third-party notices, and licenses","Support",{},"Open Rune is an independent SurrealEngine fork and requires your original game files. License notices and applicable source offers remain beside the executable."}
  };return pages;
 }

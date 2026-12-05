@@ -1,6 +1,7 @@
 
 #include "Precomp.h"
 #include "Utils/Logger.h"
+#include "RuneCrashReporter.h"
 #include "Utils/JsonValue.h"
 #include "Utils/File.h"
 #include "VM/Frame.h"
@@ -8,6 +9,7 @@
 
 void LogMessage(const std::string& message)
 {
+	RuneCrashReporter::RecordLog(message);
 	Logger::Get()->LogMessage(message);
 }
 

@@ -300,8 +300,10 @@ final class RuneMenuView extends FrameLayout {
             x+=155;
         }
 
+        Button crashReady=button(f,"Crash report ready",800,12,350,60,true,()->showSection("Support","crash-report"));
+        refreshers.add(()->crashReady.setVisibility(RuneCrashReporter.hasPendingCrash(getContext())?View.VISIBLE:View.GONE));
         Button updateAvailable=button(f,"Update available",800,12,350,60,false,()->showSection("Support","updates"));
-        refreshers.add(()->updateAvailable.setVisibility(RuneUpdates.current.available?View.VISIBLE:View.GONE));
+        refreshers.add(()->updateAvailable.setVisibility(!RuneCrashReporter.hasPendingCrash(getContext())&&RuneUpdates.current.available?View.VISIBLE:View.GONE));
         TextView ver=label(f,RuneUpdates.identity(),535,12,250,60,18,MUTED,false);ver.setGravity(Gravity.CENTER_VERTICAL|Gravity.LEFT);
         button(f,"About & support",1220,12,260,60,false,()->showAbout()).setBackgroundColor(Color.TRANSPARENT);
         refresh();
@@ -760,6 +762,16 @@ final class RuneMenuView extends FrameLayout {
             Button downloads=button(p,"Open releases page",36,365,678,64,false,()->{if(!RuneUpdates.open(getContext()))setNotice("Could not open your browser.");});
             TextView notes=label(p,"",36,450,678,170,22,MUTED,false);notes.setMovementMethod(new android.text.method.ScrollingMovementMethod());notes.setVerticalScrollBarEnabled(true);
             refreshers.add(()->{RuneUpdates.Result r=RuneUpdates.current;releaseStatus.setText(r.message);check.setEnabled(!r.busy);auto.setText(RuneUpdates.automatic(getContext())?"Startup checks: On":"Startup checks: Off");downloads.setText(r.available?"View update & downloads":"Open releases page");notes.setText(r.notes.isEmpty()?"The client and host must use compatible network and gameplay rules. Your saves, settings and game files stay separate from updates.":r.notes);});
+        }
+        if(section.equals("crash-report")){
+            boolean hasCrash=RuneCrashReporter.hasCrashReport(getContext());
+            boolean pending=RuneCrashReporter.hasPendingCrash(getContext());
+            label(p,pending?"A crash report was captured from your last session.":(hasCrash?"Saved crash report available (last-crash.txt).":"No recent crash recorded."),36,92,678,76,24,pending?GOLD:IVORY,false);
+            label(p,RuneCrashReporter.summaryLine(getContext()),36,174,678,86,21,MUTED,false);
+            button(p,hasCrash?"Report crash on GitHub (pre-filled)":"Report a bug or feature request on GitHub",36,274,678,68,true,()->{if(!RuneCrashReporter.openGitHubIssue(getContext()))setNotice("Could not open your browser.");else setNotice("Crash log copied to clipboard; opening GitHub.");});
+            if(hasCrash)button(p,"Share crash log",36,356,328,64,false,()->{if(!RuneCrashReporter.shareCrashLog(getContext()))setNotice("No crash log to share.");});
+            if(pending)button(p,"Dismiss alert",386,356,328,64,false,()->{RuneCrashReporter.clearPendingCrash(getContext());setNotice("Crash alert dismissed.");showSection("Support","crash-report");});
+            label(p,"Nothing is uploaded automatically. Tapping Report on GitHub copies the full report to your clipboard and opens a pre-filled issue you can review before submitting.",36,442,678,160,21,MUTED,false);
         }
         if(section.equals("support")){button(p,"Licenses & notices",36,170,678,72,false,()->showNotices("licenses"));button(p,"Developer tools",36,270,678,72,false,this::showDeveloper);label(p,"Open Rune · SurrealEngine fork\nNative ARM64 · Vulkan\nRequires your original Rune game files.",36,390,678,170,24,MUTED,false);}
         footer(true);refresh();p.post(()->{if(rememberedFocus.getOrDefault(screen,"").isEmpty())focusFirstControl(p);});

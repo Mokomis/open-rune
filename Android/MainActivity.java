@@ -746,7 +746,7 @@ public class MainActivity extends SDLActivity implements RuneMenuView.Host, Rune
         if(getIntent().hasExtra("msaa"))options.items.get("aa").value=Math.max(0,Math.min(2,getIntent().getIntExtra("msaa",2)));
         if(getIntent().hasExtra("pacing"))options.items.get("pacing").value=getIntent().getIntExtra("pacing",1)!=0?1:0;
         beginAutoTune();
-        super.onCreate(state);getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        super.onCreate(state);RuneCrashReporter.install(this);getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         if(getIntent().hasExtra("aspectPreview")) {
             // App-only layout diagnostic: never change Android display settings.
             float aspect=getIntent().getFloatExtra("aspectPreview",0);

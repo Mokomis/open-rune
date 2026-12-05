@@ -82,6 +82,7 @@ void UActor::PlayAnim(const NameString& sequence, float rate, float tweenTime)
 		MeshAnimSeq* seq = GetRuneDisplayMesh(this)->GetSequence(sequence);
 		if (seq)
 		{
+			NameString oldSeq = AnimSequence();
 			SetTweenFromAnimFrame();
 
 			AnimSequence() = sequence;
@@ -90,6 +91,15 @@ void UActor::PlayAnim(const NameString& sequence, float rate, float tweenTime)
 			if (seq->NumFrames > 1)
 			{
 				AnimFrame() = tweenTime > 0.0f ? -1.0f / seq->NumFrames : 0.0f;
+				if (tweenTime <= 0.0f && !oldSeq.IsNone() && oldSeq != sequence && engine && engine->LaunchInfo.IsRune())
+				{
+					RuneVisualTweenStart = engine->TotalTime;
+					RuneVisualTweenDuration = 0.055f;
+				}
+				else
+				{
+					RuneVisualTweenStart = -1.0;
+				}
 				AnimLast() = 1.0f - 1.0f / seq->NumFrames;
 				AnimRate() = rate * seq->Rate / seq->NumFrames;
 				TweenRate() = tweenTime > 0.0f ? 1.0f / (tweenTime * seq->NumFrames) : 0.0f;
@@ -270,6 +280,7 @@ void UActor::LoopAnim(const NameString& sequence, float rate, float tweenTime, f
 			}
 			else
 			{
+				NameString oldSeq = AnimSequence();
 				SetTweenFromAnimFrame();
 
 				AnimSequence() = sequence;
@@ -277,6 +288,15 @@ void UActor::LoopAnim(const NameString& sequence, float rate, float tweenTime, f
 				if (seq->NumFrames > 1)
 				{
 					AnimFrame() = tweenTime > 0.0f ? -1.0f / seq->NumFrames : 0.0f;
+					if (tweenTime <= 0.0f && !oldSeq.IsNone() && oldSeq != sequence && engine && engine->LaunchInfo.IsRune())
+					{
+						RuneVisualTweenStart = engine->TotalTime;
+						RuneVisualTweenDuration = 0.055f;
+					}
+					else
+					{
+						RuneVisualTweenStart = -1.0;
+					}
 					AnimLast() = 1.0f - 1.0f / seq->NumFrames;
 					bAnimNotify() = !seq->Notifys.empty();
 					AnimRate() = rate * seq->Rate / seq->NumFrames;

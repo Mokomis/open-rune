@@ -17,6 +17,7 @@
 #include "Engine.h"
 #include "RuneMenu.h"
 #include "RuneVisualEffects.h"
+#include "RuneCrashReporter.h"
 #include "Packages/Engine/Resources/Level/ULevel.h"
 #include <cstring>
 #include <stdexcept>
@@ -199,6 +200,7 @@ VulkanRenderDevice::VulkanRenderDevice(Widget* InViewport)
 		std::string driverVersion = std::to_string(VK_VERSION_MAJOR(props.driverVersion)) + "." + std::to_string(VK_VERSION_MINOR(props.driverVersion)) + "." + std::to_string(VK_VERSION_PATCH(props.driverVersion));
 
 		LogMessage(std::string("Vulkan device: ") + props.deviceName);
+		RuneCrashReporter::SetGpuInfo(props.deviceName, "Vulkan " + apiVersion + " / driver " + driverVersion);
 		{
 			std::string devLower = props.deviceName;
 			for (char& c : devLower) c = (char)std::tolower((unsigned char)c);

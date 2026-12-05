@@ -502,7 +502,8 @@ Array<RuneJointPose> USkelModel::SampleAnimation(UActor* actor) const
     auto pose=SampleFrame(sequence,actor->AnimFrame(),actor->bAnimLoop());
     RuneBreath::IdlePose(*this,actor,sequence,pose);
     if(actor->AnimFrame()<0 && actor->RuneTweenModel==this && actor->RuneTweenTarget==name && actor->RuneTweenPose.size()==pose.size()) {
-        float t=std::clamp(1.0f+actor->AnimFrame()*Sequences[sequence].Info.NumFrames,0.0f,1.0f);
+        float u=std::clamp(1.0f+actor->AnimFrame()*Sequences[sequence].Info.NumFrames,0.0f,1.0f);
+        float t=u*u*(3.0f-2.0f*u);
         for(size_t j=0;j<pose.size();j++) pose[j]=BlendRunePose(actor->RuneTweenPose[j],pose[j],t);
     } else if(actor->AnimFrame()>=0 && engine && actor->RuneVisualTweenStart>=0.0 && actor->RuneVisualTweenDuration>0.0f &&
               actor->RuneTweenModel==this && actor->RuneTweenTarget==name && actor->RuneTweenPose.size()==pose.size()) {

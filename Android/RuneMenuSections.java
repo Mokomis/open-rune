@@ -9,7 +9,7 @@ final class RuneMenuSections {
     case "Interface":return new String[]{"hud"};
     case "Gameplay":return new String[]{"campaign","combat","enemies","physics"};
     case "Connection":return new String[]{"connection"};
-    default:return new String[]{"updates","diagnostics","support"};}}
+    default:return new String[]{"updates","crash-report","diagnostics","support"};}}
     static String title(String page){switch(page){
     case "display":return "Display & performance";case "camera":return "Camera & field of view";
     case "lighting":return "Lighting & shadows";case "textures":return "Textures & surfaces";
@@ -19,7 +19,7 @@ final class RuneMenuSections {
     case "vibration":return "Vibration";case "hud":return "HUD & FPS display";
     case "campaign":return "Campaign";case "combat":return "Laws of Battle";
     case "physics":return "Physics";case "enemies":return "Enemy behavior";case "connection":return "Connection smoothing";
-    case "updates":return "Updates";case "diagnostics":return "Diagnostics";default:return "About & licenses";}}
+    case "updates":return "Updates";case "crash-report":return "Report a bug / crash";case "diagnostics":return "Diagnostics";default:return "About & licenses";}}
     static String subtitle(String page){switch(page){
     case "display":return "Render scale, upscaling, anti-aliasing, FPS & refresh";
     case "camera":return "FOV angle and automatic widescreen framing";
@@ -40,6 +40,7 @@ final class RuneMenuSections {
     case "enemies":return "Humanoid enemy spacing, defense, and combat AI";
     case "connection":return "Adaptive interpolation for online play";
     case "updates":return "Check for new Open Rune releases";
+    case "crash-report":return "Open a pre-filled GitHub issue or share last-crash.txt";
     case "diagnostics":return "Optional network troubleshooting counters";
     default:return "Open Rune info, licenses, and developer tools";}}
     static String[] keys(String page){switch(page){
@@ -77,6 +78,7 @@ final class RuneMenuSections {
     case "diagnostics":return "Optional troubleshooting information.\n\nTransmission timeouts are not a direct packet-loss measurement. Diagnostics do not change gameplay.";
     case "gamepad":return "The detected controller and current bindings are shown here.\n\nFor feedback strength and output, open Controls → Vibration.";
     case "updates":return "Published stable releases only.\n\nRelease versions are separate from network and gameplay compatibility. Open the release page for complete notes and downloads.";
+    case "crash-report":return "Open Rune automatically saves crash details locally to last-crash.txt.\n\nNothing is uploaded automatically. Tap Report on GitHub to copy the full log to your clipboard and open a pre-filled issue.";
     case "support":return "Open Rune is an independent SurrealEngine fork. Original game assets remain the property of their owners.\n\nDeveloper tools are separated from normal play.";
     default:return "Changes apply immediately.\n\nSelect a setting for its explanation. Back returns to the previous screen without undoing saved choices.";}}
 }

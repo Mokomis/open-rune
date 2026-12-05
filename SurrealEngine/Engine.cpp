@@ -22,6 +22,7 @@
 #include "RuneLocalStairProbe.h"
 #include <iostream>
 #include "Engine.h"
+#include "RuneCrashReporter.h"
 #include "RuneMenu.h"
 #include "RuneCharacters.h"
 #include "RuneCharacterPreview.h"
@@ -188,6 +189,9 @@ Engine::~Engine()
 
 void Engine::Run()
 {
+	std::string crashDir = commandline ? commandline->GetArg("", "--save-directory", "") : "";
+	if (crashDir.empty()) crashDir = (Directory::localAppData() / "SurrealEngine").string();
+	RuneCrashReporter::Install(crashDir);
 	LogMessage("Game: " + LaunchInfo.gameName + " (Version: " + LaunchInfo.gameVersionString + ")");
 	LoadEngineSettings();
 	LogMessage("Loaded Engine settings");
@@ -1611,6 +1615,7 @@ void Engine::UnloadMap()
 
 void Engine::LoadMap(const UnrealURL& url, const std::map<std::string, std::string>& travelInfo)
 {
+	RuneCrashReporter::SetMap(url.Map);
     RunePhysics::Reset();
     RuneStairPresentation::Reset();
 	runePendingButtons.clear();runePulsedButtons.clear();

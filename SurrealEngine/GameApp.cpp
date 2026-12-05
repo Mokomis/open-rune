@@ -5,6 +5,7 @@
 #include "RuneLeg.h"
 #include "RuneSpider.h"
 #include "RuneUpdates.h"
+#include "RuneCrashReporter.h"
 #include "UI/Launcher/RuneUpdatesPage.h"
 #include "RunePhysics.h"
 #ifdef OPENRUNE_ENABLE_NETWORK
@@ -75,6 +76,20 @@ int GameApp::main(Array<std::string> args)
     if(std::find(args.begin(),args.end(),"--rune-update-probe")!=args.end())return RuneUpdates::Probe();
     if(std::find(args.begin(),args.end(),"--version")!=args.end()){std::cout<<RuneUpdates::Identity()<<std::endl;return 0;}
     if(std::find(args.begin(),args.end(),"--check-updates")!=args.end()){auto r=RuneUpdates::Fetch();std::cout<<RuneUpdates::Identity()<<"\n"<<r.message<<"\n"<<r.url<<std::endl;return 0;}
+    if(std::find(args.begin(),args.end(),"--test-crash-report")!=args.end()){
+        RuneCrashReporter::Install((Directory::localAppData() / "SurrealEngine").string());
+        RuneCrashReporter::SetGpuInfo("Self-Test GPU", "Test Driver");
+        RuneCrashReporter::SetMap("RagnarVillage.run");
+        RuneCrashReporter::RecordLog("Open Rune crash-reporter self-test log entry");
+        bool ok = RuneCrashReporter::WriteTestCrashReport("CLI --test-crash-report verification");
+        std::cout << "CRASH_REPORT_TEST ok=" << (ok ? 1 : 0)
+                  << " pending=" << (RuneCrashReporter::HasPendingCrash() ? 1 : 0)
+                  << " path=" << RuneCrashReporter::ReportFilePath() << "\n"
+                  << "URL=" << RuneCrashReporter::BuildGitHubIssueUrl(true) << "\n"
+                  << RuneCrashReporter::ReadCrashReport() << std::endl;
+        RuneCrashReporter::ClearPendingCrash();
+        return ok ? 0 : 1;
+    }
 	// A package probe must also run on an Android shell without an Activity.
 	if (std::find(args.begin(),args.end(),"--rune-net-bot")==args.end() && std::none_of(args.begin(),args.end(),[](const std::string& a){return a.starts_with("--rune-tactics-probe");}) && std::find(args.begin(),args.end(),"--rune-probe")==args.end() && std::find(args.begin(),args.end(),"--rune-network-probe")==args.end() && std::none_of(args.begin(),args.end(),[](const std::string& a){return a.starts_with("--rune-network-process-probe") || a.starts_with("--rune-server");}) && std::find(args.begin(),args.end(),"--rune-export-textures")==args.end() && std::find(args.begin(),args.end(),"--rune-export-sounds")==args.end() && std::find(args.begin(),args.end(),"--sound-pack-probe")==args.end()) InitWidgetResources("dark");
 

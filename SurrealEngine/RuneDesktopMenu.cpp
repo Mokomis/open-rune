@@ -2,6 +2,7 @@
 #include "RuneBattleLaws.h"
 #include "Precomp.h"
 #include "RuneUpdates.h"
+#include "RuneCrashReporter.h"
 #include "RunePhysics.h"
 #include "Render/ShadowSettings.h"
 #include "RuneDesktopMenu.h"
@@ -487,6 +488,7 @@ void State::draw(){
   if(RuneMultiplayer::Active){item("resume","Return to match",[this]{close();});if(RuneMenu::PlayerDead)item("respawn","Respawn",[this]{RuneMultiplayer::Respawn=true;close();});item("multiplayer","Match & hosting",[this]{go("multiplayer");});}
   else {if(title&&latestSave>=0)item("continue","Continue",[this]{RuneMenu::Slot=latestSave;request(7);});if(!title&&!RuneMenu::PlayerDead)item("resume","Continue",[this]{close();});if(RuneMenu::PlayerDead)item("retry","Retry checkpoint",[this]{request(4);});item("new","New campaign",[this]{go("campaign-new-laws");});item("load","Load game",[this]{go("load");});if(!title&&!RuneMenu::PlayerDead)item("save","Save game",[this]{go("save");});item("multiplayer","Multiplayer",[this]{go("multiplayer");});}
   item("settings","Settings",[this]{go("settings");});item("quit","Quit Open Rune",[this]{ask("Quit Open Rune? Unsaved progress will be lost.",[this]{game->quit=true;});});
+  if(RuneCrashReporter::HasPendingCrash())button("crash-ready",{950,730,480,68},"Crash report ready",[this]{go("settings");tab="Support";section="crash-report";});
   if(RuneUpdates::Current().available)button("update-available",{950,810,480,68},"Update available",[this]{go("settings");tab="Support";section="updates";});
   text(88,952,"Open Rune "+std::string(OpenRuneBuild::Version)+" · build "+std::to_string(OpenRuneBuild::Build),19,muted,480);
   button("about",{1130,908,300,60},"About & support",[this]{go("settings");tab="Support";section.clear();});
@@ -563,6 +565,16 @@ void State::draw(){
 #endif
     });
     if(section=="updates") {auto r=RuneUpdates::Current();text(402,238,RuneUpdates::Identity(),20,gold,670);wrap(402,290,r.message,650,24,3);button("check-updates",{382,380,340,68},r.busy?"Checking…":"Check for updates",[]{RuneUpdates::Check(true);},false,!r.busy);button("auto-updates",{740,380,352,68},RuneUpdates::Automatic()?"Startup checks: On":"Startup checks: Off",[]{RuneUpdates::SetAutomatic(!RuneUpdates::Automatic());});button("release-page",{382,470,710,68},r.available?"View update & downloads":"Open releases page",[this,r]{if(!RuneUpdates::OpenPage(r.url.empty()?"https://github.com/Mokomis/open-rune/releases":r.url))message="Could not open your browser.";});wrap(402,590,r.notes.empty()?"Only published stable releases are offered. Network protocol and gameplay rules must match the host. Saves, settings and game files are kept separate from updates.":r.notes,650,22,8);}
+    if(section=="crash-report"){
+     bool hasCrash=RuneCrashReporter::HasCrashReport();
+     bool pending=RuneCrashReporter::HasPendingCrash();
+     text(402,238,pending?"A crash report was captured from your last session.":(hasCrash?"Saved crash report available (last-crash.txt).":"No recent crash recorded."),22,pending?gold:ivory,670);
+     wrap(402,286,RuneCrashReporter::SummaryLine(),650,21,3);
+     button("report-github",{382,380,710,68},hasCrash?"Report crash on GitHub (pre-filled)":"Report a bug or request a feature on GitHub",[this]{RuneCrashReporter::ClearPendingCrash();if(!RuneUpdates::OpenPage(RuneCrashReporter::BuildGitHubIssueUrl(true)))message="Could not open your browser.";});
+     button("open-crash-folder",{382,464,344,68},"Open crash log folder",[this]{openFolder(fs::path(RuneCrashReporter::ReportDirectory()));});
+     if(pending)button("dismiss-crash",{746,464,346,68},"Dismiss crash alert",[this]{RuneCrashReporter::ClearPendingCrash();message="Crash alert dismissed.";});
+     wrap(402,566,"Nothing is uploaded automatically. Opening GitHub pre-fills your Open Rune version, platform, GPU, map, and a summary of last-crash.txt so you can review everything before submitting.",650,22,6);
+    }
     if(section=="support"){button("notices",{382,220,710,76},"Open licenses & notices",[this]{auto p=fs::path(OS::executable_path())/"licenses";openFolder(p);});wrap(402,410,"Open Rune · SurrealEngine fork. Requires your original Rune game files. Original assets remain the property of their owners.",650,26,6);}
     if(!keys.empty())button("restore",{382,912,300,64},"Reset this section",[this]{ask("Reset only the controls in this section? Other settings and layouts are kept.",[this]{for(auto& k:category(tab))if(!hostControlled(k)){auto& option=get(k);option.value=option.initial;}comparing=false;apply();save();});});
    }
