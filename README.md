@@ -290,4 +290,6 @@ Beyond gameplay and visuals, Open Rune includes deep structural upgrades to the 
 
 ## Credits & Third-Party Foundations
 
+*Rune* (2000), *Rune: Halls of Valhalla*, and *Rune Classic* were originally created by **Human Head Studios** (originally published by Gathering of Developers). Open Rune is an independent, fan-made open-source engine reimplementation that requires a legitimate copy of the original game files and would not exist without the artistry, world, and combat design Human Head Studios built.
+
 Open Rune builds on **SurrealEngine** and integrates **Jolt Physics**, **Crest 4.23.0** (MIT), **Mbed TLS**, **HyperDHT** (Node.js / Bare Kit), **OpenAL Soft**, **SDL2**, **MoltenVK**, **Snapdragon GSR**, **AMD FidelityFX CAS**, **SurrealVideo**, **OpenMPT**, **AndroidX Games Frame Pacing (Swappy)**, and **Noto Sans**. Complete license notices and corresponding LGPL sources are included with every release. See [LICENSE.md](LICENSE.md) and [NOTICE.txt](NOTICE.txt) for details.
