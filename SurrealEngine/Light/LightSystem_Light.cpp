@@ -336,8 +336,21 @@ static float LightDistanceFalloff(float distsqr)
 void LightSystem::InitVertexLight(VertexLight& out, UActor* actor, UZoneInfo* zoneActor)
 {
     out.Environment={};
-    if(engine->LaunchInfo.IsRune() && (engine->render->Device->WorldFeatures&(512|131072))==(512|131072))
-        out.Environment=SampleEnvironment(actor->Location());
+    if(engine->LaunchInfo.IsRune() && (engine->render->Device->WorldFeatures&(512|131072))==(512|131072)) {
+        vec3 envPos = actor->Location();
+        if ((actor->Region().ZoneNumber == 0 || actor->IsA("Carcass")) && actor->XLevel() && actor->XLevel()->Model) {
+            bool lifted = false;
+            for (float dz : { 24.0f, 48.0f, 72.0f }) {
+                if (actor->FindRegion(vec3(0.0f, 0.0f, dz)).ZoneNumber != 0) {
+                    envPos.z += dz;
+                    lifted = true;
+                    break;
+                }
+            }
+            if (!lifted) envPos.z += 24.0f;
+        }
+        out.Environment=SampleEnvironment(envPos);
+    }
 	// AmbientGlow value 255 is a special pulsating effect used for powerups
 	float ambientGlow = actor->AmbientGlow() == 255 ? AmbientGlowAmount : actor->AmbientGlow() * (1.0f / 255.0f);
 	out.AmbientColor = ambientGlow + hsbtorgb(zoneActor->AmbientHue(), zoneActor->AmbientSaturation(), zoneActor->AmbientBrightness());

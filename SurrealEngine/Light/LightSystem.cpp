@@ -139,22 +139,39 @@ void LightSystem::UpdateLightList(UActor* actor)
 		return;
 
 	vec3 extents = actor->BspInfo.BoundingBox.extents();
+	const bool isBody = actor->IsA("Pawn") || actor->IsA("Carcass");
+	vec3 sampleLoc = location;
+	if (isBody && actor->Region().ZoneNumber == 0 && actor->XLevel() && actor->XLevel()->Model)
+	{
+		// Replicated Carcass / ragdoll origins can sit up to ~40u below the floor due to PrePivot.
+		// Lift the light-visibility probe into the open room air right above the body.
+		for (float dz : { 24.0f, 48.0f, 72.0f })
+		{
+			if (actor->FindRegion(vec3(0.0f, 0.0f, dz)).ZoneNumber != 0)
+			{
+				sampleLoc.z += dz;
+				break;
+			}
+		}
+	}
+	const float topLift = std::max(extents.z * 0.5f, isBody ? 28.0f : 8.0f);
+	const float collectRadius = std::max(isBody ? 48.0f : 0.0f, std::max(extents.x, std::max(extents.y, extents.z)));
 
-	vec3 toplocation = location;
-	vec3 bottomlocation = location;
-	toplocation.z += extents.z * 0.5f;
+	vec3 toplocation = sampleLoc;
+	vec3 bottomlocation = sampleLoc;
+	toplocation.z += topLift;
 	bottomlocation.z -= extents.z * 0.5f;
 
-	LightTree.CollectLights(location, std::max(extents.x, std::max(extents.y, extents.z)));
+	LightTree.CollectLights(sampleLoc, collectRadius);
 	for (UActor* light : LightTree.CollectedLights)
 	{
 		if (!light->bCorona() && light->bSpecialLit() == actor->bSpecialLit())
 		{
 			float radius = light->WorldLightRadius();
-			vec3 L = light->Location() - location;
+			vec3 L = light->Location() - sampleLoc;
 			if (dot(L, L) < radius * radius && (
 				!engine->Level->Collision.TraceAnyHit(light->Location(), toplocation, actor, false, true, true) ||
-				!engine->Level->Collision.TraceAnyHit(light->Location(), location, actor, false, true, true) ||
+				!engine->Level->Collision.TraceAnyHit(light->Location(), sampleLoc, actor, false, true, true) ||
 				!engine->Level->Collision.TraceAnyHit(light->Location(), bottomlocation, actor, false, true, true)))
 			{
 				actor->TouchingLights.List.push_back(light);

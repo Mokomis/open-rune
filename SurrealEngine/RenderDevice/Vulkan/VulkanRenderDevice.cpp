@@ -983,18 +983,27 @@ void VulkanRenderDevice::DrawComplexSurface(SceneNode* Frame, SurfaceInfo& Surfa
 	auto alloc = ReserveVertices(vcount, icount);
 	if (alloc.vptr)
 	{
-        const bool canCacheStaticSurf = surfaceLight && Surface.LightMap && !Surface.LightMap->bRealtimeChanged && !crestSurface && !Facet.SkyboxSurface &&
+        const bool canCacheStaticSurf = surfaceLight && Surface.LightMap && !Surface.LightMap->bRealtimeChanged && !water && !crestSurface && !Facet.SkyboxSurface &&
             !(PolyFlags & (PF_AutoUPan | PF_AutoVPan | PF_SmallWavy | PF_BigWavy)) && Facet.VertexCount >= 3 && Facet.VertexCount <= 64;
         StaticBspSurfaceEntry* cachedSurf = nullptr;
         bool cacheHit = false;
         if (canCacheStaticSurf)
         {
-            uint64_t key = Surface.LightMap->CacheID ^ (uint64_t(Facet.VertexCount) << 48);
-            uint64_t ghash = uint64_t(std::bit_cast<uint32_t>(Facet.Vertices[0].x)) ^
-                (uint64_t(std::bit_cast<uint32_t>(Facet.Vertices[0].y)) << 16) ^
-                (uint64_t(std::bit_cast<uint32_t>(Facet.Vertices[0].z)) << 32) ^
-                (uint64_t(std::bit_cast<uint32_t>(UPan)) << 8) ^
-                (uint64_t(std::bit_cast<uint32_t>(VPan)) << 24);
+            uint64_t ghash = 14695981039346656037ull;
+            auto mix32 = [&](uint32_t v) { ghash ^= v; ghash *= 1099511628211ull; };
+            for (uint32_t i = 0; i < Facet.VertexCount; ++i)
+            {
+                mix32(std::bit_cast<uint32_t>(Facet.Vertices[i].x));
+                mix32(std::bit_cast<uint32_t>(Facet.Vertices[i].y));
+                mix32(std::bit_cast<uint32_t>(Facet.Vertices[i].z));
+            }
+            mix32(std::bit_cast<uint32_t>(UPan));
+            mix32(std::bit_cast<uint32_t>(VPan));
+            mix32(std::bit_cast<uint32_t>(LMUPan));
+            mix32(std::bit_cast<uint32_t>(LMVPan));
+            mix32(std::bit_cast<uint32_t>(MacroUPan));
+            mix32(std::bit_cast<uint32_t>(DetailUPan));
+            uint64_t key = Surface.LightMap->CacheID ^ (uint64_t(Facet.VertexCount) << 48) ^ (ghash << 13);
             auto it = StaticBspSurfaceCache.find(key);
             if (it != StaticBspSurfaceCache.end() && it->second.vertexCount == Facet.VertexCount && it->second.geomHash == ghash)
             {
@@ -1092,8 +1101,8 @@ void VulkanRenderDevice::DrawComplexSurface(SceneNode* Frame, SurfaceInfo& Surfa
                         float v = dot(Facet.MapCoords.YAxis, Facet.Vertices[i]);
                         cachedSurf->texCoord[i] = vec2((u - UPan) * UMult, (v - VPan) * VMult);
                         cachedSurf->texCoord2[i] = vec2((u - LMUPan) * LMUMult, (v - LMVPan) * LMVMult);
-                        cachedSurf->texCoord3[i] = vec2((u - DetailUPan) * DetailUMult, (v - DetailVPan) * DetailVMult);
-                        cachedSurf->texCoord4[i] = vec2((u - MacroUPan) * MacroUMult, (v - MacroVPan) * MacroVMult);
+                        cachedSurf->texCoord3[i] = vec2((u - MacroUPan) * MacroUMult, (v - MacroVPan) * MacroVMult);
+                        cachedSurf->texCoord4[i] = vec2((u - DetailUPan) * DetailUMult, (v - DetailVPan) * DetailVMult);
                     }
                 }
             }

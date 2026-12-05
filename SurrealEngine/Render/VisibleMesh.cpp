@@ -32,7 +32,7 @@ static uint8_t ResolveActorLightZone(UActor* actor, bool& forceUnlit)
 	uint8_t zone = actor->Region().ZoneNumber;
 	if (zone == 0 && actor->XLevel() && actor->XLevel()->Model)
 	{
-		for (float dz : { 16.0f, 36.0f, 56.0f })
+		for (float dz : { 16.0f, 36.0f, 56.0f, 76.0f })
 		{
 			uint8_t probed = actor->FindRegion(vec3(0.0f, 0.0f, dz)).ZoneNumber;
 			if (probed != 0) { zone = probed; break; }
