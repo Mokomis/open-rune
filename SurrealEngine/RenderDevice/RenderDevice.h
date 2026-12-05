@@ -13,6 +13,7 @@ class VertexLight;
 struct SurfaceLight;
 class UTexture;
 class UActor;
+class UModel;
 class Widget;
 enum class RenderAPI;
 
@@ -141,6 +142,7 @@ public:
     virtual void EndLightShadow(bool more = false) {}
     virtual void SetLightShadowStrength(int slot,float strength) {}
     virtual void KeepLightShadow(int slot, const mat4& worldToShadow, const vec3& light, const vec3& camera, float strength) {}
+    virtual bool DrawStaticBspShadowNodes(UModel* model, const uint32_t* nodeIndices, size_t count) { return false; }
     virtual bool IsShadowPass() const { return false; }
 	virtual void DrawGouraudPolygon(SceneNode* Frame, TextureInfo& Info, const GouraudVertex* Pts, int NumPts, uint32_t PolyFlags) = 0;
 	virtual void DrawGouraudTriangles(SceneNode* Frame, TextureInfo& Info, const GouraudVertex* Pts, int NumVerts, uint32_t PolyFlags) {

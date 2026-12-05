@@ -971,19 +971,39 @@ std::string FileResource::readAllText(const std::string& filename)
 				float center = sceneDepth(pixel);
 				if (center < 0.15 || center > 0.9999) return 1.0;
 				float centerDistance = viewDistance(center);
-				const ivec2 offsets[4] = ivec2[4](
-					ivec2(12,0), ivec2(0,12), ivec2(28,28), ivec2(28,-28));
-				float range = max(8.0, centerDistance * 0.20);
+				// Resolution- and distance-scaled radius with per-pixel IGN rotation
+				// so crevice AO stays consistent from 800p Steam Deck to 4K without halos.
+				float baseRadius = clamp((SourceSize.w / 720.0) * (180.0 / max(centerDistance, 24.0)), 4.0, 28.0);
+				float range = clamp(centerDistance * 0.16, 10.0, 96.0);
+				float ign = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
+				float baseAngle = ign * 3.14159265;
 				float occlusion = 0.0;
-				for (int i = 0; i < AmbientSamples / 2; i++)
+				int dirs = AmbientSamples <= 4 ? 2 : 4;
+				int rings = AmbientSamples >= 16 ? 2 : 1;
+				float angleStep = 3.14159265 / float(dirs);
+				for (int d = 0; d < dirs; d++)
 				{
-					float positiveDistance = viewDistance(sceneDepth(pixel + offsets[i]));
-					float negativeDistance = viewDistance(sceneDepth(pixel - offsets[i]));
-					float delta = centerDistance - 0.5 * (positiveDistance + negativeDistance);
-					occlusion += smoothstep(0.5, 4.0, delta) *
-						(1.0 - smoothstep(range * 0.25, range, delta));
+					float angle = baseAngle + float(d) * angleStep;
+					vec2 dir = vec2(cos(angle), sin(angle));
+					for (int r = 1; r <= rings; r++)
+					{
+						float ringScale = (rings == 1) ? 0.75 : (0.5 * float(r));
+						ivec2 off = ivec2(round(dir * (baseRadius * ringScale)));
+						float posDist = viewDistance(sceneDepth(pixel + off));
+						float negDist = viewDistance(sceneDepth(pixel - off));
+						// Reject large foreground depth discontinuities so silhouettes do not halo.
+						float posDelta = centerDistance - posDist;
+						float negDelta = centerDistance - negDist;
+						float posW = 1.0 - smoothstep(range * 0.4, range, abs(posDelta));
+						float negW = 1.0 - smoothstep(range * 0.4, range, abs(negDelta));
+						float pairDelta = centerDistance - 0.5 * (posDist + negDist);
+						float pairOcc = smoothstep(0.25, 2.5, pairDelta) *
+							(1.0 - smoothstep(range * 0.3, range, pairDelta)) *
+							min(posW, negW);
+						occlusion += pairOcc;
+					}
 				}
-				return 1.0 - AmbientOcclusion * occlusion / float(AmbientSamples / 2);
+				return clamp(1.0 - AmbientOcclusion * 1.65 * (occlusion / float(dirs * rings)), 0.25, 1.0);
 			}
 			#endif
 			vec3 liftShadows(vec3 color)

@@ -259,6 +259,7 @@ VulkanRenderDevice::~VulkanRenderDevice()
     Crest.reset();
 	WaterView.reset(); WaterImage.reset();
     ShadowView.reset(); ShadowImage.reset(); ShadowSampler.reset();
+    StaticBspShadow.vertexBuffer.reset(); StaticBspShadow.ranges.clear(); StaticBspShadow.model = nullptr;
 	Device.reset();
 }
 
@@ -634,6 +635,114 @@ void VulkanRenderDevice::DrawBatch(VulkanCommandBuffer* cmdbuffer)
 		Batch.SceneIndexStart = SceneIndexPos;
 		Stats.DrawCalls++;
 	}
+}
+
+bool VulkanRenderDevice::DrawStaticBspShadowNodes(UModel* model, const uint32_t* nodeIndices, size_t count)
+{
+	if (!DrawingShadow || !model || !nodeIndices || count == 0 || model->Nodes.empty()) return false;
+	static const bool enableStaticBsp = commandline->GetArgInt("", "--render-static-bsp", 1) != 0;
+	if (!enableStaticBsp) return false;
+
+	if (StaticBspShadow.model != model || StaticBspShadow.nodeCount != model->Nodes.size())
+	{
+		if (StaticBspShadow.vertexBuffer)
+			Commands->WaitForPending();
+		StaticBspShadow.vertexBuffer.reset();
+		StaticBspShadow.ranges.clear();
+		StaticBspShadow.model = model;
+		StaticBspShadow.nodeCount = model->Nodes.size();
+		StaticBspShadow.ranges.resize(model->Nodes.size());
+
+		std::vector<SceneVertex> verts;
+		verts.reserve(model->Nodes.size() * 4);
+		for (size_t ni = 0; ni < model->Nodes.size(); ++ni)
+		{
+			const BspNode& node = model->Nodes[ni];
+			if (node.NumVertices < 3 || node.Surf < 0 || size_t(node.Surf) >= model->Surfaces.size()) continue;
+			const BspSurface& surf = model->Surfaces[node.Surf];
+			if (surf.PolyFlags & (PF_Invisible | PF_FakeBackdrop | PF_Portal | PF_Translucent | PF_Modulated | PF_Masked)) continue;
+			const uint32_t baseVert = uint32_t(verts.size());
+			const BspVert* v = &model->Vertices[node.VertPool];
+			for (int j = 0; j < node.NumVertices; ++j)
+			{
+				SceneVertex sv{};
+				sv.Position = model->Points[v[j].Vertex];
+				sv.Flags = 0;
+				sv.TextureBinds = ivec4(0);
+				verts.push_back(sv);
+			}
+			StaticBspShadow.ranges[ni] = { baseVert, uint32_t(node.NumVertices) };
+		}
+		if (!verts.empty())
+		{
+			const size_t vbBytes = verts.size() * sizeof(SceneVertex);
+			StaticBspShadow.vertexBuffer = BufferBuilder()
+				.Usage(VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, VMA_MEMORY_USAGE_CPU_TO_GPU)
+				.Size(vbBytes).DebugName("StaticBspShadowVB").Create(Device.get());
+			void* vp = StaticBspShadow.vertexBuffer->Map(0, vbBytes);
+			std::memcpy(vp, verts.data(), vbBytes);
+			StaticBspShadow.vertexBuffer->Unmap();
+		}
+	}
+
+	if (!StaticBspShadow.vertexBuffer) return false;
+
+	// Count total indices for all visible static BSP shadow nodes, stream only
+	// 4-byte indices into the dynamic index buffer, and emit 1 single draw call
+	// against the persistent GPU vertex buffer (0 vertex bytes written per frame).
+	uint32_t totalIndices = 0;
+	for (size_t i = 0; i < count; ++i)
+	{
+		uint32_t ni = nodeIndices[i];
+		if (ni < StaticBspShadow.ranges.size() && StaticBspShadow.ranges[ni].vertexCount >= 3)
+			totalIndices += (StaticBspShadow.ranges[ni].vertexCount - 2) * 3;
+	}
+	if (totalIndices == 0) return true;
+
+	auto* cmd = Commands->GetDrawCommands();
+	DrawBatch(cmd);
+
+	auto alloc = ReserveVertices(0, totalIndices);
+	if (!alloc.iptr) return false;
+	const uint32_t startIndex = uint32_t(SceneIndexPos);
+	uint32_t* iptr = alloc.iptr;
+	for (size_t i = 0; i < count; ++i)
+	{
+		uint32_t ni = nodeIndices[i];
+		if (ni >= StaticBspShadow.ranges.size()) continue;
+		const auto& r = StaticBspShadow.ranges[ni];
+		if (r.vertexCount < 3) continue;
+		const uint32_t base = r.baseVertex;
+		for (uint32_t j = 2; j < r.vertexCount; ++j)
+		{
+			*(iptr++) = base;
+			*(iptr++) = base + j - 1;
+			*(iptr++) = base + j;
+		}
+	}
+	SceneIndexPos += totalIndices;
+	Batch.SceneIndexStart = SceneIndexPos;
+
+	if (viewportdesc.minDepth != ShadowPipeline.MinDepth || viewportdesc.maxDepth != ShadowPipeline.MaxDepth)
+	{
+		viewportdesc.minDepth = ShadowPipeline.MinDepth;
+		viewportdesc.maxDepth = ShadowPipeline.MaxDepth;
+		cmd->setViewport(0, 1, &viewportdesc);
+	}
+	auto layout = RenderPasses->Scene.BindlessPipelineLayout.get();
+	cmd->bindPipeline(VK_PIPELINE_BIND_POINT_GRAPHICS, ShadowPipeline.Pipeline.get());
+	cmd->bindDescriptorSet(VK_PIPELINE_BIND_POINT_GRAPHICS, layout, 0, DescriptorSets->GetBindlessSet());
+	cmd->bindDescriptorSet(VK_PIPELINE_BIND_POINT_GRAPHICS, layout, 1, Buffers->MeshLightSet.get());
+	cmd->pushConstants(layout, VK_SHADER_STAGE_VERTEX_BIT, 0, sizeof(ScenePushConstants), &pushconstants);
+	VkBuffer staticVb[] = { StaticBspShadow.vertexBuffer->buffer };
+	VkDeviceSize staticOff[] = { 0 };
+	cmd->bindVertexBuffers(0, 1, staticVb, staticOff);
+	cmd->drawIndexed(totalIndices, 1, startIndex, 0, 0);
+	Stats.DrawCalls++;
+
+	VkBuffer dynVb[] = { Buffers->SceneVertexBuffer->buffer };
+	cmd->bindVertexBuffers(0, 1, dynVb, staticOff);
+	return true;
 }
 
 void VulkanRenderDevice::DrawComplexSurface(SceneNode* Frame, SurfaceInfo& Surface, SurfaceFacet& Facet)
@@ -2105,8 +2214,9 @@ PresentPushConstants VulkanRenderDevice::GetPresentPushConstants()
 	pushconstants.Upscale = UpscaleSGSR && ResolutionScale < 1.0f ? 1 : 0;
 	pushconstants.AdaptiveSharpness = IsOrtho || pushconstants.Upscale ? 0.0f : clamp(AdaptiveSharpness, 0.0f, 1.0f);
 	pushconstants.ShadowLift = IsOrtho ? 0.0f : clamp(ShadowLift, 0.0f, 0.65f);
-	pushconstants.AmbientOcclusion = AmbientOcclusionMode() * 0.20f;
-	pushconstants.AmbientSamples = 4;
+	const int aoMode = AmbientOcclusionMode();
+	pushconstants.AmbientOcclusion = aoMode * 0.20f;
+	pushconstants.AmbientSamples = aoMode <= 1 ? 4 : (aoMode == 2 ? 8 : 16);
     bool underwater=UsesModernWater() && WaterSubmerged && !RuneMenu::Open.load() && commandline->GetArgInt("","--water-underwater",1)!=0;
     pushconstants.Underwater=vec4(WaterViewTime,underwater?1.0f:0.0f,0,0);
 	pushconstants.HdrScale = 0.8f + HdrScale * (3.0f / 255.0f);

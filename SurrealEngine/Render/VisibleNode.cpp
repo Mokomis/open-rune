@@ -127,20 +127,40 @@ void VisibleNode::Draw(VisibleFrame* frame)
         }
         facet.WaterDepth=waterDepth.data();
     }
-    auto materialPackage = texture.Texture && texture.Texture->package ? texture.Texture->package->GetPackageName() : NameString();
-    bool materialRelief = materialPackage == "Wood" || materialPackage == "Rock" || materialPackage == "Brckston";
-    if (!frame->ShadowView && (frame->Device->WorldFeatures & 2) && materialRelief && numverts > 0 && surface.LightMap >= 0 && surface.LightMap < (int)model->LightMap.size())
+    if (!frame->ShadowView && (frame->Device->WorldFeatures & 2) && numverts > 0 && surface.LightMap >= 0 && surface.LightMap < (int)model->LightMap.size())
     {
-        vec3 center(0.0f); for(int i=0;i<numverts;i++) center+=points[i]; center/=float(numverts);
-        int first=model->LightMap[surface.LightMap].LightActors;
-        if(first>=0) for(int i=first;i<(int)model->Lights.size() && i<first+32;i++)
+        auto materialPackage = texture.Texture && texture.Texture->package ? texture.Texture->package->GetPackageName() : NameString();
+        bool materialRelief = materialPackage == "Wood" || materialPackage == "Rock" || materialPackage == "Brckston";
+        if (materialRelief)
         {
-            UActor* light=model->Lights[i]; if(!light) break;
-            if(light->LightType()==LT_None || light->LightBrightness()==0) continue;
-            vec3 delta=light->Location()-center;float dist2=dot(delta,delta);
-            float radius=light->WorldLightRadius();
-            if(dist2>1.0f && dist2<radius*radius)
-                facet.ReliefLightDirection+=delta*(light->LightBrightness()*(1.0f-dist2/(radius*radius))/std::sqrt(dist2));
+            static thread_local UModel* cachedReliefModel = nullptr;
+            static thread_local std::vector<uint8_t> cachedReliefValid;
+            static thread_local std::vector<vec3> cachedReliefDir;
+            if (cachedReliefModel != model || cachedReliefValid.size() != model->Surfaces.size())
+            {
+                cachedReliefModel = model;
+                cachedReliefValid.assign(model->Surfaces.size(), 0);
+                cachedReliefDir.assign(model->Surfaces.size(), vec3(0.0f));
+            }
+            const size_t surfIdx = size_t(Node->Surf);
+            if (!cachedReliefValid[surfIdx])
+            {
+                vec3 center(0.0f); for(int i=0;i<numverts;i++) center+=points[i]; center/=float(numverts);
+                vec3 dir(0.0f);
+                int first=model->LightMap[surface.LightMap].LightActors;
+                if(first>=0) for(int i=first;i<(int)model->Lights.size() && i<first+32;i++)
+                {
+                    UActor* light=model->Lights[i]; if(!light) break;
+                    if(light->LightType()==LT_None || light->LightBrightness()==0) continue;
+                    vec3 delta=light->Location()-center;float dist2=dot(delta,delta);
+                    float radius=light->WorldLightRadius();
+                    if(dist2>1.0f && dist2<radius*radius)
+                        dir+=delta*(light->LightBrightness()*(1.0f-dist2/(radius*radius))/std::sqrt(dist2));
+                }
+                cachedReliefDir[surfIdx] = dir;
+                cachedReliefValid[surfIdx] = 1;
+            }
+            facet.ReliefLightDirection = cachedReliefDir[surfIdx];
         }
     }
 

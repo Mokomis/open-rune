@@ -50,6 +50,7 @@ public:
         Buffers->ShadowLighting->Shadows[slot].LightPosition = vec4(light, std::clamp(strength, 0.f, 1.f));
         Buffers->ShadowLighting->CameraPosition = vec4(camera, 1.0f);
     }
+    bool DrawStaticBspShadowNodes(UModel* model, const uint32_t* nodeIndices, size_t count) override;
     bool IsShadowPass() const override { return DrawingShadow; }
     void PrepareApproximateWater(float, float) override;
     bool UsesModernWater() const override;
@@ -195,6 +196,13 @@ private:
     std::unique_ptr<VulkanRenderPass> ShadowPass, ShadowPassContinue;
     std::unique_ptr<VulkanFramebuffer> ShadowFramebuffer;
     PipelineState ShadowPipeline;
+    struct StaticBspShadowRange { uint32_t baseVertex = 0; uint32_t vertexCount = 0; };
+    struct StaticBspShadowState {
+        UModel* model = nullptr;
+        size_t nodeCount = 0;
+        std::unique_ptr<VulkanBuffer> vertexBuffer;
+        std::vector<StaticBspShadowRange> ranges;
+    } StaticBspShadow;
     void ClearTextureCache();
 	void RunValidationProbe();
     void RunModernWaterProbe();

@@ -411,6 +411,33 @@ void VisibleFrame::DrawCoronas()
 void VisibleFrame::DrawOpaqueNodes()
 {
 	Device->SetSceneNode(&Frame);
+	if (ShadowView && !MirrorFlag && engine && engine->Level && engine->Level->Model && !engine->Level->Model->Nodes.empty())
+	{
+		UModel* model = engine->Level->Model;
+		const BspNode* baseNode = &model->Nodes[0];
+		const size_t totalNodes = model->Nodes.size();
+		static thread_local std::vector<uint32_t> staticShadowNodes;
+		staticShadowNodes.clear();
+		static thread_local std::vector<VisibleNode*> fallbackNodes;
+		fallbackNodes.clear();
+		for (VisibleNode& node : OpaqueNodes)
+		{
+			if (!node.Node || node.Node->NumVertices < 3) continue;
+			const size_t idx = size_t(node.Node - baseNode);
+			const uint32_t pf = node.PolyFlags;
+			if (idx < totalNodes && (pf & (PF_Invisible | PF_FakeBackdrop | PF_Portal | PF_Translucent | PF_Modulated | PF_Masked)) == 0)
+				staticShadowNodes.push_back(uint32_t(idx));
+			else
+				fallbackNodes.push_back(&node);
+		}
+		if (!staticShadowNodes.empty() && Device->DrawStaticBspShadowNodes(model, staticShadowNodes.data(), staticShadowNodes.size()))
+		{
+			engine->render->Stats.Surfaces += (int)staticShadowNodes.size();
+			for (VisibleNode* node : fallbackNodes)
+				node->Draw(this);
+			return;
+		}
+	}
 	for (VisibleNode& node : OpaqueNodes) {
         float height=0;
         if(PortalDepth==0 && Device->UsesCrestWater() && node.WaterPlane(height))continue;
