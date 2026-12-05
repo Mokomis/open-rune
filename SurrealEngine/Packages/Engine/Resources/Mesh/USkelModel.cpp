@@ -24,6 +24,8 @@
 #include "VM/Frame.h"
 #include <algorithm>
 #include <cmath>
+#include <future>
+#include "Utils/CommandLine.h"
 
 // Format and Euler conversion reference: UE Viewer, UnMeshRune.cpp (MIT),
 // copyright 2022 Konstantin Nosov. See Docs/RuneModel-THIRD-PARTY.txt.
@@ -609,64 +611,212 @@ static bool SameRuneJointPose(const Array<RuneJointPose>& a, const Array<RuneJoi
     return true;
 }
 
+namespace
+{
+struct SkelTopoKey {
+    const USkelModel* geometry;
+    int variant;
+    bool operator==(const SkelTopoKey& o) const { return geometry == o.geometry && variant == o.variant; }
+};
+struct SkelTopoHash {
+    size_t operator()(const SkelTopoKey& k) const { return std::hash<const void*>{}(k.geometry) ^ (size_t(k.variant) * 2654435761u); }
+};
+struct SkelTopoCache {
+    Array<MeshTri> tris;
+    Array<UTexture*> textures;
+};
+struct SkelActorCache {
+    const USkelModel* model = nullptr;
+    const USkelModel* geometry = nullptr;
+    int variant = -1;
+    NameString sequence;
+    float frame = -1.0f;
+    int lastFrameId = -1;
+    bool hasInterpolatedPose = false;
+    Array<RuneJointPose> pose;
+    Array<vec3> verts, normals;
+    USkelModel::SkelPreparedView view;
+};
+
+ULevel* gSkelCachedLevel = nullptr;
+int gSkelLastPruneFrame = -1;
+std::unordered_map<SkelTopoKey, SkelTopoCache, SkelTopoHash> gSkelTopoCache;
+std::unordered_map<UActor*, SkelActorCache> gSkelActorCache;
+SkelActorCache gSkelScratchCache;
+
+void SyncSkelCaches(int curFrameId)
+{
+    ULevel* curLevel = engine ? engine->Level : nullptr;
+    if (curLevel != gSkelCachedLevel)
+    {
+        gSkelCachedLevel = curLevel;
+        gSkelTopoCache.clear();
+        gSkelActorCache.clear();
+        gSkelLastPruneFrame = -1;
+    }
+    if (curFrameId >= 0 && gSkelLastPruneFrame != curFrameId && gSkelActorCache.size() > 1024 && (gSkelLastPruneFrame < 0 || curFrameId - gSkelLastPruneFrame >= 120))
+    {
+        gSkelLastPruneFrame = curFrameId;
+        for (auto it = gSkelActorCache.begin(); it != gSkelActorCache.end(); )
+        {
+            if (curFrameId - it->second.lastFrameId > 120) it = gSkelActorCache.erase(it);
+            else ++it;
+        }
+    }
+}
+
+const SkelTopoCache& GetOrBuildSkelTopo(const USkelModel* geometry, int variant)
+{
+    SkelTopoKey tkey{ geometry, variant };
+    auto tit = gSkelTopoCache.find(tkey);
+    if (tit != gSkelTopoCache.end()) return tit->second;
+    const auto& m = geometry->Meshes[variant];
+    SkelTopoCache tc;
+    tc.tris.reserve(m.Triangles.size());
+    for (const auto& t : m.Triangles)
+    {
+        MeshTri tri = {};
+        tri.TextureIndex = t.Group;
+        tri.PolyFlags = m.GroupFlags[t.Group];
+        for (int i = 0; i < 3; i++) { tri.Indices[i] = t.Index[i]; tri.UV[i] = t.UV[i]; }
+        tc.tris.push_back(tri);
+    }
+    tc.textures.resize(16);
+    for (int i = 0; i < 16; i++)
+        tc.textures[i] = m.SkinNames[i].IsNone() ? nullptr : UObject::TryCast<UTexture>(geometry->package->GetUObject("Texture", m.SkinNames[i]));
+    return gSkelTopoCache.emplace(tkey, std::move(tc)).first->second;
+}
+
+void SkinSkelVerticesAndNormals(const RuneMesh& m, const Array<mat4>& bones, Array<vec3>& verts, Array<vec3>& normals)
+{
+    verts.clear();
+    verts.reserve(m.Vertices.size());
+    for (const auto& v : m.Vertices)
+    {
+        if (v.Joint[0] < 0 || size_t(v.Joint[0]) >= bones.size() || (v.Weight != 1 && (v.Joint[1] < 0 || size_t(v.Joint[1]) >= bones.size())))
+            Exception::Throw("Rune substitute mesh has incompatible joints");
+        vec3 point = (bones[v.Joint[0]] * vec4(v.Point[0], 1.0f)).xyz() * v.Weight;
+        if (v.Weight != 1) point += (bones[v.Joint[1]] * vec4(v.Point[1], 1.0f)).xyz() * (1 - v.Weight);
+        verts.push_back(point);
+    }
+    normals.assign(verts.size(), vec3(0.0f));
+    for (const auto& t : m.Triangles)
+    {
+        vec3 n = cross(verts[t.Index[1]] - verts[t.Index[0]], verts[t.Index[2]] - verts[t.Index[0]]);
+        for (auto v : t.Index) normals[v] += n;
+    }
+    for (auto& n : normals) { float len = length(n); n = len > 0 ? n / len : vec3(0, 0, 1); }
+}
+}
+
+void USkelModel::PreSkinActors(const Array<UActor*>& actors)
+{
+    static const bool parallelSkinning = commandline->GetArgInt("", "--render-parallel-skinning", 1) != 0;
+    if (!parallelSkinning || !RuneAnimation::Interpolate || !engine || !engine->render)
+        return;
+    const int curFrameId = engine->render->TextureFrameCounter;
+    if (curFrameId < 0) return;
+    SyncSkelCaches(curFrameId);
+
+    struct SkinJob {
+        const RuneMesh* mesh;
+        Array<mat4> bones;
+        SkelActorCache* entry;
+        const SkelTopoCache* topo;
+        const USkelModel* model;
+        const USkelModel* geometry;
+        int variant;
+        NameString sequence;
+        float frame;
+    };
+    std::vector<SkinJob> jobs;
+    jobs.reserve(actors.size());
+
+    for (UActor* actor : actors)
+    {
+        if (!actor || actor->bDeleteMe() || actor->bHidden()) continue;
+        auto* model = UObject::TryCast<USkelModel>(GetRuneDisplayMesh(actor));
+        if (!model || model->Sequences.empty()) continue;
+        const auto* geometry = GetRuneGeometry(actor);
+        if (!geometry || geometry->Meshes.empty()) continue;
+        int variant = actor->GetByte("SkelMesh");
+        if (variant < 0 || variant >= int(geometry->Meshes.size())) variant = 0;
+        NameString sequence = actor->AnimSequence().IsNone() ? actor->RuneResetSequence : actor->AnimSequence();
+        float frame = actor->AnimFrame();
+
+        auto& entry = gSkelActorCache[actor];
+        if (entry.lastFrameId == curFrameId && entry.model == model && entry.geometry == geometry &&
+            entry.variant == variant && entry.sequence == sequence && entry.frame == frame && entry.view.Verts != nullptr)
+            continue;
+
+        const SkelTopoCache& topo = GetOrBuildSkelTopo(geometry, variant);
+        const auto& m = geometry->Meshes[variant];
+        auto pose = model->ActorPose(actor);
+        if (entry.hasInterpolatedPose && entry.model == model && entry.geometry == geometry &&
+            entry.variant == variant && entry.verts.size() == m.Vertices.size() && entry.view.Verts != nullptr &&
+            SameRuneJointPose(entry.pose, pose))
+        {
+            entry.lastFrameId = curFrameId;
+            entry.sequence = sequence;
+            entry.frame = frame;
+            entry.view.Tris = &topo.tris;
+            entry.view.Textures = &topo.textures;
+            continue;
+        }
+        auto bones = model->JointMatrices(pose);
+        entry.pose = std::move(pose);
+        entry.hasInterpolatedPose = true;
+        jobs.push_back({ &m, std::move(bones), &entry, &topo, model, geometry, variant, sequence, frame });
+    }
+
+    if (jobs.empty()) return;
+
+    auto runRange = [&](size_t begin, size_t end) {
+        for (size_t i = begin; i < end; ++i)
+        {
+            auto& j = jobs[i];
+            SkinSkelVerticesAndNormals(*j.mesh, j.bones, j.entry->verts, j.entry->normals);
+            j.entry->model = j.model;
+            j.entry->geometry = j.geometry;
+            j.entry->variant = j.variant;
+            j.entry->sequence = j.sequence;
+            j.entry->frame = j.frame;
+            j.entry->lastFrameId = curFrameId;
+            j.entry->view = { &j.entry->verts, &j.entry->normals, &j.topo->tris, &j.topo->textures };
+        }
+    };
+
+    if (jobs.size() >= 4)
+    {
+        const size_t workers = std::min<size_t>(4, jobs.size() / 2);
+        const size_t chunk = (jobs.size() + workers - 1) / workers;
+        std::vector<std::future<void>> tasks;
+        tasks.reserve(workers - 1);
+        for (size_t w = 1; w < workers; ++w)
+        {
+            size_t b = w * chunk;
+            size_t e = std::min(jobs.size(), b + chunk);
+            if (b < e) tasks.push_back(std::async(std::launch::async, runRange, b, e));
+        }
+        runRange(0, std::min(jobs.size(), chunk));
+        for (auto& t : tasks) t.get();
+    }
+    else
+    {
+        runRange(0, jobs.size());
+    }
+}
+
 const USkelModel::SkelPreparedView* USkelModel::PrepareMeshView(int variant, NameString sequence, float frame, UActor* actor)
 {
     const auto* geometry=actor?GetRuneGeometry(actor):this;
     if(!geometry || geometry->Meshes.empty() || Sequences.empty()) return nullptr;
     if(variant<0 || variant>=int(geometry->Meshes.size())) variant=0;
 
-    struct TopoKey {
-        const USkelModel* geometry;
-        int variant;
-        bool operator==(const TopoKey& o) const { return geometry == o.geometry && variant == o.variant; }
-    };
-    struct TopoHash {
-        size_t operator()(const TopoKey& k) const { return std::hash<const void*>{}(k.geometry) ^ (size_t(k.variant) * 2654435761u); }
-    };
-    struct SkelTopoCache {
-        Array<MeshTri> tris;
-        Array<UTexture*> textures;
-    };
-    struct SkelActorCache {
-        const USkelModel* model = nullptr;
-        const USkelModel* geometry = nullptr;
-        int variant = -1;
-        NameString sequence;
-        float frame = -1.0f;
-        int lastFrameId = -1;
-        bool hasInterpolatedPose = false;
-        Array<RuneJointPose> pose;
-        Array<vec3> verts, normals;
-        SkelPreparedView view;
-    };
-
-    static thread_local ULevel* cachedLevel = nullptr;
-    static thread_local int lastPruneFrame = -1;
-    static thread_local std::unordered_map<TopoKey, SkelTopoCache, TopoHash> topoCache;
-    static thread_local std::unordered_map<UActor*, SkelActorCache> actorCache;
-    static thread_local SkelActorCache scratchCache;
-
-    ULevel* curLevel = engine ? engine->Level : nullptr;
-    if (curLevel != cachedLevel)
-    {
-        cachedLevel = curLevel;
-        topoCache.clear();
-        actorCache.clear();
-        lastPruneFrame = -1;
-    }
-
     const int curFrameId = (engine && engine->render) ? engine->render->TextureFrameCounter : -1;
-    if (curFrameId >= 0 && lastPruneFrame != curFrameId && actorCache.size() > 1024 && (lastPruneFrame < 0 || curFrameId - lastPruneFrame >= 120))
-    {
-        lastPruneFrame = curFrameId;
-        for (auto it = actorCache.begin(); it != actorCache.end(); )
-        {
-            if (curFrameId - it->second.lastFrameId > 120) it = actorCache.erase(it);
-            else ++it;
-        }
-    }
+    SyncSkelCaches(curFrameId);
 
-    auto& entry = (actor && curFrameId >= 0) ? actorCache[actor] : scratchCache;
+    auto& entry = (actor && curFrameId >= 0) ? gSkelActorCache[actor] : gSkelScratchCache;
 
     // Fast path: exact same actor drawn again in the same frame (shadow passes + main + translucent)
     if (actor && curFrameId >= 0 && entry.lastFrameId == curFrameId &&
@@ -678,27 +828,7 @@ const USkelModel::SkelPreparedView* USkelModel::PrepareMeshView(int variant, Nam
     }
 
     // Topology + base textures depend only on (geometry, variant) — never per-frame!
-    TopoKey tkey{ geometry, variant };
-    auto tit = topoCache.find(tkey);
-    if (tit == topoCache.end())
-    {
-        const auto& m = geometry->Meshes[variant];
-        SkelTopoCache tc;
-        tc.tris.reserve(m.Triangles.size());
-        for (const auto& t : m.Triangles)
-        {
-            MeshTri tri = {};
-            tri.TextureIndex = t.Group;
-            tri.PolyFlags = m.GroupFlags[t.Group];
-            for (int i = 0; i < 3; i++) { tri.Indices[i] = t.Index[i]; tri.UV[i] = t.UV[i]; }
-            tc.tris.push_back(tri);
-        }
-        tc.textures.resize(16);
-        for (int i = 0; i < 16; i++)
-            tc.textures[i] = m.SkinNames[i].IsNone() ? nullptr : UObject::TryCast<UTexture>(geometry->package->GetUObject("Texture", m.SkinNames[i]));
-        tit = topoCache.emplace(tkey, std::move(tc)).first;
-    }
-    const SkelTopoCache& topo = tit->second;
+    const SkelTopoCache& topo = GetOrBuildSkelTopo(geometry, variant);
     const auto& m = geometry->Meshes[variant];
 
     size_t seq = 0;
@@ -721,16 +851,7 @@ const USkelModel::SkelPreparedView* USkelModel::PrepareMeshView(int variant, Nam
             return &entry.view;
         }
         auto bones = JointMatrices(pose);
-        entry.verts.clear();
-        entry.verts.reserve(m.Vertices.size());
-        for (const auto& v : m.Vertices)
-        {
-            if (v.Joint[0] < 0 || size_t(v.Joint[0]) >= bones.size() || (v.Weight != 1 && (v.Joint[1] < 0 || size_t(v.Joint[1]) >= bones.size())))
-                Exception::Throw("Rune substitute mesh has incompatible joints");
-            vec3 point = (bones[v.Joint[0]] * vec4(v.Point[0], 1.0f)).xyz() * v.Weight;
-            if (v.Weight != 1) point += (bones[v.Joint[1]] * vec4(v.Point[1], 1.0f)).xyz() * (1 - v.Weight);
-            entry.verts.push_back(point);
-        }
+        SkinSkelVerticesAndNormals(m, bones, entry.verts, entry.normals);
         entry.pose = std::move(pose);
         entry.hasInterpolatedPose = true;
     }
@@ -754,16 +875,15 @@ const USkelModel::SkelPreparedView* USkelModel::PrepareMeshView(int variant, Nam
             };
             entry.verts.push_back(mix(skin(bones), skin(next), alpha));
         }
+        entry.normals.assign(entry.verts.size(), vec3(0.0f));
+        for (const auto& t : m.Triangles)
+        {
+            vec3 n = cross(entry.verts[t.Index[1]] - entry.verts[t.Index[0]], entry.verts[t.Index[2]] - entry.verts[t.Index[0]]);
+            for (auto v : t.Index) entry.normals[v] += n;
+        }
+        for (auto& n : entry.normals) { float len = length(n); n = len > 0 ? n / len : vec3(0, 0, 1); }
         entry.hasInterpolatedPose = false;
     }
-
-    entry.normals.assign(entry.verts.size(), vec3(0.0f));
-    for (const auto& t : m.Triangles)
-    {
-        vec3 n = cross(entry.verts[t.Index[1]] - entry.verts[t.Index[0]], entry.verts[t.Index[2]] - entry.verts[t.Index[0]]);
-        for (auto v : t.Index) entry.normals[v] += n;
-    }
-    for (auto& n : entry.normals) { float len = length(n); n = len > 0 ? n / len : vec3(0, 0, 1); }
 
     entry.model = this;
     entry.geometry = geometry;

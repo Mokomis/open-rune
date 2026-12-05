@@ -193,6 +193,8 @@ extern "C" JNIEXPORT void JNICALL Java_org_runeclassic_port_MainActivity_nativeM
     case 23: RuneMultiplayer::AdaptiveSmoothing.store(value != 0); break;
     case 15: RuneBloodlust::Enabled.store(value != 0); break;
     case 16: RuneVisualEffects::Enabled.store(value != 0); break;
+    case 28: RuneVisualEffects::CinematicPost.store(value != 0); break;
+    case 29: RuneFeedback::CombatImpactMode.store(std::clamp((int)value, 0, 2)); break;
     case 24: RuneGore::Enabled.store(value != 0); break;
     case 26: RuneBattleLaws::Campaign=uint32_t(value)&RuneBattleLaws::All&~RuneBattleLaws::CampaignLocked;break;
     case 25: RunePhysics::RequestedMode=std::clamp((int)value,0,2); break;

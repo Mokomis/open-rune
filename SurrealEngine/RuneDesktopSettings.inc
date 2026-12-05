@@ -7,6 +7,7 @@ add("pacing","Frame pacing","Synchronizes presentation with the display.",{"Off"
 add("fov","Field of view","Base horizontal view at 4:3. Wider screens expand the sides automatically.",{},90,70,120);
 add("wideView","Widescreen framing","Automatic preserves vertical visibility as the screen gets wider.",{"Original","Automatic"},1,0,1);
 add("bloom","Bloom & color","Subtle highlight glow and warmer color tuning.",{"Original","Enhanced"},1,0,1);
+add("cinematicPost","Cinematic post-processing","ACES filmic tone mapping, screen-space god rays, subtle vignette, and underwater caustics in Remastered lighting.",{"Off","On"},1,0,1);
 add("fireEffects","Fire & combat effects","Fuller flames, rising embers and motion-aligned sparks, debris and blood droplets. Includes outdoor breath for living characters. Cosmetic only, with a shared particle budget.",{"Original","Enhanced"},1,0,1);
 add("gore","Gore presentation","Enhanced adds cosmetic tumbling fragments, wound shading, impact blood and corpse settling. Pickupable limbs and match rules stay unchanged.",{"Original","Enhanced"},1,0,1);
 add("snow","Snowfall override","Automatic follows changing outdoor weather; multiplayer follows the host. Always Off disables snowfall. Other choices force a local snow level without changing anyone else. Roofs provide shelter.",{"Automatic","Always Off","Always Light","Always Heavy"},0,0,3);
@@ -33,6 +34,7 @@ add("sensitivity","Look sensitivity","Mouse and right-stick camera speed.",{"Ver
 add("invert","Invert vertical look","Reverse vertical mouse and right-stick look.",{"Off","On"},0,0,1);
 add("rumble","Rumble","Impact feedback on connected Windows XInput controllers.",{"Off","On"},1,0,1);
 add("rumbleStrength","Rumble intensity","Scales both controller motors.",{},65,0,100);
+add("combatImpact","Combat impact feel","Adds subtle camera kick and brief melee hitstop on confirmed hits and shield blocks. Multiplayer keeps hitstop off.",{"Off","Shake only","Full"},2,0,2);
 add("hudStyle","Gameplay HUD","Choose the health, shield and power meters shown during play.",{"Original","Open Rune"},1,0,1);
 add("counter","Show FPS","Displays engine FPS; actual display timing is measured separately.",{"Off","On"},1,0,1);
 add("networkDiagnostics","Network diagnostics","Multiplayer frame times, acknowledged round-trip time, snapshot gaps and transport timeouts. Timeouts are not a packet-loss measurement.",{"Off","On"},0,0,1);

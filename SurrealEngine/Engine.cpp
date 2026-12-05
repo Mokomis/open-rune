@@ -641,7 +641,8 @@ void Engine::Run()
 
 		if (EntryLevel && EntryLevel != Level)
 			EntryLevel->Tick(entryLevelElapsed, m_GamePaused);
-		Level->Tick(levelElapsed, m_GamePaused);
+		float simElapsed = (!m_GamePaused && LaunchInfo.IsRune()) ? (levelElapsed * RuneFeedback::HitstopScale(realTimeElapsed)) : levelElapsed;
+		Level->Tick(simElapsed, m_GamePaused);
 
         // Publish independently of the HUD: its scripted meters disappear on
         // death, and the Original HUD option must still allow recovery.
@@ -682,6 +683,8 @@ void Engine::Run()
                 if(commandline->HasArg("", "--probe-view") && probeFrame==60)
                     LogMessage("RUNE_CAMERA authored="+std::to_string(player->FovAngle())+" default="+std::to_string(runeAuthoredFov)+
                         " desired="+std::to_string(player->DesiredFOV())+" aspect="+std::to_string(aspect)+" applied="+std::to_string(CameraFovAngle));
+                if (!menuOpen && !commandline->HasArg("", "--probe-view"))
+                    RuneFeedback::ApplyCameraShake(realTimeElapsed, CameraLocation, CameraRotation);
             }
 		}
 

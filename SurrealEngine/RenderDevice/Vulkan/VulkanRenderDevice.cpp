@@ -16,6 +16,7 @@
 #include "Light/LightSystem.h"
 #include "Engine.h"
 #include "RuneMenu.h"
+#include "RuneVisualEffects.h"
 #include "Packages/Engine/Resources/Level/ULevel.h"
 #include <cstring>
 #include <stdexcept>
@@ -1101,6 +1102,9 @@ void VulkanRenderDevice::DrawGouraudTriangles(SceneNode* Frame, TextureInfo& Inf
 	if ((PolyFlags & (PF_Translucent | PF_Modulated)) == 0 && LightMode == 2) flags |= 32;
 
 	bool pixelLight = (WorldFeatures & 256) && Pts[0].Lighting && !(PolyFlags & (PF_Unlit | PF_Modulated));
+	static const bool allowSoftParticles = commandline->GetArgInt("", "--render-soft-particles", 1) != 0;
+	if (allowSoftParticles && Crest && !DrawingShadow && !IsOrtho && !pixelLight && (PolyFlags & PF_Translucent) != 0 && (WorldFeatures & 512) != 0)
+		flags |= 1048576;
 	if (pixelLight && Buffers->MeshLightCount == BufferManager::MaxMeshLights) FlushDrawBatchAndWait();
 	int materialMap = 0;
 	if (pixelLight && (WorldFeatures & 1024)) materialMap = DescriptorSets->GetTextureArrayIndex(0, Textures->GetMaterialMap(&Info));
@@ -1250,6 +1254,9 @@ void VulkanRenderDevice::DrawGouraudPolygon(SceneNode* Frame, TextureInfo& Info,
 		else if (alphaFade) flags |= 128;
 
 		if ((PolyFlags & (PF_Translucent | PF_Modulated)) == 0 && LightMode == 2) flags |= 32;
+		static const bool allowSoftParticles = commandline->GetArgInt("", "--render-soft-particles", 1) != 0;
+		if (allowSoftParticles && Crest && !DrawingShadow && !IsOrtho && !pixelLight && (PolyFlags & PF_Translucent) != 0 && (WorldFeatures & 512) != 0)
+			flags |= 1048576;
 
 		if (pixelLight && Buffers->MeshLightCount == BufferManager::MaxMeshLights) FlushDrawBatchAndWait();
 		int materialMap=0;
@@ -1440,11 +1447,13 @@ void VulkanRenderDevice::DrawTile(SceneNode* Frame, TextureInfo& Info, float X, 
 		SceneVertex* vptr = alloc.vptr;
 		uint32_t* iptr = alloc.iptr;
 		uint32_t vpos = alloc.vpos;
+		static const bool allowSoftParticles = commandline->GetArgInt("", "--render-soft-particles", 1) != 0;
+		const uint32_t tileFlags = (allowSoftParticles && Crest && !DrawingShadow && !IsOrtho && !canvasAlpha && Z > 2.0f && (PolyFlags & PF_Translucent) != 0 && (WorldFeatures & 512) != 0) ? 1048576u : 0u;
 
-		vptr[0] = { 0, vec3(RFX2 * Z * (X - Frame->FX2),      RFY2 * Z * (Y - Frame->FY2),      Z), vec2(u0, v0), vec2(0.0f, 0.0f), vec2(0.0f, 0.0f), vec2(0.0f, 0.0f), vec4(r, g, b, a), textureBinds };
-		vptr[1] = { 0, vec3(RFX2 * Z * (X + XL - Frame->FX2), RFY2 * Z * (Y - Frame->FY2),      Z), vec2(u1, v0), vec2(0.0f, 0.0f), vec2(0.0f, 0.0f), vec2(0.0f, 0.0f), vec4(r, g, b, a), textureBinds };
-		vptr[2] = { 0, vec3(RFX2 * Z * (X + XL - Frame->FX2), RFY2 * Z * (Y + YL - Frame->FY2), Z), vec2(u1, v1), vec2(0.0f, 0.0f), vec2(0.0f, 0.0f), vec2(0.0f, 0.0f), vec4(r, g, b, a), textureBinds };
-		vptr[3] = { 0, vec3(RFX2 * Z * (X - Frame->FX2),      RFY2 * Z * (Y + YL - Frame->FY2), Z), vec2(u0, v1), vec2(0.0f, 0.0f), vec2(0.0f, 0.0f), vec2(0.0f, 0.0f), vec4(r, g, b, a), textureBinds };
+		vptr[0] = { tileFlags, vec3(RFX2 * Z * (X - Frame->FX2),      RFY2 * Z * (Y - Frame->FY2),      Z), vec2(u0, v0), vec2(0.0f, 0.0f), vec2(0.0f, 0.0f), vec2(0.0f, 0.0f), vec4(r, g, b, a), textureBinds };
+		vptr[1] = { tileFlags, vec3(RFX2 * Z * (X + XL - Frame->FX2), RFY2 * Z * (Y - Frame->FY2),      Z), vec2(u1, v0), vec2(0.0f, 0.0f), vec2(0.0f, 0.0f), vec2(0.0f, 0.0f), vec4(r, g, b, a), textureBinds };
+		vptr[2] = { tileFlags, vec3(RFX2 * Z * (X + XL - Frame->FX2), RFY2 * Z * (Y + YL - Frame->FY2), Z), vec2(u1, v1), vec2(0.0f, 0.0f), vec2(0.0f, 0.0f), vec2(0.0f, 0.0f), vec4(r, g, b, a), textureBinds };
+		vptr[3] = { tileFlags, vec3(RFX2 * Z * (X - Frame->FX2),      RFY2 * Z * (Y + YL - Frame->FY2), Z), vec2(u0, v1), vec2(0.0f, 0.0f), vec2(0.0f, 0.0f), vec2(0.0f, 0.0f), vec4(r, g, b, a), textureBinds };
 
 		iptr[0] = vpos;
 		iptr[1] = vpos + 1;
@@ -2017,8 +2026,8 @@ void VulkanRenderDevice::RunBloomPass()
 	if (VisualEnhanced)
 	{
 		blurAmount = 0.9f;
-		pushconstants.Threshold = 0.85f;
-		pushconstants.Intensity = 0.18f;
+		pushconstants.Threshold = 0.78f;
+		pushconstants.Intensity = 0.24f;
 	}
 	ComputeBlurSamples(7, blurAmount, pushconstants.SampleWeights);
 
@@ -2218,7 +2227,12 @@ PresentPushConstants VulkanRenderDevice::GetPresentPushConstants()
 	pushconstants.AmbientOcclusion = aoMode * 0.20f;
 	pushconstants.AmbientSamples = aoMode <= 1 ? 4 : (aoMode == 2 ? 8 : 16);
     bool underwater=UsesModernWater() && WaterSubmerged && !RuneMenu::Open.load() && commandline->GetArgInt("","--water-underwater",1)!=0;
-    pushconstants.Underwater=vec4(WaterViewTime,underwater?1.0f:0.0f,0,0);
+    static const bool allowAces = commandline->GetArgInt("", "--render-aces", 1) != 0;
+    static const bool allowGodRays = commandline->GetArgInt("", "--render-godrays", 1) != 0;
+    const bool enhancedGame = !IsOrtho && !RuneMenu::Open.load() && (WorldFeatures & 512) != 0 && RuneVisualEffects::CinematicPost.load();
+    const float acesStrength = (allowAces && enhancedGame) ? 0.72f : 0.0f;
+    const float godRaysStrength = (allowGodRays && enhancedGame) ? 0.35f : 0.0f;
+    pushconstants.Underwater=vec4(WaterViewTime,underwater?1.0f:0.0f,acesStrength,godRaysStrength);
 	pushconstants.HdrScale = 0.8f + HdrScale * (3.0f / 255.0f);
 	if (IsOrtho)
 	{

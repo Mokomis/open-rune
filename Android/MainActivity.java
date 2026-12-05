@@ -377,6 +377,8 @@ public class MainActivity extends SDLActivity implements RuneMenuView.Host, Rune
         nativeMenuSetting(14,1);
         nativeMenuSetting(15,1);nativeMenuSetting(21,1);
         nativeMenuSetting(16,original?0:options.get("fireEffects"));
+        nativeMenuSetting(28,original?0:options.get("cinematicPost"));
+        nativeMenuSetting(29,options.get("combatImpact"));
         nativeMenuSetting(18,original?-2:options.get("snow")-1);
         nativeMenuSetting(24,original?0:options.get("gore"));
         nativeMenuSetting(25,getIntent().hasExtra("physicsMode")?getIntent().getIntExtra("physicsMode",RuneSettings.PHYSICS_DEFAULT):options.get("physics"));

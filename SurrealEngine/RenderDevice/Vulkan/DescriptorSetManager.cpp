@@ -125,7 +125,9 @@ void DescriptorSetManager::CreateMeshLightSets()
             .AddCombinedImageSampler(set, 2, renderer->ShadowView.get(), renderer->ShadowSampler.get(), VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL)
             .AddCombinedImageSampler(set, 3, set==buffers->MeshLightSet.get()?renderer->WaterView.get():renderer->Textures->NullTextureView.get(), renderer->Samplers->PPLinearClamp.get(), VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL)
             .AddCombinedImageSampler(set,4,renderer->Crest?renderer->Crest->Views[7].get():renderer->Textures->NullTextureView.get(),renderer->Crest?renderer->Crest->Sampler.get():renderer->Samplers->PPLinearClamp.get(),renderer->Crest?VK_IMAGE_LAYOUT_GENERAL:VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL)
-            .AddCombinedImageSampler(set,5,renderer->Crest?renderer->Crest->FoamViews[0].get():renderer->Textures->NullTextureView.get(),renderer->Crest?renderer->Crest->Sampler.get():renderer->Samplers->PPLinearClamp.get(),renderer->Crest?VK_IMAGE_LAYOUT_GENERAL:VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL).Execute(renderer->Device.get());
+            .AddCombinedImageSampler(set,5,renderer->Crest?renderer->Crest->FoamViews[0].get():renderer->Textures->NullTextureView.get(),renderer->Crest?renderer->Crest->Sampler.get():renderer->Samplers->PPLinearClamp.get(),renderer->Crest?VK_IMAGE_LAYOUT_GENERAL:VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL)
+            .AddCombinedImageSampler(set,6,renderer->Textures->NullTextureView.get(),renderer->Samplers->PPLinearClamp.get(),VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL)
+            .AddCombinedImageSampler(set,7,renderer->Textures->NullTextureView.get(),renderer->Samplers->PPNearestRepeat.get(),VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL).Execute(renderer->Device.get());
 	}
 }
 

@@ -16,6 +16,9 @@ ShaderManager::ShaderManager(VulkanRenderDevice* renderer) : renderer(renderer)
     bool fullPrecisionLighting=commandline->GetArgInt("","--render-full-precision-lighting",0)!=0;
     bool earlyDepth=commandline->GetArgInt("","--render-opaque-early-depth",1)!=0;
     bool cullLighting=commandline->GetArgInt("","--render-cull-lighting",1)!=0;
+    bool heightFog=commandline->GetArgInt("","--render-height-fog",1)!=0;
+    bool rimLighting=commandline->GetArgInt("","--render-rim-light",1)!=0;
+    bool waterSSR=commandline->GetArgInt("","--render-ssr",1)!=0;
     LogMessage("RUNE_LIGHTING_CULL enabled="+std::to_string(cullLighting));
     LogMessage("RUNE_OPAQUE_EARLY_DEPTH enabled="+std::to_string(earlyDepth));
     LogMessage("RUNE_LIGHTING_PRECISION relaxed="+std::to_string(!fullPrecisionLighting));
@@ -25,6 +28,9 @@ ShaderManager::ShaderManager(VulkanRenderDevice* renderer) : renderer(renderer)
 		std::string defines = "#extension GL_EXT_nonuniform_qualifier : enable\n";
 		defines += fullPrecisionLighting ? "#define LIGHTP highp\n" : "#define LIGHTP mediump\n";
         if(cullLighting) defines += "#define CULL_LIGHTING\n";
+        if(heightFog) defines += "#define HEIGHT_FOG\n";
+        if(rimLighting) defines += "#define RIM_LIGHTING\n";
+        if(waterSSR) defines += "#define WATER_SSR\n";
         if(renderer->UniformShadowData)defines+="#define UNIFORM_SHADOW_DATA\n";
         if(commandline->GetArgInt("","--render-shadow-receivers",1)!=0) defines += "#define SHADOW_RECEIVER_BOUNDS\n";
 		if (noHit) defines += "#define NO_HIT_OUTPUT\n";

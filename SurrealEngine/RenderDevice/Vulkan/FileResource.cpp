@@ -185,10 +185,10 @@ std::string FileResource::readAllText(const std::string& filename)
             };
             layout(set=1, binding=2) uniform sampler2D dynamicShadow;
             layout(set=1, binding=3) uniform sampler2D waterReflection;
+            layout(set=1,binding=7)uniform sampler2D crestDepth;
             #ifdef CREST_WATER
             layout(set=1,binding=5)uniform sampler2DArray crestFoam;
             layout(set=1,binding=6)uniform sampler2D crestBackground;
-            layout(set=1,binding=7)uniform sampler2D crestDepth;
             #endif
             bool remastered() { return OpenRuneFixedRemastered || lightingCamera.w > 0.5; }
 
@@ -250,8 +250,9 @@ std::string FileResource::readAllText(const std::string& filename)
                 vec2 uv=tileOrigin+(q.xy*0.5+0.5)*tileSize;
                 float bias=0.00004+0.00005*(1.0-ndotl);
                 float refZ=q.z-bias;
-                // Per-pixel rotated 8-tap Poisson disk of bilinear gathers (32 samples)
-                // eliminates square shadow-texel staircases on bright snow surfaces.
+                // Contact-hardening shadows (PCSS): 4-tap rotated blocker search with
+                // fast early-out on unoccluded pixels, followed by variable-penumbra
+                // 8-tap rotated Poisson bilinear gather (32 samples).
                 float angle=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(0.06711056,0.00583715))))*6.2831853;
                 float cs=cos(angle),sn=sin(angle);
                 mat2 rot=mat2(cs,-sn,sn,cs);
@@ -261,7 +262,21 @@ std::string FileResource::readAllText(const std::string& filename)
                     vec2(-0.651784, 0.717887), vec2( 0.421003, 0.027070),
                     vec2(-0.817194,-0.271096), vec2( 0.196164,-0.838620)
                 );
-                float radius=2.75;
+                float blockerSum=0.0;
+                float blockerCount=0.0;
+                for(int b=0;b<4;++b) {
+                    vec2 buv=clamp(uv+(rot*poisson[b*2])*(texel*4.5),tileMin,tileMax);
+                    vec4 bd=textureGather(dynamicShadow,buv);
+                    vec4 occ=step(bd,vec4(refZ));
+                    blockerSum+=dot(bd,occ);
+                    blockerCount+=dot(vec4(1.0),occ);
+                }
+                if(blockerCount<0.5) return 1.0;
+                float avgBlocker=blockerSum/blockerCount;
+                // Convert depth separation into penumbra radius: crisp near feet/walls,
+                // smoothly softer farther from the caster.
+                float receiverDist=max(refZ-avgBlocker,0.0);
+                float radius=clamp(0.85+receiverDist*1600.0,0.85,5.25);
                 float visibility=0.0;
                 for(int t=0;t<8;++t) {
                     vec2 suv=clamp(uv+(rot*poisson[t])*(texel*radius),tileMin,tileMax);
@@ -351,6 +366,14 @@ std::string FileResource::readAllText(const std::string& filename)
                 return environmentDiffuse*(1.0-metal*0.85);
             }
 
+            LIGHTP float torchFlicker(vec3 lightPos, LIGHTP vec3 col)
+            {
+                if (col.r <= col.g * 1.15 || col.r <= col.b * 1.45) return 1.0;
+                float p = dot(lightPos, vec3(0.037, 0.053, 0.029));
+                float t = waterParameters.x;
+                return 1.0 + 0.055 * sin(t * 7.3 + p) + 0.035 * sin(t * 13.7 + p * 1.9);
+            }
+
             LIGHTP vec3 pixelLighting(LIGHTP vec3 albedo, out LIGHTP vec3 highlights)
             {
                 int index = textureBinds.y;
@@ -387,7 +410,7 @@ std::string FileResource::readAllText(const std::string& filename)
                             LIGHTP vec3 lightDir=L*inversesqrt(max(lensqr,1e-12));
                             int slot=int((uint(shadowIndex)>>(i*SHADOW_SLOT_BITS))&SHADOW_SLOT_MASK)-1;
                             LIGHTP float visibility=movingShadow(slot,meshPosition,N,lightDir);
-                            LIGHTP vec3 energy=light*falloff*visibility;
+                            LIGHTP vec3 energy=light*falloff*visibility*torchFlicker(positionRadius.xyz,light);
                             total+=energy*((flags & 131072u)!=0u ? abs(d) : max(d,0.0))*localLightBoost(v);
                             highlights+=materialHighlight(viewDirection,N,lightDir,energy*3.0,material,albedo)*max(d,0.0);
                         }
@@ -493,7 +516,7 @@ std::string FileResource::readAllText(const std::string& filename)
                         {
                             int slot=int((uint(meta.w)>>(i*SHADOW_SLOT_BITS))&SHADOW_SLOT_MASK)-1;
                             LIGHTP float visibility=movingShadow(slot,position,N,L/distance);
-                            LIGHTP vec3 energy=lightColor.rgb*falloff*wave*shadow*visibility;
+                            LIGHTP vec3 energy=lightColor.rgb*falloff*wave*shadow*visibility*torchFlicker(positionRadius.xyz,lightColor.rgb);
                             total+=energy*angle*localLightBoost(unitDistance);
                             LIGHTP vec3 facingN=dot(N,(OpenRuneFixedPbr || material.w>0.5)?viewDirection:L)>=0.0?N:-N;
                             highlights+=materialHighlight(viewDirection,facingN,L/distance,energy*2.0,material,albedo)*angle;
@@ -697,6 +720,28 @@ std::string FileResource::readAllText(const std::string& filename)
                     }
                     // From beneath the surface, transmit the scene above it;
                     // do not paint an unlit fake sky onto the water's underside.
+                    #ifdef WATER_SSR
+                    if(waterViewInfo.w>.5 && V.z>0.05) {
+                        vec2 ssrUV=gl_FragCoord.xy/vec2(textureSize(crestBackground,0));
+                        ivec2 ssrDepthSize=textureSize(crestDepth,0);
+                        float ign=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(0.06711056,0.00583715))));
+                        vec2 rayStep=vec2(gradient.x*0.018,-0.026-abs(gradient.y)*0.010);
+                        vec2 curUV=ssrUV+rayStep*(0.5+ign);
+                        for(int s=0;s<8;++s) {
+                            if(curUV.x<=0.01||curUV.x>=0.99||curUV.y<=0.01||curUV.y>=0.99) break;
+                            ivec2 dp=clamp(ivec2(curUV*vec2(ssrDepthSize)),ivec2(0),ssrDepthSize-1);
+                            float sd=texelFetch(crestDepth,dp,0).r;
+                            if(sd<0.9992 && sd<gl_FragCoord.z-0.0002) {
+                                vec3 hitCol=texture(crestBackground,curUV).rgb;
+                                float edgeFade=smoothstep(0.01,0.12,curUV.x)*smoothstep(0.99,0.88,curUV.x)*smoothstep(0.01,0.14,curUV.y);
+                                float distFade=1.0-float(s)/8.0;
+                                sky=mix(sky,hitCol,clamp(edgeFade*distFade*0.72,0.0,0.72));
+                                break;
+                            }
+                            curUV+=rayStep;
+                        }
+                    }
+                    #endif
                     if(waterViewInfo.w>.5 && V.z<0.0)fresnel*=.20;
                     vec3 waterColor=mix(refracted,sky,fresnel)+lamp*sparkle*(.35+brightness*.7);
                     #else
@@ -813,6 +858,16 @@ std::string FileResource::readAllText(const std::string& filename)
                 if(remasteredShading)
                 {
                     outColor.rgb+=highlights;
+                    #ifdef RIM_LIGHTING
+                    if ((flags & 65536u) != 0u)
+                    {
+                        vec3 rimV = normalize(lightingCamera.xyz - meshPosition);
+                        vec3 rimN = normalize(meshNormal);
+                        float rim = pow(1.0 - clamp(abs(dot(rimN, rimV)), 0.0, 1.0), 3.2);
+                        vec3 rimTint = max(highlights * 1.4 + environmentDiffuse * 0.65, vec3(0.09, 0.08, 0.07));
+                        outColor.rgb += rimTint * (rim * 0.24);
+                    }
+                    #endif
                     vec3 excess=max(outColor.rgb-vec3(0.65),vec3(0));
                     outColor.rgb=min(outColor.rgb,vec3(0.65))+0.55*(1.0-exp(-excess/0.55));
                 }
@@ -862,6 +917,22 @@ std::string FileResource::readAllText(const std::string& filename)
 					outColor.rgb = fogcolor.rgb + outColor.rgb * (1.0 - fogcolor.a);
 				}
 
+				#ifdef HEIGHT_FOG
+				if (remasteredShading && !water && (flags & (262144u | 1048576u)) != 1048576u && ((flags & 1u) != 0u || (flags & 65536u) != 0u))
+				{
+					float fogDist = length(meshPosition - lightingCamera.xyz);
+					if (fogDist > 300.0 && fogDist < 9000.0)
+					{
+						float heightAboveFloor = max(meshPosition.z - (lightingCamera.z - 64.0), 0.0);
+						float heightFalloff = exp(-heightAboveFloor * 0.0045);
+						float distFactor = smoothstep(300.0, 2600.0, fogDist);
+						float fogAmount = clamp(distFactor * heightFalloff * 0.36, 0.0, 0.36);
+						vec3 fogTint = mix(vec3(0.07, 0.10, 0.14), max(environmentDiffuse, vec3(0.05, 0.07, 0.10)) * 0.65, 0.55);
+						outColor.rgb = mix(outColor.rgb, fogTint, fogAmount);
+					}
+				}
+				#endif
+
 				#if defined(ALPHATEST)
 				if (outColor.a < 0.5) discard;
 				#endif
@@ -872,6 +943,23 @@ std::string FileResource::readAllText(const std::string& filename)
                 // Premultiplied actor opacity, after fog and texture alpha testing.
 				// Masked texels stay holes even when the whole actor is fading.
 				if ((flags & 128) != 0) outColor *= clamp(texCoord4.x, 0.0, 1.0);
+				// Soft particles: smoothly fade translucent fire/smoke/mist billboards
+				// near solid world geometry using the captured opaque scene depth.
+				if (remasteredShading && !water && (flags & (262144u | 1048576u)) == 1048576u)
+				{
+					ivec2 depthSize = textureSize(crestDepth, 0);
+					if (depthSize.x > 1 && depthSize.y > 1)
+					{
+						vec2 suv = clamp(gl_FragCoord.xy / vec2(depthSize), vec2(0.0), vec2(1.0));
+						float bgDepth = texture(crestDepth, suv).r;
+						if (bgDepth < 0.9999 && bgDepth > gl_FragCoord.z)
+						{
+							float zBg = 1.0 / max(1.0000305 - (bgDepth - 0.1) / 0.9, 0.000031);
+							float zPart = 1.0 / max(1.0000305 - (gl_FragCoord.z - 0.1) / 0.9, 0.000031);
+							outColor *= clamp((zBg - zPart) / 24.0, 0.0, 1.0);
+						}
+					}
+				}
                 #ifndef NO_DISCARD
 				if ((flags & 256) != 0)
 				{
@@ -1108,6 +1196,41 @@ std::string FileResource::readAllText(const std::string& filename)
 			vec3 colorCorrect(vec3 c) { return c; }
 			#endif
 
+			vec3 acesFilmic(vec3 x)
+			{
+				const float a = 2.51;
+				const float b = 0.03;
+				const float c = 2.43;
+				const float d = 0.59;
+				const float e = 0.14;
+				return clamp((x * (a * x + b)) / (x * (c * x + d) + e), 0.0, 1.0);
+			}
+
+			vec3 screenSpaceGodRays(vec2 uv, float strength)
+			{
+				if (strength <= 0.001) return vec3(0.0);
+				// Radial scattering from bright upper-sky/sun/torch pixels with IGN jitter.
+				const vec2 lightPos = vec2(0.5, 0.18);
+				float radialFade = 1.0 - smoothstep(0.12, 0.85, length((uv - lightPos) * vec2(1.25, 1.0)));
+				if (radialFade <= 0.001) return vec3(0.0);
+				vec2 delta = (uv - lightPos) * (0.38 / 5.0);
+				float ign = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
+				vec2 sampleUv = uv - delta * ign;
+				vec3 accum = vec3(0.0);
+				float decay = 1.0;
+				for (int i = 0; i < 5; i++)
+				{
+					sampleUv -= delta;
+					vec2 cuv = clamp(sampleUv, SourceSize.xy * 0.5, vec2(1.0) - SourceSize.xy * 0.5);
+					vec3 s = texture(texSampler, cuv).rgb;
+					float luma = dot(s, vec3(0.2126, 0.7152, 0.0722));
+					float bright = smoothstep(0.74, 1.08, luma);
+					accum += s * (bright * decay);
+					decay *= 0.80;
+				}
+				return accum * (strength * 0.18 * radialFade);
+			}
+
 			void main()
 			{
 				vec3 coord = vec3(texCoord, 1.0);
@@ -1126,7 +1249,25 @@ std::string FileResource::readAllText(const std::string& filename)
 				#ifdef AMBIENT_OCCLUSION
 				color *= ambientVisibility(sampleCoord);
 				#endif
+				if (Underwater.w > 0.001)
+					color += screenSpaceGodRays(sampleCoord, Underwater.w);
+				if (Underwater.y > 0.001)
+				{
+					float ct = Underwater.x;
+					float caust = sin(texCoord.x * 26.0 + ct * 2.1 + sin(texCoord.y * 19.0 - ct * 1.6))
+					            * sin(texCoord.y * 22.0 - ct * 1.9 + cos(texCoord.x * 17.0 + ct * 1.3));
+					float shimmer = pow(clamp(0.5 + 0.5 * caust, 0.0, 1.0), 3.0);
+					color += vec3(0.05, 0.14, 0.17) * (shimmer * Underwater.y * 0.42);
+				}
 				color = liftShadows(gammaCorrect(colorCorrect(color)));
+				if (Underwater.z > 0.001)
+				{
+					vec3 lin = pow(max(color, vec3(0.0)), vec3(2.2));
+					vec3 mapped = pow(acesFilmic(lin * 1.08), vec3(1.0 / 2.2));
+					color = mix(color, mapped, clamp(Underwater.z, 0.0, 1.0));
+					float vig = 1.0 - smoothstep(0.55, 1.32, length((texCoord - 0.5) * vec2(1.12, 1.0))) * (0.14 * clamp(Underwater.z, 0.0, 1.0));
+					color *= vig;
+				}
 			#if defined(HDR_MODE)
 				outColor = vec4(linearHdr(color), 1.0f);
 			#else
@@ -1158,7 +1299,13 @@ std::string FileResource::readAllText(const std::string& filename)
 
 			void main()
 			{
-				outColor = vec4(max(texture(texSampler, texCoord).rgb - Threshold, 0.0) * Intensity, 0.0);
+				vec3 c = texture(texSampler, texCoord).rgb;
+				float br = max(c.r, max(c.g, c.b));
+				float knee = max(Threshold * 0.35, 0.001);
+				float soft = clamp(br - Threshold + knee, 0.0, 2.0 * knee);
+				soft = (soft * soft) / (4.0 * knee);
+				float contrib = max(soft, br - Threshold) / max(br, 0.0001);
+				outColor = vec4(c * contrib * Intensity, 0.0);
 			}
 		)";
 	}

@@ -20,6 +20,7 @@
 #include "Packages/Extension/Windows/UViewportWindow.h"
 #include "Packages/Extension/Windows/TabGroup/URootWindow.h"
 #include <cstring>
+#include <future>
 
 void RenderSubsystem::DrawScene()
 {
@@ -283,6 +284,37 @@ void RenderSubsystem::DrawScene()
                 }
             }
 
+            static const bool parallelShadows = commandline->GetArgInt("", "--render-parallel-shadows", 1) != 0;
+            std::array<VisibleFrame, RuneShadows::Capacity> shadowFrames;
+            std::vector<int> dirtySlots;
+            dirtySlots.reserve(RuneShadows::Capacity);
+            for (int slot = 0; slot < RuneShadows::Capacity; ++slot)
+                if (ShadowLights[slot] && slotDirty[slot]) dirtySlots.push_back(slot);
+
+            if (parallelShadows && dirtySlots.size() >= 2)
+            {
+                std::vector<std::future<void>> tasks;
+                tasks.reserve(dirtySlots.size() - 1);
+                for (size_t i = 1; i < dirtySlots.size(); ++i)
+                {
+                    int slot = dirtySlots[i];
+                    vec3 lpos = ShadowLights[slot]->Location();
+                    vec3 aim = ShadowAimTargets[slot];
+                    float rad = slotRadius[slot];
+                    tasks.push_back(std::async(std::launch::async, [&, slot, lpos, aim, rad]() {
+                        shadowFrames[slot].ProcessShadow(lpos, aim, rad, &shadowCasters);
+                    }));
+                }
+                int slot0 = dirtySlots[0];
+                shadowFrames[slot0].ProcessShadow(ShadowLights[slot0]->Location(), ShadowAimTargets[slot0], slotRadius[slot0], &shadowCasters);
+                for (auto& t : tasks) t.get();
+            }
+            else
+            {
+                for (int slot : dirtySlots)
+                    shadowFrames[slot].ProcessShadow(ShadowLights[slot]->Location(), ShadowAimTargets[slot], slotRadius[slot], &shadowCasters);
+            }
+
             for(int slot=0;slot<RuneShadows::Capacity;++slot)
             {
                 UActor* light=ShadowLights[slot];
@@ -292,8 +324,7 @@ void RenderSubsystem::DrawScene()
                     Device->KeepLightShadow(slot, cachedShadows[slot].worldToShadow, light->Location(), engine->CameraLocation, strengths[slot]);
                     continue;
                 }
-                VisibleFrame shadow; float radius = slotRadius[slot];
-                shadow.ProcessShadow(light->Location(),ShadowAimTargets[slot],radius,&shadowCasters);
+                VisibleFrame& shadow = shadowFrames[slot]; float radius = slotRadius[slot];
                 if(Device->BeginLightShadow(&shadow.Frame,light->Location(),engine->CameraLocation,radius,slot))
                 {
                     Device->SetLightShadowStrength(slot,strengths[slot]);

@@ -10,18 +10,58 @@
 #include "Packages/Core/UFunction.h"
 #include "VM/ExpressionValue.h"
 #include "Utils/Logger.h"
+#include "Utils/CommandLine.h"
 #ifdef OPENRUNE_ENABLE_NETWORK
 #include "RuneNetwork.h"
 #endif
 #include <exception>
+#include <cmath>
 
 namespace RuneFeedback {
 namespace {
 thread_local int damageDepth=0;
+float hitstopRemaining=0.0f;
+float shakeAmplitude=0.0f;
+float shakePhase=0.0f;
 UPlayerPawn* Local() {return engine&&engine->LaunchInfo.IsRune()&&engine->viewport?engine->viewport->Actor():nullptr;}
 bool IsLocal(UObject* obj) {return obj&&obj==Local();}
 }
+float HitstopScale(float realDt) {
+    static const bool enabled = commandline->GetArgInt("", "--combat-hitstop", 1) != 0;
+    if (!enabled || CombatImpactMode.load() < 2 || !engine || engine->NetworkClient || engine->NetworkAuthority || hitstopRemaining <= 0.0f)
+        return 1.0f;
+    hitstopRemaining = std::max(0.0f, hitstopRemaining - std::clamp(realDt, 0.0f, 0.05f));
+    return 0.08f;
+}
+void ApplyCameraShake(float realDt, vec3& camLoc, Rotator& camRot) {
+    static const bool enabled = commandline->GetArgInt("", "--combat-shake", 1) != 0;
+    if (!enabled || CombatImpactMode.load() < 1 || shakeAmplitude <= 0.005f) { shakeAmplitude = 0.0f; return; }
+    float dt = std::clamp(realDt, 0.0f, 0.05f);
+    shakePhase += dt * 62.0f;
+    float s1 = std::sin(shakePhase);
+    float s2 = std::cos(shakePhase * 1.37f);
+    float offset = shakeAmplitude * 2.8f;
+    camLoc.z += s1 * offset;
+    camRot.Pitch += int(s1 * shakeAmplitude * 165.0f);
+    camRot.Roll += int(s2 * shakeAmplitude * 210.0f);
+    shakeAmplitude *= std::exp(-dt * 16.0f);
+}
 void Emit(GameFeedback::Event event,float strength) {
+    float clamped = std::clamp(strength, 0.0f, 1.0f);
+    if (event == GameFeedback::Event::WeaponHit) {
+        hitstopRemaining = std::max(hitstopRemaining, 0.026f + clamped * 0.022f);
+        shakeAmplitude = std::min(1.0f, std::max(shakeAmplitude, 0.35f + clamped * 0.55f));
+    } else if (event == GameFeedback::Event::Bash || event == GameFeedback::Event::Kick) {
+        hitstopRemaining = std::max(hitstopRemaining, 0.032f + clamped * 0.018f);
+        shakeAmplitude = std::min(1.0f, std::max(shakeAmplitude, 0.45f + clamped * 0.50f));
+    } else if (event == GameFeedback::Event::ShieldBlock) {
+        hitstopRemaining = std::max(hitstopRemaining, 0.022f);
+        shakeAmplitude = std::min(1.0f, std::max(shakeAmplitude, 0.30f + clamped * 0.35f));
+    } else if (event == GameFeedback::Event::Damage) {
+        shakeAmplitude = std::min(1.0f, std::max(shakeAmplitude, 0.40f + clamped * 0.55f));
+    } else if (event == GameFeedback::Event::Landing && clamped > 0.35f) {
+        shakeAmplitude = std::min(1.0f, std::max(shakeAmplitude, clamped * 0.35f));
+    }
     if(GameFeedback::Emit(event,strength)&&Trace.load())
         LogMessage("RUNE_FEEDBACK event="+std::to_string(int(event))+" strength="+std::to_string(strength));
 }

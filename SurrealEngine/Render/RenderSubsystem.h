@@ -1,5 +1,6 @@
 #pragma once
 
+#include <atomic>
 #include "VisibleFrame.h"
 #include "ShadowSettings.h"
 #include "ShadowTransitions.h"
@@ -47,7 +48,7 @@ public:
 	bool ShowCollisionDebug = false;
 
 	int TextureFrameCounter = 0;
-	int FrameCounter = 0;
+	std::atomic<int> FrameCounter{ 0 };
 
 	vec3* GetTempVertexBuffer(size_t count)
 	{

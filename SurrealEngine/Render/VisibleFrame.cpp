@@ -4,6 +4,7 @@
 #include "VisibleSnow.h"
 #include "VisibleRuneBlood.h"
 #include "VisibleRuneBash.h"
+#include "VisibleRuneWeaponTrails.h"
 #include "VisibleRuneBreath.h"
 #include "RuneLeg.h"
 #include "VisibleFrame.h"
@@ -178,7 +179,9 @@ void VisibleFrame::ProcessNodeSurface(BspNode* node, bool front)
 	const BspSurface& surface = model->Surfaces[node->Surf];
 
 	int numverts = node->NumVertices;
-	vec3* points = engine->render->GetTempVertexBuffer(numverts);
+	vec3 stackPoints[64];
+	std::vector<vec3> heapPoints;
+	vec3* points = numverts <= 64 ? stackPoints : (heapPoints.resize(numverts), heapPoints.data());
 	BspVert* v = &model->Vertices[node->VertPool];
 	if (MirrorFlag)
 	{
@@ -374,6 +377,15 @@ void VisibleFrame::Draw()
     EffectQuadBudget=192;
 	DrawPortals();
 	DrawOpaqueNodes();
+	if (!ShadowView && engine && engine->LaunchInfo.IsRune() && Actors.size() >= 4)
+	{
+		Array<UActor*> skelActors;
+		skelActors.reserve(Actors.size());
+		for (const auto& vis : Actors)
+			if (vis.Type == DT_Mesh && vis.Actor) skelActors.push_back(vis.Actor);
+		if (skelActors.size() >= 4)
+			USkelModel::PreSkinActors(skelActors);
+	}
 	DrawOpaqueActors();
     if(PortalDepth==0 && Device->UsesCrestWater()) {
         bool hasWater=false;float height=0;
@@ -391,6 +403,7 @@ void VisibleFrame::Draw()
     RuneBloodPresentation::Draw(this);
     RuneGore::Draw(this);
     RuneBashPresentation::Draw(this);
+    RuneWeaponTrailPresentation::Draw(this);
     RuneBreathPresentation::Draw(this);
     RuneLeg::Draw(this);
 	SortTranslucent();

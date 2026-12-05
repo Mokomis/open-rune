@@ -25,13 +25,13 @@ final class RuneMenuSections {
     case "camera":return new String[]{"fov","wideView"};
     case "lighting":return new String[]{"pixelLighting","materialLighting","environmentProbes","ambientOcclusion","shadowLights"};
     case "textures":return new String[]{"texturePack","filter","materialMaps","detail","depth"};
-    case "effects":return new String[]{"bloom","sharp","shadow","fireEffects","gore","snow","water"};
+    case "effects":return new String[]{"bloom","cinematicPost","sharp","shadow","fireEffects","gore","snow","water"};
     case "volume":return new String[]{"master","music","effects"};
     case "soundEffects":return new String[]{"soundRemaster"};
     case "spatial":return new String[]{"environment","hrtf"};
     case "input":return new String[]{"sensitivity","invert"};
     case "touch":return new String[]{"touch","opacity"};
-    case "vibration":return new String[]{"rumble","rumbleOutput","rumbleStrength"};
+    case "vibration":return new String[]{"rumble","rumbleOutput","rumbleStrength","combatImpact"};
     case "hud":return new String[]{"hud","counter","playerNames"};
     case "campaign":return new String[]{"difficulty"};
     case "combat":return new String[]{};

@@ -98,6 +98,7 @@ public:
 		const Array<UTexture*>* Textures = nullptr;
 	};
 	const SkelPreparedView* PrepareMeshView(int variant, NameString sequence, float frame, UActor* actor = nullptr);
+	static void PreSkinActors(const Array<UActor*>& actors);
 	void PrepareMesh(int variant, NameString sequence, float frame, UActor* actor = nullptr);
 	void ValidateAnimations() const;
 

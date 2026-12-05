@@ -33,6 +33,7 @@ final class RuneSettings {
         add("fov","Field of view","Base horizontal view at 4:3. Wider screens expand the sides automatically.",null,90);
         add("wideView","Widescreen framing","Automatic preserves vertical visibility as the screen gets wider.",new String[]{"Original","Automatic"},1);
         add("bloom","Bloom & color","Subtle highlight glow and warmer color tuning.",new String[]{"Original","Enhanced"},1);
+        add("cinematicPost","Cinematic post-processing","ACES filmic tone mapping, screen-space god rays, subtle vignette, and underwater caustics in Remastered lighting.",SWITCH,1);
         add("fireEffects","Fire & combat effects","Fuller flames, rising embers and motion-aligned sparks, debris and blood droplets. Includes outdoor breath for living characters. Cosmetic only, with a shared particle budget.",new String[]{"Original","Enhanced"},1);
         add("gore","Gore presentation","Enhanced adds cosmetic tumbling fragments, wound shading, impact blood and corpse settling. Pickupable limbs and match rules stay unchanged.",new String[]{"Original","Enhanced"},1);
         add("snow","Snowfall override","Automatic follows changing outdoor weather; multiplayer follows the host. Always Off disables snowfall. Other choices force a local snow level without changing anyone else. Roofs provide shelter.",new String[]{"Automatic","Always Off","Always Light","Always Heavy"},0);
@@ -61,6 +62,7 @@ final class RuneSettings {
         add("rumble","Rumble","Impact feedback on supported controllers or devices.",SWITCH,1);
         add("rumbleStrength","Rumble intensity","Without strength control, weaker feedback uses shorter pulses.",null,65);
         add("rumbleOutput","Vibration output","Automatic prefers the active controller, then the device vibrator.",new String[]{"Automatic","Controller","Device"},0);
+        add("combatImpact","Combat impact feel","Adds subtle camera kick and brief melee hitstop on confirmed hits and shield blocks. Multiplayer keeps hitstop off.",new String[]{"Off","Shake only","Full"},2);
         add("opacity","Control opacity","Adjust the visibility of the on-screen controls.",new String[]{"35%","50%","65%","80%","100%"},2);
         add("counter","Show FPS","Displays engine FPS; actual display timing is measured separately.",SWITCH,1);
         add("networkDiagnostics","Network diagnostics","Multiplayer frame times, acknowledged round-trip time, snapshot gaps and transport timeouts. Timeouts are not a packet-loss measurement.",SWITCH,0);
@@ -177,7 +179,7 @@ final class RuneSettings {
             comparing=false;
             if(item.value>0)prefs.edit().putInt("menu.textureWipQuality",item.value).apply();
         }
-        if(key.equals("fireEffects")||key.equals("snow")||key.equals("gore"))comparing=false;
+        if(key.equals("fireEffects")||key.equals("cinematicPost")||key.equals("snow")||key.equals("gore"))comparing=false;
         if(key.equals("bloom")||key.equals("sharp")||key.equals("filter")||key.equals("shadow")||key.equals("pixelLighting")||key.equals("detail")||key.equals("depth")||key.equals("environment")||key.equals("hrtf"))comparing=false;
         if(listener!=null) listener.changed(key);
     }
