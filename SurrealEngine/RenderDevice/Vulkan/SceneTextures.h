@@ -37,6 +37,12 @@ public:
 	std::unique_ptr<VulkanImage> PPHitBuffer;
 	std::unique_ptr<VulkanBuffer> StagingHitBuffer;
 
+	// Half-resolution bilateral SSAO buffer (R = visibility, G = linear depth)
+	std::unique_ptr<VulkanImage> AoImage;
+	std::unique_ptr<VulkanImageView> AoImageView;
+	int AoWidth = 0;
+	int AoHeight = 0;
+
 	// Size of the scene framebuffer
 	int Width = 0;
 	int Height = 0;

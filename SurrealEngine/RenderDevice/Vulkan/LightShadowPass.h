@@ -151,12 +151,19 @@ vec4 VulkanRenderDevice::GetMaterialResponse(TextureInfo* info)
     if (info->Texture->package) name += " " + info->Texture->package->GetPackageName().ToString();
     for (char& c : name) c = (char)std::tolower((unsigned char)c);
     auto has = [&](const char* word) { return name.find(word) != std::string::npos; };
-    // Conservative material presets, not authored PBR maps. Unknown skins stay
-    // rough; never infer polished metal from albedo brightness alone.
+    // Pseudo-PBR material presets. Unknown skins stay rough; neutral armor/steel
+    // regions on character skins are modulated per-texel in the shader.
     vec4 response(0.10f, 20.0f, 0.0f, 0.0f);
-    if (has("metal") || has("steel") || has("iron") || has("axe") || has("sword") || has("hammer") || has("blade") || has("shield"))
-        response = vec4(0.70f, 48.0f, 0.45f, 0.0f);
-    else if (has("water") || has("wet")) response = vec4(0.5f, 64.0f, 0.0f, 0.0f);
-    else if (has("wood")) response = vec4(0.06f, 12.0f, 0.0f, 0.0f);
+    if (has("metal") || has("steel") || has("iron") || has("axe") || has("sword") || has("hammer") || has("blade") || has("shield") ||
+        has("armor") || has("armour") || has("mail") || has("chain") || has("helm") || has("gold") || has("brass") || has("bronze") ||
+        has("copper") || has("silver") || has("grate") || has("gate") || has("spike") || has("spear") || has("mace") || has("dagger") ||
+        has("brazier") || has("lantern") || has("goblet") || has("chalice") || has("plate") || has("rivet") || has("anvil") || has("forge"))
+        response = vec4(0.82f, 52.0f, 0.50f, 0.0f);
+    else if (has("water") || has("wet") || has("ice") || has("glacier") || has("frost") || has("crystal") || has("marble") || has("obsidian") || has("gem"))
+        response = vec4(0.58f, 68.0f, 0.04f, 0.0f);
+    else if (has("ragnar") || has("goblin") || has("viking") || has("dwarf") || has("sark") || has("loki") || has("odin") || has("thor"))
+        response = vec4(0.28f, 28.0f, 0.06f, 0.0f);
+    else if (has("wood") || has("plank") || has("timber") || has("barrel") || has("crate"))
+        response = vec4(0.06f, 12.0f, 0.0f, 0.0f);
     return MaterialCache.emplace(info->CacheID, response).first->second;
 }

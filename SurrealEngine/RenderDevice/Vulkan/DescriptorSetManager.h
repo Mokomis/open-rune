@@ -58,6 +58,7 @@ public:
 
 	VulkanDescriptorSet* GetBindlessSet() { return Textures.BindlessSet.get(); }
 	VulkanDescriptorSet* GetPresentSet() { return Present.Set.get(); }
+	VulkanDescriptorSet* GetSsaoSet() { return Ssao.Set.get(); }
 	VulkanDescriptorSet* GetBloomPPImageSet() { return Bloom.PPImageSet.get(); }
 	VulkanDescriptorSet* GetBloomVTextureSet(int level) { return Bloom.VTextureSets[level].get(); }
 	VulkanDescriptorSet* GetBloomHTextureSet(int level) { return Bloom.HTextureSets[level].get(); }
@@ -70,6 +71,7 @@ public:
 	VulkanDescriptorSetLayout* GetTextureBindlessLayout() { return Textures.BindlessLayout.get(); }
 	VulkanDescriptorSetLayout* GetMeshLightLayout() { return MeshLightLayout.get(); }
 	VulkanDescriptorSetLayout* GetPresentLayout() { return Present.Layout.get(); }
+	VulkanDescriptorSetLayout* GetSsaoLayout() { return Ssao.Layout.get(); }
 	VulkanDescriptorSetLayout* GetBloomLayout() { return Bloom.Layout.get(); }
 
 private:
@@ -79,6 +81,8 @@ private:
 	void CreateBindlessTextureSet();
 	void CreatePresentLayout();
 	void CreatePresentSet();
+	void CreateSsaoLayout();
+	void CreateSsaoSet();
 	void CreateBloomLayout();
 	void CreateBloomSets();
 
@@ -100,6 +104,13 @@ private:
 		std::unique_ptr<VulkanDescriptorPool> Pool;
 		std::unique_ptr<VulkanDescriptorSet> Set;
 	} Present;
+
+	struct
+	{
+		std::unique_ptr<VulkanDescriptorSetLayout> Layout;
+		std::unique_ptr<VulkanDescriptorPool> Pool;
+		std::unique_ptr<VulkanDescriptorSet> Set;
+	} Ssao;
 
 	struct
 	{

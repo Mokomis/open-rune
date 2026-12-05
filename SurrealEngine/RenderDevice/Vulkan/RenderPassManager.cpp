@@ -84,6 +84,8 @@ RenderPassManager::RenderPassManager(VulkanRenderDevice* renderer) : renderer(re
 	CreateScreenshotPipeline();
 	CreateBloomPipelineLayout();
 	CreateBloomPipeline();
+	CreateSsaoPipelineLayout();
+	CreateSsaoPipeline();
     LogPipelineTiming("initial", start);
 }
 
@@ -164,6 +166,15 @@ void RenderPassManager::CreateBloomPipelineLayout()
 		.AddSetLayout(renderer->DescriptorSets->GetBloomLayout())
 		.AddPushConstantRange(VK_SHADER_STAGE_FRAGMENT_BIT, 0, sizeof(BloomPushConstants))
 		.DebugName("BloomPipelineLayout")
+		.Create(renderer->Device.get());
+}
+
+void RenderPassManager::CreateSsaoPipelineLayout()
+{
+	Ssao.PipelineLayout = PipelineLayoutBuilder()
+		.AddSetLayout(renderer->DescriptorSets->GetSsaoLayout())
+		.AddPushConstantRange(VK_SHADER_STAGE_FRAGMENT_BIT, 0, sizeof(PresentPushConstants))
+		.DebugName("SsaoPipelineLayout")
 		.Create(renderer->Device.get());
 }
 
@@ -621,4 +632,20 @@ void RenderPassManager::CreateBloomPipeline()
 		.RenderPass(Postprocess.RenderPass.get())
 		.DebugName("Bloom.BlurHorizontal")
 		.Cache(CachedPipelines()).Create(renderer->Device.get());
+}
+
+void RenderPassManager::CreateSsaoPipeline()
+{
+	for (int i = 0; i < 2; i++)
+	{
+		Ssao.Pipeline[i] = GraphicsPipelineBuilder()
+			.AddVertexShader(renderer->Shaders->Postprocess.VertexShader)
+			.AddFragmentShader(renderer->Shaders->Postprocess.FragmentSsaoShader[i])
+			.AddDynamicState(VK_DYNAMIC_STATE_VIEWPORT)
+			.AddDynamicState(VK_DYNAMIC_STATE_SCISSOR)
+			.Layout(Ssao.PipelineLayout.get())
+			.RenderPass(Postprocess.RenderPass.get())
+			.DebugName(i == 0 ? "SsaoPipeline" : "SsaoPipelineMS")
+			.Cache(CachedPipelines()).Create(renderer->Device.get());
+	}
 }

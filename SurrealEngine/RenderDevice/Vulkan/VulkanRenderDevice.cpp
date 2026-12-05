@@ -263,6 +263,7 @@ VulkanRenderDevice::~VulkanRenderDevice()
 	WaterView.reset(); WaterImage.reset();
     ShadowView.reset(); ShadowImage.reset(); ShadowSampler.reset();
     StaticBspShadow.vertexBuffer.reset(); StaticBspShadow.ranges.clear(); StaticBspShadow.model = nullptr;
+    StaticBspSurfaceCache.clear();
 	Device.reset();
 }
 
@@ -982,6 +983,32 @@ void VulkanRenderDevice::DrawComplexSurface(SceneNode* Frame, SurfaceInfo& Surfa
 	auto alloc = ReserveVertices(vcount, icount);
 	if (alloc.vptr)
 	{
+        const bool canCacheStaticSurf = surfaceLight && Surface.LightMap && !Surface.LightMap->bRealtimeChanged && !crestSurface && !Facet.SkyboxSurface &&
+            !(PolyFlags & (PF_AutoUPan | PF_AutoVPan | PF_SmallWavy | PF_BigWavy)) && Facet.VertexCount >= 3 && Facet.VertexCount <= 64;
+        StaticBspSurfaceEntry* cachedSurf = nullptr;
+        bool cacheHit = false;
+        if (canCacheStaticSurf)
+        {
+            uint64_t key = Surface.LightMap->CacheID ^ (uint64_t(Facet.VertexCount) << 48);
+            uint64_t ghash = uint64_t(std::bit_cast<uint32_t>(Facet.Vertices[0].x)) ^
+                (uint64_t(std::bit_cast<uint32_t>(Facet.Vertices[0].y)) << 16) ^
+                (uint64_t(std::bit_cast<uint32_t>(Facet.Vertices[0].z)) << 32) ^
+                (uint64_t(std::bit_cast<uint32_t>(UPan)) << 8) ^
+                (uint64_t(std::bit_cast<uint32_t>(VPan)) << 24);
+            auto it = StaticBspSurfaceCache.find(key);
+            if (it != StaticBspSurfaceCache.end() && it->second.vertexCount == Facet.VertexCount && it->second.geomHash == ghash)
+            {
+                cachedSurf = &it->second;
+                cacheHit = true;
+            }
+            else if (StaticBspSurfaceCache.size() < 16384)
+            {
+                auto& entry = StaticBspSurfaceCache[key];
+                entry.vertexCount = Facet.VertexCount;
+                entry.geomHash = ghash;
+                cachedSurf = &entry;
+            }
+        }
         if (surfaceLight)
         {
             MeshLightPacket packet{};
@@ -998,33 +1025,77 @@ void VulkanRenderDevice::DrawComplexSurface(SceneNode* Frame, SurfaceInfo& Surfa
             // BSP geometry has a constant texture basis. Deriving it once also
             // keeps normal-map orientation independent of parallax UV offsets.
             vec3 normal=surfaceLight->Normal;
-            if(std::abs(UMult)>1e-12f && std::abs(VMult)>1e-12f) {
-                vec3 tangent=surfaceLight->U*(LMUMult/UMult);
-                vec3 rawB=surfaceLight->V*(LMVMult/VMult);
-                tangent-=normal*dot(normal,tangent);
-                float len2=dot(tangent,tangent);
-                if(std::isfinite(len2) && len2>1e-12f) {
-                    tangent/=std::sqrt(len2);
-                    vec3 bitangent=cross(normal,tangent);
-                    if(dot(bitangent,rawB)<0)bitangent=-bitangent;
-                    packet.SurfaceTangent=vec4(tangent,0);
-                    packet.SurfaceBitangent=vec4(bitangent,1);
+            if (cacheHit)
+            {
+                if (cachedSurf->hasTangent)
+                {
+                    packet.SurfaceTangent = vec4(cachedSurf->tangent, 0);
+                    packet.SurfaceBitangent = vec4(cachedSurf->bitangent, 1);
                 }
+            }
+            else
+            {
+                bool hasT = false;
+                vec3 tVec(0.0f), bVec(0.0f);
+                if(std::abs(UMult)>1e-12f && std::abs(VMult)>1e-12f) {
+                    vec3 tangent=surfaceLight->U*(LMUMult/UMult);
+                    vec3 rawB=surfaceLight->V*(LMVMult/VMult);
+                    tangent-=normal*dot(normal,tangent);
+                    float len2=dot(tangent,tangent);
+                    if(std::isfinite(len2) && len2>1e-12f) {
+                        tangent/=std::sqrt(len2);
+                        vec3 bitangent=cross(normal,tangent);
+                        if(dot(bitangent,rawB)<0)bitangent=-bitangent;
+                        tVec=tangent; bVec=bitangent; hasT=true;
+                        packet.SurfaceTangent=vec4(tangent,0);
+                        packet.SurfaceBitangent=vec4(bitangent,1);
+                    }
+                }
+                if (cachedSurf) { cachedSurf->tangent = tVec; cachedSurf->bitangent = bVec; cachedSurf->hasTangent = hasT; }
             }
             int contactMask=0;
             // Bound the shader's reconstructed receiver positions once in a stack buffer.
             vec3 stackWorldPts[64];
             std::vector<vec3> heapWorldPts;
-            vec3* worldPts = Facet.VertexCount <= 64 ? stackWorldPts : (heapWorldPts.resize(Facet.VertexCount), heapWorldPts.data());
+            vec3* worldPts = nullptr;
             vec3 boundsMin(1e30f), boundsMax(-1e30f);
-            for(int v=0;v<Facet.VertexCount;++v) {
-                float u=(dot(Facet.MapCoords.XAxis,Facet.Vertices[v])-LMUPan)*LMUMult;
-                float vv=(dot(Facet.MapCoords.YAxis,Facet.Vertices[v])-LMVPan)*LMVMult;
-                vec3 point=surfaceLight->Origin+surfaceLight->U*u+surfaceLight->V*vv;
-                worldPts[v]=point;
-                boundsMin.x=std::min(boundsMin.x,point.x); boundsMax.x=std::max(boundsMax.x,point.x);
-                boundsMin.y=std::min(boundsMin.y,point.y); boundsMax.y=std::max(boundsMax.y,point.y);
-                boundsMin.z=std::min(boundsMin.z,point.z); boundsMax.z=std::max(boundsMax.z,point.z);
+            if (cacheHit)
+            {
+                worldPts = cachedSurf->worldPts.data();
+                boundsMin = cachedSurf->boundsMin;
+                boundsMax = cachedSurf->boundsMax;
+            }
+            else
+            {
+                worldPts = Facet.VertexCount <= 64 ? stackWorldPts : (heapWorldPts.resize(Facet.VertexCount), heapWorldPts.data());
+                for(int v=0;v<Facet.VertexCount;++v) {
+                    float u=(dot(Facet.MapCoords.XAxis,Facet.Vertices[v])-LMUPan)*LMUMult;
+                    float vv=(dot(Facet.MapCoords.YAxis,Facet.Vertices[v])-LMVPan)*LMVMult;
+                    vec3 point=surfaceLight->Origin+surfaceLight->U*u+surfaceLight->V*vv;
+                    worldPts[v]=point;
+                    boundsMin.x=std::min(boundsMin.x,point.x); boundsMax.x=std::max(boundsMax.x,point.x);
+                    boundsMin.y=std::min(boundsMin.y,point.y); boundsMax.y=std::max(boundsMax.y,point.y);
+                    boundsMin.z=std::min(boundsMin.z,point.z); boundsMax.z=std::max(boundsMax.z,point.z);
+                }
+                if (cachedSurf)
+                {
+                    cachedSurf->boundsMin = boundsMin;
+                    cachedSurf->boundsMax = boundsMax;
+                    cachedSurf->worldPts.assign(worldPts, worldPts + Facet.VertexCount);
+                    cachedSurf->texCoord.resize(Facet.VertexCount);
+                    cachedSurf->texCoord2.resize(Facet.VertexCount);
+                    cachedSurf->texCoord3.resize(Facet.VertexCount);
+                    cachedSurf->texCoord4.resize(Facet.VertexCount);
+                    for (uint32_t i = 0; i < Facet.VertexCount; ++i)
+                    {
+                        float u = dot(Facet.MapCoords.XAxis, Facet.Vertices[i]);
+                        float v = dot(Facet.MapCoords.YAxis, Facet.Vertices[i]);
+                        cachedSurf->texCoord[i] = vec2((u - UPan) * UMult, (v - VPan) * VMult);
+                        cachedSurf->texCoord2[i] = vec2((u - LMUPan) * LMUMult, (v - LMVPan) * LMVMult);
+                        cachedSurf->texCoord3[i] = vec2((u - DetailUPan) * DetailUMult, (v - DetailVPan) * DetailVMult);
+                        cachedSurf->texCoord4[i] = vec2((u - MacroUPan) * MacroUMult, (v - MacroVPan) * MacroVMult);
+                    }
+                }
             }
             for(int c=0;c<8;++c) {
                 const auto& plane=CpuShadowLighting.ContactPlanes[c];
@@ -1100,7 +1171,23 @@ void VulkanRenderDevice::DrawComplexSurface(SceneNode* Frame, SurfaceInfo& Surfa
 		uint32_t vpos = alloc.vpos;
 
 
-		for (uint32_t i = 0; i < vcount; i++)
+		if (cacheHit)
+		{
+			for (uint32_t i = 0; i < vcount; i++)
+			{
+				vptr->Flags = flags;
+				vptr->Position = pts[i];
+				vptr->TexCoord = cachedSurf->texCoord[i];
+				vptr->TexCoord2 = cachedSurf->texCoord2[i];
+				vptr->TexCoord3 = cachedSurf->texCoord3[i];
+				vptr->TexCoord4 = cachedSurf->texCoord4[i];
+				vptr->Color = color;
+				vptr->TextureBinds = textureBinds;
+				vptr->Normal = vec3(0.0f);
+				vptr++;
+			}
+		}
+		else for (uint32_t i = 0; i < vcount; i++)
 		{
 			vec3 point = pts[i];
 			float u = dot(Facet.MapCoords.XAxis, point);
@@ -1776,6 +1863,7 @@ void VulkanRenderDevice::ReadPixels(TextureColor* Pixels)
 	if (GammaCorrectScreenshots)
 	{
 		PresentPushConstants pushconstants = GetPresentPushConstants();
+		RenderHalfResSsao(pushconstants);
 
 		bool ActiveHdr = false; // (Commands->SwapChain->Format().colorSpace == VK_COLOR_SPACE_EXTENDED_SRGB_LINEAR_EXT) ? 1 : 0;
 
@@ -2366,8 +2454,14 @@ PresentPushConstants VulkanRenderDevice::GetPresentPushConstants()
     static const bool allowAces = commandline->GetArgInt("", "--render-aces", 1) != 0;
     static const bool allowGodRays = commandline->GetArgInt("", "--render-godrays", 1) != 0;
     static const bool allowTaa = commandline->GetArgInt("", "--render-taa", 1) != 0;
+    static const int smaaMode = commandline->GetArgInt("", "--render-smaa", 1);
+    static const bool allowHalfResAo = commandline->GetArgInt("", "--render-halfres-ssao", 1) != 0;
     const bool enhancedGame = !IsOrtho && !RuneMenu::Open.load() && (WorldFeatures & 512) != 0 && RuneVisualEffects::CinematicPost.load();
     pushconstants.TaaBlend = (allowTaa && RuneVisualEffects::TaaEnabled.load() && enhancedGame && TaaHistoryValid) ? (ResolutionScale < 1.0f ? 0.42f : 0.25f) : 0.0f;
+    const bool wantSmaa = !IsOrtho && !RuneMenu::Open.load() && pushconstants.TaaBlend <= 0.001f &&
+        (smaaMode >= 2 || (smaaMode == 1 && Textures->Scene && Textures->Scene->SceneSamples == VK_SAMPLE_COUNT_1_BIT));
+    pushconstants.SmaaStrength = wantSmaa ? 1.0f : 0.0f;
+    pushconstants.HalfResAo = (allowHalfResAo && pushconstants.AmbientOcclusion > 0.0f) ? 1 : 0;
     const float acesStrength = (allowAces && enhancedGame) ? 0.72f : 0.0f;
     float sunU = 0.5f, sunV = 0.18f;
     float sunVisibility = 1.0f;
@@ -2450,6 +2544,48 @@ PresentPushConstants VulkanRenderDevice::GetPresentPushConstants()
 	return pushconstants;
 }
 
+void VulkanRenderDevice::RenderHalfResSsao(const PresentPushConstants& pushconstants)
+{
+	if (pushconstants.AmbientOcclusion <= 0.0f || pushconstants.HalfResAo == 0 || !Textures->Scene || !Textures->Scene->AoImage || !Framebuffers->AoFB)
+		return;
+
+	auto cmdbuffer = Commands->GetDrawCommands();
+	const int aoW = Textures->Scene->AoWidth;
+	const int aoH = Textures->Scene->AoHeight;
+
+	PipelineBarrier()
+		.AddImage(Textures->Scene->AoImage.get(), VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, VK_ACCESS_SHADER_READ_BIT, VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT | VK_ACCESS_COLOR_ATTACHMENT_READ_BIT)
+		.Execute(cmdbuffer, VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT, VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT);
+
+	RenderPassBegin()
+		.RenderPass(RenderPasses->Postprocess.RenderPass.get())
+		.Framebuffer(Framebuffers->AoFB.get())
+		.RenderArea(0, 0, aoW, aoH)
+		.AddClearColor(1.0f, 65000.0f, 0.0f, 1.0f)
+		.Execute(cmdbuffer);
+
+	VkViewport vp = {};
+	vp.width = (float)aoW;
+	vp.height = (float)aoH;
+	vp.maxDepth = 1.0f;
+	VkRect2D sc = {};
+	sc.extent.width = aoW;
+	sc.extent.height = aoH;
+
+	const int msIdx = Textures->Scene->SceneSamples > VK_SAMPLE_COUNT_1_BIT ? 1 : 0;
+	cmdbuffer->setViewport(0, 1, &vp);
+	cmdbuffer->setScissor(0, 1, &sc);
+	cmdbuffer->bindPipeline(VK_PIPELINE_BIND_POINT_GRAPHICS, RenderPasses->Ssao.Pipeline[msIdx].get());
+	cmdbuffer->bindDescriptorSet(VK_PIPELINE_BIND_POINT_GRAPHICS, RenderPasses->Ssao.PipelineLayout.get(), 0, DescriptorSets->GetSsaoSet());
+	cmdbuffer->pushConstants(RenderPasses->Ssao.PipelineLayout.get(), VK_SHADER_STAGE_FRAGMENT_BIT, 0, sizeof(PresentPushConstants), &pushconstants);
+	cmdbuffer->draw(6, 1, 0, 0);
+	cmdbuffer->endRenderPass();
+
+	PipelineBarrier()
+		.AddImage(Textures->Scene->AoImage.get(), VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT | VK_ACCESS_COLOR_ATTACHMENT_READ_BIT, VK_ACCESS_SHADER_READ_BIT)
+		.Execute(cmdbuffer, VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT, VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT);
+}
+
 void VulkanRenderDevice::DrawPresentTexture(int width, int height)
 {
     Commands->SetProfilePass(CommandBufferManager::GpuPass::Present);
@@ -2457,6 +2593,7 @@ void VulkanRenderDevice::DrawPresentTexture(int width, int height)
 	int vpHeight = Viewport->GetNativePixelHeight();
 
 	PresentPushConstants pushconstants = GetPresentPushConstants();
+	RenderHalfResSsao(pushconstants);
 	int sourceWidth = vpWidth;
 	int sourceHeight = vpHeight;
 #ifdef __ANDROID__

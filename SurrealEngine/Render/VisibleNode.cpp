@@ -194,8 +194,9 @@ bool VisibleNode::WaterPlane(float& height) const
     }
     if(found->second==0)return false;
     if(found->second==1) {
-        // A solid riverbed/ceiling bordering a water zone is not a water plane.
-        if(!(PolyFlags&(PF_Translucent|PF_Modulated)))return false;
+        // A solid riverbed/ceiling bordering a water zone is not a water plane,
+        // whereas a translucent, modulated, or portal sheet separating water and air is.
+        if(!(PolyFlags&(PF_Translucent|PF_Modulated|PF_Portal)))return false;
         auto* z0=engine->GetZoneActor(Node->Zone0);auto* z1=engine->GetZoneActor(Node->Zone1);
         if(!z0 || !z1 || z0->bWaterZone()==z1->bWaterZone())return false;
     }

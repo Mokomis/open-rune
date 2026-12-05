@@ -211,6 +211,22 @@ private:
         std::unique_ptr<VulkanBuffer> vertexBuffer;
         std::vector<StaticBspShadowRange> ranges;
     } StaticBspShadow;
+    struct StaticBspSurfaceEntry {
+        uint32_t vertexCount = 0;
+        uint64_t geomHash = 0;
+        vec3 boundsMin = vec3(0.0f);
+        vec3 boundsMax = vec3(0.0f);
+        vec3 tangent = vec3(0.0f);
+        vec3 bitangent = vec3(0.0f);
+        bool hasTangent = false;
+        std::vector<vec3> worldPts;
+        std::vector<vec2> texCoord;
+        std::vector<vec2> texCoord2;
+        std::vector<vec2> texCoord3;
+        std::vector<vec2> texCoord4;
+    };
+    std::unordered_map<uint64_t, StaticBspSurfaceEntry> StaticBspSurfaceCache;
+    void RenderHalfResSsao(const PresentPushConstants& pushconstants);
     void ClearTextureCache();
 	void RunValidationProbe();
     void RunModernWaterProbe();

@@ -80,6 +80,8 @@ struct PresentPushConstants
 	float AmbientOcclusion = 0.0f;
 	int AmbientSamples = 0;
 	float TaaBlend = 0.0f;
+	float SmaaStrength = 0.0f;
+	int HalfResAo = 0;
     alignas(16) vec4 Underwater = vec4(0.0f); // time, blend, aces, godrays
 
 };
@@ -112,6 +114,7 @@ public:
 	{
 		std::vector<uint32_t> VertexShader;
 		std::vector<uint32_t> FragmentPresentShader[48];
+		std::vector<uint32_t> FragmentSsaoShader[2];
 	} Postprocess;
 
 	struct

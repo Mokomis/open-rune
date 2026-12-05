@@ -32,6 +32,7 @@ public:
 
 	void CreatePostprocessRenderPass();
 	void CreateBloomPipeline();
+	void CreateSsaoPipeline();
 
 	PipelineState* GetPipeline(uint32_t polyflags, bool water = false, bool cameraFade = false);
 	PipelineState* GetEndFlashPipeline();
@@ -78,6 +79,12 @@ public:
 
 	struct
 	{
+		std::unique_ptr<VulkanPipelineLayout> PipelineLayout;
+		std::unique_ptr<VulkanPipeline> Pipeline[2];
+	} Ssao;
+
+	struct
+	{
 		std::unique_ptr<VulkanRenderPass> RenderPass;
 		std::unique_ptr<VulkanRenderPass> RenderPassCombine;
 	} Postprocess;
@@ -86,6 +93,7 @@ private:
 	void CreateSceneBindlessPipelineLayout();
 	void CreatePresentPipelineLayout();
 	void CreateBloomPipelineLayout();
+	void CreateSsaoPipelineLayout();
     void LogPipelineTiming(const char* phase, std::chrono::steady_clock::time_point start);
     std::unique_ptr<VulkanPipelineCache> pipelineCache;
     std::filesystem::path pipelineCachePath;

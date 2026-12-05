@@ -51,6 +51,13 @@ void FramebufferManager::CreateSceneFramebuffer()
 			.DebugName("BloomPPImageFB")
 			.Create(renderer->Device.get());
 	}
+
+	AoFB = FramebufferBuilder()
+		.RenderPass(renderer->RenderPasses->Postprocess.RenderPass.get())
+		.Size(renderer->Textures->Scene->AoWidth, renderer->Textures->Scene->AoHeight)
+		.AddAttachment(renderer->Textures->Scene->AoImageView.get())
+		.DebugName("AoFB")
+		.Create(renderer->Device.get());
 }
 
 void FramebufferManager::DestroySceneFramebuffer()
@@ -65,6 +72,7 @@ void FramebufferManager::DestroySceneFramebuffer()
 
 	for (int i = 0; i < 2; i++)
 		PPImageFB[i].reset();
+	AoFB.reset();
 }
 
 void FramebufferManager::CreateSwapChainFramebuffers()

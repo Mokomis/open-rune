@@ -13,6 +13,8 @@ DescriptorSetManager::DescriptorSetManager(VulkanRenderDevice* renderer) : rende
 	CreateMeshLightSets();
 	CreatePresentLayout();
 	CreatePresentSet();
+	CreateSsaoLayout();
+	CreateSsaoSet();
 	CreateBloomLayout();
 	CreateBloomSets();
 }
@@ -139,6 +141,7 @@ void DescriptorSetManager::CreatePresentLayout()
 		.AddBinding(1, VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, 1, VK_SHADER_STAGE_FRAGMENT_BIT)
 		.AddBinding(2, VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, 1, VK_SHADER_STAGE_FRAGMENT_BIT)
 		.AddBinding(3, VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, 1, VK_SHADER_STAGE_FRAGMENT_BIT)
+		.AddBinding(4, VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, 1, VK_SHADER_STAGE_FRAGMENT_BIT)
 		.DebugName("PresentLayout")
 		.Create(renderer->Device.get());
 }
@@ -146,11 +149,29 @@ void DescriptorSetManager::CreatePresentLayout()
 void DescriptorSetManager::CreatePresentSet()
 {
 	Present.Pool = DescriptorPoolBuilder()
-		.AddPoolSize(VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, 4)
+		.AddPoolSize(VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, 5)
 		.MaxSets(1)
 		.DebugName("PresentPool")
 		.Create(renderer->Device.get());
 	Present.Set = Present.Pool->allocate(Present.Layout.get());
+}
+
+void DescriptorSetManager::CreateSsaoLayout()
+{
+	Ssao.Layout = DescriptorSetLayoutBuilder()
+		.AddBinding(0, VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, 1, VK_SHADER_STAGE_FRAGMENT_BIT)
+		.DebugName("SsaoLayout")
+		.Create(renderer->Device.get());
+}
+
+void DescriptorSetManager::CreateSsaoSet()
+{
+	Ssao.Pool = DescriptorPoolBuilder()
+		.AddPoolSize(VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, 1)
+		.MaxSets(1)
+		.DebugName("SsaoPool")
+		.Create(renderer->Device.get());
+	Ssao.Set = Ssao.Pool->allocate(Ssao.Layout.get());
 }
 
 void DescriptorSetManager::CreateBloomLayout()
@@ -197,6 +218,8 @@ void DescriptorSetManager::UpdateFrameDescriptors()
 	write.AddCombinedImageSampler(Present.Set.get(), 1, textures->DitherImageView.get(), samplers->PPNearestRepeat.get(), VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL);
 	write.AddCombinedImageSampler(Present.Set.get(), 2, textures->Scene->DepthBufferView.get(), samplers->PPLinearClamp.get(), VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL);
 	write.AddCombinedImageSampler(Present.Set.get(), 3, textures->Scene->PPImageView[1].get(), samplers->PPLinearClamp.get(), VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL);
+	write.AddCombinedImageSampler(Present.Set.get(), 4, textures->Scene->AoImageView.get(), samplers->PPLinearClamp.get(), VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL);
+	write.AddCombinedImageSampler(Ssao.Set.get(), 0, textures->Scene->DepthBufferView.get(), samplers->PPNearestRepeat.get(), VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL);
 	for (int level = 0; level < NumBloomLevels; level++)
 	{
 		write.AddCombinedImageSampler(GetBloomHTextureSet(level), 0, textures->Scene->BloomBlurLevels[level].HTextureView.get(), samplers->PPLinearClamp.get(), VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL);

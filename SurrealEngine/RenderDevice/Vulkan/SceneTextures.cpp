@@ -77,6 +77,21 @@ SceneTextures::SceneTextures(VulkanRenderDevice* renderer, int width, int height
 		.DebugName("stagingHitBuffer")
 		.Create(renderer->Device.get());
 
+	AoWidth = std::max(1, (width + 1) / 2);
+	AoHeight = std::max(1, (height + 1) / 2);
+	AoImage = ImageBuilder()
+		.Size(AoWidth, AoHeight)
+		.Samples(VK_SAMPLE_COUNT_1_BIT)
+		.Format(renderer->SceneColorFormat)
+		.Usage(VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT)
+		.DebugName("aoImage")
+		.Create(renderer->Device.get());
+
+	AoImageView = ImageViewBuilder()
+		.Image(AoImage.get(), renderer->SceneColorFormat, VK_IMAGE_ASPECT_COLOR_BIT)
+		.DebugName("aoImageView")
+		.Create(renderer->Device.get());
+
 	int bloomWidth = width;
 	int bloomHeight = height;
 	for (int level = 0; level < NumBloomLevels; level++)
@@ -160,6 +175,14 @@ SceneTextures::SceneTextures(VulkanRenderDevice* renderer, int width, int height
 
 	barrier.AddImage(
 		PPImage[1].get(),
+		VK_IMAGE_LAYOUT_UNDEFINED,
+		VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,
+		0,
+		VK_ACCESS_SHADER_READ_BIT,
+		VK_IMAGE_ASPECT_COLOR_BIT);
+
+	barrier.AddImage(
+		AoImage.get(),
 		VK_IMAGE_LAYOUT_UNDEFINED,
 		VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,
 		0,

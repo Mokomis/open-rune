@@ -296,7 +296,7 @@ std::string FileResource::readAllText(const std::string& filename)
                     // GGX distribution, Schlick Fresnel and separable Smith
                     // visibility. High precision prevents half-float overflow
                     // at grazing angles. Roughness floor limits specular aliasing.
-                    float rough=max(material.y,0.28),a=rough*rough,a2=a*a;
+                    float rough=max(material.y,0.22),a=rough*rough,a2=a*a;
                     // Very rough dielectrics have a broad, weak specular lobe.
                     // Its bounded diffuse-limit approximation saves the full
                     // microfacet evaluation on stone/cloth, without losing it
@@ -318,7 +318,7 @@ std::string FileResource::readAllText(const std::string& filename)
                 return light*spec*mix(vec3(1),albedo,material.z);
             }
 
-            LIGHTP vec3 mappedNormal(int index,vec3 position,vec2 uv,LIGHTP vec3 N,inout LIGHTP vec4 material)
+            LIGHTP vec3 mappedNormal(int index,vec3 position,vec2 uv,LIGHTP vec3 N,LIGHTP vec3 albedo,inout LIGHTP vec4 material)
             {
                 if(!remastered() || meshLights[index].materialMaps.y==0) return N;
                 LIGHTP vec4 packed=texture(textures[nonuniformEXT(meshLights[index].materialMaps.x)],uv);
@@ -344,13 +344,27 @@ std::string FileResource::readAllText(const std::string& filename)
                     N=normalize(T*n.x+B*n.y+N*n.z);
                 }
                 }
-                LIGHTP float rough=clamp(packed.a,0.18,0.98);
+                LIGHTP float rough=clamp(packed.a,0.16,0.98);
                 material.y=(OpenRuneFixedPbr || material.w>0.5)?rough:clamp(2.0/(rough*rough*rough*rough)-2.0,4.0,128.0);
-                material.x*=mix(1.7,0.55,rough);
+                material.x*=mix(1.85,0.52,rough);
                 if(meshLights[index].materialMaps.w!=0) {
                     LIGHTP vec2 response=texture(textures[nonuniformEXT(meshLights[index].materialMaps.z)],uv).rg;
-                    material.x=response.r*mix(1.7,0.55,rough);
+                    material.x=response.r*mix(1.85,0.52,rough);
                     material.z=response.g;
+                } else if(rough<0.46) {
+                    // Pseudo-PBR per-texel metallic inference for steel/chainmail/bronze
+                    // on textures without authored response maps; warm flesh stays matte.
+                    LIGHTP float maxC=max(albedo.r,max(albedo.g,albedo.b));
+                    LIGHTP float minC=min(albedo.r,min(albedo.g,albedo.b));
+                    LIGHTP float chroma=maxC-minC;
+                    LIGHTP float luma=dot(albedo,vec3(0.2126,0.7152,0.0722));
+                    LIGHTP float warmth=albedo.r-0.5*(albedo.g+albedo.b);
+                    LIGHTP float isSteel=(1.0-smoothstep(0.06,0.16,chroma))*smoothstep(0.14,0.34,luma)*(1.0-smoothstep(0.04,0.11,warmth));
+                    LIGHTP float isBronze=smoothstep(0.10,0.22,albedo.r-albedo.b)*smoothstep(0.05,0.16,albedo.g-albedo.b)*smoothstep(0.20,0.42,luma)*(1.0-smoothstep(0.22,0.38,rough));
+                    LIGHTP float smoothMask=1.0-smoothstep(0.24,0.46,rough);
+                    LIGHTP float inferredMetal=clamp(max(isSteel,isBronze*0.85)*smoothMask,0.0,1.0);
+                    material.z=max(material.z,inferredMetal*0.46);
+                    material.x=max(material.x,inferredMetal*0.78);
                 }
                 return N;
             }
@@ -359,10 +373,16 @@ std::string FileResource::readAllText(const std::string& filename)
             {
                 if(meshLights[index].environment[0].w<0.5)return vec3(0);
                 LIGHTP float metal=clamp(material.z*2.0,0.0,1.0);
-                LIGHTP vec3 f0=mix(vec3(0.04),clamp(albedo,0.0,0.85),metal);
+                LIGHTP float rough=(OpenRuneFixedPbr || material.w>0.5)
+                    ? clamp(material.y,0.16,0.98)
+                    : clamp(sqrt(sqrt(2.0/(max(material.y,4.0)+2.0))),0.16,0.98);
+                LIGHTP vec3 f0=mix(vec3(0.04),clamp(albedo,0.0,0.88),metal);
                 LIGHTP float f=1.0-clamp(abs(dot(N,V)),0.0,1.0),f2=f*f;
-                LIGHTP vec3 fresnel=f0+(1.0-f0)*f2*f2*f;
-                highlights+=environmentSpecular*fresnel;
+                // Roughness-attenuated grazing Fresnel so polished steel and wet ice
+                // reflect the environment probe while matte stone stays grounded.
+                LIGHTP vec3 fresnel=f0+(max(vec3(1.0-rough),f0)-f0)*f2*f2*f;
+                LIGHTP float envSpecWeight=mix(1.45,0.16,rough*rough);
+                highlights+=environmentSpecular*fresnel*envSpecWeight;
                 return environmentDiffuse*(1.0-metal*0.85);
             }
 
@@ -384,7 +404,7 @@ std::string FileResource::readAllText(const std::string& filename)
                 highlights=vec3(0);
                 LIGHTP vec3 viewDirection=normalize(meshLights[index].viewCamera.xyz-meshPosition);
                 LIGHTP vec4 material=meshLights[index].material;
-                N=mappedNormal(index,meshPosition,texCoord,N,material);
+                N=mappedNormal(index,meshPosition,texCoord,N,albedo,material);
                 int shadowIndex=meshLights[index].meta.w;
 
                 for (int i=0; i<8; i++)
@@ -489,7 +509,7 @@ std::string FileResource::readAllText(const std::string& filename)
                 LIGHTP vec3 total = baseLight*(remastered() && meta.x>0?0.72:1.0);
                 LIGHTP vec3 viewDirection=normalize(meshLights[index].viewCamera.xyz-position);
                 LIGHTP vec4 material=meshLights[index].material;
-                N=mappedNormal(index,position,materialUV,N,material);
+                N=mappedNormal(index,position,materialUV,N,albedo,material);
                 for (int i=0; i<8; i++)
                 {
                     if (i >= meta.x) break;
@@ -1028,6 +1048,95 @@ std::string FileResource::readAllText(const std::string& filename)
 			}
 		)";
 	}
+	else if (filename == "shaders/Ssao.frag")
+	{
+		return R"(
+			layout(push_constant) uniform PresentPushConstants
+			{
+				float Contrast;
+				float Saturation;
+				float Brightness;
+				float HdrScale;
+				vec4 GammaCorrection;
+				vec4 TextureRow0;
+				vec4 TextureRow1;
+				vec4 SourceSize;
+				int Upscale;
+				float AdaptiveSharpness;
+				float ShadowLift;
+				float AmbientOcclusion;
+				int AmbientSamples;
+				float TaaBlend;
+				float SmaaStrength;
+				int HalfResAo;
+				vec4 Underwater;
+			};
+
+			#ifdef DEPTH_MULTISAMPLED
+			layout(binding = 0) uniform sampler2DMS texDepth;
+			#else
+			layout(binding = 0) uniform sampler2D texDepth;
+			#endif
+			layout(location = 0) in vec2 texCoord;
+			layout(location = 0) out vec4 outColor;
+
+			float sceneDepth(ivec2 pixel)
+			{
+				#ifdef DEPTH_MULTISAMPLED
+				pixel = clamp(pixel, ivec2(0), textureSize(texDepth) - ivec2(1));
+				#else
+				pixel = clamp(pixel, ivec2(0), textureSize(texDepth, 0) - ivec2(1));
+				#endif
+				return texelFetch(texDepth, pixel, 0).r;
+			}
+			float viewDistance(float depth)
+			{
+				return 1.0 / max(1.0000305 - (depth - 0.1) / 0.9, 0.000031);
+			}
+			void main()
+			{
+				ivec2 pixel = ivec2(texCoord * SourceSize.zw);
+				float center = sceneDepth(pixel);
+				if (center < 0.15 || center > 0.9999)
+				{
+					outColor = vec4(1.0, 65000.0, 0.0, 1.0);
+					return;
+				}
+				float centerDistance = viewDistance(center);
+				float baseRadius = clamp((SourceSize.w / 720.0) * (180.0 / max(centerDistance, 24.0)), 4.0, 28.0);
+				float range = clamp(centerDistance * 0.16, 10.0, 96.0);
+				float ign = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
+				float baseAngle = ign * 3.14159265;
+				float occlusion = 0.0;
+				int dirs = AmbientSamples <= 4 ? 2 : 4;
+				int rings = AmbientSamples >= 16 ? 2 : 1;
+				float angleStep = 3.14159265 / float(dirs);
+				for (int d = 0; d < dirs; d++)
+				{
+					float angle = baseAngle + float(d) * angleStep;
+					vec2 dir = vec2(cos(angle), sin(angle));
+					for (int r = 1; r <= rings; r++)
+					{
+						float ringScale = (rings == 1) ? 0.75 : (0.5 * float(r));
+						ivec2 off = ivec2(round(dir * (baseRadius * ringScale)));
+						float posDist = viewDistance(sceneDepth(pixel + off));
+						float negDist = viewDistance(sceneDepth(pixel - off));
+						float posDelta = centerDistance - posDist;
+						float negDelta = centerDistance - negDist;
+						float posW = 1.0 - smoothstep(range * 0.4, range, abs(posDelta));
+						float negW = 1.0 - smoothstep(range * 0.4, range, abs(negDelta));
+						float pairDelta = centerDistance - 0.5 * (posDist + negDist);
+						float pairOcc = smoothstep(0.25, 2.5, pairDelta) *
+							(1.0 - smoothstep(range * 0.3, range, pairDelta)) *
+							min(posW, negW);
+						occlusion += pairOcc;
+					}
+				}
+				float vis = clamp(1.0 - AmbientOcclusion * 1.65 * (occlusion / float(dirs * rings)), 0.25, 1.0);
+				outColor = vec4(vis, min(centerDistance, 65000.0), 0.0, 1.0);
+			}
+		)";
+	}
 	else if (filename == "shaders/Present.frag")
 	{
 		return R"(
@@ -1047,6 +1156,8 @@ std::string FileResource::readAllText(const std::string& filename)
 				float AmbientOcclusion;
 				int AmbientSamples;
 				float TaaBlend;
+				float SmaaStrength;
+				int HalfResAo;
                 vec4 Underwater;
 			};
 
@@ -1058,6 +1169,7 @@ std::string FileResource::readAllText(const std::string& filename)
 			#else
 			layout(binding = 2) uniform sampler2D texDepth;
 			#endif
+			layout(binding = 4) uniform sampler2D texAo;
 			#endif
 			layout(binding = 3) uniform sampler2D taaHistory;
 			layout(location = 0) in vec2 texCoord;
@@ -1084,6 +1196,32 @@ std::string FileResource::readAllText(const std::string& filename)
 				float center = sceneDepth(pixel);
 				if (center < 0.15 || center > 0.9999) return 1.0;
 				float centerDistance = viewDistance(center);
+				if (HalfResAo != 0)
+				{
+					// Depth-aware 4-tap bilateral upsample of the half-res SSAO buffer.
+					vec2 aoSize = vec2(textureSize(texAo, 0));
+					vec2 aoCoord = uv * aoSize - 0.5;
+					ivec2 base = ivec2(floor(aoCoord));
+					vec2 f = clamp(aoCoord - vec2(base), 0.0, 1.0);
+					ivec2 maxCoord = ivec2(aoSize) - ivec2(1);
+					float invRange = 1.0 / clamp(centerDistance * 0.14, 6.0, 64.0);
+					float sumVis = 0.0;
+					float sumW = 0.0;
+					for (int dy = 0; dy <= 1; dy++)
+					{
+						float wy = (dy == 0) ? (1.0 - f.y) : f.y;
+						for (int dx = 0; dx <= 1; dx++)
+						{
+							float wx = (dx == 0) ? (1.0 - f.x) : f.x;
+							vec2 tap = texelFetch(texAo, clamp(base + ivec2(dx, dy), ivec2(0), maxCoord), 0).rg;
+							float depthDiff = abs(centerDistance - tap.g) * invRange;
+							float w = (wx * wy) / (1.0 + depthDiff * depthDiff * 8.0);
+							sumVis += tap.r * w;
+							sumW += w;
+						}
+					}
+					return sumW > 1e-4 ? clamp(sumVis / sumW, 0.25, 1.0) : 1.0;
+				}
 				// Resolution- and distance-scaled radius with per-pixel IGN rotation
 				// so crevice AO stays consistent from 800p Steam Deck to 4K without halos.
 				float baseRadius = clamp((SourceSize.w / 720.0) * (180.0 / max(centerDistance, 24.0)), 4.0, 28.0);
@@ -1256,6 +1394,74 @@ std::string FileResource::readAllText(const std::string& filename)
 				return accum * (strength * 0.18 * radialFade);
 			}
 
+			float smaaLuma(vec3 c)
+			{
+				return dot(c, vec3(0.2126, 0.7152, 0.0722));
+			}
+
+			vec3 applySmaa(vec2 uv, vec3 baseColor)
+			{
+				if (SmaaStrength <= 0.001) return baseColor;
+				vec2 px = SourceSize.xy;
+				vec2 lo = px * 0.5;
+				vec2 hi = vec2(1.0) - px * 0.5;
+				float lC = smaaLuma(baseColor);
+				float lN = smaaLuma(texture(texSampler, clamp(uv - vec2(0.0, px.y), lo, hi)).rgb);
+				float lS = smaaLuma(texture(texSampler, clamp(uv + vec2(0.0, px.y), lo, hi)).rgb);
+				float lW = smaaLuma(texture(texSampler, clamp(uv - vec2(px.x, 0.0), lo, hi)).rgb);
+				float lE = smaaLuma(texture(texSampler, clamp(uv + vec2(px.x, 0.0), lo, hi)).rgb);
+				float lMin = min(lC, min(min(lN, lS), min(lW, lE)));
+				float lMax = max(lC, max(max(lN, lS), max(lW, lE)));
+				float lRange = lMax - lMin;
+				if (lRange < max(0.075, lMax * 0.125)) return baseColor;
+
+				// 3x3 corner contrast for morphological edge orientation.
+				float lNW = smaaLuma(texture(texSampler, clamp(uv + vec2(-px.x, -px.y), lo, hi)).rgb);
+				float lNE = smaaLuma(texture(texSampler, clamp(uv + vec2( px.x, -px.y), lo, hi)).rgb);
+				float lSW = smaaLuma(texture(texSampler, clamp(uv + vec2(-px.x,  px.y), lo, hi)).rgb);
+				float lSE = smaaLuma(texture(texSampler, clamp(uv + vec2( px.x,  px.y), lo, hi)).rgb);
+
+				float edgeH = abs(lNW - 2.0 * lW + lSW) + 2.0 * abs(lN - 2.0 * lC + lS) + abs(lNE - 2.0 * lE + lSE);
+				float edgeV = abs(lNW - 2.0 * lN + lNE) + 2.0 * abs(lW - 2.0 * lC + lE) + abs(lSW - 2.0 * lS + lSE);
+				bool isHoriz = edgeH >= edgeV;
+
+				float lPos = isHoriz ? lS : lE;
+				float lNeg = isHoriz ? lN : lW;
+				float gPos = abs(lPos - lC);
+				float gNeg = abs(lNeg - lC);
+				bool stepPos = gPos >= gNeg;
+				float gradScaled = 0.25 * max(gPos, gNeg);
+				float lEdge = 0.5 * (lC + (stepPos ? lPos : lNeg));
+
+				vec2 stepNormal = isHoriz ? vec2(0.0, stepPos ? px.y : -px.y) : vec2(stepPos ? px.x : -px.x, 0.0);
+				vec2 stepAlong = isHoriz ? vec2(px.x, 0.0) : vec2(0.0, px.y);
+				vec2 startUv = uv + stepNormal * 0.5;
+
+				// Morphological edge-span search up to 6 pixels in each direction.
+				float dNeg = 6.0, dPos = 6.0;
+				float endNeg = 0.0, endPos = 0.0;
+				for (int i = 1; i <= 6; i++)
+				{
+					float l = smaaLuma(texture(texSampler, clamp(startUv - stepAlong * float(i), lo, hi)).rgb) - lEdge;
+					if (abs(l) >= gradScaled) { dNeg = float(i); endNeg = l; break; }
+				}
+				for (int i = 1; i <= 6; i++)
+				{
+					float l = smaaLuma(texture(texSampler, clamp(startUv + stepAlong * float(i), lo, hi)).rgb) - lEdge;
+					if (abs(l) >= gradScaled) { dPos = float(i); endPos = l; break; }
+				}
+
+				bool closerNeg = dNeg < dPos;
+				float nearest = min(dNeg, dPos);
+				float span = max(dNeg + dPos, 1.0);
+				bool goodSpan = ((closerNeg ? endNeg : endPos) < 0.0) != ((lC - lEdge) < 0.0);
+				float blend = goodSpan ? (0.5 - nearest / span) : 0.0;
+				blend = clamp(blend * SmaaStrength, 0.0, 0.5);
+				if (blend <= 0.001) return baseColor;
+				vec3 edgeSample = texture(texSampler, clamp(uv + stepNormal * blend, lo, hi)).rgb;
+				return mix(baseColor, edgeSample, 1.0);
+			}
+
 			void main()
 			{
 				vec3 coord = vec3(texCoord, 1.0);
@@ -1271,6 +1477,7 @@ std::string FileResource::readAllText(const std::string& filename)
                     sampleCoord=clamp(sampleCoord+ripple*SourceSize.xy*(SourceSize.w/1080.0)*6.0*mask,SourceSize.xy*.5,vec2(1)-SourceSize.xy*.5);
                 }
 				vec3 color = Upscale != 0 ? upscaleSGSR(sampleCoord) : adaptiveSharpen(sampleCoord);
+				color = applySmaa(sampleCoord, color);
 				if (TaaBlend > 0.001)
 				{
 					vec2 px = SourceSize.xy;
@@ -1299,15 +1506,19 @@ std::string FileResource::readAllText(const std::string& filename)
 					float shimmer = pow(clamp(0.5 + 0.5 * caust, 0.0, 1.0), 3.0);
 					color += vec3(0.05, 0.14, 0.17) * (shimmer * Underwater.y * 0.42);
 				}
-				color = liftShadows(gammaCorrect(colorCorrect(color)));
+				color = gammaCorrect(colorCorrect(color));
 				if (Underwater.z > 0.001)
 				{
 					vec3 lin = pow(max(color, vec3(0.0)), vec3(2.2));
-					vec3 mapped = pow(acesFilmic(lin * 1.08), vec3(1.0 / 2.2));
-					color = mix(color, mapped, clamp(Underwater.z, 0.0, 1.0));
-					float vig = 1.0 - smoothstep(0.55, 1.32, length((texCoord - 0.5) * vec2(1.12, 1.0))) * (0.14 * clamp(Underwater.z, 0.0, 1.0));
+					vec3 mapped = pow(acesFilmic(lin * 1.24), vec3(1.0 / 2.2));
+					// Preserve dark dungeon shadows from ACES toe-crush while keeping filmic midtone/highlight rolloff.
+					float luma = dot(color, vec3(0.2126, 0.7152, 0.0722));
+					float toeKeep = smoothstep(0.06, 0.32, luma);
+					color = mix(color, mapped, clamp(Underwater.z, 0.0, 1.0) * mix(0.25, 1.0, toeKeep));
+					float vig = 1.0 - smoothstep(0.62, 1.38, length((texCoord - 0.5) * vec2(1.12, 1.0))) * (0.09 * clamp(Underwater.z, 0.0, 1.0));
 					color *= vig;
 				}
+				color = liftShadows(color);
 			#if defined(HDR_MODE)
 				outColor = vec4(linearHdr(color), 1.0f);
 			#else
