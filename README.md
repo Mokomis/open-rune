@@ -71,6 +71,18 @@ There are a great number of changes here, and it is impossible for one person to
 2. Select your complete *Rune Classic* folder.
 3. Let the import finish, then start a **New campaign** or jump into **Multiplayer**.
 
+### System Requirements
+
+All platforms require your own *Rune Classic* game files (~1 GB storage; add ~5 to 22 GB if installing the optional WIP 2x/4x texture pack) and a **Vulkan 1.1+** capable GPU.
+
+| Platform | Minimum | Recommended (Remastered + Crest Water) |
+| --- | --- | --- |
+| **Windows** | 64-bit Windows 10/11, x64 CPU, Vulkan 1.1+ GPU, 4 GB RAM | Modern quad-core x64 CPU, dedicated Vulkan 1.2+ GPU, 8 GB+ RAM |
+| **macOS** | Apple Silicon (M1 or newer), macOS 13+, 8 GB unified memory | Apple Silicon M1 Pro / M2 or newer, macOS 14+ (MoltenVK, OpenAL, and HyperDHT are bundled) |
+| **Linux / Steam Deck** | 64-bit x86_64, Ubuntu 22.04+ / glibc 2.35+ (or SteamOS), Vulkan 1.1+ GPU, SDL2, OpenAL, 4 GB RAM | Steam Deck (auto-detected profile) or modern x86_64 GPU with 8 GB+ RAM |
+| **Android** | Android 9.0+ (API 28+, `arm64-v8a`), Vulkan 1.1+ GPU, 4 GB RAM | Snapdragon 8-series / flagship ARM64 device with Turnip or Adreno Vulkan driver, 6 GB+ RAM, 120 Hz display |
+| **Dedicated Server** | 64-bit Windows or Linux (Ubuntu 22.04+), 2 CPU cores, 1 GB RAM, no GPU required | 2+ CPU cores, 2 GB RAM for 16-player bot/human matches |
+
 ---
 
 ## Complete Feature Breakdown
