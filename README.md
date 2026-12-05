@@ -48,6 +48,8 @@ This started with a simple question: *could Rune Classic run natively on Android
 
 I led the project using ChatGPT and Claude for development, with a local Qwen worker assisting some investigations. AI-assisted work was validated through native builds, automated gameplay probes, repeatable input runs, benchmarks, and live device testing across Windows, macOS, Linux, and Android.
 
+There are a great number of changes here, and it is impossible for one person to test every permutation across every platform, map, and setting. If you run into a bug, please [open an issue](https://github.com/Mokomis/open-rune/issues) and I will do my best to address it. Feature requests are also welcome if they make sense for the project.
+
 ---
 
 ## Start Playing
