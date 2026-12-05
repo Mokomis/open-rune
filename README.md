@@ -232,7 +232,11 @@ Open Rune's Vulkan renderer upgrades every layer of presentation while preservin
 #### Customizable Android Touch Controls & Live HUD Editor
 Open Rune on Android ships with full, in-game visual layout editors so every phone and tablet screen can be tailored to your hands:
 
-- **12 Independently Customizable Touch Controls:** Open **Settings -> Controls -> Customize touch controls** to drag, resize (**50% to 200%**), and adjust opacity (**20% to 100%**) independently for every on-screen control: **Move stick**, **Camera stick**, **Look area**, **Attack**, **Block**, **Jump**, **Kick**, **Use**, **Throw**, **Crouch / Dive**, **Rune Power**, and **Menu**, with per-control or full-layout reset. Controls use responsive free-space anchors so your layout stays reachable across different aspect ratios and screen sizes.
+[![Open Rune live Touch Layout Editor on Android](screenshots/touch-controls-editor.jpg)](screenshots/touch-controls-editor.jpg)
+
+*Live Touch Layout Editor (`Settings -> Controls -> Touch controls -> Edit touch controls`): drag any control to reposition, pull corners to resize, tune per-control opacity, or cycle controls directly on-screen.*
+
+- **12 Independently Customizable Touch Controls:** Open **Settings -> Controls -> Touch controls -> Edit touch controls** to drag, pull corners to resize (**50% to 200%**), and adjust opacity (**20% to 100%**) independently for every on-screen control: **Move stick**, **Camera stick**, **Look area**, **Attack**, **Block**, **Jump**, **Kick**, **Use**, **Throw**, **Crouch / Dive**, **Rune Power**, and **Menu**, with per-control or full-layout reset. Controls use responsive free-space anchors so your layout stays reachable across different aspect ratios and screen sizes.
 - **Live HUD Layout Editor:** Open **Settings -> Interface -> Customize HUD layout** to reposition and scale (**50% to 200%**) all 8 HUD elements (**Health**, **Shield**, **Rune power**, **Bloodlust**, **Air**, **Messages**, **FPS**, and **Score / time**), switch meters between **Horizontal** and **Vertical** orientations, apply quick presets, or adjust layout with touch or a connected controller.
 - **Smart Touch Gestures & Automatic Controller Switching:** Dual virtual sticks with double-tap right-stick center to jump, double-tap move-stick to toggle Target Lock-On, amber Bloodlust-move cues on combat buttons, and automatic hiding of all on-screen touch controls whenever a physical controller connects.
 
