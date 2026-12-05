@@ -53,4 +53,4 @@ add("fullscreen","Window mode","Switch between a normal window and fullscreen.",
 
 add("normalBloodlust","Leap & rush availability","Normal combat is the default: neither move needs or spends bloodlust. The shared 4-second cooldown and shield requirement remain. Choose Bloodlust only to restore the old requirement. Multiplayer follows the host.",{"Bloodlust only","Normal combat"},1,0,1);
 
-add("physics","Physics mode","Standard uses energetic articulated bodies, recoverable knockdowns, hit reactions and throwable props. Cinematic softens forces. Legacy uses original gameplay physics. Bosses and scripted scenes stay protected. Multiplayer follows host rules.",{"Legacy","Cinematic","Standard"},2,0,2);
+add("physics","Physics mode","Standard uses energetic articulated bodies, recoverable knockdowns, hit reactions and throwable props. Cinematic softens forces. Legacy uses original gameplay physics. Bosses and scripted scenes stay protected. Multiplayer follows host rules.",{"Legacy","Cinematic","Standard"},1,0,2);

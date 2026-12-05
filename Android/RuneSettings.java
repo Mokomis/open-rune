@@ -6,7 +6,7 @@ import java.util.LinkedHashMap;
 /** One model for every occurrence of a setting, including Enhancements. */
 final class RuneSettings {
     interface Listener { void changed(String key); }
-    static final int PHYSICS_DEFAULT=2;
+    static final int PHYSICS_DEFAULT=1;
     static final String[] PHYSICS={"Legacy","Cinematic","Standard"};
     static final String[] LEVELS={"Off","Low","Medium","High"};
     static final String[] SWITCH={"Off","On"};

@@ -23,7 +23,7 @@ struct PresentationScope {
 };
 // Keep persisted/command-line IDs stable; old C++ names remain source aliases.
 enum Mode { Legacy = 0, Cinematic = 1, Standard = 2, Original = Legacy, Chaos = Standard };
-inline constexpr Mode DefaultMode = Standard;
+inline constexpr Mode DefaultMode = Cinematic;
 inline const char* ModeLabel(int value) { return value==Standard?"Standard":value==Cinematic?"Cinematic":"Legacy"; }
 inline std::atomic<int> RequestedMode{DefaultMode};
 struct Counters {
