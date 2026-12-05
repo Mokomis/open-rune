@@ -54,7 +54,7 @@ There are a great number of changes here, and it is impossible for one person to
 
 ## Start Playing
 
-**You need your own copy of Rune Classic.** Open Rune does not ship copyrighted game assets; first-run setup imports maps, scripts, models, textures, and sounds from your existing installation. [Get Rune Classic on Steam](https://store.steampowered.com/app/210950/Rune_Classic/).
+**You need your own copy of Rune Classic.** Open Rune does not ship copyrighted game assets; first-run setup imports maps, scripts, models, textures, and sounds from your existing installation. [Get Rune Classic on Steam](https://store.steampowered.com/app/210950/Rune_Classic/). This was developed and tested against the Steam version of *Rune Classic*; there are reports that other versions work as well, though your mileage may vary.
 
 **Current release: Open Rune 1.2.1 (build 48)**
 
