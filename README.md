@@ -5,7 +5,7 @@
 <h1 align="center">Open Rune</h1>
 
 <p align="center">
-  Rune Classic on native macOS, Windows, Linux and Android, with new combat, physics, multiplayer and graphics options.
+  A native 64-bit Vulkan reimplementation of <em>Rune Classic</em> for macOS, Windows, Linux, Steam Deck, and Android, with overhauled melee combat, Jolt rigid-body physics, Crest 3D FFT water, remastered lighting, and serverless cross-platform multiplayer.
 </p>
 
 <p align="center">
@@ -17,261 +17,239 @@
   &nbsp;·&nbsp;
   <a href="https://github.com/Mokomis/open-rune/releases/download/v1.2.1/open-rune-1.2.1-android-arm64.apk"><strong>Download for Android</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/Mokomis/open-rune/releases/tag/v1.2.1">Release notes</a>
+  <a href="https://github.com/Mokomis/open-rune/releases/tag/v1.2.1">Release notes (v1.2.1)</a>
 </p>
 
-[![Ragnar dual wielding a Viking short sword and Roman sword on Thorstadt, with WIP 4× character and scenery textures](screenshots/ragnar-dual-swords-wip-4x.jpg)](screenshots/ragnar-dual-swords-wip-4x.jpg)
+[![Open Rune title screen with braided Norse knotwork and animated flickering flames](screenshots/title-menu.jpg)](screenshots/title-menu.jpg)
 
-*Captured in Open Rune with WIP 4× textures on Ragnar and the surrounding scenery. Dual wielding is an Open Rune addition.*
+*Open Rune 1.2.1 (build 48) unified title menu with live flickering torch flames and wet-stone puddle reflections.*
 
-This started with a simple question. Could I get *Rune Classic* running natively on Android and keep the parts of the game I still love?
+---
 
-Open Rune grew into native macOS Apple Silicon, Windows, and Linux clients, Windows and Linux dedicated servers, an Android port, and a collection of optional changes to combat, movement, physics and presentation. I led the project using ChatGPT and Claude for development, with a local Qwen worker assisting some investigations.
+## What Open Rune Is, How It Works, and Why It Exists
 
-**You need your own copy of Rune Classic.** First-time setup imports its maps, scripts, models, textures and sounds into Open Rune's data folder. [Get Rune Classic on Steam](https://store.steampowered.com/app/210950/Rune_Classic/).
+### What it is
+**Open Rune** is a native 64-bit C++20 engine port and modern expansion of Human Head Studios' *Rune Classic* (2000). It runs the full single-player campaign and 16-player multiplayer natively on **macOS Apple Silicon (ARM64)**, **Windows x64**, **Linux x64 / Steam Deck**, and **Android ARM64**, alongside headless **Windows** and **Linux** dedicated servers.
 
-## Start playing
+### What it does
+Open Rune replaces the original 32-bit Direct3D/OpenGL Unreal Engine 1 executable with a modern Vulkan renderer, modern rigid-body physics, an encrypted peer-to-peer and dedicated-server multiplayer stack, and a comprehensive suite of optional combat, movement, visual, audio, and UI upgrades. Every gameplay and visual enhancement is configurable: you can play with every remastered system turned on, or flip the live **Compare original visuals** toggle and **Legacy** rules to experience classic 2000-era *Rune*.
 
-**Current release: Open Rune 1.2.1, build 48**
+### How it does it
+Open Rune is forked from **SurrealEngine** and extends it with a complete *Rune Classic* compatibility layer. Instead of relying on Wine, x86 translation layers, or static binary recompilation, Open Rune loads **your own original Rune Classic game packages** (`.run` maps, compiled UnrealScript `.u` packages, class defaults, `SkelModel` 38-joint skeletal meshes and 612+ animation sequences, `.utx` textures, and `.uax` sounds) directly into a native 64-bit engine backed by:
 
-| Platform | Download | First launch |
+- **Vulkan** (and **MoltenVK** over Metal on macOS) for modern per-pixel lighting, dynamic shadows, post-processing, and compute-driven water.
+- **Jolt Physics** for articulated ragdolls, knockdowns, wall slams, impale pinning, and breakable props.
+- **Crest 4.23.0** ocean spectrum and 2-axis FFT wave/foam simulation ported natively to Vulkan compute shaders.
+- **Mbed TLS (DTLS)** and **HyperDHT** (Node.js 24 on desktop, embedded Bare Kit on Android) for encrypted, serverless cross-play and NAT traversal.
+- **OpenAL Soft** with EFX room reverb, wall-obstruction muffling, and optional binaural HRTF.
+
+### Why it exists
+This started with a simple question: *could Rune Classic run natively on Android at 120 Hz while keeping everything that made the original game special?* From that prototype (`v0.1.0`), it grew into a cross-platform preservation and modernization effort designed to keep *Rune Classic* playable on modern 64-bit operating systems and handhelds, deepen its melee combat with optional physicality, and make hosting or joining a multiplayer match effortless without needing a central master server.
+
+I led the project using ChatGPT and Claude for development, with a local Qwen worker assisting some investigations. AI-assisted work was validated through native builds, automated gameplay probes, repeatable input runs, benchmarks, and live device testing across Windows, macOS, Linux, and Android.
+
+---
+
+## Start Playing
+
+**You need your own copy of Rune Classic.** Open Rune does not ship copyrighted game assets; first-run setup imports maps, scripts, models, textures, and sounds from your existing installation. [Get Rune Classic on Steam](https://store.steampowered.com/app/210950/Rune_Classic/).
+
+**Current release: Open Rune 1.2.1 (build 48)**
+
+| Platform | Download | First Launch |
 | --- | --- | --- |
-| macOS Apple Silicon (ARM64) | [App ZIP, about 71 MB](https://github.com/Mokomis/open-rune/releases/download/v1.2.1/open-rune-1.2.1-macos-arm64.zip) | Extract the ZIP, drag **Open Rune.app** to Applications, and open it. |
-| Windows x64 | [Client ZIP, about 24 MB](https://github.com/Mokomis/open-rune/releases/download/v1.2.1/open-rune-1.2.1-windows-x64-client.zip) | Extract the ZIP and run **Start Open Rune.cmd**. |
-| Linux x64 | [Client tar.gz, about 53 MB](https://github.com/Mokomis/open-rune/releases/download/v1.2.1/open-rune-1.2.1-linux-x64-client.tar.gz) | Extract the archive and run `./open-rune.sh` (Ubuntu 22.04+ / glibc 2.35+, Vulkan, SDL2, OpenAL). |
-| Android ARM64 | [APK, about 124 MB](https://github.com/Mokomis/open-rune/releases/download/v1.2.1/open-rune-1.2.1-android-arm64.apk) | Install the APK and open **Open Rune**. |
-| Windows dedicated server | [Server ZIP](https://github.com/Mokomis/open-rune/releases/download/v1.2.1/open-rune-1.2.1-windows-x64-dedicated-server.zip) | Extract it and follow the included hosting README. |
-| Linux dedicated server | [Server tar.gz](https://github.com/Mokomis/open-rune/releases/download/v1.2.1/open-rune-1.2.1-linux-x64-dedicated-server.tar.gz) | Extract it and run `./start-server.sh /path/to/Rune --public --mode dm --players 12 --bots 4`. |
+| **macOS Apple Silicon (ARM64)** | [App ZIP, ~71 MB](https://github.com/Mokomis/open-rune/releases/download/v1.2.1/open-rune-1.2.1-macos-arm64.zip) | Extract the ZIP, drag **Open Rune.app** to Applications, and open it. Because it is ad-hoc signed rather than notarized, right-click **Open Rune.app** -> **Open** (or allow it in **System Settings -> Privacy & Security**) on first launch. |
+| **Windows x64** | [Client ZIP, ~24 MB](https://github.com/Mokomis/open-rune/releases/download/v1.2.1/open-rune-1.2.1-windows-x64-client.zip) | Extract the ZIP and run **Start Open Rune.cmd**. |
+| **Linux x64 / Steam Deck** | [Client tar.gz, ~53 MB](https://github.com/Mokomis/open-rune/releases/download/v1.2.1/open-rune-1.2.1-linux-x64-client.tar.gz) | Extract the archive and run `./open-rune.sh` (Ubuntu 22.04+ / glibc 2.35+, Vulkan, SDL2, OpenAL). |
+| **Android ARM64** | [APK, ~124 MB](https://github.com/Mokomis/open-rune/releases/download/v1.2.1/open-rune-1.2.1-android-arm64.apk) | Install the APK, copy your Rune Classic folder to device storage, and open **Open Rune**. |
+| **Windows Dedicated Server** | [Server ZIP, ~24 MB](https://github.com/Mokomis/open-rune/releases/download/v1.2.1/open-rune-1.2.1-windows-x64-dedicated-server.zip) | Extract and follow the included hosting README. |
+| **Linux Dedicated Server** | [Server tar.gz, ~53 MB](https://github.com/Mokomis/open-rune/releases/download/v1.2.1/open-rune-1.2.1-linux-x64-dedicated-server.tar.gz) | Extract and run `./start-server.sh /path/to/Rune --public --mode dm --players 12 --bots 4`. |
 
-1. Choose **Use an existing Rune installation** in the setup screen. It also offers a Steam purchase link.
-2. Select the complete Rune Classic folder. On Android, copy that folder into accessible device storage first.
-3. Let the import finish, then begin a campaign or open **Multiplayer**.
+1. Choose **Use an existing Rune installation** in the first-run setup wizard.
+2. Select your complete *Rune Classic* folder.
+3. Let the import finish, then start a **New campaign** or jump into **Multiplayer**.
 
-macOS bundles MoltenVK (Vulkan over Metal), OpenAL, SurrealVideo and its own Node.js HyperDHT discovery runtime in a self-contained app bundle. Because the app is ad-hoc signed rather than notarized, right-click **Open Rune.app** → **Open** (or allow it in **System Settings → Privacy & Security**) on first launch.
+---
 
-Windows needs a Vulkan-capable graphics driver. If Windows reports a missing Microsoft runtime DLL, install the Microsoft Visual C++ x64 Redistributable. Internet hosting and **Find games** on Windows use a separately installed Node.js x64 runtime. Android bundles its discovery runtime. The Windows dedicated-server launcher also uses Python 3.
+## Complete Feature Breakdown
 
-Install Android updates over the existing app to retain its data. The in-game update checker links to newer GitHub releases for manual installation.
+Everything added to Open Rune since the start of the project, ordered by what matters most to players.
 
-Linux x64 builds are compiled on Ubuntu 22.04 (glibc 2.35+) with the full Open Rune HUD and bundled HyperDHT `discovery/` modules. Install `libsdl2-2.0-0`, `libopenal1`, `libvulkan1`, `libcairo2`, and `nodejs` (plus `python3` for the dedicated server launcher). On Steam Deck (`SteamDeck=1`), Open Rune automatically uses a Steam Deck shadow profile (1 dynamic shadow light by default, overridable in Settings) alongside CPU-optimized mesh batching, fast shadows, and multi-threaded map-load environment probes. Linux builds are CI-compiled and discovery-tested; graphical desktop testing on Linux is still community-verified.
+### 1. Combat, Movement & Gameplay Overhaul
 
-## What Open Rune adds over original Rune Classic
+[![Laws of Battle single-player combat options menu](screenshots/laws-of-battle.jpg)](screenshots/laws-of-battle.jpg)
 
-Open Rune rebuilds *Rune Classic* on a modern native engine while preserving the original campaign, maps, weapons, and UnrealScript gameplay.
+*The Laws of Battle checklist lets you toggle every combat and physicality rule independently for Single-Player Campaign and Multiplayer matches.*
 
-### Engine & Platforms
-- **Modern 64-bit C++20 Engine (SurrealEngine Fork):** Replaces the 2000-era 32-bit Direct3D/OpenGL Unreal Engine 1 binary with a native C++20 engine that runs your original Rune Classic game files directly.
-- **Native Vulkan Renderer (Metal via MoltenVK on macOS):** Overlapped frame submission, triple-buffered Metal VSync on macOS, Swappy frame pacing on Android, and native high-DPI, widescreen, and FOV support.
-- **Cross-Platform Native Clients & Cross-Play:** Native clients for **macOS Apple Silicon (ARM64)**, **Windows x64** (client + dedicated server), **Linux x64** (client + dedicated server, with Steam Deck auto-profile), and **Android ARM64**, all able to play together in the same match.
-- **Stability & Camera Polish:** Close-camera occlusion fading, smoother stair/ceiling recovery, and upstream SurrealEngine stability, physics, and lighting fixes.
+#### All 16 Laws of Battle
+Open Rune adds 16 optional gameplay rules (`Settings -> Gameplay -> Laws of Battle` for Campaign, and `Host game -> Match rules` for Multiplayer). Eligible campaign humanoids and multiplayer bots obey the active laws; bosses and scripted campaign actors retain movement safeguards.
 
-### Graphics, Lighting & Atmosphere
-- **Remastered Lighting & Dynamic Shadows:** Modern lighting pipeline with up to **8 dynamic shadow-casting lights** (3 nearby by default), **Physical GGX** material response, and baked **local environment probes**.
-- **Native Crest 3D FFT Water:** Real-time 16-cascade FFT wave simulation adapted from Crest 4.23.0 to Vulkan compute shaders, with surface refraction and underwater distortion across macOS, Windows, and Android.
-- **Dynamic Outdoor Snowfall:** Automated Clear, Light, and Heavy snowfall in outdoor areas (with per-client override).
-- **Surface Detail & Post-Processing:** Procedural material maps, normal/bump detail, parallax depth, adaptive sharpening, up to 16× anisotropic filtering, shadow/midtone clarity tuning, Enhanced bloom, and optional SSAO ambient occlusion.
-- **Upgraded Fire, Gore & Effects:** Fuller fire and embers, sharper combat impacts, enhanced gore, and persistent blood stains.
-- **Optional 2× / 4× Remastered Texture Pack:** In-app downloader with **542 approved remasters** (698 texture entries) at both resolutions, explicit download consent, and instant tier switching.
-- **Scaling & Anti-Aliasing by Platform:**
-  - **macOS (ARM64) & Windows (x64):** Native (100%), 75%, 50%, and 25% scene resolution with GPU GSR upscaling (menus stay full native resolution), plus Off / 2× / 4× MSAA.
-  - **Android (ARM64):** Native (100%), 75%, 50%, and 25% scene resolution with **Hardware Scaling** or **Snapdragon GSR** upscaling, plus Off / 2× / 4× MSAA, refresh-rate requests, and Swappy frame pacing.
-
-### New Combat Moves & "Laws of Battle" *(all optional & host-configurable)*
-- **Dual Wielding & Crossed-Weapon Blocking:** Wield two compatible one-handed weapons with alternating strikes, dual-wield chest impale finishers, and crossed-blade blocking.
-- **Combat Kick (with Leg Severing):** Close-range shove to break turtles; catching an exposed kicking leg with a sword severs it, leaving the fighter hopping and bleeding.
-- **Shield Bash & Shield Rush:** Double-tap Block for a stunning shield swipe with head recoil, or hold Block + Attack to bull-rush enemies.
-- **Two-Handed Aerial Slam:** Double-jump and Attack with a heavy two-handed weapon for a plunging ground slam.
-- **Giant Leap (Multiplayer):** Directional double-tap Jump for high-mobility arena combat (plus optional **Special Moves Without Rage**).
-- **Spider Monkeys (Wall Climbing):** Jump onto walls and hold Use to grab, climb, and traverse vertically.
-- **Corpse & Loose Prop Throwing:** Pick up and hurl finished corpses or loose stools, kegs, and buckets as physics projectiles.
-
-### Physics, Animation & Characters
-- **Jolt Rigid-Body Physics & Ragdolls:** Recoverable physical knockdowns, articulated ragdoll corpses, wall-slam damage/stuns, sword impale pinning, and breakable loose props (**Standard**, **Cinematic**, and **Legacy** modes).
-- **Character IK & Active Physics:** Foot placement IK on uneven ground, smoothed airborne jump IK, dynamic joints, physical hit-reaction recoil, outdoor visible breath on living Vikings, and distinct idle gestures for undead rosters.
-- **Upgraded Animation & Combat Interpolation:** Smooth sub-tick animation interpolation, immediate attack/block anticipation, and cleaner dual-wield and combat playback.
-- **36 Characters / 37 Character-Skin Combinations:** Full animated character and skin browser usable in both Multiplayer and new Campaigns.
-
-### Multiplayer, Networking & Smarter Bots
-- **Rewritten C++ Multiplayer & Encrypted Transport:** Authoritative-host networking over **Mbed TLS DTLS** encryption, with local movement prediction, adaptive interpolation, ~33 ms late-block forgiveness, and connection recovery.
-- **Serverless Public Discovery (HyperDHT):** Built-in **Find games** browser and **Host & Play** with no central master server. Host from macOS, Windows, Android, or the Windows dedicated server, or share private invitation files.
-- **Up to 16 Players & Automatic Bot Bumping:** Matches support up to 16 participants (humans + bots), and connecting human players automatically replace a bot when joining a full match, with **Find games** showing bumpable bot slots as open.
-- **Overhauled Tactical Bots:** Weapon-measured reach, whiff punishes, 1v1 blocking/defense, third-partying and wounded-target selection, closing-velocity swing timing, lift/map traversal, and randomized Nordic names and appearances.
-- **Custom Deathmatch Map (`DM-JarlsHall`):** Original octagonal three-level Viking great hall designed for Open Rune with a sunken lever-triggered fire-trap pit, balcony sightlines, jump tarps, side rooms (Mead Hall, Armoury, Shrine, Courtyard), and a hidden well tunnel.
-
-### UI, HUD, Audio & Controls
-- **Unified Norse Knotwork UI & Animated Main Menu:** Braided iron knotwork interface across macOS, Windows, and Android, featuring live additive flickering main-menu flames, wet-stone puddle reflections, and solid opaque confirmation dialogs.
-- **Native Platform HUD & In-World Respawn:** CoreGraphics/CoreText HUD on macOS, GDI+ HUD on Windows, customizable View HUD on Android, and an in-world multiplayer **Respawn** button instead of a full-screen menu interruption.
-- **Remastered Audio:** Environmental EFX reverb, sound muffling, and optional HRTF headphone spatial audio.
-- **Haptic & Rumble Feedback:** Event-driven vibration for weapon hits, incoming damage, shield blocks, kicks, shield bashes, heavy landings, and item pickups, with an on/off toggle and strength slider (XInput dual-motor gamepad rumble on Windows; controller and device vibration on Android).
-- **Full Controller, Mouse & Touch Support:** Lossless sub-pixel mouse input, gamepad support, and customizable dual-stick touch controls on Android.
-
-## Play the campaign or host a match
-
-**The single-player campaign should be playable and finishable from start to finish, though it has not been 100% manually vetted end-to-end.** It has been verified primarily through automated testing, representative level checks, transitions, and save/load checkpoints. Full playthrough feedback is welcome.
-
-Choose the original story character or select from **36 original character entries and 37 character/skin combinations**. The browser has animated cards, larger previews and skin selection. Campaign character choice applies when starting a new campaign; existing saves retain their character.
-
-Multiplayer supports **Deathmatch, Team Deathmatch, Arena and HeadBall**, using compatible original maps. macOS, Windows and Android players can join the same Open Rune match.
-
-- **Host and play** from any client, or use the Windows dedicated server.
-- Set a server name, mode, maps, rotation, limits, starting bots and Laws of Battle before hosting.
-- Add or remove bots during a hosted match; bots are automatically bumped to make room when human players join a full match. Tactical bots use weapon-measured reach, whiff punishes, one-on-one defense, target selection and closing-velocity swing timing, with random character appearances and Nordic-flavored names.
-- Use **Find games** for public HyperDHT discovery, or join with a shared invitation.
-- Keep a player name across matches. Team-colored overhead names identify allies and opponents. Hiding names keeps the team markers; **[BOT]** appears in the scoreboard.
-- An in-world **Respawn** button on death, connection recovery, movement prediction and adaptive smoothing keep matches responsive.
-
-The current participant limit is **16, including bots**. Host and client must have compatible gameplay and network versions. Original Rune servers use a different networking protocol.
-
-## Multiplayer networking
-
-Open Rune's multiplayer uses a new C++ networking layer written for this project. The original Rune gameplay and mode scripts run through an Open Rune host, which decides movement, weapon contacts, damage, blocking, pickups, physics and scoring. This also lets the new combat moves follow the same rules for players and bots.
-
-Clients send their inputs and receive world snapshots and confirmed combat results. Local movement prediction, immediate attack/block presentation and adaptive interpolation keep controls responsive while the host resolves the match. Important events have reliable delivery; current movement and snapshots use update paths that can discard stale information.
-
-Melee keeps its authored attack wind-ups. The host allows up to two simulation ticks, about **33 ms**, for an on-time block that arrives late. Committed damage stays committed.
-
-The networking uses Mbed TLS for authenticated DTLS encryption and HyperDHT for public discovery and peer connections. These libraries provide the security and discovery foundations for Open Rune's own game protocol.
-
-[Networking source](Network) · [Combat timing](Docs/RunePort/NETWORK-RESPONSIVENESS.md) · [Combat animation playback](Docs/RunePort/COMBAT-INTERPOLATION.md)
-
-### How Find games builds the server list
-
-Public hosts advertise their identity through **HyperDHT**, a distributed peer-discovery network. The browser assembles its list by finding those hosts and asking them for their current status. We operate no central Open Rune master directory.
-
-1. Choose **Host game** with public visibility and start the match. Your client or dedicated server announces the host identity to the shared network.
-2. Another player opens **Find games**. Open Rune looks for hosts advertising the compatible protocol.
-3. Each candidate must answer a fresh, authenticated status request before it appears. The browser shows the match name, mode, current map, player count and capacity.
-4. Selecting a host requests a player slot and establishes the encrypted connection. The Open Rune host continues to run the match and decide gameplay.
-
-Refresh checks hosts again, helping filter stale advertisements after a host stops or disconnects. Discovery is best effort; one search may find only some available matches. HyperDHT uses public bootstrap infrastructure to find peers and can attempt NAT traversal. Restricted networks or blocked UDP can still prevent joining.
-
-A hosted match lasts while its host runs. Players can host for a game night or run the Windows dedicated server for longer sessions. Invitation-only matches use shared invitations and stay out of the public list.
-
-[Discovery implementation and hosting details](Tools/RuneDiscovery/README.md)
-
-## Choose your Laws of Battle
-
-Single-player and multiplayer have separate checklists. Choose campaign rules before starting or change them under **Settings → Gameplay → Laws of Battle**. Hosts choose multiplayer rules before starting their match. Eligible enemies and bots obey the enabled rules.
-
-| Law | What it adds |
-| --- | --- |
-| Kick | A close-range shove. Shields absorb most of its force. A sword strike that catches an exposed kicking leg can sever it, leaving a surviving fighter hopping and bleeding. |
-| Shield bash | Double-tap Block with a shield for a swipe, head recoil and a brief stun on a clean hit. |
-| Dual wield | Use a second compatible one-handed weapon. Attacks alternate between hands. |
-| Crossed-weapon block | Hold Block with two weapons for weaker protection than a shield. |
-| Giant leap | Double-tap Jump in a direction during multiplayer. |
-| Shield rush | Hold Block and press Attack with a shield to stow the weapon and charge forward. |
-| Two-handed aerial slam | Jump, tap Jump again in the air, then Attack with a heavy two-handed weapon. |
-| Corpse pickup & throw | Use near an intact, finished corpse to lift it. Attack or Throw launches it; Use drops it. |
-| Loose prop interaction | Lift, throw or kick eligible loose stools, kegs and buckets. |
-| Physical knockdowns | Strong impacts can send eligible fighters into recoverable ragdolls. |
-| Tactical campaign enemies | Give eligible campaign humanoids more deliberate spacing, defense and use of permitted moves. |
-| Special moves without rage | Allow the enabled leap and shield rush without bloodlust. Equipment requirements and cooldowns still apply. |
-| Spider Monkeys | Jump toward a wall and Use to grab it, then move to climb or traverse. |
-
-**Giant leap is disabled for everyone in the campaign.** Spider Monkeys defaults Off there. Bosses, scripted actors and incompatible creatures retain their movement safeguards.
-
-[Full Laws of Battle controls and rules](Docs/RunePort/LAWS-OF-BATTLE.md) · [Character selection](Docs/RunePort/CHARACTER-SELECTION.md)
-
-## Physics and character movement
-
-**Standard** physics is the default and uses the more exaggerated behavior previously called Chaos. **Cinematic** and **Legacy** are also available.
-
-Supported characters have foot placement on uneven ground, physical hit reactions, recoverable knockdowns and articulated corpses. Hard wall impacts can add damage and stun. Combat-driven bodies and thrown props can break eligible loose objects. Scripted scenery has its own handling.
-
-Animation interpolation and multiplayer combat playback have been improved, including dual-wield poses, attack anticipation and block response. Living characters show breath outdoors. Undead have their breathing idle motion suppressed and use additional idle gestures.
-
-[Physics details](Docs/RunePort/CINEMATIC-PHYSICS.md) · [Character IK and reactions](Docs/RunePort/CHARACTER-IK-ACTIVE-PHYSICS.md) · [Combat interpolation](Docs/RunePort/COMBAT-INTERPOLATION.md)
-
-## Graphics, audio and controls
-
-The themed settings menus group each feature under Video, Audio, Controls, Interface or Gameplay.
-
-| Area | Options and changes |
-| --- | --- |
-| Lighting | Original and Remastered lighting; nearby moving shadows (three nearby by default, up to eight shadow-casting lights across macOS, Windows and Android); Physical GGX material response and local environment probes. |
-| Surfaces | Material maps, surface detail and depth, adaptive sharpening, up to 16× anisotropic filtering, shadow/midtone tuning, Enhanced bloom and optional ambient occlusion. |
-| Water | Original and Enhanced water, plus experimental native **Crest** 3D FFT waves, refraction and underwater distortion on macOS, Windows and Android. |
-| Effects | Fuller fire, embers, combat impacts, gore and persistent blood stains, plus animated additive main-menu flames and wet-stone reflections. |
-| Weather | Changing Clear, Light and Heavy snowfall in outdoor areas. Each client can follow automatic weather or force Off, Light or Heavy. |
-| Display & pacing | Widescreen framing, a field-of-view slider, selectable frame-rate targets, Off/2×/4× MSAA, and frame pacing. macOS uses overlapped submission, triple-buffered Metal VSync and lossless sub-pixel mouse accumulation; Android adds refresh-rate requests and Swappy frame pacing. |
-| Scaling | **macOS & Windows:** Native, 75%, 50% or 25% scene resolution with GPU GSR upscaling (menus stay full resolution). **Android:** Native, 75%, 50% or 25% rendering with Hardware Scaling or Snapdragon GSR. Settings show the active resolution and scaling method. |
-| Audio | Environmental reverb, sound muffling and optional headphone spatial audio. |
-| Input and HUD | Unified Norse knotwork iron menus with solid opaque confirmation dialogs, native HUD rendering (CoreGraphics/CoreText on macOS, GDI+ on Windows, Android View HUD), an in-world multiplayer **Respawn** button, keyboard/mouse navigation, controller support and device-dependent rumble. Android adds movable/resizable HUD elements, horizontal or vertical meters, two touch sticks and movable/resizable touch buttons. |
-
-Touch controls hide when a physical controller is connected, while Menu stays available. Double-tapping the center of the right touch stick also jumps.
-
-Crest and ambient occlusion remain experimental and can be expensive on mobile GPUs. Hardware Scaling depends on the device's display path and may use GPU composition. Performance varies with the map, effects, bot count, device and render resolution.
-
-[Native Crest implementation](Docs/RunePort/CREST-NATIVE.md) · [Material lighting](Docs/RunePort/MATERIAL-LIGHTING-PROBES.md) · [Outdoor weather](Docs/RunePort/SNOW.md)
-
-## Optional remastered textures
-
-**Original artwork is the default. Both WIP 2× and WIP 4× are unfinished and incomplete.**
-
-Select either WIP tier under **Video → Textures & surfaces**. Open Rune shows the download size and asks permission. **Cancel** keeps your current artwork. **Download** prepares the pack on an unmetered connection, then applies the selected tier. You can play with Original while it installs.
-
-The shared pack contains **542 approved remasters**, covering **698 in-game texture entries** at both resolutions. Assets without a replacement use their original artwork. The artwork combines local AI upscaling and generative remaster work, with color calibration, mipmaps and material maps.
-
-| Platform | Download | Installed pack |
+| # | Law of Battle | How It Works |
 | --- | --- | --- |
-| Windows | About 9.1 GB | About 21.6 GB |
-| Android | About 4.25 GB | About 4.25 GB |
+| 1 | **Kick & Leg Severing** | Press `F` / Right-stick click / Touch Kick for a fast close-range shove that breaks turtles (raised shields absorb most force). Catching an exposed kicking leg with a strong sword strike can sever it, leaving survivors hopping and bleeding. |
+| 2 | **Shield Bash** | Double-tap Block with a shield for a quick shield swipe that triggers head recoil, a brief stun, and visual arc impact trails on a clean hit (countered by a raised shield). |
+| 3 | **Dual Wield** | Press Use near a second compatible one-handed weapon to wield both; Attack alternates hands while shields remain stowed. Compatible Vikings and bots can also dual wield. |
+| 4 | **Crossed-Weapon Block** | Hold Block while dual wielding for a lighter defensive guard than a shield (requires Dual Wield). |
+| 5 | **Giant Leap** | Double-tap Jump in a direction to vault across arenas (Multiplayer only; shares a 4-second cooldown with Shield Rush). |
+| 6 | **Shield Rush** | Hold Block and press Attack with a shield to stow your weapon, brace two-handed, and bull-rush forward with slipstream visuals. Can trigger physical knockdowns even in Legacy physics (shares a 4-second cooldown with Giant Leap). |
+| 7 | **Two-Handed Aerial Slam** | Jump, tap Jump again mid-air, then Attack with a heavy two-handed weapon to flip upward and plunge-slam down hard. |
+| 8 | **Corpse Pickup & Throw** | Press Use near an intact, finished corpse to lift it; Attack or Throw launches it as a physics projectile; Use drops it. Eligible humanoids can also throw corpses. |
+| 9 | **Loose Prop Interaction** | Lift eligible stools, kegs, and buckets with Use, throw them with Attack/Throw, drop with Use, or shove them with Kick (Standard/Cinematic physics; scripted scenery stays protected). |
+| 10 | **Physical Knockdowns** | Heavy blows send eligible living fighters into recoverable Jolt ragdolls; slamming into walls adds wall-impact damage and stun. |
+| 11 | **Tactical Campaign Enemies** | Eligible campaign humanoids (Vikings, Goblins, Dwarves) run a ~10 Hz tactical AI with spacing, safe retreat, delayed reactions to visible swings (never reading hidden player input), finite blocking windows, flanking, simultaneous-attacker limits, kicks, shield bashes, and enabled special moves scaled by difficulty. |
+| 12 | **Special Moves Without Rage** | Default On ("Normal combat"): Giant Leap and Shield Rush use their 4-second shared cooldown without requiring or draining Bloodlust. Toggle Off ("Bloodlust only") to restore the half-meter Bloodlust cost. |
+| 13 | **Spider Monkeys (Wall Climbing)** | Jump toward a wall and press Use (`Ctrl` / Left-stick click / Use button) to grab and climb or traverse; Jump pushes off; Use or Crouch drops (Multiplayer default On, Campaign default Off). |
+| 14 | **Weapon Finishers & Sword Impale Pinning** | Attack or throw a weapon at an exposed back, or punish a missed swing or shield-bash stun, for lethal finishers. One or two swords (including dual-wield chest impales) can pin and hold a defeated enemy until you press Attack again or step away. |
+| 15 | **Dual-Sword Start** | Multiplayer only (default Off): every fighter spawns with twin Viking short swords ready to dual wield. |
+| 16 | **Undead Roster** | Multiplayer only (default Off): every fighter spawns as an undead warrior with thick black ichor, suppressed breathing idle motion, extra undead idle gestures, and sunken white glowing eyes. |
 
-Allow additional space for the download and extraction. Downloading either tier makes both tiers available. Switching between installed tiers needs no further download. Texture resolution and the game's rendering-resolution percentage are separate settings.
+[![Ragnar dual wielding a Viking short sword and Roman sword with WIP 4x textures](screenshots/ragnar-dual-swords-wip-4x.jpg)](screenshots/ragnar-dual-swords-wip-4x.jpg)
 
-The older 1.0.0 release stores the texture parts used by the in-app downloader. GitHub labels them **Optional WIP textures · Downloaded by Open Rune**.
+*Dual wielding a Viking short sword and Roman sword on DM-Thorstadt with optional WIP 4x character and scenery textures.*
 
-| Original artwork | WIP 4× artwork |
+#### Additional Combat, Physics, Camera & Character Systems
+- **Timed Perfect Parry & Riposte (Single-Player, default On):** Raising your shield right before a melee strike lands staggers the attacker, fires a golden clash spark burst with a dynamic point-light flash, and opens a brief counter-riposte window.
+- **Souls-Style Target Lock-On (default On):** Lock onto nearby enemies (acquire up to 900 units, break at 1100 units) via **Middle Mouse**, **L**, **Gamepad Left-Stick Click**, or **Android Move-stick double-tap** for smooth orbital camera tracking and crisp strafing.
+- **Combat Impact Feel (`Off` / `Shake only` / `Full`):** Adds tactile melee hitstop and micro camera kick on confirmed hits and shield blocks (hitstop is automatically disabled in multiplayer).
+- **Shield Taunt:** Custom in-memory 3-beat shield taunt animation (`OpenRune_ShieldTaunt`) injected cleanly without modifying original game files.
+- **Three Jolt Physics Modes:** **Standard** (energetic articulated ragdolls, recoverable knockdowns, wall-slam damage, sword impale pinning, breakable props, and hazard authoring), **Cinematic** (softer forces), and **Legacy** (original Rune physics).
+- **Character IK, Active Hit Reactions & Sub-Tick Animation Interpolation:** Uneven-ground foot placement IK, smoothed airborne jump IK, stair presentation smoothing, physical muscle hit recoil, close-camera occlusion fading, and smooth sub-tick skeletal joint blending (preserving original authored weapon-sweep timing).
+- **36 Characters & 37 Skins:** Full 3D rotatable character and skin browser usable for both Multiplayer and new Campaigns (saves preserve their chosen character).
+- **Practice Arena & Physics Playground:** Dedicated practice combat mode with instant restart, plus an isolated cinematic-physics playground.
+
+[![3D Character and Skin browser showing playable Ragnar variants](screenshots/character-browser.jpg)](screenshots/character-browser.jpg)
+
+*Browse and select from 36 playable characters and 37 skins for multiplayer and new campaigns.*
+
+#### Audio & Haptic Feedback
+- **OpenAL Soft Environmental Audio:** Dynamic room EFX reverb (density, diffusion, decay, high-frequency attenuation) and per-channel low-pass wall-obstruction muffling.
+- **Binaural Headphone Spatial Audio (HRTF):** Optional OpenAL Soft HRTF for stereo headphones.
+- **Optional Layered Remastered Sound Pack (WIP):** SHA-1 validated WAV replacement pack preserving exact frame counts, sample rates, and loop points while keeping original dialogue and music intact.
+- **Bloodlust Audio Cleanup:** Replaces the repetitive original berserk audio loop with a subtle red head halo.
+- **Event-Driven Haptics & Dual-Motor Rumble:** Priority-queued feedback across 7 combat events (`WeaponHit`, `ShieldBlock`, `Damage`, `Kick`, `Bash`, `Landing`, `Pickup`) with an intensity slider (0% to 100%), XInput dual-motor rumble on Windows, and Controller / Device / Automatic routing on Android.
+
+---
+
+### 2. Visual & Rendering Remaster
+
+Open Rune's Vulkan renderer upgrades every layer of presentation while preserving *Rune Classic*'s Nordic mood and letting you compare against stock visuals at any time with the live **Compare original visuals** toggle.
+
+| Original Visuals (Windows) | Remastered Visuals (Windows) |
+| :---: | :---: |
+| [![Original Rune Classic lighting and stone](screenshots/windows-original.jpg)](screenshots/windows-original.jpg) | [![Open Rune remastered per-pixel lighting, relief stone, and HDR torch bloom](screenshots/windows-remastered.jpg)](screenshots/windows-remastered.jpg) |
+
+#### Lighting, Materials & Shadows
+- **Remastered Per-Pixel Lighting:** Replaces legacy vertex-lit shading with per-pixel lighting across BSP world geometry, skeletal characters, and weapons.
+- **Dynamic Shadow-Casting Lights (1 to 8 Nearby):** Configurable shadow budget (`One`, `Three` default, `Four`, `Six`, or `Eight` nearby lights; Steam Deck auto-profiles to 1).
+- **Contact-Hardening Shadows (PCSS):** 4-tap rotated blocker search with early-out for soft penumbras that sharpen near contact.
+- **8-Actor Dynamic Character Contact Shadows:** Analytic ground-contact shadows for up to 8 nearby living characters, grounding fighters even on ambient-only floors without wall bleed.
+- **Physical GGX Material Lighting:** Roughness-aware GGX specular highlights, Schlick Fresnel, separable Smith geometry, and metallic armor response.
+- **Baked Local Environment Probes:** Multi-threaded baked room color and broad specular reflections for static scenery, disk-cached for instant repeat loads.
+- **Procedural Surface Relief & Parallax Depth (`Off` / `Low` / `Medium` / `High`):** Normal shading and up to 16-step parallax occlusion depth on stone and wood surfaces, plus optional pack-supplied normal and roughness **Material Maps**.
+- **Dynamic Character Rim Lighting & Organic Torchlight Flicker:** Subtle view-angle rim highlights tinted by local illumination, paired with organic per-torch warm light flicker.
+- **16x Anisotropic Texture Filtering & Optional WIP 2x/4x HD Texture Packs:** Built-in downloader (Windows and Android) with explicit size confirmation and background downloading for **542 approved remasters** covering **698 in-game textures**.
+
+[![Torchlit remastered arena gameplay on Android at 118 FPS with bloom, shadows, relief stone, and touch HUD](screenshots/arena-gameplay.jpg)](screenshots/arena-gameplay.jpg)
+
+*Live gameplay in DM-Hildir at 118 FPS with 4x MSAA, selective HDR torch bloom, dynamic shadow-casting torchlight, GGX armor speculars, rim lighting, relief-mapped stonework, and the redesigned Android touch HUD.*
+
+#### Water Rendering & Crest 3D FFT Ocean Simulation
+- **Four Water Modes:** `Original`, `Enhanced` (animated sheen, ripples, and underwater distortion), `Full scene (legacy)` (planar scene reflections), and **`Crest (experimental)`** (default).
+- **Native Vulkan Crest 4.23.0 FFT Ocean:** Four Vulkan compute pipelines (`SpectrumInit`, `SpectrumUpdate`, `FFTX`, `FFTY`) plus a compute **CrestFoam** pass across 16 cascades (`128x128` float arrays with an 8-level mip chain).
+- **Refraction, SSR, Swimming Ripples & Underwater Caustics:** Vertex wave displacement, depth-tested surface refraction, IGN-jittered **Screen-Space Reflections (`WATER_SSR`)**, smoothed swimming water ripples around the player, real **world-space animated underwater caustics** projected onto submerged BSP floors and riverbeds, and screen-space underwater distortion.
+
+[![Crest 3D FFT ocean water on DM-Seaside](screenshots/seaside.jpg)](screenshots/seaside.jpg)
+
+*Native Vulkan Crest 3D FFT ocean simulation with animated waves, foam, reflections, and underwater visibility on DM-Seaside.*
+
+#### Weather, Atmosphere & Combat VFX
+- **Dynamic Outdoor Weather (`Automatic` / `Always Off` / `Light Snow` / `Heavy Snow` / `Nordic Rain`):** Automated snowfall cycles (multiplayer host-synced with local client override) plus fast, slanted world-vertical **Nordic Rain** streaks. Smart 5-point BSP sky-column traces and live moving-brush roof culling keep precipitation strictly outdoors.
+- **Outdoor Cold-Air Breath:** Subtle, natural frosty breath wisps emitted from living characters' mouths in cold outdoor areas (suppressed on undead).
+- **Undead Sunken Glowing Eyes:** Narrow-cone bone-attached white eye pinpoints on undead enemies that naturally vanish behind the skull ridge in profile.
+- **Ambient Cave Dust Motes & Footstep FX:** Floating dungeon dust motes and embers around the camera, footstep water splashes, sprint dust puffs, and heavy landing bursts.
+- **Procedural 48 FPS Fire & Embers:** 64-frame procedural 3-tongue flames and rising embers replacing legacy fire sprites.
+- **Dynamic Weapon Swing Trails:** Blade-tracked ribbons that render steel silver normally, icy cyan when Rune-Powered, and fiery red-orange during Bloodlust.
+- **Weapon Clash Sparks & Dynamic Flash Lights:** Ballistic spark arcs paired with real temporary dynamic point-light flashes differentiated for flesh hits, steel/shield clashes, and golden Perfect Parries.
+- **Enhanced Gore & Persistent Wet Blood:** Tumbling cosmetic fragments, wound shading, corpse settling, up to 256 persistent ledge-checked floor blood and black-ichor stains per map, and **wet specular sheen** on crimson blood decals.
+- **Volumetric Height Fog & Depth-Faded Soft Particles:** Distance- and height-attenuated atmospheric mist (excluded from skyboxes) and smooth depth-faded translucent smoke/fire/mist particles.
+
+[![Outdoor RagnarVillage Nordic twilight skybox and remastered runestones](screenshots/ragnar-village-twilight.jpg)](screenshots/ragnar-village-twilight.jpg)
+
+*Seamless Nordic twilight skybox (with SkyZone far-depth SSAO preservation), remastered carved runestones, and falling snow in RagnarVillage at 120 FPS.*
+
+#### Post-Processing, Anti-Aliasing & Upscaling
+- **Chromatic-Selective HDR Bloom (`Original` / `Enhanced`):** Saturation-weighted soft-knee bloom that gives torches, lava, and runic weapons a warm glow without blowing out bright snow.
+- **Cinematic Post-Processing:** ACES filmic tone mapping, sun-aligned 5-tap IGN-jittered **Screen-Space God Rays**, subtle vignette, and underwater caustic shimmer.
+- **IGN-Rotated SSAO (`Off` / `Low` / `Medium` / `High`):** Resolution- and distance-scaled screen-space ambient occlusion with quality-tier tap scaling (4 / 8 / 16 taps), silhouette-halo rejection, and far-depth skybox exclusion so skybox corners stay completely clean.
+- **Anti-Aliasing:** `Off` / `2x MSAA` / `4x MSAA` (default 4x MSAA) plus optional **Neighborhood-Clamped TAA** with luminance motion rejection (default Off).
+- **Resolution Scaling, Upscaling & Clarity:** `Native (100%)` / `75%` / `50%` / `25%` internal render scaling (menus stay native), **Snapdragon GSR** spatial upscaling on Desktop and Android, **Hardware Scaling** on Android, **AMD FidelityFX CAS** adaptive sharpening, luminance-preserving **Shadow Lift**, automatic **Hor+ Widescreen Framing**, and a **70 to 120 degree** base FOV slider.
+
+---
+
+### 3. Multiplayer, Tactical Bots & Dedicated Servers
+
+[![Open Rune Multiplayer Hub](screenshots/multiplayer-hub.jpg)](screenshots/multiplayer-hub.jpg)
+
+*Serverless public discovery, host-and-play, private invitations, and character customization directly from the Multiplayer hub.*
+
+- **Authoritative C++20 Networking over DTLS:** Custom authoritative-host netcode encrypted with **Mbed TLS DTLS**, featuring 4 delivery lanes (reliable events, replaceable state, redundant input history, chunked transfers), local movement prediction, immediate attack/block anticipation, **adaptive interpolation**, late-join/reconnect recovery, slow-peer isolation, and ~33 ms (2-tick) late-block melee defense forgiveness.
+- **Serverless Public Discovery (HyperDHT) & Private Invitations:** Built-in **Find games** browser and **Host game** flow powered by HyperDHT with Noise-authenticated host verification, NAT hole punching, and encrypted datagram relay, requiring **no central master server**. Private matches use shareable encrypted invitation files kept off the public list.
+- **4 Modes, 45 Maps & 16-Player Cross-Play:** Play **Deathmatch**, **Team Deathmatch**, **Arena**, and **HeadBall** across all 44 compatible original maps plus the custom Open Rune map **`DM-JarlsHall`** (an octagonal three-level Viking great hall with a lever-triggered fire-trap pit, jump tarps, balcony sightlines, and hidden well tunnel), with full cross-play across macOS, Windows, Linux, Android, and dedicated servers.
+- **Automatic Bot Bumping:** Connecting human players automatically replace a bot when joining a full match, and **Find games** counts bumpable bot slots as open for humans.
+- **Overhauled Tactical Multiplayer Bots:** Authenticated non-cheating bot clients with 4 difficulty tiers, randomized characters, and Nordic names (`[BOT]`). Bots profile real weapon reach and swing timing, time closing-velocity swings, punish whiffs, sever exposed kicking legs, defend 1v1, pick wounded or third-party targets, throw weapons/corpses/props, climb walls (Spider Monkeys), ride lifts, avoid teammate collisions, and read HeadBall scoring openings.
+- **Native Dedicated Servers & Match UX:** Headless Windows x64 and Linux x64 dedicated server packages, Android foreground host/bot services, persistent player names with team-colored overhead markers, in-match Add/Remove Bot controls, an optional **Network Diagnostics** overlay, and an in-world **Respawn** button on death.
+
+---
+
+### 4. Redesigned UI, Controls & Cross-Platform Native Support
+
+[![Redesigned Settings screen with two-line category cards](screenshots/settings-categories.jpg)](screenshots/settings-categories.jpg)
+
+*Redesigned Settings menu featuring two-line category cards, forged On/Off toggle pills, Left/Right keyboard/gamepad cycling, and universal auto-scrolling viewports.*
+
+#### Unified Norse Knotwork Interface
+- **19 Organized Settings Sections across 7 Categories:** Video (Display & performance, Camera & FOV, Lighting & shadows, Textures & surfaces, Effects & weather), Audio, Controls, Interface, Gameplay, Connection, and Support (Diagnostics, in-game GitHub Updates checker, About & licenses).
+- **Consistent Cross-Platform Experience:** Unified braided-iron Norse knotwork styling across macOS, Windows, Linux, and Android, with animated main-menu flames, Title version badges, solid opaque confirmation modals, quick/manual/checkpoint save slots, themed death recovery, and a first-run *Rune Classic* importer.
+
+#### Controls & Input
+- **Desktop Keyboard & Mouse:** `WASD` Move, lossless sub-pixel Mouse Look, `Space` Jump (double-tap Giant Leap / Aerial Slam), `LMB` Attack, `RMB` Block (timed Perfect Parry / double-tap Shield Bash / hold + Attack Shield Rush), `MMB` or `L` Target Lock-On, `Ctrl` Use / Wall Grab / Corpse & Prop Lift, `Q` Throw, `E` Rune Power, `F` Kick, `Esc` Menu. Full keyboard menu navigation (`Tab`, Arrows, `Enter`/`Space`, scroll wheel, `Ctrl+A`/`Ctrl+V`).
+- **Gamepad (XInput / Android):** Left stick Move, Right stick Look, `A` Jump, `B` Crouch, `X`/`RT` Attack, `LT` Block, `Y` Throw, `LB` Rune Power, `L3` Use / Lock-On, `R3` Kick, `Start` Menu.
+- **Android Touch Controls & Live Editors:** Dual virtual sticks, action buttons, double-tap right-stick center to jump, double-tap move-stick to toggle Target Lock-On, amber Bloodlust-move cues, full live **Touch Layout Editor** and **HUD Layout Editor** (position, size, orientation, and 35% to 100% opacity), and automatic hiding of touch controls whenever a physical controller connects.
+
+#### Native Platform Engineering
+- **macOS Apple Silicon (ARM64):** Self-contained `.app` bundle with bundled MoltenVK, OpenAL, SurrealVideo, and Node.js HyperDHT runtime; native **CoreGraphics/CoreText HUD**; triple-buffered Metal VSync and overlapped frame submission.
+- **Windows x64:** Native **GDI+ HUD**, XInput dual-motor rumble, Windowed/Fullscreen support, PowerShell texture-pack installer, and dedicated server bundle.
+- **Linux x64 & Steam Deck:** Native **Cairo HUD**, Vulkan frame overlap, dedicated server bundle, and automatic **Steam Deck detection** (`SteamDeck=1` / `VANGOGH` / `Custom GPU 0932` in both Game Mode and Desktop Mode) with a tuned shadow profile.
+- **Android ARM64:** Self-contained APK with embedded Bare Kit HyperDHT runtime, native **Android View HUD**, **Swappy** frame pacing, **60 / 90 / 120 / 144 / 165 / Custom Hz** display refresh selector, Hardware Scaling + Snapdragon GSR, and device/controller vibration routing.
+
+---
+
+### 5. Forked Engine Architecture & Performance Optimizations
+
+Beyond gameplay and visuals, Open Rune includes deep structural upgrades to the forked SurrealEngine core:
+
+- **Complete Rune Classic Compatibility Layer:** Full `SkelModel` loader and compressed animation decoder (supporting Ragnar's 25 mesh variants, 38 joints, 612 sequences, and 15,594 frame-table entries), body/upper-body proxy animation groups, spring/accelerative joints, native Rune function bindings, blade-frame weapon sweeps, joint collision and shield blocking, `Polyobj` moving-brush encroachment and rider cleanup, ledge grabbing, swimming controls, and six upstream SurrealEngine stability/physics/lighting backports.
+- **GPU & Vulkan Optimizations:** Persistent GPU static BSP shadow vertex buffer (single batched draw call per shadow light with zero per-frame vertex uploads), frustum-culled static-light shadow tile caching, parallel shadow visibility prep, early depth testing for opaque draws, desktop `VkPipelineCache` persistence, overlapped Vulkan frame submission, `CLAMP_TO_EDGE` BSP lightmaps/shadow masks, and SkyZone far-depth preservation.
+- **CPU & Multi-Threading Optimizations:** L1-cached shadow and environment BSP lookups (2.4x faster render CPU and 23% faster actor ticking), parallel multi-threaded skeletal skinning with persistent `USkelModel` pose caching, cached per-surface relief light directions, `ULevel::Tick` dormant-actor and compaction fast paths, idle Jolt physics skipping, and 15 Hz stripped bot snapshots with sleeping multiplayer ragdolls for smooth 16-player bot hosting.
+- **Load-Time Optimizations:** 4.75x faster multi-threaded desktop environment probe baking, plus disk-cached environment probes (~300x faster repeat map loads).
+
+---
+
+## Recent Releases
+
+| Release | Highlights |
 | --- | --- |
-| [![Original stonework and wood on DM-Hildir](screenshots/windows-original.jpg)](screenshots/windows-original.jpg) | [![The same DM-Hildir view with WIP 4× replacements](screenshots/windows-remastered.jpg)](screenshots/windows-remastered.jpg) |
+| **1.2.1 · build 48** | Skybox SSAO seam and dot-artifact fix (SkyZone far-depth preservation, disabled skybox height fog and relief maps), fast slanted Nordic Rain streaks, balanced natural cold-air breath for Ragnar and NPCs, smoothed swimming water ripples, `CLAMP_TO_EDGE` BSP lightmaps/shadow masks, TAA default Off, Android HUD Score/Menu overlap fix, and verified Android `libruneclassic.so` packaging. |
+| **1.2.0 · build 47** | Chromatic-selective HDR bloom, world-space animated underwater caustics, expanded 8-actor character contact shadows, Nordic Rain weather mode, and full Desktop and Android UI/Menu redesign with two-line category cards, forged On/Off toggle pills, auto-scrolling settings viewports, and Title version badges. |
+| **1.1.0 · build 46** | Sun-aligned screen-space god rays, neighborhood-clamped TAA, wet specular sheen on blood decals, weapon clash spark bursts with dynamic point-light flashes, timed Perfect Parry and Riposte, Souls-style Target Lock-On, ambient cave dust motes, footstep water splashes and landing dust, and L1-cached BSP CPU optimization. |
+| **1.0.9 · build 45** | ACES filmic tone mapping, IGN-jittered god rays, subtle vignette, underwater caustics, soft-knee bloom, contact-hardening shadows (PCSS), depth-faded soft particles, volumetric height fog, dynamic rim lighting, torchlight flicker, Crest water SSR, melee hitstop and screen shake, dynamic weapon trails, and parallel shadow prep and skinning. |
+| **1.0.8 · build 44** | Persistent GPU static BSP shadow vertex buffer, cached per-surface relief light direction, and quality-scaled IGN-rotated SSAO with silhouette-halo rejection. |
+| **1.0.6 · build 42** | Persistent `USkelModel` pose caching, frustum-culled shadow tile caching, `ULevel::Tick` dormant-actor fast paths, idle Jolt physics skipping, disk-cached environment probes (~300x faster repeat loads), and persistent desktop `VkPipelineCache`. |
+| **1.0.5 · build 41** | 2.4x faster render CPU, 23% faster actor ticks, 4.75x faster multi-threaded probe baking, Steam Deck auto-detection, native Linux x64 client and dedicated server with Cairo HUD, and multiplayer bot-scaling fixes. |
+| **1.0.3 · build 39** | Native macOS Apple Silicon client with CoreGraphics HUD and bundled MoltenVK/OpenAL/HyperDHT, unified Norse knotwork UI with animated flames, desktop Crest 3D FFT water, and triple-buffered Metal VSync. |
 
-## Screenshots
+---
 
-These captures show development builds. Select an image to see it at full size.
+## Credits & Third-Party Foundations
 
-| Android gameplay and touch controls | Themed title screen |
-| --- | --- |
-| [![Ragnar with touch controls in a stone interior](screenshots/android-gameplay.jpg)](screenshots/android-gameplay.jpg) | [![Open Rune title screen and menu](screenshots/main-menu.jpg)](screenshots/main-menu.jpg) |
-
-| Multiplayer on Thorstadt | Water on DM-Seaside |
-| --- | --- |
-| [![Android client in a Windows-hosted Thorstadt match](screenshots/multiplayer.jpg)](screenshots/multiplayer.jpg) | [![Native Crest ocean waves on DM-Seaside](screenshots/seaside.jpg)](screenshots/seaside.jpg) |
-
-## How this was built
-
-Open Rune builds on **SurrealEngine**, an open-source reimplementation of the engine used by games from the Unreal Engine 1 era. Our fork runs Rune Classic's original content and UnrealScript through a native C++ engine, compiled for macOS ARM64 (Metal via MoltenVK), Windows x64 and Android ARM64, with Vulkan rendering.
-
-The work combines source development with investigation of original-game behavior and binaries to recover missing engine contracts. New native systems handle networking, interface, input, rendering and optional combat. Jolt supplies the rigid-body physics backend. The water implementation adapts the MIT-licensed Crest 4.23.0 spectrum and FFT work to Vulkan.
-
-AI-assisted work was checked through builds, native gameplay tests, repeatable input runs, screenshots and device testing. The original campaign, scripts and licensed game data still supply the worlds and much of Rune's behavior.
-
-## Recent patches
-
-| Release | Included updates |
-| --- | --- |
-| **1.2.1 · build 48** | Visual polish and Android native packaging fix: eliminated skybox crease lines and dot artifacts by keeping SkyZone portals at far depth for SSAO and disabling height fog and relief maps on skybox surfaces, tuned Nordic Rain into fast slanted world-vertical rain streaks, restored subtle natural cold-air breath for Ragnar and NPCs, smoothed swimming water ripples to remove center puckering, switched BSP lightmaps and shadow masks to clamp-to-edge and defaulted TAA to Off to eliminate motion streaking, fixed Android HUD Score and Menu overlap, and ensured the Android APK packages the freshly built `libruneclassic.so`. |
-| **1.2.0 · build 47** | Chromatic-selective HDR bloom (richer warm glow on torches, lava, and runic weapons without washing out bright snow), real world-space animated underwater caustics projected onto submerged BSP floors and riverbeds, expanded 8-actor dynamic character contact shadows, Nordic Rain weather mode alongside snowfall, and a full Desktop and Android UI/Menu redesign with two-line category cards, universal auto-scrolling settings viewports (zero overlap), forged On/Off toggle pills, Left/Right keyboard/gamepad cycling, slider help updates, and Title version badges. |
-| **1.1.0 · build 46** | Sun-aligned screen-space god rays, neighborhood-clamped TAA temporal anti-aliasing, wet specular sheen on blood decals, weapon clash spark bursts with real dynamic point-light flashes, timed Perfect Parry and Riposte window, Souls-style Target Lock-On camera (middle-mouse, L key, gamepad left-stick click, and Android Move-stick double-tap), ambient cave dust motes, footstep water splashes and landing dust puffs, L1-cached shadow/environment BSP CPU optimization (`scene_ms` down to 6.23 ms), and in-game Settings toggles for TAA, Perfect Parry, and Target Lock-On on Desktop and Android. |
-| **1.0.9 · build 45** | Major Visual Remaster and Combat Feel update: ACES filmic tone mapping, IGN-jittered screen-space god rays, subtle vignette, underwater caustics, soft-knee emissive bloom, contact-hardening shadows (PCSS with blocker-search early-out), depth-faded soft particles, volumetric height fog, dynamic character rim lighting, organic torchlight flicker, screen-space reflections (SSR) on Crest water, melee hitstop and micro screen shake, dynamic weapon swing trails, parallel shadow visibility prep, parallel multi-threaded skeletal skinning, and new in-game Settings toggles for Cinematic post-processing and Combat impact feel on Desktop and Android. |
-| **1.0.8 · build 44** | Persistent GPU static BSP shadow vertex buffer (single batched draw call per shadow light with zero per-frame vertex uploads), cached per-surface relief light direction (~5 to 8% lower render CPU on top of 1.0.7), and upgraded resolution- and distance-scaled IGN-rotated SSAO with quality-tier tap scaling (Low 4 taps, Medium 8 taps, High 16 taps) and silhouette-halo rejection. |
-| **1.0.7 · build 43** | Hotfix for character and skeletal mesh shading: fixed `VulkanRenderDevice::DrawGouraudTriangles` vertex normal and opacity packing so pixel-lit characters render with full lighting and shading instead of appearing flat-shaded and gray. |
-| **1.0.6 · build 42** | Cross-platform CPU, shadow, physics and load-time optimizations (~14% lower CPU frame time on top of 1.0.5): persistent `USkelModel` pose caching with zero-copy mesh prep, frustum-culled static-light shadow tile caching, `ULevel::Tick` dormant-actor and compaction fast paths, idle Jolt physics skipping and hoisted actor scans, disk-cached environment probes (~300x faster repeat map loads), and desktop `VkPipelineCache` persistence enabled by default. |
-| **1.0.5 · build 41** | Major cross-platform rendering and gameplay CPU optimizations (2.4x faster render CPU and 23% faster actor ticking), 4.75x faster multi-threaded desktop environment probe baking, Steam Deck GPU auto-detection (`VANGOGH` / `Custom GPU 0932`) in both Game Mode and Desktop Mode, Linux Vulkan frame overlap, native Linux x64 client and dedicated server with Cairo HUD rasterization, and multiplayer bot-scaling and deleted-actor snapshot crash fixes. |
-| **1.0.4 · build 40** | Automatic bot bumping: connecting human players automatically replace a bot when joining a full match across macOS, Windows, Android and dedicated servers, and **Find games** counts bumpable bot slots as open for humans. |
-| **1.0.3 · build 39** | Native macOS Apple Silicon (ARM64) client with CoreGraphics/CoreText HUD and bundled MoltenVK/OpenAL/HyperDHT; unified Norse knotwork UI, animated additive main-menu flames with puddle reflections, in-world multiplayer Respawn button and solid opaque modals; desktop Crest 3D FFT water and raised visual defaults; macOS triple-buffered Metal VSync, overlapped frame submission, persistent multiplayer frame pacing and smoothed jump IK; and six upstream SurrealEngine stability backports. |
-| **1.0.2 · build 38** | Stronger tactical multiplayer bots (weapon-measured reach, whiff punishes, one-on-one defense, target selection and closing-velocity swing timing); slow-peer isolation and leg-sever disconnect fix; and Android in-game multiplayer Respawn button. |
-| **1.0.1 · build 27** | Permission before a WIP texture download, a displayed download size, Cancel retaining the current artwork, and automatic application of the selected tier when installation finishes. |
-| **1.0.0 · build 26** | Consolidated combat, character, physics, rendering and multiplayer updates; first-run game-file import; all approved 2×/4× remasters; and a host-join fix for intermission and map rotation. |
-
-The Windows and Android release checks exercised game-file import, representative campaign save/load flows, the four multiplayer modes, discovery/joining and connection recovery. Build 27 also passed the OPPO download-prompt test with an empty cache, both Cancel paths, installation, switching tiers and in-game 2×/4× texture loading. Windows passed the consent flow and full installation using cached archives.
-
-## Development and credits
-
-The release includes the matching source archive, checksums, component notices and library sources. The update checker reports new versions and links to GitHub; installation of updates is manual. Multiplayer compatibility checks cover network protocol, gameplay rules and required content.
-
-[Android build instructions](Android/README.md) · [Windows development instructions](Windows/README.txt) · [Networking and discovery](Tools/RuneDiscovery/README.md) · [Release history](https://github.com/Mokomis/open-rune/releases)
-
-Open Rune is an independent fan project. SurrealEngine is by Magnus Norddahl, Lupert Everett and contributors. Rune Classic and its original artwork belong to their respective rights holders.
-
-[SurrealEngine upstream](https://github.com/dpjudas/SurrealEngine) · [Project and dependency licenses](LICENSE.md) · [Component notices](NOTICE.txt)
+Open Rune builds on **SurrealEngine** and integrates **Jolt Physics**, **Crest 4.23.0** (MIT), **Mbed TLS**, **HyperDHT** (Node.js / Bare Kit), **OpenAL Soft**, **SDL2**, **MoltenVK**, **Snapdragon GSR**, **AMD FidelityFX CAS**, **SurrealVideo**, **OpenMPT**, **AndroidX Games Frame Pacing (Swappy)**, and **Noto Sans**. Complete license notices and corresponding LGPL sources are included with every release. See [LICENSE.md](LICENSE.md) and [NOTICE.txt](NOTICE.txt) for details.
