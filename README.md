@@ -228,7 +228,13 @@ Open Rune's Vulkan renderer upgrades every layer of presentation while preservin
 #### Controls & Input
 - **Desktop Keyboard & Mouse:** `WASD` Move, lossless sub-pixel Mouse Look, `Space` Jump (double-tap Giant Leap / Aerial Slam), `LMB` Attack, `RMB` Block (timed Perfect Parry / double-tap Shield Bash / hold + Attack Shield Rush), `MMB` or `L` Target Lock-On, `Ctrl` Use / Wall Grab / Corpse & Prop Lift, `Q` Throw, `E` Rune Power, `F` Kick, `Esc` Menu. Full keyboard menu navigation (`Tab`, Arrows, `Enter`/`Space`, scroll wheel, `Ctrl+A`/`Ctrl+V`).
 - **Gamepad (XInput / Android):** Left stick Move, Right stick Look, `A` Jump, `B` Crouch, `X`/`RT` Attack, `LT` Block, `Y` Throw, `LB` Rune Power, `L3` Use / Lock-On, `R3` Kick, `Start` Menu.
-- **Android Touch Controls & Live Editors:** Dual virtual sticks, action buttons, double-tap right-stick center to jump, double-tap move-stick to toggle Target Lock-On, amber Bloodlust-move cues, full live **Touch Layout Editor** and **HUD Layout Editor** (position, size, orientation, and 35% to 100% opacity), and automatic hiding of touch controls whenever a physical controller connects.
+
+#### Customizable Android Touch Controls & Live HUD Editor
+Open Rune on Android ships with full, in-game visual layout editors so every phone and tablet screen can be tailored to your hands:
+
+- **12 Independently Customizable Touch Controls:** Open **Settings -> Controls -> Customize touch controls** to drag, resize (**50% to 200%**), and adjust opacity (**20% to 100%**) independently for every on-screen control: **Move stick**, **Camera stick**, **Look area**, **Attack**, **Block**, **Jump**, **Kick**, **Use**, **Throw**, **Crouch / Dive**, **Rune Power**, and **Menu**, with per-control or full-layout reset. Controls use responsive free-space anchors so your layout stays reachable across different aspect ratios and screen sizes.
+- **Live HUD Layout Editor:** Open **Settings -> Interface -> Customize HUD layout** to reposition and scale (**50% to 200%**) all 8 HUD elements (**Health**, **Shield**, **Rune power**, **Bloodlust**, **Air**, **Messages**, **FPS**, and **Score / time**), switch meters between **Horizontal** and **Vertical** orientations, apply quick presets, or adjust layout with touch or a connected controller.
+- **Smart Touch Gestures & Automatic Controller Switching:** Dual virtual sticks with double-tap right-stick center to jump, double-tap move-stick to toggle Target Lock-On, amber Bloodlust-move cues on combat buttons, and automatic hiding of all on-screen touch controls whenever a physical controller connects.
 
 #### Native Platform Engineering
 - **macOS Apple Silicon (ARM64):** Self-contained `.app` bundle with bundled MoltenVK, OpenAL, SurrealVideo, and Node.js HyperDHT runtime; native **CoreGraphics/CoreText HUD**; triple-buffered Metal VSync and overlapped frame submission.
