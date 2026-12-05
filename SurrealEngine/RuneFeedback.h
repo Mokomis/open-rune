@@ -11,9 +11,11 @@ template<class T> class ArrayView;
 namespace RuneFeedback {
 inline std::atomic<bool> Trace{false};
 inline std::atomic<int> CombatImpactMode{2}; // 0=Off, 1=Shake only, 2=Full (hitstop + shake)
+inline std::atomic<bool> ParryEnabled{true};
 void Emit(GameFeedback::Event event,float strength);
 void Impact(UPawn* attacker,UPawn* target,bool blocked,bool bash);
 void Landed(UActor* actor,float downwardSpeed);
+void OnBlockPressed(UPawn* player);
 float HitstopScale(float realDt);
 void ApplyCameraShake(float realDt,vec3& camLoc,Rotator& camRot);
 // Observe completion of original script calls; never replace their results.

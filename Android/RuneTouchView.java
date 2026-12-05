@@ -114,7 +114,7 @@ final class RuneTouchView extends FrameLayout {
         void endTap(MotionEvent e,float x,float y){
             moveTap(x,y);long now=e.getEventTime();
             if(centerTap&&now-tapDownAt<=220){
-                if(lastTapUp>0&&tapDownAt>=lastTapUp&&tapDownAt-lastTapUp<=ViewConfiguration.getDoubleTapTimeout()){lastTapUp=0;cameraJump();}
+                if(lastTapUp>0&&tapDownAt>=lastTapUp&&tapDownAt-lastTapUp<=ViewConfiguration.getDoubleTapTimeout()){lastTapUp=0;if(id==10)cameraJump();else if(id==0)MainActivity.nativeMenuSetting(33,1);}
                 else lastTapUp=now;
             }else lastTapUp=0;
             centerTap=false;
@@ -124,10 +124,10 @@ final class RuneTouchView extends FrameLayout {
         void release(){setKey(false);centerTap=false;lastTapUp=0;if(owner!=-1){if(id==0)host.touchMove(0,0);else if(id==10)host.touchCamera(0,0);}pointers.clear();owner=-1;stickX=stickY=0;setPressed(false);invalidate();}
         void stick(float x,float y){float r=Math.min(getWidth(),getHeight())*.36f;float sx=(x-getWidth()/2)/r,sy=(y-getHeight()/2)/r;float len=(float)Math.hypot(sx,sy);if(len>1){sx/=len;sy/=len;}stickX=sx;stickY=sy;float mag=(float)Math.hypot(sx,sy),gain=mag<=.12f?0:(mag-.12f)/(.88f*mag);if(id==0)host.touchMove(sx*gain,-sy*gain);else host.touchCamera(sx*gain,-sy*gain);invalidate();}
         @Override public boolean onTouchEvent(MotionEvent e){if(editing)return false;if(!isEnabled()||(!shown&&id!=1))return false;int a=e.getActionMasked(),index=e.getActionIndex(),pid=e.getPointerId(index);
-            if(a==MotionEvent.ACTION_DOWN||a==MotionEvent.ACTION_POINTER_DOWN){boolean empty=pointers.isEmpty();pointers.add(pid);setPressed(true);if(empty){owner=pid;lastX=e.getX(index);lastY=e.getY(index);if(id==10)beginTap(e,lastX,lastY);if(id==0||id==10)stick(lastX,lastY);else setKey(true);}else if(id==10){centerTap=false;lastTapUp=0;}}
-            else if(a==MotionEvent.ACTION_MOVE){int i=e.findPointerIndex(owner);if(i>=0){float x=e.getX(i),y=e.getY(i);if(id==10)moveTap(x,y);if(id==0||id==10)stick(x,y);else if(id==9)host.touchLook(x-lastX,y-lastY);lastX=x;lastY=y;}}
+            if(a==MotionEvent.ACTION_DOWN||a==MotionEvent.ACTION_POINTER_DOWN){boolean empty=pointers.isEmpty();pointers.add(pid);setPressed(true);if(empty){owner=pid;lastX=e.getX(index);lastY=e.getY(index);if(id==0||id==10)beginTap(e,lastX,lastY);if(id==0||id==10)stick(lastX,lastY);else setKey(true);}else if(id==0||id==10){centerTap=false;lastTapUp=0;}}
+            else if(a==MotionEvent.ACTION_MOVE){int i=e.findPointerIndex(owner);if(i>=0){float x=e.getX(i),y=e.getY(i);if(id==0||id==10)moveTap(x,y);if(id==0||id==10)stick(x,y);else if(id==9)host.touchLook(x-lastX,y-lastY);lastX=x;lastY=y;}}
             else if(a==MotionEvent.ACTION_CANCEL)release();
-            else if(a==MotionEvent.ACTION_UP||a==MotionEvent.ACTION_POINTER_UP){if(id==10&&pointers.size()==1)endTap(e,e.getX(index),e.getY(index));pointers.remove(pid);if(pointers.isEmpty()){boolean click=id==1&&a==MotionEvent.ACTION_UP; // Release before Menu clears the whole overlay.
+            else if(a==MotionEvent.ACTION_UP||a==MotionEvent.ACTION_POINTER_UP){if((id==0||id==10)&&pointers.size()==1)endTap(e,e.getX(index),e.getY(index));pointers.remove(pid);if(pointers.isEmpty()){boolean click=id==1&&a==MotionEvent.ACTION_UP; // Release before Menu clears the whole overlay.
                     setKey(false);if(id==0)host.touchMove(0,0);else if(id==10)host.touchCamera(0,0);owner=-1;stickX=stickY=0;setPressed(false);if(click)performClick();}
                 else if(owner==pid){owner=pointers.iterator().next();int i=e.findPointerIndex(owner);lastX=e.getX(i);lastY=e.getY(i);if(id==0||id==10)stick(lastX,lastY);}}
             invalidate();return true;

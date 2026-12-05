@@ -215,7 +215,7 @@ public class MainActivity extends SDLActivity implements RuneMenuView.Host, Rune
     private static native boolean nativePlayerDead();
     private static native boolean nativePracticeArena();
     private static native int nativeSessionResult();
-    private static native void nativeMenuSetting(int id,int value);
+    static native void nativeMenuSetting(int id,int value);
     private static native String nativeMenuMetadata();
     private static native int nativeMenuVolume(int kind);
     private static native boolean nativeMenuSession(int action,int slot);
@@ -379,6 +379,9 @@ public class MainActivity extends SDLActivity implements RuneMenuView.Host, Rune
         nativeMenuSetting(16,original?0:options.get("fireEffects"));
         nativeMenuSetting(28,original?0:options.get("cinematicPost"));
         nativeMenuSetting(29,options.get("combatImpact"));
+        nativeMenuSetting(30,original?0:options.get("taa"));
+        nativeMenuSetting(31,options.get("perfectParry"));
+        nativeMenuSetting(32,options.get("targetLock"));
         nativeMenuSetting(18,original?-2:options.get("snow")-1);
         nativeMenuSetting(24,original?0:options.get("gore"));
         nativeMenuSetting(25,getIntent().hasExtra("physicsMode")?getIntent().getIntExtra("physicsMode",RuneSettings.PHYSICS_DEFAULT):options.get("physics"));

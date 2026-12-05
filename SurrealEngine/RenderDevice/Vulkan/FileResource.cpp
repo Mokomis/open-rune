@@ -868,6 +868,16 @@ std::string FileResource::readAllText(const std::string& filename)
                         outColor.rgb += rimTint * (rim * 0.24);
                     }
                     #endif
+                    // Wet specular sheen on crimson blood decals and damp stone surfaces.
+                    if (!water && albedo.r > albedo.g * 1.65 && albedo.r > albedo.b * 1.65 && albedo.r > 0.12)
+                    {
+                        vec3 wetV = normalize(lightingCamera.xyz - meshPosition);
+                        vec3 wetN = normalize(vec3(0.0, 0.0, 1.0));
+                        vec3 wetH = normalize(wetV + normalize(vec3(0.35, -0.45, 0.82)));
+                        float wetSpec = pow(max(dot(wetN, wetH), 0.0), 42.0);
+                        float wetFres = 0.06 + 0.94 * pow(1.0 - clamp(abs(dot(wetN, wetV)), 0.0, 1.0), 4.0);
+                        outColor.rgb += (vec3(0.45, 0.36, 0.32) + highlights * 0.8) * (wetSpec * 0.55 + wetFres * 0.12);
+                    }
                     vec3 excess=max(outColor.rgb-vec3(0.65),vec3(0));
                     outColor.rgb=min(outColor.rgb,vec3(0.65))+0.55*(1.0-exp(-excess/0.55));
                 }
@@ -1023,6 +1033,7 @@ std::string FileResource::readAllText(const std::string& filename)
 				float ShadowLift;
 				float AmbientOcclusion;
 				int AmbientSamples;
+				float TaaBlend;
                 vec4 Underwater;
 			};
 
@@ -1035,6 +1046,7 @@ std::string FileResource::readAllText(const std::string& filename)
 			layout(binding = 2) uniform sampler2D texDepth;
 			#endif
 			#endif
+			layout(binding = 3) uniform sampler2D taaHistory;
 			layout(location = 0) in vec2 texCoord;
 			layout(location = 0) out vec4 outColor;
 
@@ -1209,8 +1221,8 @@ std::string FileResource::readAllText(const std::string& filename)
 			vec3 screenSpaceGodRays(vec2 uv, float strength)
 			{
 				if (strength <= 0.001) return vec3(0.0);
-				// Radial scattering from bright upper-sky/sun/torch pixels with IGN jitter.
-				const vec2 lightPos = vec2(0.5, 0.18);
+				// Radial scattering from projected sun/sky direction with IGN jitter.
+				vec2 lightPos = vec2(TextureRow0.w, TextureRow1.w);
 				float radialFade = 1.0 - smoothstep(0.12, 0.85, length((uv - lightPos) * vec2(1.25, 1.0)));
 				if (radialFade <= 0.001) return vec3(0.0);
 				vec2 delta = (uv - lightPos) * (0.38 / 5.0);
@@ -1246,6 +1258,18 @@ std::string FileResource::readAllText(const std::string& filename)
                     sampleCoord=clamp(sampleCoord+ripple*SourceSize.xy*(SourceSize.w/1080.0)*6.0*mask,SourceSize.xy*.5,vec2(1)-SourceSize.xy*.5);
                 }
 				vec3 color = Upscale != 0 ? upscaleSGSR(sampleCoord) : adaptiveSharpen(sampleCoord);
+				if (TaaBlend > 0.001)
+				{
+					vec2 px = SourceSize.xy;
+					vec3 cL = texture(texSampler, clamp(sampleCoord - vec2(px.x, 0.0), px * 0.5, vec2(1.0) - px * 0.5)).rgb;
+					vec3 cR = texture(texSampler, clamp(sampleCoord + vec2(px.x, 0.0), px * 0.5, vec2(1.0) - px * 0.5)).rgb;
+					vec3 cU = texture(texSampler, clamp(sampleCoord - vec2(0.0, px.y), px * 0.5, vec2(1.0) - px * 0.5)).rgb;
+					vec3 cD = texture(texSampler, clamp(sampleCoord + vec2(0.0, px.y), px * 0.5, vec2(1.0) - px * 0.5)).rgb;
+					vec3 minC = min(color, min(min(cL, cR), min(cU, cD)));
+					vec3 maxC = max(color, max(max(cL, cR), max(cU, cD)));
+					vec3 hist = clamp(texture(taaHistory, sampleCoord).rgb, minC, maxC);
+					color = mix(color, hist, clamp(TaaBlend, 0.0, 0.5));
+				}
 				#ifdef AMBIENT_OCCLUSION
 				color *= ambientVisibility(sampleCoord);
 				#endif

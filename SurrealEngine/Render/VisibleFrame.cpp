@@ -5,6 +5,9 @@
 #include "VisibleRuneBlood.h"
 #include "VisibleRuneBash.h"
 #include "VisibleRuneWeaponTrails.h"
+#include "VisibleRuneClash.h"
+#include "VisibleRuneAtmosphere.h"
+#include "RuneLockOn.h"
 #include "VisibleRuneBreath.h"
 #include "RuneLeg.h"
 #include "VisibleFrame.h"
@@ -404,6 +407,16 @@ void VisibleFrame::Draw()
     RuneGore::Draw(this);
     RuneBashPresentation::Draw(this);
     RuneWeaponTrailPresentation::Draw(this);
+    RuneClashPresentation::Draw(this);
+    RuneAtmospherePresentation::Draw(this);
+    if (!ShadowView && !PortalDepth && !MirrorFlag && RuneLockOn::LockedTarget && engine && engine->viewport && RuneLockOn::IsValidTarget(engine->viewport->Actor(), RuneLockOn::LockedTarget, 1100.0f) && EffectQuadBudget >= 4) {
+        vec3 p = RuneLockOn::LockedTarget->Location() + vec3(0.0f, 0.0f, 16.0f);
+        vec3 r = ViewRotation.YAxis * 9.0f, u = ViewRotation.ZAxis * 9.0f;
+        auto tex = RuneEffects::Texture(0, false);
+        vec3 gold(1.0f, 0.86f, 0.35f);
+        RuneEffects::Quad(this, tex, p + u, (r - u) * 0.5f, (r + u) * 0.09f, gold, 0.85f, PF_Highlighted);
+        RuneEffects::Quad(this, tex, p - u, (r + u) * 0.5f, (r - u) * 0.09f, gold, 0.85f, PF_Highlighted);
+    }
     RuneBreathPresentation::Draw(this);
     RuneLeg::Draw(this);
 	SortTranslucent();

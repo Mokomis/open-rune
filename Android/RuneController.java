@@ -67,7 +67,8 @@ final class RuneController implements InputManager.InputDeviceListener {
             case KeyEvent.KEYCODE_BUTTON_A:return KeyEvent.KEYCODE_SPACE;
             case KeyEvent.KEYCODE_BUTTON_B:return KeyEvent.KEYCODE_C;
             case KeyEvent.KEYCODE_BUTTON_X:case KeyEvent.KEYCODE_BUTTON_R2:return KeyEvent.KEYCODE_ENTER;
-            case KeyEvent.KEYCODE_BUTTON_Y:case KeyEvent.KEYCODE_BUTTON_THUMBL:return KeyEvent.KEYCODE_CTRL_LEFT;
+            case KeyEvent.KEYCODE_BUTTON_Y:return KeyEvent.KEYCODE_CTRL_LEFT;
+            case KeyEvent.KEYCODE_BUTTON_THUMBL:return KeyEvent.KEYCODE_L;
             case KeyEvent.KEYCODE_BUTTON_L1:case KeyEvent.KEYCODE_BUTTON_L2:return KeyEvent.KEYCODE_CTRL_RIGHT;
             case KeyEvent.KEYCODE_BUTTON_R1:return KeyEvent.KEYCODE_Q;
             case KeyEvent.KEYCODE_BUTTON_THUMBR:return KeyEvent.KEYCODE_F;

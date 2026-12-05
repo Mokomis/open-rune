@@ -28,6 +28,7 @@
 #include "RuneView.h"
 #include "RuneKick.h"
 #include "RuneBash.h"
+#include "RuneLockOn.h"
 #include "RuneBloodlust.h"
 #include "RuneLiftProbe.h"
 #ifdef OPENRUNE_ENABLE_NETWORK
@@ -683,8 +684,10 @@ void Engine::Run()
                 if(commandline->HasArg("", "--probe-view") && probeFrame==60)
                     LogMessage("RUNE_CAMERA authored="+std::to_string(player->FovAngle())+" default="+std::to_string(runeAuthoredFov)+
                         " desired="+std::to_string(player->DesiredFOV())+" aspect="+std::to_string(aspect)+" applied="+std::to_string(CameraFovAngle));
-                if (!menuOpen && !commandline->HasArg("", "--probe-view"))
+                if (!menuOpen && !commandline->HasArg("", "--probe-view")) {
+                    RuneLockOn::Apply(player, realTimeElapsed, CameraLocation, CameraRotation);
                     RuneFeedback::ApplyCameraShake(realTimeElapsed, CameraLocation, CameraRotation);
+                }
             }
 		}
 
@@ -2896,6 +2899,8 @@ void Engine::InputEvent(EInputKey key, EInputType type, int delta)
 			// SDL reports left Control separately; Rune's default Use binding is
 			// the legacy Ctrl key. Preserve explicit left/right bindings (Block).
 			std::string binding = keybindings[keynames[key]];
+			if (LaunchInfo.IsRune() && (key == IK_MiddleMouse || (key == IK_L && binding.empty())) && type == EInputType::IST_Press && !RuneMenu::Open.load() && viewport && viewport->Actor())
+				RuneLockOn::Toggle(viewport->Actor(), CameraLocation, CameraRotation);
 			if (LaunchInfo.IsRune() && key == IK_LControl && binding.empty())
 				binding = keybindings["Ctrl"];
 			if (LaunchInfo.IsRune() && commandline->HasArg("", "--trace-rune-combat") && type == IST_Press)
@@ -3038,6 +3043,7 @@ void Engine::InputCommand(const std::string& commands, EInputKey key, int delta)
                 if(LaunchInfo.IsRune() && !activeInputButtons.count(args[1]))runePendingButtons.insert(args[1]);
 				if(LaunchInfo.IsRune() && args[1]=="bAltFire" && activeInputButtons.find(args[1])==activeInputButtons.end())
                     RuneBash::BlockPressed(viewport->Actor());
+                    RuneFeedback::OnBlockPressed(viewport->Actor());
                 activeInputButtons[args[1]] = key;
 			}
 			else if (command == "axis" && args.size() == 3)

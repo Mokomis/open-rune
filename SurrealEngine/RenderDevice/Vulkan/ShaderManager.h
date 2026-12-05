@@ -79,7 +79,8 @@ struct PresentPushConstants
 	float ShadowLift = 0.0f;
 	float AmbientOcclusion = 0.0f;
 	int AmbientSamples = 0;
-    alignas(16) vec4 Underwater = vec4(0.0f); // time, blend, unused, unused
+	float TaaBlend = 0.0f;
+    alignas(16) vec4 Underwater = vec4(0.0f); // time, blend, aces, godrays
 
 };
 

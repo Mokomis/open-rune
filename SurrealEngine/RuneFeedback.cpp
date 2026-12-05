@@ -11,6 +11,8 @@
 #include "VM/ExpressionValue.h"
 #include "Utils/Logger.h"
 #include "Utils/CommandLine.h"
+#include "Render/VisibleRuneClash.h"
+#include "Render/VisibleRuneAtmosphere.h"
 #ifdef OPENRUNE_ENABLE_NETWORK
 #include "RuneNetwork.h"
 #endif
@@ -23,8 +25,14 @@ thread_local int damageDepth=0;
 float hitstopRemaining=0.0f;
 float shakeAmplitude=0.0f;
 float shakePhase=0.0f;
+double lastBlockPressTime=-10.0;
+double riposteUntil=-10.0;
 UPlayerPawn* Local() {return engine&&engine->LaunchInfo.IsRune()&&engine->viewport?engine->viewport->Actor():nullptr;}
 bool IsLocal(UObject* obj) {return obj&&obj==Local();}
+}
+void OnBlockPressed(UPawn* player) {
+    if (engine && IsLocal(player))
+        lastBlockPressTime = engine->TotalTime;
 }
 float HitstopScale(float realDt) {
     static const bool enabled = commandline->GetArgInt("", "--combat-hitstop", 1) != 0;
@@ -76,7 +84,14 @@ void Impact(UPawn* attacker,UPawn* target,bool blocked,bool bash) {
 #endif
 }
 void Landed(UActor* actor,float downwardSpeed) {
-    if(IsLocal(actor)&&downwardSpeed>450)RuneFeedback::Emit(GameFeedback::Event::Landing,std::clamp((downwardSpeed-450)/650,.15f,1.0f));
+    if(IsLocal(actor)&&downwardSpeed>450) {
+        float strength = std::clamp((downwardSpeed-450)/650,.15f,1.0f);
+        if (engine) {
+            bool inWater = actor->Region().Zone && actor->Region().Zone->bWaterZone();
+            RuneAtmospherePresentation::OnLanded(actor->Location() - vec3(0,0,actor->CollisionHeight()*0.85f), strength, inWater, engine->TotalTime);
+        }
+        RuneFeedback::Emit(GameFeedback::Event::Landing,strength);
+    }
 }
 ScriptScope::ScriptScope(UFunction* fn,UObject* obj,const ArrayView<ExpressionValue>& args) {
     bool observeNetwork=false;
@@ -135,11 +150,45 @@ ScriptScope::~ScriptScope() {
     if(IsLocal(actor)) {
         int lost=health-Local()->Health();
         if(lost>0)RuneFeedback::Emit(GameFeedback::Event::Damage,std::clamp(lost/45.0f,.25f,1.0f));
-    } else if(actor->IsA("Shield")&&IsLocal(actor->Owner()))RuneFeedback::Emit(GameFeedback::Event::ShieldBlock,1);
+    } else if(actor->IsA("Shield")&&IsLocal(actor->Owner())) {
+        static const bool parryEnabled = commandline->GetArgInt("", "--combat-parry", 1) != 0;
+        const bool isParry = parryEnabled && ParryEnabled.load() && engine && !engine->NetworkClient && !engine->NetworkAuthority &&
+            (engine->TotalTime - lastBlockPressTime) <= 0.26;
+        vec3 sparkPos = dot(hit, hit) > 1.0f ? hit : (actor->Location() + vec3(0, 0, 12));
+        if (isParry) {
+            RuneClashPresentation::Record(sparkPos, 2, engine->TotalTime);
+            riposteUntil = engine->TotalTime + 1.6;
+            if (instigator && !instigator->bDeleteMe()) {
+                vec3 away = instigator->Location() - Local()->Location();
+                away.z = 0.0f;
+                float len = length(away);
+                if (len > 1.0f) instigator->Velocity() += (away / len) * 260.0f + vec3(0.0f, 0.0f, 80.0f);
+            }
+            RuneFeedback::Emit(GameFeedback::Event::Bash, 0.95f);
+        } else {
+            if (engine) RuneClashPresentation::Record(sparkPos, 1, engine->TotalTime);
+            RuneFeedback::Emit(GameFeedback::Event::ShieldBlock, 1);
+        }
+    }
     else if(IsLocal(instigator)&&actor!=instigator) {
         // Kick/bash resolve their own impact type after the damage script.
         if(instigator->RuneKickActive||instigator->RuneBashPhase==1)return;
-        RuneFeedback::Emit(GameFeedback::Event::WeaponHit,std::clamp(damage/50.0f,.25f,1.0f));
+        vec3 sparkPos = dot(hit, hit) > 1.0f ? hit : (actor->Location() + vec3(0, 0, 12));
+        bool riposte = engine && engine->TotalTime <= riposteUntil;
+        if (riposte) {
+            riposteUntil = -10.0;
+            RuneClashPresentation::Record(sparkPos, 2, engine->TotalTime);
+            if (auto* targetPawn = UObject::TryCast<UPawn>(actor); targetPawn && !targetPawn->bDeleteMe()) {
+                vec3 away = targetPawn->Location() - instigator->Location();
+                away.z = 0.0f;
+                float len = length(away);
+                if (len > 1.0f) targetPawn->Velocity() += (away / len) * 220.0f + vec3(0.0f, 0.0f, 65.0f);
+            }
+            RuneFeedback::Emit(GameFeedback::Event::WeaponHit, 1.0f);
+        } else {
+            if (engine) RuneClashPresentation::Record(sparkPos, 0, engine->TotalTime);
+            RuneFeedback::Emit(GameFeedback::Event::WeaponHit,std::clamp(damage/50.0f,.25f,1.0f));
+        }
     }
 }
 }

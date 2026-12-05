@@ -25,6 +25,7 @@ final class RuneSettings {
         add("resolution","Rendering resolution","Percentage of display width and height. Lower values reduce GPU work.",new String[]{"Native (100%)","75%","50%","25%"},2);
         add("scalingMethod","Scaling method","Hardware Scaling uses dedicated display hardware when available. Snapdragon GSR uses a software filter on the GPU. Android may fall back to GPU scaling. Native bypasses both.",new String[]{"Hardware Scaling","Snapdragon GSR"},0);
         add("aa","Anti-aliasing","Smooths geometry edges. Higher MSAA levels require more GPU work.",new String[]{"Off","2× MSAA","4× MSAA"},2);
+        add("taa","Temporal anti-aliasing","Neighborhood-clamped temporal smoothing to reduce shimmer on chainmail, stone, and foliage in Remastered lighting.",SWITCH,1);
         add("fps","Frame rate target","Controls how many frames the game tries to produce each second. Separate from display refresh.",new String[]{"30 FPS","60 FPS","120 FPS","144 FPS","165 FPS","Custom…"},2);
         add("fpsManual","Custom FPS","",null,120);
         add("refresh","Refresh rate","Requests a supported display mode. Android may choose another rate.",new String[]{"Automatic","60 Hz","90 Hz","120 Hz","144 Hz","165 Hz","Custom…"},3);
@@ -58,11 +59,13 @@ final class RuneSettings {
         add("effects","Effects volume","Combat, voices and environmental sounds.",null,100);
         add("sensitivity","Look sensitivity","Touch and controller camera sensitivity.",new String[]{"Very low","Low","Normal","High","Very high"},2);
         add("invert","Invert vertical look","Reverse vertical touch and controller look.",SWITCH,0);
+        add("targetLock","Target lock-on","Toggle camera lock onto nearby opponents with Move-stick double-tap or gamepad left-stick click.",SWITCH,1);
         add("touch","Touch controls","Shown when no gamepad is connected. Menu always remains available.",SWITCH,1);
         add("rumble","Rumble","Impact feedback on supported controllers or devices.",SWITCH,1);
         add("rumbleStrength","Rumble intensity","Without strength control, weaker feedback uses shorter pulses.",null,65);
         add("rumbleOutput","Vibration output","Automatic prefers the active controller, then the device vibrator.",new String[]{"Automatic","Controller","Device"},0);
         add("combatImpact","Combat impact feel","Adds subtle camera kick and brief melee hitstop on confirmed hits and shield blocks. Multiplayer keeps hitstop off.",new String[]{"Off","Shake only","Full"},2);
+        add("perfectParry","Perfect parry & riposte","Raising your shield just before a melee hit staggers the attacker and opens a brief riposte window (single-player).",SWITCH,1);
         add("opacity","Control opacity","Adjust the visibility of the on-screen controls.",new String[]{"35%","50%","65%","80%","100%"},2);
         add("counter","Show FPS","Displays engine FPS; actual display timing is measured separately.",SWITCH,1);
         add("networkDiagnostics","Network diagnostics","Multiplayer frame times, acknowledged round-trip time, snapshot gaps and transport timeouts. Timeouts are not a packet-loss measurement.",SWITCH,0);

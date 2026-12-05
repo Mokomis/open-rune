@@ -9,15 +9,15 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Mokomis/open-rune/releases/download/v1.0.9/open-rune-1.0.9-macos-arm64.zip"><strong>Download for macOS</strong></a>
+  <a href="https://github.com/Mokomis/open-rune/releases/download/v1.1.0/open-rune-1.1.0-macos-arm64.zip"><strong>Download for macOS</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/Mokomis/open-rune/releases/download/v1.0.9/open-rune-1.0.9-windows-x64-client.zip"><strong>Download for Windows</strong></a>
+  <a href="https://github.com/Mokomis/open-rune/releases/download/v1.1.0/open-rune-1.1.0-windows-x64-client.zip"><strong>Download for Windows</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/Mokomis/open-rune/releases/download/v1.0.9/open-rune-1.0.9-linux-x64-client.tar.gz"><strong>Download for Linux</strong></a>
+  <a href="https://github.com/Mokomis/open-rune/releases/download/v1.1.0/open-rune-1.1.0-linux-x64-client.tar.gz"><strong>Download for Linux</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/Mokomis/open-rune/releases/download/v1.0.9/open-rune-1.0.9-android-arm64.apk"><strong>Download for Android</strong></a>
+  <a href="https://github.com/Mokomis/open-rune/releases/download/v1.1.0/open-rune-1.1.0-android-arm64.apk"><strong>Download for Android</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/Mokomis/open-rune/releases/tag/v1.0.9">Release notes</a>
+  <a href="https://github.com/Mokomis/open-rune/releases/tag/v1.1.0">Release notes</a>
 </p>
 
 [![Ragnar dual wielding a Viking short sword and Roman sword on Thorstadt, with WIP 4× character and scenery textures](screenshots/ragnar-dual-swords-wip-4x.jpg)](screenshots/ragnar-dual-swords-wip-4x.jpg)
@@ -32,16 +32,16 @@ Open Rune grew into native macOS Apple Silicon, Windows, and Linux clients, Wind
 
 ## Start playing
 
-**Current release: Open Rune 1.0.9, build 45**
+**Current release: Open Rune 1.1.0, build 46**
 
 | Platform | Download | First launch |
 | --- | --- | --- |
-| macOS Apple Silicon (ARM64) | [App ZIP, about 71 MB](https://github.com/Mokomis/open-rune/releases/download/v1.0.9/open-rune-1.0.9-macos-arm64.zip) | Extract the ZIP, drag **Open Rune.app** to Applications, and open it. |
-| Windows x64 | [Client ZIP, about 24 MB](https://github.com/Mokomis/open-rune/releases/download/v1.0.9/open-rune-1.0.9-windows-x64-client.zip) | Extract the ZIP and run **Start Open Rune.cmd**. |
-| Linux x64 | [Client tar.gz, about 53 MB](https://github.com/Mokomis/open-rune/releases/download/v1.0.9/open-rune-1.0.9-linux-x64-client.tar.gz) | Extract the archive and run `./open-rune.sh` (Ubuntu 22.04+ / glibc 2.35+, Vulkan, SDL2, OpenAL). |
-| Android ARM64 | [APK, about 124 MB](https://github.com/Mokomis/open-rune/releases/download/v1.0.9/open-rune-1.0.9-android-arm64.apk) | Install the APK and open **Open Rune**. |
-| Windows dedicated server | [Server ZIP](https://github.com/Mokomis/open-rune/releases/download/v1.0.9/open-rune-1.0.9-windows-x64-dedicated-server.zip) | Extract it and follow the included hosting README. |
-| Linux dedicated server | [Server tar.gz](https://github.com/Mokomis/open-rune/releases/download/v1.0.9/open-rune-1.0.9-linux-x64-dedicated-server.tar.gz) | Extract it and run `./start-server.sh /path/to/Rune --public --mode dm --players 12 --bots 4`. |
+| macOS Apple Silicon (ARM64) | [App ZIP, about 71 MB](https://github.com/Mokomis/open-rune/releases/download/v1.1.0/open-rune-1.1.0-macos-arm64.zip) | Extract the ZIP, drag **Open Rune.app** to Applications, and open it. |
+| Windows x64 | [Client ZIP, about 24 MB](https://github.com/Mokomis/open-rune/releases/download/v1.1.0/open-rune-1.1.0-windows-x64-client.zip) | Extract the ZIP and run **Start Open Rune.cmd**. |
+| Linux x64 | [Client tar.gz, about 53 MB](https://github.com/Mokomis/open-rune/releases/download/v1.1.0/open-rune-1.1.0-linux-x64-client.tar.gz) | Extract the archive and run `./open-rune.sh` (Ubuntu 22.04+ / glibc 2.35+, Vulkan, SDL2, OpenAL). |
+| Android ARM64 | [APK, about 124 MB](https://github.com/Mokomis/open-rune/releases/download/v1.1.0/open-rune-1.1.0-android-arm64.apk) | Install the APK and open **Open Rune**. |
+| Windows dedicated server | [Server ZIP](https://github.com/Mokomis/open-rune/releases/download/v1.1.0/open-rune-1.1.0-windows-x64-dedicated-server.zip) | Extract it and follow the included hosting README. |
+| Linux dedicated server | [Server tar.gz](https://github.com/Mokomis/open-rune/releases/download/v1.1.0/open-rune-1.1.0-linux-x64-dedicated-server.tar.gz) | Extract it and run `./start-server.sh /path/to/Rune --public --mode dm --players 12 --bots 4`. |
 
 1. Choose **Use an existing Rune installation** in the setup screen. It also offers a Steam purchase link.
 2. Select the complete Rune Classic folder. On Android, copy that folder into accessible device storage first.
@@ -250,6 +250,7 @@ AI-assisted work was checked through builds, native gameplay tests, repeatable i
 
 | Release | Included updates |
 | --- | --- |
+| **1.1.0 · build 46** | Sun-aligned screen-space god rays, neighborhood-clamped TAA temporal anti-aliasing, wet specular sheen on blood decals, weapon clash spark bursts with real dynamic point-light flashes, timed Perfect Parry and Riposte window, Souls-style Target Lock-On camera (middle-mouse, L key, gamepad left-stick click, and Android Move-stick double-tap), ambient cave dust motes, footstep water splashes and landing dust puffs, L1-cached shadow/environment BSP CPU optimization (`scene_ms` down to 6.23 ms), and in-game Settings toggles for TAA, Perfect Parry, and Target Lock-On on Desktop and Android. |
 | **1.0.9 · build 45** | Major Visual Remaster and Combat Feel update: ACES filmic tone mapping, IGN-jittered screen-space god rays, subtle vignette, underwater caustics, soft-knee emissive bloom, contact-hardening shadows (PCSS with blocker-search early-out), depth-faded soft particles, volumetric height fog, dynamic character rim lighting, organic torchlight flicker, screen-space reflections (SSR) on Crest water, melee hitstop and micro screen shake, dynamic weapon swing trails, parallel shadow visibility prep, parallel multi-threaded skeletal skinning, and new in-game Settings toggles for Cinematic post-processing and Combat impact feel on Desktop and Android. |
 | **1.0.8 · build 44** | Persistent GPU static BSP shadow vertex buffer (single batched draw call per shadow light with zero per-frame vertex uploads), cached per-surface relief light direction (~5 to 8% lower render CPU on top of 1.0.7), and upgraded resolution- and distance-scaled IGN-rotated SSAO with quality-tier tap scaling (Low 4 taps, Medium 8 taps, High 16 taps) and silhouette-halo rejection. |
 | **1.0.7 · build 43** | Hotfix for character and skeletal mesh shading: fixed `VulkanRenderDevice::DrawGouraudTriangles` vertex normal and opacity packing so pixel-lit characters render with full lighting and shading instead of appearing flat-shaded and gray. |

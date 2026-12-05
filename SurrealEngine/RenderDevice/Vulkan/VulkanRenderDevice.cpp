@@ -402,6 +402,10 @@ void VulkanRenderDevice::Lock(vec4 InFlashScale, vec4 InFlashFog, vec4 ScreenCle
 
 void VulkanRenderDevice::StartScenePass()
 {
+	if (Buffers && Buffers->ShadowLighting)
+		CpuShadowLighting = *Buffers->ShadowLighting;
+	LastMeshLightIndex = -1;
+	ActiveFlashLightCount = (engine && engine->LaunchInfo.IsRune()) ? RuneClashPresentation::CollectFlashLights(ActiveFlashLights, 2, engine->TotalTime) : 0;
 	BeginSceneSegment(false);
 }
 
@@ -938,44 +942,56 @@ void VulkanRenderDevice::DrawComplexSurface(SceneNode* Frame, SurfaceInfo& Surfa
                 }
             }
             int contactMask=0;
-            // Bound the shader's reconstructed receiver positions. This also
-            // preserves cached mover lightmaps whose bake transform may differ
-            // from the brush's current ObjectToWorld matrix.
-            auto worldPoint=[&](int vertex){
-                float u=(dot(Facet.MapCoords.XAxis,Facet.Vertices[vertex])-LMUPan)*LMUMult;
-                float v=(dot(Facet.MapCoords.YAxis,Facet.Vertices[vertex])-LMVPan)*LMVMult;
-                return surfaceLight->Origin+surfaceLight->U*u+surfaceLight->V*v;
-            };
-            vec3 boundsMin=worldPoint(0),boundsMax=boundsMin;
-            for(int v=1;v<Facet.VertexCount;++v) {
-                vec3 point=worldPoint(v);
-                for(int axis=0;axis<3;++axis) {
-                    boundsMin[axis]=std::min(boundsMin[axis],point[axis]);
-                    boundsMax[axis]=std::max(boundsMax[axis],point[axis]);
-                }
+            // Bound the shader's reconstructed receiver positions once in a stack buffer.
+            vec3 stackWorldPts[64];
+            std::vector<vec3> heapWorldPts;
+            vec3* worldPts = Facet.VertexCount <= 64 ? stackWorldPts : (heapWorldPts.resize(Facet.VertexCount), heapWorldPts.data());
+            vec3 boundsMin(1e30f), boundsMax(-1e30f);
+            for(int v=0;v<Facet.VertexCount;++v) {
+                float u=(dot(Facet.MapCoords.XAxis,Facet.Vertices[v])-LMUPan)*LMUMult;
+                float vv=(dot(Facet.MapCoords.YAxis,Facet.Vertices[v])-LMVPan)*LMVMult;
+                vec3 point=surfaceLight->Origin+surfaceLight->U*u+surfaceLight->V*vv;
+                worldPts[v]=point;
+                boundsMin.x=std::min(boundsMin.x,point.x); boundsMax.x=std::max(boundsMax.x,point.x);
+                boundsMin.y=std::min(boundsMin.y,point.y); boundsMax.y=std::max(boundsMax.y,point.y);
+                boundsMin.z=std::min(boundsMin.z,point.z); boundsMax.z=std::max(boundsMax.z,point.z);
             }
             for(int c=0;c<4;++c) {
-                const auto plane=Buffers->ShadowLighting->ContactPlanes[c];
-                const auto center=Buffers->ShadowLighting->ContactCenters[c];
+                const auto& plane=CpuShadowLighting.ContactPlanes[c];
+                const auto& center=CpuShadowLighting.ContactCenters[c];
                 if(plane.w<=0 || std::abs(dot(normal,plane.xyz()))<0.849f)continue;
-                float low=1e30f,high=-1e30f;
-                for(int v=0;v<Facet.VertexCount;++v) {
-                    float height=dot(worldPoint(v)-center.xyz(),plane.xyz());
-                    low=std::min(low,height);high=std::max(high,height);
-                }
-                if(low>=2.01f || high<=-2.01f)continue;
-                vec3 separation(0);
                 vec3 centerPosition=center.xyz();
+                vec3 separation(0);
                 for(int axis=0;axis<3;++axis)
                     separation[axis]=std::max(std::max(boundsMin[axis]-centerPosition[axis],centerPosition[axis]-boundsMax[axis]),0.0f);
                 if(center.w>0 && dot(separation,separation)>1.0f/center.w+4.1f)continue;
+                float low=1e30f,high=-1e30f;
+                for(int v=0;v<Facet.VertexCount;++v) {
+                    float height=dot(worldPts[v]-centerPosition,plane.xyz());
+                    low=std::min(low,height);high=std::max(high,height);
+                }
+                if(low>=2.01f || high<=-2.01f)continue;
                 contactMask|=1<<c;
             }
             packet.SurfaceTangent.w=float(contactMask);
             if((WorldFeatures&(512|131072))==(512|131072) && engine && engine->Level) {
-                vec3 center=(boundsMin+boundsMax)*.5f+normal*4.0f;
-                auto environment=engine->Level->Light.SampleEnvironment(center);
-                std::copy(environment.Lobes.begin(),environment.Lobes.end(),packet.Environment);
+                const uint64_t envKey = Surface.LightMap ? Surface.LightMap->CacheID : 0;
+                if (envKey && !Surface.LightMap->bRealtimeChanged) {
+                    auto it = StaticSurfaceEnvCache.find(envKey);
+                    if (it != StaticSurfaceEnvCache.end()) {
+                        std::copy(it->second.begin(), it->second.end(), packet.Environment);
+                    } else {
+                        vec3 center=(boundsMin+boundsMax)*.5f+normal*4.0f;
+                        auto environment=engine->Level->Light.SampleEnvironment(center);
+                        std::copy(environment.Lobes.begin(),environment.Lobes.end(),packet.Environment);
+                        if (StaticSurfaceEnvCache.size() < 16384)
+                            StaticSurfaceEnvCache.emplace(envKey, environment.Lobes);
+                    }
+                } else {
+                    vec3 center=(boundsMin+boundsMax)*.5f+normal*4.0f;
+                    auto environment=engine->Level->Light.SampleEnvironment(center);
+                    std::copy(environment.Lobes.begin(),environment.Lobes.end(),packet.Environment);
+                }
             }
             for (int i = 0; i < surfaceLight->Count; i++)
             {
@@ -983,11 +999,24 @@ void VulkanRenderDevice::DrawComplexSurface(SceneNode* Frame, SurfaceInfo& Surfa
                 packet.Lights[i].PositionRadius = vec4(light.Position, light.InvRadiusSquared);
                 packet.Lights[i].Color = vec4(light.Color, light.WaveSpeed);
                 for(int slot=0;slot<RuneShadows::Capacity;++slot) {
-                    const auto& shadow=Buffers->ShadowLighting->Shadows[slot];
+                    const auto& shadow=CpuShadowLighting.Shadows[slot];
                     vec3 delta=light.Position-shadow.LightPosition.xyz();
                     if(shadow.LightPosition.w>0 && dot(delta,delta)<0.25f &&
                         (!CullShadowReceivers || ShadowReceiverMayIntersect(shadow.WorldToShadow,boundsMin,boundsMax)))
                         { packet.Meta.w|=std::bit_cast<int32_t>(RuneShadows::Slots::Encode(i,slot)); break; }
+                }
+            }
+            for (int f = 0; f < ActiveFlashLightCount && packet.Meta.x < 8; ++f)
+            {
+                const auto& fl = ActiveFlashLights[f];
+                vec3 sep(0.0f);
+                for (int axis = 0; axis < 3; ++axis)
+                    sep[axis] = std::max(std::max(boundsMin[axis] - fl.pos[axis], fl.pos[axis] - boundsMax[axis]), 0.0f);
+                if (dot(sep, sep) * fl.invRadiusSq < 1.0f)
+                {
+                    int li = packet.Meta.x++;
+                    packet.Lights[li].PositionRadius = vec4(fl.pos, fl.invRadiusSq);
+                    packet.Lights[li].Color = vec4(fl.color, 0.0f);
                 }
             }
             int index = Buffers->MeshLightCount++;
@@ -1132,16 +1161,24 @@ void VulkanRenderDevice::DrawGouraudTriangles(SceneNode* Frame, TextureInfo& Inf
 			packet.Lights[i].Color = vec4(src.Lights[i].Color, 0.0f);
 			for (int slot = 0; slot < RuneShadows::Capacity; ++slot)
 			{
-				const auto& shadow = Buffers->ShadowLighting->Shadows[slot];
+				const auto& shadow = CpuShadowLighting.Shadows[slot];
 				vec3 delta = src.Lights[i].Location - shadow.LightPosition.xyz();
 				if (shadow.LightPosition.w > 0 && dot(delta, delta) < 0.25f) { packet.Meta.w |= std::bit_cast<int32_t>(RuneShadows::Slots::Encode(i, slot)); break; }
 			}
 		}
+		for (int f = 0; f < ActiveFlashLightCount && packet.Meta.x < 8; ++f)
+		{
+			int li = packet.Meta.x++;
+			packet.Lights[li].PositionRadius = vec4(ActiveFlashLights[f].pos, ActiveFlashLights[f].invRadiusSq);
+			packet.Lights[li].Color = vec4(ActiveFlashLights[f].color, 0.0f);
+		}
 		int index = Buffers->MeshLightCount - 1;
-		if (index < 0 || std::memcmp(&packet, &Buffers->MeshLights[index], sizeof(packet)) != 0)
+		if (index < 0 || index != LastMeshLightIndex || std::memcmp(&packet, &LastMeshLightPacket, sizeof(packet)) != 0)
 		{
 			index = Buffers->MeshLightCount++;
 			Buffers->MeshLights[index] = packet;
+			LastMeshLightPacket = packet;
+			LastMeshLightIndex = index;
 		}
 		textureBinds.y = index;
 		flags |= 65536;
@@ -1281,16 +1318,24 @@ void VulkanRenderDevice::DrawGouraudPolygon(SceneNode* Frame, TextureInfo& Info,
 				packet.Lights[i].PositionRadius = vec4(src.Lights[i].Location, src.Lights[i].InvRadiusSquared);
 				packet.Lights[i].Color = vec4(src.Lights[i].Color, 0.0f);
 				for(int slot=0;slot<RuneShadows::Capacity;++slot) {
-					const auto& shadow=Buffers->ShadowLighting->Shadows[slot];
+					const auto& shadow=CpuShadowLighting.Shadows[slot];
 					vec3 delta=src.Lights[i].Location-shadow.LightPosition.xyz();
 					if(shadow.LightPosition.w>0 && dot(delta,delta)<0.25f) { packet.Meta.w|=std::bit_cast<int32_t>(RuneShadows::Slots::Encode(i,slot)); break; }
 				}
 			}
+			for (int f = 0; f < ActiveFlashLightCount && packet.Meta.x < 8; ++f)
+			{
+				int li = packet.Meta.x++;
+				packet.Lights[li].PositionRadius = vec4(ActiveFlashLights[f].pos, ActiveFlashLights[f].invRadiusSq);
+				packet.Lights[li].Color = vec4(ActiveFlashLights[f].color, 0.0f);
+			}
 			int index = Buffers->MeshLightCount - 1;
-			if (index < 0 || std::memcmp(&packet, &Buffers->MeshLights[index], sizeof(packet)) != 0)
+			if (index < 0 || index != LastMeshLightIndex || std::memcmp(&packet, &LastMeshLightPacket, sizeof(packet)) != 0)
 			{
 				index = Buffers->MeshLightCount++;
 				Buffers->MeshLights[index] = packet;
+				LastMeshLightPacket = packet;
+				LastMeshLightIndex = index;
 			}
 			textureBinds.y = index;
 			flags |= 65536;
@@ -1687,6 +1732,7 @@ void VulkanRenderDevice::ReadPixels(TextureColor* Pixels)
 		cmdbuffer->draw(6, 1, 0, 0);
 
 		cmdbuffer->endRenderPass();
+		TaaHistoryValid = false;
 
 		PipelineBarrier()
 			.AddImage(Textures->Scene->PPImage[1].get(), VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT | VK_ACCESS_COLOR_ATTACHMENT_READ_BIT, VK_ACCESS_SHADER_READ_BIT)
@@ -1868,6 +1914,8 @@ void VulkanRenderDevice::PrecacheTexture(TextureInfo& Info, uint32_t PolyFlags)
 void VulkanRenderDevice::ClearTextureCache()
 {
     MaterialCache.clear();
+    StaticSurfaceEnvCache.clear();
+    LastMeshLightIndex = -1;
 	Commands->WaitForPending();
 	DescriptorSets->ClearCache();
 	Textures->ClearCache();
@@ -2229,9 +2277,31 @@ PresentPushConstants VulkanRenderDevice::GetPresentPushConstants()
     bool underwater=UsesModernWater() && WaterSubmerged && !RuneMenu::Open.load() && commandline->GetArgInt("","--water-underwater",1)!=0;
     static const bool allowAces = commandline->GetArgInt("", "--render-aces", 1) != 0;
     static const bool allowGodRays = commandline->GetArgInt("", "--render-godrays", 1) != 0;
+    static const bool allowTaa = commandline->GetArgInt("", "--render-taa", 1) != 0;
     const bool enhancedGame = !IsOrtho && !RuneMenu::Open.load() && (WorldFeatures & 512) != 0 && RuneVisualEffects::CinematicPost.load();
+    pushconstants.TaaBlend = (allowTaa && RuneVisualEffects::TaaEnabled.load() && enhancedGame && TaaHistoryValid) ? (ResolutionScale < 1.0f ? 0.42f : 0.25f) : 0.0f;
     const float acesStrength = (allowAces && enhancedGame) ? 0.72f : 0.0f;
-    const float godRaysStrength = (allowGodRays && enhancedGame) ? 0.35f : 0.0f;
+    float sunU = 0.5f, sunV = 0.18f;
+    float sunVisibility = 1.0f;
+    if (allowGodRays && enhancedGame && CurrentFrame && RProjZ > 0.001f && Aspect > 0.001f)
+    {
+        // Project outdoor sun/sky direction into screen UV so god rays track camera orientation.
+        vec3 sunWorldDir = normalize(vec3(0.35f, -0.45f, 0.82f));
+        vec3 sunView = (CurrentFrame->WorldToView * vec4(sunWorldDir, 0.0f)).xyz();
+        if (sunView.z > 0.05f)
+        {
+            sunU = clamp(0.5f + (sunView.x / sunView.z) / (2.0f * RProjZ), -0.35f, 1.35f);
+            sunV = clamp(0.5f - (sunView.y / sunView.z) / (2.0f * Aspect * RProjZ), -0.35f, 1.35f);
+            sunVisibility = clamp((sunView.z - 0.05f) / 0.40f, 0.35f, 1.0f);
+        }
+        else
+        {
+            sunVisibility = 0.35f;
+        }
+    }
+    pushconstants.TextureRow0.w = sunU;
+    pushconstants.TextureRow1.w = sunV;
+    const float godRaysStrength = (allowGodRays && enhancedGame) ? (0.35f * sunVisibility) : 0.0f;
     pushconstants.Underwater=vec4(WaterViewTime,underwater?1.0f:0.0f,acesStrength,godRaysStrength);
 	pushconstants.HdrScale = 0.8f + HdrScale * (3.0f / 255.0f);
 	if (IsOrtho)
@@ -2305,21 +2375,23 @@ void VulkanRenderDevice::DrawPresentTexture(int width, int height)
 	// The scene and HUD stay upright; only the final full-screen sample is
 	// rotated into the natural-orientation swapchain image.
 	auto transform = Commands->SwapChain->Transform();
+	const float savedSunU = pushconstants.TextureRow0.w;
+	const float savedSunV = pushconstants.TextureRow1.w;
 	if (transform == VK_SURFACE_TRANSFORM_ROTATE_90_BIT_KHR)
 	{
-		pushconstants.TextureRow0 = vec4(0, 1, 0, 0);
-		pushconstants.TextureRow1 = vec4(-1, 0, 1, 0);
+		pushconstants.TextureRow0 = vec4(0, 1, 0, savedSunU);
+		pushconstants.TextureRow1 = vec4(-1, 0, 1, savedSunV);
 		std::swap(sourceWidth, sourceHeight);
 	}
 	else if (transform == VK_SURFACE_TRANSFORM_ROTATE_180_BIT_KHR)
 	{
-		pushconstants.TextureRow0 = vec4(-1, 0, 1, 0);
-		pushconstants.TextureRow1 = vec4(0, -1, 1, 0);
+		pushconstants.TextureRow0 = vec4(-1, 0, 1, savedSunU);
+		pushconstants.TextureRow1 = vec4(0, -1, 1, savedSunV);
 	}
 	else if (transform == VK_SURFACE_TRANSFORM_ROTATE_270_BIT_KHR)
 	{
-		pushconstants.TextureRow0 = vec4(0, -1, 1, 0);
-		pushconstants.TextureRow1 = vec4(1, 0, 0, 0);
+		pushconstants.TextureRow0 = vec4(0, -1, 1, savedSunU);
+		pushconstants.TextureRow1 = vec4(1, 0, 0, savedSunV);
 		std::swap(sourceWidth, sourceHeight);
 	}
 #endif
@@ -2375,6 +2447,32 @@ void VulkanRenderDevice::DrawPresentTexture(int width, int height)
 	PipelineBarrier()
 		.AddImage(Commands->SwapChain->GetImage(Commands->PresentImageIndex), VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, VK_IMAGE_LAYOUT_PRESENT_SRC_KHR, VK_ACCESS_COLOR_ATTACHMENT_READ_BIT | VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT, 0)
 		.Execute(cmdbuffer, VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT, VK_PIPELINE_STAGE_ALL_COMMANDS_BIT);
+
+	static const bool allowTaa = commandline->GetArgInt("", "--render-taa", 1) != 0;
+	const bool captureTaa = allowTaa && RuneVisualEffects::TaaEnabled.load() && !IsOrtho && !RuneMenu::Open.load() && (WorldFeatures & 512) != 0 && RuneVisualEffects::CinematicPost.load();
+	if (captureTaa && Textures->Scene && Textures->Scene->PPImage[0] && Textures->Scene->PPImage[1])
+	{
+		auto* srcImg = Textures->Scene->PPImage[0].get();
+		auto* dstImg = Textures->Scene->PPImage[1].get();
+		PipelineBarrier()
+			.AddImage(srcImg, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, VK_ACCESS_SHADER_READ_BIT, VK_ACCESS_TRANSFER_READ_BIT)
+			.AddImage(dstImg, VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 0, VK_ACCESS_TRANSFER_WRITE_BIT)
+			.Execute(cmdbuffer, VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT, VK_PIPELINE_STAGE_TRANSFER_BIT);
+		VkImageCopy region = {};
+		region.srcSubresource = { VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1 };
+		region.dstSubresource = { VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1 };
+		region.extent = { (uint32_t)srcImg->width, (uint32_t)srcImg->height, 1 };
+		cmdbuffer->copyImage(srcImg->image, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, dstImg->image, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);
+		PipelineBarrier()
+			.AddImage(srcImg, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, VK_ACCESS_TRANSFER_READ_BIT, VK_ACCESS_SHADER_READ_BIT)
+			.AddImage(dstImg, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, VK_ACCESS_TRANSFER_WRITE_BIT, VK_ACCESS_SHADER_READ_BIT)
+			.Execute(cmdbuffer, VK_PIPELINE_STAGE_TRANSFER_BIT, VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT);
+		TaaHistoryValid = true;
+	}
+	else
+	{
+		TaaHistoryValid = false;
+	}
 }
 
 #include "VulkanValidationProbe.h"

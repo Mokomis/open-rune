@@ -5,6 +5,7 @@
 #include "Packages/Engine/Resources/Textures/UTexture.h"
 #include "CommandBufferManager.h"
 #include "BufferManager.h"
+#include "Render/VisibleRuneClash.h"
 #include "DescriptorSetManager.h"
 #include "FramebufferManager.h"
 #include "RenderPassManager.h"
@@ -67,6 +68,13 @@ public:
     void CaptureCrestBackground() override;
     std::unique_ptr<CrestWater> Crest;
     bool WaterSubmerged=false;
+    bool TaaHistoryValid=false;
+    ShadowLightingPacket CpuShadowLighting{};
+    MeshLightPacket LastMeshLightPacket{};
+    int LastMeshLightIndex=-1;
+    RuneClashPresentation::FlashLight ActiveFlashLights[2]{};
+    int ActiveFlashLightCount=0;
+    std::unordered_map<uint64_t, std::array<vec4, 6>> StaticSurfaceEnvCache;
     float WaterViewTime=0;
     bool ReuseWaterReflection(float, float, const vec3&) override;
     void InvalidateWaterReflection() override { CachedWaterValid=false; }

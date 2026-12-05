@@ -23,15 +23,15 @@ final class RuneMenuSections {
     static String[] keys(String page){switch(page){
     case "display":return new String[]{"resolution","scalingMethod","aa","fps","refresh","pacing","fpsManual","refreshManual"};
     case "camera":return new String[]{"fov","wideView"};
-    case "lighting":return new String[]{"pixelLighting","materialLighting","environmentProbes","ambientOcclusion","shadowLights"};
+    case "lighting":return new String[]{"pixelLighting","materialLighting","environmentProbes","ambientOcclusion","shadowLights","taa"};
     case "textures":return new String[]{"texturePack","filter","materialMaps","detail","depth"};
     case "effects":return new String[]{"bloom","cinematicPost","sharp","shadow","fireEffects","gore","snow","water"};
     case "volume":return new String[]{"master","music","effects"};
     case "soundEffects":return new String[]{"soundRemaster"};
     case "spatial":return new String[]{"environment","hrtf"};
-    case "input":return new String[]{"sensitivity","invert"};
+    case "input":return new String[]{"sensitivity","invert","targetLock"};
     case "touch":return new String[]{"touch","opacity"};
-    case "vibration":return new String[]{"rumble","rumbleOutput","rumbleStrength","combatImpact"};
+    case "vibration":return new String[]{"rumble","rumbleOutput","rumbleStrength","combatImpact","perfectParry"};
     case "hud":return new String[]{"hud","counter","playerNames"};
     case "campaign":return new String[]{"difficulty"};
     case "combat":return new String[]{};
@@ -50,7 +50,7 @@ final class RuneMenuSections {
     case "physics":return "Use picks up nearby loose props. Attack or Throw launches a held prop. Existing corpse controls also work with articulated bodies.\n\nStandard is the default, with stronger knockbacks and lively articulated bodies. Cinematic uses gentler forces. Legacy uses original gameplay physics. The host chooses online.";
     case "enemies":return "Tactical humanoids use spacing, defense and combat moves.\n\nBosses, scripted scenes and other creatures retain their original behavior. Multiplayer bots use host rules.";
     case "connection":return "Adaptive varies a short visual buffer for remote movement.\n\nYour controls remain responsive. Damage and blocking remain host-controlled.\n\nDetailed counters are under About & support → Diagnostics.";
-    case "touch":return "Touch controls automatically hide when a controller is connected. The Menu button stays available. Double-tap the center of the right camera stick to jump.\n\nThe layout editor has its own Save layout and Cancel actions.";
+    case "touch":return "Touch controls automatically hide when a controller is connected. The Menu button stays available. Double-tap the center of the right camera stick to jump, or the left Move stick to toggle target lock-on.\n\nThe layout editor has its own Save layout and Cancel actions.";
     case "hud":return "Reposition and resize individual HUD elements in the editor. Bars can be horizontal or vertical.\n\nLayout changes are saved only with Save layout.";
     case "diagnostics":return "Optional troubleshooting information.\n\nTransmission timeouts are not a direct packet-loss measurement. Diagnostics do not change gameplay.";
     case "gamepad":return "The detected controller and current bindings are shown here.\n\nFor feedback strength and output, open Controls → Vibration.";
