@@ -181,7 +181,7 @@ std::string FileResource::readAllText(const std::string& filename)
             layout(std430, set=1, binding=1) readonly buffer ShadowLightingBuffer {
             #endif
                 ShadowLight shadowLights[SHADOW_CAPACITY]; vec4 lightingCamera; mat4 waterWorldToClip; vec4 waterParameters;
-                vec4 contactCenters[4]; vec4 contactPlanes[4]; vec4 waterRipples[8];
+                vec4 contactCenters[8]; vec4 contactPlanes[8]; vec4 waterRipples[8];
             };
             layout(set=1, binding=2) uniform sampler2D dynamicShadow;
             layout(set=1, binding=3) uniform sampler2D waterReflection;
@@ -199,7 +199,7 @@ std::string FileResource::readAllText(const std::string& filename)
                 if(mask==0) return 1.0;
                 #endif
                 float occlusion=0.0;
-                for(int i=0;i<4;++i) {
+                for(int i=0;i<8;++i) {
                     #ifdef CULL_LIGHTING
                     if((mask & (1<<i))==0) continue;
                     #endif
@@ -525,6 +525,18 @@ std::string FileResource::readAllText(const std::string& filename)
                     }
                 }
                 if(remastered())total+=environmentLighting(index,N,viewDirection,material,albedo,highlights);
+                if(remastered() && waterParameters.z>0.5 && position.z<waterParameters.y-2.0 && N.z>0.15) {
+                    float subDepth=waterParameters.y-position.z;
+                    if(subDepth<360.0) {
+                        float depthFade=(1.0-smoothstep(140.0,360.0,subDepth))*smoothstep(2.0,14.0,subDepth)*smoothstep(0.15,0.55,N.z);
+                        float ct=waterParameters.x;
+                        vec2 cp=position.xy*0.045;
+                        float w1=sin(cp.x*1.3+ct*1.8+sin(cp.y*1.1-ct*1.3));
+                        float w2=sin(cp.y*1.4-ct*1.5+cos(cp.x*1.2+ct*1.1));
+                        float caust=pow(clamp(0.5+0.5*(w1*w2),0.0,1.0),3.0);
+                        total+=vec3(0.14,0.24,0.26)*(caust*depthFade);
+                    }
+                }
                 highlights*=contact;
                 return clamp(total,0.0,1.0)*contact;
             }
@@ -1325,11 +1337,15 @@ std::string FileResource::readAllText(const std::string& filename)
 			{
 				vec3 c = texture(texSampler, texCoord).rgb;
 				float br = max(c.r, max(c.g, c.b));
-				float knee = max(Threshold * 0.35, 0.001);
-				float soft = clamp(br - Threshold + knee, 0.0, 2.0 * knee);
+				float mn = min(c.r, min(c.g, c.b));
+				float sat = (br - mn) / max(br, 0.001);
+				float effThreshold = Threshold * mix(1.04, 0.80, sat);
+				float knee = max(effThreshold * 0.38, 0.001);
+				float soft = clamp(br - effThreshold + knee, 0.0, 2.0 * knee);
 				soft = (soft * soft) / (4.0 * knee);
-				float contrib = max(soft, br - Threshold) / max(br, 0.0001);
-				outColor = vec4(c * contrib * Intensity, 0.0);
+				float contrib = max(soft, br - effThreshold) / max(br, 0.0001);
+				float satBoost = mix(0.85, 1.55, sat);
+				outColor = vec4(c * contrib * Intensity * satBoost, 0.0);
 			}
 		)";
 	}

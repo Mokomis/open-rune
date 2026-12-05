@@ -37,7 +37,7 @@ final class RuneSettings {
         add("cinematicPost","Cinematic post-processing","ACES filmic tone mapping, screen-space god rays, subtle vignette, and underwater caustics in Remastered lighting.",SWITCH,1);
         add("fireEffects","Fire & combat effects","Fuller flames, rising embers and motion-aligned sparks, debris and blood droplets. Includes outdoor breath for living characters. Cosmetic only, with a shared particle budget.",new String[]{"Original","Enhanced"},1);
         add("gore","Gore presentation","Enhanced adds cosmetic tumbling fragments, wound shading, impact blood and corpse settling. Pickupable limbs and match rules stay unchanged.",new String[]{"Original","Enhanced"},1);
-        add("snow","Snowfall override","Automatic follows changing outdoor weather; multiplayer follows the host. Always Off disables snowfall. Other choices force a local snow level without changing anyone else. Roofs provide shelter.",new String[]{"Automatic","Always Off","Always Light","Always Heavy"},0);
+        add("snow","Weather override","Automatic follows changing outdoor weather; multiplayer follows the host. Always Off disables precipitation. Other choices force local snow or Nordic rain without changing anyone else. Roofs provide shelter.",new String[]{"Automatic","Always Off","Light Snow","Heavy Snow","Nordic Rain"},0);
         add("sharp","Adaptive sharpening","Restores fine contrast while limiting bright edge halos.",LEVELS,1);
         add("filter","Texture filtering","Keeps angled textures clear; limited by GPU support.",new String[]{"8×","16×"},1);
         add("shadow","Shadow / midtone lift","Reveals dark detail while preserving deep blacks.",LEVELS,1);

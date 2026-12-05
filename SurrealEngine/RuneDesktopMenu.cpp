@@ -1,3 +1,4 @@
+#include "OpenRuneVersion.h"
 #include "RuneBattleLaws.h"
 #include "Precomp.h"
 #include "RuneUpdates.h"
@@ -420,12 +421,31 @@ struct State {
  void confirmInput(){auto fn=acceptText;auto value=edit;acceptText={};try{fn(value);}catch(...){acceptText=fn;edit=value;throw;}}
  void input(const std::string& titleText,const std::string& initial,std::function<void(std::string)> fn){message.clear();editTitle=titleText;edit=initial;acceptText=fn;focus.clear();}
  void back(){if(chooseTextureQuality){chooseTextureQuality=false;return;}if(!modal.empty()){modal.clear();confirmed={};return;}if(acceptText){acceptText={};return;}if(character>=0){character=-1;return;}if(!history.empty()){auto old=history.back();history.pop_back();page=old.page;tab=old.tab;section=old.section;focus=old.focus;scroll=old.scroll;campaign=old.campaign;message.clear();return;}if(page=="home"){close();return;}go("home");}
- void rowSetting(const std::string& key,double y){
-  auto& s=get(key);Rect r(382,y,710,82);panel(r,.88f);text(400,y+32,s.name+(key=="ambientOcclusion"?" · Experimental":""),22,ivory,390);
+ void rowSetting(const std::string& key,double y,double clipTop=0,double clipBottom=1024){
+  auto& s=get(key);Rect r(382,y,710,76);
+  if(y+r.height<=clipTop || y>=clipBottom)return;
+  bool rowHot=focus=="setting:"+key||(r.contains(mouse)&&mouse.y>=clipTop&&mouse.y<clipBottom);
+  panel(r,rowHot?.95f:.88f,false);
+  if(rowHot){canvas->fillRect({r.x,r.y,4,r.height},gold);canvas->line({r.x,r.y},{r.x+r.width,r.y},Colorf(0.929f,0.741f,0.408f,0.55f));}
+  text(404,y+46,s.name+(key=="ambientOcclusion"?" · Experimental":""),22,rowHot?gold:ivory,384);
   std::string hint=hostControlled(key)?"Host-controlled":dependency(key);
-  auto label=hint.empty()?(s.choices.empty()?std::to_string(s.value):s.choices.at(s.value)):hostControlled(key)?"Host rules":"Unavailable";
-  button("setting:"+key,{800,y+10,274,62},label,[this,key]{helpKey=key;if(hostControlled(key)||!dependency(key).empty())return;auto& option=get(key);if(key=="texturePack"){chooseTextureQuality=true;focus.clear();return;}if(!option.choices.empty())change(key,option.value==option.maximum?option.minimum:option.value+1);else input(option.name,std::to_string(option.value),[this,key](std::string value){size_t used=0;int n=std::stoi(value,&used);if(used!=value.size())throw std::runtime_error("Enter a whole number.");change(key,n);});});
-  if(focus=="setting:"+key||r.contains(mouse))helpKey=key;
+  bool blocked=!hint.empty();
+  bool isToggle=!blocked&&s.choices.size()==2&&(s.choices[0]=="Off"||s.choices[0]=="Disabled")&&(s.choices[1]=="On"||s.choices[1]=="Enabled");
+  Rect hitBox(r.x,std::max(r.y,clipTop),r.width,std::min(r.y+r.height,clipBottom)-std::max(r.y,clipTop));
+  if(isToggle){
+   bool on=s.value!=0;
+   canvas->fillRect({994,y+21,74,34},on?Colorf(.38f,.26f,.14f):Colorf(.15f,.17f,.18f));
+   strokeRect({994,y+21,74,34},rowHot?gold:Colorf(.47f,.38f,.27f));
+   canvas->fillRect({on?1034.0:1000.0,y+25,26,26},on?gold:ivory);
+   text(938,y+46,on?"On":"Off",21,on?gold:muted,50);
+   hits.push_back({hitBox,"setting:"+key,[this,key]{helpKey=key;auto& option=get(key);change(key,option.value?0:1);}});
+  } else {
+   auto label=hint.empty()?(s.choices.empty()?std::to_string(s.value):"‹  "+s.choices.at(s.value)+"  ›"):hostControlled(key)?"Host rules":"Unavailable";
+   Rect btn(800,y+9,274,58);
+   button("setting:"+key,btn,label,[this,key]{helpKey=key;if(hostControlled(key)||!dependency(key).empty())return;auto& option=get(key);if(key=="texturePack"){chooseTextureQuality=true;focus.clear();return;}if(!option.choices.empty())change(key,option.value==option.maximum?option.minimum:option.value+1);else input(option.name,std::to_string(option.value),[this,key](std::string value){size_t used=0;int n=std::stoi(value,&used);if(used!=value.size())throw std::runtime_error("Enter a whole number.");change(key,n);});},rowHot,!blocked);
+   if(blocked)hits.push_back({hitBox,"setting:"+key,[this,key]{helpKey=key;}});
+  }
+  if(rowHot)helpKey=key;
  }
  void drawCharacter(int c,int s,Rect box,bool expanded){std::vector<uint32_t> pixels;int result=RuneCharacterPreview::Poll(c,s,pixels,expanded,expanded?yaw:std::numeric_limits<float>::quiet_NaN());int id=c*4+s+(expanded?200:0);if(result>=0&&(result==1||canvas->previews.contains(id)))canvas->preview(id,expanded?384:192,expanded?448:224,pixels,box);else if(result<0)text(box.x+15,box.y+80,"Preview unavailable",20,muted,box.width-30);}
  void draw();
@@ -468,6 +488,7 @@ void State::draw(){
   else {if(title&&latestSave>=0)item("continue","Continue",[this]{RuneMenu::Slot=latestSave;request(7);});if(!title&&!RuneMenu::PlayerDead)item("resume","Continue",[this]{close();});if(RuneMenu::PlayerDead)item("retry","Retry checkpoint",[this]{request(4);});item("new","New campaign",[this]{go("campaign-new-laws");});item("load","Load game",[this]{go("load");});if(!title&&!RuneMenu::PlayerDead)item("save","Save game",[this]{go("save");});item("multiplayer","Multiplayer",[this]{go("multiplayer");});}
   item("settings","Settings",[this]{go("settings");});item("quit","Quit Open Rune",[this]{ask("Quit Open Rune? Unsaved progress will be lost.",[this]{game->quit=true;});});
   if(RuneUpdates::Current().available)button("update-available",{950,810,480,68},"Update available",[this]{go("settings");tab="Support";section="updates";});
+  text(88,952,"Open Rune "+std::string(OpenRuneBuild::Version)+" · build "+std::to_string(OpenRuneBuild::Build),19,muted,480);
   button("about",{1130,908,300,60},"About & support",[this]{go("settings");tab="Support";section.clear();});
  } else {
   text(88,105,(page=="campaign-laws"||page=="campaign-new-laws"||page=="host-laws"||page=="match-laws")?"LAWS OF BATTLE":page=="settings"?"SETTINGS":page=="multiplayer"?"MULTIPLAYER":page=="host"?"HOST A MATCH":page=="host-rules"?"MATCH RULES":page=="advanced-join"?"ADVANCED JOINING":page=="find"?"FIND GAMES":page=="characters"?"CHOOSE YOUR WARRIOR":page=="maps"?"MAP ROTATION":page=="about"?"ABOUT OPEN RUNE":page=="save"?"SAVE GAME":"LOAD GAME",46,gold);
@@ -494,19 +515,49 @@ void State::draw(){
    int i=0;for(auto name:{"Video","Audio","Controls","Interface","Gameplay"}){std::string t=name;button("tab:"+t,{84,184.0+i++*78,260,62},t,[this,t]{chooseCategory(t);},tab==t);}
    button("tab:Support",{84,650,260,62},"About & support",[this]{chooseCategory("Support");},tab=="Support");
    const MenuSection* activeSection=nullptr;for(const auto& p:RuneMenuSections())if(p.id==section)activeSection=&p;
-   if(!activeSection){int n=0;for(const auto& p:RuneMenuSections())if(p.category==tab){std::string id=p.id;button("section:"+id,{382,190.0+n++*95,1054,76},p.title,[this,id]{openSection(id);});}}
+   if(!activeSection){
+    int n=0;
+    for(const auto& p:RuneMenuSections())if(p.category==tab){
+     std::string id=p.id;Rect r(382,190.0+n++*102,1054,88);
+     bool hot=focus=="section:"+id||r.contains(mouse);
+     panel(r,hot?.95f:.90f);
+     if(hot){c.fillRect({r.x,r.y,4,r.height},gold);strokeRect(r,gold,true);}
+     text(r.x+28,r.y+39,p.title,26,hot?gold:ivory,940);
+     text(r.x+28,r.y+69,p.subtitle,19,muted,940);
+     text(r.x+r.width-44,r.y+54,"›",34,hot?gold:muted,32);
+     hits.push_back({r,"section:"+id,[this,id]{openSection(id);}});
+    }
+   }
    else {
     text(390,168,tab+" / "+activeSection->title,25,gold,1040);
-    auto keys=activeSection->keys;for(int n=0;n<(int)keys.size();++n)rowSetting(keys[n],198+n*82);
-    panel({1110,198,326,625});text(1132,240,"DETAILS",22,gold,280);
+    auto keys=activeSection->keys;
+    const double rowStep=80.0, listTop=194.0;
+    const bool hasFooterAction=(section=="effects"||section=="vibration"||section=="physics"||section=="campaign"||section=="input");
+    const double listHeight=hasFooterAction?556.0:672.0;
+    const double totalH=keys.size()*rowStep;
+    const int maxScroll=std::max(0,int(std::ceil(totalH-listHeight)));
+    scroll=std::clamp(scroll,0,maxScroll);
+    if(!keys.empty()){
+     c.pushClip({380+c.getOrigin().x,listTop+c.getOrigin().y,716,listHeight});
+     for(int n=0;n<(int)keys.size();++n)rowSetting(keys[n],listTop+n*rowStep-scroll,listTop,listTop+listHeight);
+     c.popClip();
+     if(maxScroll>0){
+      double thumb=std::max(44.0,listHeight*listHeight/totalH);
+      double thumbY=listTop+(listHeight-thumb)*scroll/maxScroll;
+      c.fillRect({1098,listTop,6,listHeight},Colorf(.14f,.16f,.16f));
+      c.fillRect({1098,thumbY,6,thumb},gold);
+     }
+    }
+    const double actionY=std::min(listTop+listHeight+18.0,listTop+totalH+22.0);
+    panel({1116,194,320,636});text(1138,236,"DETAILS",22,gold,276);
     std::string explanation=activeSection->help;if(!helpKey.empty()){auto& option=get(helpKey);explanation=option.name+". "+option.hint;auto requirement=dependency(helpKey);if(!requirement.empty())explanation+=" "+requirement;if(hostControlled(helpKey))explanation+=" This is controlled by the host.";}
-    wrap(1132,290,explanation,280,21,18);
-    if(section=="effects")button("compare",{382,770,710,64},comparing?"Restore my visuals":"Compare original visuals",[this]{comparing=!comparing;apply();});
-    if(section=="physics"&&!RuneMultiplayer::Active)button("physics-playground",{382,410,710,72},"Enter physics playground",[this]{ask("Replace the live scene with an isolated physics playground? Campaign saves stay separate.",[this]{if(!v("physics"))change("physics",RunePhysics::DefaultMode);request(9);close();});});
-    if(section=="campaign")button("campaign-character",{382,410,710,72},"Campaign character & skin",[this]{campaign=true;go("characters");});
-    if(section=="gamepad")wrap(402,250,pad>=0?"Controller connected. Left stick moves; right stick looks. A jumps, B crouches, X / RT attacks, LT blocks. Left-stick click uses; Y throws; LB activates Rune Power; right-stick click kicks. Double-tap Block to bash. Start pauses.":"No active controller detected. Connect a controller to use the gamepad bindings. Vibration settings are under Controls → Vibration.",650,25,12);
-    if(section=="input")wrap(402,445,"WASD move · mouse look · Space jump · left mouse attack · right mouse block · Ctrl use · Q throw · E Rune Power · F kick · Escape menu",650,23,6);
-    if(section=="vibration")button("test-rumble",{382,470,710,72},"Test vibration",[this]{
+    wrap(1138,284,explanation,276,20,20);
+    if(section=="effects")button("compare",{382,actionY,710,64},comparing?"Restore my visuals":"Compare original visuals",[this]{comparing=!comparing;apply();});
+    if(section=="physics"&&!RuneMultiplayer::Active)button("physics-playground",{382,std::max(340.0,actionY),710,72},"Enter physics playground",[this]{ask("Replace the live scene with an isolated physics playground? Campaign saves stay separate.",[this]{if(!v("physics"))change("physics",RunePhysics::DefaultMode);request(9);close();});});
+    if(section=="campaign")button("campaign-character",{382,std::max(340.0,actionY),710,72},"Campaign character & skin",[this]{campaign=true;go("characters");});
+    if(section=="gamepad")wrap(402,250,pad>=0?"Controller connected. Left stick moves; right stick looks. A jumps, B crouches, X / RT attacks, LT blocks (timed block = perfect parry). Left-stick click uses; Y throws; LB activates Rune Power; right-stick click kicks. Double-tap Block to bash. Start pauses.":"No active controller detected. Connect a controller to use the gamepad bindings. Vibration settings are under Controls → Vibration.",650,24,12);
+    if(section=="input")wrap(402,actionY+18,"WASD move · mouse look · Space jump · left mouse attack · right mouse block (timed = perfect parry) · middle mouse or L target lock-on · Ctrl use · Q throw · E Rune Power · F kick · Escape menu",670,22,6);
+    if(section=="vibration")button("test-rumble",{382,actionY,710,68},"Test vibration",[this]{
 #ifdef _WIN32
      if(setPad&&pad>=0){XINPUT_VIBRATION motors{(WORD)(v("rumbleStrength")*655), (WORD)(v("rumbleStrength")*655)};setPad(pad,&motors);rumbleEnd=nowMs()+400;rumblePriority=100;}
 #endif
@@ -692,7 +743,7 @@ bool Mouse(Engine& game,const Point& pos,int action,int key){if(!Enabled(game))r
  if(action==0&&s.rotating){float delta=(float)(s.mouse.x-old.x)*.018f;s.yaw+=delta;s.spin=std::clamp(delta*90.0f,-15.0f,15.0f);return true;}
  if(s.laws()&&s.dragging=="laws-scroll"&&(action==0||action==2)){double thumb=double(s.LawViewport)*s.LawViewport/(int(RuneBattleLaws::Entries.size())*s.LawHeight);s.scroll=std::clamp(int((s.mouse.y-s.LawTop-thumb*.5)/(s.LawViewport-thumb)*s.LawMax),0,s.LawMax);if(action==2)s.dragging.clear();return true;}
  if(s.laws()&&action==1&&key==IK_LeftMouse&&Rect(1412,s.LawTop,24,s.LawViewport).contains(s.mouse)){s.dragging="laws-scroll";double thumb=double(s.LawViewport)*s.LawViewport/(int(RuneBattleLaws::Entries.size())*s.LawHeight);s.scroll=std::clamp(int((s.mouse.y-s.LawTop-thumb*.5)/(s.LawViewport-thumb)*s.LawMax),0,s.LawMax);return true;}
- if(action==3){s.scroll=std::clamp(s.scroll+(s.laws()?96:1)*(key==IK_MouseWheelDown?1:-1),0,s.laws()?s.LawMax:100000);return true;}
+ if(action==3){int step=s.laws()?96:(s.page=="settings"&&!s.section.empty())?80:1;s.scroll=std::clamp(s.scroll+step*(key==IK_MouseWheelDown?1:-1),0,s.laws()?s.LawMax:100000);return true;}
  if(action==1&&key==IK_LeftMouse){if(s.character>=0&&Rect(460,130,620,620).contains(s.mouse)){s.rotating=true;s.spin=0;return true;}s.pressed.clear();for(auto& h:s.hits)if(h.box.contains(s.mouse)){s.pressed=h.id;s.focus=h.id;break;}}
  if(action==2&&key==IK_LeftMouse){if(s.rotating){s.rotating=false;return true;}for(auto& h:s.hits)if(h.id==s.pressed&&h.box.contains(s.mouse)){auto fn=h.action;s.pressed.clear();try{fn();}catch(const std::exception& e){s.message=e.what();}break;}s.pressed.clear();}return true;}
 bool Key(Engine& game,int key,bool down){if(!Enabled(game))return false;auto& s=*state;if(key==IK_Ctrl)s.ctrlDown=down;if(!RuneMenu::Open){if(key==IK_Escape&&down){s.open();return true;}if(RuneMenu::PlayerDead&&down&&(key==IK_Space||key==IK_Enter)){if(RuneMultiplayer::Active)RuneMultiplayer::Respawn=true;else s.request(4);return true;}return false;}if(!down)return true;
@@ -705,6 +756,18 @@ bool Key(Engine& game,int key,bool down){if(!Enabled(game))return false;auto& s=
  if(key==IK_PageDown||key==IK_PageUp){s.scroll=std::max(0,s.scroll+(key==IK_PageDown?1:-1)*(s.laws()?500:5));return true;}
  if(s.laws()&&s.focus.starts_with("law:")&&(key==IK_Down||key==IK_Up)){
   int step=key==IK_Down?1:-1,i=std::stoi(s.focus.substr(4))+step;while(i>=0&&i<int(RuneBattleLaws::Entries.size())&&s.lawLocked(i))i+=step;if(i>=0&&i<int(RuneBattleLaws::Entries.size())){s.focus="law:"+std::to_string(i);s.revealLaw(i);s.mouse={-100,-100};return true;}
+ }
+ if(s.page=="settings"&&!s.section.empty()&&s.focus.starts_with("setting:")&&(key==IK_Left||key==IK_Right)){
+  std::string k=s.focus.substr(8);
+  if(!s.hostControlled(k)&&s.dependency(k).empty()&&k!="texturePack"){
+   auto& opt=s.get(k);
+   if(!opt.choices.empty()){
+    int dir=key==IK_Right?1:-1;
+    int span=opt.maximum-opt.minimum+1;
+    int next=opt.minimum+((opt.value-opt.minimum+dir+span)%span);
+    s.change(k,next);s.helpKey=k;return true;
+   }
+  }
  }
  if(key==IK_Tab||key==IK_Down||key==IK_Up||key==IK_Left||key==IK_Right){
   if(s.hits.empty())return true;auto current=std::find_if(s.hits.begin(),s.hits.end(),[&](const auto& h){return h.id==s.focus;});

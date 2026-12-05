@@ -36,7 +36,7 @@ public:
 	bool UsesPixelMeshLighting() const override { return (WorldFeatures & 256) != 0; }
 	void SetLightingCamera(const vec3& camera) override { Buffers->ShadowLighting->CameraPosition = vec4(camera, (WorldFeatures & 512) ? 1.0f : 0.0f); }
     void SetContactShadow(int slot, const vec4& centerRadius, const vec4& normalStrength) override {
-        if(slot<0 || slot>=4) return;
+        if(slot<0 || slot>=8) return;
         Buffers->ShadowLighting->ContactCenters[slot]=centerRadius;
         Buffers->ShadowLighting->ContactPlanes[slot]=normalStrength;
     }

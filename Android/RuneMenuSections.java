@@ -20,6 +20,28 @@ final class RuneMenuSections {
     case "campaign":return "Campaign";case "combat":return "Laws of Battle";
     case "physics":return "Physics";case "enemies":return "Enemy behavior";case "connection":return "Connection smoothing";
     case "updates":return "Updates";case "diagnostics":return "Diagnostics";default:return "About & licenses";}}
+    static String subtitle(String page){switch(page){
+    case "display":return "Render scale, upscaling, anti-aliasing, FPS & refresh";
+    case "camera":return "FOV angle and automatic widescreen framing";
+    case "lighting":return "Remastered lighting, ambient occlusion, dynamic shadows, TAA";
+    case "textures":return "WIP 2x/4x texture packs, filtering, material maps, detail";
+    case "effects":return "Selective HDR bloom, water caustics, snow & Nordic rain, gore";
+    case "volume":return "Master, music, and sound effects levels";
+    case "soundEffects":return "Optional layered remastered sound pack";
+    case "spatial":return "Room reverb, occlusion, and stereo HRTF";
+    case "input":return "Sensitivity, vertical inversion, target lock-on, keybinds";
+    case "touch":return "On-screen controls, opacity, and touch layout editor";
+    case "gamepad":return "Connected controller status and control reference";
+    case "vibration":return "Rumble output, combat hitstop, perfect parry & riposte";
+    case "hud":return "HUD style, layout editor, FPS counter, nameplates";
+    case "campaign":return "Difficulty and single-player character selection";
+    case "combat":return "Kick, shield bash, dual-wield, and combat rules";
+    case "physics":return "Ragdolls, prop throwing, and physics playground";
+    case "enemies":return "Humanoid enemy spacing, defense, and combat AI";
+    case "connection":return "Adaptive interpolation for online play";
+    case "updates":return "Check for new Open Rune releases";
+    case "diagnostics":return "Optional network troubleshooting counters";
+    default:return "Open Rune info, licenses, and developer tools";}}
     static String[] keys(String page){switch(page){
     case "display":return new String[]{"resolution","scalingMethod","aa","fps","refresh","pacing","fpsManual","refreshManual"};
     case "camera":return new String[]{"fov","wideView"};

@@ -302,6 +302,7 @@ final class RuneMenuView extends FrameLayout {
 
         Button updateAvailable=button(f,"Update available",800,12,350,60,false,()->showSection("Support","updates"));
         refreshers.add(()->updateAvailable.setVisibility(RuneUpdates.current.available?View.VISIBLE:View.GONE));
+        TextView ver=label(f,RuneUpdates.identity(),535,12,250,60,18,MUTED,false);ver.setGravity(Gravity.CENTER_VERTICAL|Gravity.LEFT);
         button(f,"About & support",1220,12,260,60,false,()->showAbout()).setBackgroundColor(Color.TRANSPARENT);
         refresh();
     }
@@ -692,8 +693,18 @@ final class RuneMenuView extends FrameLayout {
         lastSettings=tab;screen="settings:"+tab;settingsFrame(tab,tab);
         FrameLayout p=panel(370,216,1122,650,tab.equals("Support")?"HELP & SUPPORT":tab.toUpperCase(Locale.ROOT));
         String[] sections=RuneMenuSections.sections(tab);
-        for(int i=0;i<sections.length;i++){final String key=sections[i];button(p,RuneMenuSections.title(key),36,100+i*90,1050,72,false,()->showSection(lastSettings,key));}
-        if(tab.equals("Video")&&settings.comparing)button(p,"Restore my visuals",36,560,1050,60,false,()->{settings.compare();showSettings("Video");});
+        for(int i=0;i<sections.length;i++){
+            final String key=sections[i];
+            int rowY=96+i*98;
+            FrameLayout card=place(p,new FrameLayout(getContext()),36,rowY,1050,84);
+            card.setBackground(new Iron(false,false));
+            label(card,RuneMenuSections.title(key),26,10,940,36,26,IVORY,false);
+            label(card,RuneMenuSections.subtitle(key),26,47,940,28,19,MUTED,false);
+            TextView chevron=label(card,"›",996,0,36,84,34,MUTED,true);chevron.setGravity(Gravity.CENTER);
+            Button hit=button(card,"",0,0,1050,84,false,()->showSection(lastSettings,key));
+            hit.setBackgroundColor(Color.TRANSPARENT);hit.setContentDescription(RuneMenuSections.title(key)+", "+RuneMenuSections.subtitle(key));
+        }
+        if(tab.equals("Video")&&settings.comparing)button(p,"Restore my visuals",36,586,1050,52,false,()->{settings.compare();showSettings("Video");});
         footer(false);refresh();p.post(()->{if(rememberedFocus.getOrDefault(screen,"").isEmpty())focusFirstControl(p);});
     }
     private void settingsFrame(String category,String heading){
@@ -709,34 +720,38 @@ final class RuneMenuView extends FrameLayout {
         FrameLayout help=panel(1140,216,352,650,"DETAILS");
         settingHelp=label(help,RuneMenuSections.help(section),26,100,300,470,23,IVORY,false);
         String[] keys=RuneMenuSections.keys(section);int y=92,left=36,width=678;
+        int totalControlsH=0;
+        for(String key:keys){if(key.endsWith("Manual"))continue;totalControlsH+=settings.items.get(key).choices==null?102:74;}
+        int footerReserve=section.equals("effects")?116:section.equals("vibration")?168:section.equals("display")?112:section.equals("textures")?154:section.equals("camera")?170:section.equals("touch")||section.equals("hud")||section.equals("campaign")?100:24;
+        int availableH=650-92-footerReserve;
         FrameLayout controls=p;
-        if(section.equals("effects")) {
-            // Seven effect rows exceed the space above Compare. Keep their
-            // drawing, hit targets and controller focus inside a scroll viewport.
-            ScrollView scroll=place(p,new ScrollView(getContext()),36,92,678,442);
+        if(totalControlsH>availableH && availableH>=180) {
+            // Keep all rows, hit targets and controller focus inside a clean scroll viewport so nothing ever overlaps footers.
+            ScrollView scroll=place(p,new ScrollView(getContext()),36,92,678,availableH);
             scroll.setFillViewport(false);scroll.setClipChildren(true);scroll.setClipToPadding(true);
             scroll.setVerticalScrollBarEnabled(true);scroll.setScrollbarFadingEnabled(false);
-            scroll.setContentDescription("Effects and weather controls");
+            scroll.setContentDescription(RuneMenuSections.title(section)+" controls");
             scroll.setDescendantFocusability(ViewGroup.FOCUS_AFTER_DESCENDANTS);
             controls=new FrameLayout(getContext());
             scroll.addView(controls,new ScrollView.LayoutParams(-1,-2));
             left=0;y=0;width=664;
         }
         for(String key:keys){if(key.endsWith("Manual"))continue;if(settings.items.get(key).choices==null){slider(controls,key,left,y,width);y+=102;}else{row(controls,key,left,y,width,74);y+=74;}}
-        if(section.equals("display")){TextView actual=label(p,host.scalingStatus()+"\n"+host.timingStatus(),36,550,678,85,19,MUTED,false);refreshers.add(()->actual.setText(host.scalingStatus()+"\n"+host.timingStatus()));}
+        int afterControlsY=(controls==p)?(y+14):(92+availableH+14);
+        if(section.equals("display")){TextView actual=label(p,host.scalingStatus()+"\n"+host.timingStatus(),36,548,678,88,19,MUTED,false);refreshers.add(()->actual.setText(host.scalingStatus()+"\n"+host.timingStatus()));}
         if(section.equals("camera")){TextView actual=label(p,host.cameraStatus(),36,400,678,150,24,GOLD,false);refreshers.add(()->actual.setText(host.cameraStatus()));}
         if(section.equals("textures")){
-            textureInstallLabel=label(p,"",36,482,678,132,21,MUTED,false);
+            textureInstallLabel=label(p,"",36,490,678,136,21,MUTED,false);
             refreshers.add(this::updateTextureInstallStatus);
             updateTextureInstallStatus();
         }
-        if(section.equals("effects")){Button compare=button(p,"",36,550,678,64,false,()->{settings.compare();refresh();});refreshers.add(()->compare.setText(settings.comparing?"Restore my visuals":"Compare original visuals"));}
-        if(section.equals("touch"))button(p,"Edit touch controls",36,300,678,72,false,()->host.editTouch());
-        if(section.equals("hud"))button(p,"Edit HUD layout",36,Math.max(300,y+16),678,72,false,()->host.editHud());
+        if(section.equals("effects")){Button compare=button(p,"",36,554,678,64,false,()->{settings.compare();refresh();});refreshers.add(()->compare.setText(settings.comparing?"Restore my visuals":"Compare original visuals"));}
+        if(section.equals("touch"))button(p,"Edit touch controls",36,Math.max(300,afterControlsY),678,72,false,()->host.editTouch());
+        if(section.equals("hud"))button(p,"Edit HUD layout",36,Math.max(300,afterControlsY),678,72,false,()->host.editHud());
         if(section.equals("campaign"))button(p,"Campaign character & skin",36,250,678,72,false,()->showCharacters(true));
-        if(section.equals("gamepad")){label(p,host.controllerStatus(),36,110,678,100,25,GOLD,false);label(p,"Move / look: left / right stick\nJump: A · Crouch / dive: B\nAttack: X / RT · Block: LB / LT\nUse: Y / left-stick click · Throw: RB\nKick: right-stick click · Rune Power: Select / View\nWeapons: D-pad · Pause: Start\nShield bash: double-tap Block\nTwo-hand slam: 2× Jump, then Attack\nBloodlust: double-tap Jump or Block + Attack",36,240,678,350,24,IVORY,false);}
-        if(section.equals("input"))label(p,"Keyboard: WASD move · Enter attack · Space jump\nRight Ctrl block · Left Ctrl use · E Rune Power\nF kick · Q throw · Escape menu",36,360,678,200,23,MUTED,false);
-        if(section.equals("vibration")){button(p,"Test vibration",36,470,678,68,false,host::testRumble);TextView actual=label(p,host.rumbleStatus(),36,550,678,75,21,MUTED,false);refreshers.add(()->actual.setText(host.rumbleStatus()));}
+        if(section.equals("gamepad")){label(p,host.controllerStatus(),36,106,678,96,25,GOLD,false);label(p,"Move / look: left / right stick\nJump: A · Crouch / dive: B\nAttack: X / RT · Block: LB / LT (timed = parry)\nUse: Y · Target lock-on: left-stick click (L3)\nThrow: RB · Kick: right-stick click (R3)\nRune Power: Select / View · Pause: Start\nWeapons: D-pad · Shield bash: double-tap Block\nTwo-hand slam: 2× Jump, then Attack\nBloodlust: double-tap Jump or Block + Attack",36,220,678,390,23,IVORY,false);}
+        if(section.equals("input"))label(p,"Keyboard: WASD move · Enter attack · Space jump\nRight Ctrl block (timed = parry) · Left Ctrl use\nL key or Middle-Mouse: target lock-on\nE Rune Power · F kick · Q throw · Escape menu",36,Math.max(350,afterControlsY+8),678,210,23,MUTED,false);
+        if(section.equals("vibration")){button(p,"Test vibration",36,492,678,64,false,host::testRumble);TextView actual=label(p,host.rumbleStatus(),36,564,678,72,20,MUTED,false);refreshers.add(()->actual.setText(host.rumbleStatus()));}
         if(section.equals("updates")){
             label(p,RuneUpdates.identity(),36,92,678,80,23,GOLD,false);
             TextView releaseStatus=label(p,RuneUpdates.current.message,36,180,678,90,24,IVORY,false);
@@ -834,9 +849,10 @@ final class RuneMenuView extends FrameLayout {
         SeekBar seek=new SeekBar(getContext());seek.setMax(max-min);seek.setProgress(item.value-min);
         seek.setProgressTintList(ColorStateList.valueOf(GOLD));seek.setThumbTintList(ColorStateList.valueOf(GOLD));seek.setProgressBackgroundTintList(ColorStateList.valueOf(0xff454642));
         seek.setContentDescription(item.name);place(panel,seek,x-8,y+38,w+16,52);
+        seek.setOnFocusChangeListener((v,focused)->{if(focused)updateHelp(key);});
         seek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            public void onProgressChanged(SeekBar s,int p,boolean fromUser) { if(fromUser){settings.set(key,p+min);percent.setText(item.label());} }
-            public void onStartTrackingTouch(SeekBar s){} public void onStopTrackingTouch(SeekBar s){}
+            public void onProgressChanged(SeekBar s,int p,boolean fromUser) { if(fromUser){updateHelp(key);settings.set(key,p+min);percent.setText(item.label());} }
+            public void onStartTrackingTouch(SeekBar s){updateHelp(key);} public void onStopTrackingTouch(SeekBar s){}
         });
     }
     private FrameLayout modal(String title,String explanation,int height) {return modal(title,explanation,height,816);}

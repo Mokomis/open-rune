@@ -956,7 +956,7 @@ void VulkanRenderDevice::DrawComplexSurface(SceneNode* Frame, SurfaceInfo& Surfa
                 boundsMin.y=std::min(boundsMin.y,point.y); boundsMax.y=std::max(boundsMax.y,point.y);
                 boundsMin.z=std::min(boundsMin.z,point.z); boundsMax.z=std::max(boundsMax.z,point.z);
             }
-            for(int c=0;c<4;++c) {
+            for(int c=0;c<8;++c) {
                 const auto& plane=CpuShadowLighting.ContactPlanes[c];
                 const auto& center=CpuShadowLighting.ContactCenters[c];
                 if(plane.w<=0 || std::abs(dot(normal,plane.xyz()))<0.849f)continue;
@@ -2073,9 +2073,9 @@ void VulkanRenderDevice::RunBloomPass()
 	// original bloom path keeps its existing threshold/intensity defaults.
 	if (VisualEnhanced)
 	{
-		blurAmount = 0.9f;
-		pushconstants.Threshold = 0.78f;
-		pushconstants.Intensity = 0.24f;
+		blurAmount = 1.15f;
+		pushconstants.Threshold = 0.72f;
+		pushconstants.Intensity = 0.30f;
 	}
 	ComputeBlurSamples(7, blurAmount, pushconstants.SampleWeights);
 

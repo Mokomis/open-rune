@@ -11,7 +11,7 @@ add("bloom","Bloom & color","Subtle highlight glow and warmer color tuning.",{"O
 add("cinematicPost","Cinematic post-processing","ACES filmic tone mapping, screen-space god rays, subtle vignette, and underwater caustics in Remastered lighting.",{"Off","On"},1,0,1);
 add("fireEffects","Fire & combat effects","Fuller flames, rising embers and motion-aligned sparks, debris and blood droplets. Includes outdoor breath for living characters. Cosmetic only, with a shared particle budget.",{"Original","Enhanced"},1,0,1);
 add("gore","Gore presentation","Enhanced adds cosmetic tumbling fragments, wound shading, impact blood and corpse settling. Pickupable limbs and match rules stay unchanged.",{"Original","Enhanced"},1,0,1);
-add("snow","Snowfall override","Automatic follows changing outdoor weather; multiplayer follows the host. Always Off disables snowfall. Other choices force a local snow level without changing anyone else. Roofs provide shelter.",{"Automatic","Always Off","Always Light","Always Heavy"},0,0,3);
+add("snow","Weather override","Automatic follows changing outdoor weather; multiplayer follows the host. Always Off disables precipitation. Other choices force local snow or Nordic rain without changing anyone else. Roofs provide shelter.",{"Automatic","Always Off","Light Snow","Heavy Snow","Nordic Rain"},0,0,4);
 add("sharp","Adaptive sharpening","Restores fine contrast while limiting bright edge halos.",{"Off","Low","Medium","High"},1,0,3);
 add("filter","Texture filtering","Keeps angled textures clear; limited by GPU support.",{"8×","16×"},1,0,1);
 add("shadow","Shadow / midtone lift","Reveals dark detail while preserving deep blacks.",{"Off","Low","Medium","High"},1,0,3);

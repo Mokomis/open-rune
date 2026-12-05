@@ -353,8 +353,8 @@ void RenderSubsystem::DrawScene()
         }
         std::stable_sort(contacts.begin(),contacts.end(),[](const auto& a,const auto& b){return a.first<b.first;});
         int slot=0;
-        // At most four ground traces, independent of the size of the crowd.
-        for(size_t i=0;i<std::min(contacts.size(),size_t(4));++i) {
+        // Up to eight ground traces so Ragnar and surrounding fighters stay grounded.
+        for(size_t i=0;i<std::min(contacts.size(),size_t(8));++i) {
             auto* pawn=contacts[i].second;
             vec3 start=pawn->Location();
             float height=pawn->CollisionHeight();

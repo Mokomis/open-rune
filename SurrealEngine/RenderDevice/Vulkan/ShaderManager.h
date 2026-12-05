@@ -43,17 +43,17 @@ struct ShadowLightingPacket
     vec4 CameraPosition; // w: remastered mode
     mat4 WaterWorldToClip;
     vec4 WaterParameters; // time, plane height, valid reflection, reserved
-    vec4 ContactCenters[4]; // xyz ground hit, w inverse squared footprint radius
-    vec4 ContactPlanes[4]; // xyz ground normal, w strength (zero disables)
+    vec4 ContactCenters[8]; // xyz ground hit, w inverse squared footprint radius
+    vec4 ContactPlanes[8]; // xyz ground normal, w strength (zero disables)
     vec4 WaterRipples[8]; // xy world origin, z birth time, w strength (zero disables)
 };
-static_assert(sizeof(ShadowLightingPacket) == 80*RuneShadows::Capacity+352, "Shadow uniform layout");
+static_assert(sizeof(ShadowLightingPacket) == 80*RuneShadows::Capacity+480, "Shadow uniform layout");
 static_assert(offsetof(ShadowLightingPacket, CameraPosition) == 80*RuneShadows::Capacity, "Shadow camera offset");
 static_assert(offsetof(ShadowLightingPacket, WaterWorldToClip) == 80*RuneShadows::Capacity+16, "Water transform offset");
 static_assert(offsetof(ShadowLightingPacket, WaterParameters) == 80*RuneShadows::Capacity+80, "Water parameters offset");
 static_assert(offsetof(ShadowLightingPacket, ContactCenters) == 80*RuneShadows::Capacity+96, "Contact centers offset");
-static_assert(offsetof(ShadowLightingPacket, ContactPlanes) == 80*RuneShadows::Capacity+160, "Contact planes offset");
-static_assert(offsetof(ShadowLightingPacket, WaterRipples) == 80*RuneShadows::Capacity+224, "Water ripples offset");
+static_assert(offsetof(ShadowLightingPacket, ContactPlanes) == 80*RuneShadows::Capacity+224, "Contact planes offset");
+static_assert(offsetof(ShadowLightingPacket, WaterRipples) == 80*RuneShadows::Capacity+352, "Water ripples offset");
 
 struct ScenePushConstants
 {

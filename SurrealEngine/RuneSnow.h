@@ -5,9 +5,9 @@
 #include <cmath>
 #include <chrono>
 namespace RuneSnow {
-// -2: original-comparison weather; -1: automatic; 0..2: client override. Legacy Blizzard values fall back to Heavy.
-inline constexpr int Original=-2, Automatic=-1, Heavy=2;
-inline int ClampMode(int mode){return std::clamp(mode,Original,Heavy);}
+// -2: original-comparison weather; -1: automatic; 0..3: client override (0=Off, 1=Light snow, 2=Heavy snow, 3=Rain).
+inline constexpr int Original=-2, Automatic=-1, Heavy=2, Rain=3;
+inline int ClampMode(int mode){return std::clamp(mode,Original,Rain);}
 inline std::atomic<int> Mode{Automatic};
 inline uint32_t TestSeed=0;inline uint64_t TestPeriodMs=0;
 inline uint32_t Hash(uint32_t n) {n^=n>>16;n*=0x7feb352du;n^=n>>15;n*=0x846ca68bu;return n^(n>>16);}
@@ -18,9 +18,9 @@ inline float Height(float time,uint32_t seed,float cameraZ) {
     return z+std::floor((cameraZ-z+384.f)/768.f)*768.f;
 }
 
-inline int FlakesPerCell(int mode){return mode<=0?0:mode==1?5:18;}
-inline int MaxFlakes(int mode){return mode<=0?0:mode==1?850:2800;}
-inline float CoverageLimit(int mode){return mode<=0?0.f:mode==1?.032f:.10f;}
+inline int FlakesPerCell(int mode){return mode<=0?0:mode==1?5:mode==Rain?16:18;}
+inline int MaxFlakes(int mode){return mode<=0?0:mode==1?850:mode==Rain?2400:2800;}
+inline float CoverageLimit(int mode){return mode<=0?0.f:mode==1?.032f:mode==Rain?.085f:.10f;}
 
 // Stateless schedule: a map has a seeded 3–7 minute interval, clear/light/heavy
 // weights of40/35/25, and20-second fades. Random access is O(1), so
@@ -47,6 +47,6 @@ inline void BeginMap(double now,bool remote){timeline={remote?0:(TestSeed?TestSe
 inline void Observe(uint32_t seed,uint64_t elapsed,double now){if(!seed)return;timeline={seed,now,elapsed,true,true};}
 inline Conditions Current(double now){int mode=ClampMode(Mode.load());if(mode>=0)return {mode,mode,1};if(mode==Original || !timeline.ready)return {};auto delta=std::max(0.0,now-timeline.anchor);return At(timeline.seed,timeline.age+uint64_t(delta*1000),TestPeriodMs);}
 struct Appearance {float count=0,limit=0,coverage=0,blizzard=0;};
-inline Appearance Style(int level){level=std::clamp(level,0,Heavy);if(!level)return {};return {float(FlakesPerCell(level)),float(MaxFlakes(level)),CoverageLimit(level),0.f};}
+inline Appearance Style(int level){level=std::clamp(level,0,Rain);if(!level)return {};return {float(FlakesPerCell(level)),float(MaxFlakes(level)),CoverageLimit(level),0.f};}
 inline Appearance Style(Conditions c){auto a=Style(c.from),b=Style(c.to);auto lerp=[&](float x,float y){return x+(y-x)*c.blend;};return {lerp(a.count,b.count),lerp(a.limit,b.limit),lerp(a.coverage,b.coverage),lerp(a.blizzard,b.blizzard)};}
 }

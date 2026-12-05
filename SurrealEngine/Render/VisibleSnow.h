@@ -71,8 +71,9 @@ inline void Draw(VisibleFrame* frame) {
     if(Mode.load()==Automatic && weather.authoredSnow){style=Style(Heavy);mode=Heavy;}
     if(Mode.load()!=0 && commandline->HasArg("","--snow-blizzard")){style=Style(Heavy);mode=Heavy;}
     double now=engine->TotalTime;double dt=weather.lastTime<0?0:std::clamp(now-weather.lastTime,0.0,.25);weather.lastTime=now;
+    const bool isRain = (mode == Rain);
     // Integrate fall speed: blending wind/snow levels must not teleport flakes.
-    weather.fallTime+=dt*(1+1.3f*style.blizzard);
+    weather.fallTime+=dt*(isRain?4.8f:(1+1.3f*style.blizzard));
     if(commandline->HasArg("","--snow-profile") && weather.reported!=mode){weather.reported=mode;LogMessage("RUNE_WEATHER target="+std::to_string(mode)+" from="+std::to_string(conditions.from)+" seed="+std::to_string(timeline.seed));}
     if(style.count<=0 || style.coverage<=0)return;
     const float blizzard=style.blizzard;
@@ -130,11 +131,15 @@ inline void Draw(VisibleFrame* frame) {
         float area=f.size*f.size*(1+.8f*blizzard)/(f.depth*f.depth*tanX*tanY);
         if(drawCount>=unsigned(limit) || coverage+area>coverageLimit)continue;
         coverage+=area;
-        auto side=frame->ViewRotation.YAxis*f.size,up=frame->ViewRotation.ZAxis*f.size;
-        up=up*(1+.8f*blizzard)+side*(.65f*blizzard);
+        auto side=frame->ViewRotation.YAxis*(isRain?f.size*0.22f:f.size);
+        auto up=isRain
+            ?(frame->ViewRotation.ZAxis*(f.size*5.2f)+frame->ViewRotation.YAxis*(f.size*0.85f))
+            :(frame->ViewRotation.ZAxis*f.size*(1+.8f*blizzard)+side*(.65f*blizzard));
         GouraudVertex v[4];v[0].Point=f.p-side-up;v[1].Point=f.p+side-up;v[2].Point=f.p+side+up;v[3].Point=f.p-side+up;
         v[0].UV={0,0};v[1].UV={128,0};v[2].UV={128,128};v[3].UV={0,128};
-        for(auto& vertex:v){vertex.Light=vec3(.88f,.94f,1.f)*f.light;vertex.Fog=vec4(0);vertex.Opacity=f.opacity;}
+        const vec3 tint=isRain?vec3(.76f,.84f,.94f):vec3(.88f,.94f,1.f);
+        const float op=isRain?f.opacity*0.62f:f.opacity;
+        for(auto& vertex:v){vertex.Light=tint*f.light;vertex.Fog=vec4(0);vertex.Opacity=op;}
         frame->Device->DrawGouraudPolygon(&frame->Frame,texture,v,4,PF_TwoSided|PF_Unlit|PF_Highlighted);
         ++drawCount;
     }
