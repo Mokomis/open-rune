@@ -568,11 +568,11 @@ public class MainActivity extends SDLActivity implements RuneMenuView.Host, Rune
         hud.postDelayed(this,33);
     }};
     private void addTouchControls(){
+        hud=new RuneHudView(this,getPreferences(MODE_PRIVATE),this);mLayout.addView(hud,new RelativeLayout.LayoutParams(-1,-1));
         controls=new RuneTouchView(this,getPreferences(MODE_PRIVATE),this);
         fpsLabel=new TextView(this);fpsLabel.setTextColor(RuneMenuView.IVORY);fpsLabel.setTextSize(12);fpsLabel.setBackgroundColor(0x99080c0d);fpsLabel.setPadding(dp(10),dp(5),dp(10),dp(5));
         FrameLayout.LayoutParams fpsPos=new FrameLayout.LayoutParams(-2,-2,Gravity.TOP|Gravity.RIGHT);fpsPos.topMargin=dp(12);fpsPos.rightMargin=dp(12);controls.addView(fpsLabel,fpsPos);
         mLayout.addView(controls,new RelativeLayout.LayoutParams(-1,-1));
-        hud=new RuneHudView(this,getPreferences(MODE_PRIVATE),this);mLayout.addView(hud,new RelativeLayout.LayoutParams(-1,-1));
         respawnButton=new Button(this);respawnButton.setText("Respawn");respawnButton.setAllCaps(false);respawnButton.setTextSize(22);
         respawnButton.setTextColor(RuneMenuView.GOLD);respawnButton.setVisibility(View.GONE);
         {android.graphics.drawable.GradientDrawable face=new android.graphics.drawable.GradientDrawable();face.setColor(0xdd101314);face.setStroke(dp(2),RuneMenuView.GOLD);face.setCornerRadius(dp(6));respawnButton.setBackground(face);}

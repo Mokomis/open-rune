@@ -316,7 +316,7 @@ final class RuneMenuView extends FrameLayout {
     }
     void playerProfile(Runnable next){
         FrameLayout card=modal(settings.playerName().isEmpty()?"Choose your player name":"Multiplayer profile","Your name is saved between matches. You can change it here at any time.",540);
-        EditText field=new EditText(getContext());field.setSingleLine(true);field.setTextColor(IVORY);field.setTextSize(26);field.setText(settings.playerName());field.setSelectAllOnFocus(true);field.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(24)});place(card,field,42,195,730,70);
+        EditText field=new EditText(getContext());field.setSingleLine(true);field.setTextColor(0xffffffff);field.setHintTextColor(0xaaffffff);field.setHighlightColor(0x66c79b55);field.setHint("Enter player name");field.setBackground(new Iron(false,false));field.setPadding(18,8,18,8);field.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX,26);field.setTypeface(BODY_FONT);field.setText(settings.playerName());field.setSelectAllOnFocus(true);field.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(24)});place(card,field,42,195,730,70);
         final Button[] visible={null};visible[0]=button(card,settings.get("playerNames")!=0?"Player names: On":"Player names: Off · team markers stay",42,285,730,64,false,()->{settings.set("playerNames",1-settings.get("playerNames"));visible[0].setText(settings.get("playerNames")!=0?"Player names: On":"Player names: Off · team markers stay");});
 
         TextView error=label(card,"",42,360,730,52,20,GOLD,false);

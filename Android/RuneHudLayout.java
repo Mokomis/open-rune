@@ -19,7 +19,7 @@ final class RuneHudLayout {
     void reset(int i){
         Item a=new Item();items[i]=a;
         a.horizontal=i>=3;
-        float[] xs={.02f,.077f,.98f,.5f,.5f,.5f,.5f,.82f};
+        float[] xs={.02f,.077f,.98f,.5f,.5f,.5f,.5f,.76f};
         float[] ys={.07f,.07f,.07f,.95f,.88f,.065f,.015f,.015f};
         a.x=xs[i];a.y=ys[i];
     }
@@ -40,7 +40,7 @@ final class RuneHudLayout {
         items[i].y=clamp((y-10)/Math.max(1,h-20-height(i)*scale(i,w,h)),0,1);
     }
     void save(SharedPreferences prefs){
-        SharedPreferences.Editor e=prefs.edit().putInt("hud.version",1);
+        SharedPreferences.Editor e=prefs.edit().putInt("hud.version",2);
         for(int i=0;i<COUNT;i++){
             String k="hud."+KEYS[i]+".";Item a=items[i];
             e.putFloat(k+"x",a.x).putFloat(k+"y",a.y).putFloat(k+"size",a.size).putBoolean(k+"horizontal",a.horizontal);
@@ -55,6 +55,11 @@ final class RuneHudLayout {
             a.y=clamp(finite(prefs.getFloat(k+"y",a.y),a.y),0,1);
             a.size=clamp(finite(prefs.getFloat(k+"size",1),1),.5f,2);
             a.horizontal=prefs.getBoolean(k+"horizontal",a.horizontal);
+        }
+        // Migrate old top-right Score/time placement so it no longer overlaps the Menu button.
+        if(prefs.getInt("hud.version",0)<2 && l.items[7].x>0.84f && l.items[7].y<0.08f){
+            l.items[7].x=0.76f;
+            l.save(prefs);
         }
         return l;
     }
