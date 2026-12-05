@@ -73,7 +73,7 @@ inline void Draw(VisibleFrame* frame) {
     double now=engine->TotalTime;double dt=weather.lastTime<0?0:std::clamp(now-weather.lastTime,0.0,.25);weather.lastTime=now;
     const bool isRain = (mode == Rain);
     // Integrate fall speed: blending wind/snow levels must not teleport flakes.
-    weather.fallTime+=dt*(isRain?4.8f:(1+1.3f*style.blizzard));
+    weather.fallTime+=dt*(isRain?11.5f:(1+1.3f*style.blizzard));
     if(commandline->HasArg("","--snow-profile") && weather.reported!=mode){weather.reported=mode;LogMessage("RUNE_WEATHER target="+std::to_string(mode)+" from="+std::to_string(conditions.from)+" seed="+std::to_string(timeline.seed));}
     if(style.count<=0 || style.coverage<=0)return;
     const float blizzard=style.blizzard;
@@ -108,7 +108,8 @@ inline void Draw(VisibleFrame* frame) {
                 y*64.f+8+Unit(h+5)*48+5*std::cos(float(time)*.53f+phase),0);};
             auto storm=[&]{return vec3(x*64.f+29+Unit(h+4)*6+20*std::sin(float(time)*1.8f+phase)+8*gust,
                 y*64.f+24+Unit(h+5)*16+18*std::cos(float(time)*1.3f+phase),0);};
-            p=blizzard<=0?calm():blizzard>=1?storm():mix(calm(),storm(),blizzard);
+            auto rainPos=[&]{return vec3(x*64.f+6+Unit(h+4)*52,y*64.f+6+Unit(h+5)*52,0);};
+            p=isRain?rainPos():blizzard<=0?calm():blizzard>=1?storm():mix(calm(),storm(),blizzard);
             p.z=Height(float(weather.fallTime),h,eye.z);
             if(p.z<c.bottom || p.z>c.top)continue;
             bool sheltered=false;for(const auto& roof:roofs)if(p.x>=roof.min.x-2 && p.x<=roof.max.x+2 && p.y>=roof.min.y-2 && p.y<=roof.max.y+2 && p.z<roof.max.z+2){sheltered=true;break;}
@@ -128,17 +129,19 @@ inline void Draw(VisibleFrame* frame) {
     auto texture=RuneEffects::Texture(0,false);float coverage=0;
     frame->Device->SetSceneNode(&frame->Frame);
     for(const auto& f:flakes) {
-        float area=f.size*f.size*(1+.8f*blizzard)/(f.depth*f.depth*tanX*tanY);
+        float area=isRain
+            ? (0.55f * 16.0f) / (f.depth*f.depth*tanX*tanY)
+            : f.size*f.size*(1+.8f*blizzard)/(f.depth*f.depth*tanX*tanY);
         if(drawCount>=unsigned(limit) || coverage+area>coverageLimit)continue;
         coverage+=area;
-        auto side=frame->ViewRotation.YAxis*(isRain?f.size*0.22f:f.size);
+        auto side=frame->ViewRotation.YAxis*(isRain?(0.48f+f.size*0.18f):f.size);
         auto up=isRain
-            ?(frame->ViewRotation.ZAxis*(f.size*5.2f)+frame->ViewRotation.YAxis*(f.size*0.85f))
+            ?(vec3(0.0f,0.0f,13.0f+f.size*7.5f)+frame->ViewRotation.YAxis*1.6f)
             :(frame->ViewRotation.ZAxis*f.size*(1+.8f*blizzard)+side*(.65f*blizzard));
         GouraudVertex v[4];v[0].Point=f.p-side-up;v[1].Point=f.p+side-up;v[2].Point=f.p+side+up;v[3].Point=f.p-side+up;
         v[0].UV={0,0};v[1].UV={128,0};v[2].UV={128,128};v[3].UV={0,128};
-        const vec3 tint=isRain?vec3(.76f,.84f,.94f):vec3(.88f,.94f,1.f);
-        const float op=isRain?f.opacity*0.62f:f.opacity;
+        const vec3 tint=isRain?vec3(.64f,.78f,.92f):vec3(.88f,.94f,1.f);
+        const float op=isRain?f.opacity*0.52f:f.opacity;
         for(auto& vertex:v){vertex.Light=tint*f.light;vertex.Fog=vec4(0);vertex.Opacity=op;}
         frame->Device->DrawGouraudPolygon(&frame->Frame,texture,v,4,PF_TwoSided|PF_Unlit|PF_Highlighted);
         ++drawCount;

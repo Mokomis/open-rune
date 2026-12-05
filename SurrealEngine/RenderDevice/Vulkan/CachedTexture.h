@@ -7,7 +7,7 @@ public:
 	std::unique_ptr<VulkanImageView> imageView;
 	VkImageLayout imageLayout = VK_IMAGE_LAYOUT_UNDEFINED;
 
-	int BindlessIndex[4] = { -1, -1, -1, -1 };
+	int BindlessIndex[6] = { -1, -1, -1, -1, -1, -1 };
 	int RealtimeChangeCount = 0;
     bool IsReplacement = false;
 

@@ -29,7 +29,7 @@ void DescriptorSetManager::ClearCache()
 	Textures.NextBindlessIndex = 0;
 }
 
-int DescriptorSetManager::GetTextureArrayIndex(uint32_t PolyFlags, CachedTexture* tex, bool clamp)
+int DescriptorSetManager::GetTextureArrayIndex(uint32_t PolyFlags, CachedTexture* tex, int clampMode)
 {
 	if (Textures.NextBindlessIndex == MaxBindlessTextures)
 	{
@@ -55,7 +55,8 @@ int DescriptorSetManager::GetTextureArrayIndex(uint32_t PolyFlags, CachedTexture
 
 	uint32_t samplermode = 0;
 	if (PolyFlags & PF_NoSmooth) samplermode |= 1;
-	if (clamp) samplermode |= 2;
+	if (clampMode == 1) samplermode |= 2;
+	else if (clampMode == 2) samplermode |= 4;
 
 	int index = tex->BindlessIndex[samplermode];
 	if (index != -1)

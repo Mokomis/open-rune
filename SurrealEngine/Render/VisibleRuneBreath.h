@@ -32,35 +32,36 @@ inline void Draw(VisibleFrame* frame) {
     std::sort(candidates.begin(),candidates.end(),[](auto a,auto b){return a.first<b.first;});if(candidates.size()>32)candidates.resize(32);
     std::set<UPawn*> visible;for(auto [distance,p]:candidates)visible.insert(p);
     std::erase_if(emitters,[&](const auto& e){return !visible.contains(e.first);});
-    std::erase_if(puffs,[&](const Puff& p){return !visible.contains(p.owner)||now-p.born>1.45||now<p.born;});
+    std::erase_if(puffs,[&](const Puff& p){return !visible.contains(p.owner)||now-p.born>1.05||now<p.born;});
     for(auto [distance,p]:candidates) {
         auto it=emitters.find(p);
         if(it==emitters.end()) {
             uint32_t seed=2166136261u;for(unsigned char c:p->Name.ToString())seed=(seed^c)*16777619u;
-            it=emitters.emplace(p,Emitter{now+RuneSnow::Unit(seed)*1.8,0,seed}).first;
+            it=emitters.emplace(p,Emitter{now+RuneSnow::Unit(seed)*1.4,0,seed}).first;
         }
         auto& e=it->second;if(now<e.next)continue;
-        if(e.remaining==0)e.remaining=5;
+        if(e.remaining==0)e.remaining=3;
         vec3 mouth,forward;
         if(puffs.size()<192 && RuneBreath::Mouth(p,mouth,forward) && RuneBreath::Outside(mouth)) {
             auto inherited=p->Velocity();float speed=length(inherited);if(speed>60)inherited*=60.f/speed;
             float scale=std::clamp(p->DrawScale(),.5f,2.f);
             vec3 side(-forward.y,forward.x,0);
-            float jitter=(RuneSnow::Unit(e.seed+emitted*17u)-.5f)*7.f;
-            puffs.push_back({p,mouth,forward*(30.f*scale)+side*(jitter*scale)+vec3(0,0,12.f*scale)+inherited*.12f,now,scale});++emitted;
+            float jitter=(RuneSnow::Unit(e.seed+emitted*17u)-.5f)*3.5f;
+            puffs.push_back({p,mouth,forward*(14.f*scale)+side*(jitter*scale)+vec3(0,0,7.5f*scale)+inherited*.15f,now,scale});++emitted;
             if(commandline->HasArg("","--trace-rune-breath"))LogMessage("RUNE_BREATH_EMIT actor="+p->Class->Name.ToString()+" x="+std::to_string(mouth.x)+" y="+std::to_string(mouth.y)+" z="+std::to_string(mouth.z));
         }
-        --e.remaining;e.next=now+(e.remaining?.075:1.65+RuneSnow::Unit(e.seed+emitted)*.55);
+        --e.remaining;e.next=now+(e.remaining?.11:2.5+RuneSnow::Unit(e.seed+emitted)*0.9);
     }
     auto texture=RuneEffects::Texture(0,false);int drawn=0;
     for(const auto& puff:puffs) {
         if(drawn>=96 || frame->EffectQuadBudget<=0)break;
-        float age=float(now-puff.born),u=std::clamp(age/1.45f,0.f,1.f);
-        auto at=puff.origin+puff.velocity*age+vec3(0,0,8.f*puff.scale*age*age);
-        auto d=at-eye;float z=dot(d,frame->ViewRotation.XAxis);if(z<12 || !RuneBreath::Outside(at))continue;
-        float fade=std::clamp(age/.09f,0.f,1.f)*std::pow(1-u,1.15f)*std::clamp((1100-length(d))/250.f,0.f,1.f);
-        float radius=(2.8f+u*14.5f)*puff.scale;
-        RuneEffects::Quad(frame,texture,at,frame->ViewRotation.YAxis*radius,frame->ViewRotation.ZAxis*(radius*.85f),vec3(.88f,.94f,1.f),.72f*fade,PF_Highlighted|PF_Unlit);++drawn;
+        float age=float(now-puff.born),u=std::clamp(age/1.05f,0.f,1.f);
+        auto at=puff.origin+puff.velocity*age+vec3(0,0,5.5f*puff.scale*age*age);
+        auto d=at-eye;float z=dot(d,frame->ViewRotation.XAxis);if(z<16 || !RuneBreath::Outside(at))continue;
+        float closeSoft=std::clamp((z-16.f)/40.f,0.55f,1.f);
+        float fade=std::clamp(age/.12f,0.f,1.f)*std::pow(1-u,1.35f)*std::clamp((1100-length(d))/250.f,0.f,1.f)*closeSoft;
+        float radius=(2.1f+u*6.8f)*puff.scale;
+        RuneEffects::Quad(frame,texture,at,frame->ViewRotation.YAxis*radius,frame->ViewRotation.ZAxis*(radius*.88f),vec3(.88f,.94f,1.f),.27f*fade,PF_Highlighted|PF_Unlit);++drawn;
     }
     if(commandline->HasArg("","--trace-rune-breath") && ++frames%120==0)LogMessage("RUNE_BREATH_FRAME eligible="+std::to_string(candidates.size())+" emitted="+std::to_string(emitted)+" drawn="+std::to_string(drawn)+" active="+std::to_string(puffs.size()));
 

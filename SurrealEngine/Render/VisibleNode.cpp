@@ -164,6 +164,7 @@ void VisibleNode::Draw(VisibleFrame* frame)
         }
     }
 
+	facet.SkyboxSurface = frame->IsSkyFrame;
 	frame->Device->DrawComplexSurface(&frame->Frame, surfaceinfo, facet);
 	engine->render->Stats.Surfaces++;
 

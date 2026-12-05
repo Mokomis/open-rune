@@ -813,6 +813,11 @@ void VulkanRenderDevice::DrawComplexSurface(SceneNode* Frame, SurfaceInfo& Surfa
 	float DetailUMult = detailtex ? GetUMult(*Surface.DetailTexture) : 0.0f;
 	float DetailVMult = detailtex ? GetVMult(*Surface.DetailTexture) : 0.0f;
 
+	if (Facet.SkyboxSurface)
+	{
+		detailtex = nullptr;
+		macrotex = nullptr;
+	}
 	uint32_t flags = water?(524288u|(opaqueWater?131072u:0u)):0u;
 	if (lightmap) flags |= 1;
 	if (macrotex) flags |= 2;
@@ -820,8 +825,9 @@ void VulkanRenderDevice::DrawComplexSurface(SceneNode* Frame, SurfaceInfo& Surfa
 	if (fogmap) flags |= 8;
 
 	if (LightMode == 1) flags |= 64;
+	if (Facet.SkyboxSurface) flags |= 2097152u;
     CachedTexture* relief = nullptr;
-    if ((WorldFeatures & 6) && !macrotex && (PolyFlags & (PF_Unlit | PF_Translucent | PF_Modulated | PF_Masked | PF_FakeBackdrop | PF_AutoUPan | PF_AutoVPan | PF_SmallWavy | PF_BigWavy)) == 0)
+    if (!Facet.SkyboxSurface && (WorldFeatures & 6) && !macrotex && (PolyFlags & (PF_Unlit | PF_Translucent | PF_Modulated | PF_Masked | PF_FakeBackdrop | PF_AutoUPan | PF_AutoVPan | PF_SmallWavy | PF_BigWavy)) == 0)
         relief = Textures->GetRelief(Surface.Texture);
     if (relief) {
         flags |= 512;
@@ -844,10 +850,72 @@ void VulkanRenderDevice::DrawComplexSurface(SceneNode* Frame, SurfaceInfo& Surfa
 
 	SetPipeline(RenderPasses->GetPipeline(PolyFlags, water));
 
-    SurfaceLight* surfaceLight = lightmap && (WorldFeatures & 256) ? Surface.LightMap->PixelLighting : nullptr;
+    SurfaceLight* surfaceLight = (!Facet.SkyboxSurface && lightmap && (WorldFeatures & 256)) ? Surface.LightMap->PixelLighting : nullptr;
     if (surfaceLight && !surfaceLight->Count && !(WorldFeatures&512)) surfaceLight = nullptr;
     if (surfaceLight && Buffers->MeshLightCount == BufferManager::MaxMeshLights) FlushDrawBatchAndWait();
-	ivec4 textureBinds = GetTextureIndexes(PolyFlags, tex, lightmap, relief ? relief : macrotex, detailtex);
+	int skyClampMode = 0;
+	float skyShiftS = 0.0f, skyShiftT = 0.0f;
+	float skyMinS = 0.0f, skyMaxS = 1.0f, skyMinT = 0.0f, skyMaxT = 1.0f;
+	if (Facet.SkyboxSurface && !(PolyFlags & PF_AutoVPan) && Surface.Texture && Facet.VertexCount >= 3)
+	{
+		float loS = 1e30f, hiS = -1e30f, loT = 1e30f, hiT = -1e30f;
+		for (uint32_t i = 0; i < Facet.VertexCount; ++i)
+		{
+			float s = (dot(Facet.MapCoords.XAxis, Facet.Vertices[i]) - UPan) * UMult;
+			float t = (dot(Facet.MapCoords.YAxis, Facet.Vertices[i]) - VPan) * VMult;
+			loS = std::min(loS, s); hiS = std::max(hiS, s);
+			loT = std::min(loT, t); hiT = std::max(hiT, t);
+		}
+		if ((hiT - loT) <= 1.12f)
+		{
+			skyShiftT = std::floor(loT + 0.08f);
+			float nLoT = loT - skyShiftT, nHiT = hiT - skyShiftT;
+			if (nLoT >= -0.08f && nHiT <= 1.08f)
+			{
+				float epsV = 2.0f / float(std::max(1, Surface.Texture->VSize));
+				skyMinT = std::max(0.0f, nLoT) + epsV;
+				skyMaxT = std::min(1.0f, nHiT) - epsV;
+				if (skyMinT >= skyMaxT) { skyMinT = std::clamp(nLoT, 0.0f, 1.0f); skyMaxT = std::clamp(nHiT, 0.0f, 1.0f); }
+				skyClampMode = 2;
+				if (!(PolyFlags & PF_AutoUPan) && (hiS - loS) <= 1.12f)
+				{
+					skyShiftS = std::floor(loS + 0.08f);
+					float nLoS = loS - skyShiftS, nHiS = hiS - skyShiftS;
+					if (nLoS >= -0.08f && nHiS <= 1.08f)
+					{
+						float epsU = 2.0f / float(std::max(1, Surface.Texture->USize));
+						skyMinS = std::max(0.0f, nLoS) + epsU;
+						skyMaxS = std::min(1.0f, nHiS) - epsU;
+						if (skyMinS >= skyMaxS) { skyMinS = std::clamp(nLoS, 0.0f, 1.0f); skyMaxS = std::clamp(nHiS, 0.0f, 1.0f); }
+						skyClampMode = 1;
+					}
+				}
+			}
+		}
+	}
+	float lmMinS = 0.0f, lmMaxS = 1.0f, lmMinT = 0.0f, lmMaxT = 1.0f;
+	bool insetSkyLM = false;
+	if (Facet.SkyboxSurface && lightmap && Surface.LightMap && Facet.VertexCount >= 3)
+	{
+		float loS = 1e30f, hiS = -1e30f, loT = 1e30f, hiT = -1e30f;
+		for (uint32_t i = 0; i < Facet.VertexCount; ++i)
+		{
+			float s = (dot(Facet.MapCoords.XAxis, Facet.Vertices[i]) - LMUPan) * LMUMult;
+			float t = (dot(Facet.MapCoords.YAxis, Facet.Vertices[i]) - LMVPan) * LMVMult;
+			loS = std::min(loS, s); hiS = std::max(hiS, s);
+			loT = std::min(loT, t); hiT = std::max(hiT, t);
+		}
+		float epsS = 1.5f / float(std::max(1, Surface.LightMap->USize));
+		float epsT = 1.5f / float(std::max(1, Surface.LightMap->VSize));
+		if (hiS - loS > epsS * 2.5f && hiT - loT > epsT * 2.5f)
+		{
+			insetSkyLM = true;
+			lmMinS = loS + epsS; lmMaxS = hiS - epsS;
+			lmMinT = loT + epsT; lmMaxT = hiT - epsT;
+		}
+	}
+	ivec4 textureBinds = GetTextureIndexes(PolyFlags, tex, lightmap, relief ? relief : macrotex, detailtex, skyClampMode);
+	if (fogmap) textureBinds.z = DescriptorSets->GetTextureArrayIndex(0, detailtex, true);
     int materialMap=0;
     if(surfaceLight && surfaceLight->Count && (WorldFeatures&1024)) materialMap=DescriptorSets->GetTextureArrayIndex(0,Textures->GetMaterialMap(Surface.Texture));
     int responseMap=materialMap?DescriptorSets->GetTextureArrayIndex(0,Textures->GetMaterialResponseMap(Surface.Texture)):0;
@@ -862,7 +930,7 @@ void VulkanRenderDevice::DrawComplexSurface(SceneNode* Frame, SurfaceInfo& Surfa
             shadow.Mips = &surfaceLight->Shadows[i];
             shadow.bRealtimeChanged = surfaceLight->ShadowChanged[i];
             auto* texture = Textures->GetTexture(&shadow, false);
-            shadowIndexes[i] = DescriptorSets->GetTextureArrayIndex(0, texture);
+            shadowIndexes[i] = DescriptorSets->GetTextureArrayIndex(0, texture, true);
             surfaceLight->ShadowChanged[i] = false;
         }
     }
@@ -1040,10 +1108,28 @@ void VulkanRenderDevice::DrawComplexSurface(SceneNode* Frame, SurfaceInfo& Surfa
 			vptr->Position.x = point.x;
 			vptr->Position.y = point.y;
 			vptr->Position.z = point.z;
-			vptr->TexCoord.s = (u - UPan) * UMult;
-			vptr->TexCoord.t = (v - VPan) * VMult;
-			vptr->TexCoord2.s = (u - LMUPan) * LMUMult;
-			vptr->TexCoord2.t = (v - LMVPan) * LMVMult;
+			float ts = (u - UPan) * UMult;
+			float tt = (v - VPan) * VMult;
+			if (skyClampMode == 1)
+			{
+				ts = std::clamp(ts - skyShiftS, skyMinS, skyMaxS);
+				tt = std::clamp(tt - skyShiftT, skyMinT, skyMaxT);
+			}
+			else if (skyClampMode == 2)
+			{
+				tt = std::clamp(tt - skyShiftT, skyMinT, skyMaxT);
+			}
+			vptr->TexCoord.s = ts;
+			vptr->TexCoord.t = tt;
+			float lms = (u - LMUPan) * LMUMult;
+			float lmt = (v - LMVPan) * LMVMult;
+			if (insetSkyLM)
+			{
+				lms = std::clamp(lms, lmMinS, lmMaxS);
+				lmt = std::clamp(lmt, lmMinT, lmMaxT);
+			}
+			vptr->TexCoord2.s = lms;
+			vptr->TexCoord2.t = lmt;
 			vptr->TexCoord3.s = (u - MacroUPan) * MacroUMult;
 			vptr->TexCoord3.t = (v - MacroVPan) * MacroVMult;
 			vptr->TexCoord4.s = (u - DetailUPan) * DetailUMult;

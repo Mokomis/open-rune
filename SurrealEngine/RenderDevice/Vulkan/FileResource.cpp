@@ -623,9 +623,10 @@ std::string FileResource::readAllText(const std::string& filename)
                             float width=34.0+age*22.0;
                             float env=exp(-(delta*delta)/(width*width));
                             if(env<0.002)continue;
-                            float fade=rip.w*depthMask*exp(-age*1.05)/(1.0+dist*0.011)*smoothstep(0.0,0.08,age);
+                            float centerFade=smoothstep(14.0,38.0,dist);
+                            float fade=rip.w*depthMask*centerFade*exp(-age*1.05)/(1.0+dist*0.011)*smoothstep(0.0,0.08,age);
                             float ph=delta*0.13;
-                            float slope=3.0*fade*env*(0.13*cos(ph)-(2.0*delta/(width*width))*sin(ph));
+                            float slope=1.65*fade*env*(0.13*cos(ph)-(2.0*delta/(width*width))*sin(ph));
                             vec2 dir=rd/dist;
                             vec2 tang=vec2(-dir.y,dir.x);
                             float crossChop=sin(dot(p,tang)*0.09+t*2.6)*0.22*fade*env;
@@ -940,7 +941,7 @@ std::string FileResource::readAllText(const std::string& filename)
 				}
 
 				#ifdef HEIGHT_FOG
-				if (remasteredShading && !water && (flags & (262144u | 1048576u)) != 1048576u && ((flags & 1u) != 0u || (flags & 65536u) != 0u))
+				if (remasteredShading && !water && (flags & (262144u | 1048576u)) != 1048576u && (flags & (262144u | 2097152u)) != 2097152u && ((flags & 1u) != 0u || (flags & 65536u) != 0u))
 				{
 					float fogDist = length(meshPosition - lightingCamera.xyz);
 					if (fogDist > 300.0 && fogDist < 9000.0)
@@ -1279,8 +1280,11 @@ std::string FileResource::readAllText(const std::string& filename)
 					vec3 cD = texture(texSampler, clamp(sampleCoord + vec2(0.0, px.y), px * 0.5, vec2(1.0) - px * 0.5)).rgb;
 					vec3 minC = min(color, min(min(cL, cR), min(cU, cD)));
 					vec3 maxC = max(color, max(max(cL, cR), max(cU, cD)));
-					vec3 hist = clamp(texture(taaHistory, sampleCoord).rgb, minC, maxC);
-					color = mix(color, hist, clamp(TaaBlend, 0.0, 0.5));
+					vec3 rawHist = texture(taaHistory, sampleCoord).rgb;
+					vec3 hist = clamp(rawHist, minC, maxC);
+					float lumaDiff = abs(dot(color - rawHist, vec3(0.299, 0.587, 0.114)));
+					float taaW = clamp(TaaBlend, 0.0, 0.35) * (1.0 - smoothstep(0.025, 0.10, lumaDiff));
+					color = mix(color, hist, taaW);
 				}
 				#ifdef AMBIENT_OCCLUSION
 				color *= ambientVisibility(sampleCoord);

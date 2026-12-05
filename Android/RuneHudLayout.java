@@ -19,7 +19,7 @@ final class RuneHudLayout {
     void reset(int i){
         Item a=new Item();items[i]=a;
         a.horizontal=i>=3;
-        float[] xs={.02f,.077f,.98f,.5f,.5f,.5f,.5f,.98f};
+        float[] xs={.02f,.077f,.98f,.5f,.5f,.5f,.5f,.82f};
         float[] ys={.07f,.07f,.07f,.95f,.88f,.065f,.015f,.015f};
         a.x=xs[i];a.y=ys[i];
     }

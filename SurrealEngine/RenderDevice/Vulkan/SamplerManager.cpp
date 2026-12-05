@@ -32,7 +32,7 @@ void SamplerManager::CreateSceneSamplers()
 {
 	const float anisotropy = clamp(renderer->TextureAnisotropy, 1.0f,
 		renderer->Device->PhysicalDevice.Properties.Properties.limits.maxSamplerAnisotropy);
-	for (int i = 0; i < 4; i++)
+	for (int i = 0; i < 6; i++)
 	{
 		SamplerBuilder builder;
 		builder.Anisotropy(anisotropy);
@@ -51,9 +51,13 @@ void SamplerManager::CreateSceneSamplers()
 			builder.MipmapMode(VK_SAMPLER_MIPMAP_MODE_LINEAR);
 		}
 
-		if (i & 2)
+		if (i >= 4)
 		{
-			builder.AddressMode(VK_SAMPLER_ADDRESS_MODE_MIRROR_CLAMP_TO_EDGE);
+			builder.AddressMode(VK_SAMPLER_ADDRESS_MODE_REPEAT, VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE, VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE);
+		}
+		else if (i & 2)
+		{
+			builder.AddressMode(VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE);
 		}
 		else
 		{

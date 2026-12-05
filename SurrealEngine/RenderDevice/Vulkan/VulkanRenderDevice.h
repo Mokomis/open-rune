@@ -271,7 +271,7 @@ private:
 
 	void SetPipeline(PipelineState* pipeline);
 	ivec4 GetTextureIndexes(uint32_t PolyFlags, CachedTexture* tex, bool clamp = false);
-	ivec4 GetTextureIndexes(uint32_t PolyFlags, CachedTexture* tex, CachedTexture* lightmap, CachedTexture* macrotex, CachedTexture* detailtex);
+	ivec4 GetTextureIndexes(uint32_t PolyFlags, CachedTexture* tex, CachedTexture* lightmap, CachedTexture* macrotex, CachedTexture* detailtex, int clampBase = 0);
 	void DrawBatch(VulkanCommandBuffer* cmdbuffer);
 	void SubmitFrame(bool present, int presentWidth, int presentHeight, bool presentFullscreen);
 
@@ -319,7 +319,7 @@ inline ivec4 VulkanRenderDevice::GetTextureIndexes(uint32_t PolyFlags, CachedTex
 	return ivec4(DescriptorSets->GetTextureArrayIndex(PolyFlags, tex, clamp), 0, 0, 0);
 }
 
-inline ivec4 VulkanRenderDevice::GetTextureIndexes(uint32_t PolyFlags, CachedTexture* tex, CachedTexture* lightmap, CachedTexture* macrotex, CachedTexture* detailtex)
+inline ivec4 VulkanRenderDevice::GetTextureIndexes(uint32_t PolyFlags, CachedTexture* tex, CachedTexture* lightmap, CachedTexture* macrotex, CachedTexture* detailtex, int clampBase)
 {
 	if (DescriptorSets->IsTextureArrayFull())
 	{
@@ -329,9 +329,9 @@ inline ivec4 VulkanRenderDevice::GetTextureIndexes(uint32_t PolyFlags, CachedTex
 	}
 
 	ivec4 textureBinds;
-	textureBinds.x = DescriptorSets->GetTextureArrayIndex(PolyFlags, tex);
+	textureBinds.x = DescriptorSets->GetTextureArrayIndex(PolyFlags, tex, clampBase);
 	textureBinds.y = DescriptorSets->GetTextureArrayIndex(0, macrotex);
-	textureBinds.z = DescriptorSets->GetTextureArrayIndex(0, detailtex);
-	textureBinds.w = DescriptorSets->GetTextureArrayIndex(0, lightmap);
+	textureBinds.z = DescriptorSets->GetTextureArrayIndex(0, detailtex, detailtex && !macrotex);
+	textureBinds.w = DescriptorSets->GetTextureArrayIndex(0, lightmap, true);
 	return textureBinds;
 }

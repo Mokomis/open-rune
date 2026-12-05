@@ -11,7 +11,7 @@ public:
 
 	void CreateSceneSamplers();
 
-	std::unique_ptr<VulkanSampler> Samplers[4];
+	std::unique_ptr<VulkanSampler> Samplers[6];
 
 	std::unique_ptr<VulkanSampler> PPNearestRepeat;
 	std::unique_ptr<VulkanSampler> PPLinearClamp;

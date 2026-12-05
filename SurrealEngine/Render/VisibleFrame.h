@@ -37,6 +37,7 @@ public:
 	int FrameCounter = 0;
     int EffectQuadBudget = 192; // Total enhanced/replacement quads per view.
 	bool MirrorFlag = false;
+	bool IsSkyFrame = false;
 	int PortalDepth = 0;
 
 	Array<VisibleNode> OpaqueNodes;

@@ -2,7 +2,7 @@
 add("resolution","Rendering resolution","Percentage of display width and height. Lower values reduce GPU work.",{"Native (100%)","75%","50%","25%"},0,0,3);
 add("scalingMethod","Scaling method","Reconstructs a lower-resolution scene using GSR on the GPU. Native (100%) bypasses upscaling. Menus remain full resolution.",{"Software upscaling (GSR)"},0,0,0);
 add("aa","Anti-aliasing","Smooths geometry edges.",{"Off","2× MSAA","4× MSAA"},2,0,2);
-add("taa","Temporal anti-aliasing","Neighborhood-clamped temporal smoothing to reduce shimmer on chainmail, stone, and foliage in Remastered lighting.",{"Off","On"},1,0,1);
+add("taa","Temporal anti-aliasing","Optional neighborhood-clamped temporal smoothing for static scenes. Off by default to avoid motion ghosting on fast melee swings.",{"Off","On"},0,0,1);
 add("fps","Frame rate target","Frame limit, independent of display refresh. Select to enter a custom value.",{},120,30,1000);
 add("pacing","Frame pacing","Synchronizes presentation with the display.",{"Off","On"},1,0,1);
 add("fov","Field of view","Base horizontal view at 4:3. Wider screens expand the sides automatically.",{},90,70,120);

@@ -49,6 +49,7 @@ struct GouraudVertex
 struct SurfaceFacet
 {
 	bool Water = false;
+	bool SkyboxSurface = false;
     const float* WaterDepth = nullptr; // Immediate draw; cached static bathymetry in source vertex order.
 	vec3 ReliefLightDirection = vec3(0.0f);
 	Coords MapCoords;

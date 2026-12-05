@@ -504,6 +504,7 @@ void VisibleFrame::DrawPortals()
 				Coords::Location(portal.SkyZone->Location()).ToMatrix();
 
 			VisibleFrame skyframe;
+			skyframe.IsSkyFrame = true;
 			skyframe.Process(portal.SkyZone->Location(), skyToView, ViewRotation * Coords::Rotation(portal.SkyZone->Rotation()), MirrorFlag, PortalDepth + 1, portal.Spans);
 			Device->SetSceneNode(&skyframe.Frame);
 			skyframe.Draw();
@@ -555,10 +556,17 @@ void VisibleFrame::DrawPortals()
 	{
 		for (const auto& info : portal.Nodes)
 		{
-			VisibleNode visnode(info);
-			visnode.PolyFlags |= PF_Occlude | PF_Invisible;
-			visnode.Front = true;
-			visnode.Draw(this);
+			// Do not write finite depth for SkyZone (PF_FakeBackdrop) portals:
+			// sky pixels must remain at far depth (1.0) so screen-space AO and
+			// soft-particle depth checks never treat the invisible skybox hull
+			// as solid geometry with 90-degree crevices in mid-air.
+			if (!portal.SkyZone)
+			{
+				VisibleNode visnode(info);
+				visnode.PolyFlags |= PF_Occlude | PF_Invisible;
+				visnode.Front = true;
+				visnode.Draw(this);
+			}
 
 			if (info.PolyFlags & PF_NoOcclude)
 			{

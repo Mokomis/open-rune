@@ -54,7 +54,7 @@ public:
 	void ClearCache();
 
 	bool IsTextureArrayFull() const { return Textures.NextBindlessIndex + 7 > MaxBindlessTextures; }
-	int GetTextureArrayIndex(uint32_t PolyFlags, CachedTexture* tex, bool clamp = false);
+	int GetTextureArrayIndex(uint32_t PolyFlags, CachedTexture* tex, int clampMode = 0);
 
 	VulkanDescriptorSet* GetBindlessSet() { return Textures.BindlessSet.get(); }
 	VulkanDescriptorSet* GetPresentSet() { return Present.Set.get(); }
