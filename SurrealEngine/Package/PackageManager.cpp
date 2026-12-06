@@ -1139,6 +1139,12 @@ std::string PackageManager::Localize(NameString packageName, const NameString& s
 				if (!p.empty())
 					loaded = std::make_shared<IniFile>(p.string());
 			}
+			if (!loaded)
+			{
+				auto p = findCaseInsensitiveFile(gameRootFolderPath / "Maps", keyLower);
+				if (!p.empty())
+					loaded = std::make_shared<IniFile>(p.string());
+			}
 		}
 		catch (...) {}
 		if (!loaded)

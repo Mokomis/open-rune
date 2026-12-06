@@ -4,6 +4,8 @@
 #include "UClass.h"
 #include "Properties/UProperty.h"
 #include "Properties/UBoolProperty.h"
+#include "Properties/UStrProperty.h"
+#include "Properties/UStringProperty.h"
 #include "Package/Package.h"
 #include "Package/PackageManager.h"
 #include "VM/ScriptCall.h"
@@ -125,6 +127,28 @@ void UObject::Load(ObjectStream* stream)
 			SetObject("Class", Class);
 			SetName("Name", Name);
 			SetInt("ObjectFlags", (int)Flags);
+			if (package && package->GetPackageManager() && package->GetPackageManager()->GetLanguage() != "int")
+			{
+				auto* pm = package->GetPackageManager();
+				for (UProperty* prop : Class->Properties)
+				{
+					if (!AllFlags(prop->PropFlags, PropertyFlags::Localized))
+						continue;
+					if (!UObject::IsType<UStrProperty>(prop) && !UObject::IsType<UStringProperty>(prop))
+						continue;
+					void* ptr = PropertyData.Ptr(prop);
+					for (int arrayIndex = 0; arrayIndex < prop->ArrayDimension; arrayIndex++)
+					{
+						NameString propName = prop->Name;
+						if (prop->ArrayDimension > 1)
+							propName = NameString(propName.ToString() + "[" + std::to_string(arrayIndex) + "]");
+						std::string loc = pm->Localize(package->GetPackageName(), Name, propName);
+						if (!loc.empty())
+							*static_cast<std::string*>(ptr) = loc;
+						ptr = static_cast<uint8_t*>(ptr) + prop->ElementPitch();
+					}
+				}
+			}
 		}
 	}
 }

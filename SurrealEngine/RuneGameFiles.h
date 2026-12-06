@@ -33,11 +33,12 @@ inline fs::path Root(fs::path selected) {
 }
 inline bool Allowed(const std::string& folder,const std::string& name) {
     auto n=Lower(name),ext=Lower(fs::path(name).extension().string());
-    if(folder=="System")return n=="rune.exe"||n=="default.ini"||n=="defuser.ini"||ext==".u"||ext==".int"||ext==".det"||ext==".frt"||ext==".est"||ext==".itt"||ext==".rut";
-    if(folder=="Maps")return ext==".run";
+    auto isLocaleExt=[](const std::string& e){return e==".int"||e==".det"||e==".frt"||e==".est"||e==".itt"||e==".rut"||e==".plt"||e==".smt"||e==".jpt"||e==".kot";};
+    if(folder=="System")return n=="rune.exe"||n=="default.ini"||n=="defuser.ini"||ext==".u"||isLocaleExt(ext);
+    if(folder=="Maps")return ext==".run"||isLocaleExt(ext);
     if(folder=="Textures")return ext==".utx";
     if(folder=="Meshes")return ext==".ums";
-    if(folder=="Sounds")return ext==".uax";
+    if(folder=="Sounds")return ext==".uax"||(ext.size()==8&&ext[0]=='.'&&ext.ends_with("_uax"));
     if(folder=="Music")return ext==".umx"||ext==".ogg";
     return false;
 }

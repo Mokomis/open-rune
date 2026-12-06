@@ -542,6 +542,11 @@ void Engine::Run()
         }
 #endif
         bool menuOpen=titleIdle || RuneMenu::Open.load();
+        if (!menuOpen && LaunchInfo.IsRune() && RuneDesktopMenu::Enabled(*this) && console &&
+            console->HasProperty("bUWindowActive") && console->GetBool("bUWindowActive"))
+        {
+            CallEvent(console, "CloseUWindow");
+        }
         if(menuOpen != menuWasOpen) {
             if(viewport->Actor()) {
                 for(const auto& input:activeInputButtons) viewport->Actor()->SetBool(input.first,false);
@@ -1190,6 +1195,8 @@ void Engine::Run()
 					LoadMap(UnrealURL(LevelInfo->URL, LevelInfo->NextURL()), {});
 					LoginPlayer();
 				}
+				if (LaunchInfo.IsRune() && (RuneDesktopMenu::Enabled(*this) || !titleIdle))
+					CallEvent(console, "CloseUWindow");
 			}
 		}
 
@@ -1214,6 +1221,8 @@ void Engine::Run()
 			LogMessage("Client travel to " + url.ToString());
 			LoadMap(url, CreateTravelInfo(ClientTravelInfo.TransferItems));
 			LoginPlayer();
+			if (LaunchInfo.IsRune() && (RuneDesktopMenu::Enabled(*this) || !titleIdle))
+				CallEvent(console, "CloseUWindow");
 		}
 
 		if (ClientTravelInfo.TravelToEntryLevel)

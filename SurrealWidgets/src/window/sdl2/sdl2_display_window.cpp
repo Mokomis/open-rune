@@ -3,6 +3,9 @@
 #include <vector>
 #include <string>
 #include <SDL2/SDL_vulkan.h>
+#ifdef __ANDROID__
+#include <SDL2/SDL_syswm.h>
+#endif
 
 Uint32 SDL2DisplayWindow::PaintEventNumber = 0xffffffff;
 bool SDL2DisplayWindow::ExitRunLoop;
@@ -79,9 +82,21 @@ std::vector<std::string> SDL2DisplayWindow::GetVulkanInstanceExtensions()
 
 VkSurfaceKHR SDL2DisplayWindow::CreateVulkanSurface(VkInstance instance)
 {
+#ifdef __ANDROID__
+	SDL_SysWMinfo wmInfo = {};
+	SDL_VERSION(&wmInfo.version);
+	if (!Handle.window || !SDL_GetWindowWMInfo(Handle.window, &wmInfo) || !wmInfo.info.android.window)
+		return VK_NULL_HANDLE;
+#endif
 	VkSurfaceKHR surfaceHandle = {};
 	if (SDL_Vulkan_CreateSurface(Handle.window, instance, &surfaceHandle) != SDL_TRUE)
+	{
+#ifdef __ANDROID__
+		return VK_NULL_HANDLE;
+#else
 		throw std::runtime_error("Could not create vulkan surface");
+#endif
+	}
 	return surfaceHandle;
 }
 

@@ -76,7 +76,7 @@ Anatomy& anatomy(UActor* a){
 bool protectedPawn(UPawn* p){
  return !p || p->NetworkReplica || p->Health()<=0 || p->bDeleteMe() || p->bHidden() ||
   !(p->IsA("RunePlayer") || p->IsA("ScriptPawn")) || p->GetStateName()=="Scripting" ||
-  (p->HasProperty("bIsBoss") && p->GetBool("bIsBoss")) ||
+  (p->HasProperty("bIsBoss") && p->GetBool("bIsBoss")) || p->IsA("TrainingUlf") ||
   (UObject::TryCast<UPlayerPawn>(p) && UObject::Cast<UPlayerPawn>(p)->ViewTarget());
 }
 bool hidden(UActor* a,const Anatomy& r,int side){

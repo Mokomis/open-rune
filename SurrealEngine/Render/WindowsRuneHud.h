@@ -88,9 +88,13 @@ inline void meter(gd::Graphics& g,int i,int w,int h,int level) {
     gd::Pen rim(gd::Color(Gold),1);g.DrawPath(&rim,&outline);
 }
 inline std::wstring wide(const std::string& text) {
-    int count=MultiByteToWideChar(CP_UTF8,0,text.data(),int(text.size()),nullptr,0);
+    if(text.empty())return {};
+    int count=MultiByteToWideChar(CP_UTF8,MB_ERR_INVALID_CHARS,text.data(),int(text.size()),nullptr,0);
+    UINT cp=CP_UTF8; DWORD flags=MB_ERR_INVALID_CHARS;
+    if(count<=0){cp=1252;flags=0;count=MultiByteToWideChar(cp,flags,text.data(),int(text.size()),nullptr,0);}
+    if(count<=0)return {};
     std::wstring result(count,L' ');
-    if(count)MultiByteToWideChar(CP_UTF8,0,text.data(),int(text.size()),result.data(),count);
+    MultiByteToWideChar(cp,flags,text.data(),int(text.size()),result.data(),count);
     return result;
 }
 inline void label(gd::Graphics& g,const std::wstring& text,float size,gd::RectF box,bool center=true) {

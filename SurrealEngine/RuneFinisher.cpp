@@ -40,17 +40,26 @@ struct ContactScope {
     explicit ContactScope(Contact& current):previous(active){active=&current;}
     ~ContactScope(){active=previous;}
 };
+bool hasCustomDyingState(UPawn* p){
+    if(!p || !p->Class)return false;
+    if(p->IsA("TrainingUlf"))return true;
+    for(UClass* cls=p->Class;cls;cls=static_cast<UClass*>(cls->BaseStruct)){
+        if(cls->Name=="ScriptPawn" || cls->Name=="Pawn")break;
+        if(cls->GetState("Dying"))return true;
+    }
+    return false;
+}
 bool handOff(Contact& contact,vec3 velocity){
     auto* t=contact.target;
     // Death scripts decide scoring, inventory drops and whether a body survives.
-    if(!contact.corpse && !t->bDeleteMe() && !t->bHidden() && t->GetStateName()=="Dying" && t->GetUObject("CarcassType"))
+    if(!contact.corpse && !t->bDeleteMe() && !t->bHidden() && t->GetStateName()=="Dying" && t->GetUObject("CarcassType") && !hasCustomDyingState(t))
         CallEvent(t,"ReplaceWithCarcass");
     return RunePhysics::FinishCorpse(contact.corpse,velocity);
 }
 bool live(UPawn* p){return p && p->Health()>0 && !p->bDeleteMe() && !p->bHidden();}
 bool protectedTarget(UPawn* p){
     if(!live(p) || p->NetworkReplica || (!p->IsA("RunePlayer") && !p->IsA("ScriptPawn")))return true;
-    if(p->GetStateName()=="Scripting" || (p->HasProperty("bIsBoss") && p->GetBool("bIsBoss")))return true;
+    if(p->GetStateName()=="Scripting" || (p->HasProperty("bIsBoss") && p->GetBool("bIsBoss")) || hasCustomDyingState(p))return true;
     auto* player=UObject::TryCast<UPlayerPawn>(p);
     if(!player)return false;
     auto state=player->GetStateName();

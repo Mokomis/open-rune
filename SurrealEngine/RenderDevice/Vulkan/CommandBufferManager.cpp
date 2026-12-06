@@ -88,7 +88,7 @@ void CommandBufferManager::SubmitCommands(bool present, int presentWidth, int pr
 
 	if (present)
 	{
-		if (SwapChain->Lost() || !SwapChain->MatchesSize(presentWidth, presentHeight) || UsingVsync != renderer->UseVSync || UsingHdr != renderer->Hdr || UsingMailbox != renderer->PreferMailbox)
+		if (!SwapChain || SwapChain->Lost() || !SwapChain->MatchesSize(presentWidth, presentHeight) || UsingVsync != renderer->UseVSync || UsingHdr != renderer->Hdr || UsingMailbox != renderer->PreferMailbox)
 		{
 			// A render fence does not guarantee that presentation has consumed its
 			// semaphore. Drain presentation before replacing the swapchain objects.
@@ -97,18 +97,29 @@ void CommandBufferManager::SubmitCommands(bool present, int presentWidth, int pr
 			UsingHdr = renderer->Hdr;
 			UsingMailbox = renderer->PreferMailbox;
 			renderer->Framebuffers->DestroySwapChainFramebuffers();
-			if (SwapChain->SurfaceLost())
+			if (!SwapChain || SwapChain->SurfaceLost())
 			{
 				// Android replaces its native window after background/resume. The
 				// old surface cannot be reused even with a new swapchain. Retire
-				// all its presentation objects before releasing that surface.
+				// all its presentation objects and destroy the old VkSurfaceKHR
+				// before asking SDL for a new one (or skip while backgrounded).
+				auto instance = renderer->Device->Surface ? renderer->Device->Surface->Instance : renderer->Device->Instance;
 				SwapChain.reset();
-				auto instance = renderer->Device->Surface->Instance;
-				renderer->Device->Surface = std::make_shared<VulkanSurface>(instance,
-					renderer->Viewport->CreateVulkanSurface(instance->Instance));
-				SwapChain = VulkanSwapChainBuilder().Create(renderer->Device.get());
-				LogMessage("RUNE_VULKAN_SURFACE recreated=1");
+				renderer->Device->Surface.reset();
+				VkSurfaceKHR newHandle = (presentWidth > 0 && presentHeight > 0) ? renderer->Viewport->CreateVulkanSurface(instance->Instance) : VK_NULL_HANDLE;
+				if (newHandle == VK_NULL_HANDLE)
+				{
+					present = false;
+				}
+				else
+				{
+					renderer->Device->Surface = std::make_shared<VulkanSurface>(instance, newHandle);
+					SwapChain = VulkanSwapChainBuilder().Create(renderer->Device.get());
+					LogMessage("RUNE_VULKAN_SURFACE recreated=1");
+				}
 			}
+			if (!present || !SwapChain) { PresentImageIndex = -1; }
+			else {
 			int imageCount = renderer->UseVSync ? 2 : 3;
 #ifdef __APPLE__
 			// macOS WindowServer holds one CAMetalLayer drawable for scanout;
@@ -129,9 +140,10 @@ void CommandBufferManager::SubmitCommands(bool present, int presentWidth, int pr
 					.DebugName("RenderFinishedSemaphore")
 					.Create(renderer->Device.get()));
 			}
+			}
 		}
 
-		PresentImageIndex = SwapChain->AcquireImage(ImageAvailableSemaphore.get());
+		PresentImageIndex = (present && SwapChain) ? SwapChain->AcquireImage(ImageAvailableSemaphore.get()) : -1;
 		profileAcquire = std::chrono::steady_clock::now();
 		if (PresentImageIndex != -1)
 		{

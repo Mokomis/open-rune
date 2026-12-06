@@ -248,10 +248,18 @@ int VulkanSwapChain::AcquireImage(VulkanSemaphore* semaphore, VulkanFence* fence
 		if (result == VK_SUBOPTIMAL_KHR) lost = true;
 		return imageIndex;
 	}
-	else if (result == VK_ERROR_OUT_OF_DATE_KHR || result == VK_ERROR_FULL_SCREEN_EXCLUSIVE_MODE_LOST_EXT || result == VK_ERROR_SURFACE_LOST_KHR)
+	else if (result == VK_ERROR_OUT_OF_DATE_KHR || result == VK_ERROR_FULL_SCREEN_EXCLUSIVE_MODE_LOST_EXT || result == VK_ERROR_SURFACE_LOST_KHR
+#ifdef __ANDROID__
+		|| result == VK_ERROR_OUT_OF_HOST_MEMORY
+#endif
+	)
 	{
 		lost = true;
-		surfaceLost = result == VK_ERROR_SURFACE_LOST_KHR;
+		surfaceLost = result == VK_ERROR_SURFACE_LOST_KHR
+#ifdef __ANDROID__
+			|| result == VK_ERROR_OUT_OF_HOST_MEMORY
+#endif
+		;
 		return -1;
 	}
 	else if (result == VK_NOT_READY || result == VK_TIMEOUT)
@@ -294,9 +302,14 @@ void VulkanSwapChain::QueuePresent(int imageIndex, VulkanSemaphore* semaphore)
 	}
 	else if (result == VK_ERROR_OUT_OF_HOST_MEMORY || result == VK_ERROR_OUT_OF_DEVICE_MEMORY)
 	{
-		// The spec says we can recover from this.
-		// However, if we are out of memory it is better to crash now than in some other weird place further away from the source of the problem.
-
+#ifdef __ANDROID__
+		if (result == VK_ERROR_OUT_OF_HOST_MEMORY)
+		{
+			lost = true;
+			surfaceLost = true;
+			return;
+		}
+#endif
 		VulkanError("vkQueuePresentKHR failed: out of memory");
 	}
 	else if (result == VK_ERROR_DEVICE_LOST)
