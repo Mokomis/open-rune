@@ -3,8 +3,8 @@
 // Release identity is independent of the network wire protocol. Increment Build
 // for each distributed APK; bump GameplayRulesRevision for simulation changes.
 namespace OpenRuneBuild {
-inline constexpr const char* Version = "1.2.5";
-inline constexpr int Build = 52;
+inline constexpr const char* Version = "1.2.6";
+inline constexpr int Build = 53;
 inline constexpr const char* Repository = "Mokomis/open-rune";
 inline constexpr uint32_t GameplayRulesRevision = 42;
 }

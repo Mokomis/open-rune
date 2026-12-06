@@ -91,7 +91,9 @@ std::string FileResource::readAllText(const std::string& filename)
                     renderPosition+=crestDisplacement(aPosition.xy,aColor.a,vec2(uintBitsToFloat(padding1),uintBitsToFloat(padding2)))*crestGeometryFade;
                 #endif
                 gl_Position = objectToProjection * vec4(renderPosition, 1.0);
+                #ifdef USE_CLIP_DISTANCE
 				gl_ClipDistance[0] = dot(nearClip, objectToView * vec4(renderPosition, 1.0));
+                #endif
 				flags = aFlags;
                 meshPosition = (aFlags & (65536u|524288u))!=0u ? aPosition : vec3(0.0);
                 meshNormal = (aFlags & 65536u)!=0u ? aNormal : vec3(0.0);
