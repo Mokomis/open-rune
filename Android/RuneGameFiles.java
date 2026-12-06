@@ -15,13 +15,14 @@ final class RuneGameFiles {
         File[] files=parent.listFiles();if(files!=null)for(File file:files)if(file.getName().equalsIgnoreCase(name))return file;
         return new File(parent,name);
     }
+    static boolean isLocaleExt(String ext){return Arrays.asList(".int",".det",".frt",".est",".itt",".rut",".plt",".smt",".jpt",".kot").contains(ext);}
     static boolean allowed(String folder,String name){
         String n=lower(name),ext=n.lastIndexOf('.')<0?"":n.substring(n.lastIndexOf('.'));
-        if(folder.equals("System"))return n.equals("rune.exe")||n.equals("default.ini")||n.equals("defuser.ini")||Arrays.asList(".u",".int",".det",".frt",".est",".itt",".rut").contains(ext);
-        if(folder.equals("Maps"))return ext.equals(".run");
+        if(folder.equals("System"))return n.equals("rune.exe")||n.equals("default.ini")||n.equals("defuser.ini")||ext.equals(".u")||isLocaleExt(ext);
+        if(folder.equals("Maps"))return ext.equals(".run")||isLocaleExt(ext);
         if(folder.equals("Textures"))return ext.equals(".utx");
         if(folder.equals("Meshes"))return ext.equals(".ums");
-        if(folder.equals("Sounds"))return ext.equals(".uax");
+        if(folder.equals("Sounds"))return ext.equals(".uax")||(ext.length()==8&&ext.startsWith(".")&&ext.endsWith("_uax"));
         return folder.equals("Music")&&(ext.equals(".umx")||ext.equals(".ogg"));
     }
     static String canonical(String name)throws IOException {

@@ -64,6 +64,8 @@ class Directory
 public:
 	static void create(const std::string& path);
 	static fs::path localAppData();
+	static bool isPortable();
+	static bool setPortable(bool enabled);
 };
 
 class OS

@@ -3,6 +3,7 @@
 #include "Utils/File.h"
 #include "Utils/UTF16.h"
 #include "Utils/StrTools.h"
+#include <fstream>
 #ifdef WIN32
 #include <Windows.h>
 #include <Shlwapi.h>
@@ -326,11 +327,62 @@ void Directory::create(const std::string& path)
 	}
 }
 
+bool Directory::isPortable()
+{
+	if (const wchar_t* cmd = GetCommandLineW())
+	{
+		std::wstring args(cmd);
+		if (args.find(L"--portable") != std::wstring::npos)
+			return true;
+	}
+	try
+	{
+		fs::path exeDir = fs::u8path(OS::executable_path());
+		std::error_code ec;
+		if (fs::is_regular_file(exeDir / "portable.txt", ec) || fs::is_directory(exeDir / "portable", ec))
+			return true;
+	}
+	catch (...) {}
+	return false;
+}
+
+bool Directory::setPortable(bool enabled)
+{
+	try
+	{
+		fs::path exeDir = fs::u8path(OS::executable_path());
+		fs::path marker = exeDir / "portable.txt";
+		std::error_code ec;
+		if (enabled)
+		{
+			fs::create_directories(exeDir / "portable", ec);
+			if (ec) return false;
+			std::ofstream out(marker, std::ios::binary);
+			if (!out) return false;
+			out << "Open Rune portable mode enabled. Remove this file to use %LocalAppData%.\n";
+			return bool(out);
+		}
+		else
+		{
+			fs::remove(marker, ec);
+			return !fs::exists(marker, ec);
+		}
+	}
+	catch (...) { return false; }
+}
+
 fs::path Directory::localAppData()
 {
 	// Keep Windows sessions and validation isolated just like POSIX builds.
 	const char* configDir = getenv("SURREALENGINE_CONFIG_DIR");
 	if (configDir && *configDir) return fs::path(configDir);
+	if (isPortable())
+	{
+		fs::path dir = fs::u8path(OS::executable_path()) / "portable";
+		std::error_code ec;
+		fs::create_directories(dir, ec);
+		return dir;
+	}
 	PWSTR path = nullptr;
 	if (FAILED(SHGetKnownFolderPath(FOLDERID_LocalAppData, KF_FLAG_CREATE, nullptr, &path)))
 		throw std::runtime_error("SHGetKnownFolderPath(FOLDERID_LocalAppData) failed");
@@ -372,6 +424,16 @@ void Directory::create(const std::string& dirname)
 		}
 	}
 	Exception::Throw("Could not create directory " + dirname);
+}
+
+bool Directory::isPortable()
+{
+	return false;
+}
+
+bool Directory::setPortable(bool)
+{
+	return false;
 }
 
 fs::path Directory::localAppData()

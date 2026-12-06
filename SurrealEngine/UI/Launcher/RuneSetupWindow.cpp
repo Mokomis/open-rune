@@ -50,13 +50,20 @@ public:
         details=label("Open Rune requires the original Rune game files.\nSelect your Rune Classic folder, or get the game on Steam.",18,0xaaa9a3);
         choose=button("Use an existing Rune installation",[this]{Choose();});
         buy=button("Buy Rune Classic on Steam",[this]{if(!Buy())status->SetText("Could not open your browser. Visit store.steampowered.com/app/210950");});
-        status=label("Choose the folder containing System, Maps and Textures.\nRequired files are copied into Open Rune's own data folder.\nYour original installation and saves stay unchanged.",16,0xaaa9a3);
+#ifdef WIN32
+        portable=button("",[this]{TogglePortable();});
+        UpdatePortableLabel();
+#endif
+        status=label(DefaultStatus(),16,0xaaa9a3);
         close=button("Exit",[this]{OnClose();});
         poll.FuncExpired=[this]{
             if(!work.valid())return;
             status->SetText("Copying game files: "+std::to_string(done.load())+" / "+std::to_string(total.load())+"\nPlease keep Open Rune open until the import finishes.");
             if(work.wait_for(std::chrono::seconds(0))!=std::future_status::ready)return;
             auto error=work.get();poll.Stop();choose->SetEnabled(true);buy->SetEnabled(true);close->SetEnabled(true);
+#ifdef WIN32
+            if(portable)portable->SetEnabled(true);
+#endif
             if(!error.empty()){status->SetText(error);return;}
             auto imported=GameFolderSelection::ExamineFolder(DataRoot().string());
             if(imported.IsRune()){GameFolderSelection::Games={imported};result=0;DisplayWindow::ExitLoop();return;}
@@ -67,6 +74,25 @@ public:
 private:
     TextLabel* label(const std::string& text,int size,uint32_t color){auto p=new TextLabel(this);p->SetText(text);p->SetStyleDouble("font-size",size);p->SetStyleColor("color",Colorf::fromRgb(color));return p;}
     PushButton* button(const std::string& text,std::function<void()> action){auto p=new PushButton(this);p->SetText(text);p->OnClick=std::move(action);p->SetStyleDouble("font-size",18);return p;}
+    std::string DefaultStatus()const{
+        if(Directory::isPortable())
+            return "Portable mode active: game files, saves and settings stay in this Open Rune folder.\nYour original installation and saves stay unchanged.";
+        return "Choose the folder containing System, Maps and Textures.\nRequired files are copied into Open Rune's own data folder.\nYour original installation and saves stay unchanged.";
+    }
+#ifdef WIN32
+    void UpdatePortableLabel(){
+        portable->SetText(Directory::isPortable()?"Storage: Portable (keep all files in Open Rune folder)":"Storage: Standard (AppData) - click for Portable mode");
+    }
+    void TogglePortable(){
+        bool next=!Directory::isPortable();
+        if(!Directory::setPortable(next)){
+            status->SetText("Could not enable portable mode here (folder may be read-only). Move Open Rune to a writable folder.");
+            return;
+        }
+        UpdatePortableLabel();
+        status->SetText(DefaultStatus());
+    }
+#endif
     void Choose(){
         auto dialog=OpenFolderDialog::Create(this);dialog->SetTitle("Select your Rune Classic installation folder");
         if(!dialog->Show())return;
@@ -74,6 +100,9 @@ private:
             auto source=RuneGameFiles::Root(fs::u8path(dialog->SelectedPath()));RuneGameFiles::Validate(source);
             if(!GameFolderSelection::ExamineFolder(source.string()).IsRune())throw std::runtime_error("This Rune executable version is not supported. Select Rune Classic 1.10 or 1.11, or Rune Gold 1.07.");
             choose->SetEnabled(false);buy->SetEnabled(false);close->SetEnabled(false);
+#ifdef WIN32
+            if(portable)portable->SetEnabled(false);
+#endif
             status->SetText("Preparing to copy game files…");
             work=std::async(std::launch::async,[this,source]{try{RuneGameFiles::Import(source,DataRoot(),[this](size_t a,size_t b){done=a;total=b;});return std::string();}catch(const std::exception& e){return std::string(e.what());}});
             poll.Start(100);
@@ -84,9 +113,18 @@ private:
         double width=GetWidth();banner->SetFrameGeometry(24,8,width-48,100);
         heading->SetFrameGeometry(40,126,width-80,42);details->SetFrameGeometry(40,180,width-80,64);
         choose->SetFrameGeometry(40,268,width-80,58);buy->SetFrameGeometry(40,342,width-80,58);
-        status->SetFrameGeometry(40,424,width-80,112);close->SetFrameGeometry(width-170,GetHeight()-64,130,42);
+#ifdef WIN32
+        portable->SetFrameGeometry(40,414,width-80,46);
+        status->SetFrameGeometry(40,474,width-80,82);
+#else
+        status->SetFrameGeometry(40,424,width-80,112);
+#endif
+        close->SetFrameGeometry(width-170,GetHeight()-64,130,42);
     }
     LauncherBanner* banner;TextLabel *heading,*details,*status;PushButton *choose,*buy,*close;
+#ifdef WIN32
+    PushButton* portable=nullptr;
+#endif
     Timer poll;std::future<std::string> work;std::atomic<size_t> done{0},total{0};
 };
 int SelectGame(){
