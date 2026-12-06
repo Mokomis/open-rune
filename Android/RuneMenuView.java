@@ -570,7 +570,7 @@ final class RuneMenuView extends FrameLayout {
         hostChoice("Match rules",(hostConfig.score==0?"No score limit":hostConfig.score+" points")+" · "+(hostConfig.minutes==0?"No time limit":hostConfig.minutes+" min"),800,550,this::showHostRules);
         label(page,"Player capacity includes the host, other players and bots.\nThe host must remain open while others play.",112,780,1298,50,20,MUTED,false);
         button(page,"Back",112,840,300,76,false,this::back);
-        Button start=button(page,"Start & join",1030,840,380,76,true,()->confirm("Start this match?",(hostConfig.discoverable?"Your match will appear in Find games. ":"Share a separate invitation with each player. ")+"Unsaved campaign progress will be replaced; saved games are kept.","Host",()->{try{host.hosting().start(hostConfig,hostAddress);showMultiplayer();}catch(RuntimeException e){setNotice(e.getMessage());}}));
+        Button start=button(page,"Start & join",1030,840,380,76,true,()->confirm("Start this match?",(hostConfig.discoverable?"Your match will appear in Find games. ":hostAddress.equals("127.0.0.1")?"Offline private match on this device with bots. ":"Share a separate invitation with each player. ")+"Unsaved campaign progress will be replaced; saved games are kept.","Host",()->{try{host.hosting().start(hostConfig,hostAddress);showMultiplayer();}catch(RuntimeException e){setNotice(e.getMessage());}}));
         refreshers.add(()->start.setEnabled(host.ready()&&(hostConfig.discoverable||!hostAddress.isEmpty())&&!hostConfig.maps.isEmpty()));status=label(page,"",445,840,550,76,23,MUTED,false);refresh();
     }
 
@@ -626,7 +626,7 @@ final class RuneMenuView extends FrameLayout {
         hostChoice("Laws of Battle","Choose permitted moves",800,360,()->{showBattleLaws("host");});
         hostChoice("Physics mode",RuneSettings.PHYSICS[hostConfig.physics],112,580,()->{hostConfig.physics=(hostConfig.physics+1)%3;settings.prefs.edit().putInt("laws.hostPhysics",hostConfig.physics).apply();showHostRules();});
         if(hostConfig.mode.equals("headball"))hostChoice("Severed limbs score",hostConfig.limbs?"On":"Off",112,480,()->{hostConfig.limbs=!hostConfig.limbs;showHostRules();});
-        if(!hostConfig.discoverable){ArrayList<String> addresses=host.hosting().addresses();hostChoice("Local network address",hostAddress.isEmpty()?"Connect to Wi-Fi":hostAddress,800,480,()->{if(!addresses.isEmpty())hostAddress=addresses.get((addresses.indexOf(hostAddress)+1)%addresses.size());showHostRules();});}
+        if(!hostConfig.discoverable){ArrayList<String> addresses=host.hosting().addresses();String addrLabel=hostAddress.equals("127.0.0.1")?"Offline (this device)":hostAddress.isEmpty()?"Offline (this device)":hostAddress;hostChoice("Network",addrLabel,800,480,()->{if(!addresses.isEmpty())hostAddress=addresses.get((addresses.indexOf(hostAddress)+1)%addresses.size());showHostRules();});}
         label(page,"These rules apply to the new hosted match. Campaign preferences are unchanged.\nKicks, shield bash, dual wield and bloodlust moves follow the host’s supported combat rules.",112,650,1298,130,25,MUTED,false);footer(false);refresh();
     }
     private void showHostMaps(){

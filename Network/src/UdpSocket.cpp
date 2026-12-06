@@ -53,6 +53,9 @@ UdpSocket::UdpSocket(const std::string& address,uint16_t requestedPort,bool clie
         int flags=fcntl(fd,F_GETFL,0);
         if(flags<0 || fcntl(fd,F_SETFL,flags|O_NONBLOCK)<0)fail("nonblocking",lastError());
 #endif
+        int bufSize=512*1024;
+        (void)setsockopt(fd,SOL_SOCKET,SO_RCVBUF,reinterpret_cast<const char*>(&bufSize),sizeof(bufSize));
+        (void)setsockopt(fd,SOL_SOCKET,SO_SNDBUF,reinterpret_cast<const char*>(&bufSize),sizeof(bufSize));
         if(bind(fd,reinterpret_cast<sockaddr*>(&local),sizeof(local)))fail("bind",lastError());
 #ifdef _WIN32
         // Optional readiness signal for waitAny(). Without it the wait is a timed pause.

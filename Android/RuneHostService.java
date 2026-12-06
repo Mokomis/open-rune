@@ -24,7 +24,8 @@ public final class RuneHostService extends Service {
     private boolean loaded,started,stopping,finished;
     private String state="starting",message="Preparing the match…";
     private PowerManager.WakeLock wake;
-    @Override public IBinder onBind(Intent intent){return null;}
+    private final IBinder binder=new Binder();
+    @Override public IBinder onBind(Intent intent){return binder;}
     private void publish(){
         if(session==null)return;
         AtomicFile file=new AtomicFile(new File(session,"state.json"));FileOutputStream out=null;
@@ -81,6 +82,7 @@ public final class RuneHostService extends Service {
             wake=((PowerManager)getSystemService(POWER_SERVICE)).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK,"OpenRune:MultiplayerHost");wake.acquire();
             handler.post(pulse);
             new Thread(()->{
+                android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_URGENT_DISPLAY);
                 int code=nativeRun(getFilesDir().getAbsolutePath(),session.getAbsolutePath(),args);
                 String error=nativeError();
                 handler.post(()->finishHost(code==0?"stopped":"error",code==0?"Hosting stopped":error.isEmpty()?"Could not start the match. Check game files and selected maps.":error));

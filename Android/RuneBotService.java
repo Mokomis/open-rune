@@ -19,7 +19,7 @@ public class RuneBotService extends Service {
             root.mkdirs();new File(root,"saves").mkdirs();
             for(String library:new String[]{"SDL2","openal","SurrealVideo","runeclassic"})System.loadLibrary(library);
             String[] args={"--direct","--no-desktop-menu","--rune-net-bot","--rune-net-seconds=0","--rune-join="+invite,"--save-directory="+new File(root,"saves"),RuneGameFiles.gameDir(this).getAbsolutePath()};
-            new Thread(()->{nativeRun(getFilesDir().getAbsolutePath(),root.getAbsolutePath(),args);android.os.Process.killProcess(android.os.Process.myPid());},"RuneBot").start();
+            new Thread(()->{android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_MORE_FAVORABLE);nativeRun(getFilesDir().getAbsolutePath(),root.getAbsolutePath(),args);android.os.Process.killProcess(android.os.Process.myPid());},"RuneBot").start();
             return new Binder();
         }catch(Exception|LinkageError e){android.util.Log.e("RuneBot","Could not start bot",e);new Handler(Looper.getMainLooper()).post(()->android.os.Process.killProcess(android.os.Process.myPid()));return null;}
     }
