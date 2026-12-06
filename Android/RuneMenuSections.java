@@ -6,7 +6,7 @@ final class RuneMenuSections {
     case "Video":return new String[]{"display","camera","lighting","textures","effects"};
     case "Audio":return new String[]{"volume","soundEffects","spatial"};
     case "Controls":return new String[]{"input","touch","gamepad","vibration"};
-    case "Interface":return new String[]{"hud"};
+    case "Interface":return new String[]{"hud","language"};
     case "Gameplay":return new String[]{"campaign","combat","enemies","physics"};
     case "Connection":return new String[]{"connection"};
     default:return new String[]{"updates","crash-report","diagnostics","support"};}}
@@ -16,7 +16,7 @@ final class RuneMenuSections {
     case "effects":return "Effects & weather";case "volume":return "Volume";
     case "soundEffects":return "Sound effects";case "spatial":return "Environmental & headphone audio";case "input":return "Look & keyboard";
     case "touch":return "Touch controls";case "gamepad":return "Controller";
-    case "vibration":return "Vibration";case "hud":return "HUD & FPS display";
+    case "vibration":return "Vibration";case "hud":return "HUD & FPS display";case "language":return "Language";
     case "campaign":return "Campaign";case "combat":return "Laws of Battle";
     case "physics":return "Physics";case "enemies":return "Enemy behavior";case "connection":return "Connection smoothing";
     case "updates":return "Updates";case "crash-report":return "Report a bug / crash";case "diagnostics":return "Diagnostics";default:return "About & licenses";}}
@@ -34,6 +34,7 @@ final class RuneMenuSections {
     case "gamepad":return "Connected controller status and control reference";
     case "vibration":return "Rumble output, combat hitstop, perfect parry & riposte";
     case "hud":return "HUD style, layout editor, FPS counter, nameplates";
+    case "language":return "In-game text and localized audio language";
     case "campaign":return "Difficulty and single-player character selection";
     case "combat":return "Kick, shield bash, dual-wield, and combat rules";
     case "physics":return "Ragdolls, prop throwing, and physics playground";
@@ -56,6 +57,7 @@ final class RuneMenuSections {
     case "touch":return new String[]{"touch","opacity"};
     case "vibration":return new String[]{"rumble","rumbleOutput","rumbleStrength","combatImpact","perfectParry"};
     case "hud":return new String[]{"hud","counter","playerNames"};
+    case "language":return new String[]{"language"};
     case "campaign":return new String[]{"difficulty"};
     case "combat":return new String[]{};
     case "physics":return new String[]{"physics"};case "enemies":return new String[]{"tactics"};
@@ -75,6 +77,7 @@ final class RuneMenuSections {
     case "connection":return "Adaptive varies a short visual buffer for remote movement.\n\nYour controls remain responsive. Damage and blocking remain host-controlled.\n\nDetailed counters are under About & support → Diagnostics.";
     case "touch":return "Touch controls automatically hide when a controller is connected. The Menu button stays available. Double-tap the center of the right camera stick to jump, or the left Move stick to toggle target lock-on.\n\nThe layout editor has its own Save layout and Cancel actions.";
     case "hud":return "Reposition and resize individual HUD elements in the editor. Bars can be horizontal or vertical.\n\nLayout changes are saved only with Save layout.";
+    case "language":return "Selects the localization extension used for Rune's text (.int, .det, .frt, .itt, .est) and localized audio packages (such as .det_uax). Requires matching localized game files.\n\nAuto follows Language= in System/Rune.ini. Restart Open Rune after changing language.";
     case "diagnostics":return "Optional troubleshooting information.\n\nTransmission timeouts are not a direct packet-loss measurement. Diagnostics do not change gameplay.";
     case "gamepad":return "The detected controller and current bindings are shown here.\n\nFor feedback strength and output, open Controls → Vibration.";
     case "updates":return "Published stable releases only.\n\nRelease versions are separate from network and gameplay compatibility. Open the release page for complete notes and downloads.";

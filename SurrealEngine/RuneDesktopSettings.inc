@@ -39,6 +39,7 @@ add("rumbleStrength","Rumble intensity","Scales both controller motors.",{},65,0
 add("combatImpact","Combat impact feel","Adds subtle camera kick and brief melee hitstop on confirmed hits and shield blocks. Multiplayer keeps hitstop off.",{"Off","Shake only","Full"},2,0,2);
 add("perfectParry","Perfect parry & riposte","Raising your shield just before a melee hit staggers the attacker and opens a brief riposte window (single-player).",{"Off","On"},1,0,1);
 add("hudStyle","Gameplay HUD","Choose the health, shield and power meters shown during play.",{"Original","Open Rune"},1,0,1);
+add("language","Game language","Selects the language for Rune's in-game text and localized audio packages (requires matching game files, e.g. GOG German). Auto uses Language= from System/Rune.ini.",{"Auto (Rune.ini)","English (int)","Deutsch (det)","Français (frt)","Italiano (itt)","Español (est)"},0,0,5);
 add("counter","Show FPS","Displays engine FPS; actual display timing is measured separately.",{"Off","On"},1,0,1);
 add("networkDiagnostics","Network diagnostics","Multiplayer frame times, acknowledged round-trip time, snapshot gaps and transport timeouts. Timeouts are not a packet-loss measurement.",{"Off","On"},0,0,1);
 add("playerNames","Player names","Show names above players and bots. Team markers stay visible when names are hidden. The scoreboard always shows names and bot labels.",{"Off","On"},1,0,1);

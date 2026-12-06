@@ -22,6 +22,7 @@
 #include "RuneView.h"
 #include "RuneHud.h"
 #include "RuneMultiplayer.h"
+#include "RuneCrashReporter.h"
 #include <jni.h>
 #include <SDL2/SDL_system.h>
 #include <unistd.h>
@@ -267,6 +268,7 @@ extern "C" __attribute__((visibility("default"))) int SDL_main(int argc,char** a
 		std::string config=files+"/config";
 		Directory::create(config+"/SurrealEngine");
 		setenv("SURREALENGINE_CONFIG_DIR",config.c_str(),1);
+		RuneCrashReporter::Install(config+"/SurrealEngine");
 		setenv("SURREALENGINE_RESOURCE_DIR",files.c_str(),1);
 		setenv("SURREALWIDGETS_DISPLAY_BACKEND","SDL2",1);
 		Array<std::string> args;

@@ -6,8 +6,17 @@
 #include "IniFile.h"
 #include "PackageWriter.h"
 #include "Utils/File.h"
+#include "Utils/JsonValue.h"
 #include "Utils/CommandLine.h"
 #include "Utils/StrTools.h"
+#include <cctype>
+
+static std::string toLowerAscii(std::string s)
+{
+	for (char& c : s)
+		c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+	return s;
+}
 #include "VM/NativeFunc.h"
 #include "Packages/ConSys/UConAudioList.h"
 #include "Packages/ConSys/UConCamera.h"
@@ -465,6 +474,17 @@ void PackageManager::ScanFolder(const std::string& packagedir, const std::string
 		else
 			langSearchExt = fs::path("." + languageExtension + "_" + searchExt.string());
 
+		// Pre-index language-specific package overrides case-insensitively (e.g. .det_uax / .DET_UAX)
+		std::map<NameString, fs::path> langOverrides;
+		if (!languageExtension.empty() && languageExtension != "int")
+		{
+			for (const auto& dir_entry : fs::directory_iterator{ packageDirPath })
+			{
+				if (dir_entry.is_regular_file() && StrTools::equals_ignore_case(dir_entry.path().extension().string(), langSearchExt.string()))
+					langOverrides[NameString(dir_entry.path().stem().string())] = dir_entry.path();
+			}
+		}
+
 		for (const auto& dir_entry: fs::directory_iterator{packageDirPath})
 		{
 			// Do not add the package again if it exists
@@ -476,10 +496,10 @@ void PackageManager::ScanFolder(const std::string& packagedir, const std::string
 				auto it = packageFilenames.find(fileNameString);
 				if (it == packageFilenames.end())
 				{
-					auto langPath = dir_entry.path().parent_path() / (dir_entry.path().stem().string() + langSearchExt.string());
-					if (fs::exists(langPath) && fs::is_regular_file(langPath))
+					auto ov = langOverrides.find(fileNameString);
+					if (ov != langOverrides.end())
 						// Prioritize the language specific file
-						packageFilenames[fileNameString] = (packageDirPath / langPath).string();
+						packageFilenames[fileNameString] = ov->second.string();
 					else
 						packageFilenames[fileNameString] = (packageDirPath / dir_entry.path().filename()).string();
 				}
@@ -896,37 +916,121 @@ void PackageManager::LoadFileExtensions()
 
 	mapExtension = systemIni->GetValue("URL", "MapExt", "unr");
 	saveExtension = systemIni->GetValue("URL", "SaveExt", "usa");
-	languageExtension = systemIni->GetValue("Engine.Engine", "Language", "int");
+	std::string cliLang = commandline ? commandline->GetArg("", "--language", "") : "";
+	if (!cliLang.empty() && !StrTools::equals_ignore_case(cliLang, "auto"))
+	{
+		languageExtension = toLowerAscii(cliLang);
+	}
+	else
+	{
+		languageExtension.clear();
+#if !defined(__ANDROID__)
+		try
+		{
+			auto cfg = Directory::localAppData() / "SurrealEngine/DesktopMenu.json";
+			if (fs::is_regular_file(cfg))
+			{
+				auto j = JsonValue::parse(File::read_all_text(cfg.string()));
+				if (j["language"].type() == JsonType::number)
+				{
+					static const char* const kLangCodes[] = { "", "int", "det", "frt", "itt", "est" };
+					int idx = j["language"].to_int();
+					if (idx > 0 && idx <= 5)
+						languageExtension = kLangCodes[idx];
+				}
+			}
+		}
+		catch (...) {}
+#endif
+		if (languageExtension.empty())
+			languageExtension = toLowerAscii(systemIni->GetValue("Engine.Engine", "Language", "int"));
+	}
+	if (languageExtension.empty() || languageExtension == "none")
+		languageExtension = "int";
+}
+
+void PackageManager::SetLanguage(const std::string& lang)
+{
+	std::string clean = toLowerAscii(lang);
+	if (clean.empty() || clean == "auto")
+	{
+		const auto systemIni = GetSystemIniFile();
+		clean = toLowerAscii(systemIni->GetValue("Engine.Engine", "Language", "int"));
+		if (clean.empty() || clean == "none") clean = "int";
+	}
+	if (clean == languageExtension)
+		return;
+	languageExtension = clean;
+	intFiles.clear();
+	IntObjects.clear();
+	LoadIntFiles();
+}
+
+Array<std::string> PackageManager::GetInstalledLanguages() const
+{
+	static const char* knownLangs[] = { "int", "det", "frt", "itt", "est", "rut", "plt", "ctt", "jpt", "kot" };
+	Array<std::string> result;
+	if (!fs::exists(gameSystemFolderPath))
+		return { "int" };
+	std::map<std::string, int> counts;
+	try
+	{
+		for (const auto& entry : fs::directory_iterator{ gameSystemFolderPath })
+		{
+			if (!entry.is_regular_file()) continue;
+			std::string ext = toLowerAscii(entry.path().extension().string());
+			if (ext.size() == 4 && ext[0] == '.')
+				counts[ext.substr(1)]++;
+		}
+	}
+	catch (...) {}
+	for (const char* code : knownLangs)
+	{
+		if (counts[code] > 0)
+			result.push_back(code);
+	}
+	if (result.empty())
+		result.push_back("int");
+	return result;
 }
 
 void PackageManager::LoadIntFiles()
 {
 	if (IsUnreal1_227k() || (IsUnrealTournament_469() && launchInfo.gameSubVersion >= 4))
 	{
-		LoadLocalizationFilesFromFolder(gameRootFolderPath / "SystemLocalized" / languageExtension, "." + languageExtension);
+		LoadLocalizationFilesFromFolder(gameRootFolderPath / "SystemLocalized" / languageExtension, languageExtension);
 		if (languageExtension != "int")
-			LoadLocalizationFilesFromFolder(gameRootFolderPath / "SystemLocalized" / "int", ".int");
+			LoadLocalizationFilesFromFolder(gameRootFolderPath / "SystemLocalized" / "int", "int");
 	}
 
 	LoadLocalizationFilesFromFolder(gameSystemFolderPath, languageExtension);
 	if (languageExtension != "int")
-		LoadLocalizationFilesFromFolder(gameSystemFolderPath, ".int");
+		LoadLocalizationFilesFromFolder(gameSystemFolderPath, "int");
 }
 
 void PackageManager::LoadLocalizationFilesFromFolder(const fs::path& baseDir, const std::string& localeExt)
 {
+	if (!fs::exists(baseDir))
+		return;
+	std::string cleanExt = localeExt;
+	if (!cleanExt.empty() && cleanExt[0] == '.')
+		cleanExt.erase(cleanExt.begin());
+	cleanExt = toLowerAscii(cleanExt);
+	const std::string dotExt = "." + cleanExt;
+
 	for (const auto& dir_entry: fs::directory_iterator{baseDir})
 	{
 		try
 		{
-			if (dir_entry.is_regular_file() && dir_entry.path().extension().string() == "." + localeExt)
+			if (dir_entry.is_regular_file() && StrTools::equals_ignore_case(dir_entry.path().extension().string(), dotExt))
 			{
 				const auto intFileName = dir_entry.path().filename();
+				const std::string key = toLowerAscii(intFileName.string());
 
-				if (intFiles.find(intFileName.string()) != intFiles.end())
+				if (intFiles.find(key) != intFiles.end())
 					continue;
 
-				auto intFile = std::make_unique<IniFile>((baseDir / intFileName).string());
+				auto intFile = std::make_shared<IniFile>((baseDir / intFileName).string());
 
 				for (const std::string& value: intFile->GetValues("Public", "Object"))
 				{
@@ -945,7 +1049,7 @@ void PackageManager::LoadLocalizationFilesFromFolder(const fs::path& baseDir, co
 						if (pos != std::string::npos)
 							metaClass = NameString(metaClass.ToString().substr(pos + 1));
 
-						IntObjects[languageExtension][metaClass].push_back(std::move(obj));
+						IntObjects[cleanExt][metaClass].push_back(std::move(obj));
 					}
 					else if (!desc["Name"].empty() && !desc["Class"].empty()) // Used by Actor.GetNextSkin
 					{
@@ -960,11 +1064,11 @@ void PackageManager::LoadLocalizationFilesFromFolder(const fs::path& baseDir, co
 						if (pos != std::string::npos)
 							cls = NameString(cls.ToString().substr(pos + 1));
 
-						IntObjects[languageExtension][cls].push_back(std::move(obj));
+						IntObjects[cleanExt][cls].push_back(std::move(obj));
 					}
 				}
 
-				intFiles[intFileName.filename().string()] = std::move(intFile);
+				intFiles[key] = std::move(intFile);
 			}
 		}
 		catch (...)
@@ -1001,47 +1105,58 @@ std::string PackageManager::Localize(NameString packageName, const NameString& s
 		else if (sectionName == "SurrealNetworkDevice") return "Surreal Network";
 	}
 
-	auto& intFile = intFiles[packageName.ToString() + "." + languageExtension];
+	const std::string langKey = toLowerAscii(packageName.ToString() + "." + languageExtension);
+	const std::string intKey = toLowerAscii(packageName.ToString() + ".int");
 
-	if (!intFile)
-		intFile = intFiles[packageName.ToString() + ".int"];
-
-	if (!intFile)
-	{
+	auto findCaseInsensitiveFile = [](const fs::path& dir, const std::string& targetLower) -> fs::path {
+		if (!fs::exists(dir)) return {};
 		try
 		{
-			auto localizedFileName = fs::path(packageName.ToString() + "." + languageExtension);
-			auto intFileName = fs::path(packageName.ToString() + ".int");
+			for (const auto& entry : fs::directory_iterator{ dir })
+				if (entry.is_regular_file() && toLowerAscii(entry.path().filename().string()) == targetLower)
+					return entry.path();
+		}
+		catch (...) {}
+		return {};
+	};
 
+	auto loadLocaleFile = [&](const std::string& keyLower, const std::string& ext) -> std::shared_ptr<IniFile> {
+		auto it = intFiles.find(keyLower);
+		if (it != intFiles.end() && it->second)
+			return it->second;
+		std::shared_ptr<IniFile> loaded;
+		try
+		{
 			if (IsUnreal1_227k() || (IsUnrealTournament_469() && launchInfo.gameSubVersion >= 4))
 			{
-				// Check SystemLocalized folder first for the games that have it
-				const auto localeFolder = gameRootFolderPath / "SystemLocalized" / languageExtension;
-				const auto intFolder = gameRootFolderPath / "SystemLocalized" / "int";
-
-				if (fs::exists(localeFolder / localizedFileName) && fs::is_regular_file(localeFolder / localizedFileName))
-					intFile = std::make_shared<IniFile>((localeFolder / localizedFileName).string());
-				else if (fs::exists(intFolder / intFileName) && fs::is_regular_file(intFolder / intFileName))
-					intFile = std::make_shared<IniFile>((intFolder / intFileName).string());
+				auto p = findCaseInsensitiveFile(gameRootFolderPath / "SystemLocalized" / ext, keyLower);
+				if (!p.empty())
+					loaded = std::make_shared<IniFile>(p.string());
 			}
-
-			if (!intFile)
+			if (!loaded)
 			{
-				// Check the System path
-				if (fs::exists(gameSystemFolderPath / localizedFileName) && !fs::is_directory(gameSystemFolderPath / localizedFileName))
-					intFile = std::make_shared<IniFile>((gameSystemFolderPath / localizedFileName).string());
-				else
-					// Try the global localization
-					intFile = std::make_shared<IniFile>((gameSystemFolderPath / intFileName).string());
+				auto p = findCaseInsensitiveFile(gameSystemFolderPath, keyLower);
+				if (!p.empty())
+					loaded = std::make_shared<IniFile>(p.string());
 			}
 		}
-		catch (...)
-		{
-			intFile = std::make_shared<IniFile>();
-		}
-	}
+		catch (...) {}
+		if (!loaded)
+			loaded = std::make_shared<IniFile>();
+		intFiles[keyLower] = loaded;
+		return loaded;
+	};
 
-	std::string value = intFile->GetValue(sectionName, keyName, {}, index);
+	std::string value;
+	auto langFile = loadLocaleFile(langKey, languageExtension);
+	if (langFile)
+		value = langFile->GetValue(sectionName, keyName, {}, index);
+	if (value.empty() && langKey != intKey)
+	{
+		auto fallbackFile = loadLocaleFile(intKey, "int");
+		if (fallbackFile)
+			value = fallbackFile->GetValue(sectionName, keyName, {}, index);
+	}
 	if (!value.empty() && value.front() == '"' && value.back() == '"')
 	{
 		value.erase(value.begin());

@@ -42,6 +42,7 @@ extern char** environ;
 #include "GameFeedback.h"
 #include "Package/PackageManager.h"
 #include "Utils/File.h"
+#include "Utils/StrTools.h"
 #include "Utils/CommandLine.h"
 #include "Utils/Logger.h"
 #include <surrealwidgets/core/font.h>
@@ -337,11 +338,19 @@ struct State {
   int lighting=v("pixelLighting");VisualComparison::RequestedWorldFeatures=v("environment")|(v("hrtf")<<3)|(v("detail")?2:0)|(v("depth")?4:0)|(v("detail")<<4)|(v("depth")<<6)|(lighting?768:0)|(v("materialMaps")<<10)|(v("water")?2048:0)|(v("water")==2?8192:0)|((v("shadowLights")>0?1:0)<<12)|(v("ambientOcclusion")<<14)|(v("materialLighting")<<16)|(v("environmentProbes")<<17);
   VisualComparison::RequestedTexturePack=v("texturePack");RuneMenu::Antialias=v("aa");RuneMenu::CurrentTargetFps=v("fps");RuneMenu::CurrentPacing=v("pacing");RuneMenu::TargetFps=v("fps");RuneMenu::Pacing=v("pacing");RuneMenu::Master=v("master");RuneMenu::Music=v("music");RuneMenu::Effects=v("effects");RuneMenu::Difficulty=v("difficulty");
   RuneHud::Enabled=v("hudStyle")!=0;
+  if(game&&game->packages&&!commandline->HasArg("","--language")){
+   static const char* const kLangCodes[]={"","int","det","frt","itt","est"};
+   int langIdx=std::clamp(v("language"),0,5);
+   std::string targetLang=langIdx>0?std::string(kLangCodes[langIdx]):game->packages->GetIniValue("System","Engine.Engine","Language","int");
+   if(targetLang.empty())targetLang="int";
+   if(!StrTools::equals_ignore_case(game->packages->GetLanguage(),targetLang))
+    game->packages->SetLanguage(targetLang);
+  }
   RuneView::FieldOfView=v("fov");RuneView::AutomaticAspect=v("wideView");RunePhysics::RequestedMode=commandline->GetArgInt("","--rune-physics",v("physics"));RuneKick::Enabled=true;RuneBash::Enabled=true;RuneBloodlust::Enabled=true;RuneBloodlust::AllowNormal=true;RuneDualWield::Enabled=true;RuneTactics::Enabled=true;RuneVisualEffects::Enabled=v("fireEffects");RuneVisualEffects::CinematicPost=v("cinematicPost")!=0;RuneVisualEffects::TaaEnabled=v("taa")!=0;RuneFeedback::CombatImpactMode=v("combatImpact");RuneFeedback::ParryEnabled=v("perfectParry")!=0;RuneVisualEffects::LockOnEnabled=v("targetLock")!=0;RuneGore::Enabled=v("gore");RuneSnow::Mode=v("snow")-1;GameFeedback::SetEnabled(v("rumble")!=0);
   if(comparing){VisualComparison::RequestedMode=0;VisualComparison::RequestedClarity=0;VisualComparison::RequestedWorldFeatures=v("environment")|(v("hrtf")<<3);VisualComparison::RequestedTexturePack=0;RuneVisualEffects::Enabled=false;RuneVisualEffects::CinematicPost=false;RuneVisualEffects::TaaEnabled=false;RuneGore::Enabled=false;RuneSnow::Mode=RuneSnow::Original;}
   if(fullscreen!=(v("fullscreen")!=0)){game->window->ToggleWindowFullscreen(fullscreen?Size(1280,800):Size(game->window->GetNativePixelWidth(),game->window->GetNativePixelHeight()));fullscreen=v("fullscreen")!=0;}
  }
- void change(const std::string& key,int value){if(hostControlled(key))return;comparing=false;auto& s=get(key);int prev=s.value;s.value=std::clamp(value,s.minimum,s.maximum);if(key=="soundRemaster")message="Restart Open Rune to apply the sound effects setting.";if(key=="water"&&(prev==3||s.value==3))message="Restart Open Rune after switching to or from Crest water.";apply();save();LogMessage("DESKTOP_SETTING "+key+"="+std::to_string(s.value));}
+ void change(const std::string& key,int value){if(hostControlled(key))return;comparing=false;auto& s=get(key);int prev=s.value;s.value=std::clamp(value,s.minimum,s.maximum);if(key=="soundRemaster")message="Restart Open Rune to apply the sound effects setting.";if(key=="water"&&(prev==3||s.value==3))message="Restart Open Rune after switching to or from Crest water.";if(key=="language")message="Restart Open Rune to apply the language setting.";apply();save();LogMessage("DESKTOP_SETTING "+key+"="+std::to_string(s.value));}
  void open(){RuneMenu::Open=true;RuneMenu::Covered=true;if(game->NetworkFocusLost)game->NetworkFocusLost();go("home");}
  void close(){if(title&&!RuneMultiplayer::Active)return;RuneMenu::Open=false;RuneMenu::Covered=false;game->viewport->bShowWindowsMouse()=false;game->window->LockCursor();}
  void ask(const std::string& str,std::function<void()> action,const std::string& label="Confirm"){

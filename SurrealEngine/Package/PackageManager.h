@@ -89,6 +89,9 @@ public:
 	std::string GetVideoFilename(const std::string& name);
 
 	std::string Localize(NameString packageName, const NameString& sectionName, const NameString& keyName, const int index = 0);
+	const std::string& GetLanguage() const { return languageExtension; }
+	void SetLanguage(const std::string& lang);
+	Array<std::string> GetInstalledLanguages() const;
 
 	Array<IntObject>& GetIntObjects(const NameString& metaclass);
 	const Array<std::string>& GetMaps() const { return maps; }

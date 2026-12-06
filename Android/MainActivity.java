@@ -338,6 +338,7 @@ public class MainActivity extends SDLActivity implements RuneMenuView.Host, Rune
     private void applySettings(String changed) {
         if(changed.equals("soundRemaster")&&menu!=null)menu.setNotice("Restart Open Rune to apply the sound effects setting.");
         if(changed.equals("water")&&menu!=null)menu.setNotice("Restart Open Rune after switching to or from Crest water.");
+        if(changed.equals("language")&&menu!=null)menu.setNotice("Restart Open Rune to apply the language setting.");
         // Comparison is temporary. Never overwrite saved effect selections.
         boolean original=options.comparing;
         nativeSetEnhanced(!original&&options.get("bloom")!=0);
@@ -814,6 +815,13 @@ public class MainActivity extends SDLActivity implements RuneMenuView.Host, Rune
         if(getIntent().getBooleanExtra("physicsRepeat",false)&&getIntent().hasExtra("saveTest")&&getIntent().getIntExtra("frames",0)>0)args.add("--physics-repeat");
         if(getIntent().getBooleanExtra("physicsPlayground",false)&&getIntent().hasExtra("saveTest")){args.add("--physics-playground");args.add("--physics-captures="+new File(getFilesDir(),"physics-stage").getAbsolutePath());}
         args.add("--sound-remaster="+getIntent().getIntExtra("soundRemaster",options==null?0:options.get("soundRemaster")));
+        String langArg=getIntent().getStringExtra("language");
+        if(langArg==null&&options!=null&&options.get("language")>0) {
+            String[] langCodes={"","int","det","frt","itt","est"};
+            int idx=options.get("language");
+            if(idx>0&&idx<langCodes.length) langArg=langCodes[idx];
+        }
+        if(langArg!=null&&!langArg.isEmpty()) args.add("--language="+langArg);
         args.add("--snow="+(options!=null?(options.comparing?-2:options.get("snow")-1):-1));
         args.add("--rune-effects="+(options!=null?options.get("fireEffects"):1));
         if(getIntent().getBooleanExtra("effectsProbe",false)&&getIntent().hasExtra("saveTest"))args.add("--probe-effects");

@@ -36,9 +36,10 @@ final class RuneCrashReporter {
     private static File[] candidateDirs(Context context) {
         File ext = context.getExternalFilesDir(null);
         File internal = context.getFilesDir();
+        File cfg = new File(internal, "config/SurrealEngine");
         return ext != null
-            ? new File[]{ext, new File(ext, "Saves"), internal, new File(internal, "Saves"), new File(internal, "SurrealEngine")}
-            : new File[]{internal, new File(internal, "Saves"), new File(internal, "SurrealEngine")};
+            ? new File[]{cfg, ext, new File(ext, "Saves"), internal, new File(internal, "Saves"), new File(internal, "SurrealEngine")}
+            : new File[]{cfg, internal, new File(internal, "Saves"), new File(internal, "SurrealEngine")};
     }
 
     static File reportFile(Context context) {
@@ -121,12 +122,23 @@ final class RuneCrashReporter {
         clearPendingCrash(context);
         String crash = readCrashReport(context);
         boolean hasCrash = !crash.isEmpty();
+        String logTail = "";
+        if (!hasCrash) {
+            File nativeLog = new File(context.getFilesDir(), "native-run.log");
+            if (nativeLog.isFile() && nativeLog.length() > 0) {
+                try {
+                    byte[] raw = java.nio.file.Files.readAllBytes(nativeLog.toPath());
+                    int start = Math.max(0, raw.length - 1500);
+                    logTail = new String(raw, start, raw.length - start, StandardCharsets.UTF_8).trim();
+                } catch (Throwable ignored) {}
+            }
+        }
 
         // Also copy full report to clipboard so users can paste the complete log if needed.
-        if (hasCrash) {
+        if (hasCrash || !logTail.isEmpty()) {
             try {
                 ClipboardManager cm = (ClipboardManager) context.getSystemService(Context.CLIPBOARD_SERVICE);
-                if (cm != null) cm.setPrimaryClip(ClipData.newPlainText("Open Rune Crash Report", crash));
+                if (cm != null) cm.setPrimaryClip(ClipData.newPlainText("Open Rune Crash Report", hasCrash ? crash : logTail));
             } catch (Throwable ignored) {}
         }
 
@@ -142,6 +154,8 @@ final class RuneCrashReporter {
                 ? crash.substring(0, 1500) + "\n... (truncated; full report copied to clipboard)\n"
                 : crash;
             body.append("## Crash Report (`last-crash.txt`)\n```\n").append(trimmed).append("\n```\n");
+        } else if (!logTail.isEmpty()) {
+            body.append("## Recent Engine Log (`native-run.log`)\n```\n").append(logTail).append("\n```\n");
         }
 
         try {

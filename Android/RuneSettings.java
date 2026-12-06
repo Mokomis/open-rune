@@ -72,6 +72,7 @@ final class RuneSettings {
         add("playerNames","Player names","Show names above players and bots. Team markers stay visible when names are hidden. The scoreboard always shows names and bot labels.",SWITCH,1);
         add("networkSmoothing","Network smoothing","Adaptive smooths remote movement against packet jitter with a bounded buffer. Local controls stay responsive; gameplay remains server controlled.",new String[]{"Original","Adaptive"},1);
         add("hud","HUD style","Themed meters with independently saved positions and sizes.",new String[]{"Original","Open Rune"},1);
+        add("language","Game language","Selects the language for Rune's in-game text and localized audio packages (requires matching game files, e.g. GOG German). Auto uses Language= from System/Rune.ini. Restart Open Rune to apply.",new String[]{"Auto (Rune.ini)","English (int)","Deutsch (det)","Français (frt)","Italiano (itt)","Español (est)"},0);
         add("physics","Physics mode","Standard uses energetic articulated bodies, recoverable knockdowns, hit reactions and throwable props. Cinematic softens forces. Legacy uses original gameplay physics. Bosses and scripted scenes stay protected. Multiplayer follows host rules.",PHYSICS,PHYSICS_DEFAULT);
         add("kick","Combat kicks","F / right-stick click. Raised shields absorb damage and most knockback.",SWITCH,1);
         add("bash","Shield bash","Double-tap Block. Brief stagger and small shove; raised shields counter it.",SWITCH,1);

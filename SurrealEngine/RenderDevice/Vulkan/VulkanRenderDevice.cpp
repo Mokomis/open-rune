@@ -81,7 +81,6 @@ VulkanRenderDevice::VulkanRenderDevice(Widget* InViewport)
 		deviceBuilder.OptionalRayQuery();
 		deviceBuilder.Surface(surface);
 		deviceBuilder.RequireExtension(VK_EXT_DESCRIPTOR_INDEXING_EXTENSION_NAME);
-		deviceBuilder.RequireExtension(VK_KHR_SAMPLER_MIRROR_CLAMP_TO_EDGE_EXTENSION_NAME);
 		deviceBuilder.SelectDevice(VkDeviceIndex);
 		Device = deviceBuilder.Create(surface->Instance);
 
@@ -166,8 +165,13 @@ VulkanRenderDevice::VulkanRenderDevice(Widget* InViewport)
 			AlternateBuffers = std::make_unique<BufferManager>(this);
 		LogMessage("RUNE_VULKAN_OVERLAP enabled=" + std::to_string(OverlapFrames));
         if(WantsCrestWaterInit()) {
-            Crest=std::make_unique<CrestWater>(Device.get());
-            LogMessage("RUNE_CREST_NATIVE initialized=1 version=4.23.0 fft=128 cascades=16 unity_runtime=0");
+            try {
+                Crest=std::make_unique<CrestWater>(Device.get());
+                LogMessage("RUNE_CREST_NATIVE initialized=1 version=4.23.0 fft=128 cascades=16 unity_runtime=0");
+            } catch (const std::exception& e) {
+                Crest.reset();
+                LogMessage(std::string("RUNE_CREST_NATIVE initialized=0 fallback=enhanced reason=") + e.what());
+            }
         }
 		Shaders.reset(new ShaderManager(this));
 		Uploads.reset(new UploadManager(this));

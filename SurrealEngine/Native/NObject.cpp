@@ -1695,7 +1695,7 @@ void NObject::AllObjects_DeusEx(UObject* Self, UObject* BaseClass, UObject*& Act
 
 void NObject::GetLanguage(std::string& ReturnValue)
 {
-	ReturnValue = "en"; // Is this correct?
+	ReturnValue = (engine && engine->packages) ? engine->packages->GetLanguage() : "int";
 }
 
 void NObject::GetConfigString_Nerf(const std::string& section, const std::string& key, const std::string& iniName, std::string& ReturnValue)
