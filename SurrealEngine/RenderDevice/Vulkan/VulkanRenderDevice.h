@@ -192,7 +192,8 @@ private:
 	uint64_t RecordedSceneSegments = 0;
 	uint64_t DiscardedSceneColor = 0;
 	uint64_t DiscardedSceneDepth = 0;
-    bool ScenePassDeferred = false;
+	bool ScenePassDeferred = false;
+	bool ScenePassActive = false;
     vec4 DeferredScreenClear;
     void ResumeScenePass();
     void BeginShadowPass(bool continuation);

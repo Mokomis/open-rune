@@ -459,10 +459,13 @@ void VulkanRenderDevice::BeginSceneSegment(bool continuation)
 		if (continuation) commands->setViewport(0, 1, &viewportdesc);
 	}
 	ScenePassDeferred = false;
+	ScenePassActive = true;
 }
 
 void VulkanRenderDevice::EndSceneSegment(bool final)
 {
+	if (!ScenePassActive && !RecordedScene && !DrawingShadow && !WaterReflectionActive)
+		return;
 	auto* commands = Commands->GetDrawCommands();
 	if (RecordedScene)
 	{
@@ -487,6 +490,7 @@ void VulkanRenderDevice::EndSceneSegment(bool final)
 		++RecordedSceneSegments;
 	}
 	commands->endRenderPass();
+	ScenePassActive = false;
 }
 
 void VulkanRenderDevice::FlushDrawBatchAndWait()
@@ -523,6 +527,21 @@ void VulkanRenderDevice::ResumeScenePass()
 
 void VulkanRenderDevice::Unlock(bool Blit)
 {
+	struct UnlockGuard
+	{
+		VulkanRenderDevice* self;
+		~UnlockGuard()
+		{
+			self->HitQueryStack.clear();
+			self->HitQueries.clear();
+			self->HitBuffer.clear();
+			self->HitData = nullptr;
+			self->HitSize = nullptr;
+			self->ScenePassActive = false;
+			self->ScenePassDeferred = false;
+			self->IsLocked = false;
+		}
+	} unlockGuard{ this };
     if (ScenePassDeferred) StartScenePass();
 	DrawBatch(Commands->GetDrawCommands());
 	EndSceneSegment(true);

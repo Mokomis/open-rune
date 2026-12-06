@@ -32,7 +32,7 @@ final class RuneHostBots implements AutoCloseable {
             if(removed||closed)return;
             Class<?> type=Class.forName("org.runeclassic.port.RuneBotService$Bot"+(component+1));
             Intent intent=new Intent(context,type).putExtra("directory",root.getAbsolutePath()).putExtra("invitation",invitation.getAbsolutePath());
-            bound=context.bindService(intent,this,Context.BIND_AUTO_CREATE|Context.BIND_IMPORTANT);
+            bound=context.bindService(intent,this,Context.BIND_AUTO_CREATE|Context.BIND_IMPORTANT|Context.BIND_ABOVE_CLIENT);
             if(!bound)throw new IOException("Android could not start a bot process.");
         }
         void close(){

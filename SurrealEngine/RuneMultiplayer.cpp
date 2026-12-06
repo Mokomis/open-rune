@@ -2233,12 +2233,22 @@ void RunRuneMultiplayerBot(Engine& game,const std::string& invitationFile)
             // captured, otherwise sleep to the next ACK/retransmit/input deadline
             // (<=10 ms) and let arriving datagrams batch in the socket buffer.
             const auto after=nowMs();
+#ifdef __ANDROID__
+            // On mobile, multiple headless bot processes share limited CPU/thermal headroom
+            // with the local host and renderer. Sleep cleanly until a datagram arrives or the
+            // next input/transport deadline rather than waking every 2 ms per bot.
+            uint64_t waitMs=joined?std::clamp<uint64_t>(session.idleMs(after,33),5,33):2;
+            if(joined)waitMs=std::min<uint64_t>(waitMs,std::max<uint64_t>(5,lastInput+33>after?lastInput+33-after:5));
+            UdpSocket* waitList[1]={&socket};
+            UdpSocket::waitAny(waitList,waitMs*1000);
+#else
             uint64_t waitMs=botActivity?2:std::clamp<uint64_t>(session.idleMs(after,10),2,10);
             // Joining receives a reliable bootstrap burst; keep the 2 ms drain until joined
             // (a 10 ms wait measured transmit timeouts there, none afterwards).
             if(joined)waitMs=std::min<uint64_t>(waitMs,std::max<uint64_t>(2,lastInput+20>after?lastInput+20-after:0));
             else waitMs=2;
             networkPause(unsigned(waitMs));
+#endif
         }
     }
     require(worlds>0,"bot received no world");

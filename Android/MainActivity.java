@@ -747,7 +747,7 @@ public class MainActivity extends SDLActivity implements RuneMenuView.Host, Rune
         if(getIntent().hasExtra("msaa"))options.items.get("aa").value=Math.max(0,Math.min(2,getIntent().getIntExtra("msaa",2)));
         if(getIntent().hasExtra("pacing"))options.items.get("pacing").value=getIntent().getIntExtra("pacing",1)!=0?1:0;
         beginAutoTune();
-        super.onCreate(state);RuneCrashReporter.install(this);getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        super.onCreate(state);RuneCrashReporter.install(this);getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);applyImmersiveFullscreen();
         if(getIntent().hasExtra("aspectPreview")) {
             // App-only layout diagnostic: never change Android display settings.
             float aspect=getIntent().getFloatExtra("aspectPreview",0);
@@ -787,8 +787,36 @@ public class MainActivity extends SDLActivity implements RuneMenuView.Host, Rune
         mLayout.removeCallbacks(textureInstallCheck);
         controlsVisible=false;if(rumble!=null)rumble.foreground(false);if(hud!=null){hud.removeCallbacks(updateHud);hud.suspend();}if(fpsLabel!=null)fpsLabel.removeCallbacks(updateStatus);releaseKeys();nativeMenuSetting(0,1);super.onPause();
     }
-    @Override protected void onResume(){super.onResume();mLayout.removeCallbacks(textureInstallCheck);if(pendingTextureQuality>0)mLayout.postDelayed(textureInstallCheck, 1000);applyRefreshRate();controlsVisible=true;nativeMenuSetting(0,menuOpen?1:0);if(fpsLabel!=null){fpsLabel.removeCallbacks(updateStatus);fpsLabel.post(updateStatus);}if(hud!=null){hud.removeCallbacks(updateHud);hud.post(updateHud);}if(rumble!=null)rumble.foreground(hasWindowFocus());syncFeedback();}
-    @Override public void onWindowFocusChanged(boolean focus){if(!focus)releaseKeys();super.onWindowFocusChanged(focus);if(rumble!=null)rumble.foreground(focus&&controlsVisible);syncFeedback();}
+    private void applyImmersiveFullscreen() {
+        android.view.Window window = getWindow();
+        if (window == null) return;
+        if (android.os.Build.VERSION.SDK_INT >= 28) {
+            WindowManager.LayoutParams lp = window.getAttributes();
+            lp.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+            window.setAttributes(lp);
+        }
+        if (android.os.Build.VERSION.SDK_INT >= 30) {
+            window.setDecorFitsSystemWindows(false);
+            android.view.WindowInsetsController controller = window.getInsetsController();
+            if (controller != null) {
+                controller.hide(android.view.WindowInsets.Type.statusBars() | android.view.WindowInsets.Type.navigationBars());
+                controller.setSystemBarsBehavior(android.view.WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+            }
+        } else {
+            View decor = window.getDecorView();
+            if (decor != null) {
+                decor.setSystemUiVisibility(
+                    View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                    | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                    | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                    | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                    | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                    | View.SYSTEM_UI_FLAG_FULLSCREEN);
+            }
+        }
+    }
+    @Override protected void onResume(){super.onResume();applyImmersiveFullscreen();mLayout.removeCallbacks(textureInstallCheck);if(pendingTextureQuality>0)mLayout.postDelayed(textureInstallCheck, 1000);applyRefreshRate();controlsVisible=true;nativeMenuSetting(0,menuOpen?1:0);if(fpsLabel!=null){fpsLabel.removeCallbacks(updateStatus);fpsLabel.post(updateStatus);}if(hud!=null){hud.removeCallbacks(updateHud);hud.post(updateHud);}if(rumble!=null)rumble.foreground(hasWindowFocus());syncFeedback();}
+    @Override public void onWindowFocusChanged(boolean focus){if(!focus)releaseKeys();super.onWindowFocusChanged(focus);if(focus)applyImmersiveFullscreen();if(rumble!=null)rumble.foreground(focus&&controlsVisible);syncFeedback();}
     @Override protected void onDestroy(){if(discovery!=null)discovery.close();if(hosting!=null)hosting.stop();if(rumble!=null)rumble.close();if(controller!=null)controller.close();super.onDestroy();android.os.Process.killProcess(android.os.Process.myPid());}
     @Override protected String[] getArguments() {
         ArrayList<String> args=new ArrayList<>();

@@ -24,6 +24,7 @@ public final class RuneHostService extends Service {
     private boolean loaded,started,stopping,finished;
     private String state="starting",message="Preparing the match…";
     private PowerManager.WakeLock wake;
+    private Object perfHintSession;
     private final IBinder binder=new Binder();
     @Override public IBinder onBind(Intent intent){return binder;}
     private void publish(){
@@ -45,6 +46,9 @@ public final class RuneHostService extends Service {
             });}catch(Exception|LinkageError e){message="Match ready, but discovery could not start: "+e.getMessage();}
         }
         if(state.equals("ready")&&bots!=null)bots.tick(discovery==null?"":discovery.key);
+        if(Build.VERSION.SDK_INT>=31&&perfHintSession instanceof PerformanceHintManager.Session){
+            try{((PerformanceHintManager.Session)perfHintSession).reportActualWorkDuration(14_000_000L);}catch(Throwable ignored){}
+        }
         publish();handler.postDelayed(this,1000);
     }};
     @Override public int onStartCommand(Intent intent,int flags,int startId){
@@ -83,7 +87,23 @@ public final class RuneHostService extends Service {
             handler.post(pulse);
             new Thread(()->{
                 android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_URGENT_DISPLAY);
+                if(Build.VERSION.SDK_INT>=31){
+                    try{
+                        PerformanceHintManager phm=getSystemService(PerformanceHintManager.class);
+                        if(phm!=null){
+                            // Request a 16.67 ms (60 Hz) real-time scheduling hint so OEM governors
+                            // (such as HyperOS / MediaTek) keep the local host thread on fast cores.
+                            PerformanceHintManager.Session s=phm.createHintSession(new int[]{android.os.Process.myTid()},16_666_667L);
+                            perfHintSession=s;
+                            if(s!=null)s.reportActualWorkDuration(14_000_000L);
+                        }
+                    }catch(Throwable ignored){}
+                }
                 int code=nativeRun(getFilesDir().getAbsolutePath(),session.getAbsolutePath(),args);
+                if(Build.VERSION.SDK_INT>=31&&perfHintSession instanceof PerformanceHintManager.Session){
+                    try{((PerformanceHintManager.Session)perfHintSession).close();}catch(Throwable ignored){}
+                    perfHintSession=null;
+                }
                 String error=nativeError();
                 handler.post(()->finishHost(code==0?"stopped":"error",code==0?"Hosting stopped":error.isEmpty()?"Could not start the match. Check game files and selected maps.":error));
             },"RuneHost").start();

@@ -65,10 +65,16 @@ void CommandBufferManager::WaitForTransfer()
 
 		VkResult result = vkWaitForFences(renderer->Device.get()->device, 1, &RenderFinishedFence->fence, VK_TRUE, std::numeric_limits<uint64_t>::max());
 		if (result != VK_SUCCESS)
-			throw std::runtime_error("vkWaitForFences failed");
+		{
+			TransferCommands.reset();
+			throw std::runtime_error("vkWaitForFences failed (result=" + std::to_string(result) + ")");
+		}
 		result = vkResetFences(renderer->Device.get()->device, 1, &RenderFinishedFence->fence);
 		if (result != VK_SUCCESS)
-			throw std::runtime_error("vkResetFences failed");
+		{
+			TransferCommands.reset();
+			throw std::runtime_error("vkResetFences failed (result=" + std::to_string(result) + ")");
+		}
 
 		TransferCommands.reset();
 	}
@@ -226,7 +232,15 @@ void CommandBufferManager::WaitForPending()
 	auto start = std::chrono::steady_clock::now();
 	VkResult result = vkWaitForFences(renderer->Device->device, 1, &RenderFinishedFence->fence, VK_TRUE, std::numeric_limits<uint64_t>::max());
 	if (result != VK_SUCCESS)
-		throw std::runtime_error("vkWaitForFences failed");
+	{
+		// Clear pending state so a fence failure does not wedge subsequent frames or map flushes.
+		SubmissionPending = false;
+		PendingDrawCommands.reset();
+		PendingTransferCommands.reset();
+		PendingDeleteList.reset();
+		vkResetFences(renderer->Device->device, 1, &RenderFinishedFence->fence);
+		throw std::runtime_error("vkWaitForFences failed (result=" + std::to_string(result) + ")");
+	}
 	double fenceMs = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now()-start).count();
 	double gpuMs[4] = {};
 	bool gpuSample = false;
