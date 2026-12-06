@@ -10,6 +10,39 @@ import java.util.*;
 final class RuneGameFiles {
     static final String STEAM="https://store.steampowered.com/app/210950/Rune_Classic/";
     static final String[] FOLDERS={"System","Maps","Textures","Meshes","Sounds","Music"};
+    static File portableRoot(android.content.Context ctx){
+        File ext=ctx.getExternalFilesDir(null);
+        return ext!=null?new File(ext,"portable"):null;
+    }
+    static boolean isPortable(android.content.Context ctx){
+        File ext=ctx.getExternalFilesDir(null);
+        if(ext==null)return false;
+        if(new File(ctx.getFilesDir(),"portable.txt").isFile()||new File(ext,"portable.txt").isFile())return true;
+        return ready(new File(ext,"portable/game"))&&!ready(new File(ctx.getFilesDir(),"game"));
+    }
+    static boolean setPortable(android.content.Context ctx,boolean enabled){
+        File ext=ctx.getExternalFilesDir(null);
+        File intMarker=new File(ctx.getFilesDir(),"portable.txt");
+        if(enabled){
+            if(ext==null)return false;
+            File root=new File(ext,"portable");
+            if(!root.isDirectory()&&!root.mkdirs())return false;
+            try(FileOutputStream out=new FileOutputStream(intMarker)){out.write("portable\n".getBytes(StandardCharsets.UTF_8));}catch(IOException e){return false;}
+            try(FileOutputStream out=new FileOutputStream(new File(ext,"portable.txt"))){out.write("Open Rune portable mode enabled. Remove this file to use internal storage.\n".getBytes(StandardCharsets.UTF_8));}catch(IOException ignored){}
+            return true;
+        }
+        intMarker.delete();
+        if(ext!=null)new File(ext,"portable.txt").delete();
+        return true;
+    }
+    static File gameDir(android.content.Context ctx){
+        if(isPortable(ctx)){File p=portableRoot(ctx);if(p!=null)return new File(p,"game");}
+        return new File(ctx.getFilesDir(),"game");
+    }
+    static File configDir(android.content.Context ctx){
+        if(isPortable(ctx)){File p=portableRoot(ctx);if(p!=null){File c=new File(p,"config");c.mkdirs();return c;}}
+        File c=new File(ctx.getFilesDir(),"config");c.mkdirs();return c;
+    }
     static String lower(String s){return s.toLowerCase(Locale.ROOT);}
     static File child(File parent,String name){
         File[] files=parent.listFiles();if(files!=null)for(File file:files)if(file.getName().equalsIgnoreCase(name))return file;

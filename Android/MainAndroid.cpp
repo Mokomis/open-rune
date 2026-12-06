@@ -266,6 +266,10 @@ extern "C" __attribute__((visibility("default"))) int SDL_main(int argc,char** a
 	try
 	{
 		std::string config=files+"/config";
+		for(int i=1;i<argc;i++) {
+			std::string arg=argv[i];
+			if(arg.starts_with("--config-dir=") && arg.size()>13) config=arg.substr(13);
+		}
 		Directory::create(config+"/SurrealEngine");
 		setenv("SURREALENGINE_CONFIG_DIR",config.c_str(),1);
 		RuneCrashReporter::Install(config+"/SurrealEngine");
@@ -275,6 +279,7 @@ extern "C" __attribute__((visibility("default"))) int SDL_main(int argc,char** a
 		setenv("SURREAL_ANDROID_FRAME_PACING", "1", 1);
 		for(int i=1;i<argc;i++) {
 			std::string arg=argv[i];
+			if(arg.starts_with("--config-dir=")) continue;
 			if(arg.starts_with("--android-vulkan-driver=")) {setenv("OPENRUNE_VULKAN_DRIVER",arg.substr(24).c_str(),1);continue;}
 			if(arg.starts_with("--android-native-lib-dir=")) {
 				auto libs=arg.substr(25);

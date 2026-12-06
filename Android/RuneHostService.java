@@ -75,7 +75,7 @@ public final class RuneHostService extends Service {
             publicMatch=config.discoverable=intent.getBooleanExtra("discoverable",false);
             String address=intent.getStringExtra("address");
             if(address==null||!address.matches("[0-9.]{7,15}"))throw new IllegalArgumentException("No local network address.");
-            final String[] args=config.arguments(new File(getFilesDir(),"game"),session,address);
+            final String[] args=config.arguments(RuneGameFiles.gameDir(this),session,address);
             for(String library:new String[]{"SDL2","openal","SurrealVideo","runeclassic"})System.loadLibrary(library);
             loaded=true;bots=new RuneHostBots(this,session,config.players,config.bots,publicMatch);
             wake=((PowerManager)getSystemService(POWER_SERVICE)).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK,"OpenRune:MultiplayerHost");wake.acquire();

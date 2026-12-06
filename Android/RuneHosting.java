@@ -24,7 +24,7 @@ final class RuneHosting {
     String discoveryStatus="";
     long started,lastPoll;
     RuneHosting(Activity activity,Listener listener){
-        this.activity=activity;this.listener=listener;game=new File(activity.getFilesDir(),"game");
+        this.activity=activity;this.listener=listener;game=RuneGameFiles.gameDir(activity);
         String id=activity.getSharedPreferences("multiplayer",0).getString("host","");
         if(id.matches("[0-9a-f-]{36}")){
             session=new File(activity.getFilesDir(),"multiplayer/host/"+id);readState();

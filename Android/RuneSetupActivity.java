@@ -15,11 +15,11 @@ import java.util.*;
 
 /** Runs without SDL or game data; only the system picker receives folder access. */
 public final class RuneSetupActivity extends Activity {
-    private TextView status;private Button choose,buy;private boolean copying,launched;
+    private TextView status;private Button choose,buy,portableBtn;private boolean copying,launched;
     private static final int PICK=410;
     @Override public void onCreate(Bundle state){
         super.onCreate(state);getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        if(RuneGameFiles.ready(new File(getFilesDir(),"game"))){launch();return;}
+        if(RuneGameFiles.ready(RuneGameFiles.gameDir(this))){launch();return;}
         FrameLayout backdrop=new FrameLayout(this);backdrop.setBackgroundColor(0xff101314);
         try(InputStream in=getAssets().open("menu-background.png")){Bitmap image=BitmapFactory.decodeStream(in);if(image!=null)backdrop.setBackground(new BitmapDrawable(getResources(),image));}catch(IOException ignored){}
         ScrollView scroll=new ScrollView(this);scroll.setFillViewport(true);scroll.setBackgroundColor(0xcc101314);backdrop.addView(scroll,new FrameLayout.LayoutParams(-1,-1));
@@ -30,8 +30,25 @@ public final class RuneSetupActivity extends Activity {
         buy=button(content,"Buy Rune Classic on Steam",()->{
             try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(RuneGameFiles.STEAM)));}catch(ActivityNotFoundException e){status.setText("No browser is available. Visit store.steampowered.com/app/210950");}
         });
-        status=text(content,"On Android, copy your Rune Classic folder to this device first, then select it here. It must contain System, Maps, Textures, Meshes, Sounds and Music.\n\nRequired files are copied into Open Rune's private storage. Original files and saves stay unchanged.",15,0xffbbb9af);
+        portableBtn=button(content,"",()->togglePortable());
+        status=text(content,"",15,0xffbbb9af);
+        updateStorageUi();
         setContentView(backdrop);
+    }
+    private void updateStorageUi(){
+        boolean port=RuneGameFiles.isPortable(this);
+        portableBtn.setText(port?"Storage: Portable (Android/data/org.runeclassic.port/files/portable)":"Storage: Standard (App internal) - tap for Portable mode");
+        status.setText(port
+            ?"Portable mode active: game files, saves and config will be stored in Android/data/org.runeclassic.port/files/portable so you can access or back them up easily.\n\nCopy your Rune Classic folder to this device first, then select it above."
+            :"On Android, copy your Rune Classic folder to this device first, then select it here. It must contain System, Maps, Textures, Meshes, Sounds and Music.\n\nRequired files are copied into Open Rune's private storage. Original files and saves stay unchanged.");
+    }
+    private void togglePortable(){
+        if(copying)return;
+        if(!RuneGameFiles.setPortable(this,!RuneGameFiles.isPortable(this))){
+            status.setText("External storage is not writable on this device. Using standard app storage.");
+            return;
+        }
+        updateStorageUi();
     }
     private int dp(int n){return Math.round(n*getResources().getDisplayMetrics().density);}
     private TextView text(LinearLayout parent,String value,int size,int color){TextView t=new TextView(this);t.setText(value);t.setTextSize(size);t.setTextColor(color);t.setTypeface(Typeface.create("sans-serif",Typeface.NORMAL));t.setPadding(0,dp(6),0,dp(10));parent.addView(t);return t;}
@@ -55,13 +72,14 @@ public final class RuneSetupActivity extends Activity {
     }
     @Override public void onActivityResult(int request,int result,Intent data){
         super.onActivityResult(request,result,data);if(request!=PICK||result!=RESULT_OK||data==null||data.getData()==null)return;
-        if(copying)return;copying=true;choose.setEnabled(false);buy.setEnabled(false);status.setText("Preparing to copy game files…");
+        if(copying)return;copying=true;choose.setEnabled(false);buy.setEnabled(false);if(portableBtn!=null)portableBtn.setEnabled(false);status.setText("Preparing to copy game files…");
         Uri tree=data.getData();
         new Thread(()->{
             File stage=null;String error=null;
             try{
-                File destination=new File(getFilesDir(),"game");if(destination.exists())throw new IOException("Open Rune's data folder already exists and was left unchanged. The existing files need repair before a new import.");
-                stage=java.nio.file.Files.createTempDirectory(getFilesDir().toPath(),"rune-import-").toFile();
+                File destination=RuneGameFiles.gameDir(this);if(destination.exists())throw new IOException("Open Rune's data folder already exists and was left unchanged. The existing files need repair before a new import.");
+                File parentDir=destination.getParentFile();if(parentDir!=null)parentDir.mkdirs();
+                stage=java.nio.file.Files.createTempDirectory(parentDir.toPath(),"rune-import-").toFile();
                 List<Document> roots=children(tree,DocumentsContract.getTreeDocumentId(tree));
                 int count=0;
                 for(String folder:RuneGameFiles.FOLDERS){
@@ -83,7 +101,7 @@ public final class RuneSetupActivity extends Activity {
                 if(destination.exists()||!stage.renameTo(destination))throw new IOException("Could not finish the import. Existing files were left unchanged.");stage=null;
             }catch(Exception e){error=e.getMessage()==null?"Could not import the selected game files.":e.getMessage();}
             finally{if(stage!=null)try{RuneGameFiles.removeStage(stage);}catch(IOException ignored){}}
-            final String failure=error;runOnUiThread(()->{copying=false;if(isFinishing()||isDestroyed())return;if(failure==null)launch();else{status.setText(failure);choose.setEnabled(true);buy.setEnabled(true);}});
+            final String failure=error;runOnUiThread(()->{copying=false;if(isFinishing()||isDestroyed())return;if(failure==null)launch();else{status.setText(failure);choose.setEnabled(true);buy.setEnabled(true);if(portableBtn!=null)portableBtn.setEnabled(true);}});
         },"Rune game-file import").start();
     }
     @Override public void onBackPressed(){if(copying)Toast.makeText(this,"Please wait for the game-file import to finish.",Toast.LENGTH_SHORT).show();else super.onBackPressed();}

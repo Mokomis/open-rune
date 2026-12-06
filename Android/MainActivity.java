@@ -94,7 +94,7 @@ public class MainActivity extends SDLActivity implements RuneMenuView.Host, Rune
     private int pendingTextureQuality;
 
     @Override public void selectTextureArtwork(int quality) {
-        File game = new File(getFilesDir(), "game");
+        File game = RuneGameFiles.gameDir(MainActivity.this);
         if (quality == 0 || RuneTexturePack.ready(game)) {
             pendingTextureQuality = 0;
             options.set("texturePack", quality);
@@ -116,7 +116,7 @@ public class MainActivity extends SDLActivity implements RuneMenuView.Host, Rune
     private final Runnable textureInstallCheck = new Runnable() {
         @Override public void run() {
             if (pendingTextureQuality == 0 || getIntent().hasExtra("saveTest")) return;
-            File game = new File(getFilesDir(), "game");
+            File game = RuneGameFiles.gameDir(MainActivity.this);
             if (RuneTexturePack.ready(game)) {
                 int quality = pendingTextureQuality;
                 pendingTextureQuality = 0;
@@ -156,7 +156,7 @@ public class MainActivity extends SDLActivity implements RuneMenuView.Host, Rune
     }
     @Override public String textureInstallStatus() {
         if (!textureInstallStatus.isEmpty()) return textureInstallStatus;
-        return RuneTexturePack.ready(new File(getFilesDir(), "game")) ? "" : "Choose WIP 2× or WIP 4× to download.";
+        return RuneTexturePack.ready(RuneGameFiles.gameDir(this)) ? "" : "Choose WIP 2× or WIP 4× to download.";
     }
     @Override protected void onActivityResult(int request,int result,android.content.Intent data){
         super.onActivityResult(request,result,data);
@@ -707,7 +707,7 @@ public class MainActivity extends SDLActivity implements RuneMenuView.Host, Rune
     @Override protected String[] getLibraries(){return new String[]{"SDL2","openal","SurrealVideo","runeclassic"};}
     @Override public void setOrientationBis(int width,int height,boolean resizable,String hint){super.setOrientationBis(width,height,resizable,getIntent().getBooleanExtra("reverseLandscape",false)?"LandscapeRight":"LandscapeLeft LandscapeRight");}
     private void syncExternalMaps(){
-        File ext=getExternalFilesDir("Maps");File dstDir=new File(getFilesDir(),"game/Maps");
+        File ext=getExternalFilesDir("Maps");File dstDir=new File(RuneGameFiles.gameDir(this),"Maps");
         if(ext==null||!ext.isDirectory()||!dstDir.isDirectory())return;
         File[] files=ext.listFiles();if(files==null)return;
         byte[] buf=new byte[65536];
@@ -995,7 +995,8 @@ public class MainActivity extends SDLActivity implements RuneMenuView.Host, Rune
         if(getIntent().getBooleanExtra("traceCombat",false)) args.add("--trace-rune-combat");
         if(getIntent().getBooleanExtra("enemyClearLane",false)) args.add("--probe-enemy-clear-lane");
         if(getIntent().getBooleanExtra("endurance",false)) args.add("--probe-endurance");
-        args.add(new File(getFilesDir(),"game").getAbsolutePath());
+        if(RuneGameFiles.isPortable(this))args.add("--config-dir="+RuneGameFiles.configDir(this).getAbsolutePath());
+        args.add(RuneGameFiles.gameDir(this).getAbsolutePath());
         return args.toArray(new String[0]);
     }
 }
