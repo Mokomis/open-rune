@@ -542,10 +542,12 @@ void Engine::Run()
         }
 #endif
         bool menuOpen=titleIdle || RuneMenu::Open.load();
-        if (!menuOpen && LaunchInfo.IsRune() && RuneDesktopMenu::Enabled(*this) && console &&
-            console->HasProperty("bUWindowActive") && console->GetBool("bUWindowActive"))
+        if (!menuOpen && LaunchInfo.IsRune() && RuneDesktopMenu::Enabled(*this))
         {
-            CallEvent(console, "CloseUWindow");
+            if (console && console->HasProperty("bUWindowActive") && console->GetBool("bUWindowActive"))
+                CallEvent(console, "CloseUWindow");
+            if (viewport && viewport->Actor() && viewport->Actor()->RendMap() == 0)
+                viewport->Actor()->RendMap() = 5; // REN_DynLight; RuneHUD returns early when RendMap == 0
         }
         if(menuOpen != menuWasOpen) {
             if(viewport->Actor()) {
@@ -1825,6 +1827,8 @@ void Engine::PossessSavedPlayer()
 
 	viewport->Actor() = pawn;
 	viewport->Actor()->Player() = viewport;
+	if (pawn->RendMap() == 0)
+		pawn->RendMap() = 5; // REN_DynLight (UE1 UViewport default)
 	// Rune Possess runs ClientRestart, resetting saved movement, animation and
 	// script state. A saved pawn already owns those; only reconnect its viewport.
 	if (!LaunchInfo.IsRune()) CallEvent(viewport->Actor(), EventName::Possess);
@@ -2028,6 +2032,8 @@ UPlayerPawn* Engine::LoginPlayerConnection(UPlayer* connection, const UnrealURL&
 	// Retain distinct ownership even without a local viewport.
     connection->Actor() = pawn;
     pawn->Player() = connection;
+    if (pawn->RendMap() == 0)
+        pawn->RendMap() = 5; // REN_DynLight (UE1 UViewport default; RuneHUD skips drawing when RendMap == 0)
     CallEvent(pawn, EventName::Possess);
 
 	// Transfer travel actors to the new map
@@ -2451,6 +2457,10 @@ std::string Engine::ConsoleCommand(UObject* context, const std::string& commandl
 		// "mpgameplay"
 		// "mpinstall"
 		return "mpgameplay";
+	}
+	else if (command == "language")
+	{
+		return packages ? packages->GetLanguage() : std::string("int");
 	}
 	else if (command == "os")
 	{
