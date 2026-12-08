@@ -10,6 +10,7 @@ add("wideView","Widescreen framing","Automatic preserves vertical visibility as 
 add("bloom","Bloom & color","Subtle highlight glow and warmer color tuning.",{"Original","Enhanced"},1,0,1);
 add("cinematicPost","Cinematic post-processing","ACES filmic tone mapping, screen-space god rays, subtle vignette, and underwater caustics in Remastered lighting.",{"Off","On"},1,0,1);
 add("fireEffects","Fire & combat effects","Fuller flames, rising embers and motion-aligned sparks, debris and blood droplets. Includes outdoor breath for living characters. Cosmetic only, with a shared particle budget.",{"Original","Enhanced"},1,0,1);
+add("smoothAnimation","Smooth animation","Cubic 60/120 FPS skeletal interpolation, seamless 8-way locomotion transitions, subtle torso banking lean, dual-wield stance polish, and continuous 3D weapon trails. Visual only.",{"Original","Enhanced"},1,0,1);
 add("gore","Gore presentation","Enhanced adds cosmetic tumbling fragments, wound shading, impact blood and corpse settling. Pickupable limbs and match rules stay unchanged.",{"Original","Enhanced"},1,0,1);
 add("snow","Weather override","Automatic follows changing outdoor weather; multiplayer follows the host. Always Off disables precipitation. Other choices force local snow or Nordic rain without changing anyone else. Roofs provide shelter.",{"Automatic","Always Off","Light Snow","Heavy Snow","Nordic Rain"},0,0,4);
 add("sharp","Adaptive sharpening","Restores fine contrast while limiting bright edge halos.",{"Off","Low","Medium","High"},1,0,3);

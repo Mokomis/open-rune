@@ -378,6 +378,7 @@ public class MainActivity extends SDLActivity implements RuneMenuView.Host, Rune
         nativeMenuSetting(14,1);
         nativeMenuSetting(15,1);nativeMenuSetting(21,1);
         nativeMenuSetting(16,original?0:options.get("fireEffects"));
+        nativeMenuSetting(34,original?0:options.get("smoothAnimation"));
         nativeMenuSetting(28,original?0:options.get("cinematicPost"));
         nativeMenuSetting(29,options.get("combatImpact"));
         nativeMenuSetting(30,original?0:options.get("taa"));
@@ -852,6 +853,7 @@ public class MainActivity extends SDLActivity implements RuneMenuView.Host, Rune
         if(langArg!=null&&!langArg.isEmpty()) args.add("--language="+langArg);
         args.add("--snow="+(options!=null?(options.comparing?-2:options.get("snow")-1):-1));
         args.add("--rune-effects="+(options!=null?options.get("fireEffects"):1));
+        args.add("--smooth-animation="+(options!=null?options.get("smoothAnimation"):1));
         if(getIntent().getBooleanExtra("effectsProbe",false)&&getIntent().hasExtra("saveTest"))args.add("--probe-effects");
         String driver=getIntent().getStringExtra("vulkanDriver");
         if(driver==null)driver=new File(getFilesDir(),"turnip-enabled").exists()?"turnip":"system";

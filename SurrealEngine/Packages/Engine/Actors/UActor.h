@@ -523,6 +523,9 @@ public:
     Array<RuneJointPose> RuneTweenPose;
     double RuneVisualTweenStart = -1.0;
     float RuneVisualTweenDuration = 0.0f;
+    // Visual-only damped torso banking lean state (degrees); never serialized.
+    float RuneSmoothBankAngle = 0.0f;
+    double RuneSmoothBankTime = -1.0;
     // Local multiplayer anticipation only; never serialized or used by combat.
     const USkelModel* RuneCombatPreviewModel = nullptr;
     Array<RuneJointPose> RuneCombatPreviewPose;

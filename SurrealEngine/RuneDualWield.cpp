@@ -457,7 +457,20 @@ void ApplyPose(const USkelModel& model,UActor* actor,Array<RuneJointPose>& pose,
     // Use the same sample for exact-frame collision and interpolated display.
     auto* clock=UObject::TryCast<UActor>(p->GetUObject("AnimProxy"));
     if(!clock)clock=p;
-    if(!p->Dual.left && p->Dual.followAvailable) {
+    const bool smoothVisual = (sweepFrame < 0) && RuneAnimation::SmoothMotion.load(std::memory_order_relaxed);
+    float followWeight = (!p->Dual.left && p->Dual.followAvailable) ? 1.f : 0.f;
+    if (smoothVisual && engine) {
+        const double now = engine->TotalTime;
+        const float dt = p->Dual.lastVisualTime < 0.0 ? 0.0f : static_cast<float>(std::clamp(now - p->Dual.lastVisualTime, 0.0, 0.05));
+        p->Dual.lastVisualTime = now;
+        const float target = (!p->Dual.left && p->Dual.followAvailable) ? 1.0f : 0.0f;
+        const float step = dt / 0.10f;
+        if (target > p->Dual.followBlend) p->Dual.followBlend = std::min(1.0f, p->Dual.followBlend + step);
+        else p->Dual.followBlend = std::max(0.0f, p->Dual.followBlend - step);
+        const float u = p->Dual.followBlend;
+        followWeight = u * u * (3.0f - 2.0f * u);
+    }
+    if(followWeight > 0.001f) {
         for(size_t seq=0;seq<model.Sequences.size();++seq) {
             const auto& info=model.Sequences[seq].Info;
             if(info.Name!=clock->AnimSequence() || info.NumFrames<3)continue;
@@ -470,7 +483,7 @@ void ApplyPose(const USkelModel& model,UActor* actor,Array<RuneJointPose>& pose,
                 int left=Joint(&model,leftName);
                 int right=Joint(&model,std::string("r")+std::string(leftName+1));
                 if(left<0 || right<0)continue;
-                pose[left]=Mirror(delayed[right]);
+                RuneJointPose trailed=Mirror(delayed[right]);
                 const auto parent=model.Joints[left].Parent;
                 if(parent>0 && !model.Joints[parent].Name.ToString().starts_with("l")) {
                     // Both arms share one animated torso. Rebase the trailing
@@ -480,10 +493,19 @@ void ApplyPose(const USkelModel& model,UActor* actor,Array<RuneJointPose>& pose,
                         float scale=length(vec3(local[c*4],local[c*4+1],local[c*4+2]));
                         if(scale>.001f)for(int r=0;r<3;++r)local[c*4+r]/=scale;
                     }
-                    pose[left].Rotation=RunePoseEuler(local);
+                    trailed.Rotation=RunePoseEuler(local);
                 }
+                pose[left] = (followWeight >= 0.999f) ? trailed : BlendRunePose(pose[left], trailed, followWeight);
             }
             break;
+        }
+    }
+    // Subtle outward ready-stance separation when dual-wielding at rest/locomotion
+    // so both blades read cleanly separated without stacking over one shoulder.
+    if (smoothVisual && !Busy(p) && bodyBlend <= 0.001f && followWeight <= 0.001f && p->Dual.guardBlend <= 0.001f) {
+        int lsh = Joint(&model, "lshoulda");
+        if (lsh >= 0 && lsh < static_cast<int>(pose.size())) {
+            pose[lsh].Rotation.Roll -= static_cast<int>(std::lround(5.0f * (65536.0f / 360.0f)));
         }
     }
     const float visualGuard=p->NetworkReplica && p->RuneCombatPreviewGuard>=0?p->RuneCombatPreviewGuard:p->Dual.guardBlend;

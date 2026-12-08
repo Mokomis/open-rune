@@ -49,7 +49,7 @@ final class RuneMenuSections {
     case "camera":return new String[]{"fov","wideView"};
     case "lighting":return new String[]{"pixelLighting","materialLighting","environmentProbes","ambientOcclusion","shadowLights","taa"};
     case "textures":return new String[]{"texturePack","filter","materialMaps","detail","depth"};
-    case "effects":return new String[]{"bloom","cinematicPost","sharp","shadow","fireEffects","gore","snow","water"};
+    case "effects":return new String[]{"bloom","cinematicPost","sharp","shadow","fireEffects","smoothAnimation","gore","snow","water"};
     case "volume":return new String[]{"master","music","effects"};
     case "soundEffects":return new String[]{"soundRemaster"};
     case "spatial":return new String[]{"environment","hrtf"};

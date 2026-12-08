@@ -18,6 +18,8 @@ struct State {
     bool left=false,nextLeft=false,guard=false,guardCrouch=false,damageHook=false,initialized=false,spawnPending=false;
     bool contactGuardOverride=false,contactGuard=false;
     float guardBlend=0,recovery=0;
+    float followBlend=0; // Visual-only smooth transition for trailing off-hand cut.
+    double lastVisualTime=-1;
     double lastWholeBody=-1; // Transient pose recovery, never a combat timing rule.
     int followStartFrame=-1;
     bool followPrimed=false,followAvailable=false;

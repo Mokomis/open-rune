@@ -14,6 +14,7 @@
 #include "Package/ObjectStream.h"
 #include "Math/coords.h"
 #include "Packages/Engine/Actors/UActor.h"
+#include "Packages/Engine/Actors/Pawn/UPawn.h"
 #include "Engine.h"
 #include "Render/RenderSubsystem.h"
 #include <unordered_map>
@@ -23,7 +24,9 @@
 #include "VM/ScriptCall.h"
 #include "VM/Frame.h"
 #include <algorithm>
+#include <cctype>
 #include <cmath>
+#include <cstring>
 #include <future>
 #include "Utils/CommandLine.h"
 
@@ -477,6 +480,50 @@ Array<RuneJointPose> USkelModel::DecodeFrame(size_t sequence, int frame, bool va
 	return result;
 }
 
+Array<RuneJointPose> USkelModel::DecodeFrameCached(size_t sequence, int frame) const
+{
+    const size_t slot = ((sequence * 31u) + static_cast<size_t>(frame < 0 ? 0 : frame)) & 63u;
+    {
+        std::lock_guard<std::mutex> lock(FrameCacheMutex);
+        const auto& entry = FrameCache[slot];
+        if (entry.Sequence == sequence && entry.Frame == frame && !entry.Pose.empty())
+            return entry.Pose;
+    }
+    auto decoded = DecodeFrame(sequence, frame, false, nullptr);
+    {
+        std::lock_guard<std::mutex> lock(FrameCacheMutex);
+        auto& entry = FrameCache[slot];
+        entry.Sequence = sequence;
+        entry.Frame = frame;
+        entry.Pose = decoded;
+    }
+    return decoded;
+}
+
+int USkelModel::ResolveTorsoJoint() const
+{
+    if (CachedTorsoJoint != -2) return CachedTorsoJoint;
+    int found = -1;
+    auto eqNoCase = [](const std::string& a, const char* b) {
+        size_t n = std::strlen(b);
+        if (a.size() != n) return false;
+        for (size_t i = 0; i < n; ++i)
+            if (std::tolower(static_cast<unsigned char>(a[i])) != b[i]) return false;
+        return true;
+    };
+    for (const char* candidate : { "torso", "chest", "spine" }) {
+        for (size_t i = 0; i < Joints.size(); ++i) {
+            if (eqNoCase(Joints[i].Name.ToString(), candidate)) {
+                found = static_cast<int>(i);
+                break;
+            }
+        }
+        if (found >= 0) break;
+    }
+    CachedTorsoJoint = found;
+    return found;
+}
+
 Array<RuneJointPose> USkelModel::SampleFrame(size_t sequence,float phase,bool loop) const
 {
     if(sequence>=Sequences.size()) Exception::Throw("Rune sequence out of range");
@@ -486,10 +533,19 @@ Array<RuneJointPose> USkelModel::SampleFrame(size_t sequence,float phase,bool lo
     f=loop ? std::fmod(f,(float)count) : std::min(f,(float)(count-1));
     int first=(int)std::floor(f),second=loop?(first+1)%count:std::min(first+1,count-1);
     float alpha=f-first;
-    auto pose=DecodeFrame(sequence,first);
+    auto pose=DecodeFrameCached(sequence,first);
     if(alpha>0 && second!=first) {
-        auto next=DecodeFrame(sequence,second);
-        for(size_t j=0;j<pose.size();j++) pose[j]=BlendRunePose(pose[j],next[j],alpha);
+        auto next=DecodeFrameCached(sequence,second);
+        if (RuneAnimation::SmoothMotion.load(std::memory_order_relaxed) && count >= 4) {
+            int fPrev = loop ? (first + count - 1) % count : std::max(0, first - 1);
+            int fNext = loop ? (second + 1) % count : std::min(count - 1, second + 1);
+            auto prevPose = DecodeFrameCached(sequence, fPrev);
+            auto nextNextPose = DecodeFrameCached(sequence, fNext);
+            for(size_t j=0;j<pose.size();j++)
+                pose[j]=BlendRunePoseCubic(prevPose[j],pose[j],next[j],nextNextPose[j],alpha);
+        } else {
+            for(size_t j=0;j<pose.size();j++) pose[j]=BlendRunePose(pose[j],next[j],alpha);
+        }
     }
     return pose;
 }
@@ -554,6 +610,60 @@ Array<RuneJointPose> USkelModel::ActorPose(UActor* actor) const
     RuneFinisher::ApplyPose(*this,actor,pose);
     ApplyDynamicPose(actor,pose);
     for(size_t j=0;j<pose.size() && j<50;j++) pose[j].Rotation+=actor->RuneJointOffsets[j];
+    // Subtle procedural torso banking lean during grounded lateral locomotion.
+    if (RuneAnimation::SmoothMotion.load(std::memory_order_relaxed) && RuneAnimation::TargetDepth == 0 && engine) {
+        int torso = ResolveTorsoJoint();
+        if (torso >= 0 && torso < static_cast<int>(pose.size())) {
+            if (auto* p = UObject::TryCast<UPawn>(actor)) {
+                bool grounded = !p->bDeleteMe() && p->Health() > 0 && p->Physics() == PHYS_Walking && !p->bDuck();
+                if (grounded) {
+                    const NameString st = p->GetStateName();
+                    if (st == "EdgeHanging" || st == "GrabEdge" || st == "Dying" ||
+                        st == "Unconscious" || st == "FeigningDeath" || st == "Climbing")
+                        grounded = false;
+                }
+                float targetDeg = 0.0f;
+                if (grounded) {
+                    vec3 right = Coords::Rotation(p->Rotation()).YAxis;
+                    float groundSpeed = std::max(100.0f, p->GroundSpeed());
+                    float lat = std::clamp(dot(p->Velocity(), right) / groundSpeed, -1.0f, 1.0f);
+                    targetDeg = lat * 7.0f;
+                }
+                const double now = engine->TotalTime;
+                const float dt = p->RuneSmoothBankTime < 0.0 ? 0.0f : static_cast<float>(std::clamp(now - p->RuneSmoothBankTime, 0.0, 0.05));
+                p->RuneSmoothBankTime = now;
+                const float alpha = dt > 0.0f ? (1.0f - std::exp(-dt * 10.0f)) : 0.0f;
+                p->RuneSmoothBankAngle += (targetDeg - p->RuneSmoothBankAngle) * alpha;
+                if (std::abs(p->RuneSmoothBankAngle) > 0.05f) {
+                    const auto bones = JointMatrices(pose);
+                    auto extractRot = [](const mat4& m) {
+                        mat4 r = mat4::identity();
+                        for (int c = 0; c < 3; ++c) {
+                            vec3 col(m[c * 4], m[c * 4 + 1], m[c * 4 + 2]);
+                            float len = length(col);
+                            if (len > 1e-4f) col /= len;
+                            r[c * 4] = col.x; r[c * 4 + 1] = col.y; r[c * 4 + 2] = col.z;
+                        }
+                        return r;
+                    };
+                    mat4 toMesh = mat4::transpose(Coords::Rotation(RotationOffset).ToMatrix());
+                    vec3 fwd = (toMesh * vec4(1.0f, 0.0f, 0.0f, 0.0f)).xyz();
+                    float fwdLen = length(fwd);
+                    if (fwdLen > 1e-4f) {
+                        fwd /= fwdLen;
+                        float rad = p->RuneSmoothBankAngle * (3.14159265358979323846f / 180.0f);
+                        quaternion qBank(rad, fwd);
+                        mat4 delta = mat4::quaternion(qBank.x, qBank.y, qBank.z, qBank.w);
+                        int parent = Joints[torso].Parent;
+                        mat4 parentR = parent >= 0 ? extractRot(bones[parent]) : mat4::identity();
+                        mat4 torsoR = extractRot(bones[torso]);
+                        mat4 localR = mat4::transpose(parentR) * delta * torsoR;
+                        pose[torso].Rotation = RunePoseEuler(localR);
+                    }
+                }
+            }
+        }
+    }
     RuneRushPose::Apply(*this,actor,pose);
     RuneSlam::Apply(*this,actor,pose);
     RuneBash::ApplyPose(*this,actor,pose);

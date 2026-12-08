@@ -11,6 +11,29 @@
 #include "RuneShieldTaunt.h"
 #include "RuneKick.h"
 #include "RuneBloodlust.h"
+#include "RunePose.h"
+#include <cctype>
+
+namespace {
+bool IsRuneLocomotionSequence(const NameString& seq)
+{
+	if (seq.IsNone()) return false;
+	std::string s = seq.ToString();
+	for (char& c : s) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+	// Never stretch combat attack, hit-reaction, or death transitions.
+	if (s.find("attack") != std::string::npos || s.find("swing") != std::string::npos ||
+		s.find("throw") != std::string::npos || s.find("bash") != std::string::npos ||
+		s.find("kick") != std::string::npos || s.find("slam") != std::string::npos ||
+		s.find("pain") != std::string::npos || s.find("death") != std::string::npos)
+		return false;
+	return s.find("mov_all_") != std::string::npos ||
+		s.find("run1_") != std::string::npos || s.find("runback") != std::string::npos ||
+		s.find("lstrafe") != std::string::npos || s.find("rstrafe") != std::string::npos ||
+		s.find("walk45") != std::string::npos || s.find("backup45") != std::string::npos ||
+		s.find("walk") != std::string::npos || s.find("strafe") != std::string::npos ||
+		s.find("sneak") != std::string::npos || s.find("idle") != std::string::npos;
+}
+}
 
 bool UActor::HasAnim(const NameString& sequence)
 {
@@ -93,8 +116,16 @@ void UActor::PlayAnim(const NameString& sequence, float rate, float tweenTime)
 				AnimFrame() = tweenTime > 0.0f ? -1.0f / seq->NumFrames : 0.0f;
 				if (tweenTime <= 0.0f && !oldSeq.IsNone() && oldSeq != sequence && engine && engine->LaunchInfo.IsRune())
 				{
-					RuneVisualTweenStart = engine->TotalTime;
-					RuneVisualTweenDuration = 0.055f;
+					const bool smooth = RuneAnimation::SmoothMotion.load(std::memory_order_relaxed);
+					if (smooth && GetStateName() == "Attacking")
+					{
+						RuneVisualTweenStart = -1.0;
+					}
+					else
+					{
+						RuneVisualTweenStart = engine->TotalTime;
+						RuneVisualTweenDuration = (smooth && IsRuneLocomotionSequence(oldSeq) && IsRuneLocomotionSequence(sequence)) ? 0.135f : 0.055f;
+					}
 				}
 				else
 				{
@@ -290,8 +321,9 @@ void UActor::LoopAnim(const NameString& sequence, float rate, float tweenTime, f
 					AnimFrame() = tweenTime > 0.0f ? -1.0f / seq->NumFrames : 0.0f;
 					if (tweenTime <= 0.0f && !oldSeq.IsNone() && oldSeq != sequence && engine && engine->LaunchInfo.IsRune())
 					{
+						const bool smooth = RuneAnimation::SmoothMotion.load(std::memory_order_relaxed);
 						RuneVisualTweenStart = engine->TotalTime;
-						RuneVisualTweenDuration = 0.055f;
+						RuneVisualTweenDuration = (smooth && IsRuneLocomotionSequence(oldSeq) && IsRuneLocomotionSequence(sequence)) ? 0.135f : 0.055f;
 					}
 					else
 					{

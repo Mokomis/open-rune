@@ -2,6 +2,7 @@
 #include "RuneSnow.h"
 #include "RuneController.h"
 #include "RuneVisualEffects.h"
+#include "RunePose.h"
 #include "RuneGore.h"
 #include "RunePhysics.h"
 #include "RuneKick.h"
@@ -200,6 +201,7 @@ extern "C" JNIEXPORT void JNICALL Java_org_runeclassic_port_MainActivity_nativeM
     case 31: RuneFeedback::ParryEnabled.store(value != 0); break;
     case 32: RuneVisualEffects::LockOnEnabled.store(value != 0); break;
     case 33: RuneVisualEffects::LockOnToggleRequested.store(true); break;
+    case 34: RuneAnimation::SmoothMotion.store(value != 0); break;
     case 24: RuneGore::Enabled.store(value != 0); break;
     case 26: RuneBattleLaws::Campaign=uint32_t(value)&RuneBattleLaws::All&~RuneBattleLaws::CampaignLocked;break;
     case 25: RunePhysics::RequestedMode=std::clamp((int)value,0,2); break;

@@ -100,6 +100,7 @@ int GameApp::main(Array<std::string> args)
         if(commandline->HasArg("","--updates"))return ShowRuneUpdatesWindow();
         RuneBreath::Enabled=commandline->GetArgInt("","--rune-breath",1)!=0;
         RuneAnimation::Interpolate=commandline->GetArgInt("", "--rune-animation-interpolation", 1)!=0;
+        RuneAnimation::SmoothMotion.store(commandline->GetArgInt("", "--smooth-animation", 1)!=0);
         RunePhysics::RequestedMode=std::clamp(commandline->GetArgInt("","--rune-physics",RunePhysics::DefaultMode),0,2);
         RuneShadows::RequestedBudget=commandline->GetArgInt("","--shadow-lights",0);
 

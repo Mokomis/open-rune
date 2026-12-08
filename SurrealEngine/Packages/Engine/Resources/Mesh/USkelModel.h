@@ -2,6 +2,8 @@
 
 #include "UMesh.h"
 #include "RunePose.h"
+#include <array>
+#include <mutex>
 
 class UActor;
 class USkelModel;
@@ -78,6 +80,7 @@ public:
 	void Load(ObjectStream* stream) override;
 	void Save(PackageStreamWriter* stream) override;
 	Array<RuneJointPose> DecodeFrame(size_t sequence, int frame, bool validateToEnd = false, UActor* actor = nullptr) const;
+    Array<RuneJointPose> DecodeFrameCached(size_t sequence, int frame) const;
     Array<RuneJointPose> SampleFrame(size_t sequence, float frame, bool loop) const;
     Array<RuneJointPose> SampleAnimation(UActor* actor) const;
     Array<RuneJointPose> ActorPose(UActor* actor) const;
@@ -115,4 +118,13 @@ private:
     // Geometry-local influence bounds are immutable after the first query.
     // A skinned blend lies inside the union of its transformed influences.
     mutable Array<Array<BBox>> InfluenceBoxes;
+    struct DecodedFrameCacheEntry {
+        size_t Sequence = SIZE_MAX;
+        int Frame = -1;
+        Array<RuneJointPose> Pose;
+    };
+    mutable std::mutex FrameCacheMutex;
+    mutable std::array<DecodedFrameCacheEntry, 64> FrameCache;
+    mutable int CachedTorsoJoint = -2;
+    int ResolveTorsoJoint() const;
 };

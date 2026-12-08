@@ -24,6 +24,7 @@
 #include "RuneTactics.h"
 #include "RuneSnow.h"
 #include "RuneVisualEffects.h"
+#include "RunePose.h"
 #include "RuneFeedback.h"
 #include "RuneGore.h"
 #include "RenderDevice/RenderDevice.h"
@@ -346,8 +347,8 @@ struct State {
    if(!StrTools::equals_ignore_case(game->packages->GetLanguage(),targetLang))
     game->packages->SetLanguage(targetLang);
   }
-  RuneView::FieldOfView=v("fov");RuneView::AutomaticAspect=v("wideView");RunePhysics::RequestedMode=commandline->GetArgInt("","--rune-physics",v("physics"));RuneKick::Enabled=true;RuneBash::Enabled=true;RuneBloodlust::Enabled=true;RuneBloodlust::AllowNormal=true;RuneDualWield::Enabled=true;RuneTactics::Enabled=true;RuneVisualEffects::Enabled=v("fireEffects");RuneVisualEffects::CinematicPost=v("cinematicPost")!=0;RuneVisualEffects::TaaEnabled=v("taa")!=0;RuneFeedback::CombatImpactMode=v("combatImpact");RuneFeedback::ParryEnabled=v("perfectParry")!=0;RuneVisualEffects::LockOnEnabled=v("targetLock")!=0;RuneGore::Enabled=v("gore");RuneSnow::Mode=v("snow")-1;GameFeedback::SetEnabled(v("rumble")!=0);
-  if(comparing){VisualComparison::RequestedMode=0;VisualComparison::RequestedClarity=0;VisualComparison::RequestedWorldFeatures=v("environment")|(v("hrtf")<<3);VisualComparison::RequestedTexturePack=0;RuneVisualEffects::Enabled=false;RuneVisualEffects::CinematicPost=false;RuneVisualEffects::TaaEnabled=false;RuneGore::Enabled=false;RuneSnow::Mode=RuneSnow::Original;}
+  RuneView::FieldOfView=v("fov");RuneView::AutomaticAspect=v("wideView");RunePhysics::RequestedMode=commandline->GetArgInt("","--rune-physics",v("physics"));RuneKick::Enabled=true;RuneBash::Enabled=true;RuneBloodlust::Enabled=true;RuneBloodlust::AllowNormal=true;RuneDualWield::Enabled=true;RuneTactics::Enabled=true;RuneVisualEffects::Enabled=v("fireEffects");RuneVisualEffects::CinematicPost=v("cinematicPost")!=0;RuneVisualEffects::TaaEnabled=v("taa")!=0;RuneAnimation::SmoothMotion.store(v("smoothAnimation")!=0);RuneFeedback::CombatImpactMode=v("combatImpact");RuneFeedback::ParryEnabled=v("perfectParry")!=0;RuneVisualEffects::LockOnEnabled=v("targetLock")!=0;RuneGore::Enabled=v("gore");RuneSnow::Mode=v("snow")-1;GameFeedback::SetEnabled(v("rumble")!=0);
+  if(comparing){VisualComparison::RequestedMode=0;VisualComparison::RequestedClarity=0;VisualComparison::RequestedWorldFeatures=v("environment")|(v("hrtf")<<3);VisualComparison::RequestedTexturePack=0;RuneVisualEffects::Enabled=false;RuneVisualEffects::CinematicPost=false;RuneVisualEffects::TaaEnabled=false;RuneAnimation::SmoothMotion.store(false);RuneGore::Enabled=false;RuneSnow::Mode=RuneSnow::Original;}
   if(fullscreen!=(v("fullscreen")!=0)){game->window->ToggleWindowFullscreen(fullscreen?Size(1280,800):Size(game->window->GetNativePixelWidth(),game->window->GetNativePixelHeight()));fullscreen=v("fullscreen")!=0;}
  }
  void change(const std::string& key,int value){if(hostControlled(key))return;comparing=false;auto& s=get(key);int prev=s.value;s.value=std::clamp(value,s.minimum,s.maximum);if(key=="soundRemaster")message="Restart Open Rune to apply the sound effects setting.";if(key=="water"&&(prev==3||s.value==3))message="Restart Open Rune after switching to or from Crest water.";if(key=="language")message="Restart Open Rune to apply the language setting.";apply();save();LogMessage("DESKTOP_SETTING "+key+"="+std::to_string(s.value));}
