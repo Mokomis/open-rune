@@ -75,6 +75,7 @@ final class RuneMenuView extends FrameLayout {
     final Bitmap art,settingsArt,logoMark;
     FrameLayout page,modal;
     String screen="pause",lastSettings="Video";
+    private boolean lastReady=false;
     boolean titleMode=false;
     String notice="";
     TextView status;
@@ -98,7 +99,8 @@ final class RuneMenuView extends FrameLayout {
         settingsArt=bitmap;
         logoMark=BitmapFactory.decodeResource(getResources(),getResources().getIdentifier("open_rune_mark","drawable",context.getPackageName()));
         setBackgroundColor(0xff080b0c);setClickable(true);
-        scene=new FrameLayout(context);scene.setClipChildren(false);
+        setDefaultFocusHighlightEnabled(false);
+        scene=new FrameLayout(context);scene.setClipChildren(false);scene.setDefaultFocusHighlightEnabled(false);
         addView(scene,new FrameLayout.LayoutParams(1536,1024));
         addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)-> {
             float scale=Math.min((r-l)/1536f,(b-t)/1024f);
@@ -109,9 +111,20 @@ final class RuneMenuView extends FrameLayout {
     }
     void open(boolean title) { RuneUpdates.check(getContext(),false);titleMode=title;history.clear();renderedPage="";showHome(); }
     void setNotice(String text) { notice=text; refresh(); }
+    void focusFirst() {
+        FrameLayout root=modal!=null?modal:page;
+        if(root!=null)focusFirstControl(root);
+    }
     void refresh() {
+        boolean nowReady=host.ready();
         for(Runnable update:new ArrayList<>(refreshers)) update.run();
-        if(status!=null) status.setText(!notice.isEmpty()?notice:settings.comparing?"Original visual preview · saved choices retained":screen.equals("hostRules")?"Applies to the new hosted match":screen.endsWith(":campaign")?"New campaign only · saves retain their difficulty":screen.endsWith(":combat")||screen.endsWith(":enemies")?(host.multiplayer()?"Host-controlled during multiplayer":"Campaign preference · multiplayer uses host rules"):host.ready()?(screen.equals("death")||screen.equals("multiplayer")||screen.equals("host")||screen.equals("maps")||screen.equals("invitations")?"":"Changes apply immediately"):"Preparing the world…");
+        if(!lastReady&&nowReady&&(screen.equals("title")||screen.equals("pause"))&&modal==null&&page!=null) {
+            // Once the engine becomes ready, move initial focus off Settings onto
+            // the first enabled primary item (Continue / New campaign / Resume).
+            focusFirstControl(page);
+        }
+        lastReady=nowReady;
+        if(status!=null) status.setText(!notice.isEmpty()?notice:settings.comparing?"Original visual preview · saved choices retained":screen.equals("hostRules")?"Applies to the new hosted match":screen.endsWith(":campaign")?"New campaign only · saves retain their difficulty":screen.endsWith(":combat")||screen.endsWith(":enemies")?(host.multiplayer()?"Host-controlled during multiplayer":"Campaign preference · multiplayer uses host rules"):nowReady?(screen.equals("death")||screen.equals("multiplayer")||screen.equals("host")||screen.equals("maps")||screen.equals("invitations")?"":"Changes apply immediately"):"Preparing the world…");
     }
     void back() {
         if(modal!=null) {
@@ -209,6 +222,7 @@ final class RuneMenuView extends FrameLayout {
         Button v=new Button(getContext());v.setText(text);v.setAllCaps(false);v.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX,25);
         v.setTextColor(IVORY);v.setTypeface(BODY_FONT);
         v.setPadding(12,0,12,0);v.setMinHeight(0);v.setMinimumHeight(0);v.setMinWidth(0);v.setMinimumWidth(0);
+        v.setDefaultFocusHighlightEnabled(false);
         v.setStateListAnimator(null);v.setBackground(new Iron(false,gold));v.setOnClickListener(view->{view.requestFocusFromTouch();action.run();});
         v.setOnFocusChangeListener((view,focus)-> {
             // Some shortcuts use transparent backgrounds; keep their focus
@@ -875,7 +889,7 @@ final class RuneMenuView extends FrameLayout {
             View child=page.getChildAt(i);hiddenAccessibility.put(child,child.getImportantForAccessibility());
             child.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
         }
-        modal=place(page,new FrameLayout(getContext()),0,0,1536,1024);modal.setBackgroundColor(0xc9000000);modal.setClickable(true);
+        modal=place(page,new FrameLayout(getContext()),0,0,1536,1024);modal.setBackgroundColor(0xc9000000);modal.setClickable(true);modal.setDefaultFocusHighlightEnabled(false);
         modal.setFocusableInTouchMode(true);modal.requestFocus();
         FrameLayout card=place(modal,new FrameLayout(getContext()),(1536-width)/2,(1024-height)/2,width,height);card.setBackground(new Iron(false,true));
         label(card,title,42,25,width-145,66,36,IVORY,true);

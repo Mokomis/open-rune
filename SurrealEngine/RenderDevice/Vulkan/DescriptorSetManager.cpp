@@ -81,24 +81,54 @@ void DescriptorSetManager::UpdateBindlessSet()
 
 void DescriptorSetManager::CreateBindlessTextureSet()
 {
-	Textures.BindlessPool = DescriptorPoolBuilder()
-		.Flags(VK_DESCRIPTOR_POOL_CREATE_UPDATE_AFTER_BIND_BIT_EXT)
+	const auto& diFeatures = renderer->Device->EnabledFeatures.DescriptorIndexing;
+	const auto& diProps = renderer->Device->PhysicalDevice.Properties.DescriptorIndexing;
+	const auto& limits = renderer->Device->PhysicalDevice.Properties.Properties.limits;
+	const bool useUpdateAfterBind = diFeatures.descriptorBindingSampledImageUpdateAfterBind != VK_FALSE;
+	const bool useVariableCount = diFeatures.descriptorBindingVariableDescriptorCount != VK_FALSE;
+
+	uint32_t hwLimit = useUpdateAfterBind
+		? std::min(diProps.maxPerStageDescriptorUpdateAfterBindSampledImages, diProps.maxDescriptorSetUpdateAfterBindSampledImages)
+		: std::min(limits.maxPerStageDescriptorSampledImages, limits.maxDescriptorSetSampledImages);
+	if (hwLimit == 0)
+		hwLimit = std::min(limits.maxPerStageDescriptorSampledImages, limits.maxDescriptorSetSampledImages);
+	if (hwLimit > 16)
+		hwLimit -= 16; // Reserve room for fixed shadow/water/post-process samplers.
+	MaxBindlessTextures = (hwLimit >= 256)
+		? static_cast<int>(std::min<uint32_t>(static_cast<uint32_t>(DefaultMaxBindlessTextures), hwLimit))
+		: 256;
+	LogMessage("RUNE_BINDLESS_LIMIT max=" + std::to_string(MaxBindlessTextures) +
+		" uab=" + std::to_string(useUpdateAfterBind ? 1 : 0) +
+		" varCount=" + std::to_string(useVariableCount ? 1 : 0));
+
+	DescriptorPoolBuilder poolBuilder;
+	if (useUpdateAfterBind)
+		poolBuilder.Flags(VK_DESCRIPTOR_POOL_CREATE_UPDATE_AFTER_BIND_BIT_EXT);
+	Textures.BindlessPool = poolBuilder
 		.AddPoolSize(VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, MaxBindlessTextures)
-		.MaxSets(MaxBindlessTextures)
+		.MaxSets(1)
 		.DebugName("TextureBindlessPool")
 		.Create(renderer->Device.get());
 
-	Textures.BindlessLayout = DescriptorSetLayoutBuilder()
-		.Flags(VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT_EXT)
+	VkDescriptorBindingFlags bindingFlags = VK_DESCRIPTOR_BINDING_PARTIALLY_BOUND_BIT_EXT;
+	if (useVariableCount) bindingFlags |= VK_DESCRIPTOR_BINDING_VARIABLE_DESCRIPTOR_COUNT_BIT_EXT;
+	if (useUpdateAfterBind) bindingFlags |= VK_DESCRIPTOR_BINDING_UPDATE_AFTER_BIND_BIT_EXT;
+
+	DescriptorSetLayoutBuilder layoutBuilder;
+	if (useUpdateAfterBind)
+		layoutBuilder.Flags(VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT_EXT);
+	Textures.BindlessLayout = layoutBuilder
 		.AddBinding(
 			0, VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER,
 			MaxBindlessTextures,
 			VK_SHADER_STAGE_FRAGMENT_BIT,
-			VK_DESCRIPTOR_BINDING_PARTIALLY_BOUND_BIT_EXT | VK_DESCRIPTOR_BINDING_VARIABLE_DESCRIPTOR_COUNT_BIT_EXT | VK_DESCRIPTOR_BINDING_UPDATE_AFTER_BIND_BIT_EXT)
+			bindingFlags)
 		.DebugName("TextureBindlessLayout")
 		.Create(renderer->Device.get());
 
-	Textures.BindlessSet = Textures.BindlessPool->allocate(Textures.BindlessLayout.get(), MaxBindlessTextures);
+	Textures.BindlessSet = useVariableCount
+		? Textures.BindlessPool->allocate(Textures.BindlessLayout.get(), MaxBindlessTextures)
+		: Textures.BindlessPool->allocate(Textures.BindlessLayout.get());
 }
 
 void DescriptorSetManager::CreateMeshLightSets()

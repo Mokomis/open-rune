@@ -271,6 +271,8 @@ std::vector<VulkanPhysicalDevice> VulkanInstance::GetPhysicalDevices(VkInstance 
 		};
 
 		vkGetPhysicalDeviceMemoryProperties(dev.Device, &dev.Properties.Memory);
+		vkGetPhysicalDeviceProperties(dev.Device, &dev.Properties.Properties);
+		const bool core12 = apiVersion >= VK_API_VERSION_1_2 && dev.Properties.Properties.apiVersion >= VK_API_VERSION_1_2;
 
 		if (apiVersion != VK_API_VERSION_1_0)
 		{
@@ -282,7 +284,7 @@ std::vector<VulkanPhysicalDevice> VulkanInstance::GetPhysicalDevices(VkInstance 
 				*next = &dev.Properties.AccelerationStructure;
 				next = &dev.Properties.AccelerationStructure.pNext;
 			}
-			if (checkForExtension(VK_EXT_DESCRIPTOR_INDEXING_EXTENSION_NAME))
+			if (core12 || checkForExtension(VK_EXT_DESCRIPTOR_INDEXING_EXTENSION_NAME))
 			{
 				*next = &dev.Properties.DescriptorIndexing;
 				next = &dev.Properties.DescriptorIndexing.pNext;
@@ -323,7 +325,7 @@ std::vector<VulkanPhysicalDevice> VulkanInstance::GetPhysicalDevices(VkInstance 
 				*next = &dev.Features.RayQuery;
 				next = &dev.Features.RayQuery.pNext;
 			}
-			if (checkForExtension(VK_EXT_DESCRIPTOR_INDEXING_EXTENSION_NAME))
+			if (core12 || checkForExtension(VK_EXT_DESCRIPTOR_INDEXING_EXTENSION_NAME))
 			{
 				*next = &dev.Features.DescriptorIndexing;
 				next = &dev.Features.DescriptorIndexing.pNext;

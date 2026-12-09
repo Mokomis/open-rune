@@ -66,7 +66,8 @@ public:
 	void UpdateBindlessSet();
 	void UpdateFrameDescriptors();
 
-	static const int MaxBindlessTextures = 16536;
+	static constexpr int DefaultMaxBindlessTextures = 16536;
+	int MaxBindlessTextures = DefaultMaxBindlessTextures;
 
 	VulkanDescriptorSetLayout* GetTextureBindlessLayout() { return Textures.BindlessLayout.get(); }
 	VulkanDescriptorSetLayout* GetMeshLightLayout() { return MeshLightLayout.get(); }

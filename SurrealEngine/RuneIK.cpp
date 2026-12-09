@@ -14,6 +14,7 @@
 #include "Physics/RunePhysicsWorld.h"
 #include "Packages/Engine/Actors/Pawn/UPlayerPawn.h"
 #include "Packages/Engine/Actors/Info/ULevelInfo.h"
+#include "Packages/Engine/Resources/Level/ULevel.h"
 #include "Packages/Engine/Resources/Mesh/USkelModel.h"
 #include "Utils/CommandLine.h"
 #include <map>
@@ -106,7 +107,13 @@ void ApplyAtWorld(const USkelModel&m,UActor*a,Array<RuneJointPose>&pose,const ma
   bool attached=true;for(int j:{l.hip,l.knee,l.ankle})for(int k=0;k<3;++k)if(std::abs(pose[j].Scale[k])<.01f)attached=false;
   if(!attached){c.offset[side]=0;continue;}
   g.ankle=Point(world*initial[l.ankle]);vec3 hit;
-  g.found=p->Trace(hit,g.normal,g.ankle-vec3(0,0,32*scale),g.ankle+vec3(0,0,28*scale),false,vec3(0))&&g.normal.z>.55f;
+  // Trace world, movers, and solid actor decorations (e.g. rocks/boulders) so standing
+  // on a rock doesn't trace through it to the floor below and sink the player's legs.
+  TraceFlags ikFlags;ikFlags.world=true;ikFlags.movers=true;ikFlags.others=true;ikFlags.onlyProjectiles=true;
+  auto ikHit=p->XLevel()->Collision.TraceFirstHit(g.ankle+vec3(0,0,28*scale),g.ankle-vec3(0,0,32*scale),p,vec3(0),ikFlags);
+  hit=(g.ankle+vec3(0,0,28*scale))+((g.ankle-vec3(0,0,32*scale))-(g.ankle+vec3(0,0,28*scale)))*ikHit.Fraction;
+  g.normal=ikHit.Normal;
+  g.found=(ikHit.Actor!=nullptr)&&g.normal.z>.55f;
   if(commandline->HasArg("","--rune-ik-probe"))std::cout<<"IK_GROUND side="<<side<<" ankle="<<g.ankle.x<<","<<g.ankle.y<<","<<g.ankle.z<<" hit="<<hit.x<<","<<hit.y<<","<<hit.z<<" normal="<<g.normal.z<<" found="<<g.found<<std::endl;
   float wanted=0;if(g.found){float gap=g.ankle.z-hit.z-2.5f*scale;float t=std::clamp((gap/scale-6.f)/10.f,0.f,1.f);g.weight=1-t*t*(3-2*t);wanted=std::clamp(-gap,-18.f*scale,18.f*scale)*g.weight;}
   c.offset[side]+=(wanted-c.offset[side])*smooth;if(g.found&&g.weight>.01f)rootWanted=std::min(rootWanted,c.offset[side]);

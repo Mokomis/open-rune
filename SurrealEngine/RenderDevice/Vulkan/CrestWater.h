@@ -109,6 +109,9 @@ public:
     bool FoamInitialized=false;
     void CreateFoam(VulkanDevice* device)
     {
+        VkFormatProperties foamProps{};vkGetPhysicalDeviceFormatProperties(device->PhysicalDevice.Device,VK_FORMAT_R32_SFLOAT,&foamProps);
+        auto foamNeed=VK_FORMAT_FEATURE_STORAGE_IMAGE_BIT|VK_FORMAT_FEATURE_SAMPLED_IMAGE_BIT|VK_FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_LINEAR_BIT;
+        if((foamProps.optimalTilingFeatures&foamNeed)!=foamNeed)throw std::runtime_error("Crest foam needs linear-filtered R32_SFLOAT");
         for(int i=0;i<2;++i){FoamImages[i]=ImageBuilder().Size(Size,Size,1,Cascades).Format(VK_FORMAT_R32_SFLOAT).Usage(VK_IMAGE_USAGE_STORAGE_BIT|VK_IMAGE_USAGE_SAMPLED_BIT|VK_IMAGE_USAGE_TRANSFER_SRC_BIT|VK_IMAGE_USAGE_TRANSFER_DST_BIT).Create(device);
             FoamViews[i]=ImageViewBuilder().Type(VK_IMAGE_VIEW_TYPE_2D_ARRAY).Image(FoamImages[i].get(),VK_FORMAT_R32_SFLOAT).Create(device);}
         FoamSetLayout=DescriptorSetLayoutBuilder().AddBinding(0,VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER,1,VK_SHADER_STAGE_COMPUTE_BIT).AddBinding(1,VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER,1,VK_SHADER_STAGE_COMPUTE_BIT).AddBinding(2,VK_DESCRIPTOR_TYPE_STORAGE_IMAGE,1,VK_SHADER_STAGE_COMPUTE_BIT).Create(device);

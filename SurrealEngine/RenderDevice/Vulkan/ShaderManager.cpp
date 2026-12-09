@@ -56,7 +56,7 @@ ShaderManager::ShaderManager(VulkanRenderDevice* renderer) : renderer(renderer)
 	compileScene(SceneNoHit, true);
     compileScene(Water, false, true);
     compileScene(WaterNoHit, true, true);
-    if(renderer->Crest != nullptr || commandline->GetArgInt("","--water-model",1)==3) {
+    if(renderer->Crest != nullptr) {
         compileScene(CrestSurface,false,true,true);
         compileScene(CrestSurfaceNoHit,true,true,true);
     }

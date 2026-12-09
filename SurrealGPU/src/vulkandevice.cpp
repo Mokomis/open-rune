@@ -136,7 +136,8 @@ void VulkanDevice::CreateDevice()
 		*next = &EnabledFeatures.RayQuery;
 		next = &EnabledFeatures.RayQuery.pNext;
 	}
-	if (SupportsExtension(VK_EXT_DESCRIPTOR_INDEXING_EXTENSION_NAME))
+	if (SupportsExtension(VK_EXT_DESCRIPTOR_INDEXING_EXTENSION_NAME) ||
+		(Instance->ApiVersion >= VK_API_VERSION_1_2 && PhysicalDevice.Properties.Properties.apiVersion >= VK_API_VERSION_1_2))
 	{
 		*next = &EnabledFeatures.DescriptorIndexing;
 		next = &EnabledFeatures.DescriptorIndexing.pNext;

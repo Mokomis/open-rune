@@ -257,7 +257,7 @@ public class MainActivity extends SDLActivity implements RuneMenuView.Host, Rune
     public void touchLook(float x,float y){float speed=new float[]{.25f,.375f,.5f,.65f,.8f}[options.get("sensitivity")];onNativeMouse(0,MotionEvent.ACTION_MOVE,x*speed,y*speed*(options.get("invert")==0?1:-1),true);}
     public void touchMenu(){openMenu();}
     public void editTouch(){releaseKeys();nativeMenuSetting(0,1);menuOpen=true;menuLayer.setVisibility(View.GONE);hud.setVisibility(View.VISIBLE);controls.begin();}
-    public void closeTouchEditor(){menuOpen=true;nativeMenuSetting(0,1);controls.setVisibility(View.GONE);hud.setVisibility(View.GONE);menuLayer.setVisibility(View.VISIBLE);menu.requestFocus();}
+    public void closeTouchEditor(){menuOpen=true;nativeMenuSetting(0,1);controls.setVisibility(View.GONE);hud.setVisibility(View.GONE);menuLayer.setVisibility(View.VISIBLE);menu.focusFirst();}
     private final HashSet<Integer> heldKeys=new HashSet<>();
     private int initialWorldFeatures() {
         // Default: environment(1) + Remastered lighting(768) + Crest water(2048) + shadowLights(4096) + GGX(65536) + envProbes(131072) = 203521.
@@ -296,7 +296,7 @@ public class MainActivity extends SDLActivity implements RuneMenuView.Host, Rune
     }
     public void closeHudEditor() {
         menuOpen=true;nativeMenuSetting(0,1);nativeMenuSetting(8,options.get("hud"));hud.setVisibility(View.GONE);
-        menuLayer.setVisibility(View.VISIBLE);menu.requestFocus();
+        menuLayer.setVisibility(View.VISIBLE);menu.focusFirst();
     }
     private boolean frameBenchmark() {
         return getIntent().hasExtra("saveTest") && getIntent().getIntExtra("frames", 0) > 0
@@ -314,7 +314,7 @@ public class MainActivity extends SDLActivity implements RuneMenuView.Host, Rune
     private void openMenu() {
         releaseKeys();menuOpen=true;nativeMenuSetting(0,1);
         controls.setVisibility(View.GONE);hud.setVisibility(View.GONE);menuLayer.setVisibility(View.VISIBLE);menu.open(false);
-        menu.setFocusableInTouchMode(true);menu.requestFocus();
+        menu.focusFirst();
     }
     private void releaseKeys(){if(controls!=null)controls.release();if(controller!=null)controller.reset();for(int code:new HashSet<>(heldKeys))key(code,false);feedbackEnabled=false;nativeFeedbackEnabled(false,getIntent().getBooleanExtra("rumbleProbe",false));if(rumble!=null)rumble.stop();}
     public String controllerStatus(){return controller==null?"Checking controller…":controller.status();}
@@ -774,6 +774,10 @@ public class MainActivity extends SDLActivity implements RuneMenuView.Host, Rune
             content.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->fit.run());content.post(fit);
         }
         if(getIntent().getBooleanExtra("reverseLandscape",false))setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_REVERSE_LANDSCAPE);
+        // Disable Android's system-default grey focus highlight on full-screen game/UI views
+        // so built-in gamepad handhelds (e.g. Odin 2 Portal) never draw a grey wash over the scene.
+        if (mSurface != null) mSurface.setDefaultFocusHighlightEnabled(false);
+        if (mLayout != null) mLayout.setDefaultFocusHighlightEnabled(false);
         mSurface.getHolder().addCallback(new SurfaceHolder.Callback(){
             public void surfaceCreated(SurfaceHolder h){applyRefreshRate();}
             public void surfaceChanged(SurfaceHolder h,int f,int w,int height){applyRefreshRate();}

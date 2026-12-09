@@ -1846,23 +1846,37 @@ std::vector<VulkanCompatibleDevice> VulkanDeviceBuilder::FindDevices(const std::
 	{
 		const auto& info = instance->PhysicalDevices[idx];
 
-		// Check if all required extensions are there
+		// Check if all required extensions are there (Vulkan 1.2+ promotes
+		// VK_EXT_descriptor_indexing into core, so drivers may omit the EXT string).
+		const bool core12 = instance->ApiVersion >= VK_API_VERSION_1_2 && info.Properties.Properties.apiVersion >= VK_API_VERSION_1_2;
 		std::set<std::string> requiredExtensionSearch = requiredDeviceExtensions;
 		for (const auto& ext : info.Extensions)
 			requiredExtensionSearch.erase(ext.extensionName);
+		if (core12)
+			requiredExtensionSearch.erase(VK_EXT_DESCRIPTOR_INDEXING_EXTENSION_NAME);
 		if (!requiredExtensionSearch.empty())
 			continue;
 
-		// Check if all required features are there
-		if (info.Features.Features.samplerAnisotropy != VK_TRUE ||
-			info.Features.Features.fragmentStoresAndAtomics != VK_TRUE ||
-			info.Features.Features.multiDrawIndirect != VK_TRUE ||
-			info.Features.Features.independentBlend != VK_TRUE)
+		// Check if all required features are there.
+		// Note: multiDrawIndirect, fragmentStoresAndAtomics, and samplerAnisotropy
+		// are enabled when available rather than hard-required (Mali GPUs like
+		// Mali-G68 frequently omit multiDrawIndirect).
+		if (info.Features.Features.independentBlend != VK_TRUE)
 			continue;
 
 		VulkanCompatibleDevice dev;
 		dev.Device = &instance->PhysicalDevices[idx];
-		dev.EnabledDeviceExtensions = requiredDeviceExtensions;
+		for (const auto& reqExt : requiredDeviceExtensions)
+		{
+			for (const auto& ext : info.Extensions)
+			{
+				if (reqExt == ext.extensionName)
+				{
+					dev.EnabledDeviceExtensions.insert(reqExt);
+					break;
+				}
+			}
+		}
 
 		// Enable optional extensions we are interested in, if they are available on this device
 		for (const auto& ext : dev.Device->Extensions)
@@ -1969,7 +1983,19 @@ std::shared_ptr<VulkanDevice> VulkanDeviceBuilder::Create(std::shared_ptr<Vulkan
 
 	std::vector<VulkanCompatibleDevice> supportedDevices = FindDevices(instance);
 	if (supportedDevices.empty())
-		VulkanError("No Vulkan device found supports the minimum requirements of this application");
+	{
+		std::string diag;
+		for (const auto& info : instance->PhysicalDevices)
+		{
+			if (!diag.empty()) diag += "; ";
+			diag += info.Properties.Properties.deviceName;
+			diag += " (api=" + std::to_string(VK_VERSION_MAJOR(info.Properties.Properties.apiVersion)) + "." +
+				std::to_string(VK_VERSION_MINOR(info.Properties.Properties.apiVersion)) +
+				" indBlend=" + std::to_string(info.Features.Features.independentBlend) +
+				" descIdx=" + std::to_string(info.Features.DescriptorIndexing.shaderSampledImageArrayNonUniformIndexing) + ")";
+		}
+		VulkanError(("No Vulkan device found supports the minimum requirements of this application [" + diag + "]").c_str());
+	}
 
 	size_t selected = deviceIndex;
 	if (selected >= supportedDevices.size())

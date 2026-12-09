@@ -38,7 +38,7 @@ final class RuneHudView extends FrameLayout {
 
     RuneHudView(Context c,SharedPreferences prefs,Host host){
         super(c);this.prefs=prefs;this.host=host;saved=RuneHudLayout.load(prefs);layout=saved;
-        setClipChildren(false);setFocusableInTouchMode(true);
+        setClipChildren(false);setFocusableInTouchMode(true);setDefaultFocusHighlightEnabled(false);
         canvas=new HudCanvas(c);addView(canvas,new FrameLayout.LayoutParams(-1,-1));
         editor=new FrameLayout(c);editor.setClipChildren(false);addView(editor,new FrameLayout.LayoutParams(1536,1024));
         toolbar=panel(editor,0,0,1536,58);

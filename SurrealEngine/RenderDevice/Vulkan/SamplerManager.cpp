@@ -30,12 +30,14 @@ SamplerManager::SamplerManager(VulkanRenderDevice* renderer) : renderer(renderer
 
 void SamplerManager::CreateSceneSamplers()
 {
-	const float anisotropy = clamp(renderer->TextureAnisotropy, 1.0f,
-		renderer->Device->PhysicalDevice.Properties.Properties.limits.maxSamplerAnisotropy);
+	const bool hasAniso = renderer->Device->EnabledFeatures.Features.samplerAnisotropy != VK_FALSE;
+	const float anisotropy = hasAniso ? clamp(renderer->TextureAnisotropy, 1.0f,
+		renderer->Device->PhysicalDevice.Properties.Properties.limits.maxSamplerAnisotropy) : 1.0f;
 	for (int i = 0; i < 6; i++)
 	{
 		SamplerBuilder builder;
-		builder.Anisotropy(anisotropy);
+		if (hasAniso && anisotropy > 1.0f)
+			builder.Anisotropy(anisotropy);
 		builder.MipLodBias(renderer->LODBias);
 
 		if (i & 1)

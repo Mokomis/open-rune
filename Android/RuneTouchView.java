@@ -45,7 +45,7 @@ final class RuneTouchView extends FrameLayout {
     static final int GOLD=0xffd3af70,IVORY=0xffeee8db;
     static final int[] CODES={0,0,KeyEvent.KEYCODE_CTRL_LEFT,KeyEvent.KEYCODE_CTRL_RIGHT,KeyEvent.KEYCODE_ENTER,KeyEvent.KEYCODE_F,KeyEvent.KEYCODE_SPACE,KeyEvent.KEYCODE_Q,KeyEvent.KEYCODE_C,0,0,KeyEvent.KEYCODE_E};
     RuneTouchView(Context c,SharedPreferences p,Host h){
-        super(c);host=h;prefs=p;layout=saved=RuneTouchLayout.load(p);setMotionEventSplittingEnabled(true);setClipChildren(false);setFocusableInTouchMode(true);
+        super(c);host=h;prefs=p;layout=saved=RuneTouchLayout.load(p);setMotionEventSplittingEnabled(true);setClipChildren(false);setFocusableInTouchMode(true);setDefaultFocusHighlightEnabled(false);
         // Look goes underneath buttons, so overlaps never steal action touches.
         buttons[9]=new Control(c,9);addView(buttons[9]);
         for(int i=0;i<RuneTouchLayout.COUNT;i++){if(i==9)continue;buttons[i]=new Control(c,i);addView(buttons[i]);}
