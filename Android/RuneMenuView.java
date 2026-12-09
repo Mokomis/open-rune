@@ -299,11 +299,22 @@ final class RuneMenuView extends FrameLayout {
                 }
             });
             b.setBackground(new Iron(false,false));
-            label(page,"›",508,menuTop+i*96,32,86,36,MUTED,true);
+            TextView chevron=label(page,"›",508,menuTop+i*96,32,86,36,MUTED,true);
             b.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX,36);b.setTypeface(Typeface.create("serif",Typeface.NORMAL));
             b.setGravity(Gravity.CENTER_VERTICAL|Gravity.LEFT);b.setPadding(38,0,12,0);
-            if(i<3)refreshers.add(()->b.setEnabled(host.ready()));
+            if(i<3)refreshers.add(()->{boolean ready=host.ready();b.setEnabled(ready);b.setAlpha(ready?1f:.42f);chevron.setAlpha(ready?1f:.35f);});
         }
+        // Clear loading banner while the Vulkan renderer, shaders, and world finish initializing.
+        FrameLayout loadingCard=place(page,new FrameLayout(getContext()),610,370,620,124);
+        loadingCard.setBackground(new Iron(false,true));
+        loadingCard.setDefaultFocusHighlightEnabled(false);
+        android.widget.ProgressBar spinner=new android.widget.ProgressBar(getContext());
+        spinner.setIndeterminate(true);
+        spinner.setIndeterminateTintList(ColorStateList.valueOf(GOLD));
+        place(loadingCard,spinner,28,34,56,56);
+        label(loadingCard,"Loading engine…",106,20,486,44,30,IVORY,true);
+        label(loadingCard,"Preparing shaders and game world. Please wait…",106,66,486,38,20,MUTED,false);
+        refreshers.add(()->loadingCard.setVisibility(host.ready()?View.GONE:View.VISIBLE));
         FrameLayout f=place(page,new FrameLayout(getContext()),0,938,1536,86);f.setBackgroundColor(0xdc080d0e);
         View rule=new View(getContext());rule.setBackgroundColor(0xff78674e);place(f,rule,0,0,1536,1);
         String[] quick={"Video","Audio","Controls"};int x=52;
