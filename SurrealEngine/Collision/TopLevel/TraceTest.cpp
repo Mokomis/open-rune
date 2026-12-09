@@ -229,7 +229,7 @@ void TraceTester::TraceActor(UActor* actor, const dvec3& origin, double tmin, co
 			// AABB/Triangle intersect
 			TraceAABBModel tracemodel;
 			dvec3 extents = { (double)radius, (double)radius, (double)height };
-			if (IsRunePolyobj(mover))
+			if (IsRunePolyobj(mover) || mover->Rotation().Pitch != 0 || mover->Rotation().Roll != 0)
 				extents = dvec3(MovingBrushLocalExtents(mover, vec3((float)radius, (float)radius, (float)height)));
 			else
 				extents /= dvec3(std::abs(scale.x), std::abs(scale.y), std::abs(scale.z));

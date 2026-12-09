@@ -256,8 +256,8 @@ Array<UActor*> OverlapTester::EncroachingActors(UActor* actor)
 							float testHeight = testActor->CollisionHeight();
 							float testRadius = testActor->CollisionRadius();
 							vec3 testExtents = { testRadius, testRadius, testHeight };
-							if (IsRunePolyobj(actor))
-								testExtents = MovingBrushLocalExtents(GetMovingBrush(actor), testExtents);
+							if (auto* movingBrush = GetMovingBrush(actor); movingBrush && (IsRunePolyobj(actor) || movingBrush->Rotation().Pitch != 0 || movingBrush->Rotation().Roll != 0))
+								testExtents = MovingBrushLocalExtents(movingBrush, testExtents);
 							else
 								testExtents /= mainScale;
 
