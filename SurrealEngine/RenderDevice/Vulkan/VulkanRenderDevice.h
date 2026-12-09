@@ -126,6 +126,8 @@ public:
 	bool PreferMailbox = false;
 	bool OmitsHitOutput() const { return OmitHitThisFrame || WaterReflectionActive; }
 	int SceneStoreMode = 0;
+	bool InPassResolveEnabled() const { return InPassResolve; }
+	bool OmitUnusedHitEnabled() const { return OmitUnusedHit; }
 	bool UsesInPassResolve() const { return InPassResolve && Textures->Scene && Textures->Scene->SceneSamples != VK_SAMPLE_COUNT_1_BIT; }
 
 	void RunBloomPass();

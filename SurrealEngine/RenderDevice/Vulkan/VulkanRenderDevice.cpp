@@ -96,12 +96,16 @@ VulkanRenderDevice::VulkanRenderDevice(Widget* InViewport)
 		// mips when a texture has them, and decode BC1-BC3 on the CPU otherwise.
 		// --render-disable-bc forces this path for testing on BC-capable GPUs.
 		const bool bcSupported = Device->EnabledFeatures.Features.textureCompressionBC && !commandline->HasArg("", "--render-disable-bc");
-		UTexture::PreferUncompressed = !bcSupported;
+		const bool etc2Supported = Device->EnabledFeatures.Features.textureCompressionETC2 != VK_FALSE;
+		const bool etc2Transcode = !bcSupported && etc2Supported && commandline->GetArgInt("", "--render-etc2-transcode", 1) != 0;
+		UTexture::PreferUncompressed = !bcSupported && !etc2Transcode;
 		TextureUploader::DecodeBC = !bcSupported;
+		TextureUploader::TranscodeBCtoETC2 = etc2Transcode;
 		// Test hook: keep the compressed mips but decode them on the CPU.
 		if (commandline->HasArg("", "--render-force-bc-decode")) { UTexture::PreferUncompressed = false; TextureUploader::DecodeBC = true; }
 		LogMessage("RUNE_TEXTURE_BC supported=" + std::to_string(bcSupported ? 1 : 0) +
-			" device=" + std::to_string(Device->EnabledFeatures.Features.textureCompressionBC ? 1 : 0));
+			" device=" + std::to_string(Device->EnabledFeatures.Features.textureCompressionBC ? 1 : 0) +
+			" etc2_transcode=" + std::to_string(etc2Transcode ? 1 : 0));
 
         // Packed positive HDR halves scene/bloom bandwidth. Android is validated
         // with it; other platforms keep their existing format until tested.
@@ -114,18 +118,18 @@ VulkanRenderDevice::VulkanRenderDevice(Widget* InViewport)
             VkFormatProperties properties{};
             vkGetPhysicalDeviceFormatProperties(Device->PhysicalDevice.Device,VK_FORMAT_B10G11R11_UFLOAT_PACK32,&properties);
             const auto required=VK_FORMAT_FEATURE_COLOR_ATTACHMENT_BIT|VK_FORMAT_FEATURE_COLOR_ATTACHMENT_BLEND_BIT|
-                VK_FORMAT_FEATURE_SAMPLED_IMAGE_BIT|VK_FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_LINEAR_BIT|
-                VK_FORMAT_FEATURE_BLIT_SRC_BIT|VK_FORMAT_FEATURE_BLIT_DST_BIT;
+                VK_FORMAT_FEATURE_SAMPLED_IMAGE_BIT|VK_FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_LINEAR_BIT;
             VkImageFormatProperties image{};
             auto supported=vkGetPhysicalDeviceImageFormatProperties(Device->PhysicalDevice.Device,VK_FORMAT_B10G11R11_UFLOAT_PACK32,
                 VK_IMAGE_TYPE_2D,VK_IMAGE_TILING_OPTIMAL,VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT|VK_IMAGE_USAGE_SAMPLED_BIT|
                 VK_IMAGE_USAGE_TRANSFER_SRC_BIT|VK_IMAGE_USAGE_TRANSFER_DST_BIT,0,&image);
             const auto& limits=Device->PhysicalDevice.Properties.Properties.limits;
-            // Preserve every AA count selectable by SceneTextures, including
-            // higher desktop counts when explicitly opting into this path.
-            const auto samples=limits.sampledImageColorSampleCounts & limits.sampledImageDepthSampleCounts & limits.sampledImageStencilSampleCounts;
+            // Require the sample counts actually exposed for mobile/desktop MSAA (up to 4x)
+            // rather than failing packed HDR on Mali/mobile drivers that omit unused 8x/16x bits.
+            const auto deviceSamples=limits.sampledImageColorSampleCounts & limits.sampledImageDepthSampleCounts & limits.sampledImageStencilSampleCounts & limits.sampledImageIntegerSampleCounts;
+            const auto requiredSamples=VK_SAMPLE_COUNT_1_BIT | (deviceSamples & (VK_SAMPLE_COUNT_2_BIT | VK_SAMPLE_COUNT_4_BIT));
             if(supported==VK_SUCCESS && (properties.optimalTilingFeatures&required)==required &&
-                (image.sampleCounts&samples)==samples)
+                (image.sampleCounts&requiredSamples)==requiredSamples)
                 SceneColorFormat=VK_FORMAT_B10G11R11_UFLOAT_PACK32;
         }
         LogMessage("RUNE_PACKED_HDR enabled="+std::to_string(SceneColorFormat==VK_FORMAT_B10G11R11_UFLOAT_PACK32));
@@ -149,7 +153,12 @@ VulkanRenderDevice::VulkanRenderDevice(Widget* InViewport)
 		PreferMailbox = commandline->GetArgInt("", "--render-mailbox", defaultOverlap) != 0;
         CullShadowReceivers=commandline->GetArgInt("","--render-shadow-receivers",1)!=0;
         LogMessage("RUNE_SHADOW_RECEIVERS enabled="+std::to_string(CullShadowReceivers));
-        GroupShadowPasses=commandline->GetArgInt("","--render-group-shadows",0)!=0;
+#ifdef __ANDROID__
+        constexpr int groupShadowsDefault = 1;
+#else
+        constexpr int groupShadowsDefault = 0;
+#endif
+        GroupShadowPasses=commandline->GetArgInt("","--render-group-shadows",groupShadowsDefault)!=0;
         LogMessage("RUNE_SHADOW_GROUPING enabled="+std::to_string(GroupShadowPasses));
         // Qualified tile-renderer paths avoid a separate MSAA color resolve/store.
         // Keep unqualified devices and drivers on their previous defaults.
@@ -370,10 +379,9 @@ void VulkanRenderDevice::Lock(vec4 InFlashScale, vec4 InFlashFog, vec4 ScreenCle
 #ifdef __ANDROID__
 		LogMessage("ANDROID_RENDER_TARGET size=" + std::to_string(renderWidth) + "x" + std::to_string(renderHeight) + " scale=" + std::to_string(ResolutionScale) + " samples=" + std::to_string(Textures->Scene->SceneSamples));
 #endif
-		// Native OPPO comparisons favor the final-store optimization at 4x.
-		// Other sample counts and drivers keep their original recording path.
+		// Discard final MSAA color/depth stores when resolving in-pass on qualified tile GPUs.
 		const bool defaultDiscard = QualifiedSceneStores && UsesInPassResolve() &&
-			Textures->Scene->SceneSamples == VK_SAMPLE_COUNT_4_BIT;
+			(Textures->Scene->SceneSamples == VK_SAMPLE_COUNT_4_BIT || Textures->Scene->SceneSamples == VK_SAMPLE_COUNT_2_BIT);
 		SceneStoreMode = SceneStoreOverride >= 0 ? SceneStoreOverride : int(defaultDiscard);
 		RenderPasses->CreateRenderPass();
 		RenderPasses->CreatePipelines();
@@ -2209,19 +2217,16 @@ void VulkanRenderDevice::BlitSceneToPostprocess()
 	else
 	{
 		auto colorBuffer = buffers->ColorBuffer.get();
-		VkImageBlit blit = {};
-		blit.srcOffsets[0] = { 0, 0, 0 };
-		blit.srcOffsets[1] = { colorBuffer->width, colorBuffer->height, 1 };
-		blit.srcSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
-		blit.srcSubresource.layerCount = 1;
-		blit.dstOffsets[0] = { 0, 0, 0 };
-		blit.dstOffsets[1] = { colorBuffer->width, colorBuffer->height, 1 };
-		blit.dstSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
-		blit.dstSubresource.layerCount = 1;
-		cmdbuffer->blitImage(
+		VkImageCopy colorCopy = {};
+		colorCopy.srcSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+		colorCopy.srcSubresource.layerCount = 1;
+		colorCopy.dstSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+		colorCopy.dstSubresource.layerCount = 1;
+		colorCopy.extent = { (uint32_t)colorBuffer->width, (uint32_t)colorBuffer->height, 1 };
+		cmdbuffer->copyImage(
 			colorBuffer->image, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
 			buffers->PPImage[0]->image, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
-			1, &blit, VK_FILTER_NEAREST);
+			1, &colorCopy);
 		if (HitData)
 		{
 			VkImageCopy copy = {};

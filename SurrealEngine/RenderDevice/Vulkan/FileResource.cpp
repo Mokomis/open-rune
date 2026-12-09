@@ -252,12 +252,33 @@ std::string FileResource::readAllText(const std::string& filename)
                 vec2 uv=tileOrigin+(q.xy*0.5+0.5)*tileSize;
                 float bias=0.00004+0.00005*(1.0-ndotl);
                 float refZ=q.z-bias;
-                // Contact-hardening shadows (PCSS): 4-tap rotated blocker search with
-                // fast early-out on unoccluded pixels, followed by variable-penumbra
-                // 8-tap rotated Poisson bilinear gather (32 samples).
+                // Per-pixel interleaved gradient rotation to eliminate shadow banding.
                 float angle=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(0.06711056,0.00583715))))*6.2831853;
                 float cs=cos(angle),sn=sin(angle);
                 mat2 rot=mat2(cs,-sn,sn,cs);
+#ifdef MOBILE_FAST_SHADOWS
+                // Mobile TBDR fast soft shadows: 4-tap rotated Poisson bilinear gather
+                // (16 samples instead of 48-sample PCSS). Cuts Mali shadow cost by ~67%.
+                vec2 poisson4[4]=vec2[4](
+                    vec2(-0.613392, 0.617481),
+                    vec2( 0.645680, 0.493210),
+                    vec2(-0.817194,-0.271096),
+                    vec2( 0.196164,-0.838620)
+                );
+                float visibility=0.0;
+                for(int t=0;t<4;++t) {
+                    vec2 suv=clamp(uv+(rot*poisson4[t])*(texel*1.65),tileMin,tileMax);
+                    vec2 f=fract(suv*texSize-0.5);
+                    vec4 compared=step(vec4(refZ),textureGather(dynamicShadow,suv));
+                    visibility+=mix(mix(compared.w,compared.z,f.x),mix(compared.x,compared.y,f.x),f.y);
+                }
+                visibility*=0.25;
+                float edge=1.0-smoothstep(0.88,0.99,max(abs(q.x),abs(q.y)));
+                return mix(1.0,visibility,edge*shadowLights[slot].position.w);
+#else
+                // Contact-hardening shadows (PCSS): 4-tap rotated blocker search with
+                // fast early-out on unoccluded pixels, followed by variable-penumbra
+                // 8-tap rotated Poisson bilinear gather (32 samples).
                 vec2 poisson[8]=vec2[8](
                     vec2(-0.613392, 0.617481), vec2( 0.170019,-0.040254),
                     vec2(-0.299417, 0.791925), vec2( 0.645680, 0.493210),
@@ -289,6 +310,7 @@ std::string FileResource::readAllText(const std::string& filename)
                 visibility*=0.125;
                 float edge=1.0-smoothstep(0.88,0.99,max(abs(q.x),abs(q.y)));
                 return mix(1.0,visibility,edge*shadowLights[slot].position.w);
+#endif
             }
 
             LIGHTP vec3 materialHighlight(LIGHTP vec3 V,LIGHTP vec3 N,LIGHTP vec3 L,LIGHTP vec3 light,LIGHTP vec4 material,LIGHTP vec3 albedo)

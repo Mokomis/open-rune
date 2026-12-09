@@ -2,32 +2,65 @@
 #include "Precomp.h"
 #include "SceneTextures.h"
 #include "VulkanRenderDevice.h"
+#include "Utils/CommandLine.h"
 #include <surrealgpu/vulkanbuilders.h>
 
 SceneTextures::SceneTextures(VulkanRenderDevice* renderer, int width, int height, int multisample) : Width(width), Height(height), Multisample(multisample)
 {
 	SceneSamples = GetBestSampleCount(renderer->Device.get(), multisample);
 
-	ColorBuffer = ImageBuilder()
-		.Size(width, height)
-		.Samples(SceneSamples)
-		.Format(renderer->SceneColorFormat)
-		.Usage(VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
-		.DebugName("colorBuffer")
-		.Create(renderer->Device.get());
+	// On tile-based GPUs (ARM Mali / Adreno), when MSAA color resolves in-pass into PPImage[0]
+	// and Crest captures the resolved buffer, ColorBuffer never needs backing RAM or transfer/sample usage.
+	const bool canUseTransientColor = renderer->InPassResolveEnabled() && SceneSamples != VK_SAMPLE_COUNT_1_BIT &&
+		commandline->GetArgInt("", "--crest-inpass-capture", 1) != 0;
+	if (canUseTransientColor)
+	{
+		ColorBuffer = ImageBuilder()
+			.Size(width, height)
+			.Samples(SceneSamples)
+			.Format(renderer->SceneColorFormat)
+			.Usage(VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | VK_IMAGE_USAGE_TRANSIENT_ATTACHMENT_BIT, VMA_MEMORY_USAGE_GPU_LAZILY_ALLOCATED)
+			.DebugName("colorBuffer")
+			.TryCreate(renderer->Device.get());
+	}
+	if (!ColorBuffer)
+	{
+		ColorBuffer = ImageBuilder()
+			.Size(width, height)
+			.Samples(SceneSamples)
+			.Format(renderer->SceneColorFormat)
+			.Usage(VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
+			.DebugName("colorBuffer")
+			.Create(renderer->Device.get());
+	}
 
 	ColorBufferView = ImageViewBuilder()
 		.Image(ColorBuffer.get(), renderer->SceneColorFormat, VK_IMAGE_ASPECT_COLOR_BIT)
 		.DebugName("colorBufferView")
 		.Create(renderer->Device.get());
 
-	HitBuffer = ImageBuilder()
-		.Size(width, height)
-		.Samples(SceneSamples)
-		.Format(VK_FORMAT_R32_UINT)
-		.Usage(VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
-		.DebugName("hitBuffer")
-		.Create(renderer->Device.get());
+#ifdef __ANDROID__
+	if (renderer->OmitUnusedHitEnabled())
+	{
+		HitBuffer = ImageBuilder()
+			.Size(width, height)
+			.Samples(SceneSamples)
+			.Format(VK_FORMAT_R32_UINT)
+			.Usage(VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | VK_IMAGE_USAGE_TRANSIENT_ATTACHMENT_BIT, VMA_MEMORY_USAGE_GPU_LAZILY_ALLOCATED)
+			.DebugName("hitBuffer")
+			.TryCreate(renderer->Device.get());
+	}
+#endif
+	if (!HitBuffer)
+	{
+		HitBuffer = ImageBuilder()
+			.Size(width, height)
+			.Samples(SceneSamples)
+			.Format(VK_FORMAT_R32_UINT)
+			.Usage(VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
+			.DebugName("hitBuffer")
+			.Create(renderer->Device.get());
+	}
 
 	HitBufferView = ImageViewBuilder()
 		.Image(HitBuffer.get(), VK_FORMAT_R32_UINT, VK_IMAGE_ASPECT_COLOR_BIT)

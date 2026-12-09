@@ -9,11 +9,19 @@
 #endif
 
 bool TextureUploader::DecodeBC = false;
+bool TextureUploader::TranscodeBCtoETC2 = false;
 
 TextureUploader* TextureUploader::GetUploader(TextureFormat format)
 {
 	if (DecodeBC)
 	{
+		if (TranscodeBCtoETC2)
+		{
+			static TextureUploader_BCtoETC2 etc1(1), etc2(2), etc3(3);
+			if (format == TextureFormat::BC1 || format == TextureFormat::BC1_PA) return &etc1;
+			if (format == TextureFormat::BC2) return &etc2;
+			if (format == TextureFormat::BC3) return &etc3;
+		}
 		static TextureUploader_DecodeBC bc1(1), bc2(2), bc3(3);
 		if (format == TextureFormat::BC1 || format == TextureFormat::BC1_PA) return &bc1;
 		if (format == TextureFormat::BC2) return &bc2;
@@ -556,6 +564,199 @@ void TextureUploader_DecodeBC::UploadRect(void* d, UnrealMipmap* mip, int x, int
 					memcpy(dst + (size_t(py - y) * w + (px - x)) * 4, texels + (ty * 4 + tx) * 4, 4);
 				}
 			}
+		}
+	}
+}
+
+/////////////////////////////////////////////////////////////////////////////
+
+namespace
+{
+	inline int Clamp255(int v) { return v < 0 ? 0 : (v > 255 ? 255 : v); }
+
+	void EncodeEACAlphaBlock(const uint8_t rgba[64], uint8_t out[8])
+	{
+		int minA = 255, maxA = 0;
+		for (int i = 0; i < 16; i++)
+		{
+			int a = rgba[i * 4 + 3];
+			if (a < minA) minA = a;
+			if (a > maxA) maxA = a;
+		}
+		if (minA == maxA)
+		{
+			out[0] = uint8_t(minA);
+			memset(out + 1, 0, 7);
+			return;
+		}
+		// Khronos EAC alpha modifier table 0 covers [-15..+14], spanning full 0..255 with multiplier <= 9.
+		static const int kTable0[8] = { -3, -6, -9, -15, 2, 5, 8, 14 };
+		const int base = (minA + maxA + 1) / 2;
+		const int halfRange = std::max(maxA - base, base - minA);
+		int mult = (halfRange + 13) / 14;
+		if (mult < 1) mult = 1;
+		if (mult > 15) mult = 15;
+
+		uint64_t word = (uint64_t(uint8_t(base)) << 56) | (uint64_t(mult) << 52); // tableIndex = 0
+		// ETC2/EAC pixel order is column-major: index = x * 4 + y.
+		for (int x = 0; x < 4; x++)
+		{
+			for (int y = 0; y < 4; y++)
+			{
+				const int a = rgba[(y * 4 + x) * 4 + 3];
+				int bestIdx = 0;
+				int bestErr = 1 << 30;
+				for (int idx = 0; idx < 8; idx++)
+				{
+					int pred = Clamp255(base + kTable0[idx] * mult);
+					int err = a - pred;
+					err *= err;
+					if (err < bestErr) { bestErr = err; bestIdx = idx; }
+				}
+				const int bitPos = 45 - (x * 4 + y) * 3;
+				word |= uint64_t(bestIdx) << bitPos;
+			}
+		}
+		for (int i = 0; i < 8; i++)
+			out[i] = uint8_t((word >> (56 - i * 8)) & 0xFF);
+	}
+
+	void EncodeETC1RGBBlock(const uint8_t rgba[64], uint8_t out[8])
+	{
+		static const int kModTables[8][4] = {
+			{  2,   8,  -2,   -8 },
+			{  5,  17,  -5,  -17 },
+			{  9,  29,  -9,  -29 },
+			{ 13,  42, -13,  -42 },
+			{ 18,  60, -18,  -60 },
+			{ 24,  80, -24,  -80 },
+			{ 33, 106, -33, -106 },
+			{ 47, 183, -47, -183 }
+		};
+
+		int bestTotalErr = 1 << 30;
+		uint8_t bestBytes[8] = {};
+
+		for (int flip = 0; flip < 2; flip++)
+		{
+			int base4[2][3];
+			int bestTable[2] = { 0, 0 };
+			uint16_t msb = 0, lsb = 0;
+			int flipErr = 0;
+
+			for (int sub = 0; sub < 2; sub++)
+			{
+				int sumR = 0, sumG = 0, sumB = 0;
+				for (int i = 0; i < 8; i++)
+				{
+					int x = flip ? (i & 3) : (sub * 2 + (i >> 2));
+					int y = flip ? (sub * 2 + (i >> 2)) : (i & 3);
+					const uint8_t* p = rgba + (y * 4 + x) * 4;
+					sumR += p[0]; sumG += p[1]; sumB += p[2];
+				}
+				int r4 = ((sumR / 8) * 15 + 127) / 255;
+				int g4 = ((sumG / 8) * 15 + 127) / 255;
+				int b4 = ((sumB / 8) * 15 + 127) / 255;
+				base4[sub][0] = r4; base4[sub][1] = g4; base4[sub][2] = b4;
+				int r8 = (r4 << 4) | r4, g8 = (g4 << 4) | g4, b8 = (b4 << 4) | b4;
+
+				int subBestErr = 1 << 30;
+				uint16_t subMsb = 0, subLsb = 0;
+				for (int t = 0; t < 8; t++)
+				{
+					int cand[4][3];
+					for (int m = 0; m < 4; m++)
+					{
+						int d = kModTables[t][m];
+						cand[m][0] = Clamp255(r8 + d);
+						cand[m][1] = Clamp255(g8 + d);
+						cand[m][2] = Clamp255(b8 + d);
+					}
+					int err = 0;
+					uint16_t curMsb = 0, curLsb = 0;
+					for (int i = 0; i < 8; i++)
+					{
+						int x = flip ? (i & 3) : (sub * 2 + (i >> 2));
+						int y = flip ? (sub * 2 + (i >> 2)) : (i & 3);
+						const uint8_t* p = rgba + (y * 4 + x) * 4;
+						int pixBest = 1 << 30;
+						int bestM = 0;
+						for (int m = 0; m < 4; m++)
+						{
+							int dr = int(p[0]) - cand[m][0];
+							int dg = int(p[1]) - cand[m][1];
+							int db = int(p[2]) - cand[m][2];
+							int e = dr * dr + dg * dg + db * db;
+							if (e < pixBest) { pixBest = e; bestM = m; }
+						}
+						err += pixBest;
+						const int k = x * 4 + y;
+						if (bestM & 2) curMsb |= uint16_t(1u << k);
+						if (bestM & 1) curLsb |= uint16_t(1u << k);
+					}
+					if (err < subBestErr)
+					{
+						subBestErr = err;
+						bestTable[sub] = t;
+						subMsb = curMsb;
+						subLsb = curLsb;
+					}
+				}
+				flipErr += subBestErr;
+				msb |= subMsb;
+				lsb |= subLsb;
+			}
+
+			if (flipErr < bestTotalErr)
+			{
+				bestTotalErr = flipErr;
+				bestBytes[0] = uint8_t((base4[0][0] << 4) | base4[1][0]);
+				bestBytes[1] = uint8_t((base4[0][1] << 4) | base4[1][1]);
+				bestBytes[2] = uint8_t((base4[0][2] << 4) | base4[1][2]);
+				bestBytes[3] = uint8_t((bestTable[0] << 5) | (bestTable[1] << 2) | flip);
+				bestBytes[4] = uint8_t(msb >> 8);
+				bestBytes[5] = uint8_t(msb & 0xFF);
+				bestBytes[6] = uint8_t(lsb >> 8);
+				bestBytes[7] = uint8_t(lsb & 0xFF);
+			}
+		}
+		memcpy(out, bestBytes, 8);
+	}
+}
+
+int TextureUploader_BCtoETC2::GetUploadSize(int x, int y, int w, int h)
+{
+	int x0 = x / 4;
+	int y0 = y / 4;
+	int x1 = (x + w + 3) / 4;
+	int y1 = (y + h + 3) / 4;
+	return (x1 - x0) * (y1 - y0) * 16;
+}
+
+void TextureUploader_BCtoETC2::UploadRect(void* d, UnrealMipmap* mip, int x, int y, int w, int h, TextureColor* palette, bool masked)
+{
+	const int bytesPerBlock = Version == 1 ? 8 : 16;
+	const int blocksPerRow = (mip->Width + 3) / 4;
+	const size_t available = mip->Data.size();
+	uint8_t* dst = (uint8_t*)d;
+	uint8_t texels[64];
+
+	const int bx0 = x / 4;
+	const int by0 = y / 4;
+	const int bx1 = (x + w + 3) / 4;
+	const int by1 = (y + h + 3) / 4;
+	for (int by = by0; by < by1; by++)
+	{
+		for (int bx = bx0; bx < bx1; bx++)
+		{
+			const size_t offset = (size_t(by) * blocksPerRow + bx) * bytesPerBlock;
+			if (offset + bytesPerBlock <= available)
+				TextureUploader_DecodeBC::DecodeBlock(Version, mip->Data.data() + offset, texels);
+			else
+				memset(texels, 0, sizeof(texels));
+			EncodeEACAlphaBlock(texels, dst);
+			EncodeETC1RGBBlock(texels, dst + 8);
+			dst += 16;
 		}
 	}
 }

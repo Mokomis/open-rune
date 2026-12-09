@@ -21,8 +21,10 @@ public:
 	static TextureUploader* GetUploader(TextureFormat format);
 
 	// Set once at device creation: true when the GPU lacks textureCompressionBC
-	// (most Mali/PowerVR). BC1-BC3 are then decoded to RGBA8 on the CPU.
+	// (most Mali/PowerVR). BC1-BC3 are then decoded to RGBA8 (or transcoded to
+	// hardware ETC2_R8G8B8A8 when textureCompressionETC2 is available).
 	static bool DecodeBC;
+	static bool TranscodeBCtoETC2;
 
 private:
 	VkFormat Format;
@@ -108,6 +110,20 @@ public:
 
 	// Decodes one 4x4 block to 16 RGBA8 texels, row-major.
 	static void DecodeBlock(int bcVersion, const uint8_t* block, uint8_t rgba[64]);
+
+private:
+	int Version;
+};
+
+// Hardware-compressed fallback for S3TC/DXT blocks (BC1, BC2, BC3) on mobile GPUs
+// (ARM Mali, PowerVR) that lack BC sampling but support ETC2/EAC (4x smaller than RGBA8).
+class TextureUploader_BCtoETC2 : public TextureUploader
+{
+public:
+	TextureUploader_BCtoETC2(int bcVersion) : TextureUploader(VK_FORMAT_ETC2_R8G8B8A8_UNORM_BLOCK), Version(bcVersion) { }
+
+	int GetUploadSize(int x, int y, int w, int h) override;
+	void UploadRect(void* dst, UnrealMipmap* mip, int x, int y, int w, int h, TextureColor* palette, bool masked) override;
 
 private:
 	int Version;

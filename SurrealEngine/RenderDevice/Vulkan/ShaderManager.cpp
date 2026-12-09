@@ -4,6 +4,7 @@
 #include "FileResource.h"
 #include "crest/CrestSampling.h"
 #include "VulkanRenderDevice.h"
+#include "ShaderOptimizationDefaults.h"
 #include "Utils/CommandLine.h"
 #include "Utils/Logger.h"
 #include <surrealgpu/vulkanbuilders.h>
@@ -19,10 +20,12 @@ ShaderManager::ShaderManager(VulkanRenderDevice* renderer) : renderer(renderer)
     bool heightFog=commandline->GetArgInt("","--render-height-fog",1)!=0;
     bool rimLighting=commandline->GetArgInt("","--render-rim-light",1)!=0;
     bool waterSSR=commandline->GetArgInt("","--render-ssr",1)!=0;
+    bool fastShadows=commandline->GetArgInt("","--render-fast-shadows",UsesMobileFastShadows(*renderer->Device)?1:0)!=0;
     bool clipDistance=renderer->Device->EnabledFeatures.Features.shaderClipDistance != VK_FALSE && !commandline->HasArg("","--render-disable-clip-distance");
     LogMessage("RUNE_LIGHTING_CULL enabled="+std::to_string(cullLighting));
     LogMessage("RUNE_OPAQUE_EARLY_DEPTH enabled="+std::to_string(earlyDepth));
     LogMessage("RUNE_LIGHTING_PRECISION relaxed="+std::to_string(!fullPrecisionLighting));
+    LogMessage("RUNE_FAST_SHADOWS enabled="+std::to_string(fastShadows));
     LogMessage("RUNE_SHADER_CLIP_DISTANCE enabled="+std::to_string(clipDistance));
 
 	auto compileScene = [&](SceneShaders& shaders, bool noHit, bool water = false, bool crest = false)
@@ -33,6 +36,7 @@ ShaderManager::ShaderManager(VulkanRenderDevice* renderer) : renderer(renderer)
         if(heightFog) defines += "#define HEIGHT_FOG\n";
         if(rimLighting) defines += "#define RIM_LIGHTING\n";
         if(waterSSR) defines += "#define WATER_SSR\n";
+        if(fastShadows) defines += "#define MOBILE_FAST_SHADOWS\n";
         if(clipDistance) defines += "#define USE_CLIP_DISTANCE\n";
         if(renderer->UniformShadowData)defines+="#define UNIFORM_SHADOW_DATA\n";
         if(commandline->GetArgInt("","--render-shadow-receivers",1)!=0) defines += "#define SHADOW_RECEIVER_BOUNDS\n";

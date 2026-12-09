@@ -464,12 +464,13 @@ public class MainActivity extends SDLActivity implements RuneMenuView.Host, Rune
     private int tuneWarmup,tuneSamples,tuneSteps;
     private final float[] tuneFps=new float[10];
     private String tuneStart;
+    private boolean appliedMaliPresetNow;
     private void beginAutoTune(){
         android.content.SharedPreferences p=getPreferences(MODE_PRIVATE);
         // Test hook: saveTest launches may force a measurement against a chosen goal.
         if(getIntent().hasExtra("saveTest")){tuneActive=getIntent().hasExtra("autoTuneGoal");return;}
         if(p.getBoolean(AUTO_TUNED,false))return;
-        if(p.contains("menu.aa")||p.contains("menu.resolution")){p.edit().putBoolean(AUTO_TUNED,true).apply();return;}
+        if(!appliedMaliPresetNow&&(p.contains("menu.aa")||p.contains("menu.resolution"))){p.edit().putBoolean(AUTO_TUNED,true).apply();return;}
         tuneActive=true;
     }
     private void autoTuneTick(){
@@ -727,10 +728,63 @@ public class MainActivity extends SDLActivity implements RuneMenuView.Host, Rune
             }catch(Exception ignored){}
         }
     }
+    private String detectGpuRenderer(){
+        android.opengl.EGLDisplay dpy=android.opengl.EGL14.EGL_NO_DISPLAY;
+        android.opengl.EGLContext ctx=android.opengl.EGL14.EGL_NO_CONTEXT;
+        android.opengl.EGLSurface surf=android.opengl.EGL14.EGL_NO_SURFACE;
+        try {
+            dpy=android.opengl.EGL14.eglGetDisplay(android.opengl.EGL14.EGL_DEFAULT_DISPLAY);
+            if(dpy==android.opengl.EGL14.EGL_NO_DISPLAY)return "";
+            int[] ver=new int[2];
+            if(!android.opengl.EGL14.eglInitialize(dpy,ver,0,ver,1))return "";
+            int[] cfgAttr={android.opengl.EGL14.EGL_RENDERABLE_TYPE,android.opengl.EGL14.EGL_OPENGL_ES2_BIT,android.opengl.EGL14.EGL_SURFACE_TYPE,android.opengl.EGL14.EGL_PBUFFER_BIT,android.opengl.EGL14.EGL_NONE};
+            android.opengl.EGLConfig[] cfgs=new android.opengl.EGLConfig[1];int[] num=new int[1];
+            if(!android.opengl.EGL14.eglChooseConfig(dpy,cfgAttr,0,cfgs,0,1,num,0)||num[0]<1)return "";
+            int[] ctxAttr={android.opengl.EGL14.EGL_CONTEXT_CLIENT_VERSION,2,android.opengl.EGL14.EGL_NONE};
+            ctx=android.opengl.EGL14.eglCreateContext(dpy,cfgs[0],android.opengl.EGL14.EGL_NO_CONTEXT,ctxAttr,0);
+            int[] surfAttr={android.opengl.EGL14.EGL_WIDTH,1,android.opengl.EGL14.EGL_HEIGHT,1,android.opengl.EGL14.EGL_NONE};
+            surf=android.opengl.EGL14.eglCreatePbufferSurface(dpy,cfgs[0],surfAttr,0);
+            if(ctx!=android.opengl.EGL14.EGL_NO_CONTEXT&&surf!=android.opengl.EGL14.EGL_NO_SURFACE&&android.opengl.EGL14.eglMakeCurrent(dpy,surf,surf,ctx)){
+                String r=android.opengl.GLES20.glGetString(android.opengl.GLES20.GL_RENDERER);
+                return r==null?"":r;
+            }
+        } catch(Throwable ignored) {
+        } finally {
+            if(dpy!=android.opengl.EGL14.EGL_NO_DISPLAY){
+                android.opengl.EGL14.eglMakeCurrent(dpy,android.opengl.EGL14.EGL_NO_SURFACE,android.opengl.EGL14.EGL_NO_SURFACE,android.opengl.EGL14.EGL_NO_CONTEXT);
+                if(surf!=android.opengl.EGL14.EGL_NO_SURFACE)android.opengl.EGL14.eglDestroySurface(dpy,surf);
+                if(ctx!=android.opengl.EGL14.EGL_NO_CONTEXT)android.opengl.EGL14.eglDestroyContext(dpy,ctx);
+                android.opengl.EGL14.eglTerminate(dpy);
+            }
+        }
+        return "";
+    }
+    private void applyMaliFirstRunPreset(){
+        android.content.SharedPreferences p=getPreferences(MODE_PRIVATE);
+        if(p.getBoolean("menu.maliPresetAppliedV1",false))return;
+        if(p.contains("menu.aa")||p.contains("worldFeatures")||p.contains("menu.water")){
+            p.edit().putBoolean("menu.maliPresetAppliedV1",true).apply();return;
+        }
+        String gpu=detectGpuRenderer();
+        String lower=gpu.toLowerCase(Locale.US);
+        android.content.SharedPreferences.Editor ed=p.edit().putBoolean("menu.maliPresetAppliedV1",true);
+        if(lower.contains("mali")||lower.contains("immortalis")){
+            boolean flagship=lower.contains("immortalis")||lower.contains("g710")||lower.contains("g715")||lower.contains("g720")||lower.contains("g725")||lower.contains("g925");
+            // Single-pass Enhanced water (avoids mid-frame TBDR render-pass split from Crest FFT),
+            // 2x MSAA, and 1 shadow light on mid-range Mali (3 on flagship). Users can still raise in Settings.
+            ed.putInt("menu.aa",1);
+            ed.putInt("menu.water",1);
+            ed.putInt("menu.shadowLights",flagship?1:0);
+            appliedMaliPresetNow=true;
+            android.util.Log.i("OpenRune","MALI_PRESET applied gpu="+gpu+" flagship="+flagship);
+        }
+        ed.apply();
+    }
     @Override protected void onCreate(Bundle state){
         try(InputStream in=getAssets().open("SurrealEngine.pk3");FileOutputStream out=new FileOutputStream(new File(getFilesDir(),"SurrealEngine.pk3"))){byte[] b=new byte[65536];int n;while((n=in.read(b))!=-1)out.write(b,0,n);}catch(Exception e){throw new RuntimeException("Could not prepare game resources",e);}
         syncExternalMaps();
         beginStartupGuard();
+        applyMaliFirstRunPreset();
         options=new RuneSettings(getPreferences(MODE_PRIVATE),initialClarity(),initialWorldFeatures(),initialEnhanced(),initialUpscale());
         options.items.get("texturePack").value=initialTexturePack();
         if(getIntent().hasExtra("fireEffects"))options.items.get("fireEffects").value=getIntent().getBooleanExtra("fireEffects",true)?1:0;

@@ -43,7 +43,7 @@ RenderPassManager::RenderPassManager(VulkanRenderDevice* renderer) : renderer(re
 {
     const auto start = std::chrono::steady_clock::now();
 #ifdef __ANDROID__
-    const int defaultCache = UsesQualifiedShaderDefaults(*renderer->Device) ? 1 : 0;
+    constexpr int defaultCache = 1;
 #else
     constexpr int defaultCache = 1;
 #endif
@@ -301,7 +301,8 @@ void RenderPassManager::CreatePipelines()
 					builder.DepthBias(true, -1.0f, 0.0f, -1.0f);
 					break;
 				case 3:
-					colorblend.BlendMode(VK_BLEND_OP_ADD, VK_BLEND_FACTOR_ONE, VK_BLEND_FACTOR_ZERO); // Hmm, is it faster to keep the blend mode enabled or to toggle it?
+					// Keep blendEnable = VK_FALSE for opaque draws; enabling blend
+					// (even ONE, ZERO) disables ARM Mali Forward Pixel Kill (FPK).
 					break;
 				}
 
