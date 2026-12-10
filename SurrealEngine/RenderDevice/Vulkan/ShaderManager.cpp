@@ -30,7 +30,9 @@ ShaderManager::ShaderManager(VulkanRenderDevice* renderer) : renderer(renderer)
 
 	auto compileScene = [&](SceneShaders& shaders, bool noHit, bool water = false, bool crest = false)
 	{
-		std::string defines = "#extension GL_EXT_nonuniform_qualifier : enable\n";
+		std::string defines = renderer->SupportsBindless
+			? "#extension GL_EXT_nonuniform_qualifier : enable\n"
+			: "#define NO_BINDLESS\n";
 		defines += fullPrecisionLighting ? "#define LIGHTP highp\n" : "#define LIGHTP mediump\n";
         if(cullLighting) defines += "#define CULL_LIGHTING\n";
         if(heightFog) defines += "#define HEIGHT_FOG\n";
@@ -65,7 +67,7 @@ ShaderManager::ShaderManager(VulkanRenderDevice* renderer) : renderer(renderer)
         compileScene(CrestSurfaceNoHit,true,true,true);
     }
     ShadowVertex = GLSLCompiler().Type(ShaderType::Vertex).AddSource("shaders/Shadow.vert", LoadShaderCode("shaders/Shadow.vert")).Compile(renderer->Device.get());
-    ShadowFragment = GLSLCompiler().Type(ShaderType::Fragment).AddSource("shaders/Shadow.frag", LoadShaderCode("shaders/Shadow.frag", "#extension GL_EXT_nonuniform_qualifier : enable\n")).Compile(renderer->Device.get());
+    ShadowFragment = GLSLCompiler().Type(ShaderType::Fragment).AddSource("shaders/Shadow.frag", LoadShaderCode("shaders/Shadow.frag", renderer->SupportsBindless ? "#extension GL_EXT_nonuniform_qualifier : enable\n" : "#define NO_BINDLESS\n")).Compile(renderer->Device.get());
 
 	Postprocess.VertexShader = GLSLCompiler()
 		.Type(ShaderType::Vertex)

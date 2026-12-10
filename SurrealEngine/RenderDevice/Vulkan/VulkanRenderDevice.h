@@ -123,6 +123,7 @@ public:
 	std::unique_ptr<FramebufferManager> Framebuffers;
 
 	int VkDeviceIndex = 0;
+	bool SupportsBindless = true;
 	bool PreferMailbox = false;
 	bool OmitsHitOutput() const { return OmitHitThisFrame || WaterReflectionActive; }
 	int SceneStoreMode = 0;
@@ -297,8 +298,9 @@ private:
 	std::unique_ptr<BufferManager> AlternateBuffers;
 
 	void SetPipeline(PipelineState* pipeline);
+	void SetTextureSet(VulkanDescriptorSet* set);
 	ivec4 GetTextureIndexes(uint32_t PolyFlags, CachedTexture* tex, bool clamp = false);
-	ivec4 GetTextureIndexes(uint32_t PolyFlags, CachedTexture* tex, CachedTexture* lightmap, CachedTexture* macrotex, CachedTexture* detailtex, int clampBase = 0);
+	ivec4 GetTextureIndexes(uint32_t PolyFlags, CachedTexture* tex, CachedTexture* lightmap, CachedTexture* macrotex, CachedTexture* detailtex, int clampBase = 0, CachedTexture* shadow0 = nullptr, CachedTexture* shadow1 = nullptr, bool detailClamp = false);
 	void DrawBatch(VulkanCommandBuffer* cmdbuffer);
 	void SubmitFrame(bool present, int presentWidth, int presentHeight, bool presentFullscreen);
 
@@ -308,6 +310,7 @@ private:
 	{
 		size_t SceneIndexStart = 0;
 		PipelineState* Pipeline = nullptr;
+		VulkanDescriptorSet* TextureSet = nullptr;
 		float BlendConstants[4] = {};
 	} Batch;
 
@@ -341,18 +344,39 @@ inline void VulkanRenderDevice::SetPipeline(PipelineState* pipeline)
 	}
 }
 
+inline void VulkanRenderDevice::SetTextureSet(VulkanDescriptorSet* set)
+{
+	if (!SupportsBindless && set != Batch.TextureSet)
+	{
+		DrawBatch(Commands->GetDrawCommands());
+		Batch.TextureSet = set;
+	}
+}
+
 inline ivec4 VulkanRenderDevice::GetTextureIndexes(uint32_t PolyFlags, CachedTexture* tex, bool clamp)
 {
+	if (!SupportsBindless)
+	{
+		SetTextureSet(DescriptorSets->GetLegacyTextureSet(PolyFlags, tex, nullptr, nullptr, nullptr, clamp ? 1 : 0, nullptr, nullptr, false));
+		return ivec4(0, 0, 0, 0);
+	}
 	return ivec4(DescriptorSets->GetTextureArrayIndex(PolyFlags, tex, clamp), 0, 0, 0);
 }
 
-inline ivec4 VulkanRenderDevice::GetTextureIndexes(uint32_t PolyFlags, CachedTexture* tex, CachedTexture* lightmap, CachedTexture* macrotex, CachedTexture* detailtex, int clampBase)
+inline ivec4 VulkanRenderDevice::GetTextureIndexes(uint32_t PolyFlags, CachedTexture* tex, CachedTexture* lightmap, CachedTexture* macrotex, CachedTexture* detailtex, int clampBase, CachedTexture* shadow0, CachedTexture* shadow1, bool detailClamp)
 {
 	if (DescriptorSets->IsTextureArrayFull())
 	{
 		FlushDrawBatchAndWait();
+		Batch.TextureSet = nullptr;
 		DescriptorSets->ClearCache();
 		Textures->ClearAllBindlessIndexes();
+	}
+
+	if (!SupportsBindless)
+	{
+		SetTextureSet(DescriptorSets->GetLegacyTextureSet(PolyFlags, tex, lightmap, macrotex, detailtex, clampBase, shadow0, shadow1, detailClamp));
+		return ivec4(0, 0, 0, 0);
 	}
 
 	ivec4 textureBinds;

@@ -54,8 +54,9 @@ public:
 
 	void ClearCache();
 
-	bool IsTextureArrayFull() const { return Textures.NextBindlessIndex + 7 > MaxBindlessTextures; }
+	bool IsTextureArrayFull() const;
 	int GetTextureArrayIndex(uint32_t PolyFlags, CachedTexture* tex, int clampMode = 0);
+	VulkanDescriptorSet* GetLegacyTextureSet(uint32_t PolyFlags, CachedTexture* tex, CachedTexture* lightmap, CachedTexture* macrotex, CachedTexture* detailtex, int clampBase, CachedTexture* shadow0, CachedTexture* shadow1, bool detailClamp);
 
 	VulkanDescriptorSet* GetBindlessSet() { return Textures.BindlessSet.get(); }
 	VulkanDescriptorSet* GetPresentSet() { return Present.Set.get(); }
@@ -91,6 +92,31 @@ private:
 
 	VulkanRenderDevice* renderer = nullptr;
 
+	struct LegacyTexKey
+	{
+		VkImageView views[6] = {};
+		VkSampler samplers[6] = {};
+		bool operator==(const LegacyTexKey& o) const
+		{
+			for (int i = 0; i < 6; ++i)
+				if (views[i] != o.views[i] || samplers[i] != o.samplers[i]) return false;
+			return true;
+		}
+	};
+	struct LegacyTexKeyHash
+	{
+		size_t operator()(const LegacyTexKey& k) const
+		{
+			size_t h = 14695981039346656037ull;
+			for (int i = 0; i < 6; ++i)
+			{
+				h ^= (size_t)k.views[i]; h *= 1099511628211ull;
+				h ^= (size_t)k.samplers[i]; h *= 1099511628211ull;
+			}
+			return h;
+		}
+	};
+
 	struct
 	{
 		std::unique_ptr<VulkanDescriptorSetLayout> BindlessLayout;
@@ -98,7 +124,9 @@ private:
 		std::unique_ptr<VulkanDescriptorSet> BindlessSet;
 		WriteDescriptors WriteBindless;
 		int NextBindlessIndex = 0;
-
+		std::vector<std::unique_ptr<VulkanDescriptorPool>> LegacyPools;
+		std::unordered_map<LegacyTexKey, std::unique_ptr<VulkanDescriptorSet>, LegacyTexKeyHash> LegacySets;
+		int LegacyPoolUsed = 0;
 	} Textures;
 
 	struct

@@ -81,17 +81,16 @@ VulkanRenderDevice::VulkanRenderDevice(Widget* InViewport)
 		deviceBuilder.OptionalDescriptorIndexing();
 		deviceBuilder.OptionalRayQuery();
 		deviceBuilder.Surface(surface);
-		deviceBuilder.RequireExtension(VK_EXT_DESCRIPTOR_INDEXING_EXTENSION_NAME);
 		deviceBuilder.SelectDevice(VkDeviceIndex);
 		Device = deviceBuilder.Create(surface->Instance);
 
-		bool supportsBindless =
+		SupportsBindless =
+			!commandline->HasArg("", "--vulkan-no-bindless") &&
 			Device->EnabledFeatures.DescriptorIndexing.descriptorBindingPartiallyBound &&
 			Device->EnabledFeatures.DescriptorIndexing.runtimeDescriptorArray &&
 			Device->EnabledFeatures.DescriptorIndexing.shaderSampledImageArrayNonUniformIndexing;
 
-		if (!supportsBindless)
-			throw std::runtime_error("VulkanDrv requires a GPU that supports bindless textures!");
+		LogMessage("RUNE_VULKAN_BINDLESS enabled=" + std::to_string(SupportsBindless ? 1 : 0));
 
 		// Most Mali/PowerVR GPUs can't sample BC (DXT). Use the original uncompressed
 		// mips when a texture has them, and decode BC1-BC3 on the CPU otherwise.
@@ -717,7 +716,8 @@ void VulkanRenderDevice::DrawBatch(VulkanCommandBuffer* cmdbuffer)
 
 		auto layout = RenderPasses->Scene.BindlessPipelineLayout.get();
 		cmdbuffer->bindPipeline(VK_PIPELINE_BIND_POINT_GRAPHICS, Batch.Pipeline->Pipeline.get());
-		cmdbuffer->bindDescriptorSet(VK_PIPELINE_BIND_POINT_GRAPHICS, layout, 0, DescriptorSets->GetBindlessSet());
+		cmdbuffer->bindDescriptorSet(VK_PIPELINE_BIND_POINT_GRAPHICS, layout, 0,
+			SupportsBindless ? DescriptorSets->GetBindlessSet() : (Batch.TextureSet ? Batch.TextureSet : DescriptorSets->GetBindlessSet()));
 		cmdbuffer->bindDescriptorSet(VK_PIPELINE_BIND_POINT_GRAPHICS, layout, 1, WaterReflectionActive?Buffers->ReflectionLightSet.get():Buffers->MeshLightSet.get());
 		const vec3 waveCamera=Buffers->ShadowLighting->CameraPosition.xyz();
         pushconstants.padding1=std::bit_cast<uint32_t>(waveCamera.x);
@@ -1003,11 +1003,7 @@ void VulkanRenderDevice::DrawComplexSurface(SceneNode* Frame, SurfaceInfo& Surfa
 			lmMinT = loT + epsT; lmMaxT = hiT - epsT;
 		}
 	}
-	ivec4 textureBinds = GetTextureIndexes(PolyFlags, tex, lightmap, relief ? relief : macrotex, detailtex, skyClampMode);
-	if (fogmap) textureBinds.z = DescriptorSets->GetTextureArrayIndex(0, detailtex, true);
-    int materialMap=0;
-    if(surfaceLight && surfaceLight->Count && (WorldFeatures&1024)) materialMap=DescriptorSets->GetTextureArrayIndex(0,Textures->GetMaterialMap(Surface.Texture));
-    int responseMap=materialMap?DescriptorSets->GetTextureArrayIndex(0,Textures->GetMaterialResponseMap(Surface.Texture)):0;
+	CachedTexture* shadowTex[2] = { nullptr, nullptr };
     int shadowIndexes[2] = {0, 0};
     if (surfaceLight)
     {
@@ -1018,11 +1014,17 @@ void VulkanRenderDevice::DrawComplexSurface(SceneNode* Frame, SurfaceInfo& Surfa
             shadow.PixelLighting = nullptr;
             shadow.Mips = &surfaceLight->Shadows[i];
             shadow.bRealtimeChanged = surfaceLight->ShadowChanged[i];
-            auto* texture = Textures->GetTexture(&shadow, false);
-            shadowIndexes[i] = DescriptorSets->GetTextureArrayIndex(0, texture, true);
+            shadowTex[i] = Textures->GetTexture(&shadow, false);
+            if (SupportsBindless)
+                shadowIndexes[i] = DescriptorSets->GetTextureArrayIndex(0, shadowTex[i], true);
             surfaceLight->ShadowChanged[i] = false;
         }
     }
+	ivec4 textureBinds = GetTextureIndexes(PolyFlags, tex, lightmap, relief ? relief : macrotex, detailtex, skyClampMode, shadowTex[0], shadowTex[1], fogmap != nullptr);
+	if (SupportsBindless && fogmap) textureBinds.z = DescriptorSets->GetTextureArrayIndex(0, detailtex, true);
+    int materialMap=0;
+    if(SupportsBindless && surfaceLight && surfaceLight->Count && (WorldFeatures&1024)) materialMap=DescriptorSets->GetTextureArrayIndex(0,Textures->GetMaterialMap(Surface.Texture));
+    int responseMap=materialMap?DescriptorSets->GetTextureArrayIndex(0,Textures->GetMaterialResponseMap(Surface.Texture)):0;
 	vec4 color(1.0f);
     if (relief)
     {
@@ -2213,6 +2215,7 @@ void VulkanRenderDevice::ClearTextureCache()
     StaticSurfaceEnvCache.clear();
     LastMeshLightIndex = -1;
 	Commands->WaitForPending();
+	Batch.TextureSet = nullptr;
 	DescriptorSets->ClearCache();
 	Textures->ClearCache();
 	Uploads->ClearCache();

@@ -86,13 +86,13 @@ VkSurfaceKHR SDL2DisplayWindow::CreateVulkanSurface(VkInstance instance)
 	SDL_SysWMinfo wmInfo = {};
 	SDL_VERSION(&wmInfo.version);
 	if (!Handle.window || !SDL_GetWindowWMInfo(Handle.window, &wmInfo) || !wmInfo.info.android.window)
-		return VK_NULL_HANDLE;
+		return {};
 #endif
 	VkSurfaceKHR surfaceHandle = {};
 	if (SDL_Vulkan_CreateSurface(Handle.window, instance, &surfaceHandle) != SDL_TRUE)
 	{
 #ifdef __ANDROID__
-		return VK_NULL_HANDLE;
+		return {};
 #else
 		throw std::runtime_error("Could not create vulkan surface");
 #endif

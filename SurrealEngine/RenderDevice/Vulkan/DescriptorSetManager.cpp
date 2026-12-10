@@ -29,6 +29,70 @@ void DescriptorSetManager::ClearCache()
 {
 	Textures.WriteBindless = WriteDescriptors();
 	Textures.NextBindlessIndex = 0;
+	Textures.LegacySets.clear();
+	Textures.LegacyPools.clear();
+	Textures.LegacyPoolUsed = 0;
+}
+
+bool DescriptorSetManager::IsTextureArrayFull() const
+{
+	if (!renderer->SupportsBindless)
+		return Textures.LegacySets.size() >= 16384;
+	return Textures.NextBindlessIndex + 7 > MaxBindlessTextures;
+}
+
+VulkanDescriptorSet* DescriptorSetManager::GetLegacyTextureSet(uint32_t PolyFlags, CachedTexture* tex, CachedTexture* lightmap, CachedTexture* macrotex, CachedTexture* detailtex, int clampBase, CachedTexture* shadow0, CachedTexture* shadow1, bool detailClamp)
+{
+	auto pickSampler = [&](uint32_t pf, int clamp) -> VulkanSampler* {
+		uint32_t mode = 0;
+		if (pf & PF_NoSmooth) mode |= 1;
+		if (clamp == 1) mode |= 2;
+		else if (clamp == 2) mode |= 4;
+		return renderer->Samplers->Samplers[mode].get();
+	};
+	VulkanImageView* nullView = renderer->Textures->NullTextureView.get();
+	VulkanSampler* nullSampler = renderer->Samplers->Samplers[0].get();
+	VulkanImageView* views[6] = {
+		tex ? tex->imageView.get() : nullView,
+		macrotex ? macrotex->imageView.get() : nullView,
+		detailtex ? detailtex->imageView.get() : nullView,
+		lightmap ? lightmap->imageView.get() : nullView,
+		shadow0 ? shadow0->imageView.get() : nullView,
+		shadow1 ? shadow1->imageView.get() : nullView
+	};
+	VulkanSampler* samplers[6] = {
+		tex ? pickSampler(PolyFlags, clampBase) : nullSampler,
+		macrotex ? pickSampler(0, 0) : nullSampler,
+		detailtex ? pickSampler(0, detailClamp ? 1 : 0) : nullSampler,
+		lightmap ? pickSampler(0, 1) : nullSampler,
+		shadow0 ? pickSampler(0, 1) : nullSampler,
+		shadow1 ? pickSampler(0, 1) : nullSampler
+	};
+	LegacyTexKey key;
+	for (int i = 0; i < 6; ++i) { key.views[i] = views[i]->view; key.samplers[i] = samplers[i]->sampler; }
+	auto it = Textures.LegacySets.find(key);
+	if (it != Textures.LegacySets.end())
+		return it->second.get();
+
+	static constexpr int LegacyPoolCapacity = 1024;
+	if (Textures.LegacyPools.empty() || Textures.LegacyPoolUsed >= LegacyPoolCapacity)
+	{
+		Textures.LegacyPools.push_back(DescriptorPoolBuilder()
+			.AddPoolSize(VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, LegacyPoolCapacity * 6)
+			.MaxSets(LegacyPoolCapacity)
+			.DebugName("LegacyTexturePool")
+			.Create(renderer->Device.get()));
+		Textures.LegacyPoolUsed = 0;
+	}
+	auto set = Textures.LegacyPools.back()->allocate(Textures.BindlessLayout.get());
+	Textures.LegacyPoolUsed++;
+	WriteDescriptors wd;
+	for (int i = 0; i < 6; ++i)
+		wd.AddCombinedImageSampler(set.get(), i, views[i], samplers[i], VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL);
+	wd.Execute(renderer->Device.get());
+	VulkanDescriptorSet* ptr = set.get();
+	Textures.LegacySets.emplace(key, std::move(set));
+	return ptr;
 }
 
 int DescriptorSetManager::GetTextureArrayIndex(uint32_t PolyFlags, CachedTexture* tex, int clampMode)
@@ -75,12 +139,32 @@ int DescriptorSetManager::GetTextureArrayIndex(uint32_t PolyFlags, CachedTexture
 
 void DescriptorSetManager::UpdateBindlessSet()
 {
+	if (!renderer->SupportsBindless) return;
 	Textures.WriteBindless.Execute(renderer->Device.get());
 	Textures.WriteBindless = WriteDescriptors();
 }
 
 void DescriptorSetManager::CreateBindlessTextureSet()
 {
+	if (!renderer->SupportsBindless)
+	{
+		LogMessage("RUNE_BINDLESS_LIMIT max=0 mode=legacy_vulkan11");
+		DescriptorSetLayoutBuilder layoutBuilder;
+		for (int i = 0; i < 6; ++i)
+			layoutBuilder.AddBinding(i, VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, 1, VK_SHADER_STAGE_FRAGMENT_BIT);
+		Textures.BindlessLayout = layoutBuilder.DebugName("LegacyTextureLayout").Create(renderer->Device.get());
+		Textures.BindlessPool = DescriptorPoolBuilder()
+			.AddPoolSize(VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, 6)
+			.MaxSets(1)
+			.DebugName("LegacyNullTexturePool")
+			.Create(renderer->Device.get());
+		Textures.BindlessSet = Textures.BindlessPool->allocate(Textures.BindlessLayout.get());
+		WriteDescriptors wd;
+		for (int i = 0; i < 6; ++i)
+			wd.AddCombinedImageSampler(Textures.BindlessSet.get(), i, renderer->Textures->NullTextureView.get(), renderer->Samplers->Samplers[0].get(), VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL);
+		wd.Execute(renderer->Device.get());
+		return;
+	}
 	const auto& diFeatures = renderer->Device->EnabledFeatures.DescriptorIndexing;
 	const auto& diProps = renderer->Device->PhysicalDevice.Properties.DescriptorIndexing;
 	const auto& limits = renderer->Device->PhysicalDevice.Properties.Properties.limits;

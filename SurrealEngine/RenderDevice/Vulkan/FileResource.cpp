@@ -140,11 +140,19 @@ std::string FileResource::readAllText(const std::string& filename)
     else if (filename == "shaders/Shadow.frag")
     {
         return R"(
+            #ifdef NO_BINDLESS
+            layout(binding=0) uniform sampler2D texDiffuse;
+            #else
             layout(binding=0) uniform sampler2D textures[];
+            #endif
             layout(location=0) in vec2 uv;
             layout(location=1) flat in int tex;
             layout(location=2) flat in uint masked;
+            #ifdef NO_BINDLESS
+            void main() { if(masked!=0u && texture(texDiffuse,uv).a<0.5) discard; }
+            #else
             void main() { if(masked!=0u && texture(textures[nonuniformEXT(tex)],uv).a<0.5) discard; }
+            #endif
         )";
     }
 	else if (filename == "shaders/Scene.frag")
@@ -152,7 +160,16 @@ std::string FileResource::readAllText(const std::string& filename)
 		return std::string("#define SHADOW_CAPACITY ")+std::to_string(RuneShadows::Capacity)+"\n#define SHADOW_COLUMNS "+std::to_string(RuneShadows::Columns)+"\n#define SHADOW_ROWS "+std::to_string(RuneShadows::Rows)+"\n#define SHADOW_SLOT_BITS "+std::to_string(RuneShadows::Slots::Bits)+"\n#define SHADOW_SLOT_MASK "+std::to_string(RuneShadows::Slots::Mask)+"u\n"+R"(
 			layout(constant_id=1001) const bool OpenRuneFixedRemastered=false;
             layout(constant_id=1002) const bool OpenRuneFixedPbr=false;
+            #ifdef NO_BINDLESS
+            layout(binding = 0) uniform sampler2D texDiffuse;
+            layout(binding = 1) uniform sampler2D texMacro;
+            layout(binding = 2) uniform sampler2D texDetail;
+            layout(binding = 3) uniform sampler2D texLightmap;
+            layout(binding = 4) uniform sampler2D texShadow0;
+            layout(binding = 5) uniform sampler2D texShadow1;
+            #else
             layout(binding = 0) uniform sampler2D textures[];
+            #endif
 
 			layout(location = 0) flat in uint flags;
 			layout(location = 1) centroid in vec2 texCoord;
@@ -345,6 +362,9 @@ std::string FileResource::readAllText(const std::string& filename)
 
             LIGHTP vec3 mappedNormal(int index,vec3 position,vec2 uv,LIGHTP vec3 N,LIGHTP vec3 albedo,inout LIGHTP vec4 material)
             {
+                #ifdef NO_BINDLESS
+                return N;
+                #else
                 if(!remastered() || meshLights[index].materialMaps.y==0) return N;
                 LIGHTP vec4 packed=texture(textures[nonuniformEXT(meshLights[index].materialMaps.x)],uv);
                 #ifdef CULL_LIGHTING
@@ -392,6 +412,7 @@ std::string FileResource::readAllText(const std::string& filename)
                     material.x=max(material.x,inferredMetal*0.78);
                 }
                 return N;
+                #endif
             }
 
             LIGHTP vec3 environmentLighting(int index,vec3 N,vec3 V,vec4 material,vec3 albedo,inout LIGHTP vec3 highlights)
@@ -514,10 +535,17 @@ std::string FileResource::readAllText(const std::string& filename)
 				return vec4(clamp((c.rgb - cutoff) / (1.0 - cutoff), 0.0, 1.0), c.a);
 			}
 
+			#ifdef NO_BINDLESS
+			vec4 textureTex(vec2 uv) { return texture(texDiffuse, uv); }
+			vec4 textureMacro(vec2 uv) { return texture(texMacro, uv); }
+			vec4 textureDetail(vec2 uv) { return texture(texDetail, uv); }
+			vec4 textureLightmap(vec2 uv) { return texture(texLightmap, uv); }
+			#else
 			vec4 textureTex(vec2 uv) { return texture(textures[nonuniformEXT(textureBinds.x)], uv); }
 			vec4 textureMacro(vec2 uv) { return texture(textures[nonuniformEXT(textureBinds.y)], uv); }
 			vec4 textureDetail(vec2 uv) { return texture(textures[nonuniformEXT(textureBinds.z)], uv); }
 			vec4 textureLightmap(vec2 uv) { return texture(textures[nonuniformEXT(textureBinds.w)], uv); }
+			#endif
 
             LIGHTP vec3 surfacePixelLighting(LIGHTP vec3 baseLight,vec2 materialUV,LIGHTP vec3 albedo,out LIGHTP vec3 highlights)
             {
@@ -539,8 +567,13 @@ std::string FileResource::readAllText(const std::string& filename)
                 // Ambient-only floors also receive contact shadows, retaining
                 // their existing baked brightness everywhere outside the feet.
                 if(meta.x==0 && meshLights[index].environment[0].w<0.5) return baseLight*contact;
+                #ifdef NO_BINDLESS
+                LIGHTP vec4 shadow0 = texture(texShadow0, texCoord2);
+                LIGHTP vec4 shadow1 = meta.x > 4 ? texture(texShadow1, texCoord2) : vec4(0);
+                #else
                 LIGHTP vec4 shadow0 = texture(textures[nonuniformEXT(meta.y)], texCoord2);
                 LIGHTP vec4 shadow1 = meta.x > 4 ? texture(textures[nonuniformEXT(meta.z)], texCoord2) : vec4(0);
+                #endif
                 #ifdef CULL_LIGHTING
                 // Fully occluded baked light masks cannot contribute diffuse or
                 // specular lighting. Avoid normal/response maps and the light loop.
@@ -549,7 +582,11 @@ std::string FileResource::readAllText(const std::string& filename)
                 #endif
                 if(remastered() && (flags & 1024u)!=0u && meshLights[index].materialMaps.y==0)
                 {
+                    #ifdef NO_BINDLESS
+                    vec3 packed=texture(texMacro,materialUV).rgb*2.0-1.0;
+                    #else
                     vec3 packed=texture(textures[nonuniformEXT(textureBinds.y)],materialUV).rgb*2.0-1.0;
+                    #endif
                     vec3 T=normalize(u.xyz), B=normalize(v.xyz);
                     float fade=1.0-smoothstep(300.0,850.0,length(reliefViewPosition));
                     float strength=float((flags>>12)&3u)*0.30*fade;
@@ -799,12 +836,14 @@ std::string FileResource::readAllText(const std::string& filename)
                     vec3 room=body*.85+environment*.15;
                     vec3 sky=mix(room,max(environment,vec3(.04,.06,.08)),outdoors);
                     float horizon=pow(1.0-clamp(abs(R.z),0.0,1.0),3.0);
+                    #ifndef NO_BINDLESS
                     if(outdoors>.5 && waterWorldToClip[3].x>.5) {
                         int skyIndex=int(waterWorldToClip[3].x)-1;
                         vec2 skyUV=R.xy/(abs(R.z)+.35)*.65+vec2(waterParameters.x*.001,0);
                         vec3 skyDetail=texture(textures[nonuniformEXT(skyIndex)],skyUV).rgb;
                         sky=mix(sky,skyDetail,.65);
                     }
+                    #endif
                     sky*=.75+.55*horizon;
                     float direct=waterWorldToClip[1].w;
                     vec3 lightVector=direct>.01?waterWorldToClip[1].xyz-meshPosition:waterWorldToClip[1].xyz;
@@ -943,7 +982,11 @@ std::string FileResource::readAllText(const std::string& filename)
                             float layer=0.0;
                             for(int i=0;i<steps;i++)
                             {
+                                #ifdef NO_BINDLESS
+                                float depth=1.0-textureGrad(texMacro,cursor,du,dv).a;
+                                #else
                                 float depth=1.0-textureGrad(textures[nonuniformEXT(textureBinds.y)],cursor,du,dv).a;
+                                #endif
                                 if(layer>=depth) break;
                                 cursor-=stepUV;layer+=1.0/float(steps);
                             }
@@ -954,7 +997,11 @@ std::string FileResource::readAllText(const std::string& filename)
                     // on the CPU, avoiding a derivative basis at every normal-only pixel.
                     if((flags & 1024)!=0 && fade>0.0 && dot(color.rgb,color.rgb)>0.1)
                     {
+                        #ifdef NO_BINDLESS
+                        vec3 packed=normalize(textureGrad(texMacro,materialUV,du,dv).rgb*2.0-1.0);
+                        #else
                         vec3 packed=normalize(textureGrad(textures[nonuniformEXT(textureBinds.y)],materialUV,du,dv).rgb*2.0-1.0);
+                        #endif
                         vec3 L=normalize(color.rgb);
                         int quality=int((flags>>12)&3u);
                         float strength=quality==1 ? 0.25 : quality==3 ? 0.70 : 0.45;
