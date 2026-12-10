@@ -1,4 +1,5 @@
 // Names and feature groupings mirror Android/RuneSettings.java. Windows-specific support is explicit.
+add("graphicsPreset","Graphics preset","Quickly apply tuned video defaults for your hardware (Performance, Balanced / Steam Deck, High, or Ultra / Desktop). Changing individual video options switches this to Custom.",{"Custom","Performance","Balanced (Steam Deck)","High","Ultra (Desktop)"},4,0,4);
 add("resolution","Rendering resolution","Percentage of display width and height. Lower values reduce GPU work.",{"Native (100%)","75%","50%","25%"},0,0,3);
 add("scalingMethod","Scaling method","Reconstructs a lower-resolution scene using GSR on the GPU. Native (100%) bypasses upscaling. Menus remain full resolution.",{"Software upscaling (GSR)"},0,0,0);
 add("aa","Anti-aliasing","Smooths geometry edges.",{"Off","2× MSAA","4× MSAA"},2,0,2);

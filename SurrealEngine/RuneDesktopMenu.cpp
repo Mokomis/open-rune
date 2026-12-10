@@ -351,7 +351,46 @@ struct State {
   if(comparing){VisualComparison::RequestedMode=0;VisualComparison::RequestedClarity=0;VisualComparison::RequestedWorldFeatures=v("environment")|(v("hrtf")<<3);VisualComparison::RequestedTexturePack=0;RuneVisualEffects::Enabled=false;RuneVisualEffects::CinematicPost=false;RuneVisualEffects::TaaEnabled=false;RuneAnimation::SmoothMotion.store(false);RuneGore::Enabled=false;RuneSnow::Mode=RuneSnow::Original;}
   if(fullscreen!=(v("fullscreen")!=0)){game->window->ToggleWindowFullscreen(fullscreen?Size(1280,800):Size(game->window->GetNativePixelWidth(),game->window->GetNativePixelHeight()));fullscreen=v("fullscreen")!=0;}
  }
- void change(const std::string& key,int value){if(hostControlled(key))return;comparing=false;auto& s=get(key);int prev=s.value;s.value=std::clamp(value,s.minimum,s.maximum);if(key=="soundRemaster")message="Restart Open Rune to apply the sound effects setting.";if(key=="water"&&(prev==3||s.value==3))message="Restart Open Rune after switching to or from Crest water.";if(key=="language")message="Restart Open Rune to apply the language setting.";apply();save();LogMessage("DESKTOP_SETTING "+key+"="+std::to_string(s.value));}
+ void applyGraphicsPreset(int preset){
+  if(preset<1||preset>4)return;
+  int prevWater=v("water");
+  get("graphicsPreset").value=preset;
+  get("pixelLighting").value=1;
+  get("materialLighting").value=1;
+  get("environmentProbes").value=1;
+  get("cinematicPost").value=1;
+  if(preset==1){ // Performance
+   get("resolution").value=1; // 75%
+   get("aa").value=0; // Off
+   get("taa").value=1; // On (reprojected TAAU)
+   get("water").value=1; // Enhanced
+   get("shadowLights").value=0; // One nearby
+   get("bloom").value=0; // Original
+  }else if(preset==2){ // Balanced (Steam Deck)
+   get("resolution").value=0; // 100%
+   get("aa").value=1; // 2x MSAA
+   get("taa").value=0; // Off
+   get("water").value=1; // Enhanced
+   get("shadowLights").value=0; // One nearby
+   get("bloom").value=1; // Enhanced
+  }else if(preset==3){ // High
+   get("resolution").value=0; // 100%
+   get("aa").value=2; // 4x MSAA
+   get("taa").value=0; // Off
+   get("water").value=3; // Crest
+   get("shadowLights").value=1; // Three nearby
+   get("bloom").value=1; // Enhanced
+  }else{ // Ultra (Desktop)
+   get("resolution").value=0; // 100%
+   get("aa").value=2; // 4x MSAA
+   get("taa").value=0; // Off
+   get("water").value=3; // Crest
+   get("shadowLights").value=3; // Six nearby
+   get("bloom").value=1; // Enhanced
+  }
+  if((prevWater==3)!=(v("water")==3))message="Restart Open Rune after switching to or from Crest water.";
+ }
+ void change(const std::string& key,int value){if(hostControlled(key))return;comparing=false;auto& s=get(key);int prev=s.value;s.value=std::clamp(value,s.minimum,s.maximum);if(key=="graphicsPreset"){if(s.value>0)applyGraphicsPreset(s.value);}else if(key=="resolution"||key=="aa"||key=="taa"||key=="water"||key=="shadowLights"||key=="bloom"||key=="pixelLighting"){get("graphicsPreset").value=0;}if(key=="soundRemaster")message="Restart Open Rune to apply the sound effects setting.";if(key=="water"&&(prev==3||s.value==3))message="Restart Open Rune after switching to or from Crest water.";if(key=="language")message="Restart Open Rune to apply the language setting.";apply();save();LogMessage("DESKTOP_SETTING "+key+"="+std::to_string(s.value));}
  void open(){RuneMenu::Open=true;RuneMenu::Covered=true;if(game->NetworkFocusLost)game->NetworkFocusLost();go("home");}
  void close(){if(title&&!RuneMultiplayer::Active)return;RuneMenu::Open=false;RuneMenu::Covered=false;game->viewport->bShowWindowsMouse()=false;game->window->LockCursor();}
  void ask(const std::string& str,std::function<void()> action,const std::string& label="Confirm"){
@@ -702,7 +741,8 @@ void Start(Engine& game,bool title){if(!game.LaunchInfo.IsRune())return;RuneUpda
  if(j["hostLaws"].type()==JsonType::number)s.host.laws=uint32_t(j["hostLaws"].to_int())&RuneBattleLaws::All;
  if(j["hostPhysics"].type()==JsonType::number)s.host.physics=std::clamp(j["hostPhysics"].to_int(),0,2);
  s.host.normalBloodlust=(s.host.laws&RuneBattleLaws::Normal)!=0;
- int multiplayer=j["character"].to_int();if(openrune::validCharacter({(uint8_t)(multiplayer&255),(uint8_t)((multiplayer>>8)&255)}))RuneCharacters::Multiplayer=multiplayer;if(j["campaignCharacter"].type()==JsonType::number){int campaign=j["campaignCharacter"].to_int();if(campaign==-1||openrune::validCharacter({(uint8_t)(campaign&255),(uint8_t)((campaign>>8)&255)}))RuneCharacters::Campaign=campaign;}s.session.LastKey=j["lastKey"].to_string();auto name=j["hostName"].to_string();if(!name.empty())s.host.name=name;}}
+ int multiplayer=j["character"].to_int();if(openrune::validCharacter({(uint8_t)(multiplayer&255),(uint8_t)((multiplayer>>8)&255)}))RuneCharacters::Multiplayer=multiplayer;if(j["campaignCharacter"].type()==JsonType::number){int campaign=j["campaignCharacter"].to_int();if(campaign==-1||openrune::validCharacter({(uint8_t)(campaign&255),(uint8_t)((campaign>>8)&255)}))RuneCharacters::Campaign=campaign;}s.session.LastKey=j["lastKey"].to_string();auto name=j["hostName"].to_string();if(!name.empty())s.host.name=name;}
+ else{s.applyGraphicsPreset(RuneShadows::IsSteamDeck()?2:4);}}
  catch(const std::exception& e){s.message="Could not read saved menu settings; using defaults.";LogMessage(e.what());}
 #ifdef _WIN32
  s.xinput=LoadLibraryExW(L"xinput1_4.dll",nullptr,LOAD_LIBRARY_SEARCH_SYSTEM32);

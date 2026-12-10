@@ -45,7 +45,7 @@ final class RuneMenuSections {
     case "diagnostics":return "Optional network troubleshooting counters";
     default:return "Open Rune info, licenses, and developer tools";}}
     static String[] keys(String page){switch(page){
-    case "display":return new String[]{"resolution","scalingMethod","aa","fps","refresh","pacing","fpsManual","refreshManual"};
+    case "display":return new String[]{"graphicsPreset","resolution","scalingMethod","aa","fps","refresh","pacing","fpsManual","refreshManual"};
     case "camera":return new String[]{"fov","wideView"};
     case "lighting":return new String[]{"pixelLighting","materialLighting","environmentProbes","ambientOcclusion","shadowLights","taa"};
     case "textures":return new String[]{"texturePack","filter","materialMaps","detail","depth"};

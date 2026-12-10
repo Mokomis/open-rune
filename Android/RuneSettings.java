@@ -22,6 +22,7 @@ final class RuneSettings {
     boolean comparing;
     RuneSettings(SharedPreferences p,int clarity,int world,boolean enhanced,boolean upscale) {
         prefs=p;
+        add("graphicsPreset","Graphics preset","Quickly apply tuned video defaults for your device (Performance / Mali, Balanced / Mid-Range, High / Flagship, or Ultra). Changing individual video options switches this to Custom.",new String[]{"Custom","Performance (Mali)","Balanced (Mid-Range)","High (Flagship)","Ultra"},3);
         add("resolution","Rendering resolution","Percentage of display width and height. Lower values reduce GPU work.",new String[]{"Native (100%)","75%","50%","25%"},2);
         add("scalingMethod","Scaling method","Hardware Scaling uses dedicated display hardware when available. Snapdragon GSR uses a software filter on the GPU. Android may fall back to GPU scaling. Native bypasses both.",new String[]{"Hardware Scaling","Snapdragon GSR"},0);
         add("aa","Anti-aliasing","Smooths geometry edges. Higher MSAA levels require more GPU work.",new String[]{"Off","2× MSAA","4× MSAA"},2);
@@ -189,7 +190,59 @@ final class RuneSettings {
         }
         if(key.equals("fireEffects")||key.equals("smoothAnimation")||key.equals("cinematicPost")||key.equals("snow")||key.equals("gore"))comparing=false;
         if(key.equals("bloom")||key.equals("sharp")||key.equals("filter")||key.equals("shadow")||key.equals("pixelLighting")||key.equals("detail")||key.equals("depth")||key.equals("environment")||key.equals("hrtf"))comparing=false;
+        if(key.equals("graphicsPreset")&&item.value>0&&!applyingPreset){
+            applyGraphicsPreset(item.value);
+            return;
+        }
+        if(!applyingPreset&&(key.equals("resolution")||key.equals("aa")||key.equals("taa")||key.equals("water")||key.equals("shadowLights")||key.equals("bloom")||key.equals("pixelLighting"))){
+            Item gp=items.get("graphicsPreset");
+            if(gp!=null&&gp.value!=0){gp.value=0;prefs.edit().putInt("menu.graphicsPreset",0).apply();}
+        }
         if(listener!=null) listener.changed(key);
+    }
+    private boolean applyingPreset;
+    void applyGraphicsPreset(int preset){
+        applyingPreset=true;
+        try {
+            Item gp=items.get("graphicsPreset");
+            if(gp!=null){gp.value=preset;prefs.edit().putInt("menu.graphicsPreset",preset).apply();}
+            set("pixelLighting",1);
+            set("materialLighting",1);
+            set("environmentProbes",1);
+            set("cinematicPost",1);
+            if(preset==1){ // Performance (Entry/Mid Mali)
+                set("resolution",2); // 50%
+                set("aa",0); // Off
+                set("taa",1); // Depth-reprojected TAAU On
+                set("water",1); // Enhanced (single pass)
+                set("shadowLights",0); // One nearby
+                set("bloom",0); // Original
+            }else if(preset==2){ // Balanced (Mid-Range Snapdragon / Flagship Mali)
+                set("resolution",2); // 50%
+                set("aa",1); // 2x MSAA
+                set("taa",0); // Off
+                set("water",1); // Enhanced
+                set("shadowLights",0); // One nearby
+                set("bloom",1); // Enhanced
+            }else if(preset==3){ // High (Flagship Mobile)
+                set("resolution",2); // 50%
+                set("aa",2); // 4x MSAA
+                set("taa",0); // Off
+                set("water",3); // Crest FFT
+                set("shadowLights",1); // Three nearby
+                set("bloom",1); // Enhanced
+            }else if(preset==4){ // Ultra (Native)
+                set("resolution",0); // Native 100%
+                set("aa",2); // 4x MSAA
+                set("taa",0); // Off
+                set("water",3); // Crest FFT
+                set("shadowLights",3); // Six nearby
+                set("bloom",1); // Enhanced
+            }
+        } finally {
+            applyingPreset=false;
+        }
+        if(listener!=null) listener.changed("graphicsPreset");
     }
     int clarity() { return get("sharp")|(get("filter")<<2)|(get("shadow")<<3); }
     int lightingBits() { return get("pixelLighting")!=0?768:0; }

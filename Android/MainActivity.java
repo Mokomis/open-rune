@@ -768,22 +768,48 @@ public class MainActivity extends SDLActivity implements RuneMenuView.Host, Rune
     }
     private void applyMaliFirstRunPreset(){
         android.content.SharedPreferences p=getPreferences(MODE_PRIVATE);
-        if(p.getBoolean("menu.maliPresetAppliedV1",false))return;
+        if(p.getBoolean("menu.gpuPresetAppliedV2",false))return;
         if(p.contains("menu.aa")||p.contains("worldFeatures")||p.contains("menu.water")){
-            p.edit().putBoolean("menu.maliPresetAppliedV1",true).apply();return;
+            p.edit().putBoolean("menu.gpuPresetAppliedV2",true).apply();return;
         }
         String gpu=detectGpuRenderer();
         String lower=gpu.toLowerCase(Locale.US);
-        android.content.SharedPreferences.Editor ed=p.edit().putBoolean("menu.maliPresetAppliedV1",true);
+        android.content.SharedPreferences.Editor ed=p.edit().putBoolean("menu.gpuPresetAppliedV2",true).putBoolean("menu.maliPresetAppliedV1",true);
         if(lower.contains("mali")||lower.contains("immortalis")){
-            boolean flagship=lower.contains("immortalis")||lower.contains("g710")||lower.contains("g715")||lower.contains("g720")||lower.contains("g725")||lower.contains("g925");
-            // Single-pass Enhanced water (avoids mid-frame TBDR render-pass split from Crest FFT),
-            // 2x MSAA, and 1 shadow light on mid-range Mali (3 on flagship). Users can still raise in Settings.
-            ed.putInt("menu.aa",1);
-            ed.putInt("menu.water",1);
-            ed.putInt("menu.shadowLights",flagship?1:0);
+            boolean flagship=lower.contains("immortalis")||lower.contains("g78")||lower.contains("g710")||lower.contains("g715")||lower.contains("g720")||lower.contains("g725")||lower.contains("g925");
+            if(flagship){
+                // Flagship Mali / Immortalis: Balanced (50%, 2x MSAA, Enhanced water, 3 shadow lights).
+                ed.putInt("menu.graphicsPreset",2);
+                ed.putInt("menu.aa",1);
+                ed.putInt("menu.taa",0);
+                ed.putInt("menu.water",1);
+                ed.putInt("menu.shadowLights",1);
+            }else{
+                // Entry / Mid-range Mali (G31/G52/G57/G68/G72/G76): Performance (50%, MSAA Off, TAAU On, Enhanced water, 1 shadow light).
+                ed.putInt("menu.graphicsPreset",1);
+                ed.putInt("menu.aa",0);
+                ed.putInt("menu.taa",1);
+                ed.putInt("menu.water",1);
+                ed.putInt("menu.shadowLights",0);
+                ed.putBoolean("enhanced",false);
+            }
             appliedMaliPresetNow=true;
-            android.util.Log.i("OpenRune","MALI_PRESET applied gpu="+gpu+" flagship="+flagship);
+            android.util.Log.i("OpenRune","GPU_PRESET applied tier="+(flagship?"mali_flagship":"mali_mid")+" gpu="+gpu);
+        }else if(lower.contains("adreno")){
+            boolean flagship=lower.contains("730")||lower.contains("740")||lower.contains("750")||lower.contains("829")||lower.contains("830")||lower.contains("840")||lower.contains("850")||lower.contains("x1");
+            if(flagship){
+                // Flagship Snapdragon: High (50%, 4x MSAA, Crest FFT, 3 shadow lights).
+                ed.putInt("menu.graphicsPreset",3);
+            }else{
+                // Mid-range Snapdragon: Balanced (50%, 2x MSAA, Enhanced water, 1 shadow light).
+                ed.putInt("menu.graphicsPreset",2);
+                ed.putInt("menu.aa",1);
+                ed.putInt("menu.taa",0);
+                ed.putInt("menu.water",1);
+                ed.putInt("menu.shadowLights",0);
+                appliedMaliPresetNow=true;
+            }
+            android.util.Log.i("OpenRune","GPU_PRESET applied tier="+(flagship?"adreno_flagship":"adreno_mid")+" gpu="+gpu);
         }
         ed.apply();
     }
