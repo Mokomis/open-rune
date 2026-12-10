@@ -79,9 +79,9 @@ inline std::string DefaultConfig(const std::string& text) {
     }
     return out;
 }
-inline void Import(const fs::path& selected,const fs::path& destination,const std::function<void(size_t,size_t)>& progress={}) {
+inline void Import(const fs::path& selected,const fs::path& destination,const std::function<void(size_t,size_t)>& progress={},bool replaceExisting=false) {
     auto source=Root(selected);Validate(source);
-    if(fs::exists(destination))throw std::runtime_error("Open Rune's data folder already exists; it has been left unchanged.");
+    if(!replaceExisting&&fs::exists(destination))throw std::runtime_error("Open Rune's data folder already exists; it has been left unchanged.");
     // Stage beside the destination so promotion is atomic on the same volume.
     auto stage=destination;stage+=".importing-"+std::to_string(std::chrono::steady_clock::now().time_since_epoch().count());
     struct Item{fs::path from,to;};std::vector<Item> files;
@@ -110,7 +110,23 @@ inline void Import(const fs::path& selected,const fs::path& destination,const st
         std::ifstream in(defaults,std::ios::binary);std::string text((std::istreambuf_iterator<char>(in)),{});in.close();
         {std::ofstream out(defaults,std::ios::binary|std::ios::trunc);out<<DefaultConfig(text);if(!out)throw std::runtime_error("Could not prepare game configuration.");}
         fs::create_directory(stage/"Save");fs::create_directory(stage/"Cache");Validate(stage);
-        fs::rename(stage,destination);
+        if(replaceExisting&&fs::exists(destination)) {
+            auto backup=destination;backup+=".previous-"+std::to_string(std::chrono::steady_clock::now().time_since_epoch().count());
+            for(const char* keep:{"Save","TexturePacks","SoundPacks"}) {
+                auto prev=destination/keep;
+                if(fs::exists(prev)) {
+                    std::error_code ec;
+                    fs::remove_all(stage/keep,ec);
+                    fs::rename(prev,stage/keep);
+                }
+            }
+            fs::rename(destination,backup);
+            try { fs::rename(stage,destination); }
+            catch(...) { std::error_code ec; fs::rename(backup,destination,ec); throw; }
+            std::error_code ec; fs::remove_all(backup,ec);
+        } else {
+            fs::rename(stage,destination);
+        }
     } catch(...) {std::error_code ec;fs::remove_all(stage,ec);throw;}
 }
 }

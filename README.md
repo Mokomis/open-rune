@@ -54,18 +54,18 @@ There are a great number of changes here, and it is impossible for one person to
 
 ## Start Playing
 
-**You need your own copy of Rune Classic.** Open Rune does not ship copyrighted game assets; first-run setup imports maps, scripts, models, textures, and sounds from your existing installation. [Get Rune Classic on Steam](https://store.steampowered.com/app/210950/Rune_Classic/). This was developed and tested against the Steam version of *Rune Classic*; there are reports that other versions work as well, though your mileage may vary.
+**You need your own copy of Rune.** Open Rune does not ship copyrighted game assets; first-run setup imports maps, scripts, models, textures, and sounds from your existing installation. Both **Rune Classic 1.10/1.11 (Steam)** and **Rune Gold 1.07 (GOG, including multi-language text and audio)** are supported. [Get Rune Classic on Steam](https://store.steampowered.com/app/210950/Rune_Classic/).
 
-**Current release: Open Rune 1.2.4 (build 51)**
+**Latest release: [Download from GitHub Releases](https://github.com/Mokomis/open-rune/releases/latest)**
 
 | Platform | Download | First Launch |
 | --- | --- | --- |
-| **macOS Apple Silicon (ARM64)** | [App ZIP, ~71 MB](https://github.com/Mokomis/open-rune/releases/download/v1.2.4/open-rune-1.2.4-macos-arm64.zip) | Extract the ZIP, drag **Open Rune.app** to Applications, and open it. Because it is ad-hoc signed rather than notarized, right-click **Open Rune.app** -> **Open** (or allow it in **System Settings -> Privacy & Security**) on first launch. |
-| **Windows x64** | [Client ZIP, ~24 MB](https://github.com/Mokomis/open-rune/releases/download/v1.2.4/open-rune-1.2.4-windows-x64-client.zip) | Extract the ZIP and run **Start Open Rune.cmd**. |
-| **Linux x64 / Steam Deck** | [Client tar.gz, ~53 MB](https://github.com/Mokomis/open-rune/releases/download/v1.2.4/open-rune-1.2.4-linux-x64-client.tar.gz) | Extract the archive and run `./open-rune.sh` (Ubuntu 22.04+ / glibc 2.35+, Vulkan, SDL2, OpenAL). |
-| **Android ARM64** | [APK, ~124 MB](https://github.com/Mokomis/open-rune/releases/download/v1.2.4/open-rune-1.2.4-android-arm64.apk) | Install the APK, copy your Rune Classic folder to device storage, and open **Open Rune**. |
-| **Windows Dedicated Server** | [Server ZIP, ~24 MB](https://github.com/Mokomis/open-rune/releases/download/v1.2.4/open-rune-1.2.4-windows-x64-dedicated-server.zip) | Extract and follow the included hosting README. |
-| **Linux Dedicated Server** | [Server tar.gz, ~53 MB](https://github.com/Mokomis/open-rune/releases/download/v1.2.4/open-rune-1.2.4-linux-x64-dedicated-server.tar.gz) | Extract and run `./start-server.sh /path/to/Rune --public --mode dm --players 12 --bots 4`. |
+| **Windows x64** | [Latest Release (Client ZIP)](https://github.com/Mokomis/open-rune/releases/latest) | Extract the ZIP and run **Start Open Rune.cmd**. |
+| **Linux x64 / Steam Deck** | [Latest Release (Client tar.gz)](https://github.com/Mokomis/open-rune/releases/latest) | Extract the archive and run `./open-rune.sh` (Ubuntu 22.04+ / glibc 2.35+, Vulkan, SDL2, OpenAL). |
+| **Android ARM64** | [Latest Release (APK)](https://github.com/Mokomis/open-rune/releases/latest) | Install the APK, copy your Rune Classic or Rune Gold folder to device storage, and open **Open Rune**. |
+| **macOS Apple Silicon (ARM64)** | [Releases / Build from Source](https://github.com/Mokomis/open-rune/releases) | Extract the ZIP, drag **Open Rune.app** to Applications, and right-click -> **Open** on first launch (ad-hoc signed). |
+| **Windows Dedicated Server** | [Latest Release (Server ZIP)](https://github.com/Mokomis/open-rune/releases/latest) | Extract and follow the included hosting README. |
+| **Linux Dedicated Server** | [Latest Release (Server tar.gz)](https://github.com/Mokomis/open-rune/releases/latest) | Extract and run `./start-server.sh /path/to/Rune --public --mode dm --players 12 --bots 4`. |
 
 1. Choose **Use an existing Rune installation** in the first-run setup wizard.
 2. Select your complete *Rune Classic* folder.
@@ -182,6 +182,7 @@ Open Rune's Vulkan renderer upgrades every layer of presentation while preservin
 - **Undead Sunken Glowing Eyes:** Narrow-cone bone-attached white eye pinpoints on undead enemies that naturally vanish behind the skull ridge in profile.
 - **Ambient Cave Dust Motes & Footstep FX:** Floating dungeon dust motes and embers around the camera, footstep water splashes, sprint dust puffs, and heavy landing bursts.
 - **Procedural 48 FPS Fire & Embers:** 64-frame procedural 3-tongue flames and rising embers replacing legacy fire sprites.
+- **Smooth 60/120 FPS Animation (`Video -> Effects & weather -> Smooth animation`, default Enhanced):** Cubic Catmull-Rom skeletal interpolation, smoothstep 8-way locomotion cross-fades, subtle torso banking lean, separated dual-wield ready stance, and continuous 3D Catmull-Rom weapon ribbons (purely visual; toggleable back to `Original` at any time with zero gameplay or hitbox changes).
 - **Dynamic Weapon Swing Trails:** Blade-tracked ribbons that render steel silver normally, icy cyan when Rune-Powered, and fiery red-orange during Bloodlust.
 - **Weapon Clash Sparks & Dynamic Flash Lights:** Ballistic spark arcs paired with real temporary dynamic point-light flashes differentiated for flesh hits, steel/shield clashes, and golden Perfect Parries.
 - **Enhanced Gore & Persistent Wet Blood:** Tumbling cosmetic fragments, wound shading, corpse settling, up to 256 persistent ledge-checked floor blood and black-ichor stains per map, and **wet specular sheen** on crimson blood decals.
@@ -223,7 +224,7 @@ Open Rune's Vulkan renderer upgrades every layer of presentation while preservin
 
 #### Unified Norse Knotwork Interface
 - **19 Organized Settings Sections across 7 Categories:** Video (Display & performance, Camera & FOV, Lighting & shadows, Textures & surfaces, Effects & weather), Audio, Controls, Interface, Gameplay, Connection, and Support (Diagnostics, in-game GitHub Updates checker, About & licenses).
-- **Consistent Cross-Platform Experience:** Unified braided-iron Norse knotwork styling across macOS, Windows, Linux, and Android, with animated main-menu flames, Title version badges, solid opaque confirmation modals, quick/manual/checkpoint save slots, themed death recovery, and a first-run *Rune Classic* importer.
+- **Consistent Cross-Platform Experience:** Unified braided-iron Norse knotwork styling across macOS, Windows, Linux, and Android, with animated main-menu flames, Title version badges, Android startup loading banner, multi-language selection (`.int`/`.det`/`.frt`/`.itt`/`.est` and localized audio), classic options (`Screen flashes`, `Classic death messages`, `Auto-pickup items`), solid opaque confirmation modals, quick/manual/checkpoint save slots, themed death recovery, and a first-run importer with an in-app **Change game files** option.
 
 #### Controls & Input
 - **Desktop Keyboard & Mouse:** `WASD` Move, lossless sub-pixel Mouse Look, `Space` Jump (double-tap Giant Leap / Aerial Slam), `LMB` Attack, `RMB` Block (timed Perfect Parry / double-tap Shield Bash / hold + Attack Shield Rush), `MMB` or `L` Target Lock-On, `Ctrl` Use / Wall Grab / Corpse & Prop Lift, `Q` Throw, `E` Rune Power, `F` Kick, `Esc` Menu. Full keyboard menu navigation (`Tab`, Arrows, `Enter`/`Space`, scroll wheel, `Ctrl+A`/`Ctrl+V`).
@@ -244,7 +245,7 @@ Open Rune on Android ships with full, in-game visual layout editors so every pho
 - **macOS Apple Silicon (ARM64):** Self-contained `.app` bundle with bundled MoltenVK, OpenAL, SurrealVideo, and Node.js HyperDHT runtime; native **CoreGraphics/CoreText HUD**; triple-buffered Metal VSync and overlapped frame submission.
 - **Windows x64:** Native **GDI+ HUD**, XInput dual-motor rumble, Windowed/Fullscreen support, PowerShell texture-pack installer, and dedicated server bundle.
 - **Linux x64 & Steam Deck:** Native **Cairo HUD**, Vulkan frame overlap, dedicated server bundle, and automatic **Steam Deck detection** (`SteamDeck=1` / `VANGOGH` / `Custom GPU 0932` in both Game Mode and Desktop Mode) with a tuned shadow profile.
-- **Android ARM64:** Self-contained APK with embedded Bare Kit HyperDHT runtime, native **Android View HUD**, **Swappy** frame pacing, **60 / 90 / 120 / 144 / 165 / Custom Hz** display refresh selector, Hardware Scaling + Snapdragon GSR, and device/controller vibration routing.
+- **Android ARM64:** Self-contained APK with embedded Bare Kit HyperDHT runtime, native **Android View HUD**, **Swappy** frame pacing, **60 / 90 / 120 / 144 / 165 / Custom Hz** display refresh selector, Hardware Scaling + Snapdragon GSR, device/controller vibration routing, and dedicated **ARM Mali / mobile tile-GPU optimizations** (persistent Vulkan pipeline cache, in-pass MSAA resolve, transient lazily-allocated MSAA attachments, Forward Pixel Kill opaque draws, fast 4-tap PCF mobile shadows, runtime BC1-BC3 to `ETC2_R8G8B8A8` texture transcoding, and a smart Mali first-run preset).
 
 #### Built-In Crash & Bug Reporter
 Open Rune includes a privacy-friendly, zero-telemetry crash and bug reporter across **macOS, Windows, Linux, and Android**:

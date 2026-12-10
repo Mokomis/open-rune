@@ -585,7 +585,18 @@ void State::draw(){
      if(pending)button("dismiss-crash",{746,464,346,68},"Dismiss crash alert",[this]{RuneCrashReporter::ClearPendingCrash();message="Crash alert dismissed.";});
      wrap(402,566,"Nothing is uploaded automatically. Opening GitHub pre-fills your Open Rune version, platform, GPU, map, and a summary of last-crash.txt so you can review everything before submitting.",650,22,6);
     }
-    if(section=="support"){button("notices",{382,220,710,76},"Open licenses & notices",[this]{auto p=fs::path(OS::executable_path())/"licenses";openFolder(p);});wrap(402,410,"Open Rune · SurrealEngine fork. Requires your original Rune game files. Original assets remain the property of their owners.",650,26,6);}
+    if(section=="support"){
+     button("notices",{382,220,710,76},"Open licenses & notices",[this]{auto p=fs::path(OS::executable_path())/"licenses";openFolder(p);});
+     button("change-game",{382,312,710,76},"Change game files (Steam / GOG)",[this]{
+      ask("Switch to a different Rune Classic (Steam) or Rune Gold (GOG) folder on next launch? Your saves, settings, and texture packs will be kept. Open Rune will close so you can reopen and select the new folder.",[this]{
+       auto flagDir=Directory::localAppData()/"OpenRune";
+       std::error_code ec;fs::create_directories(flagDir,ec);
+       std::ofstream out(flagDir/"reimport.flag",std::ios::binary|std::ios::trunc);out<<"1\n";out.close();
+       game->quit=true;
+      },"Change files & quit");
+     });
+     wrap(402,424,"Open Rune · SurrealEngine fork. Requires your original Rune game files (Steam Rune Classic or GOG Rune Gold). Original assets remain the property of their owners.",650,26,6);
+    }
     if(!keys.empty())button("restore",{382,912,300,64},"Reset this section",[this]{ask("Reset only the controls in this section? Other settings and layouts are kept.",[this]{for(auto& k:category(tab))if(!hostControlled(k)){auto& option=get(k);option.value=option.initial;}comparing=false;apply();save();});});
    }
    const float fractions[]={1,.75f,.5f,.25f};float fraction=fractions[v("resolution")];panel({708,916,728,58});text(720,950,std::to_string((int)std::round(game->window->GetNativePixelWidth()*fraction))+" × "+std::to_string((int)std::round(game->window->GetNativePixelHeight()*fraction))+" scene  /  "+std::to_string(game->window->GetNativePixelWidth())+" × "+std::to_string(game->window->GetNativePixelHeight())+" display",18,muted,720);

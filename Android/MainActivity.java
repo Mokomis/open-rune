@@ -285,6 +285,10 @@ public class MainActivity extends SDLActivity implements RuneMenuView.Host, Rune
     public boolean practiceArena(){return nativePracticeArena();}
     public String metadata(){return nativeMenuMetadata();}
     public void exit(){finish();}
+    public void changeGameFiles(){
+        startActivity(new android.content.Intent(this,RuneSetupActivity.class).putExtra("reimport",true).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK|android.content.Intent.FLAG_ACTIVITY_CLEAR_TASK));
+        finish();
+    }
     public boolean session(int action,int slot) {
         releaseKeys();
         if(!nativeMenuSession(action,slot))return false;

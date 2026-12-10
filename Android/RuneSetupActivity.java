@@ -15,17 +15,18 @@ import java.util.*;
 
 /** Runs without SDL or game data; only the system picker receives folder access. */
 public final class RuneSetupActivity extends Activity {
-    private TextView status;private Button choose,buy,portableBtn;private boolean copying,launched;
+    private TextView status;private Button choose,buy,portableBtn;private boolean copying,launched,reimport;
     private static final int PICK=410;
     @Override public void onCreate(Bundle state){
         super.onCreate(state);getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        if(RuneGameFiles.ready(RuneGameFiles.gameDir(this))){launch();return;}
+        reimport=getIntent().getBooleanExtra("reimport",false);
+        if(!reimport&&RuneGameFiles.ready(RuneGameFiles.gameDir(this))){launch();return;}
         FrameLayout backdrop=new FrameLayout(this);backdrop.setBackgroundColor(0xff101314);
         try(InputStream in=getAssets().open("menu-background.png")){Bitmap image=BitmapFactory.decodeStream(in);if(image!=null)backdrop.setBackground(new BitmapDrawable(getResources(),image));}catch(IOException ignored){}
         ScrollView scroll=new ScrollView(this);scroll.setFillViewport(true);scroll.setBackgroundColor(0xcc101314);backdrop.addView(scroll,new FrameLayout.LayoutParams(-1,-1));
         LinearLayout content=new LinearLayout(this);content.setOrientation(LinearLayout.VERTICAL);content.setGravity(Gravity.CENTER_VERTICAL);content.setPadding(dp(40),dp(24),dp(40),dp(24));scroll.addView(content,new ScrollView.LayoutParams(-1,-1));
-        text(content,"OPEN RUNE",30,0xffedbd68);text(content,"Set up your game files",24,0xffeee8db);
-        text(content,"Open Rune requires the original Rune game files. Select your Rune Classic folder, or get the game on Steam.",17,0xffeee8db);
+        text(content,"OPEN RUNE",30,0xffedbd68);text(content,reimport?"Change your game files":"Set up your game files",24,0xffeee8db);
+        text(content,"Open Rune requires the original Rune game files. Select your Rune Classic (Steam) or Rune Gold (GOG) folder, or get the game on Steam.",17,0xffeee8db);
         choose=button(content,"Use an existing Rune installation",()->pick());
         buy=button(content,"Buy Rune Classic on Steam",()->{
             try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(RuneGameFiles.STEAM)));}catch(ActivityNotFoundException e){status.setText("No browser is available. Visit store.steampowered.com/app/210950");}
@@ -77,7 +78,7 @@ public final class RuneSetupActivity extends Activity {
         new Thread(()->{
             File stage=null;String error=null;
             try{
-                File destination=RuneGameFiles.gameDir(this);if(destination.exists())throw new IOException("Open Rune's data folder already exists and was left unchanged. The existing files need repair before a new import.");
+                File destination=RuneGameFiles.gameDir(this);if(!reimport&&destination.exists())throw new IOException("Open Rune's data folder already exists and was left unchanged. The existing files need repair before a new import.");
                 File parentDir=destination.getParentFile();if(parentDir!=null)parentDir.mkdirs();
                 stage=java.nio.file.Files.createTempDirectory(parentDir.toPath(),"rune-import-").toFile();
                 List<Document> roots=children(tree,DocumentsContract.getTreeDocumentId(tree));
@@ -98,7 +99,23 @@ public final class RuneSetupActivity extends Activity {
                     }
                 }
                 RuneGameFiles.prepare(stage);
-                if(destination.exists()||!stage.renameTo(destination))throw new IOException("Could not finish the import. Existing files were left unchanged.");stage=null;
+                if(reimport&&destination.exists()){
+                    File backup=new File(parentDir,"rune-previous-"+System.currentTimeMillis());
+                    for(String keep:new String[]{"Save","TexturePacks","SoundPacks"}){
+                        File prev=new File(destination,keep);
+                        if(prev.exists()){
+                            File dstKeep=new File(stage,keep);
+                            if(dstKeep.exists())RuneGameFiles.removeStage(dstKeep);
+                            if(!prev.renameTo(dstKeep))throw new IOException("Could not preserve "+keep+" during re-import.");
+                        }
+                    }
+                    if(!destination.renameTo(backup))throw new IOException("Could not replace existing game files.");
+                    if(!stage.renameTo(destination)){backup.renameTo(destination);throw new IOException("Could not finish the import. Existing files were restored.");}
+                    stage=null;
+                    try{RuneGameFiles.removeStage(backup);}catch(IOException ignored){}
+                }else{
+                    if(destination.exists()||!stage.renameTo(destination))throw new IOException("Could not finish the import. Existing files were left unchanged.");stage=null;
+                }
             }catch(Exception e){error=e.getMessage()==null?"Could not import the selected game files.":e.getMessage();}
             finally{if(stage!=null)try{RuneGameFiles.removeStage(stage);}catch(IOException ignored){}}
             final String failure=error;runOnUiThread(()->{copying=false;if(isFinishing()||isDestroyed())return;if(failure==null)launch();else{status.setText(failure);choose.setEnabled(true);buy.setEnabled(true);if(portableBtn!=null)portableBtn.setEnabled(true);}});

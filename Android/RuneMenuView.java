@@ -44,6 +44,7 @@ final class RuneMenuView extends FrameLayout {
         boolean dead();
         boolean practiceArena();
         void exit();
+        void changeGameFiles();
         void editHud();
         void editTouch();
         boolean multiplayer();
@@ -798,7 +799,12 @@ final class RuneMenuView extends FrameLayout {
             if(pending)button(p,"Dismiss alert",386,356,328,64,false,()->{RuneCrashReporter.clearPendingCrash(getContext());setNotice("Crash alert dismissed.");showSection("Support","crash-report");});
             label(p,"Nothing is uploaded automatically. Tapping Report on GitHub copies the full report to your clipboard and opens a pre-filled issue you can review before submitting.",36,442,678,160,21,MUTED,false);
         }
-        if(section.equals("support")){button(p,"Licenses & notices",36,170,678,72,false,()->showNotices("licenses"));button(p,"Developer tools",36,270,678,72,false,this::showDeveloper);label(p,"Open Rune · SurrealEngine fork\nNative ARM64 · Vulkan\nRequires your original Rune game files.",36,390,678,170,24,MUTED,false);}
+        if(section.equals("support")){
+            button(p,"Licenses & notices",36,120,678,72,false,()->showNotices("licenses"));
+            button(p,"Change game files (Steam / GOG)",36,210,678,72,false,()->confirm("Change game files","Select a different Rune Classic (Steam) or Rune Gold (GOG) folder? Your saves, settings, and texture packs will be kept.","Continue",host::changeGameFiles));
+            button(p,"Developer tools",36,300,678,72,false,this::showDeveloper);
+            label(p,"Open Rune · SurrealEngine fork\nNative ARM64 · Vulkan\nRequires your original Rune game files (Steam or GOG).",36,410,678,170,24,MUTED,false);
+        }
         footer(true);refresh();p.post(()->{if(rememberedFocus.getOrDefault(screen,"").isEmpty())focusFirstControl(p);});
         if(section.equals("campaign"))status.setText("Applies to a new campaign; saves retain their difficulty.");
         if(section.equals("combat")||section.equals("enemies"))status.setText(host.multiplayer()?"Host-controlled during multiplayer":"Campaign preference · multiplayer uses host rules");

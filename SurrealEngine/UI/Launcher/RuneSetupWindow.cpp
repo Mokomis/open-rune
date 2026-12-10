@@ -41,13 +41,13 @@ static bool Buy() {
 }
 class Window final:public Widget {
 public:
-    Window():Widget(nullptr,WidgetType::Window),poll(this) {
-        SetWindowTitle("Open Rune · First-time setup");
+    explicit Window(bool replaceExisting=false):Widget(nullptr,WidgetType::Window),poll(this),replace(replaceExisting) {
+        SetWindowTitle(replace?"Open Rune · Change game files":"Open Rune · First-time setup");
         SetWindowIcon({Image::LoadResource("open-rune-mark.png")});
         SetStyleColor("background-color",Colorf::fromRgb(0x101314));
         banner=new LauncherBanner(this);
-        heading=label("Set up your game files",28,0xeee8db);
-        details=label("Open Rune requires the original Rune game files.\nSelect your Rune Classic folder, or get the game on Steam.",18,0xaaa9a3);
+        heading=label(replace?"Change your game files":"Set up your game files",28,0xeee8db);
+        details=label("Open Rune requires the original Rune game files.\nSelect your Rune Classic (Steam) or Rune Gold (GOG) folder, or get the game on Steam.",18,0xaaa9a3);
         choose=button("Use an existing Rune installation",[this]{Choose();});
         buy=button("Buy Rune Classic on Steam",[this]{if(!Buy())status->SetText("Could not open your browser. Visit store.steampowered.com/app/210950");});
 #ifdef WIN32
@@ -104,7 +104,7 @@ private:
             if(portable)portable->SetEnabled(false);
 #endif
             status->SetText("Preparing to copy game files…");
-            work=std::async(std::launch::async,[this,source]{try{RuneGameFiles::Import(source,DataRoot(),[this](size_t a,size_t b){done=a;total=b;});return std::string();}catch(const std::exception& e){return std::string(e.what());}});
+            work=std::async(std::launch::async,[this,source]{try{RuneGameFiles::Import(source,DataRoot(),[this](size_t a,size_t b){done=a;total=b;},replace);return std::string();}catch(const std::exception& e){return std::string(e.what());}});
             poll.Start(100);
         }catch(const std::exception& e){status->SetText(e.what());}
     }
@@ -125,18 +125,23 @@ private:
 #ifdef WIN32
     PushButton* portable=nullptr;
 #endif
-    Timer poll;std::future<std::string> work;std::atomic<size_t> done{0},total{0};
+    Timer poll;std::future<std::string> work;std::atomic<size_t> done{0},total{0};bool replace=false;
 };
 int SelectGame(){
     GameFolderSelection::UpdateList();
     // Explicit developer/legacy launches keep their selected installation. Normal
     // launches use only our verified private copy, never a discovered Steam root.
     if(!commandline->GetItems().empty())for(size_t i=0;i<GameFolderSelection::Games.size();++i)if(GameFolderSelection::Games[i].IsRune())return (int)i;
-    try {
-        RuneGameFiles::Validate(DataRoot());auto game=GameFolderSelection::ExamineFolder(DataRoot().string());
-        if(game.IsRune()){GameFolderSelection::Games={game};return 0;}
-    }catch(const std::exception&){}
-    auto screen=Widget::GetScreenSize();auto window=std::make_unique<Window>();
+    auto reimportFlag=Directory::localAppData()/"OpenRune"/"reimport.flag";
+    bool reimport=false;
+    {std::error_code ec;if(fs::exists(reimportFlag,ec)){reimport=true;fs::remove(reimportFlag,ec);}}
+    if(!reimport){
+        try {
+            RuneGameFiles::Validate(DataRoot());auto game=GameFolderSelection::ExamineFolder(DataRoot().string());
+            if(game.IsRune()){GameFolderSelection::Games={game};return 0;}
+        }catch(const std::exception&){}
+    }
+    auto screen=Widget::GetScreenSize();auto window=std::make_unique<Window>(reimport);
     window->SetFrameGeometry((screen.width-800)/2,(screen.height-620)/2,800,620);window->Show();
     std::cout<<"RUNE_SETUP: Waiting for original game files.\n"<<std::flush;
     DisplayWindow::RunLoop();return window->result;

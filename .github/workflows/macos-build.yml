@@ -1,0 +1,73 @@
+name: macOS ARM64 Client
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Package version label (e.g. 1.2.15)"
+        required: false
+        default: "1.2.15"
+
+jobs:
+  build-macos-arm64:
+    runs-on: macos-14
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          brew install cmake ninja sdl2 openal-soft
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Configure CMake
+        run: |
+          OPENAL_PREFIX="$(brew --prefix openal-soft)"
+          cmake -B build-macos -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DOPENRUNE_ENABLE_NETWORK=ON \
+            -DPK3_QUIET_ZIPDIR=ON \
+            -DCMAKE_PREFIX_PATH="${OPENAL_PREFIX}"
+
+      - name: Build SurrealEngine
+        run: |
+          cmake --build build-macos --target SurrealEngine -j "$(sysctl -n hw.ncpu)"
+
+      - name: Install and test HyperDHT discovery runtime
+        working-directory: Tools/RuneDiscovery
+        run: |
+          npm ci
+          node --test test.cjs
+
+      - name: Package Open Rune.app
+        env:
+          VERSION: ${{ github.event.inputs.version || '1.2.15' }}
+        run: |
+          mkdir -p dist/out
+          rm -rf "dist/Open Rune.app"
+          cp -R build-macos/SurrealEngine.app "dist/Open Rune.app"
+
+          # Bundle HyperDHT discovery runtime inside Contents/Resources/discovery
+          mkdir -p "dist/Open Rune.app/Contents/Resources/discovery"
+          cp Tools/RuneDiscovery/*.cjs Tools/RuneDiscovery/package.json Tools/RuneDiscovery/package-lock.json \
+            "dist/Open Rune.app/Contents/Resources/discovery/"
+          cp -a Tools/RuneDiscovery/node_modules "dist/Open Rune.app/Contents/Resources/discovery/node_modules"
+          if [ -f NOTICE.txt ]; then cp NOTICE.txt "dist/Open Rune.app/Contents/Resources/NOTICE.txt"; fi
+
+          # Ad-hoc sign the self-contained bundle
+          codesign --force --deep --sign - "dist/Open Rune.app"
+
+          (cd dist && ditto -c -k --sequesterRsrc --keepParent "Open Rune.app" "out/open-rune-${VERSION}-macos-arm64.zip")
+          (cd dist/out && shasum -a 256 *.zip > SHA256SUMS-macos.txt)
+          ls -lh dist/out
+          cat dist/out/SHA256SUMS-macos.txt
+
+      - name: Upload macOS package
+        uses: actions/upload-artifact@v4
+        with:
+          name: open-rune-macos-arm64
+          path: dist/out/*
