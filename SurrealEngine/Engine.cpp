@@ -61,6 +61,7 @@
 #include "Packages/Engine/UPlayer.h"
 #include "Packages/Engine/Actors/Info/ULevelInfo.h"
 #include "Packages/Engine/Actors/Info/UGameInfo.h"
+#include "Packages/Engine/Actors/Info/UGameReplicationInfo.h"
 #include "Packages/Engine/Actors/Info/UZoneInfo.h"
 #include "Packages/Engine/Actors/Info/UPlayerReplicationInfo.h"
 #include "Packages/Engine/Resources/Level/ULevel.h"
@@ -518,6 +519,35 @@ void Engine::Run()
         if(requestedAA>=0) {
             window->GetRenderDevice()->AntialiasMode=clamp(requestedAA,0,2);
             LogMessage("RUNE_MENU msaa="+std::to_string(requestedAA));
+        }
+        if (LaunchInfo.IsRune() && LevelInfo) {
+            static UGameInfo* lastClassicGame = nullptr;
+            static int lastClassicDeath = -1, lastAutoPickup = -1, lastScreenFlashes = -1;
+            const int curClassicDeath = RuneVisualEffects::ClassicDeathMessages.load(std::memory_order_relaxed) ? 1 : 0;
+            const int curAutoPickup = RuneVisualEffects::AutoPickup.load(std::memory_order_relaxed) ? 1 : 0;
+            const int curScreenFlashes = RuneVisualEffects::ScreenFlashes.load(std::memory_order_relaxed) ? 1 : 0;
+            UGameInfo* curGame = UObject::TryCast<UGameInfo>(LevelInfo->Game());
+            if (curGame != lastClassicGame || curClassicDeath != lastClassicDeath || curAutoPickup != lastAutoPickup || curScreenFlashes != lastScreenFlashes) {
+                if (packages) {
+                    if (curScreenFlashes != lastScreenFlashes)
+                        packages->SetIniValue("System", "WinDrv.WindowsClient", "ScreenFlashes", curScreenFlashes ? "True" : "False");
+                    if (curClassicDeath != lastClassicDeath)
+                        packages->SetIniValue("System", "RuneI.RuneMultiPlayer", "bClassicDeathMessages", curClassicDeath ? "True" : "False");
+                    if (curAutoPickup != lastAutoPickup)
+                        packages->SetIniValue("System", "RuneI.RuneMultiPlayer", "bAutoPickup", curAutoPickup ? "True" : "False");
+                }
+                if (curGame) {
+                    curGame->bClassicDeathMessages() = (curClassicDeath != 0);
+                    if (curGame->IsA("RuneMultiPlayer"))
+                        curGame->SetBool("bAutoPickup", curAutoPickup != 0);
+                    if (auto* gri = curGame->GameReplicationInfo())
+                        gri->bClassicDeathMessages() = (curClassicDeath != 0);
+                }
+                lastClassicGame = curGame;
+                lastClassicDeath = curClassicDeath;
+                lastAutoPickup = curAutoPickup;
+                lastScreenFlashes = curScreenFlashes;
+            }
         }
         int requestedTarget=RuneMenu::TargetFps.exchange(-1);
         int requestedPacing=RuneMenu::Pacing.exchange(-1);

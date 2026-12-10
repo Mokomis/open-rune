@@ -9,6 +9,7 @@ add("fov","Field of view","Base horizontal view at 4:3. Wider screens expand the
 add("wideView","Widescreen framing","Automatic preserves vertical visibility as the screen gets wider.",{"Original","Automatic"},1,0,1);
 add("bloom","Bloom & color","Subtle highlight glow and warmer color tuning.",{"Original","Enhanced"},1,0,1);
 add("cinematicPost","Cinematic post-processing","ACES filmic tone mapping, screen-space god rays, subtle vignette, and underwater caustics in Remastered lighting.",{"Off","On"},1,0,1);
+add("screenFlashes","Screen flashes","Color tint flashes when taking damage, picking up items, or using bloodlust (WinDrv.WindowsClient ScreenFlashes).",{"Off","On"},1,0,1);
 add("fireEffects","Fire & combat effects","Fuller flames, rising embers and motion-aligned sparks, debris and blood droplets. Includes outdoor breath for living characters. Cosmetic only, with a shared particle budget.",{"Original","Enhanced"},1,0,1);
 add("smoothAnimation","Smooth animation","Cubic 60/120 FPS skeletal interpolation, seamless 8-way locomotion transitions, subtle torso banking lean, dual-wield stance polish, and continuous 3D weapon trails. Visual only.",{"Original","Enhanced"},1,0,1);
 add("gore","Gore presentation","Enhanced adds cosmetic tumbling fragments, wound shading, impact blood and corpse settling. Pickupable limbs and match rules stay unchanged.",{"Original","Enhanced"},1,0,1);
@@ -44,6 +45,8 @@ add("language","Game language","Selects the language for Rune's in-game text and
 add("counter","Show FPS","Displays engine FPS; actual display timing is measured separately.",{"Off","On"},1,0,1);
 add("networkDiagnostics","Network diagnostics","Multiplayer frame times, acknowledged round-trip time, snapshot gaps and transport timeouts. Timeouts are not a packet-loss measurement.",{"Off","On"},0,0,1);
 add("playerNames","Player names","Show names above players and bots. Team markers stay visible when names are hidden. The scoreboard always shows names and bot labels.",{"Off","On"},1,0,1);
+add("classicDeathMessages","Classic death messages","Use classic Rune text death messages in multiplayer and arena matches (RuneMultiPlayer.bClassicDeathMessages).",{"Off","On"},0,0,1);
+add("autoPickup","Auto-pickup items","Automatically pick up weapons and runes on touch in multiplayer and arena matches (RuneMultiPlayer.bAutoPickup).",{"Off","On"},0,0,1);
 add("networkSmoothing","Network smoothing","Adaptive smooths remote movement against packet jitter with a bounded buffer. Local controls stay responsive; gameplay remains server controlled.",{"Original","Adaptive"},1,0,1);
 add("kick","Combat kicks","F / right-stick click. Raised shields absorb damage and most knockback.",{"Off","On"},1,0,1);
 add("bash","Shield bash","Double-tap Block. Brief stagger and small shove; raised shields counter it.",{"Off","On"},1,0,1);

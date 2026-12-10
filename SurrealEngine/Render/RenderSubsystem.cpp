@@ -1,6 +1,7 @@
 #include "RuneDesktopMenu.h"
 #include "RuneGore.h"
 #include "RuneCorpse.h"
+#include "RuneVisualEffects.h"
 
 #include "Precomp.h"
 #include "VisibleRuneEffects.h"
@@ -49,7 +50,7 @@ void RenderSubsystem::DrawGame(float levelTimeElapsed)
 	vec3 flashFog = vec3(0.0f, 0.0f, 0.0f);
 
 	UPlayerPawn* player = UObject::TryCast<UPlayerPawn>(engine->CameraActor);
-	if (player)
+	if (player && RuneVisualEffects::ScreenFlashes.load(std::memory_order_relaxed))
 	{
 		flashScale = player->FlashScale();
 		flashFog = player->FlashFog();
