@@ -11,6 +11,7 @@ void VulkanRenderDevice::CreateShadowImage()
     ShadowSampler = SamplerBuilder().MinFilter(VK_FILTER_NEAREST).MagFilter(VK_FILTER_NEAREST)
         .MipmapMode(VK_SAMPLER_MIPMAP_MODE_NEAREST).MaxLod(0)
         .AddressMode(VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE).DebugName("ShadowSampler").Create(Device.get());
+    ShadowAtlasCleared = false;
 }
 
 void VulkanRenderDevice::CreateShadowPass()
@@ -61,7 +62,11 @@ void VulkanRenderDevice::BeginShadowPass(bool continuation)
     }
     else
     {
-        RenderPassBegin().RenderPass(continuation || ShadowSlot>0 ? ShadowPassContinue.get() : ShadowPass.get())
+        // Keep cached shadow tiles intact across frames: only clear the full atlas once
+        // after creation, then load the atlas and clear only each dirty tile in BeginLightShadow.
+        const bool initialClear = !continuation && !ShadowAtlasCleared;
+        if (initialClear) ShadowAtlasCleared = true;
+        RenderPassBegin().RenderPass(initialClear ? ShadowPass.get() : ShadowPassContinue.get())
             .Framebuffer(ShadowFramebuffer.get()).RenderArea(0, 0, ShadowSize*RuneShadows::Columns, ShadowSize*RuneShadows::Rows).AddClearDepthStencil(1, 0).Execute(cmd);
     }
     VkBuffer vb[] = { Buffers->SceneVertexBuffer->buffer }; VkDeviceSize offsets[] = {0};
@@ -85,6 +90,18 @@ bool VulkanRenderDevice::BeginLightShadow(SceneNode* frame, const vec3& light, c
     // them. Keep the tile memory resident rather than storing/reloading the
     // complete atlas and transitioning it to sampling between every light.
     if(!reusePass) BeginShadowPass(false);
+    if (GroupShadowPasses)
+    {
+        VkClearAttachment clearAtt{};
+        clearAtt.aspectMask = VK_IMAGE_ASPECT_DEPTH_BIT;
+        clearAtt.clearValue.depthStencil = { 1.0f, 0 };
+        VkClearRect clearRect{};
+        clearRect.rect.offset = { (slot % RuneShadows::Columns) * ShadowSize, (slot / RuneShadows::Columns) * ShadowSize };
+        clearRect.rect.extent = { (uint32_t)ShadowSize, (uint32_t)ShadowSize };
+        clearRect.baseArrayLayer = 0;
+        clearRect.layerCount = 1;
+        Commands->GetDrawCommands()->clearAttachments(1, &clearAtt, 1, &clearRect);
+    }
     SetSceneNode(frame);
     return true;
 }

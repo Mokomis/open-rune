@@ -9,7 +9,7 @@
 class Engine;
 struct RuneDesktopHost {
     std::string name="Open Rune match",mode="dm",address="127.0.0.1";
-    int bots=0,players=4,teams=2,arenaSize=1,score=20,minutes=10;
+    int bots=1,players=4,teams=2,arenaSize=1,score=20,minutes=10;
     int physics=RunePhysics::DefaultMode;
     uint32_t laws=RuneBattleLaws::DefaultMultiplayer;
     bool publicGame=true,limbs=false,normalBloodlust=true;

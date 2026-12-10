@@ -1,6 +1,7 @@
 
 #include "Precomp.h"
 #include "VulkanRenderDevice.h"
+#include "Math/hsb.h"
 #include "ShaderOptimizationDefaults.h"
 #include "RenderDevice/VisualComparison.h"
 #include "CachedTexture.h"
@@ -197,6 +198,16 @@ VulkanRenderDevice::VulkanRenderDevice(Widget* InViewport)
         CreateShadowPass();
 
 		const auto& props = Device->PhysicalDevice.Properties.Properties;
+		{
+			bool hasRQ = false, hasAS = false;
+			for (const auto& ext : Device->PhysicalDevice.Extensions)
+			{
+				if (std::strcmp(ext.extensionName, "VK_KHR_ray_query") == 0) hasRQ = true;
+				else if (std::strcmp(ext.extensionName, "VK_KHR_acceleration_structure") == 0) hasAS = true;
+			}
+			RayQuerySupported = hasRQ && hasAS;
+			LogMessage("RUNE_VULKAN_RAY_QUERY supported=" + std::to_string(RayQuerySupported ? 1 : 0));
+		}
 
 		std::string deviceType;
 		switch (props.deviceType)
@@ -1218,6 +1229,7 @@ void VulkanRenderDevice::DrawComplexSurface(SceneNode* Frame, SurfaceInfo& Surfa
                     std::copy(environment.Lobes.begin(),environment.Lobes.end(),packet.Environment);
                 }
             }
+            uint32_t matchedShadowSlots = 0;
             for (int i = 0; i < surfaceLight->Count; i++)
             {
                 const auto& light = surfaceLight->Lights[i];
@@ -1228,8 +1240,32 @@ void VulkanRenderDevice::DrawComplexSurface(SceneNode* Frame, SurfaceInfo& Surfa
                     vec3 delta=light.Position-shadow.LightPosition.xyz();
                     if(shadow.LightPosition.w>0 && dot(delta,delta)<0.25f &&
                         (!CullShadowReceivers || ShadowReceiverMayIntersect(shadow.WorldToShadow,boundsMin,boundsMax)))
-                        { packet.Meta.w|=std::bit_cast<int32_t>(RuneShadows::Slots::Encode(i,slot)); break; }
+                        { packet.Meta.w|=std::bit_cast<int32_t>(RuneShadows::Slots::Encode(i,slot)); matchedShadowSlots|=(1u<<slot); break; }
                 }
+            }
+            if (!surfaceLight->OverflowLights.empty())
+            {
+                int overflowMask = 0;
+                int overflowCount = 0;
+                for (int slot = 0; slot < RuneShadows::Capacity && overflowCount < 2; ++slot)
+                {
+                    if (matchedShadowSlots & (1u << slot)) continue;
+                    const auto& shadow = CpuShadowLighting.Shadows[slot];
+                    if (shadow.LightPosition.w <= 0) continue;
+                    if (CullShadowReceivers && !ShadowReceiverMayIntersect(shadow.WorldToShadow, boundsMin, boundsMax)) continue;
+                    const vec3 spos = shadow.LightPosition.xyz();
+                    for (const vec3& opos : surfaceLight->OverflowLights)
+                    {
+                        vec3 delta = opos - spos;
+                        if (dot(delta, delta) < 0.25f)
+                        {
+                            overflowMask |= (1 << slot);
+                            ++overflowCount;
+                            break;
+                        }
+                    }
+                }
+                packet.AmbientScale.x = float(overflowMask);
             }
             for (int f = 0; f < ActiveFlashLightCount && packet.Meta.x < 8; ++f)
             {
@@ -2548,7 +2584,9 @@ void VulkanRenderDevice::SetTaaViewProj(const mat4& currVP)
 		for (int i = 0; i < 16; ++i) out[i] = inv[i] * invDet;
 		return out;
 	};
-	TaaReproject = TaaHistoryValid ? (TaaPrevViewProj * invertMat4(currVP)) : mat4::identity();
+	TaaCurrViewProj = currVP;
+	TaaInvViewProj = invertMat4(currVP);
+	TaaReproject = TaaHistoryValid ? (TaaPrevViewProj * TaaInvViewProj) : mat4::identity();
 	TaaPrevViewProj = currVP;
 }
 
@@ -2570,8 +2608,51 @@ PresentPushConstants VulkanRenderDevice::GetPresentPushConstants()
     static const bool allowHalfResAo = commandline->GetArgInt("", "--render-halfres-ssao", 1) != 0;
     const bool enhancedGame = !IsOrtho && !RuneMenu::Open.load() && (WorldFeatures & 512) != 0 && RuneVisualEffects::CinematicPost.load();
     pushconstants.TaaBlend = (allowTaa && RuneVisualEffects::TaaEnabled.load() && enhancedGame && TaaHistoryValid) ? (ResolutionScale < 1.0f ? 0.62f : 0.42f) : 0.0f;
-    if (DescriptorSets && DescriptorSets->TaaReprojectData)
-        *DescriptorSets->TaaReprojectData = TaaReproject;
+    if (DescriptorSets && DescriptorSets->PresentEffectsData)
+    {
+        auto& fx = *DescriptorSets->PresentEffectsData;
+        fx.ReprojectMatrix = TaaReproject;
+        fx.InvViewProj = TaaInvViewProj;
+        fx.ViewProj = TaaCurrViewProj;
+        fx.CameraPosAndTime = vec4(CurrentLightingCamera, WaterViewTime);
+        const bool wantVolumetric = enhancedGame && (WorldFeatures & 262144) != 0 && commandline->GetArgInt("", "--render-volumetric", 1) != 0;
+        const bool wantSsgi = enhancedGame && (WorldFeatures & 524288) != 0 && commandline->GetArgInt("", "--render-ssgi", 1) != 0;
+        const bool wantSsr = enhancedGame && (WorldFeatures & 1048576) != 0 && commandline->GetArgInt("", "--render-ssr", 1) != 0;
+        fx.EffectStrengths = vec4(wantVolumetric ? 1.0f : 0.0f, wantSsgi ? 1.0f : 0.0f, wantSsr ? 1.0f : 0.0f, RayQuerySupported ? 1.0f : 0.0f);
+        int lightCount = 0;
+        if (wantVolumetric && engine && engine->Level)
+        {
+            struct VolCand { float score; vec3 pos; float invR2; vec3 col; };
+            std::vector<VolCand> cands;
+            cands.reserve(24);
+            for (UActor* a : engine->Level->Actors)
+            {
+                if (!a || a->bDeleteMe() || a->LightType() == 0 || a->LightBrightness() <= 0) continue;
+                float r = a->WorldLightRadius();
+                if (r < 32.0f) continue;
+                vec3 d = a->Location() - CurrentLightingCamera;
+                float d2 = dot(d, d);
+                if (d2 > 1800.0f * 1800.0f) continue;
+                float s = (a->LightBrightness() / 255.0f) * (r / (200.0f + std::sqrt(d2)));
+                vec3 col = hsbtorgb(a->LightHue(), a->LightSaturation(), a->LightBrightness());
+                cands.push_back({ s, a->Location(), 1.0f / (r * r), col });
+            }
+            if (cands.size() > 8)
+                std::partial_sort(cands.begin(), cands.begin() + 8, cands.end(), [](const VolCand& a, const VolCand& b) { return a.score > b.score; });
+            lightCount = std::min<int>((int)cands.size(), 8);
+            for (int i = 0; i < lightCount; ++i)
+            {
+                fx.LightPosRadius[i] = vec4(cands[i].pos, cands[i].invR2);
+                fx.LightColorStr[i] = vec4(cands[i].col, std::min(cands[i].score * 1.15f, 1.5f));
+            }
+        }
+        for (int i = lightCount; i < 8; ++i)
+        {
+            fx.LightPosRadius[i] = vec4(0.0f);
+            fx.LightColorStr[i] = vec4(0.0f);
+        }
+        fx.SunDirColor = (wantVolumetric && OutdoorSkyVisible) ? vec4(normalize(vec3(0.35f, -0.45f, 0.82f)), 0.85f) : vec4(0.0f);
+    }
     const bool wantSmaa = !IsOrtho && !RuneMenu::Open.load() && pushconstants.TaaBlend <= 0.001f &&
         (smaaMode >= 2 || (smaaMode == 1 && Textures->Scene && Textures->Scene->SceneSamples == VK_SAMPLE_COUNT_1_BIT));
     pushconstants.SmaaStrength = wantSmaa ? 1.0f : 0.0f;

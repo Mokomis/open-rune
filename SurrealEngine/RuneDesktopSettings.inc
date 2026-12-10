@@ -26,6 +26,9 @@ add("texturePack","Texture artwork","Work-in-progress remastered artwork. Unfini
 add("water","Water rendering","Enhanced adds animated water and underwater distortion. Full scene uses the older scene reflection. Crest adds simulated 3D waves, foam and refraction (experimental). Restart Open Rune after switching to or from Crest.",{"Original","Enhanced","Full scene (legacy)","Crest (experimental)"},3,0,3);
 add("shadowLights","Shadow-casting lights","Maximum nearby shadow-casting lights. Higher counts cost more rendering time. Requires Remastered lighting.",{"One nearby","Three nearby","Four nearby","Six nearby","Eight nearby"},1,0,4);
 add("ambientOcclusion","Ambient occlusion","Experimental contact shading around corners and objects. Off is recommended at native resolution until this effect is faster.",{"Off","Low","Medium","High"},0,0,3);
+add("volumetricFog","Volumetric fog & light shafts","Ray-marched atmospheric torch haze and outdoor sun shafts. Moderate GPU cost; best on High/Ultra.",{"Off","On"},0,0,1);
+add("ssgi","Global illumination (SSGI)","Real-time screen-space indirect bounce light from torches, lava and sky. High GPU cost; best on Desktop Ultra.",{"Off","On"},0,0,1);
+add("reflections","Glossy reflections (SSR)","Real-time screen-space reflections on wet stone, ice, water and metal surfaces. Moderate-High GPU cost.",{"Off","On"},0,0,1);
 add("detail","Surface detail","Generated relief on stone and wood. High strengthens shading.",{"Off","Low","Medium","High"},0,0,3);
 add("depth","Surface depth","Parallax on stone and wood. High uses 16 steps and costs more GPU time.",{"Off","Low","Medium","High"},0,0,3);
 add("soundRemaster","Sound effects","Layered gameplay sounds (WIP). Restart Open Rune to apply. Missing or incompatible replacements use the original sound.",{"Original","Remastered (WIP)"},0,0,1);

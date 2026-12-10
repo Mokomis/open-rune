@@ -189,11 +189,14 @@ void DescriptorSetManager::CreatePresentSet()
 	Present.ReprojectBuffer = BufferBuilder()
 		.Usage(VK_BUFFER_USAGE_UNIFORM_BUFFER_BIT, VMA_MEMORY_USAGE_UNKNOWN, VMA_ALLOCATION_CREATE_DEDICATED_MEMORY_BIT | VMA_ALLOCATION_CREATE_MAPPED_BIT)
 		.MemoryType(VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT, VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT)
-		.Size(sizeof(mat4))
-		.DebugName("TaaReprojectBuffer")
+		.Size(sizeof(PresentEffectsUBO))
+		.DebugName("PresentEffectsBuffer")
 		.Create(renderer->Device.get());
-	TaaReprojectData = (mat4*)Present.ReprojectBuffer->Map(0, sizeof(mat4));
-	*TaaReprojectData = mat4::identity();
+	PresentEffectsData = (PresentEffectsUBO*)Present.ReprojectBuffer->Map(0, sizeof(PresentEffectsUBO));
+	*PresentEffectsData = {};
+	PresentEffectsData->ReprojectMatrix = mat4::identity();
+	PresentEffectsData->InvViewProj = mat4::identity();
+	PresentEffectsData->ViewProj = mat4::identity();
 }
 
 void DescriptorSetManager::CreateSsaoLayout()

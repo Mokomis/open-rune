@@ -132,6 +132,22 @@ void UActor::TickWalking(float elapsed)
 	if (!pawn)
 		return;
 
+	// Never ride on top of another pawn's head when the bottom pawn moves.
+	if (ActorBase() && ActorBase()->IsA("Pawn"))
+	{
+		vec3 away = Location() - ActorBase()->Location();
+		away.z = 0.0f;
+		float dist = length(away);
+		if (dist > 1e-3f) away /= dist;
+		else { float yaw = Rotation().Yaw * (6.2831853f / 65536.0f); away = vec3(std::cos(yaw), std::sin(yaw), 0.0f); }
+		SetBase(nullptr, true);
+		SetPhysics(PHYS_Falling);
+		Velocity().x = away.x * 220.0f;
+		Velocity().y = away.y * 220.0f;
+		Velocity().z = std::max(Velocity().z, 180.0f);
+		return;
+	}
+
 	// Update the actor velocity based on the acceleration and zone
 
 	UZoneInfo* zone = Region().Zone;

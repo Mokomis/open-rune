@@ -52,6 +52,9 @@ final class RuneSettings {
         add("water","Water rendering","Enhanced adds animated water and underwater distortion. Full scene uses the older scene reflection. Crest adds simulated waves, foam and refraction (experimental). Restart Open Rune after switching to or from Crest.",new String[]{"Original","Enhanced","Full scene (legacy)","Crest (experimental)"},3);
         add("shadowLights","Shadow-casting lights","Maximum nearby shadow-casting lights. Higher counts cost more rendering time. Requires Remastered lighting.",new String[]{"One nearby","Three nearby","Four nearby","Six nearby","Eight nearby"},1);
         add("ambientOcclusion","Ambient occlusion","Experimental contact shading around corners and objects. Off is recommended at native resolution until this effect is faster.",LEVELS,0);
+        add("volumetricFog","Volumetric fog & light shafts","Ray-marched atmospheric torch haze and outdoor sun shafts. Moderate GPU cost; best on High/Ultra.",SWITCH,0);
+        add("ssgi","Global illumination (SSGI)","Real-time screen-space indirect bounce light from torches, lava and sky. High GPU cost; best on Ultra.",SWITCH,0);
+        add("reflections","Glossy reflections (SSR)","Real-time screen-space reflections on wet stone, ice, water and metal surfaces. Moderate-High GPU cost.",SWITCH,0);
         add("detail","Surface detail","Generated relief on stone and wood. High strengthens shading.",LEVELS,0);
         add("depth","Surface depth","Parallax on stone and wood. High uses 16 steps and costs more GPU time.",LEVELS,0);
         add("soundRemaster","Sound effects","Layered gameplay sounds (WIP). Restart Open Rune to apply. Missing or incompatible replacements use the original sound.",new String[]{"Original","Remastered (WIP)"},0);
@@ -104,6 +107,9 @@ final class RuneSettings {
         items.get("materialMaps").value=(world>>10)&1;
         items.get("materialLighting").value=(world>>16)&1;
         items.get("environmentProbes").value=(world>>17)&1;
+        items.get("volumetricFog").value=(world>>18)&1;
+        items.get("ssgi").value=(world>>19)&1;
+        items.get("reflections").value=(world>>20)&1;
         items.get("water").value=(world&2048)==0?0:(world&8192)!=0?2:prefs.getInt("menu.water",3)==3?3:1;
         Item shadowLights=items.get("shadowLights");
         shadowLights.value=bounded(shadowLights,prefs.getInt("menu.shadowLights",(world>>12)&1));
@@ -179,7 +185,7 @@ final class RuneSettings {
             legacy.putInt("worldFeatures",(prefs.getInt("worldFeatures",world())&~768)|lightingBits());
         if(key.equals("detail")||key.equals("depth")||key.equals("environment")||key.equals("hrtf"))
             legacy.putInt("worldFeatures",world());
-        int featureBit=key.equals("materialMaps")?1024:key.equals("shadowLights")?4096:key.equals("materialLighting")?65536:key.equals("environmentProbes")?131072:0;
+        int featureBit=key.equals("materialMaps")?1024:key.equals("shadowLights")?4096:key.equals("materialLighting")?65536:key.equals("environmentProbes")?131072:key.equals("volumetricFog")?262144:key.equals("ssgi")?524288:key.equals("reflections")?1048576:0;
         if(featureBit!=0) {legacy.putInt("worldFeatures",(prefs.getInt("worldFeatures",world())&~featureBit)|(item.value!=0?featureBit:0));comparing=false;}
         if(key.equals("ambientOcclusion")) {legacy.putInt("worldFeatures",(prefs.getInt("worldFeatures",world())&~49152)|(item.value<<14));comparing=false;}
         if(key.equals("water")) {legacy.putInt("worldFeatures",(prefs.getInt("worldFeatures",world())&~10240)|waterBits());comparing=false;}
@@ -194,7 +200,7 @@ final class RuneSettings {
             applyGraphicsPreset(item.value);
             return;
         }
-        if(!applyingPreset&&(key.equals("resolution")||key.equals("aa")||key.equals("taa")||key.equals("water")||key.equals("shadowLights")||key.equals("bloom")||key.equals("pixelLighting"))){
+        if(!applyingPreset&&(key.equals("resolution")||key.equals("aa")||key.equals("taa")||key.equals("water")||key.equals("shadowLights")||key.equals("bloom")||key.equals("pixelLighting")||key.equals("volumetricFog")||key.equals("ssgi")||key.equals("reflections"))){
             Item gp=items.get("graphicsPreset");
             if(gp!=null&&gp.value!=0){gp.value=0;prefs.edit().putInt("menu.graphicsPreset",0).apply();}
         }
@@ -217,6 +223,9 @@ final class RuneSettings {
                 set("water",1); // Enhanced (single pass)
                 set("shadowLights",0); // One nearby
                 set("bloom",0); // Original
+                set("volumetricFog",0);
+                set("ssgi",0);
+                set("reflections",0);
             }else if(preset==2){ // Balanced (Mid-Range Snapdragon / Flagship Mali)
                 set("resolution",2); // 50%
                 set("aa",1); // 2x MSAA
@@ -224,6 +233,9 @@ final class RuneSettings {
                 set("water",1); // Enhanced
                 set("shadowLights",0); // One nearby
                 set("bloom",1); // Enhanced
+                set("volumetricFog",0);
+                set("ssgi",0);
+                set("reflections",0);
             }else if(preset==3){ // High (Flagship Mobile)
                 set("resolution",2); // 50%
                 set("aa",2); // 4x MSAA
@@ -231,6 +243,9 @@ final class RuneSettings {
                 set("water",3); // Crest FFT
                 set("shadowLights",1); // Three nearby
                 set("bloom",1); // Enhanced
+                set("volumetricFog",1);
+                set("ssgi",0);
+                set("reflections",1);
             }else if(preset==4){ // Ultra (Native)
                 set("resolution",0); // Native 100%
                 set("aa",2); // 4x MSAA
@@ -238,6 +253,9 @@ final class RuneSettings {
                 set("water",3); // Crest FFT
                 set("shadowLights",3); // Six nearby
                 set("bloom",1); // Enhanced
+                set("volumetricFog",1);
+                set("ssgi",1);
+                set("reflections",1);
             }
         } finally {
             applyingPreset=false;
@@ -248,7 +266,7 @@ final class RuneSettings {
     int lightingBits() { return get("pixelLighting")!=0?768:0; }
     int waterBits() { return get("water")==0?0:2048|(get("water")==2?8192:0); }
     int shadowBudget() { return new int[]{1,3,4,6,8}[get("shadowLights")]; }
-    int world() { return get("environment")|(get("hrtf")<<3)|(get("detail")>0?2:0)|(get("depth")>0?4:0)|(get("detail")<<4)|(get("depth")<<6)|lightingBits()|(get("materialMaps")<<10)|waterBits()|(get("shadowLights")>0?4096:0)|(get("ambientOcclusion")<<14)|(get("materialLighting")<<16)|(get("environmentProbes")<<17); }
+    int world() { return get("environment")|(get("hrtf")<<3)|(get("detail")>0?2:0)|(get("depth")>0?4:0)|(get("detail")<<4)|(get("depth")<<6)|lightingBits()|(get("materialMaps")<<10)|waterBits()|(get("shadowLights")>0?4096:0)|(get("ambientOcclusion")<<14)|(get("materialLighting")<<16)|(get("environmentProbes")<<17)|(get("volumetricFog")<<18)|(get("ssgi")<<19)|(get("reflections")<<20); }
     void compare() { comparing=!comparing; if(listener!=null) listener.changed("compare"); }
     void reset(String[] keys) {
         for(String key:keys) { Item i=items.get(key); set(key,i.defaultValue); }

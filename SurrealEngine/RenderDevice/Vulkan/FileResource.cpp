@@ -557,6 +557,26 @@ std::string FileResource::readAllText(const std::string& filename)
                 }
                 float time = meshLights[index].ambientScale.w;
                 LIGHTP vec3 total = baseLight*(remastered() && meta.x>0?0.72:1.0);
+                if (remastered())
+                {
+                    int overflowMask = int(meshLights[index].ambientScale.x + 0.5);
+                    if (overflowMask != 0)
+                    {
+                        LIGHTP float overflowVis = 1.0;
+                        for (int s = 0; s < SHADOW_CAPACITY; ++s)
+                        {
+                            if ((overflowMask & (1 << s)) == 0) continue;
+                            vec3 L = shadowLights[s].position.xyz - position;
+                            float dist = length(L);
+                            if (dist < 1e-4) continue;
+                            LIGHTP vec3 lightDir = L / dist;
+                            LIGHTP float facing = abs(dot(lightDir, N));
+                            LIGHTP float vis = movingShadow(s, position, N, lightDir);
+                            overflowVis *= mix(1.0, mix(0.32, 1.0, vis), clamp(facing * 1.4, 0.25, 1.0));
+                        }
+                        total *= overflowVis;
+                    }
+                }
                 LIGHTP vec3 viewDirection=normalize(meshLights[index].viewCamera.xyz-position);
                 LIGHTP vec4 material=meshLights[index].material;
                 N=mappedNormal(index,position,materialUV,N,albedo,material);
@@ -1246,7 +1266,17 @@ std::string FileResource::readAllText(const std::string& filename)
 			layout(binding = 4) uniform sampler2D texAo;
 			#endif
 			layout(binding = 3) uniform sampler2D taaHistory;
-			layout(std140, binding = 5) uniform TaaReprojectUBO { mat4 reprojectMatrix; };
+			layout(std140, binding = 5) uniform PresentEffectsUBO
+			{
+				mat4 reprojectMatrix;
+				mat4 invViewProj;
+				mat4 viewProj;
+				vec4 cameraPosAndTime;
+				vec4 effectStrengths;
+				vec4 volLightPosRadius[8];
+				vec4 volLightColorStr[8];
+				vec4 sunDirColor;
+			};
 			layout(location = 0) in vec2 texCoord;
 			layout(location = 0) out vec4 outColor;
 
@@ -1537,6 +1567,142 @@ std::string FileResource::readAllText(const std::string& filename)
 				return mix(baseColor, edgeSample, 1.0);
 			}
 
+			vec3 reconstructWorldPos(vec2 uv, float depth)
+			{
+				float zNdc = (depth - 0.1) / 0.9;
+				vec4 clip = vec4(uv * 2.0 - 1.0, zNdc, 1.0);
+				vec4 world = invViewProj * clip;
+				return world.xyz / max(abs(world.w), 1e-5) * (world.w < 0.0 ? -1.0 : 1.0);
+			}
+
+			vec3 applyVolumetricFog(vec2 uv, vec3 baseColor, vec3 worldPos, float depth)
+			{
+				if (effectStrengths.x <= 0.001) return baseColor;
+				vec3 camPos = cameraPosAndTime.xyz;
+				float t = cameraPosAndTime.w;
+				vec3 ray = worldPos - camPos;
+				float totalDist = length(ray);
+				if (totalDist < 1.0) return baseColor;
+				vec3 rayDir = ray / totalDist;
+				float marchDist = min(totalDist, 1400.0);
+				float ign = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
+				const int steps = 12;
+				float stepLen = marchDist / float(steps);
+				vec3 scatter = vec3(0.0);
+				for (int i = 0; i < steps; ++i)
+				{
+					float d = (float(i) + ign) * stepLen;
+					vec3 p = camPos + rayDir * d;
+					// Subtle animated 3D turbulence for swirling firelit hall atmosphere.
+					float turb = 0.72 + 0.28 * sin(p.x * 0.011 + t * 0.45) * cos(p.y * 0.011 - t * 0.35) * sin(p.z * 0.015 + t * 0.25);
+					vec3 stepLight = vec3(0.0);
+					for (int l = 0; l < 8; ++l)
+					{
+						vec4 pr = volLightPosRadius[l];
+						if (pr.w <= 0.0) break;
+						vec3 toL = pr.xyz - p;
+						float l2 = dot(toL, toL);
+						float att = max(0.0, 1.0 - l2 * pr.w);
+						if (att > 0.0)
+						{
+							vec3 lDir = toL * inversesqrt(max(l2, 1e-4));
+							// Henyey-Greenstein forward scattering phase (g = 0.55)
+							float cosTheta = dot(rayDir, lDir);
+							float g = 0.55;
+							float phase = (1.0 - g * g) / pow(max(1.0 + g * g - 2.0 * g * cosTheta, 0.15), 1.5);
+							stepLight += volLightColorStr[l].rgb * (att * att * phase * volLightColorStr[l].w * 0.012);
+						}
+					}
+					if (sunDirColor.w > 0.001)
+					{
+						float cosSun = dot(rayDir, sunDirColor.xyz);
+						float gS = 0.68;
+						float sunPhase = (1.0 - gS * gS) / pow(max(1.0 + gS * gS - 2.0 * gS * cosSun, 0.12), 1.5);
+						stepLight += vec3(1.0, 0.90, 0.72) * (sunPhase * sunDirColor.w * 0.0035);
+					}
+					scatter += stepLight * turb * (stepLen / 120.0);
+				}
+				return baseColor + min(scatter * effectStrengths.x, vec3(0.32));
+			}
+
+			vec3 applySSGI(vec2 uv, vec3 baseColor, vec3 worldPos, vec3 worldNormal, float depth)
+			{
+				if (effectStrengths.y <= 0.001 || depth <= 0.105 || depth >= 0.9995) return baseColor;
+				vec2 px = SourceSize.xy;
+				vec2 lo = px * 0.5, hi = vec2(1.0) - px * 0.5;
+				float ign = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
+				float baseAngle = ign * 6.2831853;
+				vec3 bounce = vec3(0.0);
+				float weightSum = 0.0;
+				const int rays = 6;
+				const int steps = 3;
+				for (int r = 0; r < rays; ++r)
+				{
+					float ang = baseAngle + float(r) * (6.2831853 / float(rays));
+					vec2 dir = vec2(cos(ang), sin(ang));
+					for (int s = 1; s <= steps; ++s)
+					{
+						float rad = float(s) * float(s) * 9.0;
+						vec2 suv = clamp(uv + dir * rad * px, lo, hi);
+						float sd = sceneDepth(ivec2(suv * SourceSize.zw));
+						if (sd <= 0.105 || sd >= 0.9995) continue;
+						vec3 sp = reconstructWorldPos(suv, sd);
+						vec3 diff = sp - worldPos;
+						float dist = length(diff);
+						if (dist < 4.0 || dist > 380.0) continue;
+						float ndotl = dot(worldNormal, diff / dist);
+						if (ndotl <= 0.05) continue;
+						vec3 sampleCol = texture(texSampler, suv).rgb;
+						float att = (1.0 - smoothstep(40.0, 380.0, dist)) * ndotl;
+						bounce += sampleCol * att;
+						weightSum += 1.0;
+					}
+				}
+				if (weightSum > 0.5)
+				{
+					vec3 gi = (bounce / float(rays * steps)) * 0.55 * effectStrengths.y;
+					return baseColor + min(gi * (0.35 + baseColor), vec3(0.28));
+				}
+				return baseColor;
+			}
+
+			vec3 applySSR(vec2 uv, vec3 baseColor, vec3 worldPos, vec3 worldNormal, float depth)
+			{
+				if (effectStrengths.z <= 0.001 || depth <= 0.105 || depth >= 0.9995) return baseColor;
+				vec3 viewDir = normalize(worldPos - cameraPosAndTime.xyz);
+				float ndotv = clamp(dot(-viewDir, worldNormal), 0.0, 1.0);
+				// Schlick Fresnel + stronger reflection on flat/wet floors and metallic grazing angles.
+				float fresnel = pow(1.0 - ndotv, 4.0);
+				float floorMask = smoothstep(0.65, 0.95, worldNormal.z) * 0.22;
+				float reflStrength = clamp((fresnel * 0.45 + floorMask) * effectStrengths.z, 0.0, 0.42);
+				if (reflStrength < 0.02) return baseColor;
+				vec3 reflDir = reflect(viewDir, worldNormal);
+				float ign = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
+				const int steps = 10;
+				float stepSize = 26.0;
+				for (int i = 1; i <= steps; ++i)
+				{
+					vec3 marchPos = worldPos + reflDir * ((float(i) + ign * 0.5) * stepSize);
+					vec4 clip = viewProj * vec4(marchPos, 1.0);
+					if (clip.w <= 1e-4) break;
+					vec3 ndc = clip.xyz / clip.w;
+					vec2 suv = ndc.xy * 0.5 + 0.5;
+					if (suv.x < 0.02 || suv.x > 0.98 || suv.y < 0.02 || suv.y > 0.98) break;
+					float marchDepth = 0.1 + 0.9 * ndc.z;
+					float sd = sceneDepth(ivec2(suv * SourceSize.zw));
+					float thickness = marchDepth - sd;
+					if (thickness > 0.0001 && thickness < 0.018 && sd > 0.105 && sd < 0.9995)
+					{
+						vec2 edgeFade = smoothstep(vec2(0.02), vec2(0.14), suv) * smoothstep(vec2(0.02), vec2(0.14), vec2(1.0) - suv);
+						vec3 reflCol = texture(texSampler, suv).rgb;
+						float fade = edgeFade.x * edgeFade.y * (1.0 - float(i) / float(steps + 1));
+						return mix(baseColor, baseColor + reflCol * 0.65, reflStrength * fade);
+					}
+					stepSize *= 1.18;
+				}
+				return baseColor;
+			}
+
 			void main()
 			{
 				vec3 coord = vec3(texCoord, 1.0);
@@ -1553,6 +1719,16 @@ std::string FileResource::readAllText(const std::string& filename)
                 }
 				vec3 color = Upscale != 0 ? upscaleSGSR(sampleCoord) : adaptiveSharpen(sampleCoord);
 				color = applySmaa(sampleCoord, color);
+				if (effectStrengths.x > 0.001 || effectStrengths.y > 0.001 || effectStrengths.z > 0.001)
+				{
+					float fxDepth = sceneDepth(ivec2(sampleCoord * SourceSize.zw));
+					vec3 fxWorldPos = reconstructWorldPos(sampleCoord, fxDepth);
+					vec3 fxNormal = normalize(cross(dFdx(fxWorldPos), dFdy(fxWorldPos)) + vec3(0.0, 0.0, 1e-5));
+					if (dot(fxNormal, cameraPosAndTime.xyz - fxWorldPos) < 0.0) fxNormal = -fxNormal;
+					color = applySSGI(sampleCoord, color, fxWorldPos, fxNormal, fxDepth);
+					color = applySSR(sampleCoord, color, fxWorldPos, fxNormal, fxDepth);
+					color = applyVolumetricFog(sampleCoord, color, fxWorldPos, fxDepth);
+				}
 				if (TaaBlend > 0.001)
 				{
 					// Depth-reprojected TAAU with YCoCg 3x3 variance clipping.

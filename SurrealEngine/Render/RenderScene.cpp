@@ -45,6 +45,10 @@ void RenderSubsystem::DrawScene()
     mat4 worldToView = Coords::ViewToRenderDev().ToMatrix() * Coords::Rotation(engine->CameraRotation).Inverse().ToMatrix() * Coords::Location(engine->CameraLocation).ToMatrix();
     Device->SetWaterMainView(worldToView);
     MainFrame.Process(engine->CameraLocation, worldToView, Coords::Rotation(engine->CameraRotation));
+    bool outdoorSkyVisible = false;
+    for (const auto& visible : MainFrame.OpaqueNodes)
+        if (visible.PolyFlags & PF_FakeBackdrop) { outdoorSkyVisible = true; break; }
+    Device->SetOutdoorSkyVisible(outdoorSkyVisible);
     auto* cameraZone=engine->GetZoneActor(MainFrame.ViewZone);
     Device->SetWaterView(cameraZone && cameraZone->bWaterZone(),engine->LevelInfo->TimeSeconds());
     if (engine->LaunchInfo.IsRune() && (Device->WorldFeatures & 512))
@@ -59,7 +63,7 @@ void RenderSubsystem::DrawScene()
             {
                 float radius=light->WorldLightRadius();
                 vec3 delta=light->Location()-player->Location(); float dist2=dot(delta,delta);
-                if(radius<8 || dist2<64 || dist2>1200.0f*1200.0f) continue;
+                if(radius<8 || dist2<64 || dist2>1450.0f*1450.0f) continue;
                 auto effect=light->LightEffect();
                 if(effect==4 || effect==8 || (effect>=12 && effect<=15) || effect==17) continue;
                 float score=(light->LightBrightness()/255.0f)*VertexLight::LightDistanceFalloff(dist2/(radius*radius));
@@ -93,17 +97,16 @@ void RenderSubsystem::DrawScene()
                     vec3 focus;
                     for(int k=0;k<3;++k)focus[k]=std::clamp(engine->CameraLocation[k],lo[k],hi[k]);
                     float viewDistance=length(focus-engine->CameraLocation);
-                    if(viewDistance>=900.f)continue;
-                    float fade=std::clamp((900.f-viewDistance)/150.f,0.f,1.f);
+                    if(viewDistance>=1250.f)continue;
+                    float fade=std::clamp((1250.f-viewDistance)/200.f,0.f,1.f);
                     fade=fade*fade*(3-2*fade);
                     int pixelLights=0;
-                    for(int at=first;at<int(model->Lights.size()) && model->Lights[at] && pixelLights<8;++at) {
+                    for(int at=first;at<int(model->Lights.size()) && model->Lights[at] && pixelLights<64;++at) {
                         auto* light=model->Lights[at];
-                        float radius=light->WorldLightRadius();auto effect=light->LightEffect();
-                        if(light->LightType()==0 || light->LightBrightness()<=0 || radius<=0 || effect==4 || effect==8 || (effect>=12 && effect<=15) || effect==17)continue;
                         ++pixelLights;
                         if(std::find(retention.begin(),retention.end(),light)==retention.end())continue;
-                        if(light->bDeleteMe() || radius<8 || light->LightBrightness()<=0)continue;
+                        float radius=light->WorldLightRadius();auto effect=light->LightEffect();
+                        if(light->bDeleteMe() || light->LightType()==0 || light->LightBrightness()<=0 || radius<8 || effect==4 || effect==8 || (effect>=12 && effect<=15) || effect==17)continue;
                         // The nearest point is on the receiver's plane/AABB, not
                         // the pawn. Do not trace the light to the pawn here: the
                         // baked surface mask already preserves world occlusion.
@@ -131,6 +134,19 @@ void RenderSubsystem::DrawScene()
             const bool fade=commandline->GetArgInt("","--shadow-transitions",1)!=0;
             std::vector<uintptr_t> desired;
             for(int i=0;i<limit;++i)desired.push_back(reinterpret_cast<uintptr_t>(candidates[i].second));
+            // 360-degree dual-hemisphere coverage: when budget >= 4 and the primary light is
+            // very close (e.g. central hall brazier), pair a second opposite-hemisphere tile.
+            if (budget >= 4 && !candidates.empty())
+            {
+                UActor* primary = candidates[0].second;
+                if (length(primary->Location() - player->Location()) < 360.f)
+                {
+                    if ((int)desired.size() < budget)
+                        desired.push_back(reinterpret_cast<uintptr_t>(primary));
+                    else if (budget >= 6)
+                        desired.back() = reinterpret_cast<uintptr_t>(primary);
+                }
+            }
             for(auto& s:ShadowFades.slots)if(s.light) {
                 auto* old=reinterpret_cast<UActor*>(s.light);
                 // Light actors normally hide their editor sprite in gameplay.
@@ -146,14 +162,13 @@ void RenderSubsystem::DrawScene()
                 if(auto* light=ShadowLights[slot]) {
                     // A visible receiver keeps its light eligible even if the
                     // player steps into shadow or outside that light's radius.
-                    float edge=receivers.count(light)?1.f:std::clamp((1200.f-length(light->Location()-player->Location()))/200.f,0.f,1.f);
+                    float edge=receivers.count(light)?1.f:std::clamp((1450.f-length(light->Location()-player->Location()))/200.f,0.f,1.f);
                     strengths[slot]=fade?s.strength*edge*edge*(3-2*edge):1;
                     if(strengths[slot]<=0)ShadowLights[slot]=nullptr;
                 }
             }
             if(commandline->HasArg("","--trace-shadows")){static int lastBudget=-1,lastLimit=-1;if(lastBudget!=budget||lastLimit!=limit){LogMessage("RUNE_SHADOW_BUDGET requested="+std::to_string(budget)+" candidates="+std::to_string(candidates.size())+" active="+std::to_string(limit));lastBudget=budget;lastLimit=limit;}}
-            static const bool enableShadowCache = commandline->GetArgInt("", "--shadow-cache", 1) != 0 &&
-                commandline->GetArgInt("", "--shadow-grouping", 0) == 0;
+            static const bool enableShadowCache = commandline->GetArgInt("", "--shadow-cache", 1) != 0;
             static const bool shadowReceiverSel = commandline->GetArgInt("", "--shadow-receiver-selection", 1) != 0;
             static const bool traceShadowTrans = commandline->HasArg("", "--trace-shadow-transitions");
             struct CachedShadowSlot {
@@ -198,12 +213,19 @@ void RenderSubsystem::DrawScene()
                 float radius = std::min(light->WorldLightRadius(), 1800.0f);
                 slotRadius[slot] = radius;
                 vec3 target = player->Location() + vec3(0, 0, 12);
+                // 360-degree dual-hemisphere coverage: if the same light occupies a
+                // second paired slot, aim the paired tile at the opposite hemisphere.
+                bool pairedOpposite = false;
+                for (int prev = 0; prev < slot; ++prev)
+                    if (ShadowLights[prev] == light) { pairedOpposite = true; break; }
+                if (pairedOpposite)
+                    target = light->Location() * 2.0f - target;
                 const bool pawnLit = std::find(player->TouchingLights.List.begin(), player->TouchingLights.List.end(), light) != player->TouchingLights.List.end();
                 if (ShadowAimLights[slot] != light)
                 {
                     ShadowAimLights[slot] = light; ShadowAimTargets[slot] = target;
                 }
-                if (!shadowReceiverSel || pawnLit)
+                if (!shadowReceiverSel || pawnLit || pairedOpposite)
                     ShadowAimTargets[slot] = target;
 
                 if (!enableShadowCache)

@@ -6,6 +6,7 @@
 
 class VulkanRenderDevice;
 class CachedTexture;
+struct PresentEffectsUBO;
 
 struct TexDescriptorKey
 {
@@ -74,7 +75,7 @@ public:
 	VulkanDescriptorSetLayout* GetPresentLayout() { return Present.Layout.get(); }
 	VulkanDescriptorSetLayout* GetSsaoLayout() { return Ssao.Layout.get(); }
 	VulkanDescriptorSetLayout* GetBloomLayout() { return Bloom.Layout.get(); }
-	mat4* TaaReprojectData = nullptr;
+	PresentEffectsUBO* PresentEffectsData = nullptr;
 
 private:
 	std::unique_ptr<VulkanDescriptorSetLayout> MeshLightLayout;

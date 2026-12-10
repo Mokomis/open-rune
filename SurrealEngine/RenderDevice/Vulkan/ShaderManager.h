@@ -94,6 +94,19 @@ struct PresentPushConstants
 
 static_assert(offsetof(PresentPushConstants, Underwater)==112 && sizeof(PresentPushConstants)==128, "Present push layout must fit Vulkan's minimum limit");
 
+struct PresentEffectsUBO
+{
+	mat4 ReprojectMatrix;
+	mat4 InvViewProj;
+	mat4 ViewProj;
+	vec4 CameraPosAndTime;
+	vec4 EffectStrengths; // x=volumetricFog, y=ssgi, z=ssr, w=rayQuerySupported
+	vec4 LightPosRadius[8]; // xyz=world pos, w=invRadiusSq (0=unused)
+	vec4 LightColorStr[8];  // rgb=color, w=intensity
+	vec4 SunDirColor;       // xyz=sun dir, w=outdoor sun shaft strength
+};
+static_assert(sizeof(PresentEffectsUBO) == 496, "PresentEffectsUBO std140 layout");
+
 struct BloomPushConstants
 {
 	float SampleWeights[8];

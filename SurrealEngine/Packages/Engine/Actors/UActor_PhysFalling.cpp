@@ -84,7 +84,7 @@ void UActor::TickFalling(float elapsed)
 
 		vec3 moveDelta = (newVelocity + zone->ZoneVelocity() * elapsed * 25.0f) * timeLeft;
 		vec3 dirNormal = normalize(newVelocity);
-		if (pawn && pawn->TryGrabRuneEdge(2.0f)) return;
+		if (iteration == 0 && pawn && pawn->TryGrabRuneEdge(2.0f)) return;
 
 		CollisionHit hit = TryMove(moveDelta);
         if(pawn && pawn->Slam.phase && hit.Fraction<1 && commandline->HasArg("","--probe-slam-gesture"))

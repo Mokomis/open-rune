@@ -207,6 +207,7 @@ public:
 	uint8_t LightMode = 0;
 	bool GammaCorrectScreenshots = true;
 	virtual void SetTaaViewProj(const mat4&) {}
+	virtual void SetOutdoorSkyVisible(bool) {}
 	bool UseDebugLayer = false;
 };
 

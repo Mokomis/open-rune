@@ -41,6 +41,7 @@ void LightmapBuilder::SetupPixelLighting(SurfaceLight* output)
 {
     PixelLighting = output;
     output->Count = 0;
+    output->OverflowLights.clear();
     output->Origin = PixelOrigin;
     output->U = PixelU;
     output->V = PixelV;
@@ -120,6 +121,8 @@ void LightmapBuilder::AddStaticLights(UModel* model, int lightMap)
 			{
 				Shadow.Load(model, lightMap, lightindex);
 				if (AddPixelLight(light)) continue;
+				if (PixelLighting && light->WorldLightRadius() > 0)
+					PixelLighting->OverflowLights.push_back(light->Location());
 				Effect.Run(light, width, height, WorldLocations(), base, WorldNormal(), Shadow.Pixels(), illuminationmap.data());
 				AddLightContribution(light);
 			}
@@ -136,6 +139,8 @@ void LightmapBuilder::AddDynamicLights(UModel* model, int lightMap, const Array<
 		if (light->LightType() != LT_None && light->LightBrightness() > 0)
 		{
 			if (AddPixelLight(light)) continue;
+			if (PixelLighting && light->WorldLightRadius() > 0)
+				PixelLighting->OverflowLights.push_back(light->Location());
 			Effect.Run(light, width, height, WorldLocations(), base, WorldNormal(), Shadow.Pixels(), illuminationmap.data());
 			AddLightContribution(light);
 		}

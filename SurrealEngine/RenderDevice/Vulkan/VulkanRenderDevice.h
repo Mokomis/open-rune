@@ -138,8 +138,13 @@ public:
 	void DrawPresentTexture(int width, int height);
 	PresentPushConstants GetPresentPushConstants();
 	void SetTaaViewProj(const mat4& currVP) override;
+	void SetOutdoorSkyVisible(bool visible) override { OutdoorSkyVisible = visible; }
 	mat4 TaaPrevViewProj = mat4::identity();
+	mat4 TaaCurrViewProj = mat4::identity();
+	mat4 TaaInvViewProj = mat4::identity();
 	mat4 TaaReproject = mat4::identity();
+	bool OutdoorSkyVisible = false;
+	bool RayQuerySupported = false;
 
 	struct
 	{
@@ -203,7 +208,7 @@ private:
     void ResumeScenePass();
     void BeginShadowPass(bool continuation);
     void DrawShadowPolygon(TextureInfo&, const GouraudVertex*, int, uint32_t);
-    bool DrawingShadow = false, ShadowInitialized = false, BetweenShadows = false;
+    bool DrawingShadow = false, ShadowInitialized = false, ShadowAtlasCleared = false, BetweenShadows = false;
     bool GroupShadowPasses = false;
     bool CullShadowReceivers = true;
     int ShadowSlot = 0;

@@ -205,13 +205,19 @@ bool Brain::safe(UPlayerPawn* p,vec3 from,vec3 to){
     vec3 hit,normal;
     const vec3 extent(p->CollisionRadius(),p->CollisionRadius(),std::max(1.f,p->CollisionHeight()-1.f));
     const vec3 rise(0,0,std::clamp(p->MaxStepHeight(),0.f,48.f));
+    vec3 actualRise=rise;
     if(terrainTrace(p,hit,normal,to,from,extent)) {
-        // A walking stair is not a wall. Test the same bounded step-up that
-        // ordinary player movement can perform; this never moves the pawn.
-        if(terrainTrace(p,hit,normal,from+rise,from,extent) ||
-           terrainTrace(p,hit,normal,to+rise,from+rise,extent))return false;
+        // A walking stair is not a wall. Test up to the available headroom
+        // (matching PHYS_Walking step-up under low balcony overhangs).
+        if(terrainTrace(p,hit,normal,from+rise,from,extent)) {
+            float avail=std::max(0.f,hit.z-from.z-1.f);
+            if(avail<4.f)return false;
+            actualRise=vec3(0,0,avail);
+        }
+        vec3 toRise=to+vec3(0,0,std::max(0.f,actualRise.z-std::max(0.f,to.z-from.z)));
+        if(terrainTrace(p,hit,normal,toRise,from+actualRise,extent))return false;
     }
-    if(!terrainTrace(p,hit,normal,to-vec3(0,0,p->CollisionHeight()+64),to+rise,vec3(8,8,0)) || normal.z<.65f)return false;
+    if(!terrainTrace(p,hit,normal,to-vec3(0,0,p->CollisionHeight()+64),to+actualRise,vec3(8,8,0)) || normal.z<.65f)return false;
     auto* landing=p->Level()->GetLocZone(hit+vec3(0,0,4),{}).Zone;
     return landing && !landing->bPainZone() && !landing->bWaterZone() && !landing->IsA("HeadBallZone");
 }
@@ -964,6 +970,25 @@ Decision Brain::think(Engine& game,RuneNetworkReplica& replica,const World& worl
             if(body && ((e.kind==EntityKind::Pickup&&RuneBattleLaws::Allowed(RuneBattleLaws::Props))||(e.kind==EntityKind::Corpse&&RuneBattleLaws::Allowed(RuneBattleLaws::Corpse)&&RuneCorpse::Throwable(body))) && p->FastTrace(position(e),here) && act(ActionKind::Use,700)){corpseAt=now+3500;return finish();}
         }
     }
+    // Opportunistically pull nearby interactive arena trap levers (e.g. DM-JarlsHall fire pit).
+    if(!goalSet && status.mode!=GameMode::Arena && now>=trapUseAt && (!foe || flat(position(*foe)-here)>200)) {
+        UActor* bestLever=nullptr;float bestDist=420.f;
+        for(auto* a:game.Level->Actors)if(a && !a->bDeleteMe() && !a->bHidden() && a->IsA("Lever")) {
+            vec3 lp=a->Location();float d=length(lp-here);
+            if(d<bestDist && std::abs(lp.z-here.z)<110.f && !rejectedAt(lp,now)) {
+                bestDist=d;bestLever=a;
+            }
+        }
+        if(bestLever) {
+            vec3 lp=bestLever->Location();
+            if(bestDist<100.f) {
+                aim(lp);
+                if(act(ActionKind::Use,500)){trapUseAt=now+12000;++objectives;return finish();}
+            } else {
+                goal=lp;goalSet=true;
+            }
+        }
+    }
     if(!goalSet && foe){
         auto delta=position(*foe)-here;float distance=flat(delta);aim(position(*foe));
         bool threat=(swinging(replica.actor(foe->ref)) || foe->combat.phase==6) && distance<(foe->combat.phase==6?220:180) && dot(yawDirection(foe->angles[1]),-direction(delta))>.35f;
@@ -1199,7 +1224,8 @@ Decision Brain::think(Engine& game,RuneNetworkReplica& replica,const World& worl
                 auto* zone=game.LevelInfo->GetLocZone(a->Location(),{}).Zone;
                 if(!zone || zone->bPainZone() || zone->bWaterZone() || zone->IsA("HeadBallZone"))continue;
                 // Shared map geography, never an unseen opponent's position.
-                float score=length(a->Location()-center)+length(a->Location()-here)*.25f+std::abs(a->Location().z-here.z)*.6f+random()*400.f;
+                // Do not penalize upper floors so bots patrol balconies and upstairs galleries.
+                float score=length(a->Location()-center)+length(a->Location()-here)*.25f+random()*450.f;
                 for(auto searched:searchedPatrols)if(length(a->Location()-searched)<240)score+=900;
                 spots.push_back({score,a->Location()});
             }

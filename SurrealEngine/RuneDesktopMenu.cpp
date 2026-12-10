@@ -336,7 +336,7 @@ struct State {
   RuneBattleLaws::Campaign=campaignLaws & ~RuneBattleLaws::Leap;
   RuneShadows::RequestedBudget=commandline->GetArgInt("","--shadow-lights",RuneShadows::ChoiceBudget(v("shadowLights")));
   RuneMultiplayer::ShowPlayerNames=v("playerNames");RuneMultiplayer::Diagnostics=v("networkDiagnostics");RuneMultiplayer::AdaptiveSmoothing=v("networkSmoothing");VisualComparison::RequestedUpscale=v("resolution");VisualComparison::RequestedMode=v("bloom");VisualComparison::RequestedClarity=v("sharp")|(v("filter")<<2)|(v("shadow")<<3);
-  int lighting=v("pixelLighting");VisualComparison::RequestedWorldFeatures=v("environment")|(v("hrtf")<<3)|(v("detail")?2:0)|(v("depth")?4:0)|(v("detail")<<4)|(v("depth")<<6)|(lighting?768:0)|(v("materialMaps")<<10)|(v("water")?2048:0)|(v("water")==2?8192:0)|((v("shadowLights")>0?1:0)<<12)|(v("ambientOcclusion")<<14)|(v("materialLighting")<<16)|(v("environmentProbes")<<17);
+  int lighting=v("pixelLighting");VisualComparison::RequestedWorldFeatures=v("environment")|(v("hrtf")<<3)|(v("detail")?2:0)|(v("depth")?4:0)|(v("detail")<<4)|(v("depth")<<6)|(lighting?768:0)|(v("materialMaps")<<10)|(v("water")?2048:0)|(v("water")==2?8192:0)|((v("shadowLights")>0?1:0)<<12)|(v("ambientOcclusion")<<14)|(v("materialLighting")<<16)|(v("environmentProbes")<<17)|(v("volumetricFog")<<18)|(v("ssgi")<<19)|(v("reflections")<<20);
   VisualComparison::RequestedTexturePack=v("texturePack");RuneMenu::Antialias=v("aa");RuneMenu::CurrentTargetFps=v("fps");RuneMenu::CurrentPacing=v("pacing");RuneMenu::TargetFps=v("fps");RuneMenu::Pacing=v("pacing");RuneMenu::Master=v("master");RuneMenu::Music=v("music");RuneMenu::Effects=v("effects");RuneMenu::Difficulty=v("difficulty");
   RuneHud::Enabled=v("hudStyle")!=0;
   if(game&&game->packages&&!commandline->HasArg("","--language")){
@@ -366,6 +366,9 @@ struct State {
    get("water").value=1; // Enhanced
    get("shadowLights").value=0; // One nearby
    get("bloom").value=0; // Original
+   get("volumetricFog").value=0;
+   get("ssgi").value=0;
+   get("reflections").value=0;
   }else if(preset==2){ // Balanced (Steam Deck)
    get("resolution").value=0; // 100%
    get("aa").value=1; // 2x MSAA
@@ -373,6 +376,9 @@ struct State {
    get("water").value=1; // Enhanced
    get("shadowLights").value=0; // One nearby
    get("bloom").value=1; // Enhanced
+   get("volumetricFog").value=0;
+   get("ssgi").value=0;
+   get("reflections").value=0;
   }else if(preset==3){ // High
    get("resolution").value=0; // 100%
    get("aa").value=2; // 4x MSAA
@@ -380,6 +386,9 @@ struct State {
    get("water").value=3; // Crest
    get("shadowLights").value=1; // Three nearby
    get("bloom").value=1; // Enhanced
+   get("volumetricFog").value=1;
+   get("ssgi").value=0;
+   get("reflections").value=1;
   }else{ // Ultra (Desktop)
    get("resolution").value=0; // 100%
    get("aa").value=2; // 4x MSAA
@@ -387,10 +396,13 @@ struct State {
    get("water").value=3; // Crest
    get("shadowLights").value=3; // Six nearby
    get("bloom").value=1; // Enhanced
+   get("volumetricFog").value=1;
+   get("ssgi").value=1;
+   get("reflections").value=1;
   }
   if((prevWater==3)!=(v("water")==3))message="Restart Open Rune after switching to or from Crest water.";
  }
- void change(const std::string& key,int value){if(hostControlled(key))return;comparing=false;auto& s=get(key);int prev=s.value;s.value=std::clamp(value,s.minimum,s.maximum);if(key=="graphicsPreset"){if(s.value>0)applyGraphicsPreset(s.value);}else if(key=="resolution"||key=="aa"||key=="taa"||key=="water"||key=="shadowLights"||key=="bloom"||key=="pixelLighting"){get("graphicsPreset").value=0;}if(key=="soundRemaster")message="Restart Open Rune to apply the sound effects setting.";if(key=="water"&&(prev==3||s.value==3))message="Restart Open Rune after switching to or from Crest water.";if(key=="language")message="Restart Open Rune to apply the language setting.";apply();save();LogMessage("DESKTOP_SETTING "+key+"="+std::to_string(s.value));}
+ void change(const std::string& key,int value){if(hostControlled(key))return;comparing=false;auto& s=get(key);int prev=s.value;s.value=std::clamp(value,s.minimum,s.maximum);if(key=="graphicsPreset"){if(s.value>0)applyGraphicsPreset(s.value);}else if(key=="resolution"||key=="aa"||key=="taa"||key=="water"||key=="shadowLights"||key=="bloom"||key=="pixelLighting"||key=="volumetricFog"||key=="ssgi"||key=="reflections"){get("graphicsPreset").value=0;}if(key=="soundRemaster")message="Restart Open Rune to apply the sound effects setting.";if(key=="water"&&(prev==3||s.value==3))message="Restart Open Rune after switching to or from Crest water.";if(key=="language")message="Restart Open Rune to apply the language setting.";apply();save();LogMessage("DESKTOP_SETTING "+key+"="+std::to_string(s.value));}
  void open(){RuneMenu::Open=true;RuneMenu::Covered=true;if(game->NetworkFocusLost)game->NetworkFocusLost();go("home");}
  void close(){if(title&&!RuneMultiplayer::Active)return;RuneMenu::Open=false;RuneMenu::Covered=false;game->viewport->bShowWindowsMouse()=false;game->window->LockCursor();}
  void ask(const std::string& str,std::function<void()> action,const std::string& label="Confirm"){

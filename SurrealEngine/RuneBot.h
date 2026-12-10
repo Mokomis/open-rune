@@ -46,7 +46,7 @@ private:
     uint64_t ledgeSince=0,ledgeJumpAt=0;
     vec3 ledgePosition{};
     uint16_t leapYaw=0;
-    uint64_t slamAt=0,slamCooldown=0;
+    uint64_t slamAt=0,slamCooldown=0,trapUseAt=0;
     uint64_t foeRecoveredAt=0,throwAt=0,spacingSince=0,swingWindupUntil=0;
     bool guardSawSwing=false;
     uint8_t slamStage=0;

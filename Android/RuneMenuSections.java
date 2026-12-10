@@ -47,7 +47,7 @@ final class RuneMenuSections {
     static String[] keys(String page){switch(page){
     case "display":return new String[]{"graphicsPreset","resolution","scalingMethod","aa","fps","refresh","pacing","fpsManual","refreshManual"};
     case "camera":return new String[]{"fov","wideView"};
-    case "lighting":return new String[]{"pixelLighting","materialLighting","environmentProbes","ambientOcclusion","shadowLights","taa"};
+    case "lighting":return new String[]{"pixelLighting","materialLighting","environmentProbes","volumetricFog","ssgi","reflections","ambientOcclusion","shadowLights","taa"};
     case "textures":return new String[]{"texturePack","filter","materialMaps","detail","depth"};
     case "effects":return new String[]{"bloom","cinematicPost","screenFlashes","sharp","shadow","fireEffects","smoothAnimation","gore","snow","water"};
     case "volume":return new String[]{"master","music","effects"};

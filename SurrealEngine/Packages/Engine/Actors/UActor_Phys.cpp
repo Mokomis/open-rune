@@ -217,9 +217,29 @@ void UActor::PhysLanded(UActor* hitActor, const vec3& hitNormal)
 
 	if (Physics() == PHYS_Falling) // Landed event might have changed the physics mode
 	{
-		if (UObject::TryCast<UPawn>(this))
+		if (auto* landedPawn = UObject::TryCast<UPawn>(this))
 		{
-			SetPhysics(PHYS_Walking);
+			if (hitActor && hitActor->IsA("Pawn"))
+			{
+				// Never stand on or ride another pawn's head: keep falling and slide off immediately.
+				SetBase(nullptr, true);
+				vec3 away = Location() - hitActor->Location();
+				away.z = 0.0f;
+				float dist = length(away);
+				if (dist > 1e-3f) away /= dist;
+				else { float yaw = Rotation().Yaw * (6.2831853f / 65536.0f); away = vec3(std::cos(yaw), std::sin(yaw), 0.0f); }
+				if (length(Velocity().xy()) < 160.0f)
+				{
+					Velocity().x = away.x * 220.0f;
+					Velocity().y = away.y * 220.0f;
+				}
+				if (Velocity().z < 160.0f)
+					Velocity().z = 180.0f;
+			}
+			else
+			{
+				SetPhysics(PHYS_Walking);
+			}
 		}
 		else
 		{
