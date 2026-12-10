@@ -610,12 +610,13 @@ Array<RuneJointPose> USkelModel::ActorPose(UActor* actor) const
     RuneFinisher::ApplyPose(*this,actor,pose);
     ApplyDynamicPose(actor,pose);
     for(size_t j=0;j<pose.size() && j<50;j++) pose[j].Rotation+=actor->RuneJointOffsets[j];
-    // Subtle procedural torso banking lean during grounded lateral locomotion.
+    // Subtle procedural torso banking lean, upper-body hit-reaction flinch, and combat head tracking.
     if (RuneAnimation::SmoothMotion.load(std::memory_order_relaxed) && RuneAnimation::TargetDepth == 0 && engine) {
         int torso = ResolveTorsoJoint();
         if (torso >= 0 && torso < static_cast<int>(pose.size())) {
             if (auto* p = UObject::TryCast<UPawn>(actor)) {
-                bool grounded = !p->bDeleteMe() && p->Health() > 0 && p->Physics() == PHYS_Walking && !p->bDuck();
+                bool alive = !p->bDeleteMe() && p->Health() > 0;
+                bool grounded = alive && p->Physics() == PHYS_Walking && !p->bDuck();
                 if (grounded) {
                     const NameString st = p->GetStateName();
                     if (st == "EdgeHanging" || st == "GrabEdge" || st == "Dying" ||
@@ -634,31 +635,120 @@ Array<RuneJointPose> USkelModel::ActorPose(UActor* actor) const
                 p->RuneSmoothBankTime = now;
                 const float alpha = dt > 0.0f ? (1.0f - std::exp(-dt * 10.0f)) : 0.0f;
                 p->RuneSmoothBankAngle += (targetDeg - p->RuneSmoothBankAngle) * alpha;
-                if (std::abs(p->RuneSmoothBankAngle) > 0.05f) {
+
+                // Procedural upper-body hit-reaction flinch + combat head tracking state.
+                struct ProceduralState {
+                    int lastHealth = -1;
+                    float flinchPitch = 0.0f, flinchRoll = 0.0f;
+                    float flinchVelP = 0.0f, flinchVelR = 0.0f;
+                    float headYaw = 0.0f, headPitch = 0.0f;
+                    int flinchSign = 1;
+                };
+                static std::unordered_map<const UPawn*, ProceduralState> procStates;
+                if (procStates.size() > 160) procStates.clear();
+                auto& ps = procStates[p];
+                if (alive) {
+                    if (ps.lastHealth > 0 && p->Health() < ps.lastHealth) {
+                        float dmg = static_cast<float>(std::clamp(ps.lastHealth - p->Health(), 1, 40));
+                        float strength = std::clamp(0.45f + dmg * 0.025f, 0.45f, 1.25f);
+                        ps.flinchSign = -ps.flinchSign;
+                        ps.flinchVelP -= 160.0f * strength;
+                        ps.flinchVelR += 95.0f * strength * static_cast<float>(ps.flinchSign);
+                    }
+                    ps.lastHealth = p->Health();
+                } else {
+                    ps.lastHealth = 0;
+                    ps.flinchPitch = ps.flinchRoll = ps.flinchVelP = ps.flinchVelR = 0.0f;
+                }
+                if (dt > 0.0f && (std::abs(ps.flinchPitch) > 0.01f || std::abs(ps.flinchVelP) > 0.01f || std::abs(ps.flinchRoll) > 0.01f || std::abs(ps.flinchVelR) > 0.01f)) {
+                    const float k = 320.0f, damp = 30.0f;
+                    ps.flinchVelP += (-k * ps.flinchPitch - damp * ps.flinchVelP) * dt;
+                    ps.flinchVelR += (-k * ps.flinchRoll - damp * ps.flinchVelR) * dt;
+                    ps.flinchPitch = std::clamp(ps.flinchPitch + ps.flinchVelP * dt, -16.0f, 16.0f);
+                    ps.flinchRoll = std::clamp(ps.flinchRoll + ps.flinchVelR * dt, -10.0f, 10.0f);
+                }
+
+                auto extractRot = [](const mat4& m) {
+                    mat4 r = mat4::identity();
+                    for (int c = 0; c < 3; ++c) {
+                        vec3 col(m[c * 4], m[c * 4 + 1], m[c * 4 + 2]);
+                        float len = length(col);
+                        if (len > 1e-4f) col /= len;
+                        r[c * 4] = col.x; r[c * 4 + 1] = col.y; r[c * 4 + 2] = col.z;
+                    }
+                    return r;
+                };
+                mat4 toMesh = mat4::transpose(Coords::Rotation(RotationOffset).ToMatrix());
+                const float totalBankDeg = p->RuneSmoothBankAngle + ps.flinchRoll;
+                const float totalPitchDeg = ps.flinchPitch;
+                if (std::abs(totalBankDeg) > 0.05f || std::abs(totalPitchDeg) > 0.05f) {
                     const auto bones = JointMatrices(pose);
-                    auto extractRot = [](const mat4& m) {
-                        mat4 r = mat4::identity();
-                        for (int c = 0; c < 3; ++c) {
-                            vec3 col(m[c * 4], m[c * 4 + 1], m[c * 4 + 2]);
-                            float len = length(col);
-                            if (len > 1e-4f) col /= len;
-                            r[c * 4] = col.x; r[c * 4 + 1] = col.y; r[c * 4 + 2] = col.z;
-                        }
-                        return r;
-                    };
-                    mat4 toMesh = mat4::transpose(Coords::Rotation(RotationOffset).ToMatrix());
                     vec3 fwd = (toMesh * vec4(1.0f, 0.0f, 0.0f, 0.0f)).xyz();
-                    float fwdLen = length(fwd);
-                    if (fwdLen > 1e-4f) {
-                        fwd /= fwdLen;
-                        float rad = p->RuneSmoothBankAngle * (3.14159265358979323846f / 180.0f);
-                        quaternion qBank(rad, fwd);
-                        mat4 delta = mat4::quaternion(qBank.x, qBank.y, qBank.z, qBank.w);
+                    vec3 right = (toMesh * vec4(0.0f, 1.0f, 0.0f, 0.0f)).xyz();
+                    float fwdLen = length(fwd), rightLen = length(right);
+                    if (fwdLen > 1e-4f && rightLen > 1e-4f) {
+                        fwd /= fwdLen; right /= rightLen;
+                        constexpr float kDegToRad = 3.14159265358979323846f / 180.0f;
+                        quaternion qBank(totalBankDeg * kDegToRad, fwd);
+                        quaternion qPitch(totalPitchDeg * kDegToRad, right);
+                        quaternion qTotal = qPitch * qBank;
+                        mat4 delta = mat4::quaternion(qTotal.x, qTotal.y, qTotal.z, qTotal.w);
                         int parent = Joints[torso].Parent;
                         mat4 parentR = parent >= 0 ? extractRot(bones[parent]) : mat4::identity();
                         mat4 torsoR = extractRot(bones[torso]);
                         mat4 localR = mat4::transpose(parentR) * delta * torsoR;
                         pose[torso].Rotation = RunePoseEuler(localR);
+                    }
+                }
+
+                // Subtle combat head tracking toward active enemy / look target.
+                int headJoint = -1;
+                for (int j = 0; j < static_cast<int>(Joints.size()) && j < static_cast<int>(pose.size()); ++j) {
+                    if (Joints[j].Name == "head") { headJoint = j; break; }
+                }
+                if (headJoint >= 0) {
+                    float targetYaw = 0.0f, targetPitch = 0.0f;
+                    if (alive) {
+                        UActor* target = p->Enemy();
+                        if (!target) target = UObject::TryCast<UActor>(p->GetUObject("LookTarget"));
+                        if (target && target != p && !target->bDeleteMe()) {
+                            vec3 delta = (target->Location() + vec3(0.0f, 0.0f, target->CollisionHeight() * 0.45f)) -
+                                         (p->Location() + vec3(0.0f, 0.0f, p->CollisionHeight() * 0.55f));
+                            float dist = length(delta);
+                            if (dist > 28.0f && dist < 650.0f) {
+                                Coords c = Coords::Rotation(p->Rotation());
+                                float fwdDot = dot(delta, c.XAxis);
+                                if (fwdDot > 0.25f * dist) {
+                                    float rightDot = dot(delta, c.YAxis);
+                                    float upDot = dot(delta, c.ZAxis);
+                                    constexpr float kRadToDeg = 180.0f / 3.14159265358979323846f;
+                                    targetYaw = std::clamp(std::atan2(rightDot, fwdDot) * kRadToDeg * 0.65f, -28.0f, 28.0f);
+                                    targetPitch = std::clamp(std::atan2(upDot, std::sqrt(fwdDot * fwdDot + rightDot * rightDot)) * kRadToDeg * 0.55f, -16.0f, 16.0f);
+                                }
+                            }
+                        }
+                    }
+                    const float headAlpha = dt > 0.0f ? (1.0f - std::exp(-dt * 8.0f)) : 0.0f;
+                    ps.headYaw += (targetYaw - ps.headYaw) * headAlpha;
+                    ps.headPitch += (targetPitch - ps.headPitch) * headAlpha;
+                    if (std::abs(ps.headYaw) > 0.1f || std::abs(ps.headPitch) > 0.1f) {
+                        const auto bones = JointMatrices(pose);
+                        vec3 up = (toMesh * vec4(0.0f, 0.0f, 1.0f, 0.0f)).xyz();
+                        vec3 right = (toMesh * vec4(0.0f, 1.0f, 0.0f, 0.0f)).xyz();
+                        float upLen = length(up), rightLen = length(right);
+                        if (upLen > 1e-4f && rightLen > 1e-4f) {
+                            up /= upLen; right /= rightLen;
+                            constexpr float kDegToRad = 3.14159265358979323846f / 180.0f;
+                            quaternion qYaw(ps.headYaw * kDegToRad, up);
+                            quaternion qPitch(-ps.headPitch * kDegToRad, right);
+                            quaternion qHead = qYaw * qPitch;
+                            mat4 delta = mat4::quaternion(qHead.x, qHead.y, qHead.z, qHead.w);
+                            int parent = Joints[headJoint].Parent;
+                            mat4 parentR = parent >= 0 ? extractRot(bones[parent]) : mat4::identity();
+                            mat4 headR = extractRot(bones[headJoint]);
+                            mat4 localR = mat4::transpose(parentR) * delta * headR;
+                            pose[headJoint].Rotation = RunePoseEuler(localR);
+                        }
                     }
                 }
             }

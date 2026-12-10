@@ -206,6 +206,7 @@ public:
 	uint8_t GammaMode = 0;
 	uint8_t LightMode = 0;
 	bool GammaCorrectScreenshots = true;
+	virtual void SetTaaViewProj(const mat4&) {}
 	bool UseDebugLayer = false;
 };
 

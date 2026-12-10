@@ -418,7 +418,51 @@ void VulkanRenderDevice::Lock(vec4 InFlashScale, vec4 InFlashFog, vec4 ScreenCle
 void VulkanRenderDevice::StartScenePass()
 {
 	if (Buffers && Buffers->ShadowLighting)
+	{
+		// Forward+ dynamic moving lights (weapon clashes, carried torches, projectiles, magic glows).
+		int dynCount = 0;
+		if (engine && engine->LaunchInfo.IsRune() && (WorldFeatures & 512) != 0 && engine->Level)
+		{
+			RuneClashPresentation::FlashLight flashes[6];
+			int nFlash = RuneClashPresentation::CollectFlashLights(flashes, 6, engine->TotalTime);
+			for (int i = 0; i < nFlash && dynCount < 16; ++i)
+			{
+				Buffers->ShadowLighting->DynamicLightPosRadius[dynCount] = vec4(flashes[i].pos, flashes[i].invRadiusSq);
+				Buffers->ShadowLighting->DynamicLightColor[dynCount] = vec4(flashes[i].color, 1.0f);
+				++dynCount;
+			}
+			const vec3 cam = engine->CameraLocation;
+			for (UActor* a : engine->Level->Actors)
+			{
+				if (dynCount >= 16) break;
+				if (!a || a->bDeleteMe() || a->bHidden() || a->LightType() == LT_None || a->LightBrightness() == 0 || a->LightRadius() == 0)
+					continue;
+				// Only collect moving/dynamic lights here so static level torches are not double-lit.
+				const bool dynamicActor = (a->Physics() != PHYS_None) || (a->Owner() != nullptr);
+				if (!dynamicActor) continue;
+				const float radius = std::max(float(a->LightRadius()) * 25.0f, 64.0f);
+				const vec3 d = a->Location() - cam;
+				if (dot(d, d) > (radius + 1400.0f) * (radius + 1400.0f)) continue;
+				const float h = (float(a->LightHue()) / 255.0f) * 6.0f;
+				const float s = 1.0f - (float(a->LightSaturation()) / 255.0f);
+				const float v = (float(a->LightBrightness()) / 255.0f) * 0.85f;
+				const int hi = int(h) % 6;
+				const float f = h - std::floor(h);
+				const float p = v * (1.0f - s), q = v * (1.0f - f * s), t = v * (1.0f - (1.0f - f) * s);
+				vec3 rgb;
+				switch (hi) {
+				case 0: rgb = vec3(v, t, p); break; case 1: rgb = vec3(q, v, p); break;
+				case 2: rgb = vec3(p, v, t); break; case 3: rgb = vec3(p, q, v); break;
+				case 4: rgb = vec3(t, p, v); break; default: rgb = vec3(v, p, q); break;
+				}
+				Buffers->ShadowLighting->DynamicLightPosRadius[dynCount] = vec4(a->Location(), 1.0f / (radius * radius));
+				Buffers->ShadowLighting->DynamicLightColor[dynCount] = vec4(rgb, 1.0f);
+				++dynCount;
+			}
+		}
+		Buffers->ShadowLighting->DynamicLightMeta = vec4(float(dynCount), 0.0f, 0.0f, 0.0f);
 		CpuShadowLighting = *Buffers->ShadowLighting;
+	}
 	LastMeshLightIndex = -1;
 	ActiveFlashLightCount = (engine && engine->LaunchInfo.IsRune()) ? RuneClashPresentation::CollectFlashLights(ActiveFlashLights, 2, engine->TotalTime) : 0;
 	BeginSceneSegment(false);
@@ -1041,7 +1085,7 @@ void VulkanRenderDevice::DrawComplexSurface(SceneNode* Frame, SurfaceInfo& Surfa
                 cachedSurf = &it->second;
                 cacheHit = true;
             }
-            else if (StaticBspSurfaceCache.size() < 16384)
+            else if (StaticBspSurfaceCache.size() < 32768)
             {
                 auto& entry = StaticBspSurfaceCache[key];
                 entry.vertexCount = Facet.VertexCount;
@@ -2477,6 +2521,37 @@ void VulkanRenderDevice::ComputeBlurSamples(int sampleCount, float blurAmount, f
 	}
 }
 
+void VulkanRenderDevice::SetTaaViewProj(const mat4& currVP)
+{
+	auto invertMat4 = [](const mat4& m) -> mat4 {
+		float inv[16];
+		inv[0] = m[5]*m[10]*m[15] - m[5]*m[11]*m[14] - m[9]*m[6]*m[15] + m[9]*m[7]*m[14] + m[13]*m[6]*m[11] - m[13]*m[7]*m[10];
+		inv[4] = -m[4]*m[10]*m[15] + m[4]*m[11]*m[14] + m[8]*m[6]*m[15] - m[8]*m[7]*m[14] - m[12]*m[6]*m[11] + m[12]*m[7]*m[10];
+		inv[8] = m[4]*m[9]*m[15] - m[4]*m[11]*m[13] - m[8]*m[5]*m[15] + m[8]*m[7]*m[13] + m[12]*m[5]*m[11] - m[12]*m[7]*m[9];
+		inv[12] = -m[4]*m[9]*m[14] + m[4]*m[10]*m[13] + m[8]*m[5]*m[14] - m[8]*m[6]*m[13] - m[12]*m[5]*m[10] + m[12]*m[6]*m[9];
+		inv[1] = -m[1]*m[10]*m[15] + m[1]*m[11]*m[14] + m[9]*m[2]*m[15] - m[9]*m[3]*m[14] - m[13]*m[2]*m[11] + m[13]*m[3]*m[10];
+		inv[5] = m[0]*m[10]*m[15] - m[0]*m[11]*m[14] - m[8]*m[2]*m[15] + m[8]*m[3]*m[14] + m[12]*m[2]*m[11] - m[12]*m[3]*m[10];
+		inv[9] = -m[0]*m[9]*m[15] + m[0]*m[11]*m[13] + m[8]*m[1]*m[15] - m[8]*m[3]*m[13] - m[12]*m[1]*m[11] + m[12]*m[3]*m[9];
+		inv[13] = m[0]*m[9]*m[14] - m[0]*m[10]*m[13] - m[8]*m[1]*m[14] + m[8]*m[2]*m[13] + m[12]*m[1]*m[10] - m[12]*m[2]*m[9];
+		inv[2] = m[1]*m[6]*m[15] - m[1]*m[7]*m[14] - m[5]*m[2]*m[15] + m[5]*m[3]*m[14] + m[13]*m[2]*m[7] - m[13]*m[3]*m[6];
+		inv[6] = -m[0]*m[6]*m[15] + m[0]*m[7]*m[14] + m[4]*m[2]*m[15] - m[4]*m[3]*m[14] - m[12]*m[2]*m[7] + m[12]*m[3]*m[6];
+		inv[10] = m[0]*m[5]*m[15] - m[0]*m[7]*m[13] - m[4]*m[1]*m[15] + m[4]*m[3]*m[13] + m[12]*m[1]*m[7] - m[12]*m[3]*m[5];
+		inv[14] = -m[0]*m[5]*m[14] + m[0]*m[6]*m[13] + m[4]*m[1]*m[14] - m[4]*m[2]*m[13] - m[12]*m[1]*m[6] + m[12]*m[2]*m[5];
+		inv[3] = -m[1]*m[6]*m[11] + m[1]*m[7]*m[10] + m[5]*m[2]*m[11] - m[5]*m[3]*m[10] - m[9]*m[2]*m[7] + m[9]*m[3]*m[6];
+		inv[7] = m[0]*m[6]*m[11] - m[0]*m[7]*m[10] - m[4]*m[2]*m[11] + m[4]*m[3]*m[10] + m[8]*m[2]*m[7] - m[8]*m[3]*m[6];
+		inv[11] = -m[0]*m[5]*m[11] + m[0]*m[7]*m[9] + m[4]*m[1]*m[11] - m[4]*m[3]*m[9] - m[8]*m[1]*m[7] + m[8]*m[3]*m[5];
+		inv[15] = m[0]*m[5]*m[10] - m[0]*m[6]*m[9] - m[4]*m[1]*m[10] + m[4]*m[2]*m[9] + m[8]*m[1]*m[6] - m[8]*m[2]*m[5];
+		float det = m[0]*inv[0] + m[1]*inv[4] + m[2]*inv[8] + m[3]*inv[12];
+		if (std::abs(det) < 1e-12f) return mat4::identity();
+		float invDet = 1.0f / det;
+		mat4 out;
+		for (int i = 0; i < 16; ++i) out[i] = inv[i] * invDet;
+		return out;
+	};
+	TaaReproject = TaaHistoryValid ? (TaaPrevViewProj * invertMat4(currVP)) : mat4::identity();
+	TaaPrevViewProj = currVP;
+}
+
 PresentPushConstants VulkanRenderDevice::GetPresentPushConstants()
 {
 	PresentPushConstants pushconstants;
@@ -2494,7 +2569,9 @@ PresentPushConstants VulkanRenderDevice::GetPresentPushConstants()
     static const int smaaMode = commandline->GetArgInt("", "--render-smaa", 1);
     static const bool allowHalfResAo = commandline->GetArgInt("", "--render-halfres-ssao", 1) != 0;
     const bool enhancedGame = !IsOrtho && !RuneMenu::Open.load() && (WorldFeatures & 512) != 0 && RuneVisualEffects::CinematicPost.load();
-    pushconstants.TaaBlend = (allowTaa && RuneVisualEffects::TaaEnabled.load() && enhancedGame && TaaHistoryValid) ? (ResolutionScale < 1.0f ? 0.42f : 0.25f) : 0.0f;
+    pushconstants.TaaBlend = (allowTaa && RuneVisualEffects::TaaEnabled.load() && enhancedGame && TaaHistoryValid) ? (ResolutionScale < 1.0f ? 0.62f : 0.42f) : 0.0f;
+    if (DescriptorSets && DescriptorSets->TaaReprojectData)
+        *DescriptorSets->TaaReprojectData = TaaReproject;
     const bool wantSmaa = !IsOrtho && !RuneMenu::Open.load() && pushconstants.TaaBlend <= 0.001f &&
         (smaaMode >= 2 || (smaaMode == 1 && Textures->Scene && Textures->Scene->SceneSamples == VK_SAMPLE_COUNT_1_BIT));
     pushconstants.SmaaStrength = wantSmaa ? 1.0f : 0.0f;

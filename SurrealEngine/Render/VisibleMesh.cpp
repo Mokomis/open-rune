@@ -4,6 +4,10 @@
 #include "RuneGore.h"
 #include "RuneStairPresentation.h"
 #include "VisibleMesh.h"
+#include "RuneVisualEffects.h"
+#include "VisibleSnow.h"
+#include <unordered_map>
+#include <cctype>
 #include "VisibleFrame.h"
 #include "RenderSubsystem.h"
 #include "RenderDevice/RenderDevice.h"
@@ -251,6 +255,44 @@ bool VisibleMesh::DrawMesh(VisibleFrame* frame, UActor* actor, UActor* lightLoca
 			cachedPos.resize(vertCount);
 			for (size_t vi = 0; vi < vertCount; ++vi)
 				cachedPos[vi] = (ObjectToWorld * vec4(meshVerts[vi], 1.0f)).xyz();
+			if (RuneVisualEffects::Enabled.load(std::memory_order_relaxed) && engine && engine->LaunchInfo.IsRune() && vertCount >= 4 && !UObject::TryCast<UPawn>(actor))
+			{
+				// Classify hanging cloth/banners vs grounded foliage once per mesh/class.
+				static std::unordered_map<const UObject*, int> swayKinds;
+				if (swayKinds.size() > 512) swayKinds.clear();
+				auto it = swayKinds.find(actor->Class);
+				int kind = 0; // 0=none, 1=hanging (anchor top), 2=grounded foliage (anchor bottom)
+				if (it != swayKinds.end()) kind = it->second;
+				else {
+					std::string n = actor->Class ? actor->Class->Name.ToString() : "";
+					if (mesh) n += " " + mesh->Name.ToString();
+					for (char& c : n) c = (char)std::tolower((unsigned char)c);
+					auto has = [&](const char* w) { return n.find(w) != std::string::npos; };
+					if (has("banner") || has("tapestry") || has("flag") || has("curtain") || has("cloth") || has("vine") || has("ivy") || has("hanging") || has("chain")) kind = 1;
+					else if (has("tree") || has("bush") || has("fern") || has("shrub") || has("plant") || has("kelp") || has("weed") || has("moss")) kind = 2;
+					swayKinds[actor->Class] = kind;
+				}
+				if (kind != 0) {
+					float minZ = cachedPos[0].z, maxZ = cachedPos[0].z;
+					for (const vec3& p : cachedPos) { minZ = std::min(minZ, p.z); maxZ = std::max(maxZ, p.z); }
+					float span = maxZ - minZ;
+					if (span > 8.0f) {
+						const float t = (float)engine->TotalTime;
+						const int sm = RuneSnow::Mode.load(std::memory_order_relaxed);
+						const float gust = (sm == RuneSnow::Heavy || sm == RuneSnow::Rain) ? 1.55f : 1.0f;
+						const float amp = (kind == 1 ? 3.2f : 2.6f) * gust;
+						for (vec3& p : cachedPos) {
+							float w = (kind == 1) ? ((maxZ - p.z) / span) : ((p.z - minZ) / span);
+							w = w * w;
+							float phase = t * 2.15f + p.x * 0.025f + p.y * 0.021f + p.z * 0.018f;
+							float wave1 = std::sin(phase);
+							float wave2 = std::sin(phase * 1.83f + 1.1f) * 0.35f;
+							p.x += (wave1 + wave2) * amp * w;
+							p.y += std::cos(phase * 0.87f + 0.6f) * (amp * 0.65f) * w;
+						}
+					}
+				}
+			}
 		}
 		bool shadowTexReady = false;
 		UTexture** skelSkins = isSkel ? static_cast<UTexture**>(actor->GetProperty("SkelGroupSkins")) : nullptr;
@@ -374,6 +416,43 @@ bool VisibleMesh::DrawMesh(VisibleFrame* frame, UActor* actor, UActor* lightLoca
 			cachedPos[vi] = pt;
 			cachedNorm[vi] = normalize(ObjectNormalToWorld * meshNormals[vi]);
 			cachedFog[vi] = vertexLight.GetVertexFog(pt);
+		}
+		if (RuneVisualEffects::Enabled.load(std::memory_order_relaxed) && engine && engine->LaunchInfo.IsRune() && vertCount >= 4 && !UObject::TryCast<UPawn>(actor))
+		{
+			static std::unordered_map<const UObject*, int> swayKindsMain;
+			if (swayKindsMain.size() > 512) swayKindsMain.clear();
+			auto it = swayKindsMain.find(actor->Class);
+			int kind = 0;
+			if (it != swayKindsMain.end()) kind = it->second;
+			else {
+				std::string n = actor->Class ? actor->Class->Name.ToString() : "";
+				if (mesh) n += " " + mesh->Name.ToString();
+				for (char& c : n) c = (char)std::tolower((unsigned char)c);
+				auto has = [&](const char* w) { return n.find(w) != std::string::npos; };
+				if (has("banner") || has("tapestry") || has("flag") || has("curtain") || has("cloth") || has("vine") || has("ivy") || has("hanging") || has("chain")) kind = 1;
+				else if (has("tree") || has("bush") || has("fern") || has("shrub") || has("plant") || has("kelp") || has("weed") || has("moss")) kind = 2;
+				swayKindsMain[actor->Class] = kind;
+			}
+			if (kind != 0) {
+				float minZ = cachedPos[0].z, maxZ = cachedPos[0].z;
+				for (const vec3& p : cachedPos) { minZ = std::min(minZ, p.z); maxZ = std::max(maxZ, p.z); }
+				float span = maxZ - minZ;
+				if (span > 8.0f) {
+					const float t = (float)engine->TotalTime;
+					const int sm = RuneSnow::Mode.load(std::memory_order_relaxed);
+					const float gust = (sm == RuneSnow::Heavy || sm == RuneSnow::Rain) ? 1.55f : 1.0f;
+					const float amp = (kind == 1 ? 3.2f : 2.6f) * gust;
+					for (vec3& p : cachedPos) {
+						float w = (kind == 1) ? ((maxZ - p.z) / span) : ((p.z - minZ) / span);
+						w = w * w;
+						float phase = t * 2.15f + p.x * 0.025f + p.y * 0.021f + p.z * 0.018f;
+						float wave1 = std::sin(phase);
+						float wave2 = std::sin(phase * 1.83f + 1.1f) * 0.35f;
+						p.x += (wave1 + wave2) * amp * w;
+						p.y += std::cos(phase * 0.87f + 0.6f) * (amp * 0.65f) * w;
+					}
+				}
+			}
 		}
 	}
 

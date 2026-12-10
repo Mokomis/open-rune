@@ -137,6 +137,9 @@ public:
 
 	void DrawPresentTexture(int width, int height);
 	PresentPushConstants GetPresentPushConstants();
+	void SetTaaViewProj(const mat4& currVP) override;
+	mat4 TaaPrevViewProj = mat4::identity();
+	mat4 TaaReproject = mat4::identity();
 
 	struct
 	{

@@ -46,14 +46,20 @@ struct ShadowLightingPacket
     vec4 ContactCenters[8]; // xyz ground hit, w inverse squared footprint radius
     vec4 ContactPlanes[8]; // xyz ground normal, w strength (zero disables)
     vec4 WaterRipples[8]; // xy world origin, z birth time, w strength (zero disables)
+    vec4 DynamicLightPosRadius[16]; // xyz world pos, w inverse squared radius
+    vec4 DynamicLightColor[16]; // rgb linear color, w unused
+    vec4 DynamicLightMeta; // x = active dynamic light count (0..16)
 };
-static_assert(sizeof(ShadowLightingPacket) == 80*RuneShadows::Capacity+480, "Shadow uniform layout");
+static_assert(sizeof(ShadowLightingPacket) == 80*RuneShadows::Capacity+1008, "Shadow uniform layout");
 static_assert(offsetof(ShadowLightingPacket, CameraPosition) == 80*RuneShadows::Capacity, "Shadow camera offset");
 static_assert(offsetof(ShadowLightingPacket, WaterWorldToClip) == 80*RuneShadows::Capacity+16, "Water transform offset");
 static_assert(offsetof(ShadowLightingPacket, WaterParameters) == 80*RuneShadows::Capacity+80, "Water parameters offset");
 static_assert(offsetof(ShadowLightingPacket, ContactCenters) == 80*RuneShadows::Capacity+96, "Contact centers offset");
 static_assert(offsetof(ShadowLightingPacket, ContactPlanes) == 80*RuneShadows::Capacity+224, "Contact planes offset");
 static_assert(offsetof(ShadowLightingPacket, WaterRipples) == 80*RuneShadows::Capacity+352, "Water ripples offset");
+static_assert(offsetof(ShadowLightingPacket, DynamicLightPosRadius) == 80*RuneShadows::Capacity+480, "Dynamic light pos offset");
+static_assert(offsetof(ShadowLightingPacket, DynamicLightColor) == 80*RuneShadows::Capacity+736, "Dynamic light color offset");
+static_assert(offsetof(ShadowLightingPacket, DynamicLightMeta) == 80*RuneShadows::Capacity+992, "Dynamic light meta offset");
 
 struct ScenePushConstants
 {

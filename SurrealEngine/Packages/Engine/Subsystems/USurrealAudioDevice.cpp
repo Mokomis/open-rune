@@ -235,19 +235,57 @@ void USurrealAudioDevice::UpdateEnvironment()
         }
         else
         {
-            // Conservative enclosure estimate for maps without authored reverb.
-            // An open ceiling stays dry; this is an enhancement, not EAX parity.
+            // Dynamic 8-ray acoustic room-size and enclosure probing.
+            // Computes real mean free path (average wall distance) and ceiling height
+            // so narrow corridors, cavernous halls, and open skies sound distinct.
             vec3 p = engine->CameraLocation;
-            const vec3 dirs[] = {{1,0,0},{-1,0,0},{0,1,0},{0,-1,0},{0,0,1}};
+            const float maxDist = 1600.0f;
+            const vec3 dirs[8] = {
+                { 1.0f,  0.0f, 0.0f}, {-1.0f,  0.0f, 0.0f},
+                { 0.0f,  1.0f, 0.0f}, { 0.0f, -1.0f, 0.0f},
+                { 0.707f,  0.707f, 0.15f}, {-0.707f,  0.707f, 0.15f},
+                { 0.0f,  0.0f, 1.0f}, { 0.0f,  0.0f, -1.0f}
+            };
+            TraceFlags envFlags; envFlags.world = true; envFlags.movers = true;
             int enclosed = 0; bool ceiling = false;
-            for (int i=0;i<5;i++)
+            float distSum = 0.0f;
+            for (int i = 0; i < 8; i++)
             {
-                bool hit = !listener->FastTrace(p + dirs[i]*700.0f,p);
-                enclosed += hit; if(i==4) ceiling=hit;
+                auto hit = engine->Level->Collision.TraceFirstHit(p, p + dirs[i] * maxDist, listener, vec3(0.0f), envFlags);
+                if (hit.Actor)
+                {
+                    enclosed++;
+                    distSum += std::clamp(hit.Fraction, 0.02f, 1.0f) * maxDist;
+                    if (i == 6) ceiling = true;
+                }
             }
-            if (ceiling && enclosed >= 3) { wet=0.20f + 0.04f*(enclosed-3); decay=1.2f; }
+            if (enclosed >= 3)
+            {
+                float avgDist = distSum / float(enclosed);
+                float enclosure = float(enclosed) / 8.0f;
+                if (ceiling)
+                {
+                    // Indoor room: decay scales with room size, HF dampens in huge stone halls.
+                    wet = std::clamp(0.14f + enclosure * 0.24f + (avgDist / 1600.0f) * 0.10f, 0.14f, 0.44f);
+                    decay = std::clamp(0.45f + (avgDist / 1400.0f) * 2.15f, 0.45f, 2.65f);
+                    hf = std::clamp(0.82f - (avgDist / 1600.0f) * 0.28f, 0.48f, 0.85f);
+                }
+                else if (enclosed >= 4)
+                {
+                    // Open-air courtyard or canyon: subtle distant wall slapback.
+                    wet = std::clamp(0.06f + enclosure * 0.10f, 0.06f, 0.16f);
+                    decay = std::clamp(0.55f + (avgDist / 1600.0f) * 0.90f, 0.55f, 1.45f);
+                    hf = 0.72f;
+                }
+            }
         }
         if (zone && zone->bWaterZone()) { wet=0.25f; decay=0.6f; hf=0.12f; }
+        // Smooth room transitions so moving from corridor to hall never pops.
+        static float smoothWet = 0.0f, smoothDecay = 0.7f, smoothHf = 0.7f;
+        smoothWet += (wet - smoothWet) * 0.35f;
+        smoothDecay += (decay - smoothDecay) * 0.35f;
+        smoothHf += (hf - smoothHf) * 0.35f;
+        wet = smoothWet; decay = smoothDecay; hf = smoothHf;
     }
     m_Device->SetEnvironment(wet, decay, hf);
     static int lastZone=-1, lastEnabled=-1;
@@ -416,7 +454,28 @@ void USurrealAudioDevice::UpdateSounds(const mat4& listener)
                     TraceFlags flags; flags.world=true; flags.movers=true;
                     auto hit = engine->Level->Collision.TraceFirstHit(engine->CameraLocation, Playing.Location,
                         ViewActor, vec3(0.0f), flags);
-                    target = hit.Actor ? 1.0f : 0.0f;
+                    if (hit.Actor)
+                    {
+                        // Multi-ray portal diffraction: probe left/right around pillars and doorways
+                        // so sound wraps smoothly around corners instead of snapping 0% -> 100% muffled.
+                        vec3 delta = Playing.Location - engine->CameraLocation;
+                        vec3 flat(delta.x, delta.y, 0.0f);
+                        float flatLen = length(flat);
+                        int openPortals = 0;
+                        if (flatLen > 32.0f)
+                        {
+                            vec3 side = vec3(-flat.y / flatLen, flat.x / flatLen, 0.0f) * 44.0f;
+                            auto leftHit = engine->Level->Collision.TraceFirstHit(engine->CameraLocation + side, Playing.Location + side * 0.5f, ViewActor, vec3(0.0f), flags);
+                            auto rightHit = engine->Level->Collision.TraceFirstHit(engine->CameraLocation - side, Playing.Location - side * 0.5f, ViewActor, vec3(0.0f), flags);
+                            if (!leftHit.Actor) openPortals++;
+                            if (!rightHit.Actor) openPortals++;
+                        }
+                        target = (openPortals == 2) ? 0.35f : (openPortals == 1 ? 0.65f : 1.0f);
+                    }
+                    else
+                    {
+                        target = 0.0f;
+                    }
                 }
                 if (Playing.Occluded != (target > 0.5f))
                 {

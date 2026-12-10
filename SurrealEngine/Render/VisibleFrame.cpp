@@ -11,6 +11,8 @@
 #include "VisibleRuneBreath.h"
 #include "RuneLeg.h"
 #include "VisibleFrame.h"
+#include "RuneVisualEffects.h"
+#include "RuneMenu.h"
 #include "VisibleCorona.h"
 #include "RenderSubsystem.h"
 #include "RenderDevice/RenderDevice.h"
@@ -110,6 +112,18 @@ void VisibleFrame::SetupSceneFrame(const mat4& worldToView)
 	float RFX2 = 2.0f * RProjZ / Frame.FX;
 	float RFY2 = 2.0f * RProjZ * Aspect / Frame.FY;
 	Frame.Projection = mat4::frustum(-RProjZ, RProjZ, -Aspect * RProjZ, Aspect * RProjZ, 1.0f, 32768.0f, handedness::left, clipzrange::zero_positive_w);
+	if (!ShadowView && PortalDepth == 0 && Device && RuneVisualEffects::TaaEnabled.load(std::memory_order_relaxed) && !RuneMenu::Open.load(std::memory_order_relaxed))
+	{
+		Device->SetTaaViewProj(Frame.Projection * Frame.WorldToView);
+		static uint32_t taaPhase = 0;
+		static const float haltonX[8] = { 0.5f, 0.25f, 0.75f, 0.125f, 0.625f, 0.375f, 0.875f, 0.0625f };
+		static const float haltonY[8] = { 0.333333f, 0.666667f, 0.111111f, 0.444444f, 0.777778f, 0.222222f, 0.555556f, 0.888889f };
+		const uint32_t idx = (taaPhase++) & 7u;
+		const float rw = std::max(1.0f, Frame.FX * Device->ResolutionScale);
+		const float rh = std::max(1.0f, Frame.FY * Device->ResolutionScale);
+		Frame.Projection[8] += (haltonX[idx] - 0.5f) * (2.0f / rw);
+		Frame.Projection[9] += (haltonY[idx] - 0.5f) * (2.0f / rh);
+	}
 }
 
 void VisibleFrame::ProcessNode(BspNode* node)
@@ -126,12 +140,23 @@ void VisibleFrame::ProcessNode(BspNode* node)
         if(box.IsValid && !IsBoxVisible(box))return;
     }else if(node->RenderBound!=-1 && !IsBoxVisible(model->Bounds[node->RenderBound]))return;
 
-	// Add bsp node actors to the visible set
+	// Add bsp node actors to the visible set (with conservative frustum culling
+	// to skip off-screen actors before skeletal skinning and vertex submission).
 	for (UActor* actor = ShadowView && IndependentShadowCasters ? nullptr : node->ActorList; actor != nullptr; actor = actor->BspInfo.Next)
 	{
 		if (actor->LastDrawFrame != FrameCounter)
 		{
 			actor->LastDrawFrame = FrameCounter;
+			if (!ShadowView && PortalDepth == 0 && actor != engine->CameraActor && actor->Owner() != engine->CameraActor && actor->DrawType() == DT_Mesh && actor->LightType() == LT_None)
+			{
+				const float scale = std::max(1.0f, actor->DrawScale());
+				const float r = std::max(actor->CollisionRadius(), 96.0f) * scale + 64.0f;
+				const float h = std::max(actor->CollisionHeight(), 96.0f) * scale + 64.0f;
+				BBox actorBox(actor->Location() - vec3(r, r, h), actor->Location() + vec3(r, r, h));
+				actorBox.IsValid = 1;
+				if (!IsBoxVisible(actorBox))
+					continue;
+			}
 
 			VisibleActor visactor;
 			visactor.Process(this, actor);

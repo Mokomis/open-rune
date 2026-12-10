@@ -74,6 +74,7 @@ public:
 	VulkanDescriptorSetLayout* GetPresentLayout() { return Present.Layout.get(); }
 	VulkanDescriptorSetLayout* GetSsaoLayout() { return Ssao.Layout.get(); }
 	VulkanDescriptorSetLayout* GetBloomLayout() { return Bloom.Layout.get(); }
+	mat4* TaaReprojectData = nullptr;
 
 private:
 	std::unique_ptr<VulkanDescriptorSetLayout> MeshLightLayout;
@@ -104,6 +105,7 @@ private:
 		std::unique_ptr<VulkanDescriptorSetLayout> Layout;
 		std::unique_ptr<VulkanDescriptorPool> Pool;
 		std::unique_ptr<VulkanDescriptorSet> Set;
+		std::unique_ptr<VulkanBuffer> ReprojectBuffer;
 	} Present;
 
 	struct

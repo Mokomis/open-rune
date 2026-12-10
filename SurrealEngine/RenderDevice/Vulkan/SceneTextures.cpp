@@ -9,30 +9,17 @@ SceneTextures::SceneTextures(VulkanRenderDevice* renderer, int width, int height
 {
 	SceneSamples = GetBestSampleCount(renderer->Device.get(), multisample);
 
-	// On tile-based GPUs (ARM Mali / Adreno), when MSAA color resolves in-pass into PPImage[0]
-	// and Crest captures the resolved buffer, ColorBuffer never needs backing RAM or transfer/sample usage.
-	const bool canUseTransientColor = renderer->InPassResolveEnabled() && SceneSamples != VK_SAMPLE_COUNT_1_BIT &&
-		commandline->GetArgInt("", "--crest-inpass-capture", 1) != 0;
-	if (canUseTransientColor)
-	{
-		ColorBuffer = ImageBuilder()
-			.Size(width, height)
-			.Samples(SceneSamples)
-			.Format(renderer->SceneColorFormat)
-			.Usage(VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | VK_IMAGE_USAGE_TRANSIENT_ATTACHMENT_BIT, VMA_MEMORY_USAGE_GPU_LAZILY_ALLOCATED)
-			.DebugName("colorBuffer")
-			.TryCreate(renderer->Device.get());
-	}
-	if (!ColorBuffer)
-	{
-		ColorBuffer = ImageBuilder()
-			.Size(width, height)
-			.Samples(SceneSamples)
-			.Format(renderer->SceneColorFormat)
-			.Usage(VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
-			.DebugName("colorBuffer")
-			.Create(renderer->Device.get());
-	}
+	// ColorBuffer must remain backed by device memory because multi-segment passes
+	// (Crest water capture, portals, shadows) end and resume the scene pass with
+	// LOAD_OP_LOAD. Final-pass store discard (SceneStoreMode=1) still avoids the
+	// final writeback on tile GPUs without losing mid-frame contents.
+	ColorBuffer = ImageBuilder()
+		.Size(width, height)
+		.Samples(SceneSamples)
+		.Format(renderer->SceneColorFormat)
+		.Usage(VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
+		.DebugName("colorBuffer")
+		.Create(renderer->Device.get());
 
 	ColorBufferView = ImageViewBuilder()
 		.Image(ColorBuffer.get(), renderer->SceneColorFormat, VK_IMAGE_ASPECT_COLOR_BIT)

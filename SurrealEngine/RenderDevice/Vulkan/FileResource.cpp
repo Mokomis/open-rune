@@ -184,6 +184,7 @@ std::string FileResource::readAllText(const std::string& filename)
             #endif
                 ShadowLight shadowLights[SHADOW_CAPACITY]; vec4 lightingCamera; mat4 waterWorldToClip; vec4 waterParameters;
                 vec4 contactCenters[8]; vec4 contactPlanes[8]; vec4 waterRipples[8];
+                vec4 dynamicLightPosRadius[16]; vec4 dynamicLightColor[16]; vec4 dynamicLightMeta;
             };
             layout(set=1, binding=2) uniform sampler2D dynamicShadow;
             layout(set=1, binding=3) uniform sampler2D waterReflection;
@@ -467,6 +468,31 @@ std::string FileResource::readAllText(const std::string& filename)
                     vec3 bounce=environmentLighting(index,N,viewDirection,material,albedo,highlights);
                     return clamp((ambientScale.rgb*0.72+total*ambientScale.a)*3.0+bounce,0.0,1.0);
                 }
+                if (remastered() && dynamicLightMeta.x > 0.5)
+                {
+                    int dynCount = int(dynamicLightMeta.x + 0.5);
+                    for (int di = 0; di < 16; ++di)
+                    {
+                        if (di >= dynCount) break;
+                        vec4 pr = dynamicLightPosRadius[di];
+                        vec3 L = pr.xyz - meshPosition;
+                        float lensqr = dot(L, L);
+                        float distsqr = lensqr * pr.w;
+                        if (distsqr < 1.0)
+                        {
+                            float invLen = inversesqrt(max(lensqr, 1e-12));
+                            LIGHTP vec3 lightDir = L * invLen;
+                            LIGHTP float d = dot(lightDir, N);
+                            if ((flags & 131072u) == 0u && d <= 0.0) continue;
+                            float v = sqrt(distsqr + 0.0001);
+                            LIGHTP float falloff = min((1.0 + 2.0 * v * v * v - 3.0 * v * v) / v, 1.0);
+                            LIGHTP vec3 lc = dynamicLightColor[di].rgb;
+                            LIGHTP float nd = (flags & 131072u) != 0u ? (0.35 + 0.65 * abs(d)) : max(d, 0.0);
+                            total += lc * (falloff * nd * 0.55);
+                            highlights += materialHighlight(viewDirection, N, lightDir, lc * (falloff * 0.65), material, albedo);
+                        }
+                    }
+                }
                 return min((ambientScale.rgb + total*ambientScale.a)*3.0, vec3(1.0));
             }
 
@@ -579,6 +605,30 @@ std::string FileResource::readAllText(const std::string& filename)
                         float w2=sin(cp.y*1.4-ct*1.5+cos(cp.x*1.2+ct*1.1));
                         float caust=pow(clamp(0.5+0.5*(w1*w2),0.0,1.0),3.0);
                         total+=vec3(0.14,0.24,0.26)*(caust*depthFade);
+                    }
+                }
+                if (remastered() && dynamicLightMeta.x > 0.5)
+                {
+                    int dynCount = int(dynamicLightMeta.x + 0.5);
+                    for (int di = 0; di < 16; ++di)
+                    {
+                        if (di >= dynCount) break;
+                        vec4 pr = dynamicLightPosRadius[di];
+                        vec3 L = pr.xyz - position;
+                        float lensqr = dot(L, L);
+                        float distsqr = lensqr * pr.w;
+                        if (distsqr < 1.0)
+                        {
+                            float invLen = inversesqrt(max(lensqr, 1e-12));
+                            LIGHTP vec3 lightDir = L * invLen;
+                            float unitDist = max(sqrt(distsqr), 1e-6);
+                            LIGHTP float falloff = min((1.0 + 2.0 * unitDist * unitDist * unitDist - 3.0 * distsqr) / unitDist, 1.0);
+                            LIGHTP float angle = max(dot(lightDir, N), 0.0);
+                            if (angle <= 0.0) continue;
+                            LIGHTP vec3 lc = dynamicLightColor[di].rgb;
+                            total += lc * (falloff * angle * 0.65);
+                            highlights += materialHighlight(viewDirection, N, lightDir, lc * (falloff * 0.70), material, albedo);
+                        }
                     }
                 }
                 highlights*=contact;
@@ -1187,20 +1237,20 @@ std::string FileResource::readAllText(const std::string& filename)
 
 			layout(binding = 0) uniform sampler2D texSampler;
 			layout(binding = 1) uniform sampler2D texDither;
-			#ifdef AMBIENT_OCCLUSION
 			#ifdef DEPTH_MULTISAMPLED
 			layout(binding = 2) uniform sampler2DMS texDepth;
 			#else
 			layout(binding = 2) uniform sampler2D texDepth;
 			#endif
+			#ifdef AMBIENT_OCCLUSION
 			layout(binding = 4) uniform sampler2D texAo;
 			#endif
 			layout(binding = 3) uniform sampler2D taaHistory;
+			layout(std140, binding = 5) uniform TaaReprojectUBO { mat4 reprojectMatrix; };
 			layout(location = 0) in vec2 texCoord;
 			layout(location = 0) out vec4 outColor;
 
         )" + std::string(SGSRShader) + std::string(CASShader) + R"(
-			#ifdef AMBIENT_OCCLUSION
 			float sceneDepth(ivec2 pixel)
 			{
 				#ifdef DEPTH_MULTISAMPLED
@@ -1210,6 +1260,7 @@ std::string FileResource::readAllText(const std::string& filename)
 				#endif
 				return texelFetch(texDepth, pixel, 0).r;
 			}
+			#ifdef AMBIENT_OCCLUSION
 			float viewDistance(float depth)
 			{
 				return 1.0 / max(1.0000305 - (depth - 0.1) / 0.9, 0.000031);
@@ -1504,18 +1555,41 @@ std::string FileResource::readAllText(const std::string& filename)
 				color = applySmaa(sampleCoord, color);
 				if (TaaBlend > 0.001)
 				{
+					// Depth-reprojected TAAU with YCoCg 3x3 variance clipping.
 					vec2 px = SourceSize.xy;
-					vec3 cL = texture(texSampler, clamp(sampleCoord - vec2(px.x, 0.0), px * 0.5, vec2(1.0) - px * 0.5)).rgb;
-					vec3 cR = texture(texSampler, clamp(sampleCoord + vec2(px.x, 0.0), px * 0.5, vec2(1.0) - px * 0.5)).rgb;
-					vec3 cU = texture(texSampler, clamp(sampleCoord - vec2(0.0, px.y), px * 0.5, vec2(1.0) - px * 0.5)).rgb;
-					vec3 cD = texture(texSampler, clamp(sampleCoord + vec2(0.0, px.y), px * 0.5, vec2(1.0) - px * 0.5)).rgb;
-					vec3 minC = min(color, min(min(cL, cR), min(cU, cD)));
-					vec3 maxC = max(color, max(max(cL, cR), max(cU, cD)));
-					vec3 rawHist = texture(taaHistory, sampleCoord).rgb;
-					vec3 hist = clamp(rawHist, minC, maxC);
-					float lumaDiff = abs(dot(color - rawHist, vec3(0.299, 0.587, 0.114)));
-					float taaW = clamp(TaaBlend, 0.0, 0.35) * (1.0 - smoothstep(0.025, 0.10, lumaDiff));
-					color = mix(color, hist, taaW);
+					vec2 lo = px * 0.5, hi = vec2(1.0) - px * 0.5;
+					float depth = sceneDepth(ivec2(sampleCoord * SourceSize.zw));
+					vec4 clipPos = vec4(sampleCoord * 2.0 - 1.0, depth, 1.0);
+					vec4 prevClip = reprojectMatrix * clipPos;
+					vec2 prevUV = prevClip.w > 1e-5 ? ((prevClip.xy / prevClip.w) * 0.5 + 0.5) : sampleCoord;
+					bool validPrev = prevClip.w > 1e-5 && prevUV.x >= 0.0 && prevUV.x <= 1.0 && prevUV.y >= 0.0 && prevUV.y <= 1.0;
+					if (validPrev)
+					{
+						vec3 m1 = vec3(0.0), m2 = vec3(0.0);
+						for (int dy = -1; dy <= 1; ++dy)
+						{
+							for (int dx = -1; dx <= 1; ++dx)
+							{
+								vec3 s = (dx == 0 && dy == 0) ? color : texture(texSampler, clamp(sampleCoord + vec2(dx, dy) * px, lo, hi)).rgb;
+								// RGB -> YCoCg for tighter perceptual variance bounds
+								vec3 ycc = vec3(0.25 * s.r + 0.5 * s.g + 0.25 * s.b, 0.5 * s.r - 0.5 * s.b, -0.25 * s.r + 0.5 * s.g - 0.25 * s.b);
+								m1 += ycc;
+								m2 += ycc * ycc;
+							}
+						}
+						vec3 mean = m1 * (1.0 / 9.0);
+						vec3 stddev = sqrt(max(m2 * (1.0 / 9.0) - mean * mean, vec3(0.0)));
+						vec3 minYcc = mean - stddev * 1.25;
+						vec3 maxYcc = mean + stddev * 1.25;
+						vec3 rawHist = texture(taaHistory, clamp(prevUV, lo, hi)).rgb;
+						vec3 histYcc = vec3(0.25 * rawHist.r + 0.5 * rawHist.g + 0.25 * rawHist.b, 0.5 * rawHist.r - 0.5 * rawHist.b, -0.25 * rawHist.r + 0.5 * rawHist.g - 0.25 * rawHist.b);
+						histYcc = clamp(histYcc, minYcc, maxYcc);
+						vec3 hist = clamp(vec3(histYcc.x + histYcc.y - histYcc.z, histYcc.x + histYcc.z, histYcc.x - histYcc.y - histYcc.z), vec3(0.0), vec3(64.0));
+						float velPx = length((prevUV - sampleCoord) * SourceSize.zw);
+						float velWeight = 1.0 - smoothstep(1.5, 16.0, velPx) * 0.55;
+						float taaW = clamp(TaaBlend * velWeight, 0.0, 0.75);
+						color = mix(color, hist, taaW);
+					}
 				}
 				#ifdef AMBIENT_OCCLUSION
 				color *= ambientVisibility(sampleCoord);
