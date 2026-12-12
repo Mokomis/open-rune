@@ -933,9 +933,9 @@ void PackageManager::LoadFileExtensions()
 				auto j = JsonValue::parse(File::read_all_text(cfg.string()));
 				if (j["language"].type() == JsonType::number)
 				{
-					static const char* const kLangCodes[] = { "", "int", "det", "frt", "itt", "est" };
+					static const char* const kLangCodes[] = { "", "int", "det", "frt", "itt", "est", "rut" };
 					int idx = j["language"].to_int();
-					if (idx > 0 && idx <= 5)
+					if (idx > 0 && idx <= 6)
 						languageExtension = kLangCodes[idx];
 				}
 			}

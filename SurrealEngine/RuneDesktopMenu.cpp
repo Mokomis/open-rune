@@ -340,8 +340,8 @@ struct State {
   VisualComparison::RequestedTexturePack=v("texturePack");RuneMenu::Antialias=v("aa");RuneMenu::CurrentTargetFps=v("fps");RuneMenu::CurrentPacing=v("pacing");RuneMenu::TargetFps=v("fps");RuneMenu::Pacing=v("pacing");RuneMenu::Master=v("master");RuneMenu::Music=v("music");RuneMenu::Effects=v("effects");RuneMenu::Difficulty=v("difficulty");
   RuneHud::Enabled=v("hudStyle")!=0;
   if(game&&game->packages&&!commandline->HasArg("","--language")){
-   static const char* const kLangCodes[]={"","int","det","frt","itt","est"};
-   int langIdx=std::clamp(v("language"),0,5);
+   static const char* const kLangCodes[]={"","int","det","frt","itt","est","rut"};
+   int langIdx=std::clamp(v("language"),0,6);
    std::string targetLang=langIdx>0?std::string(kLangCodes[langIdx]):game->packages->GetIniValue("System","Engine.Engine","Language","int");
    if(targetLang.empty())targetLang="int";
    if(!StrTools::equals_ignore_case(game->packages->GetLanguage(),targetLang))
@@ -401,6 +401,14 @@ struct State {
    get("reflections").value=1;
   }
   if((prevWater==3)!=(v("water")==3))message="Restart Open Rune after switching to or from Crest water.";
+ }
+ // Game language: Auto and English always; other languages only when their text files (.det, .rut, ...) are in System/.
+ bool languageInstalled(int index)const{
+  static const char* const codes[]={"","int","det","frt","itt","est","rut"};
+  if(index<=1||index>=int(std::size(codes)))return index<=1;
+  if(!game||!game->packages)return true;
+  for(const auto& lang:game->packages->GetInstalledLanguages())if(lang==codes[index])return true;
+  return false;
  }
  void change(const std::string& key,int value){if(hostControlled(key))return;comparing=false;auto& s=get(key);int prev=s.value;s.value=std::clamp(value,s.minimum,s.maximum);if(key=="graphicsPreset"){if(s.value>0)applyGraphicsPreset(s.value);}else if(key=="resolution"||key=="aa"||key=="taa"||key=="water"||key=="shadowLights"||key=="bloom"||key=="pixelLighting"||key=="volumetricFog"||key=="ssgi"||key=="reflections"){get("graphicsPreset").value=0;}if(key=="soundRemaster")message="Restart Open Rune to apply the sound effects setting.";if(key=="water"&&(prev==3||s.value==3))message="Restart Open Rune after switching to or from Crest water.";if(key=="language")message="Restart Open Rune to apply the language setting.";apply();save();LogMessage("DESKTOP_SETTING "+key+"="+std::to_string(s.value));}
  void open(){RuneMenu::Open=true;RuneMenu::Covered=true;if(game->NetworkFocusLost)game->NetworkFocusLost();go("home");}
@@ -504,7 +512,7 @@ struct State {
   } else {
    auto label=hint.empty()?(s.choices.empty()?std::to_string(s.value):"‹  "+s.choices.at(s.value)+"  ›"):hostControlled(key)?"Host rules":"Unavailable";
    Rect btn(800,y+9,274,58);
-   button("setting:"+key,btn,label,[this,key]{helpKey=key;if(hostControlled(key)||!dependency(key).empty())return;auto& option=get(key);if(key=="texturePack"){chooseTextureQuality=true;focus.clear();return;}if(!option.choices.empty())change(key,option.value==option.maximum?option.minimum:option.value+1);else input(option.name,std::to_string(option.value),[this,key](std::string value){size_t used=0;int n=std::stoi(value,&used);if(used!=value.size())throw std::runtime_error("Enter a whole number.");change(key,n);});},rowHot,!blocked);
+   button("setting:"+key,btn,label,[this,key]{helpKey=key;if(hostControlled(key)||!dependency(key).empty())return;auto& option=get(key);if(key=="texturePack"){chooseTextureQuality=true;focus.clear();return;}if(key=="language"){int next=option.value;for(int i=option.minimum;i<=option.maximum;i++){next=next==option.maximum?option.minimum:next+1;if(languageInstalled(next))break;}change(key,next);return;}if(!option.choices.empty())change(key,option.value==option.maximum?option.minimum:option.value+1);else input(option.name,std::to_string(option.value),[this,key](std::string value){size_t used=0;int n=std::stoi(value,&used);if(used!=value.size())throw std::runtime_error("Enter a whole number.");change(key,n);});},rowHot,!blocked);
    if(blocked)hits.push_back({hitBox,"setting:"+key,[this,key]{helpKey=key;}});
   }
   if(rowHot)helpKey=key;

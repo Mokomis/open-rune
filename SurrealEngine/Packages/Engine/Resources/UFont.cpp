@@ -149,7 +149,7 @@ void UFont::BuildRuneFont() const
     try
     {
         TrueTypeFont font(TTFDataBuffer::create(ResourceData::ReadAllBytes("noto/notosans-regular.ttf")));
-        const int scale = 3, atlasSize = 2048;
+        const int scale = 3, atlasSize = 2048, maxAtlasHeight = 4096;
         const int height = std::clamp(FindGlyph('M').VSize, 22, 48);
         auto metrics = font.GetTextMetrics(1.0);
         double em = (height * scale - 2.0) / (metrics.ascent + metrics.descent);
@@ -160,6 +160,7 @@ void UFont::BuildRuneFont() const
         std::map<uint32_t, FontGlyph> glyphs;
         std::vector<uint32_t> codepoints;
         for (uint32_t c = 32; c < 256; ++c) codepoints.push_back(c);
+        for (uint32_t c = 0x0400; c < 0x0460; ++c) codepoints.push_back(c); // Cyrillic
         for (uint32_t c : {0x2013u, 0x2014u, 0x2018u, 0x2019u, 0x201cu, 0x201du, 0x2026u, 0x2190u, 0x2191u, 0x2192u, 0x2193u}) codepoints.push_back(c);
         int x = 2, y = 2;
         for (auto c : codepoints)
@@ -173,7 +174,7 @@ void UFont::BuildRuneFont() const
             int width = (std::max(advance, bearing + rasterWidth) + std::max(0, -bearing) + scale - 1) / scale;
             width = std::max(1, width);
             if (x + width * scale + 2 > atlasSize) { x = 2; y += height * scale + 4; }
-            if (y + height * scale + 2 > atlasSize) throw std::runtime_error("Rune font atlas overflow");
+            if (y + height * scale + 2 > maxAtlasHeight) throw std::runtime_error("Rune font atlas overflow");
             FontGlyph glyph;
             glyph.StartU = x; glyph.StartV = y; glyph.USize = width; glyph.VSize = height; glyph.TexelScale = scale;
             glyphs[c] = glyph;
