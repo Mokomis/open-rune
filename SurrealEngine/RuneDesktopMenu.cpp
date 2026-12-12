@@ -31,6 +31,7 @@
 #include "RenderDevice/VisualComparison.h"
 #include "Packages/Engine/UPlayer.h"
 #include "Packages/Engine/Actors/Pawn/UPlayerPawn.h"
+#include "Packages/Engine/Actors/Inventory/UWeapon.h"
 #include "Packages/Engine/UViewport.h"
 #ifdef _WIN32
 #include <shellapi.h>
@@ -586,7 +587,14 @@ void State::controller(){
   // The Kick button only shows while this pawn can kick (Laws of Battle, kick-capable model).
   static bool kickAvailable=true;static uint64_t kickCheck=0;
   if(nowMs()>=kickCheck){kickCheck=nowMs()+500;auto* pawn=game->viewport?UObject::TryCast<UPawn>(game->viewport->Actor()):nullptr;kickAvailable=pawn&&RuneKick::Compatible(pawn);}
-  OpenRuneAppleUpdateTouchControls(!RuneMenu::Open&&!RuneMenu::PlayerDead&&!RuneView::ScriptedCamera.load(),kickAvailable);
+  const bool playing=!RuneMenu::Open&&!RuneMenu::PlayerDead&&!RuneView::ScriptedCamera.load();
+  OpenRuneAppleUpdateTouchControls(playing,kickAvailable);
+#if !TARGET_OS_TV
+  // Touches act as mouse clicks only in menus: during play a stray touch (with the touch controls
+  // hidden for a gamepad, or between them) would otherwise be an Attack click.
+  static int touchMouse=-1;
+  if(touchMouse!=int(!playing)){touchMouse=int(!playing);SDL_SetHint(SDL_HINT_TOUCH_MOUSE_EVENTS,touchMouse?"1":"0");}
+#endif
 #ifdef OPENRUNE_CUTSCENE_SKIP
   OpenRuneAppleUpdateSkipButton(!RuneMenu::Open&&!RuneMenu::PlayerDead&&RuneView::ScriptedCamera.load(),RuneView::CutsceneFastForward.load());
 #endif
@@ -631,7 +639,9 @@ void State::controller(){
 #ifdef OPENRUNE_CUTSCENE_SKIP
  else if(RuneView::ScriptedCamera.load()){if((next&bit(SDL_CONTROLLER_BUTTON_A))&&!(buttons&bit(SDL_CONTROLLER_BUTTON_A)))RuneView::CutsceneFastForward=true;RuneController::Set({});}
 #endif
- else{mapped(SDL_CONTROLLER_BUTTON_A,IK_Space);mapped(SDL_CONTROLLER_BUTTON_B,IK_Ctrl);mapped(SDL_CONTROLLER_BUTTON_Y,IK_Q);mapped(SDL_CONTROLLER_BUTTON_LEFTSHOULDER,IK_E);mapped(SDL_CONTROLLER_BUTTON_LEFTSTICK,IK_Ctrl);
+ else{mapped(SDL_CONTROLLER_BUTTON_A,IK_Space);mapped(SDL_CONTROLLER_BUTTON_B,IK_Ctrl);
+  // D-pad picks weapon groups as on Android: left 1, up 2, right 3, down 4 (SwitchWeapon 1-4).
+  mapped(SDL_CONTROLLER_BUTTON_DPAD_LEFT,IK_1);mapped(SDL_CONTROLLER_BUTTON_DPAD_UP,IK_2);mapped(SDL_CONTROLLER_BUTTON_DPAD_RIGHT,IK_3);mapped(SDL_CONTROLLER_BUTTON_DPAD_DOWN,IK_4);mapped(SDL_CONTROLLER_BUTTON_Y,IK_Q);mapped(SDL_CONTROLLER_BUTTON_LEFTSHOULDER,IK_E);mapped(SDL_CONTROLLER_BUTTON_LEFTSTICK,IK_Ctrl);
   // Kick: right-stick click as on Windows, or RB for MFi pads without stick clicks (SteelSeries Nimbus).
   input(IK_F,(buttons&(bit(SDL_CONTROLLER_BUTTON_RIGHTSTICK)|bit(SDL_CONTROLLER_BUTTON_RIGHTSHOULDER)))!=0,(next&(bit(SDL_CONTROLLER_BUTTON_RIGHTSTICK)|bit(SDL_CONTROLLER_BUTTON_RIGHTSHOULDER)))!=0);
   input(IK_LeftMouse,rightTrigger||(buttons&bit(SDL_CONTROLLER_BUTTON_X)),rt||(next&bit(SDL_CONTROLLER_BUTTON_X)));input(IK_RightMouse,leftTrigger,lt);
@@ -1041,11 +1051,27 @@ bool Text(Engine& game,const std::string& chars){if(!Enabled(game)||!RuneMenu::O
 // iPhone/iPad touch controls (Apple/AppleTouchControls.mm). UIKit delivers touches inside SDL's
 // event pump, i.e. on the engine thread, so these drive the engine like keyboard/mouse input.
 // Control ids follow Android's RuneTouchLayout: Move, Menu, Use, Block, Attack, Kick, Jump,
-// Throw, Crouch/Dive, Look area, Camera, Rune Power.
+// Throw, Crouch/Dive, Look area, Camera, Rune Power; then Weapon (next weapon).
+// Weapon button: Rune's NextWeapon does nothing, so switch like the 1-4 keys (SwitchWeapon N) to
+// the next weapon group after the one in hand that holds a carried weapon.
+static void NextWeaponGroup(Engine& game){
+ auto* pawn=game.viewport?UObject::TryCast<UPawn>(game.viewport->Actor()):nullptr;
+ if(!pawn)return;
+ std::vector<int> groups;int guard=0;
+ for(UInventory* item=pawn->Inventory();item&&guard<256;item=item->Inventory(),++guard)
+  if(auto* weapon=UObject::TryCast<UWeapon>(item)){int g=weapon->InventoryGroup();if(g>=1&&g<=9&&std::find(groups.begin(),groups.end(),g)==groups.end())groups.push_back(g);}
+ std::sort(groups.begin(),groups.end());
+ const int current=pawn->Weapon()?pawn->Weapon()->InventoryGroup():0;
+ int next=0;
+ if(!groups.empty()){next=groups.front();for(int g:groups)if(g>current){next=g;break;}}
+ else{static int cycle=0;cycle=cycle%4+1;next=cycle;} // no group information: step through 1-4
+ if(next>0&&next!=current)game.InputCommand("SwitchWeapon "+std::to_string(next),IK_None,0);
+}
 extern "C" void OpenRuneTouchAction(int control,bool down){
  using namespace RuneDesktopMenu;
  if(!state||!state->game)return;
  Engine* game=state->game;
+ if(control==12){if(down&&!RuneMenu::Open)NextWeaponGroup(*game);return;} // Weapon
  static const int keys[12]={0,IK_Escape,IK_Ctrl,IK_RightMouse,IK_LeftMouse,IK_F,IK_Space,IK_Q,IK_C,0,0,IK_E};
  if(control<0||control>=12||!keys[control])return;
  if(control==1){game->OnWindowKeyDown(IK_Escape);game->OnWindowKeyUp(IK_Escape);return;} // Menu

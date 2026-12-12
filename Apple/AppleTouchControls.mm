@@ -20,22 +20,23 @@ extern "C" void OpenRuneTouchLook(float dx, float dy);
 
 namespace
 {
-enum { MOVE, MENU, USE, BLOCK, ATTACK, KICK, JUMP, THROW, DIVE, LOOK, CAMERA, POWER, COUNT };
+// The first twelve follow Android's RuneTouchLayout; Weapon (next weapon) is Apple-only so far.
+enum { MOVE, MENU, USE, BLOCK, ATTACK, KICK, JUMP, THROW, DIVE, LOOK, CAMERA, POWER, WEAPON, COUNT };
 NSString* const Names[COUNT] = { @"Move", @"Menu", @"Use", @"Block", @"Attack", @"Kick", @"Jump",
-	@"Throw", @"Crouch / Dive", @"Look area", @"Camera", @"Rune Power" };
-const float Width[COUNT] = { 230, 130, 105, 110, 120, 120, 120, 105, 110, 800, 230, 105 };
-const float Height[COUNT] = { 230, 60, 105, 110, 120, 120, 120, 105, 110, 750, 230, 105 };
+	@"Throw", @"Crouch / Dive", @"Look area", @"Camera", @"Rune Power", @"Weapon" };
+const float Width[COUNT] = { 230, 130, 105, 110, 120, 120, 120, 105, 110, 800, 230, 105, 105 };
+const float Height[COUNT] = { 230, 60, 105, 110, 120, 120, 120, 105, 110, 750, 230, 105, 105 };
 
 // Same edge-anchored cluster as Android, in 1080-high units. Move starts at 150 instead of 55:
 // unlike Android's compact HUD, the original Rune health bar runs along the left edge here.
 float DefaultLeft(int i, float w)
 {
-	const float x[COUNT] = { 150, w - 155, w - 560, w - 130, w - 420, w - 420, w - 270, w - 560, w - 130, w - 800, w - 285, w - 705 };
+	const float x[COUNT] = { 150, w - 155, w - 560, w - 130, w - 420, w - 420, w - 270, w - 560, w - 130, w - 800, w - 285, w - 705, w - 705 };
 	return x[i];
 }
 float DefaultTop(int i, float h)
 {
-	const float y[COUNT] = { h - 340, 24, h - 270, h - 580, h - 380, h - 230, h - 520, h - 420, h - 450, h - 910, h - 340, h - 270 };
+	const float y[COUNT] = { h - 340, 24, h - 270, h - 580, h - 380, h - 230, h - 520, h - 420, h - 450, h - 910, h - 340, h - 270, h - 420 };
 	return y[i];
 }
 float Clamp(float v, float lo, float hi) { return std::max(lo, std::min(hi, v)); }
@@ -136,6 +137,17 @@ void Icon(CGContextRef c, int id)
 	case USE:
 		Line(c, { -17, 8, -22, -4, -18, -9, -10, 0, -10, -23, -5, -26, -3, -24, -3, -5, -3, -30, 3, -31, 5, -28, 5, -5, 5, -25,
 			11, -25, 13, -21, 13, -4, 13, -17, 19, -16, 20, -10, 20, 13, 13, 25, -3, 25, -17, 8 });
+		break;
+	case WEAPON: // sword with a turning arrow: next weapon
+		CGContextSetLineWidth(c, 5);
+		Line(c, { -20, 22, 8, -20 });       // blade
+		Line(c, { -22, 6, -6, 16 });        // crossguard
+		Line(c, { -24, 26, -18, 18 });      // grip
+		CGContextSetLineWidth(c, 4);
+		CGContextBeginPath(c);
+		CGContextMoveToPoint(c, 4, 26); CGContextAddQuadCurveToPoint(c, 28, 20, 26, -4);
+		CGContextStrokePath(c);
+		Line(c, { 19, -2, 26, -6, 31, 1 }); // arrow head
 		break;
 	case POWER: // rune stone with a central sigil
 		Line(c, { 0, -30, 23, -9, 16, 19, 0, 29, -16, 19, -23, -9, 0, -30 });

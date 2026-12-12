@@ -54,11 +54,15 @@ runs low on space; saves and settings are then lost (the next launch prepares th
   back). On Apple TV the open settings tab is drawn subdued and tabs follow the focus, so only one
   item is highlighted at a time.
 - **Game controllers** (MFi, Xbox, PlayStation): same bindings as the Windows build. Kick is on
-  RB/R1 as well as the right-stick click, for MFi pads without stick clicks.
+  RB/R1 as well as the right-stick click, for MFi pads without stick clicks. During play the D-pad
+  picks weapon groups as on Android: left 1, up 2, right 3, down 4.
 - **Touch controls on iPhone/iPad:** ported from Android (`Apple/AppleTouchControls.mm`: same
   layout, icons, sticks, look area and double-tap-to-jump). They show during play, hide in menus,
-  cutscenes and on the death screen, and hide once a physical controller is used. The Kick button
-  only shows while the character can kick (Laws of Battle, kick-capable model). Text fields open
+  cutscenes and on the death screen, and hide once a physical controller is used (they return
+  when it disconnects). The Kick button only shows while the character can kick (Laws of Battle,
+  kick-capable model). An extra Weapon button switches to the next carried weapon (Rune's own
+  NextWeapon does nothing, so it selects the next weapon group like the 1-4 keys). During play,
+  touches outside the controls are ignored instead of acting as Attack clicks. Text fields open
   the system keyboard.
 - **Screen:** landscape only, at the display's full resolution. On iPhones with a notch or
   Dynamic Island the game stays inside the safe area with black side bars; Settings → Video →
