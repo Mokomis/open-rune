@@ -322,6 +322,8 @@ struct State {
   int fontSize=25;
   double maxW=std::max(20.0,r.width-32);
   double tw=canvas->measureText(font(fontSize),name).width;
+  // Shrink long values ("Balanced (Steam Deck)", "Software upscaling (GSR)") until they fit.
+  while(tw>maxW&&fontSize>15){--fontSize;tw=canvas->measureText(font(fontSize),name).width;}
   double tx=tw<maxW?(r.x+(r.width-tw)*0.5):(r.x+16);
   text(tx,r.y+r.height*.5+9,name,fontSize,enabled?(bright?gold:ivory):muted,maxW);
   if(enabled)hits.push_back({r,std::move(id),std::move(action)});
