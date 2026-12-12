@@ -89,6 +89,18 @@ VulkanRenderDevice::VulkanRenderDevice(Widget* InViewport)
 			Device->EnabledFeatures.DescriptorIndexing.descriptorBindingPartiallyBound &&
 			Device->EnabledFeatures.DescriptorIndexing.runtimeDescriptorArray &&
 			Device->EnabledFeatures.DescriptorIndexing.shaderSampledImageArrayNonUniformIndexing;
+#ifdef OPENRUNE_APPLE_MOBILE
+		{
+			// Apple GPUs before A13 only have tier-1 Metal argument buffers (16 samplers and 96
+			// textures per stage). MoltenVK still reports large update-after-bind limits, and the
+			// 256-entry combined-sampler array then fails pipeline compilation on an A12 Apple TV.
+			const auto& limits = Device->PhysicalDevice.Properties.Properties.limits;
+			LogMessage("RUNE_APPLE_DESCRIPTOR_LIMITS samplers=" + std::to_string(limits.maxPerStageDescriptorSamplers) +
+				" images=" + std::to_string(limits.maxPerStageDescriptorSampledImages));
+			if (limits.maxPerStageDescriptorSamplers < 256 || limits.maxPerStageDescriptorSampledImages < 256)
+				SupportsBindless = false;
+		}
+#endif
 
 		LogMessage("RUNE_VULKAN_BINDLESS enabled=" + std::to_string(SupportsBindless ? 1 : 0));
 

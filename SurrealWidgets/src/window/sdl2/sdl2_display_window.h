@@ -84,8 +84,13 @@ public:
 	template<typename T>
 	Point GetMousePos(const T& event)
 	{
+#ifdef OPENRUNE_APPLE_MOBILE
+		// UIKit event coordinates are points, i.e. already logical units.
+		return Point(event.x, event.y);
+#else
 		double uiscale = GetDpiScale();
 		return Point(event.x / uiscale, event.y / uiscale);
+#endif
 	}
 
 	static void ProcessEvents();
