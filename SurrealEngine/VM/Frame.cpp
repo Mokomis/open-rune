@@ -332,6 +332,20 @@ ExpressionValue Frame::Call(UFunction* func, UObject* instance, const ArrayView<
     RuneHud::MessageScope hudMessageScope(ownHud && func->Name == "DrawMessages",
         ownHud && (func->Name == "DrawFragCount" || func->Name == "DrawRemainingTime"));
 #endif
+	// Rune's RunePlayer.SetNormalHeight (standing up from a crouch) adds the crouch offset to
+	// PrePivot.Z like SetCrouchHeight does instead of removing it, so every crouch raised the
+	// drawn player by another 2x17 units until it hung under the ceiling while the collision stayed
+	// on the ground (blocking without a shield crouches). Set PrePivot so that the script's
+	// "PrePivot.Z += offset" lands on the standing value; this also repairs drifted saves.
+	if(func->Name=="SetNormalHeight" && engine->LaunchInfo.IsRune() && instance->HasProperty("CrouchHeight"))
+	{
+		if(auto* actor=UObject::TryCast<UActor>(instance))
+		{
+			auto* defaults=actor->Class->GetDefaultObject<UActor>();
+			const float offset=defaults->CollisionHeight()-instance->GetFloat("CrouchHeight");
+			actor->PrePivot().z=defaults->PrePivot().z-offset;
+		}
+	}
 	if(func->Name=="UseNotify" && RuneKick::Notify(instance)) return ExpressionValue::NothingValue();
     // Keep the original AI's defend/dodge decisions, but let it see a winding-up kick or bash.
     if(func->Name=="InDangerFromAttack" && (RuneKick::Threat(instance) || RuneBash::Threat(instance) || RuneSlam::Threat(instance))) return ExpressionValue::BoolValue(true);
