@@ -43,6 +43,8 @@
 void OpenRuneAppleUpdateTouchControls(bool playing,bool kick); // Apple/AppleTouchControls.mm
 void OpenRuneAppleUpdateSkipButton(bool cutscene,bool skipping); // Apple/AppleTouchControls.mm
 void SDL2SetFillScreen(bool fill); // SurrealWidgets sdl2_uikit_scene.mm
+class Engine;
+static void SelectWeapon(Engine& game,int type); // below: weapon switching for touch and D-pad
 #endif
 #include <spawn.h>
 #include <sys/wait.h>
@@ -630,7 +632,10 @@ void State::controller(){
  // sending a second Escape here opened and instantly closed the pause menu.
  mapped(SDL_CONTROLLER_BUTTON_START,IK_Escape);
 #endif
- bool menu=RuneMenu::Open;bool lt=raw(SDL_CONTROLLER_AXIS_TRIGGERLEFT)>10000,rt=raw(SDL_CONTROLLER_AXIS_TRIGGERRIGHT)>10000;
+ // Analog triggers press at 40% and release below 15%: a single threshold chattered when held
+ // near it, and repeated Block presses on L2 turned into a chain of shield bashes.
+ auto trigger=[&](SDL_GameControllerAxis a,bool held){return raw(a)>(held?5000:13000);};
+ bool menu=RuneMenu::Open;bool lt=trigger(SDL_CONTROLLER_AXIS_TRIGGERLEFT,leftTrigger),rt=trigger(SDL_CONTROLLER_AXIS_TRIGGERRIGHT,rightTrigger);
  if(menu){mapped(SDL_CONTROLLER_BUTTON_A,IK_Enter);mapped(SDL_CONTROLLER_BUTTON_B,IK_Escape);RuneController::Set({});
   int ly=raw(SDL_CONTROLLER_AXIS_LEFTY),lx=raw(SDL_CONTROLLER_AXIS_LEFTX); // SDL: +Y is down
   int direction=(next&bit(SDL_CONTROLLER_BUTTON_DPAD_UP))||ly<-20000?IK_Up:(next&bit(SDL_CONTROLLER_BUTTON_DPAD_DOWN))||ly>20000?IK_Down:(next&bit(SDL_CONTROLLER_BUTTON_DPAD_LEFT))||lx<-20000?IK_Left:(next&bit(SDL_CONTROLLER_BUTTON_DPAD_RIGHT))||lx>20000?IK_Right:0;
@@ -640,8 +645,12 @@ void State::controller(){
  else if(RuneView::ScriptedCamera.load()){if((next&bit(SDL_CONTROLLER_BUTTON_A))&&!(buttons&bit(SDL_CONTROLLER_BUTTON_A)))RuneView::CutsceneFastForward=true;RuneController::Set({});}
 #endif
  else{mapped(SDL_CONTROLLER_BUTTON_A,IK_Space);mapped(SDL_CONTROLLER_BUTTON_B,IK_Ctrl);
-  // D-pad picks weapon groups as on Android: left 1, up 2, right 3, down 4 (SwitchWeapon 1-4).
-  mapped(SDL_CONTROLLER_BUTTON_DPAD_LEFT,IK_1);mapped(SDL_CONTROLLER_BUTTON_DPAD_UP,IK_2);mapped(SDL_CONTROLLER_BUTTON_DPAD_RIGHT,IK_3);mapped(SDL_CONTROLLER_BUTTON_DPAD_DOWN,IK_4);mapped(SDL_CONTROLLER_BUTTON_Y,IK_Q);mapped(SDL_CONTROLLER_BUTTON_LEFTSHOULDER,IK_E);mapped(SDL_CONTROLLER_BUTTON_LEFTSTICK,IK_Ctrl);
+  // D-pad weapons: up sword, right hammer/mace, down axe (only if carried), left next weapon.
+  {auto pressed=[&](SDL_GameControllerButton b){return (next&bit(b))&&!(buttons&bit(b));};
+   if(pressed(SDL_CONTROLLER_BUTTON_DPAD_UP))SelectWeapon(*game,0);
+   if(pressed(SDL_CONTROLLER_BUTTON_DPAD_RIGHT))SelectWeapon(*game,1);
+   if(pressed(SDL_CONTROLLER_BUTTON_DPAD_DOWN))SelectWeapon(*game,2);
+   if(pressed(SDL_CONTROLLER_BUTTON_DPAD_LEFT))SelectWeapon(*game,-1);}mapped(SDL_CONTROLLER_BUTTON_Y,IK_Q);mapped(SDL_CONTROLLER_BUTTON_LEFTSHOULDER,IK_E);mapped(SDL_CONTROLLER_BUTTON_LEFTSTICK,IK_Ctrl);
   // Kick: right-stick click as on Windows, or RB for MFi pads without stick clicks (SteelSeries Nimbus).
   input(IK_F,(buttons&(bit(SDL_CONTROLLER_BUTTON_RIGHTSTICK)|bit(SDL_CONTROLLER_BUTTON_RIGHTSHOULDER)))!=0,(next&(bit(SDL_CONTROLLER_BUTTON_RIGHTSTICK)|bit(SDL_CONTROLLER_BUTTON_RIGHTSHOULDER)))!=0);
   input(IK_LeftMouse,rightTrigger||(buttons&bit(SDL_CONTROLLER_BUTTON_X)),rt||(next&bit(SDL_CONTROLLER_BUTTON_X)));input(IK_RightMouse,leftTrigger,lt);
@@ -1052,26 +1061,22 @@ bool Text(Engine& game,const std::string& chars){if(!Enabled(game)||!RuneMenu::O
 // event pump, i.e. on the engine thread, so these drive the engine like keyboard/mouse input.
 // Control ids follow Android's RuneTouchLayout: Move, Menu, Use, Block, Attack, Kick, Jump,
 // Throw, Crouch/Dive, Look area, Camera, Rune Power; then Weapon (next weapon).
-// Weapon button: Rune's NextWeapon does nothing, so switch like the 1-4 keys (SwitchWeapon N) to
-// the next weapon group after the one in hand that holds a carried weapon.
-static void NextWeaponGroup(Engine& game){
+// Weapon switching for the touch Weapon button and the D-pad. Rune's NextWeapon does nothing, and
+// its SwitchWeapon N draws by weapon type (N = MeleeType + 2: 2 sword, 3 hammer/mace, 4 axe).
+// type -1: the next carried type after the one in hand; 0-2: that type (if carried).
+static void SelectWeapon(Engine& game,int type){
  auto* pawn=game.viewport?UObject::TryCast<UPawn>(game.viewport->Actor()):nullptr;
  if(!pawn)return;
- std::vector<int> groups;int guard=0;
- for(UInventory* item=pawn->Inventory();item&&guard<256;item=item->Inventory(),++guard)
-  if(auto* weapon=UObject::TryCast<UWeapon>(item)){int g=weapon->InventoryGroup();if(g>=1&&g<=9&&std::find(groups.begin(),groups.end(),g)==groups.end())groups.push_back(g);}
- std::sort(groups.begin(),groups.end());
- const int current=pawn->Weapon()?pawn->Weapon()->InventoryGroup():0;
- int next=0;
- if(!groups.empty()){next=groups.front();for(int g:groups)if(g>current){next=g;break;}}
- else{static int cycle=0;cycle=cycle%4+1;next=cycle;} // no group information: step through 1-4
- if(next>0&&next!=current)game.InputCommand("SwitchWeapon "+std::to_string(next),IK_None,0);
+ int current=-1;
+ if(auto* weapon=pawn->Weapon();weapon&&weapon->HasProperty("MeleeType")){int t=weapon->GetByte("MeleeType");if(t<3)current=t;}
+ if(type<0)for(int step=1;step<=3&&type<0;++step){int t=(current+step+3)%3;if(t!=current&&game.RuneWeaponTypeCarried(t))type=t;}
+ if(type>=0&&type<3&&type!=current)game.InputCommand("SwitchWeapon "+std::to_string(type+2),IK_None,0); // InputCommand skips types not carried
 }
 extern "C" void OpenRuneTouchAction(int control,bool down){
  using namespace RuneDesktopMenu;
  if(!state||!state->game)return;
  Engine* game=state->game;
- if(control==12){if(down&&!RuneMenu::Open)NextWeaponGroup(*game);return;} // Weapon
+ if(control==12){if(down&&!RuneMenu::Open)SelectWeapon(*game,-1);return;} // Weapon: next carried weapon
  static const int keys[12]={0,IK_Escape,IK_Ctrl,IK_RightMouse,IK_LeftMouse,IK_F,IK_Space,IK_Q,IK_C,0,0,IK_E};
  if(control<0||control>=12||!keys[control])return;
  if(control==1){game->OnWindowKeyDown(IK_Escape);game->OnWindowKeyUp(IK_Escape);return;} // Menu
