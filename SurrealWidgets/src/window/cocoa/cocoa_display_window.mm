@@ -860,6 +860,11 @@ void CocoaDisplayWindow::SetWindowTitle(const std::string& text)
 
 void CocoaDisplayWindow::SetWindowIcon(const std::vector<std::shared_ptr<Image>>& images)
 {
+    // An app bundle with its own icon keeps it: replacing it would show a different image in the
+    // Dock while running than in Finder and Launchpad.
+    NSString* bundleIcon = [[NSBundle mainBundle] objectForInfoDictionaryKey:@"CFBundleIconFile"];
+    if (bundleIcon.length > 0)
+        return;
     if (impl->window && !images.empty())
     {
     // For simplicity, use the first image as the icon.

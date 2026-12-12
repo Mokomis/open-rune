@@ -1,7 +1,8 @@
-// Generates the tvOS/iOS app icon asset catalog from the Open Rune brand art
-// (Resources/open-rune-mark.png and Resources/menu-background.png). The CMake build runs it into
-// the build folder; nothing generated is committed. Manual use, from the repository root:
-//   xcrun swift Apple/make_icons.swift <output>/Assets.xcassets
+// Generates the Open Rune app icons from the brand art (Resources/open-rune-mark.png and
+// Resources/menu-background.png). The CMake build runs it into the build folder; nothing generated
+// is committed. Manual use, from the repository root:
+//   xcrun swift Apple/make_icons.swift <output>/Assets.xcassets     tvOS/iOS asset catalog
+//   xcrun swift Apple/make_icons.swift --macos <output>/icon.png    1024 px macOS icon
 
 import CoreGraphics
 import Foundation
@@ -9,7 +10,9 @@ import ImageIO
 import UniformTypeIdentifiers
 
 let root = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
-let catalog = CommandLine.arguments.count > 1
+let macOSIcon = CommandLine.arguments.count > 2 && CommandLine.arguments[1] == "--macos"
+    ? URL(fileURLWithPath: CommandLine.arguments[2]) : nil
+let catalog = macOSIcon == nil && CommandLine.arguments.count > 1
     ? URL(fileURLWithPath: CommandLine.arguments[1])
     : root.appendingPathComponent("Assets.xcassets")
 
@@ -61,7 +64,11 @@ func shade(_ rect: CGRect, alpha: CGFloat, context: CGContext) {
 }
 
 func write(_ image: CGImage, _ relative: String) {
-    let url = catalog.appendingPathComponent(relative)
+    write(image, to: catalog.appendingPathComponent(relative))
+}
+
+func write(_ image: CGImage, to url: URL) {
+    let relative = url.lastPathComponent
     try! FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
     guard let destination = CGImageDestinationCreateWithURL(url as CFURL, UTType.png.identifier as CFString, 1, nil) else {
         fatalError("Cannot write \(relative)")
@@ -77,14 +84,40 @@ func writeJSON(_ object: Any, _ relative: String) {
     try! data.write(to: url)
 }
 
+// The square artwork shared by the iOS and macOS icons: menu art, darkened, with the emblem.
+func drawIconArt(in rect: CGRect, context: CGContext) {
+    drawCover(background, in: rect, context: context, anchorX: 0.62)
+    shade(rect, alpha: 0.55, context: context)
+    drawMark(in: rect, heightFraction: 0.74, centerX: rect.midX, context: context)
+}
+
+// macOS: the artwork inside the standard rounded-square shape (824 px of a 1024 px canvas, with
+// a soft shadow). macOS 26 places icons without that shape, such as the bare emblem, on a grey tile.
+if let output = macOSIcon {
+    write(render(1024, 1024, opaque: false) { context, rect in
+        let tile = CGRect(x: 100, y: 100, width: 824, height: 824)
+        let shape = CGPath(roundedRect: tile, cornerWidth: 185, cornerHeight: 185, transform: nil)
+        context.saveGState()
+        context.setShadow(offset: CGSize(width: 0, height: -10), blur: 28, color: CGColor(red: 0, green: 0, blue: 0, alpha: 0.35))
+        context.addPath(shape)
+        context.setFillColor(charcoal)
+        context.fillPath()
+        context.restoreGState()
+        context.saveGState()
+        context.addPath(shape)
+        context.clip()
+        drawIconArt(in: tile, context: context)
+        context.restoreGState()
+    }, to: output)
+    exit(0)
+}
+
 let info: [String: Any] = ["author": "xcode", "version": 1]
 writeJSON(["info": info], "Contents.json")
 
 // iOS / iPadOS: one opaque 1024 px icon; actool derives the other sizes.
 write(render(1024, 1024, opaque: true) { context, rect in
-    drawCover(background, in: rect, context: context, anchorX: 0.62)
-    shade(rect, alpha: 0.55, context: context)
-    drawMark(in: rect, heightFraction: 0.74, centerX: rect.midX, context: context)
+    drawIconArt(in: rect, context: context)
 }, "AppIcon.appiconset/icon-1024.png")
 writeJSON(["images": [["filename": "icon-1024.png", "idiom": "universal", "platform": "ios", "size": "1024x1024"]],
            "info": info], "AppIcon.appiconset/Contents.json")

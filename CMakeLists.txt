@@ -1529,9 +1529,37 @@ if(OPENRUNE_APPLE_MOBILE)
 		message(WARNING "No Rune game files in OPENRUNE_GAME_DIR (${OPENRUNE_GAME_DIR}): the app will start with an error. Copy your game folders there, see Apple/README.md")
 	endif()
 elseif(APPLE)
+	# App icon for Finder, Launchpad and the Dock: Apple/make_icons.swift draws the standard macOS
+	# rounded-square icon from the Open Rune art; sips and iconutil turn it into an .icns.
+	set(OPENRUNE_ICONSET "${CMAKE_BINARY_DIR}/OpenRune.iconset")
+	set(OPENRUNE_ICNS "${CMAKE_BINARY_DIR}/OpenRune.icns")
+	set(OPENRUNE_ICON_SOURCE "${CMAKE_BINARY_DIR}/OpenRune-icon.png")
+	set(OPENRUNE_ICONSET_COMMANDS)
+	foreach(icon_size 16 32 128 256 512)
+		math(EXPR icon_size2x "${icon_size} * 2")
+		list(APPEND OPENRUNE_ICONSET_COMMANDS
+			COMMAND sips -z ${icon_size} ${icon_size} "${OPENRUNE_ICON_SOURCE}" --out "${OPENRUNE_ICONSET}/icon_${icon_size}x${icon_size}.png" > /dev/null
+			COMMAND sips -z ${icon_size2x} ${icon_size2x} "${OPENRUNE_ICON_SOURCE}" --out "${OPENRUNE_ICONSET}/icon_${icon_size}x${icon_size}@2x.png" > /dev/null)
+	endforeach()
+	add_custom_command(OUTPUT "${OPENRUNE_ICNS}"
+		COMMAND xcrun --sdk macosx swift "${CMAKE_CURRENT_SOURCE_DIR}/Apple/make_icons.swift" --macos "${OPENRUNE_ICON_SOURCE}"
+		COMMAND ${CMAKE_COMMAND} -E rm -rf "${OPENRUNE_ICONSET}"
+		COMMAND ${CMAKE_COMMAND} -E make_directory "${OPENRUNE_ICONSET}"
+		${OPENRUNE_ICONSET_COMMANDS}
+		COMMAND iconutil -c icns "${OPENRUNE_ICONSET}" -o "${OPENRUNE_ICNS}"
+		DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/Apple/make_icons.swift"
+			"${CMAKE_CURRENT_SOURCE_DIR}/Resources/open-rune-mark.png"
+			"${CMAKE_CURRENT_SOURCE_DIR}/Resources/menu-background.png"
+		WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+		COMMENT "Creating the Open Rune app icon"
+		VERBATIM)
+	target_sources(SurrealEngine PRIVATE "${OPENRUNE_ICNS}")
+	set_source_files_properties("${OPENRUNE_ICNS}" PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
+
 	set_target_properties(SurrealEngine PROPERTIES
 		MACOSX_BUNDLE_GUI_IDENTIFIER "com.surrealengine.SurrealEngine"
 		MACOSX_BUNDLE_BUNDLE_NAME "Open Rune"
+		MACOSX_BUNDLE_ICON_FILE "OpenRune.icns"
 	)
 
 	foreach(bundle_target SurrealEngine SurrealEditor)
