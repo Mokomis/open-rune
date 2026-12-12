@@ -188,6 +188,11 @@ Engine::~Engine()
 	engine = nullptr;
 }
 
+#ifdef OPENRUNE_APPLE_MOBILE
+void OpenRuneAppleHideLoader(); // Apple/AppleLoader.mm
+bool OpenRuneAppleWaitWhileBackground(); // Apple/AppleLoader.mm
+#endif
+
 void Engine::Run()
 {
 	std::string crashDir = commandline ? commandline->GetArg("", "--save-directory", "") : "";
@@ -346,6 +351,9 @@ void Engine::Run()
 
 	while (!quit)
 	{
+#ifdef OPENRUNE_APPLE_MOBILE
+		OpenRuneAppleWaitWhileBackground(); // no GPU work while iOS/tvOS has the app in the background
+#endif
 #ifdef OPENRUNE_ENABLE_NETWORK
         if(auto invite=RuneMultiplayer::TakeInvite();!invite.empty())
         {
@@ -643,6 +651,16 @@ void Engine::Run()
         if(probeTickHz) realTimeElapsed=1.0f/probeTickHz;
 		float entryLevelElapsed = EntryLevel ? realTimeElapsed * clamp(EntryLevelInfo->TimeDilation() * currentZoneTimeDilation, 0.0025f, 25.0f) : 0.0f;
 		float levelElapsed = realTimeElapsed * clamp(LevelInfo->TimeDilation() * currentZoneTimeDilation, 0.0025f, 25.0f);
+#ifdef OPENRUNE_CUTSCENE_SKIP
+		if (!RuneView::ScriptedCamera.load())
+			RuneView::CutsceneFastForward.store(false);
+		else if (RuneView::CutsceneFastForward.load())
+		{
+			// Skip: play the cutscene faster; each step stays short enough for physics and movers.
+			levelElapsed = std::min(levelElapsed * RuneView::CutsceneSkipSpeed, 0.2f);
+			entryLevelElapsed = std::min(entryLevelElapsed * RuneView::CutsceneSkipSpeed, 0.2f);
+		}
+#endif
 
 		if(menuOpen) { entryLevelElapsed=0.0f; levelElapsed=0.0f; }
 		TotalTime += realTimeElapsed;
@@ -718,6 +736,7 @@ void Engine::Run()
                 bool scripted=player->ViewTarget()!=nullptr || CameraActor!=player || player->bFixedCamera() ||
                     player->GetStateName()=="Scripting" ||
                     (zone && zone->HasProperty("bTakeOverCamera") && zone->GetBool("bTakeOverCamera"));
+                RuneView::ScriptedCamera.store(scripted);
                 float aspect=float(viewport->ViewportWidth())/std::max(viewport->ViewportHeight(),1);
                 CameraFovAngle=RuneView::Adjust(player->FovAngle(),runeAuthoredFov,aspect,
                     RuneView::FieldOfView.load(),RuneView::AutomaticAspect.load(),scripted);
@@ -776,6 +795,9 @@ void Engine::Run()
 #endif
         {RunePhysics::PresentationScope presentation;
 		render->DrawGame(m_GamePaused?0.f:levelElapsed);
+#ifdef OPENRUNE_APPLE_MOBILE
+		OpenRuneAppleHideLoader(); // fades the start-up loader once the first frames are on screen
+#endif
         }
 		auto profileDrawEnd=std::chrono::steady_clock::now();
 #ifdef __ANDROID__
@@ -2662,7 +2684,7 @@ void Engine::UpdateInput(float timeElapsed)
 			viewport->Actor()->SetFloat(it.first, it.second.Value);
 		}
 	}
-#if defined(__ANDROID__) || defined(_WIN32)
+#if defined(__ANDROID__) || defined(_WIN32) || defined(OPENRUNE_APPLE_MOBILE)
     if (LaunchInfo.IsRune())
     {
         const auto pad = RuneMenu::Open.load() ? RuneController::Axes{} : RuneController::Get();
@@ -3073,6 +3095,37 @@ bool Engine::ExecCommand(const Array<std::string>& args)
 	return false;
 }
 
+// Whether SwitchWeapon for this MeleeType (0 sword, 1 hammer, 2 axe) would draw something: a weapon
+// of that type that is not already in hand, in the inventory or a stow slot. Rune starts the draw
+// animation even when there is none (no such weapon, or the only one is already in hand). Other
+// types (the original binds SwitchWeapon 1) and players whose inventory shows no weapon at all are
+// passed through unchanged.
+bool Engine::RuneWeaponTypeCarried(int type)
+{
+	if (type < 0 || type > 2)
+		return true;
+	auto* pawn = viewport ? UObject::TryCast<UPawn>(viewport->Actor()) : nullptr;
+	if (!pawn)
+		return true;
+	UObject* inHand = pawn->Weapon();
+	bool anyWeapon = inHand && inHand->HasProperty("MeleeType");
+	auto other = [&](UObject* item) {
+		if (!item || !item->HasProperty("MeleeType"))
+			return false;
+		anyWeapon = true;
+		return item != inHand && item->GetByte("MeleeType") == type;
+	};
+	int guard = 0;
+	for (UInventory* item = pawn->Inventory(); item && guard < 256; item = item->Inventory(), ++guard)
+		if (other(item))
+			return true;
+	if (pawn->HasProperty("StowSpot"))
+		for (int slot = 0; slot < 3; ++slot)
+			if (other(static_cast<UObject**>(pawn->GetProperty("StowSpot"))[slot]))
+				return true;
+	return !anyWeapon;
+}
+
 void Engine::InputCommand(const std::string& commands, EInputKey key, int delta)
 {
 	for (const std::string& commandline : GetSubcommands(commands))
@@ -3109,6 +3162,10 @@ void Engine::InputCommand(const std::string& commands, EInputKey key, int delta)
 			}
 			else
 			{
+				// Rune's SwitchWeapon N draws by weapon type (N = MeleeType + 2: 2 sword, 3 hammer,
+				// 4 axe) and starts the draw even when Ragnar carries no such weapon. Skip those.
+				if (LaunchInfo.IsRune() && command == "switchweapon" && args.size() == 2 && !RuneWeaponTypeCarried(std::atoi(args[1].c_str()) - 2))
+					continue;
 				ExecCommand(args);
 			}
 		}

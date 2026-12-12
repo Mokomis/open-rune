@@ -229,7 +229,7 @@ std::unique_ptr<DisplayBackend> DisplayBackend::TryCreateWayland()
 
 #endif
 
-#ifdef __APPLE__
+#if defined(__APPLE__) && !defined(OPENRUNE_APPLE_MOBILE)
 
 #include "cocoa/cocoa_display_backend.h"
 

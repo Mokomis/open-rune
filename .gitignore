@@ -27,3 +27,6 @@ __pycache__/
 
 # AppleDouble metadata is not project source.
 ._*
+
+# Your own Rune game files for tvOS/iOS builds (never commit game assets).
+/Apple/GameData/

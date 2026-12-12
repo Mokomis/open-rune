@@ -30,11 +30,22 @@
 #include "RenderDevice/RenderDevice.h"
 #include "RenderDevice/VisualComparison.h"
 #include "Packages/Engine/UPlayer.h"
+#include "Packages/Engine/Actors/Pawn/UPlayerPawn.h"
+#include "Packages/Engine/Actors/Inventory/UWeapon.h"
 #include "Packages/Engine/UViewport.h"
 #ifdef _WIN32
 #include <shellapi.h>
 #include <Xinput.h>
 #else
+#ifdef OPENRUNE_APPLE_MOBILE
+#include <SDL2/SDL.h>
+#include <TargetConditionals.h>
+void OpenRuneAppleUpdateTouchControls(bool playing,bool kick); // Apple/AppleTouchControls.mm
+void OpenRuneAppleUpdateSkipButton(bool cutscene,bool skipping); // Apple/AppleTouchControls.mm
+void SDL2SetFillScreen(bool fill); // SurrealWidgets sdl2_uikit_scene.mm
+class Engine;
+static void SelectWeapon(Engine& game,int type); // below: weapon switching for touch and D-pad
+#endif
 #include <spawn.h>
 #include <sys/wait.h>
 extern char** environ;
@@ -68,12 +79,19 @@ bool replaceFile(const fs::path& from,const fs::path& to){
 void openFolder(const fs::path& p){
 #ifdef _WIN32
  ShellExecuteW(nullptr,L"open",p.c_str(),nullptr,nullptr,SW_SHOWNORMAL);
-#elif defined(__APPLE__)
+#elif defined(__APPLE__) && !defined(OPENRUNE_APPLE_MOBILE)
  std::string s=p.string();const char* argv[]={"/usr/bin/open",s.c_str(),nullptr};pid_t child=0;
  if(posix_spawn(&child,"/usr/bin/open",nullptr,nullptr,const_cast<char**>(argv),environ)==0){int st=0;waitpid(child,&st,0);}
 #endif
 }
 const Colorf gold(0.929f,0.741f,0.408f), ivory(0.933f,0.910f,0.859f), muted(0.667f,0.663f,0.639f);
+// Apple TV has no pointer: remote/gamepad focus stays on screen next to the open settings tab.
+// There the open tab is drawn subdued and settings tabs follow focus, so one item is gold at a time.
+#if defined(OPENRUNE_APPLE_MOBILE) && TARGET_OS_TV
+constexpr bool DistinctFocus=true;
+#else
+constexpr bool DistinctFocus=false;
+#endif
 struct Setting {std::string key,name,hint;std::vector<std::string> choices;int value,initial,minimum,maximum;};
 struct Hit {Rect box;std::string id;std::function<void()> action;};
 class MenuCanvas:public RenderDeviceCanvas {
@@ -172,11 +190,16 @@ struct State {
  fs::path config,probe;int probeId=0;std::string lastInvitation;
 #ifdef _WIN32
  HMODULE xinput=nullptr;DWORD (WINAPI *getPad)(DWORD,XINPUT_STATE*)=nullptr;DWORD (WINAPI *setPad)(DWORD,XINPUT_VIBRATION*)=nullptr;WORD buttons=0;
+#elif defined(OPENRUNE_APPLE_MOBILE)
+ SDL_GameController* sdlPad=nullptr;std::vector<SDL_GameController*> ownedPads;uint32_t buttons=0;
 #endif
  int pad=-1;bool leftTrigger=false,rightTrigger=false,ctrlDown=false,deathHover=false,deathPressed=false;int padDirection=0;uint64_t padRepeat=0,rumbleEnd=0;int rumblePriority=-1;std::string dragging;
  ~State(){
 #ifdef _WIN32
   if(textureProcess)CloseHandle(textureProcess);if(setPad&&pad>=0){XINPUT_VIBRATION zero{};setPad(pad,&zero);}if(xinput)FreeLibrary(xinput);
+#elif defined(OPENRUNE_APPLE_MOBILE)
+  if(sdlPad)SDL_GameControllerRumble(sdlPad,0,0,0);
+  for(auto* c:ownedPads)SDL_GameControllerClose(c);
 #endif
   GameFeedback::SetEnabled(false);RuneController::Set({});
  }
@@ -312,7 +335,9 @@ struct State {
  void button(std::string id,Rect r,const std::string& name,std::function<void()> action,bool selected=false,bool enabled=true){
   // Matches Android RuneMenuView.Iron button style: forged iron/amber fill, 4-sided border, corner flourishes on active/large buttons, centered Ivory/Gold text.
   bool hot=enabled&&(focus==id||r.contains(mouse));
-  bool bright=hot||selected;
+  // Apple TV settings tabs: the open tab without focus is marked by a gold bar and text, not a gold fill.
+  const bool subdued=DistinctFocus&&selected&&!hot&&id.starts_with("tab:");
+  bool bright=hot||(selected&&!subdued);
   Colorf fill=bright?Colorf(0.220f,0.165f,0.075f,0.89f):Colorf(0.063f,0.078f,0.082f,0.91f);
   canvas->fillRect(r,fill);
   canvas->fillRect({r.x+2,r.y+2,std::max(0.0,r.width-4),std::min(r.height*0.33,20.0)},bright?Colorf(0.45f,0.34f,0.16f,0.14f):Colorf(0.18f,0.20f,0.21f,0.14f));
@@ -322,8 +347,11 @@ struct State {
   int fontSize=25;
   double maxW=std::max(20.0,r.width-32);
   double tw=canvas->measureText(font(fontSize),name).width;
+  // Shrink long values ("Balanced (Steam Deck)", "Software upscaling (GSR)") until they fit.
+  while(tw>maxW&&fontSize>15){--fontSize;tw=canvas->measureText(font(fontSize),name).width;}
   double tx=tw<maxW?(r.x+(r.width-tw)*0.5):(r.x+16);
-  text(tx,r.y+r.height*.5+9,name,fontSize,enabled?(bright?gold:ivory):muted,maxW);
+  if(subdued)canvas->fillRect({r.x,r.y,4,r.height},gold);
+  text(tx,r.y+r.height*.5+9,name,fontSize,enabled?(bright||subdued?gold:ivory):muted,maxW);
   if(enabled)hits.push_back({r,std::move(id),std::move(action)});
  }
  Navigation location()const{return {page,tab,section,focus,scroll,campaign};}
@@ -340,16 +368,21 @@ struct State {
   VisualComparison::RequestedTexturePack=v("texturePack");RuneMenu::Antialias=v("aa");RuneMenu::CurrentTargetFps=v("fps");RuneMenu::CurrentPacing=v("pacing");RuneMenu::TargetFps=v("fps");RuneMenu::Pacing=v("pacing");RuneMenu::Master=v("master");RuneMenu::Music=v("music");RuneMenu::Effects=v("effects");RuneMenu::Difficulty=v("difficulty");
   RuneHud::Enabled=v("hudStyle")!=0;
   if(game&&game->packages&&!commandline->HasArg("","--language")){
-   static const char* const kLangCodes[]={"","int","det","frt","itt","est"};
-   int langIdx=std::clamp(v("language"),0,5);
+   static const char* const kLangCodes[]={"","int","det","frt","itt","est","rut"};
+   int langIdx=std::clamp(v("language"),0,6);
    std::string targetLang=langIdx>0?std::string(kLangCodes[langIdx]):game->packages->GetIniValue("System","Engine.Engine","Language","int");
    if(targetLang.empty())targetLang="int";
    if(!StrTools::equals_ignore_case(game->packages->GetLanguage(),targetLang))
     game->packages->SetLanguage(targetLang);
   }
+#if defined(OPENRUNE_APPLE_MOBILE) && !TARGET_OS_TV
+  SDL2SetFillScreen(v("screenArea")!=0);
+#endif
   RuneView::FieldOfView=v("fov");RuneView::AutomaticAspect=v("wideView");RunePhysics::RequestedMode=commandline->GetArgInt("","--rune-physics",v("physics"));RuneKick::Enabled=true;RuneBash::Enabled=true;RuneBloodlust::Enabled=true;RuneBloodlust::AllowNormal=true;RuneDualWield::Enabled=true;RuneTactics::Enabled=true;RuneVisualEffects::Enabled=v("fireEffects");RuneVisualEffects::CinematicPost=v("cinematicPost")!=0;RuneVisualEffects::ScreenFlashes=v("screenFlashes")!=0;RuneVisualEffects::ClassicDeathMessages=v("classicDeathMessages")!=0;RuneVisualEffects::AutoPickup=v("autoPickup")!=0;RuneVisualEffects::TaaEnabled=v("taa")!=0;RuneAnimation::SmoothMotion.store(v("smoothAnimation")!=0);RuneFeedback::CombatImpactMode=v("combatImpact");RuneFeedback::ParryEnabled=v("perfectParry")!=0;RuneVisualEffects::LockOnEnabled=v("targetLock")!=0;RuneGore::Enabled=v("gore");RuneSnow::Mode=v("snow")-1;GameFeedback::SetEnabled(v("rumble")!=0);
   if(comparing){VisualComparison::RequestedMode=0;VisualComparison::RequestedClarity=0;VisualComparison::RequestedWorldFeatures=v("environment")|(v("hrtf")<<3);VisualComparison::RequestedTexturePack=0;RuneVisualEffects::Enabled=false;RuneVisualEffects::CinematicPost=false;RuneVisualEffects::TaaEnabled=false;RuneAnimation::SmoothMotion.store(false);RuneGore::Enabled=false;RuneSnow::Mode=RuneSnow::Original;}
+#ifndef OPENRUNE_APPLE_MOBILE // tvOS/iOS are always full screen; toggling made the screen jump on every change
   if(fullscreen!=(v("fullscreen")!=0)){game->window->ToggleWindowFullscreen(fullscreen?Size(1280,800):Size(game->window->GetNativePixelWidth(),game->window->GetNativePixelHeight()));fullscreen=v("fullscreen")!=0;}
+#endif
  }
  void applyGraphicsPreset(int preset){
   if(preset<1||preset>4)return;
@@ -401,6 +434,14 @@ struct State {
    get("reflections").value=1;
   }
   if((prevWater==3)!=(v("water")==3))message="Restart Open Rune after switching to or from Crest water.";
+ }
+ // Game language: Auto and English always; other languages only when their text files (.det, .rut, ...) are in System/.
+ bool languageInstalled(int index)const{
+  static const char* const codes[]={"","int","det","frt","itt","est","rut"};
+  if(index<=1||index>=int(std::size(codes)))return index<=1;
+  if(!game||!game->packages)return true;
+  for(const auto& lang:game->packages->GetInstalledLanguages())if(lang==codes[index])return true;
+  return false;
  }
  void change(const std::string& key,int value){if(hostControlled(key))return;comparing=false;auto& s=get(key);int prev=s.value;s.value=std::clamp(value,s.minimum,s.maximum);if(key=="graphicsPreset"){if(s.value>0)applyGraphicsPreset(s.value);}else if(key=="resolution"||key=="aa"||key=="taa"||key=="water"||key=="shadowLights"||key=="bloom"||key=="pixelLighting"||key=="volumetricFog"||key=="ssgi"||key=="reflections"){get("graphicsPreset").value=0;}if(key=="soundRemaster")message="Restart Open Rune to apply the sound effects setting.";if(key=="water"&&(prev==3||s.value==3))message="Restart Open Rune after switching to or from Crest water.";if(key=="language")message="Restart Open Rune to apply the language setting.";apply();save();LogMessage("DESKTOP_SETTING "+key+"="+std::to_string(s.value));}
  void open(){RuneMenu::Open=true;RuneMenu::Covered=true;if(game->NetworkFocusLost)game->NetworkFocusLost();go("home");}
@@ -504,7 +545,7 @@ struct State {
   } else {
    auto label=hint.empty()?(s.choices.empty()?std::to_string(s.value):"‹  "+s.choices.at(s.value)+"  ›"):hostControlled(key)?"Host rules":"Unavailable";
    Rect btn(800,y+9,274,58);
-   button("setting:"+key,btn,label,[this,key]{helpKey=key;if(hostControlled(key)||!dependency(key).empty())return;auto& option=get(key);if(key=="texturePack"){chooseTextureQuality=true;focus.clear();return;}if(!option.choices.empty())change(key,option.value==option.maximum?option.minimum:option.value+1);else input(option.name,std::to_string(option.value),[this,key](std::string value){size_t used=0;int n=std::stoi(value,&used);if(used!=value.size())throw std::runtime_error("Enter a whole number.");change(key,n);});},rowHot,!blocked);
+   button("setting:"+key,btn,label,[this,key]{helpKey=key;if(hostControlled(key)||!dependency(key).empty())return;auto& option=get(key);if(key=="texturePack"){chooseTextureQuality=true;focus.clear();return;}if(key=="language"){int next=option.value;for(int i=option.minimum;i<=option.maximum;i++){next=next==option.maximum?option.minimum:next+1;if(languageInstalled(next))break;}change(key,next);return;}if(!option.choices.empty())change(key,option.value==option.maximum?option.minimum:option.value+1);else input(option.name,std::to_string(option.value),[this,key](std::string value){size_t used=0;int n=std::stoi(value,&used);if(used!=value.size())throw std::runtime_error("Enter a whole number.");change(key,n);});},rowHot,!blocked);
    if(blocked)hits.push_back({hitBox,"setting:"+key,[this,key]{helpKey=key;}});
   }
   if(rowHot)helpKey=key;
@@ -513,6 +554,12 @@ struct State {
  void draw();
 };
 std::unique_ptr<State> state;
+#ifdef OPENRUNE_APPLE_MOBILE
+// iPhone/iPad touch controls (Apple/AppleTouchControls.mm). Sticks are merged with any gamepad
+// in State::controller; buttons and the look area act like the Android touch controls.
+std::atomic<float> touchMoveX{0},touchMoveY{0},touchCameraX{0},touchCameraY{0};
+float touchLookX=0,touchLookY=0; // sub-pixel remainder of look-area drags
+#endif
 void State::controller(){
 #ifdef _WIN32
  if(!getPad)return;DWORD foregroundPid=0;GetWindowThreadProcessId(GetForegroundWindow(),&foregroundPid);
@@ -532,6 +579,89 @@ void State::controller(){
  }
  buttons=next;leftTrigger=lt;rightTrigger=rt;
  auto pulse=GameFeedback::Poll();auto now=nowMs();if(setPad&&pad>=0){if(pulse.ms&&v("rumble")&&(now>=rumbleEnd||pulse.priority>=rumblePriority)){float strength=v("rumbleStrength")/100.0f;XINPUT_VIBRATION motors{(WORD)(65535*pulse.low*strength),(WORD)(65535*pulse.high*strength)};setPad(pad,&motors);rumbleEnd=now+pulse.ms;rumblePriority=pulse.priority;}else if(rumbleEnd&&(now>=rumbleEnd||!v("rumble")||(menu&&rumblePriority!=100))){XINPUT_VIBRATION zero{};setPad(pad,&zero);rumbleEnd=0;}}
+#elif defined(OPENRUNE_APPLE_MOBILE)
+ // tvOS/iOS: poll SDL's GameController (MFi, Xbox, DualShock/DualSense, Siri Remote) with the
+ // same bindings as the Windows XInput path. The SDL2 window does not route pad buttons itself
+ // in this build, so every press arrives exactly once.
+ {
+  // iPhone/iPad touch controls: only during play, not in menus, on the death screen or in
+  // cutscenes (script-owned camera).
+  // The Kick button only shows while this pawn can kick (Laws of Battle, kick-capable model).
+  static bool kickAvailable=true;static uint64_t kickCheck=0;
+  if(nowMs()>=kickCheck){kickCheck=nowMs()+500;auto* pawn=game->viewport?UObject::TryCast<UPawn>(game->viewport->Actor()):nullptr;kickAvailable=pawn&&RuneKick::Compatible(pawn);}
+  const bool playing=!RuneMenu::Open&&!RuneMenu::PlayerDead&&!RuneView::ScriptedCamera.load();
+  OpenRuneAppleUpdateTouchControls(playing,kickAvailable);
+#if !TARGET_OS_TV
+  // Touches act as mouse clicks only in menus: during play a stray touch (with the touch controls
+  // hidden for a gamepad, or between them) would otherwise be an Attack click.
+  static int touchMouse=-1;
+  if(touchMouse!=int(!playing)){touchMouse=int(!playing);SDL_SetHint(SDL_HINT_TOUCH_MOUSE_EVENTS,touchMouse?"1":"0");}
+#endif
+#ifdef OPENRUNE_CUTSCENE_SKIP
+  OpenRuneAppleUpdateSkipButton(!RuneMenu::Open&&!RuneMenu::PlayerDead&&RuneView::ScriptedCamera.load(),RuneView::CutsceneFastForward.load());
+#endif
+ }
+ // No physical keyboard is assumed on tvOS/iOS: show the system keyboard (bottom sheet on iOS,
+ // full-screen on Apple TV) while a menu text field is open, and hide it afterwards.
+ {const bool wantText=bool(acceptText);if(wantText!=(SDL_IsTextInputActive()==SDL_TRUE)){if(wantText)SDL_StartTextInput();else SDL_StopTextInput();}}
+ // Read every connected controller and merge them: a physical pad, Apple's on-screen pad and the
+ // simulator's silent placeholder can all be present, and picking one could pick a silent one.
+ ownedPads.erase(std::remove_if(ownedPads.begin(),ownedPads.end(),[](SDL_GameController* c){if(SDL_GameControllerGetAttached(c))return false;SDL_GameControllerClose(c);return true;}),ownedPads.end());
+ std::vector<SDL_GameController*> pads;
+ for(int i=0;i<SDL_NumJoysticks();++i){
+  if(!SDL_IsGameController(i))continue;
+  auto* c=SDL_GameControllerFromInstanceID(SDL_JoystickGetDeviceInstanceID(i));
+  if(!c&&(c=SDL_GameControllerOpen(i)))ownedPads.push_back(c);
+  if(c)pads.push_back(c);
+ }
+ if(std::find(pads.begin(),pads.end(),sdlPad)==pads.end())sdlPad=pads.empty()?nullptr:pads.front();
+ auto bit=[](SDL_GameControllerButton b){return 1u<<unsigned(b);};
+ uint32_t next=0;int axes[SDL_CONTROLLER_AXIS_MAX]={};
+ for(auto* c:pads){
+  uint32_t pressed=0;bool moved=false;
+  for(int b=0;b<SDL_CONTROLLER_BUTTON_MAX;++b)if(SDL_GameControllerGetButton(c,(SDL_GameControllerButton)b))pressed|=1u<<unsigned(b);
+  for(int a=0;a<SDL_CONTROLLER_AXIS_MAX;++a){int value=SDL_GameControllerGetAxis(c,(SDL_GameControllerAxis)a);if(std::abs(value)>std::abs(axes[a]))axes[a]=value;if(std::abs(value)>8000)moved=true;}
+  next|=pressed;if(pressed||moved)sdlPad=c; // rumble follows the pad in use
+ }
+ int found=sdlPad?0:-1;if(found!=pad){pad=found;rumbleEnd=0;}
+ auto input=[&](int key,bool before,bool after){if(before!=after){if(after)game->OnWindowKeyDown((EInputKey)key);else game->OnWindowKeyUp((EInputKey)key);}};
+ auto mapped=[&](SDL_GameControllerButton b,int key){input(key,(buttons&bit(b))!=0,(next&bit(b))!=0);};
+ auto raw=[&](SDL_GameControllerAxis a){return axes[a];};
+#if !TARGET_OS_TV
+ // tvOS already delivers every controller's Menu button as a UIKit Menu press (Escape via SDL);
+ // sending a second Escape here opened and instantly closed the pause menu.
+ mapped(SDL_CONTROLLER_BUTTON_START,IK_Escape);
+#endif
+ // Analog triggers press at 40% and release below 15%: a single threshold chattered when held
+ // near it, and repeated Block presses on L2 turned into a chain of shield bashes.
+ auto trigger=[&](SDL_GameControllerAxis a,bool held){return raw(a)>(held?5000:13000);};
+ bool menu=RuneMenu::Open;bool lt=trigger(SDL_CONTROLLER_AXIS_TRIGGERLEFT,leftTrigger),rt=trigger(SDL_CONTROLLER_AXIS_TRIGGERRIGHT,rightTrigger);
+ if(menu){mapped(SDL_CONTROLLER_BUTTON_A,IK_Enter);mapped(SDL_CONTROLLER_BUTTON_B,IK_Escape);RuneController::Set({});
+  int ly=raw(SDL_CONTROLLER_AXIS_LEFTY),lx=raw(SDL_CONTROLLER_AXIS_LEFTX); // SDL: +Y is down
+  int direction=(next&bit(SDL_CONTROLLER_BUTTON_DPAD_UP))||ly<-20000?IK_Up:(next&bit(SDL_CONTROLLER_BUTTON_DPAD_DOWN))||ly>20000?IK_Down:(next&bit(SDL_CONTROLLER_BUTTON_DPAD_LEFT))||lx<-20000?IK_Left:(next&bit(SDL_CONTROLLER_BUTTON_DPAD_RIGHT))||lx>20000?IK_Right:0;
+  auto now=nowMs();if(direction&&(direction!=padDirection||now>=padRepeat)){game->OnWindowKeyDown((EInputKey)direction);game->OnWindowKeyUp((EInputKey)direction);padRepeat=now+(direction==padDirection?160:350);}padDirection=direction;
+ }
+#ifdef OPENRUNE_CUTSCENE_SKIP
+ else if(RuneView::ScriptedCamera.load()){if((next&bit(SDL_CONTROLLER_BUTTON_A))&&!(buttons&bit(SDL_CONTROLLER_BUTTON_A)))RuneView::CutsceneFastForward=true;RuneController::Set({});}
+#endif
+ else{mapped(SDL_CONTROLLER_BUTTON_A,IK_Space);mapped(SDL_CONTROLLER_BUTTON_B,IK_Ctrl);
+  // D-pad weapons: up sword, right hammer/mace, down axe (only if carried), left next weapon.
+  {auto pressed=[&](SDL_GameControllerButton b){return (next&bit(b))&&!(buttons&bit(b));};
+   if(pressed(SDL_CONTROLLER_BUTTON_DPAD_UP))SelectWeapon(*game,0);
+   if(pressed(SDL_CONTROLLER_BUTTON_DPAD_RIGHT))SelectWeapon(*game,1);
+   if(pressed(SDL_CONTROLLER_BUTTON_DPAD_DOWN))SelectWeapon(*game,2);
+   if(pressed(SDL_CONTROLLER_BUTTON_DPAD_LEFT))SelectWeapon(*game,-1);}mapped(SDL_CONTROLLER_BUTTON_Y,IK_Q);mapped(SDL_CONTROLLER_BUTTON_LEFTSHOULDER,IK_E);mapped(SDL_CONTROLLER_BUTTON_LEFTSTICK,IK_Ctrl);
+  // Kick: right-stick click as on Windows, or RB for MFi pads without stick clicks (SteelSeries Nimbus).
+  input(IK_F,(buttons&(bit(SDL_CONTROLLER_BUTTON_RIGHTSTICK)|bit(SDL_CONTROLLER_BUTTON_RIGHTSHOULDER)))!=0,(next&(bit(SDL_CONTROLLER_BUTTON_RIGHTSTICK)|bit(SDL_CONTROLLER_BUTTON_RIGHTSHOULDER)))!=0);
+  input(IK_LeftMouse,rightTrigger||(buttons&bit(SDL_CONTROLLER_BUTTON_X)),rt||(next&bit(SDL_CONTROLLER_BUTTON_X)));input(IK_RightMouse,leftTrigger,lt);
+  auto axis=[](int value){float a=std::clamp(value/32767.0f,-1.0f,1.0f);return std::abs(a)<.22f?0.0f:std::copysign(std::min(1.0f,(std::abs(a)-.22f)/.78f),a);};
+  {const float lx=axis(raw(SDL_CONTROLLER_AXIS_LEFTX))+touchMoveX,ly=-axis(raw(SDL_CONTROLLER_AXIS_LEFTY))+touchMoveY;
+   const float rx=axis(raw(SDL_CONTROLLER_AXIS_RIGHTX))+touchCameraX,ry=-axis(raw(SDL_CONTROLLER_AXIS_RIGHTY))+touchCameraY;
+   auto unit=[](float v){return std::clamp(v,-1.0f,1.0f);};
+   RuneController::Set({unit(lx),unit(ly),unit(rx)*LookScale(),unit(ry)*LookScale()*(InvertLook()?-1:1)});}
+ }
+ buttons=next;leftTrigger=lt;rightTrigger=rt;
+ auto pulse=GameFeedback::Poll();auto now=nowMs();if(sdlPad){if(pulse.ms&&v("rumble")&&(now>=rumbleEnd||pulse.priority>=rumblePriority)){float strength=v("rumbleStrength")/100.0f;SDL_GameControllerRumble(sdlPad,(Uint16)(65535*pulse.low*strength),(Uint16)(65535*pulse.high*strength),(Uint32)pulse.ms);rumbleEnd=now+pulse.ms;rumblePriority=pulse.priority;}else if(rumbleEnd&&(now>=rumbleEnd||!v("rumble")||(menu&&rumblePriority!=100))){SDL_GameControllerRumble(sdlPad,0,0,0);rumbleEnd=0;}}
 #endif
 }
 void State::draw(){
@@ -547,8 +677,18 @@ void State::draw(){
  } else if(landing){c.drawImage(mark,{84,45,128,128});text(235,125,"OPEN RUNE",64,gold);if(!title||RuneMenu::PlayerDead)text(88,238,RuneMenu::PlayerDead?"FALLEN IN BATTLE":"PAUSED",24,muted);
   double y=title&&!RuneMenu::PlayerDead?234:286;auto item=[&](std::string id,std::string label,std::function<void()> fn){button(id,{84,y,510,75},label,fn);y+=88;};
   if(RuneMultiplayer::Active){item("resume","Return to match",[this]{close();});if(RuneMenu::PlayerDead)item("respawn","Respawn",[this]{RuneMultiplayer::Respawn=true;close();});item("multiplayer","Match & hosting",[this]{go("multiplayer");});}
-  else {if(title&&latestSave>=0)item("continue","Continue",[this]{RuneMenu::Slot=latestSave;request(7);});if(!title&&!RuneMenu::PlayerDead)item("resume","Continue",[this]{close();});if(RuneMenu::PlayerDead)item("retry","Retry checkpoint",[this]{request(4);});item("new","New campaign",[this]{go("campaign-new-laws");});item("load","Load game",[this]{go("load");});if(!title&&!RuneMenu::PlayerDead)item("save","Save game",[this]{go("save");});item("multiplayer","Multiplayer",[this]{go("multiplayer");});}
-  item("settings","Settings",[this]{go("settings");});item("quit","Quit Open Rune",[this]{ask("Quit Open Rune? Unsaved progress will be lost.",[this]{game->quit=true;});});
+  else {if(title&&latestSave>=0)item("continue","Continue",[this]{RuneMenu::Slot=latestSave;request(7);});if(!title&&!RuneMenu::PlayerDead)item("resume","Continue",[this]{close();});if(RuneMenu::PlayerDead)item("retry","Retry checkpoint",[this]{request(4);});item("new","New campaign",[this]{go("campaign-new-laws");});item("load","Load game",[this]{go("load");});if(!title&&!RuneMenu::PlayerDead)item("save","Save game",[this]{go("save");});
+#ifndef OPENRUNE_APPLE_MOBILE
+  // Multiplayer is off on tvOS/iOS for now: finding and hosting games need separate processes
+  // (server, bots, HyperDHT discovery runtime), which these platforms do not allow.
+  item("multiplayer","Multiplayer",[this]{go("multiplayer");});
+#endif
+  }
+  item("settings","Settings",[this]{go("settings");});
+#ifndef OPENRUNE_APPLE_MOBILE
+  // tvOS/iOS apps never quit themselves (Apple HIG); the system Home gesture/button leaves them.
+  item("quit","Quit Open Rune",[this]{ask("Quit Open Rune? Unsaved progress will be lost.",[this]{game->quit=true;});});
+#endif
   if(RuneCrashReporter::HasPendingCrash())button("crash-ready",{950,730,480,68},"Crash report ready",[this]{go("settings");tab="Support";section="crash-report";});
   if(RuneUpdates::Current().available)button("update-available",{950,810,480,68},"Update available",[this]{go("settings");tab="Support";section="updates";});
   text(88,952,"Open Rune "+std::string(OpenRuneBuild::Version)+" · build "+std::to_string(OpenRuneBuild::Build),19,muted,480);
@@ -585,8 +725,14 @@ void State::draw(){
      bool hot=focus=="section:"+id||r.contains(mouse);
      panel(r,hot?.95f:.90f);
      if(hot){c.fillRect({r.x,r.y,4,r.height},gold);strokeRect(r,gold,true);}
-     text(r.x+28,r.y+39,p.title,26,hot?gold:ivory,940);
-     text(r.x+28,r.y+69,p.subtitle,19,muted,940);
+#ifdef OPENRUNE_APPLE_MOBILE
+     // tvOS/iOS: keep the text clear of the corner ornaments (they reach 31 units in).
+     const double textX=r.x+44,textW=924;
+#else
+     const double textX=r.x+28,textW=940;
+#endif
+     text(textX,r.y+39,p.title,26,hot?gold:ivory,textW);
+     text(textX,r.y+69,p.subtitle,19,muted,textW);
      text(r.x+r.width-44,r.y+54,"›",34,hot?gold:muted,32);
      hits.push_back({r,"section:"+id,[this,id]{openSection(id);}});
     }
@@ -594,6 +740,13 @@ void State::draw(){
    else {
     text(390,168,tab+" / "+activeSection->title,25,gold,1040);
     auto keys=activeSection->keys;
+#ifdef OPENRUNE_APPLE_MOBILE
+    // tvOS/iOS games are always full screen: no window-mode setting.
+    keys.erase(std::remove(keys.begin(),keys.end(),std::string("fullscreen")),keys.end());
+#if !TARGET_OS_TV
+    if(section=="display")keys.insert(keys.begin()+std::min<size_t>(1,keys.size()),"screenArea");
+#endif
+#endif
     const double rowStep=80.0, listTop=194.0;
     const bool hasFooterAction=(section=="effects"||section=="vibration"||section=="physics"||section=="campaign"||section=="input");
     const double listHeight=hasFooterAction?556.0:672.0;
@@ -659,10 +812,16 @@ void State::draw(){
     button("leave",{112,410,610,76},session.Hosting()?"Stop hosted match":"Leave match",[this]{ask(session.Hosting()?"Stop hosting? Everyone will disconnect.":"Leave this match?",[this]{RuneMultiplayer::Leave=true;session.StopHost();session.Leave();title=true;go("home");});});
     if(session.Hosting()){button("add-bot",{112,520,610,64},"Add bot ("+std::to_string(session.BotCount())+")",[this]{session.AddBot();message=session.Message;});button("remove-bot",{748,520,650,64},"Remove bot",[this]{session.RemoveBot();message=session.Message;},false,session.BotCount()>0);button("invite",{112,640,610,64},"Invite players",[this]{game->window->SetClipboardText(session.HostKey);message="Host identity copied. Friends can use Find games or Advanced joining.";});}
    }else{
+#ifndef OPENRUNE_APPLE_MOBILE
+    // Find games, hosting and identity joins run separate processes (server, bots, the HyperDHT
+    // discovery runtime), which tvOS/iOS do not allow; invitation files still join in-process.
     button("find",{112,300,610,76},"Find games",[this]{go("find");session.Browse();});
     button("host",{748,300,650,76},"Host game",[this]{host.normalBloodlust=(host.laws&RuneBattleLaws::Normal)!=0;host.Normalize(*game);go("host");},false,!session.Hosting());
+#endif
     button("characters",{112,410,610,76},"Character & skin",[this]{campaign=false;go("characters");});
+#ifndef OPENRUNE_APPLE_MOBILE
     if(!session.LastKey.empty())button("rejoin",{748,410,650,76},"Rejoin last match",[this]{identified([this]{session.Join(session.LastKey);go("find");});});
+#endif
     button("advanced-join",{112,520,610,76},"Advanced joining",[this]{go("advanced-join");});
     if(session.Hosting())button("stop-host",{748,520,650,76},"Stop hosting",[this]{ask("Stop hosting?",[this]{session.StopHost();});});
    }
@@ -671,7 +830,9 @@ void State::draw(){
    button("connection",{748,740,650,64},"Connection settings",[this]{go("settings");tab="Connection";section="connection";});
   }else if(page=="advanced-join"){
    panel({84,160,1350,704});wrap(112,215,"Most players can use Find games. Advanced joining accepts a shared host identity or a private invitation file. Keep invitation files private.",1250,26,4);
+#ifndef OPENRUNE_APPLE_MOBILE
    button("join-key",{112,400,1250,76},"Join with host identity",[this]{input("Host identity (64 characters)",session.LastKey,[this](std::string key){identified([this,key]{session.Join(key);go("find");});});});
+#endif
    button("join-file",{112,510,1250,76},"Open invitation file",[this]{input("Full path to .rune-invite file","",[this](std::string p){if(!fs::is_regular_file(p)||fs::path(p).extension()!=".rune-invite")throw std::runtime_error("Choose an existing .rune-invite file.");lastInvitation=p;identified([this,p]{if(RuneMultiplayer::Join(p)){title=false;close();}});});});
   }else if(page=="host"){
    auto row=[&](int n,std::string id,std::string label,std::function<void()> f){button(id,{84+(n%2)*690.0,190+(n/2)*118.0,658,88},label,f);};
@@ -754,7 +915,19 @@ void Start(Engine& game,bool title){if(!game.LaunchInfo.IsRune())return;RuneUpda
  if(j["hostPhysics"].type()==JsonType::number)s.host.physics=std::clamp(j["hostPhysics"].to_int(),0,2);
  s.host.normalBloodlust=(s.host.laws&RuneBattleLaws::Normal)!=0;
  int multiplayer=j["character"].to_int();if(openrune::validCharacter({(uint8_t)(multiplayer&255),(uint8_t)((multiplayer>>8)&255)}))RuneCharacters::Multiplayer=multiplayer;if(j["campaignCharacter"].type()==JsonType::number){int campaign=j["campaignCharacter"].to_int();if(campaign==-1||openrune::validCharacter({(uint8_t)(campaign&255),(uint8_t)((campaign>>8)&255)}))RuneCharacters::Campaign=campaign;}s.session.LastKey=j["lastKey"].to_string();auto name=j["hostName"].to_string();if(!name.empty())s.host.name=name;}
- else{s.applyGraphicsPreset(RuneShadows::IsSteamDeck()?2:4);}}
+ else{
+#ifdef OPENRUNE_APPLE_MOBILE
+  // Fresh tvOS/iOS install: Balanced, and a render scale that keeps the 3D scene near 1080p worth
+  // of pixels (4K Apple TV -> 50%, iPad/iPhone Retina -> 75%). Menus stay at full resolution.
+  s.applyGraphicsPreset(2);
+  const double pixels=double(game.window->GetNativePixelWidth())*double(game.window->GetNativePixelHeight());
+  const float fractions[]={1,.75f,.5f,.25f};int pick=3;
+  for(int i=0;i<4;++i)if(pixels*fractions[i]*fractions[i]<=2.3e6){pick=i;break;}
+  s.get("resolution").value=pick;
+#else
+  s.applyGraphicsPreset(RuneShadows::IsSteamDeck()?2:4);
+#endif
+ }}
  catch(const std::exception& e){s.message="Could not read saved menu settings; using defaults.";LogMessage(e.what());}
 #ifdef _WIN32
  s.xinput=LoadLibraryExW(L"xinput1_4.dll",nullptr,LOAD_LIBRARY_SEARCH_SYSTEM32);
@@ -831,7 +1004,11 @@ bool Mouse(Engine& game,const Point& pos,int action,int key){if(!Enabled(game))r
  if(action==3){int step=s.laws()?96:(s.page=="settings"&&!s.section.empty())?80:1;s.scroll=std::clamp(s.scroll+step*(key==IK_MouseWheelDown?1:-1),0,s.laws()?s.LawMax:100000);return true;}
  if(action==1&&key==IK_LeftMouse){if(s.character>=0&&Rect(460,130,620,620).contains(s.mouse)){s.rotating=true;s.spin=0;return true;}s.pressed.clear();for(auto& h:s.hits)if(h.box.contains(s.mouse)){s.pressed=h.id;s.focus=h.id;break;}}
  if(action==2&&key==IK_LeftMouse){if(s.rotating){s.rotating=false;return true;}for(auto& h:s.hits)if(h.id==s.pressed&&h.box.contains(s.mouse)){auto fn=h.action;s.pressed.clear();try{fn();}catch(const std::exception& e){s.message=e.what();}break;}s.pressed.clear();}return true;}
-bool Key(Engine& game,int key,bool down){if(!Enabled(game))return false;auto& s=*state;if(key==IK_Ctrl)s.ctrlDown=down;if(!RuneMenu::Open){if(key==IK_Escape&&down){s.open();return true;}if(RuneMenu::PlayerDead&&down&&(key==IK_Space||key==IK_Enter)){if(RuneMultiplayer::Active)RuneMultiplayer::Respawn=true;else s.request(4);return true;}return false;}if(!down)return true;
+bool Key(Engine& game,int key,bool down){if(!Enabled(game))return false;auto& s=*state;if(key==IK_Ctrl)s.ctrlDown=down;if(!RuneMenu::Open){
+#ifdef OPENRUNE_CUTSCENE_SKIP
+ if(key==IK_Enter&&RuneView::ScriptedCamera.load()&&!RuneMenu::PlayerDead){if(down)RuneView::CutsceneFastForward=true;return true;} // Apple Skip: Siri Remote Select
+#endif
+if(key==IK_Escape&&down){s.open();return true;}if(RuneMenu::PlayerDead&&down&&(key==IK_Space||key==IK_Enter)){if(RuneMultiplayer::Active)RuneMultiplayer::Respawn=true;else s.request(4);return true;}return false;}if(!down)return true;
 #ifdef _WIN32
  const bool ctrl=(GetKeyState(VK_CONTROL)&0x8000)!=0;
 #else
@@ -856,11 +1033,17 @@ bool Key(Engine& game,int key,bool down){if(!Enabled(game))return false;auto& s=
  }
  if(key==IK_Tab||key==IK_Down||key==IK_Up||key==IK_Left||key==IK_Right){
   if(s.hits.empty())return true;auto current=std::find_if(s.hits.begin(),s.hits.end(),[&](const auto& h){return h.id==s.focus;});
+  // Apple TV: with no focus yet, start from the open settings tab, so the first press moves on
+  // from it instead of landing on it a second time.
+  if(DistinctFocus&&current==s.hits.end()&&s.page=="settings")current=std::find_if(s.hits.begin(),s.hits.end(),[&](const auto& h){return h.id=="tab:"+s.tab;});
   if(key==IK_Tab){size_t index=current==s.hits.end()?0:(size_t(current-s.hits.begin())+1)%s.hits.size();s.focus=s.hits[index].id;}
   else if(current==s.hits.end()){auto first=std::min_element(s.hits.begin(),s.hits.end(),[](const auto& a,const auto& b){return a.box.y==b.box.y?a.box.x<b.box.x:a.box.y<b.box.y;});s.focus=first->id;}
   else {auto center=[](const Rect& r){return Point{r.x+r.width*.5,r.y+r.height*.5};};auto origin=center(current->box);double best=1e30;std::string next=s.focus;
    for(const auto& h:s.hits){if(h.id==s.focus)continue;auto point=center(h.box);double dx=point.x-origin.x,dy=point.y-origin.y;double primary=key==IK_Left?-dx:key==IK_Right?dx:key==IK_Up?-dy:dy;double cross=(key==IK_Left||key==IK_Right)?std::abs(dy):std::abs(dx);if(primary<=1)continue;double cost=primary+3*cross+cross*cross/(primary+1);if(cost<best){best=cost;next=h.id;}}s.focus=next;
   }s.mouse={-100,-100};
+  // Apple TV: settings tabs follow focus (standard tvOS tab bar), so the tab column never shows
+  // a gold open tab and a separate focused one at the same time.
+  if(DistinctFocus&&s.page=="settings"&&s.focus.starts_with("tab:")&&s.focus.substr(4)!=s.tab){const auto keep=s.focus;s.chooseCategory(keep.substr(4));s.focus=keep;}
  }
  if(key==IK_Enter||key==IK_Space)for(auto& h:s.hits)if(h.id==s.focus){auto fn=h.action;fn();break;}
  }catch(const std::exception& e){s.message=e.what();}return true;}
@@ -872,3 +1055,44 @@ bool Text(Engine& game,const std::string& chars){if(!Enabled(game)||!RuneMenu::O
 #endif
  if(s.acceptText&&!ctrl)for(unsigned char c:chars)if(c>=32&&c!=127&&s.edit.size()<4096)s.edit+=(char)c;return true;}
 }
+
+#ifdef OPENRUNE_APPLE_MOBILE
+// iPhone/iPad touch controls (Apple/AppleTouchControls.mm). UIKit delivers touches inside SDL's
+// event pump, i.e. on the engine thread, so these drive the engine like keyboard/mouse input.
+// Control ids follow Android's RuneTouchLayout: Move, Menu, Use, Block, Attack, Kick, Jump,
+// Throw, Crouch/Dive, Look area, Camera, Rune Power; then Weapon (next weapon).
+// Weapon switching for the touch Weapon button and the D-pad. Rune's NextWeapon does nothing, and
+// its SwitchWeapon N draws by weapon type (N = MeleeType + 2: 2 sword, 3 hammer/mace, 4 axe).
+// type -1: the next carried type after the one in hand; 0-2: that type (if carried).
+static void SelectWeapon(Engine& game,int type){
+ auto* pawn=game.viewport?UObject::TryCast<UPawn>(game.viewport->Actor()):nullptr;
+ if(!pawn)return;
+ int current=-1;
+ if(auto* weapon=pawn->Weapon();weapon&&weapon->HasProperty("MeleeType")){int t=weapon->GetByte("MeleeType");if(t<3)current=t;}
+ if(type<0)for(int step=1;step<=3&&type<0;++step){int t=(current+step+3)%3;if(t!=current&&game.RuneWeaponTypeCarried(t))type=t;}
+ if(type>=0&&type<3&&type!=current)game.InputCommand("SwitchWeapon "+std::to_string(type+2),IK_None,0); // InputCommand skips types not carried
+}
+extern "C" void OpenRuneTouchAction(int control,bool down){
+ using namespace RuneDesktopMenu;
+ if(!state||!state->game)return;
+ Engine* game=state->game;
+ if(control==12){if(down&&!RuneMenu::Open)SelectWeapon(*game,-1);return;} // Weapon: next carried weapon
+ static const int keys[12]={0,IK_Escape,IK_Ctrl,IK_RightMouse,IK_LeftMouse,IK_F,IK_Space,IK_Q,IK_C,0,0,IK_E};
+ if(control<0||control>=12||!keys[control])return;
+ if(control==1){game->OnWindowKeyDown(IK_Escape);game->OnWindowKeyUp(IK_Escape);return;} // Menu
+ if(down)game->OnWindowKeyDown((EInputKey)keys[control]);else game->OnWindowKeyUp((EInputKey)keys[control]);
+}
+#ifdef OPENRUNE_CUTSCENE_SKIP
+extern "C" void OpenRuneSkipCutscene(){if(RuneView::ScriptedCamera.load())RuneView::CutsceneFastForward=true;}
+#endif
+extern "C" void OpenRuneTouchMove(float x,float y){RuneDesktopMenu::touchMoveX=x;RuneDesktopMenu::touchMoveY=y;}
+extern "C" void OpenRuneTouchCamera(float x,float y){RuneDesktopMenu::touchCameraX=x;RuneDesktopMenu::touchCameraY=y;}
+extern "C" void OpenRuneTouchLook(float dx,float dy){
+ using namespace RuneDesktopMenu;
+ if(!state||!state->game)return;
+ // Android's default touch sensitivity (0.5 per pixel); the Look-speed setting still applies.
+ touchLookX+=dx*0.5f;touchLookY+=dy*0.5f;
+ const int x=(int)touchLookX,y=(int)touchLookY;touchLookX-=x;touchLookY-=y;
+ if(x||y)state->game->OnWindowRawMouseMove(x,y);
+}
+#endif

@@ -99,6 +99,7 @@ public:
 
 	void UpdateInput(float timeElapsed);
 	void InputCommand(const std::string& command, EInputKey key, int delta);
+	bool RuneWeaponTypeCarried(int type);
 
 	void LockCursor();
 	void UnlockCursor();
