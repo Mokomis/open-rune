@@ -3095,6 +3095,37 @@ bool Engine::ExecCommand(const Array<std::string>& args)
 	return false;
 }
 
+// Whether SwitchWeapon for this MeleeType (0 sword, 1 hammer, 2 axe) would draw something: a weapon
+// of that type that is not already in hand, in the inventory or a stow slot. Rune starts the draw
+// animation even when there is none (no such weapon, or the only one is already in hand). Other
+// types (the original binds SwitchWeapon 1) and players whose inventory shows no weapon at all are
+// passed through unchanged.
+bool Engine::RuneWeaponTypeCarried(int type)
+{
+	if (type < 0 || type > 2)
+		return true;
+	auto* pawn = viewport ? UObject::TryCast<UPawn>(viewport->Actor()) : nullptr;
+	if (!pawn)
+		return true;
+	UObject* inHand = pawn->Weapon();
+	bool anyWeapon = inHand && inHand->HasProperty("MeleeType");
+	auto other = [&](UObject* item) {
+		if (!item || !item->HasProperty("MeleeType"))
+			return false;
+		anyWeapon = true;
+		return item != inHand && item->GetByte("MeleeType") == type;
+	};
+	int guard = 0;
+	for (UInventory* item = pawn->Inventory(); item && guard < 256; item = item->Inventory(), ++guard)
+		if (other(item))
+			return true;
+	if (pawn->HasProperty("StowSpot"))
+		for (int slot = 0; slot < 3; ++slot)
+			if (other(static_cast<UObject**>(pawn->GetProperty("StowSpot"))[slot]))
+				return true;
+	return !anyWeapon;
+}
+
 void Engine::InputCommand(const std::string& commands, EInputKey key, int delta)
 {
 	for (const std::string& commandline : GetSubcommands(commands))
@@ -3131,6 +3162,10 @@ void Engine::InputCommand(const std::string& commands, EInputKey key, int delta)
 			}
 			else
 			{
+				// Rune's SwitchWeapon N draws by weapon type (N = MeleeType + 2: 2 sword, 3 hammer,
+				// 4 axe) and starts the draw even when Ragnar carries no such weapon. Skip those.
+				if (LaunchInfo.IsRune() && command == "switchweapon" && args.size() == 2 && !RuneWeaponTypeCarried(std::atoi(args[1].c_str()) - 2))
+					continue;
 				ExecCommand(args);
 			}
 		}
