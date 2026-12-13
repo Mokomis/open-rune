@@ -719,6 +719,18 @@ void Engine::Run()
 		UFunction* funcPlayerCalcView = viewport->Actor() ? FindEventFunction(viewport->Actor(), "PlayerCalcView") : nullptr;
 		if (funcPlayerCalcView)
 		{
+			if (LaunchInfo.IsRune() && viewport->Actor() && viewport->Actor()->HasProperty("CameraDist"))
+			{
+				static UObject* lastCamPlayer = nullptr;
+				static uint32_t lastCamVersion = 0;
+				const uint32_t ver = RuneView::CameraDistanceVersion.load();
+				if (viewport->Actor() != lastCamPlayer || ver != lastCamVersion)
+				{
+					viewport->Actor()->GetFloat("CameraDist") = RuneView::CameraDistanceUnits(RuneView::CameraDistance.load());
+					lastCamPlayer = viewport->Actor();
+					lastCamVersion = ver;
+				}
+			}
 			vecprop->Struct = UObject::Cast<UStructProperty>(funcPlayerCalcView->Properties[1])->Struct;
 			rotprop->Struct = UObject::Cast<UStructProperty>(funcPlayerCalcView->Properties[2])->Struct;
 			CameraActor = viewport->Actor();

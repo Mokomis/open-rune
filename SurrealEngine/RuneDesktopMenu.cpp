@@ -367,6 +367,7 @@ struct State {
   int lighting=v("pixelLighting");VisualComparison::RequestedWorldFeatures=v("environment")|(v("hrtf")<<3)|(v("detail")?2:0)|(v("depth")?4:0)|(v("detail")<<4)|(v("depth")<<6)|(lighting?768:0)|(v("materialMaps")<<10)|(v("water")?2048:0)|(v("water")==2?8192:0)|((v("shadowLights")>0?1:0)<<12)|(v("ambientOcclusion")<<14)|(v("materialLighting")<<16)|(v("environmentProbes")<<17)|(v("volumetricFog")<<18)|(v("ssgi")<<19)|(v("reflections")<<20);
   VisualComparison::RequestedTexturePack=v("texturePack");RuneMenu::Antialias=v("aa");RuneMenu::CurrentTargetFps=v("fps");RuneMenu::CurrentPacing=v("pacing");RuneMenu::TargetFps=v("fps");RuneMenu::Pacing=v("pacing");RuneMenu::Master=v("master");RuneMenu::Music=v("music");RuneMenu::Effects=v("effects");RuneMenu::Difficulty=v("difficulty");
   RuneHud::Enabled=v("hudStyle")!=0;
+  RuneHud::ScalePercent=std::clamp(v("hudScale"),50,200);
   if(game&&game->packages&&!commandline->HasArg("","--language")){
    static const char* const kLangCodes[]={"","int","det","frt","itt","est","rut"};
    int langIdx=std::clamp(v("language"),0,6);
@@ -378,7 +379,8 @@ struct State {
 #if defined(OPENRUNE_APPLE_MOBILE) && !TARGET_OS_TV
   SDL2SetFillScreen(v("screenArea")!=0);
 #endif
-  RuneView::FieldOfView=v("fov");RuneView::AutomaticAspect=v("wideView");RunePhysics::RequestedMode=commandline->GetArgInt("","--rune-physics",v("physics"));RuneKick::Enabled=true;RuneBash::Enabled=true;RuneBloodlust::Enabled=true;RuneBloodlust::AllowNormal=true;RuneDualWield::Enabled=true;RuneTactics::Enabled=true;RuneVisualEffects::Enabled=v("fireEffects");RuneVisualEffects::CinematicPost=v("cinematicPost")!=0;RuneVisualEffects::ScreenFlashes=v("screenFlashes")!=0;RuneVisualEffects::ClassicDeathMessages=v("classicDeathMessages")!=0;RuneVisualEffects::AutoPickup=v("autoPickup")!=0;RuneVisualEffects::TaaEnabled=v("taa")!=0;RuneAnimation::SmoothMotion.store(v("smoothAnimation")!=0);RuneFeedback::CombatImpactMode=v("combatImpact");RuneFeedback::ParryEnabled=v("perfectParry")!=0;RuneVisualEffects::LockOnEnabled=v("targetLock")!=0;RuneGore::Enabled=v("gore");RuneSnow::Mode=v("snow")-1;GameFeedback::SetEnabled(v("rumble")!=0);
+  RuneView::FieldOfView=v("fov");RuneView::AutomaticAspect=v("wideView");
+  if(RuneView::CameraDistance.load()!=v("cameraDistance")){RuneView::CameraDistance.store(v("cameraDistance"));RuneView::CameraDistanceVersion.fetch_add(1);}RunePhysics::RequestedMode=commandline->GetArgInt("","--rune-physics",v("physics"));RuneKick::Enabled=true;RuneBash::Enabled=true;RuneBloodlust::Enabled=true;RuneBloodlust::AllowNormal=true;RuneDualWield::Enabled=true;RuneTactics::Enabled=true;RuneVisualEffects::Enabled=v("fireEffects");RuneVisualEffects::CinematicPost=v("cinematicPost")!=0;RuneVisualEffects::ScreenFlashes=v("screenFlashes")!=0;RuneVisualEffects::ClassicDeathMessages=v("classicDeathMessages")!=0;RuneVisualEffects::AutoPickup=v("autoPickup")!=0;RuneVisualEffects::TaaEnabled=v("taa")!=0;RuneAnimation::SmoothMotion.store(v("smoothAnimation")!=0);RuneFeedback::CombatImpactMode=v("combatImpact");RuneFeedback::ParryEnabled=v("perfectParry")!=0;RuneVisualEffects::LockOnEnabled=v("targetLock")!=0;RuneGore::Enabled=v("gore");RuneSnow::Mode=v("snow")-1;GameFeedback::SetEnabled(v("rumble")!=0);
   if(comparing){VisualComparison::RequestedMode=0;VisualComparison::RequestedClarity=0;VisualComparison::RequestedWorldFeatures=v("environment")|(v("hrtf")<<3);VisualComparison::RequestedTexturePack=0;RuneVisualEffects::Enabled=false;RuneVisualEffects::CinematicPost=false;RuneVisualEffects::TaaEnabled=false;RuneAnimation::SmoothMotion.store(false);RuneGore::Enabled=false;RuneSnow::Mode=RuneSnow::Original;}
 #ifndef OPENRUNE_APPLE_MOBILE // tvOS/iOS are always full screen; toggling made the screen jump on every change
   if(fullscreen!=(v("fullscreen")!=0)){game->window->ToggleWindowFullscreen(fullscreen?Size(1280,800):Size(game->window->GetNativePixelWidth(),game->window->GetNativePixelHeight()));fullscreen=v("fullscreen")!=0;}
@@ -573,6 +575,11 @@ void State::controller(){
   int direction=(next&XINPUT_GAMEPAD_DPAD_UP)||current.Gamepad.sThumbLY>20000?IK_Up:(next&XINPUT_GAMEPAD_DPAD_DOWN)||current.Gamepad.sThumbLY<-20000?IK_Down:(next&XINPUT_GAMEPAD_DPAD_LEFT)||current.Gamepad.sThumbLX<-20000?IK_Left:(next&XINPUT_GAMEPAD_DPAD_RIGHT)||current.Gamepad.sThumbLX>20000?IK_Right:0;
   auto now=nowMs();if(direction&&(direction!=padDirection||now>=padRepeat)){game->OnWindowKeyDown((EInputKey)direction);game->OnWindowKeyUp((EInputKey)direction);padRepeat=now+(direction==padDirection?160:350);}padDirection=direction;
  }else{mapped(XINPUT_GAMEPAD_A,IK_Space);mapped(XINPUT_GAMEPAD_B,IK_Ctrl);mapped(XINPUT_GAMEPAD_Y,IK_Q);mapped(XINPUT_GAMEPAD_LEFT_SHOULDER,IK_E);mapped(XINPUT_GAMEPAD_LEFT_THUMB,IK_Ctrl);mapped(XINPUT_GAMEPAD_RIGHT_THUMB,IK_F);
+  mapped(XINPUT_GAMEPAD_DPAD_LEFT,IK_1);mapped(XINPUT_GAMEPAD_DPAD_RIGHT,IK_3);
+  input(IK_RightBracket,leftTrigger&&(buttons&XINPUT_GAMEPAD_DPAD_UP),lt&&(next&XINPUT_GAMEPAD_DPAD_UP));
+  input(IK_LeftBracket,leftTrigger&&(buttons&XINPUT_GAMEPAD_DPAD_DOWN),lt&&(next&XINPUT_GAMEPAD_DPAD_DOWN));
+  input(IK_2,!leftTrigger&&(buttons&XINPUT_GAMEPAD_DPAD_UP),!lt&&(next&XINPUT_GAMEPAD_DPAD_UP));
+  input(IK_4,!leftTrigger&&(buttons&XINPUT_GAMEPAD_DPAD_DOWN),!lt&&(next&XINPUT_GAMEPAD_DPAD_DOWN));
   input(IK_LeftMouse,rightTrigger||(buttons&XINPUT_GAMEPAD_X),rt||(next&XINPUT_GAMEPAD_X));input(IK_RightMouse,leftTrigger,lt);
   auto axis=[](SHORT raw){float a=raw/32767.0f;return std::abs(a)<.22f?0.0f:std::copysign(std::min(1.0f,(std::abs(a)-.22f)/.78f),a);};
   RuneController::Set({axis(current.Gamepad.sThumbLX),axis(current.Gamepad.sThumbLY),axis(current.Gamepad.sThumbRX)*LookScale(),axis(current.Gamepad.sThumbRY)*LookScale()*(InvertLook()?-1:1)});
@@ -646,10 +653,13 @@ void State::controller(){
 #endif
  else{mapped(SDL_CONTROLLER_BUTTON_A,IK_Space);mapped(SDL_CONTROLLER_BUTTON_B,IK_Ctrl);
   // D-pad weapons: up sword, right hammer/mace, down axe (only if carried), left next weapon.
+  // Hold L2 + D-pad Up/Down to zoom camera in/out without switching weapons.
+  input(IK_RightBracket,leftTrigger&&(buttons&bit(SDL_CONTROLLER_BUTTON_DPAD_UP)),lt&&(next&bit(SDL_CONTROLLER_BUTTON_DPAD_UP)));
+  input(IK_LeftBracket,leftTrigger&&(buttons&bit(SDL_CONTROLLER_BUTTON_DPAD_DOWN)),lt&&(next&bit(SDL_CONTROLLER_BUTTON_DPAD_DOWN)));
   {auto pressed=[&](SDL_GameControllerButton b){return (next&bit(b))&&!(buttons&bit(b));};
-   if(pressed(SDL_CONTROLLER_BUTTON_DPAD_UP))SelectWeapon(*game,0);
+   if(!lt&&pressed(SDL_CONTROLLER_BUTTON_DPAD_UP))SelectWeapon(*game,0);
    if(pressed(SDL_CONTROLLER_BUTTON_DPAD_RIGHT))SelectWeapon(*game,1);
-   if(pressed(SDL_CONTROLLER_BUTTON_DPAD_DOWN))SelectWeapon(*game,2);
+   if(!lt&&pressed(SDL_CONTROLLER_BUTTON_DPAD_DOWN))SelectWeapon(*game,2);
    if(pressed(SDL_CONTROLLER_BUTTON_DPAD_LEFT))SelectWeapon(*game,-1);}mapped(SDL_CONTROLLER_BUTTON_Y,IK_Q);mapped(SDL_CONTROLLER_BUTTON_LEFTSHOULDER,IK_E);mapped(SDL_CONTROLLER_BUTTON_LEFTSTICK,IK_Ctrl);
   // Kick: right-stick click as on Windows, or RB for MFi pads without stick clicks (SteelSeries Nimbus).
   input(IK_F,(buttons&(bit(SDL_CONTROLLER_BUTTON_RIGHTSTICK)|bit(SDL_CONTROLLER_BUTTON_RIGHTSHOULDER)))!=0,(next&(bit(SDL_CONTROLLER_BUTTON_RIGHTSTICK)|bit(SDL_CONTROLLER_BUTTON_RIGHTSHOULDER)))!=0);

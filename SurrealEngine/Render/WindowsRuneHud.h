@@ -148,7 +148,8 @@ inline void draw(RenderSubsystem& render,int width,int height,const std::array<f
     static Runtime gdiplus;
     static std::array<Tile,8> tiles;
     if(!gdiplus.token || width<=0 || height<=0)return;
-    float scale=std::min(width/1536.f,height/1024.f);
+    float hudScale=std::clamp(RuneHud::ScalePercent.load(),50,200)/100.f;
+    float scale=std::min(width/1536.f,height/1024.f)*hudScale;
     for(int i=0;i<8;i++) {
         int level=0; std::string caption;
         if(i<5) {

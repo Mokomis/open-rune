@@ -205,6 +205,7 @@ extern "C" JNIEXPORT void JNICALL Java_org_runeclassic_port_MainActivity_nativeM
     case 35: RuneVisualEffects::ScreenFlashes.store(value != 0); break;
     case 36: RuneVisualEffects::ClassicDeathMessages.store(value != 0); break;
     case 37: RuneVisualEffects::AutoPickup.store(value != 0); break;
+    case 38: RuneView::CameraDistance.store(std::clamp((int)value, 0, 3)); RuneView::CameraDistanceVersion.fetch_add(1); break;
     case 24: RuneGore::Enabled.store(value != 0); break;
     case 26: RuneBattleLaws::Campaign=uint32_t(value)&RuneBattleLaws::All&~RuneBattleLaws::CampaignLocked;break;
     case 25: RunePhysics::RequestedMode=std::clamp((int)value,0,2); break;

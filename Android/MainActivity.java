@@ -357,6 +357,7 @@ public class MainActivity extends SDLActivity implements RuneMenuView.Host, Rune
         if(changed.equals("initial")||changed.equals("aa"))nativeMenuSetting(1,options.get("aa"));
         if(changed.equals("initial")||changed.equals("fov"))nativeMenuSetting(11,options.get("fov"));
         if(changed.equals("initial")||changed.equals("wideView"))nativeMenuSetting(12,options.get("wideView"));
+        if(changed.equals("initial")||changed.equals("cameraDistance"))nativeMenuSetting(38,options.get("cameraDistance"));
         if(changed.equals("initial")||changed.equals("fps")||changed.equals("fpsManual"))nativeMenuSetting(2,options.frameTarget());
         if(changed.equals("refresh")||changed.equals("refreshManual"))getIntent().removeExtra("refresh");
         if(changed.equals("initial")||changed.equals("refresh")||changed.equals("refreshManual"))applyRefreshRate();

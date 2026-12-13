@@ -34,6 +34,7 @@ final class RuneSettings {
         add("pacing","Frame pacing","Synchronizes presentation with the display.",SWITCH,1);
         add("fov","Field of view","Base horizontal view at 4:3. Wider screens expand the sides automatically.",null,90);
         add("wideView","Widescreen framing","Automatic preserves vertical visibility as the screen gets wider.",new String[]{"Original","Automatic"},1);
+        add("cameraDistance","Camera distance","Saved third-person camera distance. Also adjustable live with L2 + D-pad Up/Down.",new String[]{"First-person","Close","Normal","Far"},2);
         add("bloom","Bloom & color","Subtle highlight glow and warmer color tuning.",new String[]{"Original","Enhanced"},1);
         add("cinematicPost","Cinematic post-processing","ACES filmic tone mapping, screen-space god rays, subtle vignette, and underwater caustics in Remastered lighting.",SWITCH,1);
         add("screenFlashes","Screen flashes","Color tint flashes when taking damage, picking up items, or using bloodlust (WinDrv.WindowsClient ScreenFlashes).",SWITCH,1);

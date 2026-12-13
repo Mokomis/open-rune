@@ -440,6 +440,11 @@ ExpressionValue Frame::Call(UFunction* func, UObject* instance, const ArrayView<
                 }
             }
         }
+        if ((func->Name == "CameraIn" || func->Name == "CameraOut") &&
+            engine->LaunchInfo.IsRune() && instance->HasProperty("CameraDist"))
+        {
+            RuneView::CameraDistance.store(RuneView::CameraDistanceModeFromUnits(instance->GetFloat("CameraDist")));
+        }
         RuneFinisher::AfterCall(func,instance,args,result);
         RunePhysics::AfterScriptCall(func,instance,args);
         RuneLeg::AfterScriptCall(func,instance,args);

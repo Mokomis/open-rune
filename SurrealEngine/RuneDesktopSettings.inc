@@ -12,6 +12,7 @@ add("fps","Frame rate target","Frame limit, independent of display refresh. Sele
 add("pacing","Frame pacing","Synchronizes presentation with the display.",{"Off","On"},1,0,1);
 add("fov","Field of view","Base horizontal view at 4:3. Wider screens expand the sides automatically.",{},90,70,120);
 add("wideView","Widescreen framing","Automatic preserves vertical visibility as the screen gets wider.",{"Original","Automatic"},1,0,1);
+add("cameraDistance","Camera distance","Saved third-person camera distance. Also adjustable live with [ / ], mouse wheel, or L2 + D-pad Up/Down.",{"First-person","Close","Normal","Far"},2,0,3);
 add("bloom","Bloom & color","Subtle highlight glow and warmer color tuning.",{"Original","Enhanced"},1,0,1);
 add("cinematicPost","Cinematic post-processing","ACES filmic tone mapping, screen-space god rays, subtle vignette, and underwater caustics in Remastered lighting.",{"Off","On"},1,0,1);
 add("screenFlashes","Screen flashes","Color tint flashes when taking damage, picking up items, or using bloodlust (WinDrv.WindowsClient ScreenFlashes).",{"Off","On"},1,0,1);
@@ -49,6 +50,7 @@ add("rumbleStrength","Rumble intensity","Scales both controller motors.",{},65,0
 add("combatImpact","Combat impact feel","Adds subtle camera kick and brief melee hitstop on confirmed hits and shield blocks. Multiplayer keeps hitstop off.",{"Off","Shake only","Full"},2,0,2);
 add("perfectParry","Perfect parry & riposte","Raising your shield just before a melee hit staggers the attacker and opens a brief riposte window (single-player).",{"Off","On"},1,0,1);
 add("hudStyle","Gameplay HUD","Choose the health, shield and power meters shown during play.",{"Original","Open Rune"},1,0,1);
+add("hudScale","HUD scale","Scales all Open Rune HUD elements together (50% to 200%).",{},100,50,200);
 add("language","Game language","Selects the language for Rune's in-game text and localized audio packages (requires matching game files, e.g. GOG German). Auto uses Language= from System/Rune.ini.",{"Auto (Rune.ini)","English (int)","Deutsch (det)","Français (frt)","Italiano (itt)","Español (est)","Русский (rut)"},0,0,6);
 add("counter","Show FPS","Displays engine FPS; actual display timing is measured separately.",{"Off","On"},1,0,1);
 add("networkDiagnostics","Network diagnostics","Multiplayer frame times, acknowledged round-trip time, snapshot gaps and transport timeouts. Timeouts are not a packet-loss measurement.",{"Off","On"},0,0,1);

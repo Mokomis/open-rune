@@ -2,11 +2,27 @@
 #include <algorithm>
 #include <atomic>
 #include <cmath>
+#include <cstdint>
 
 namespace RuneView {
 inline std::atomic<int> FieldOfView{90};
 inline std::atomic<bool> AutomaticAspect{true};
 inline std::atomic<float> AppliedFov{90.0f};
+// Persistent camera distance mode: 0 = First-person (0), 1 = Close (120), 2 = Normal (180), 3 = Far (240).
+inline std::atomic<int> CameraDistance{2};
+inline std::atomic<uint32_t> CameraDistanceVersion{1};
+inline float CameraDistanceUnits(int mode)
+{
+    static constexpr float kDistances[] = {0.0f, 120.0f, 180.0f, 240.0f};
+    return kDistances[std::clamp(mode, 0, 3)];
+}
+inline int CameraDistanceModeFromUnits(float dist)
+{
+    if (dist <= 60.0f) return 0;
+    if (dist <= 150.0f) return 1;
+    if (dist <= 210.0f) return 2;
+    return 3;
+}
 // True while a script owns the camera (cutscene: view target, camera actor, fixed camera,
 // Scripting state or a camera-takeover zone). Set by Engine each frame.
 inline std::atomic<bool> ScriptedCamera{false};

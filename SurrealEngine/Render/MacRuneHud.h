@@ -29,7 +29,8 @@ inline void draw(RenderSubsystem& render, int width, int height, const std::arra
                  const std::string& message, const std::string& counter, const std::string& score) {
     static std::array<Tile, 8> tiles;
     if (width <= 0 || height <= 0) return;
-    float scale = std::min(width / 1536.0f, height / 1024.0f);
+    float hudScale = std::clamp(RuneHud::ScalePercent.load(), 50, 200) / 100.0f;
+    float scale = std::min(width / 1536.0f, height / 1024.0f) * hudScale;
     for (int i = 0; i < 8; i++) {
         int level = 0;
         std::string caption;
