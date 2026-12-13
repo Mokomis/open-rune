@@ -35,7 +35,28 @@ final class RuneNpuPlugin {
 
     static Paths resolve(Context context) {
         File modelCache = new File(context.getFilesDir(), "npu");
-        // 1. Companion plugin APK (works on stock Android 12-15 targetSdk=35 without SELinux blocks)
+        // 1. Built-in NPU runtime bundled directly in Open Rune's APK
+        try {
+            String selfLibDir = context.getApplicationInfo().nativeLibraryDir;
+            if (selfLibDir != null && new File(selfLibDir, "libQnnHtp.so").isFile()) {
+                AssetManager am = context.getAssets();
+                String[] files = am.list("npu");
+                if (files != null && files.length > 0) {
+                    modelCache.mkdirs();
+                    for (String name : files) {
+                        extractAssetIfNeeded(am, "npu/" + name, new File(modelCache, name));
+                    }
+                }
+                if (new File(modelCache, "quicksrnet_medium_u8_v79_ctx_qnn.bin").isFile()) {
+                    Log.i(TAG, "Using bundled Hexagon NPU runtime: libDir=" + selfLibDir + " modelDir=" + modelCache.getAbsolutePath());
+                    return new Paths(selfLibDir, modelCache.getAbsolutePath(), "bundled", true);
+                }
+            }
+        } catch (Exception e) {
+            Log.w(TAG, "Bundled NPU check failed: " + e.toString());
+        }
+
+        // 2. Companion plugin APK (optional override)
         try {
             ApplicationInfo info = context.getPackageManager().getApplicationInfo(PLUGIN_PACKAGE, 0);
             String libDir = info.nativeLibraryDir;

@@ -21,6 +21,7 @@ p.add_argument('--keystore', type=Path, help='Existing Android signing key; neve
 p.add_argument('--discovery-runtime', type=Path, help='Prepared Bare Kit and HyperDHT Android bundle')
 p.add_argument('--validation-layer', type=Path, help='Optional arm64 Khronos validation library for development checks')
 p.add_argument('--turnip-driver', type=Path, help='Experimental app-local libvulkan_freedreno.so (requires AdrenoTools build)')
+p.add_argument('--npu-assets', type=Path, help='Directory containing Qualcomm QNN HTP libs and QuickSRNet model binaries to bundle into the APK')
 args = p.parse_args()
 if args.unsigned and args.keystore:
     p.error('--unsigned and --keystore are mutually exclusive')
@@ -75,6 +76,19 @@ if discovery_meta.get('gameProtocol') != native_protocol:
     raise RuntimeError('Rebuild discovery from this source tree: its bundle does not match the native game protocol.')
 stage_licenses(root, args.sdl_source, build, assets, discovery)
 shutil.copy2(discovery / 'discovery.bundle', assets / 'discovery.bundle')
+npu_libs = []
+if args.npu_assets:
+    npu_dir = args.npu_assets.resolve()
+    npu_out = assets / 'npu'
+    npu_out.mkdir(exist_ok=True)
+    for fname in ('libQnnHtpV79Skel.so', 'libQnnHtpV81Skel.so', 'quicksrnet_medium_u8_v79_ctx_qnn.bin', 'quicksrnet_medium_u8_v79_w_dq_6.bin', 'quicksrnet_medium_u8_v81_ctx_qnn.bin'):
+        src = npu_dir / fname
+        if src.is_file():
+            shutil.copy2(src, npu_out / fname)
+    for lname in ('libQnnHtp.so', 'libQnnHtpV79Stub.so', 'libQnnHtpV81Stub.so', 'libQnnSystem.so'):
+        src = npu_dir / lname
+        if src.is_file():
+            npu_libs.append(src)
 
 classes = out / 'classes'
 dex = out / 'dex'
@@ -126,6 +140,8 @@ with zipfile.ZipFile(unsigned, 'a', zipfile.ZIP_STORED) as archive:
         if args.strip:
             run([args.strip, '--strip-debug', staged])
         archive.write(staged, 'lib/arm64-v8a/' + library.name)
+    for npu_lib in npu_libs:
+        archive.write(npu_lib, 'lib/arm64-v8a/' + npu_lib.name)
 
 aligned = out / 'aligned.apk'
 run([tools / 'zipalign', '-P', '16', '-f', '4', unsigned, aligned])
