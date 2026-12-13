@@ -206,6 +206,7 @@ extern "C" JNIEXPORT void JNICALL Java_org_runeclassic_port_MainActivity_nativeM
     case 36: RuneVisualEffects::ClassicDeathMessages.store(value != 0); break;
     case 37: RuneVisualEffects::AutoPickup.store(value != 0); break;
     case 38: RuneView::CameraDistance.store(std::clamp((int)value, 0, 3)); RuneView::CameraDistanceVersion.fetch_add(1); break;
+    case 39: RuneVisualEffects::HexagonNpuEnabled.store(value != 0); break;
     case 24: RuneGore::Enabled.store(value != 0); break;
     case 26: RuneBattleLaws::Campaign=uint32_t(value)&RuneBattleLaws::All&~RuneBattleLaws::CampaignLocked;break;
     case 25: RunePhysics::RequestedMode=std::clamp((int)value,0,2); break;
@@ -220,6 +221,28 @@ extern "C" JNIEXPORT void JNICALL Java_org_runeclassic_port_MainActivity_nativeM
     case 14: RuneDualWield::Enabled.store(value != 0); break;
     case 7: RuneMenu::Difficulty.store(std::clamp((int)value,-2,3)); break;
     }
+}
+extern "C" JNIEXPORT void JNICALL Java_org_runeclassic_port_MainActivity_nativeSetNpuPaths(JNIEnv* env, jclass, jstring libDir, jstring modelDir)
+{
+    std::string lib, model;
+    if (libDir) { if (const char* s = env->GetStringUTFChars(libDir, nullptr)) { lib = s; env->ReleaseStringUTFChars(libDir, s); } }
+    if (modelDir) { if (const char* s = env->GetStringUTFChars(modelDir, nullptr)) { model = s; env->ReleaseStringUTFChars(modelDir, s); } }
+    std::lock_guard<std::mutex> lk(RuneVisualEffects::HexagonNpuPathMutex);
+    RuneVisualEffects::HexagonNpuLibDir = lib;
+    RuneVisualEffects::HexagonNpuModelDir = model;
+}
+extern "C" JNIEXPORT jboolean JNICALL Java_org_runeclassic_port_MainActivity_nativeNpuActive(JNIEnv*, jclass)
+{
+    return RuneVisualEffects::HexagonNpuActive.load(std::memory_order_relaxed) ? JNI_TRUE : JNI_FALSE;
+}
+extern "C" JNIEXPORT jfloat JNICALL Java_org_runeclassic_port_MainActivity_nativeNpuLastMs(JNIEnv*, jclass)
+{
+    return RuneVisualEffects::HexagonNpuLastMs.load(std::memory_order_relaxed);
+}
+extern "C" JNIEXPORT jstring JNICALL Java_org_runeclassic_port_MainActivity_nativeNpuStatus(JNIEnv* env, jclass)
+{
+    std::lock_guard<std::mutex> lk(RuneVisualEffects::HexagonNpuPathMutex);
+    return env->NewStringUTF(RuneVisualEffects::HexagonNpuStatus.c_str());
 }
 extern "C" JNIEXPORT jint JNICALL Java_org_runeclassic_port_MainActivity_nativeBloodlustMoves(JNIEnv*,jclass) {return RuneCombat::Ready.load()?RuneBloodlust::ReadyMask.load():0;}
 extern "C" JNIEXPORT jstring JNICALL Java_org_runeclassic_port_MainActivity_nativeHudSnapshot(JNIEnv* env, jclass, jfloatArray output)

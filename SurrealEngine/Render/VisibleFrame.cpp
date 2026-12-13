@@ -112,17 +112,25 @@ void VisibleFrame::SetupSceneFrame(const mat4& worldToView)
 	float RFX2 = 2.0f * RProjZ / Frame.FX;
 	float RFY2 = 2.0f * RProjZ * Aspect / Frame.FY;
 	Frame.Projection = mat4::frustum(-RProjZ, RProjZ, -Aspect * RProjZ, Aspect * RProjZ, 1.0f, 32768.0f, handedness::left, clipzrange::zero_positive_w);
-	if (!ShadowView && PortalDepth == 0 && Device && RuneVisualEffects::TaaEnabled.load(std::memory_order_relaxed) && !RuneMenu::Open.load(std::memory_order_relaxed))
+	if (!ShadowView && PortalDepth == 0 && Device && RuneVisualEffects::TaaEnabled.load(std::memory_order_relaxed) && !RuneVisualEffects::HexagonNpuActive.load(std::memory_order_relaxed) && !RuneMenu::Open.load(std::memory_order_relaxed))
 	{
-		Device->SetTaaViewProj(Frame.Projection * Frame.WorldToView);
 		static uint32_t taaPhase = 0;
-		static const float haltonX[8] = { 0.5f, 0.25f, 0.75f, 0.125f, 0.625f, 0.375f, 0.875f, 0.0625f };
-		static const float haltonY[8] = { 0.333333f, 0.666667f, 0.111111f, 0.444444f, 0.777778f, 0.222222f, 0.555556f, 0.888889f };
-		const uint32_t idx = (taaPhase++) & 7u;
+		static const float haltonX[16] = {
+			0.5f, 0.25f, 0.75f, 0.125f, 0.625f, 0.375f, 0.875f, 0.0625f,
+			0.5625f, 0.3125f, 0.8125f, 0.1875f, 0.6875f, 0.4375f, 0.9375f, 0.03125f
+		};
+		static const float haltonY[16] = {
+			0.333333f, 0.666667f, 0.111111f, 0.444444f, 0.777778f, 0.222222f, 0.555556f, 0.888889f,
+			0.037037f, 0.370370f, 0.703704f, 0.148148f, 0.481481f, 0.814815f, 0.259259f, 0.592593f
+		};
+		const uint32_t idx = (taaPhase++) & 15u;
 		const float rw = std::max(1.0f, Frame.FX * Device->ResolutionScale);
 		const float rh = std::max(1.0f, Frame.FY * Device->ResolutionScale);
-		Frame.Projection[8] += (haltonX[idx] - 0.5f) * (2.0f / rw);
-		Frame.Projection[9] += (haltonY[idx] - 0.5f) * (2.0f / rh);
+		const float jx = (haltonX[idx] - 0.5f);
+		const float jy = (haltonY[idx] - 0.5f);
+		Device->SetTaaViewProj(Frame.Projection * Frame.WorldToView, vec2(jx / rw, jy / rh));
+		Frame.Projection[8] += jx * (2.0f / rw);
+		Frame.Projection[9] += jy * (2.0f / rh);
 	}
 }
 

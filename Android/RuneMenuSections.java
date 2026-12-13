@@ -23,7 +23,7 @@ final class RuneMenuSections {
     static String subtitle(String page){switch(page){
     case "display":return "Render scale, upscaling, anti-aliasing, FPS & refresh";
     case "camera":return "FOV angle, camera distance, and automatic widescreen framing";
-    case "lighting":return "Remastered lighting, ambient occlusion, dynamic shadows, TAA";
+    case "lighting":return "Remastered lighting, ambient occlusion, dynamic shadows";
     case "textures":return "WIP 2x/4x texture packs, filtering, material maps, detail";
     case "effects":return "Selective HDR bloom, water caustics, snow & Nordic rain, gore";
     case "volume":return "Master, music, and sound effects levels";
@@ -45,9 +45,9 @@ final class RuneMenuSections {
     case "diagnostics":return "Optional network troubleshooting counters";
     default:return "Open Rune info, licenses, and developer tools";}}
     static String[] keys(String page){switch(page){
-    case "display":return new String[]{"graphicsPreset","resolution","scalingMethod","aa","fps","refresh","pacing","fpsManual","refreshManual"};
+    case "display":return new String[]{"graphicsPreset","resolution","scalingMethod","taa","aa","fps","refresh","pacing","fpsManual","refreshManual"};
     case "camera":return new String[]{"fov","wideView","cameraDistance"};
-    case "lighting":return new String[]{"pixelLighting","materialLighting","environmentProbes","volumetricFog","ssgi","reflections","ambientOcclusion","shadowLights","taa"};
+    case "lighting":return new String[]{"pixelLighting","materialLighting","environmentProbes","volumetricFog","ssgi","reflections","ambientOcclusion","shadowLights"};
     case "textures":return new String[]{"texturePack","filter","materialMaps","detail","depth"};
     case "effects":return new String[]{"bloom","cinematicPost","screenFlashes","sharp","shadow","fireEffects","smoothAnimation","gore","snow","water"};
     case "volume":return new String[]{"master","music","effects"};

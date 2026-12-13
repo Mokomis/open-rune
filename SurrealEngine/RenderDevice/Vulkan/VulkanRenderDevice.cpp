@@ -1,6 +1,7 @@
 
 #include "Precomp.h"
 #include "VulkanRenderDevice.h"
+#include "HexagonNpuUpscaler.h"
 #include "Math/hsb.h"
 #include "ShaderOptimizationDefaults.h"
 #include "RenderDevice/VisualComparison.h"
@@ -80,6 +81,16 @@ VulkanRenderDevice::VulkanRenderDevice(Widget* InViewport)
 		auto deviceBuilder = VulkanDeviceBuilder();
 		deviceBuilder.OptionalDescriptorIndexing();
 		deviceBuilder.OptionalRayQuery();
+#ifdef __ANDROID__
+		deviceBuilder.OptionalExtension("VK_KHR_external_memory");
+		deviceBuilder.OptionalExtension("VK_KHR_dedicated_allocation");
+		deviceBuilder.OptionalExtension("VK_KHR_get_memory_requirements2");
+		deviceBuilder.OptionalExtension("VK_KHR_sampler_ycbcr_conversion");
+		deviceBuilder.OptionalExtension("VK_KHR_bind_memory2");
+		deviceBuilder.OptionalExtension("VK_KHR_maintenance1");
+		deviceBuilder.OptionalExtension("VK_EXT_queue_family_foreign");
+		deviceBuilder.OptionalExtension("VK_ANDROID_external_memory_android_hardware_buffer");
+#endif
 		deviceBuilder.Surface(surface);
 		deviceBuilder.SelectDevice(VkDeviceIndex);
 		Device = deviceBuilder.Create(surface->Instance);
@@ -206,6 +217,7 @@ VulkanRenderDevice::VulkanRenderDevice(Widget* InViewport)
 		ProfileSceneStores = commandline->HasArg("", "--frame-benchmark");
 		RenderPasses.reset(new RenderPassManager(this));
 		Framebuffers.reset(new FramebufferManager(this));
+		HexagonNpu = std::make_unique<HexagonNpuUpscaler>(this);
         CreateShadowPass();
 
 		const auto& props = Device->PhysicalDevice.Properties.Properties;
@@ -273,6 +285,7 @@ VulkanRenderDevice::~VulkanRenderDevice()
 	if (Device)
 		vkDeviceWaitIdle(Device->device);
 
+	HexagonNpu.reset();
 	WaterFramebuffer.reset(); WaterColorView.reset(); WaterDepthView.reset(); WaterHitView.reset();
     WaterColor.reset(); WaterDepth.reset(); WaterHit.reset();
     ShadowFramebuffer.reset(); ShadowPipeline.Pipeline.reset();
@@ -2572,8 +2585,9 @@ void VulkanRenderDevice::ComputeBlurSamples(int sampleCount, float blurAmount, f
 	}
 }
 
-void VulkanRenderDevice::SetTaaViewProj(const mat4& currVP)
+void VulkanRenderDevice::SetTaaViewProj(const mat4& currVP, const vec2& jitterUV)
 {
+	TaaJitterUV = jitterUV;
 	auto invertMat4 = [](const mat4& m) -> mat4 {
 		float inv[16];
 		inv[0] = m[5]*m[10]*m[15] - m[5]*m[11]*m[14] - m[9]*m[6]*m[15] + m[9]*m[7]*m[14] + m[13]*m[6]*m[11] - m[13]*m[7]*m[10];
@@ -2665,6 +2679,60 @@ PresentPushConstants VulkanRenderDevice::GetPresentPushConstants()
         {
             fx.LightPosRadius[i] = vec4(0.0f);
             fx.LightColorStr[i] = vec4(0.0f);
+        }
+        // Populate per-actor screen-space motion vectors for moving meshes (Tier 2 SGSR v2).
+        int actorCount = 0;
+        if (allowTaa && RuneVisualEffects::TaaEnabled.load() && !IsOrtho && !RuneMenu::Open.load() && engine && engine->Level)
+        {
+            std::unordered_map<UActor*, vec3> nextActorPos;
+            struct MovingCand { float dist2; vec4 box; vec4 velDepth; };
+            std::vector<MovingCand> moving;
+            moving.reserve(24);
+            for (UActor* a : engine->Level->Actors)
+            {
+                if (!a || a->bDeleteMe() || a->bHidden() || !a->Mesh()) continue;
+                vec3 currPos = a->Location();
+                nextActorPos[a] = currPos;
+                auto it = PrevActorPos.find(a);
+                if (it == PrevActorPos.end() || !TaaHistoryValid) continue;
+                vec3 prevPos = it->second;
+                vec3 d = currPos - prevPos;
+                if (dot(d, d) < 0.04f) continue; // static actor
+                vec4 currClip = TaaCurrViewProj * vec4(currPos, 1.0f);
+                vec4 prevClip = TaaPrevViewProj * vec4(prevPos, 1.0f);
+                if (currClip.w <= 8.0f || prevClip.w <= 8.0f) continue;
+                vec2 currUV = vec2(currClip.x / currClip.w, currClip.y / currClip.w) * 0.5f + vec2(0.5f);
+                vec2 prevUV = vec2(prevClip.x / prevClip.w, prevClip.y / prevClip.w) * 0.5f + vec2(0.5f);
+                float rad = std::max(a->CollisionRadius(), 24.0f) * 1.35f;
+                float ht = std::max(a->CollisionHeight(), 36.0f) * 1.25f;
+                float halfU = std::clamp((rad * 1.35f) / std::max(currClip.w, 16.0f), 0.02f, 0.45f);
+                float halfV = std::clamp((ht * 1.35f) / std::max(currClip.w, 16.0f), 0.03f, 0.55f);
+                vec4 box(currUV.x - halfU, currUV.y - halfV, currUV.x + halfU, currUV.y + halfV);
+                if (box.z < 0.0f || box.x > 1.0f || box.w < 0.0f || box.y > 1.0f) continue;
+                float dMin = std::max(1.0f, currClip.w - rad * 1.8f);
+                float dMax = currClip.w + rad * 1.8f;
+                vec3 camD = currPos - CurrentLightingCamera;
+                moving.push_back({ dot(camD, camD), box, vec4(prevUV.x - currUV.x, prevUV.y - currUV.y, dMin, dMax) });
+            }
+            PrevActorPos.swap(nextActorPos);
+            if (moving.size() > 16)
+                std::partial_sort(moving.begin(), moving.begin() + 16, moving.end(), [](const MovingCand& a, const MovingCand& b) { return a.dist2 < b.dist2; });
+            actorCount = std::min<int>((int)moving.size(), 16);
+            for (int i = 0; i < actorCount; ++i)
+            {
+                fx.ActorBox[i] = moving[i].box;
+                fx.ActorVelDepth[i] = moving[i].velDepth;
+            }
+        }
+        else if (!TaaHistoryValid)
+        {
+            PrevActorPos.clear();
+        }
+        fx.JitterAndMeta = vec4(TaaJitterUV.x, TaaJitterUV.y, (float)actorCount, TaaHistoryValid ? 1.0f : 0.0f);
+        for (int i = actorCount; i < 16; ++i)
+        {
+            fx.ActorBox[i] = vec4(0.0f);
+            fx.ActorVelDepth[i] = vec4(0.0f);
         }
         fx.SunDirColor = (wantVolumetric && OutdoorSkyVisible) ? vec4(normalize(vec3(0.35f, -0.45f, 0.82f)), 0.85f) : vec4(0.0f);
     }
@@ -2861,6 +2929,82 @@ void VulkanRenderDevice::DrawPresentTexture(int width, int height)
 
 	auto cmdbuffer = Commands->GetDrawCommands();
 
+	static const bool allowTaa = commandline->GetArgInt("", "--render-taa", 1) != 0;
+	bool useHexagonNpu = false;
+	if (HexagonNpu && !IsOrtho && !RuneMenu::Open.load() && Textures->Scene &&
+		HexagonNpu->EnsureReady(Textures->Scene->Width, Textures->Scene->Height, Commands->SwapChain->Width(), Commands->SwapChain->Height()))
+	{
+		const int writeSlot = NpuFrameIndex % 3;
+		const int readSlot = (NpuFrameIndex + 1) % 3; // (N - 2) % 3
+		HexagonNpu->RecordPrepass(cmdbuffer, Textures->Scene->PPImage[0].get(), Textures->Scene->PPImageView[0].get(), writeSlot);
+		if (HexagonNpu->HasCompletedOutput())
+		{
+			HexagonNpu->RecordPostpass(cmdbuffer, readSlot);
+			HexagonNpu->SetPendingFrameSlots(writeSlot, readSlot);
+			pushconstants.TaaBlend = -0.30f; // Full-res post-NPU RCAS sharpening (0.30)
+			pushconstants.Upscale = 0;
+			useHexagonNpu = true;
+		}
+		else
+		{
+			HexagonNpu->SetPendingFrameSlots(writeSlot, -1);
+		}
+		NpuFrameIndex++;
+	}
+	else if (HexagonNpu)
+	{
+		HexagonNpu->SetPendingFrameSlots(-1, -1);
+	}
+
+	const bool useSgsr2 = !useHexagonNpu && allowTaa && RuneVisualEffects::TaaEnabled.load() && !IsOrtho && !RuneMenu::Open.load()
+		&& Textures->Scene && Textures->Scene->SgsrHistory[0] && Textures->Scene->SgsrHistory[1]
+		&& Framebuffers->SgsrHistoryFB[0] && RenderPasses->Sgsr2.Pipeline[0];
+
+	int activeSgsrSlot = SgsrPingPong & 1;
+	if (useSgsr2)
+	{
+		auto* dstHistory = Textures->Scene->SgsrHistory[activeSgsrSlot].get();
+		PipelineBarrier()
+			.AddImage(dstHistory, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, VK_ACCESS_SHADER_READ_BIT, VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT)
+			.Execute(cmdbuffer, VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT, VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT);
+
+		VkViewport sgsrVp = {};
+		sgsrVp.x = 0.0f;
+		sgsrVp.y = 0.0f;
+		sgsrVp.width = (float)Textures->Scene->SgsrWidth;
+		sgsrVp.height = (float)Textures->Scene->SgsrHeight;
+		sgsrVp.minDepth = 0.0f;
+		sgsrVp.maxDepth = 1.0f;
+		VkRect2D sgsrScissor = {};
+		sgsrScissor.extent.width = Textures->Scene->SgsrWidth;
+		sgsrScissor.extent.height = Textures->Scene->SgsrHeight;
+
+		PresentPushConstants sgsrPC = pushconstants;
+		sgsrPC.TaaBlend = ResolutionScale < 1.0f ? 0.80f : 0.62f;
+
+		RenderPassBegin()
+			.RenderPass(RenderPasses->Postprocess.RenderPass.get())
+			.Framebuffer(Framebuffers->SgsrHistoryFB[activeSgsrSlot].get())
+			.RenderArea(0, 0, Textures->Scene->SgsrWidth, Textures->Scene->SgsrHeight)
+			.AddClearColor(0.0f, 0.0f, 0.0f, 0.0f)
+			.Execute(cmdbuffer);
+		cmdbuffer->setViewport(0, 1, &sgsrVp);
+		cmdbuffer->setScissor(0, 1, &sgsrScissor);
+		cmdbuffer->bindPipeline(VK_PIPELINE_BIND_POINT_GRAPHICS, RenderPasses->Sgsr2.Pipeline[Textures->Scene->SceneSamples > VK_SAMPLE_COUNT_1_BIT ? 1 : 0].get());
+		cmdbuffer->bindDescriptorSet(VK_PIPELINE_BIND_POINT_GRAPHICS, RenderPasses->Present.PipelineLayout.get(), 0, DescriptorSets->GetSgsr2ResolveSet(activeSgsrSlot));
+		cmdbuffer->pushConstants(RenderPasses->Present.PipelineLayout.get(), VK_SHADER_STAGE_FRAGMENT_BIT, 0, sizeof(PresentPushConstants), &sgsrPC);
+		cmdbuffer->draw(6, 1, 0, 0);
+		cmdbuffer->endRenderPass();
+
+		PipelineBarrier()
+			.AddImage(dstHistory, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT, VK_ACCESS_SHADER_READ_BIT)
+			.Execute(cmdbuffer, VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT, VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT);
+
+		// Signal Present.frag to apply full-res post-temporal RCAS sharpening (0.32) on SgsrHistory.
+		pushconstants.TaaBlend = -0.32f;
+		pushconstants.Upscale = 0;
+	}
+
 	PipelineBarrier()
 		.AddImage(Commands->SwapChain->GetImage(Commands->PresentImageIndex), VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, 0, VK_ACCESS_COLOR_ATTACHMENT_READ_BIT | VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT)
 		.Execute(cmdbuffer, VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT);
@@ -2874,7 +3018,9 @@ void VulkanRenderDevice::DrawPresentTexture(int width, int height)
 	cmdbuffer->setViewport(0, 1, &viewport);
 	cmdbuffer->setScissor(0, 1, &scissor);
 	cmdbuffer->bindPipeline(VK_PIPELINE_BIND_POINT_GRAPHICS, RenderPasses->Present.Pipeline[presentShader + (pushconstants.AmbientOcclusion > 0.0f ? (Textures->Scene->SceneSamples > VK_SAMPLE_COUNT_1_BIT ? 32 : 16) : 0)].get());
-	cmdbuffer->bindDescriptorSet(VK_PIPELINE_BIND_POINT_GRAPHICS, RenderPasses->Present.PipelineLayout.get(), 0, DescriptorSets->GetPresentSet());
+	VulkanDescriptorSet* presentDesc = useHexagonNpu ? HexagonNpu->GetPresentDescriptorSet()
+		: (useSgsr2 ? DescriptorSets->GetSgsr2PresentSet(activeSgsrSlot) : DescriptorSets->GetPresentSet());
+	cmdbuffer->bindDescriptorSet(VK_PIPELINE_BIND_POINT_GRAPHICS, RenderPasses->Present.PipelineLayout.get(), 0, presentDesc);
 	cmdbuffer->pushConstants(RenderPasses->Present.PipelineLayout.get(), VK_SHADER_STAGE_FRAGMENT_BIT, 0, sizeof(PresentPushConstants), &pushconstants);
 	cmdbuffer->draw(6, 1, 0, 0);
 	cmdbuffer->endRenderPass();
@@ -2883,26 +3029,10 @@ void VulkanRenderDevice::DrawPresentTexture(int width, int height)
 		.AddImage(Commands->SwapChain->GetImage(Commands->PresentImageIndex), VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, VK_IMAGE_LAYOUT_PRESENT_SRC_KHR, VK_ACCESS_COLOR_ATTACHMENT_READ_BIT | VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT, 0)
 		.Execute(cmdbuffer, VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT, VK_PIPELINE_STAGE_ALL_COMMANDS_BIT);
 
-	static const bool allowTaa = commandline->GetArgInt("", "--render-taa", 1) != 0;
-	const bool captureTaa = allowTaa && RuneVisualEffects::TaaEnabled.load() && !IsOrtho && !RuneMenu::Open.load() && (WorldFeatures & 512) != 0 && RuneVisualEffects::CinematicPost.load();
-	if (captureTaa && Textures->Scene && Textures->Scene->PPImage[0] && Textures->Scene->PPImage[1])
+	if (useSgsr2)
 	{
-		auto* srcImg = Textures->Scene->PPImage[0].get();
-		auto* dstImg = Textures->Scene->PPImage[1].get();
-		PipelineBarrier()
-			.AddImage(srcImg, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, VK_ACCESS_SHADER_READ_BIT, VK_ACCESS_TRANSFER_READ_BIT)
-			.AddImage(dstImg, VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 0, VK_ACCESS_TRANSFER_WRITE_BIT)
-			.Execute(cmdbuffer, VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT, VK_PIPELINE_STAGE_TRANSFER_BIT);
-		VkImageCopy region = {};
-		region.srcSubresource = { VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1 };
-		region.dstSubresource = { VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1 };
-		region.extent = { (uint32_t)srcImg->width, (uint32_t)srcImg->height, 1 };
-		cmdbuffer->copyImage(srcImg->image, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, dstImg->image, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);
-		PipelineBarrier()
-			.AddImage(srcImg, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, VK_ACCESS_TRANSFER_READ_BIT, VK_ACCESS_SHADER_READ_BIT)
-			.AddImage(dstImg, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, VK_ACCESS_TRANSFER_WRITE_BIT, VK_ACCESS_SHADER_READ_BIT)
-			.Execute(cmdbuffer, VK_PIPELINE_STAGE_TRANSFER_BIT, VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT);
 		TaaHistoryValid = true;
+		SgsrPingPong ^= 1;
 	}
 	else
 	{

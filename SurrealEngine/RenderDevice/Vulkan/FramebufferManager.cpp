@@ -58,6 +58,16 @@ void FramebufferManager::CreateSceneFramebuffer()
 		.AddAttachment(renderer->Textures->Scene->AoImageView.get())
 		.DebugName("AoFB")
 		.Create(renderer->Device.get());
+
+	for (int i = 0; i < 2; i++)
+	{
+		SgsrHistoryFB[i] = FramebufferBuilder()
+			.RenderPass(renderer->RenderPasses->Postprocess.RenderPass.get())
+			.Size(renderer->Textures->Scene->SgsrWidth, renderer->Textures->Scene->SgsrHeight)
+			.AddAttachment(renderer->Textures->Scene->SgsrHistoryView[i].get())
+			.DebugName(i == 0 ? "SgsrHistoryFB0" : "SgsrHistoryFB1")
+			.Create(renderer->Device.get());
+	}
 }
 
 void FramebufferManager::DestroySceneFramebuffer()
@@ -71,7 +81,10 @@ void FramebufferManager::DestroySceneFramebuffer()
 	}
 
 	for (int i = 0; i < 2; i++)
+	{
 		PPImageFB[i].reset();
+		SgsrHistoryFB[i].reset();
+	}
 	AoFB.reset();
 }
 

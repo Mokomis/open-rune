@@ -157,7 +157,11 @@ inline bool Draw(VisibleFrame* frame,UActor* actor,RuneParticles::ArrayView& par
         vec3 color;uint32_t flags=PF_Highlighted;
         if(kind==Metal){color=vec3(1.f,.65f,.18f);flags=PF_Translucent;}
         else if(kind==Wood)color=vec3(.28f,.14f,.055f);
-        else if(kind==Stone)color=vec3(.32f,.29f,.24f);
+        else if(kind==Stone){
+            static const NameString noSpark("HitNoSpark");
+            if(actor->Tag()!=noSpark && (index&1)==0){color=vec3(1.f,.68f,.20f);flags=PF_Translucent;trail=std::max(trail,radius*3.2f);}
+            else color=actor->Tag()==noSpark?vec3(.28f,.14f,.055f):vec3(.32f,.29f,.24f);
+        }
         else color=kind==GreenBlood?vec3(.04f,.22f,.025f):vec3(.28f,.009f,.005f);
         Quad(frame,texture,p,side*radius,up*trail,color,opacity,flags);
     }

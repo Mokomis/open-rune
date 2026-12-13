@@ -33,6 +33,7 @@ public:
 	void CreatePostprocessRenderPass();
 	void CreateBloomPipeline();
 	void CreateSsaoPipeline();
+	void CreateSgsr2Pipeline();
 
 	PipelineState* GetPipeline(uint32_t polyflags, bool water = false, bool cameraFade = false);
 	PipelineState* GetEndFlashPipeline();
@@ -82,6 +83,11 @@ public:
 		std::unique_ptr<VulkanPipelineLayout> PipelineLayout;
 		std::unique_ptr<VulkanPipeline> Pipeline[2];
 	} Ssao;
+
+	struct
+	{
+		std::unique_ptr<VulkanPipeline> Pipeline[2];
+	} Sgsr2;
 
 	struct
 	{

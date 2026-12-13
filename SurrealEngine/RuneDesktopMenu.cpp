@@ -809,7 +809,7 @@ void State::draw(){
        game->quit=true;
       },"Change files & quit");
      });
-     wrap(402,424,"Open Rune · SurrealEngine fork. Requires your original Rune game files (Steam Rune Classic or GOG Rune Gold). Original assets remain the property of their owners.",650,26,6);
+     wrap(402,424,"Open Rune · SurrealEngine fork. Requires your original Rune game files (Steam Rune Classic or GOG Rune Gold). Original assets remain the property of their owners. Upscaling credits: Qualcomm SGSR v2 & QNN, AMD FidelityFX RCAS, Winlator-NeuralScale.",650,26,6);
     }
     if(!keys.empty())button("restore",{382,912,300,64},"Reset this section",[this]{ask("Reset only the controls in this section? Other settings and layouts are kept.",[this]{for(auto& k:category(tab))if(!hostControlled(k)){auto& option=get(k);option.value=option.initial;}comparing=false;apply();save();});});
    }
@@ -955,7 +955,7 @@ float LookScale(){if(!state)return 1;const float values[]={.4f,.7f,1,1.4f,2};ret
 bool InvertLook(){return state&&state->v("invert");}
 std::string StatusText(const Engine& game){
  if(!Enabled(game)||!state->v("counter")||RuneMenu::Open)return {};
- auto d=game.window->GetRenderDevice();return "FPS "+std::to_string((int)std::round(VisualComparison::EngineFps.load()))+"  |  "+(d->UpscaleSGSR?"Software ":"Native ")+std::to_string((int)std::round(d->ResolutionScale*100))+"%";
+ auto d=game.window->GetRenderDevice();bool sgsr2=RuneVisualEffects::TaaEnabled&&d->VisualEnhanced;std::string mode=d->UpscaleSGSR?(sgsr2?"SGSR v2 ":"Software "):(sgsr2?"Native + SGSR v2 ":"Native ");return "FPS "+std::to_string((int)std::round(VisualComparison::EngineFps.load()))+"  |  "+mode+std::to_string((int)std::round(d->ResolutionScale*100))+"%";
 }
 bool DeathOverlay(const Engine& game,bool& hovered){
  if(!Enabled(game)||RuneMenu::Open||!RuneMenu::PlayerDead)return false;

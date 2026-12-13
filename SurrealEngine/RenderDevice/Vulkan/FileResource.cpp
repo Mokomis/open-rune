@@ -1323,6 +1323,9 @@ std::string FileResource::readAllText(const std::string& filename)
 				vec4 volLightPosRadius[8];
 				vec4 volLightColorStr[8];
 				vec4 sunDirColor;
+				vec4 jitterAndMeta;
+				vec4 actorBox[16];
+				vec4 actorVelDepth[16];
 			};
 			layout(location = 0) in vec2 texCoord;
 			layout(location = 0) out vec4 outColor;
@@ -1750,6 +1753,30 @@ std::string FileResource::readAllText(const std::string& filename)
 				return baseColor;
 			}
 
+			vec3 rcasSharpen(vec2 uv, float strength)
+			{
+				vec2 fullPx = 1.0 / max(vec2(textureSize(texSampler, 0)), vec2(1.0));
+				vec2 lo = fullPx * 0.5, hi = vec2(1.0) - fullPx * 0.5;
+				vec3 c = texture(texSampler, clamp(uv, lo, hi)).rgb;
+				vec3 n = texture(texSampler, clamp(uv + vec2(0.0, -fullPx.y), lo, hi)).rgb;
+				vec3 s = texture(texSampler, clamp(uv + vec2(0.0,  fullPx.y), lo, hi)).rgb;
+				vec3 e = texture(texSampler, clamp(uv + vec2( fullPx.x, 0.0), lo, hi)).rgb;
+				vec3 w = texture(texSampler, clamp(uv + vec2(-fullPx.x, 0.0), lo, hi)).rgb;
+				vec3 mn = min(c, min(min(n, s), min(e, w)));
+				vec3 mx = max(c, max(max(n, s), max(e, w)));
+				float cL = dot(c, vec3(0.299, 0.587, 0.114));
+				float nL = dot(n, vec3(0.299, 0.587, 0.114));
+				float sL = dot(s, vec3(0.299, 0.587, 0.114));
+				float eL = dot(e, vec3(0.299, 0.587, 0.114));
+				float wL = dot(w, vec3(0.299, 0.587, 0.114));
+				float minL = min(cL, min(min(nL, sL), min(eL, wL)));
+				float maxL = max(cL, max(max(nL, sL), max(eL, wL)));
+				float amp = clamp(min(minL, 2.0 - maxL) / max(maxL, 1e-4), 0.0, 1.0);
+				float wSharp = -strength * 0.25 * sqrt(amp);
+				vec3 sharp = (c + (n + s + e + w) * wSharp) / max(1.0 + 4.0 * wSharp, 1e-4);
+				return clamp(sharp, mn, mx);
+			}
+
 			void main()
 			{
 				vec3 coord = vec3(texCoord, 1.0);
@@ -1764,8 +1791,11 @@ std::string FileResource::readAllText(const std::string& filename)
                                      sin(texCoord.x*19.0-t*1.1)+.3*sin(texCoord.x*41.0+t*.9));
                     sampleCoord=clamp(sampleCoord+ripple*SourceSize.xy*(SourceSize.w/1080.0)*6.0*mask,SourceSize.xy*.5,vec2(1)-SourceSize.xy*.5);
                 }
-				vec3 color = Upscale != 0 ? upscaleSGSR(sampleCoord) : adaptiveSharpen(sampleCoord);
-				color = applySmaa(sampleCoord, color);
+				vec3 color = (TaaBlend < -0.001)
+					? rcasSharpen(sampleCoord, -TaaBlend)
+					: (Upscale != 0 ? upscaleSGSR(sampleCoord) : adaptiveSharpen(sampleCoord));
+				if (TaaBlend >= -0.001)
+					color = applySmaa(sampleCoord, color);
 				if (effectStrengths.x > 0.001 || effectStrengths.y > 0.001 || effectStrengths.z > 0.001)
 				{
 					float fxDepth = sceneDepth(ivec2(sampleCoord * SourceSize.zw));
@@ -1954,6 +1984,213 @@ std::string FileResource::readAllText(const std::string& filename)
 					textureOffset(texSampler, texCoord, ivec2(0, 3)) * SampleWeights5 +
 					textureOffset(texSampler, texCoord, ivec2(0,-3)) * SampleWeights6;
 			#endif
+			}
+		)";
+	}
+	else if (filename == "shaders/Sgsr2Resolve.frag")
+	{
+		return R"(
+			layout(push_constant) uniform PresentPushConstants
+			{
+				float Contrast;
+				float Saturation;
+				float Brightness;
+				float HdrScale;
+				vec4 GammaCorrection;
+				vec4 TextureRow0;
+				vec4 TextureRow1;
+				vec4 SourceSize;
+				int Upscale;
+				float AdaptiveSharpness;
+				float ShadowLift;
+				float AmbientOcclusion;
+				int AmbientSamples;
+				float TaaBlend;
+				float SmaaStrength;
+				int HalfResAo;
+				vec4 Underwater;
+			};
+
+			layout(binding = 0) uniform sampler2D texSampler;
+			layout(binding = 1) uniform sampler2D texDither;
+			#ifdef DEPTH_MULTISAMPLED
+			layout(binding = 2) uniform sampler2DMS texDepth;
+			#else
+			layout(binding = 2) uniform sampler2D texDepth;
+			#endif
+			layout(binding = 3) uniform sampler2D taaHistory;
+			layout(binding = 4) uniform sampler2D texAo;
+			layout(std140, binding = 5) uniform PresentEffectsUBO
+			{
+				mat4 reprojectMatrix;
+				mat4 invViewProj;
+				mat4 viewProj;
+				vec4 cameraPosAndTime;
+				vec4 effectStrengths;
+				vec4 volLightPosRadius[8];
+				vec4 volLightColorStr[8];
+				vec4 sunDirColor;
+				vec4 jitterAndMeta;
+				vec4 actorBox[16];
+				vec4 actorVelDepth[16];
+			};
+			layout(location = 0) in vec2 texCoord;
+			layout(location = 0) out vec4 outColor;
+		)" + std::string(SGSRShader) + R"(
+			float sceneDepth(ivec2 pixel)
+			{
+				#ifdef DEPTH_MULTISAMPLED
+				pixel = clamp(pixel, ivec2(0), textureSize(texDepth) - ivec2(1));
+				#else
+				pixel = clamp(pixel, ivec2(0), textureSize(texDepth, 0) - ivec2(1));
+				#endif
+				return texelFetch(texDepth, pixel, 0).r;
+			}
+
+			float viewDistance(float depth)
+			{
+				return 1.0 / max(1.0000305 - (depth - 0.1) / 0.9, 0.000031);
+			}
+
+			vec3 rgbToYCoCg(vec3 c)
+			{
+				return vec3(
+					 0.25 * c.r + 0.5 * c.g + 0.25 * c.b,
+					 0.50 * c.r             - 0.50 * c.b,
+					-0.25 * c.r + 0.5 * c.g - 0.25 * c.b
+				);
+			}
+
+			vec3 yCoCgToRgb(vec3 y)
+			{
+				return clamp(vec3(
+					y.x + y.y - y.z,
+					y.x       + y.z,
+					y.x - y.y - y.z
+				), vec3(0.0), vec3(64.0));
+			}
+
+			// 5-tap Catmull-Rom bicubic filter for sharp multi-frame temporal history sampling.
+			vec3 sampleHistoryCatmullRom(vec2 uv)
+			{
+				vec2 texSize = vec2(textureSize(taaHistory, 0));
+				vec2 invSize = 1.0 / max(texSize, vec2(1.0));
+				vec2 samplePos = uv * texSize;
+				vec2 texPos1 = floor(samplePos - 0.5) + 0.5;
+				vec2 f = samplePos - texPos1;
+				vec2 w0 = f * (-0.5 + f * (1.0 - 0.5 * f));
+				vec2 w1 = 1.0 + f * f * (-2.5 + 1.5 * f);
+				vec2 w2 = f * (0.5 + f * (2.0 - 1.5 * f));
+				vec2 w3 = f * f * (-0.5 + 0.5 * f);
+				vec2 w12 = w1 + w2;
+				vec2 offset12 = w2 / max(w12, vec2(1e-5));
+				vec2 texPos0 = clamp((texPos1 - 1.0) * invSize, invSize * 0.5, vec2(1.0) - invSize * 0.5);
+				vec2 texPos3 = clamp((texPos1 + 2.0) * invSize, invSize * 0.5, vec2(1.0) - invSize * 0.5);
+				vec2 texPos12 = clamp((texPos1 + offset12) * invSize, invSize * 0.5, vec2(1.0) - invSize * 0.5);
+				vec3 result = vec3(0.0);
+				result += texture(taaHistory, vec2(texPos12.x, texPos0.y)).rgb * (w12.x * w0.y);
+				result += texture(taaHistory, vec2(texPos0.x, texPos12.y)).rgb * (w0.x * w12.y);
+				result += texture(taaHistory, vec2(texPos12.x, texPos12.y)).rgb * (w12.x * w12.y);
+				result += texture(taaHistory, vec2(texPos3.x, texPos12.y)).rgb * (w3.x * w12.y);
+				result += texture(taaHistory, vec2(texPos12.x, texPos3.y)).rgb * (w12.x * w3.y);
+				float weightSum = w12.x * w0.y + w0.x * w12.y + w12.x * w12.y + w3.x * w12.y + w12.x * w3.y;
+				return max(result / max(weightSum, 1e-5), vec3(0.0));
+			}
+
+			void main()
+			{
+				vec2 px = SourceSize.xy;
+				vec2 lo = px * 0.5, hi = vec2(1.0) - px * 0.5;
+				vec2 unjitteredUV = clamp(texCoord - jitterAndMeta.xy, lo, hi);
+				vec3 curr = Upscale != 0 ? upscaleSGSR(unjitteredUV) : texture(texSampler, unjitteredUV).rgb;
+
+				// 3x3 closest-depth dilation so silhouette edges reproject with foreground velocity.
+				ivec2 centerPx = ivec2(texCoord * SourceSize.zw);
+				float bestDepth = sceneDepth(centerPx);
+				ivec2 bestOffset = ivec2(0);
+				for (int dy = -1; dy <= 1; ++dy)
+				{
+					for (int dx = -1; dx <= 1; ++dx)
+					{
+						if (dx == 0 && dy == 0) continue;
+						float d = sceneDepth(centerPx + ivec2(dx, dy));
+						if (d < bestDepth)
+						{
+							bestDepth = d;
+							bestOffset = ivec2(dx, dy);
+						}
+					}
+				}
+				float currDist = viewDistance(bestDepth);
+				if (jitterAndMeta.w < 0.5 || TaaBlend <= 0.001)
+				{
+					outColor = vec4(curr, currDist);
+					return;
+				}
+
+				vec2 bestUV = clamp(texCoord + vec2(bestOffset) * px, lo, hi);
+				float ndcZ = clamp((bestDepth - 0.1) / 0.9, 0.0, 1.0);
+				vec4 prevClip = reprojectMatrix * vec4(bestUV * 2.0 - 1.0, ndcZ, 1.0);
+				vec2 prevUV = prevClip.w > 1e-5 ? ((prevClip.xy / prevClip.w) * 0.5 + 0.5) : texCoord;
+				bool validPrev = prevClip.w > 1e-5 && prevUV.x >= 0.0 && prevUV.x <= 1.0 && prevUV.y >= 0.0 && prevUV.y <= 1.0;
+
+				// Per-actor screen-space motion vector override for moving Vikings, Ragnar, and weapons.
+				bool isDynamic = false;
+				int actorCount = int(jitterAndMeta.z + 0.5);
+				for (int i = 0; i < 16; ++i)
+				{
+					if (i >= actorCount) break;
+					vec4 box = actorBox[i];
+					if (texCoord.x >= box.x && texCoord.x <= box.z && texCoord.y >= box.y && texCoord.y <= box.w)
+					{
+						vec4 vd = actorVelDepth[i];
+						if (currDist >= vd.z && currDist <= vd.w)
+						{
+							prevUV = texCoord + vd.xy;
+							validPrev = prevUV.x >= 0.0 && prevUV.x <= 1.0 && prevUV.y >= 0.0 && prevUV.y <= 1.0;
+							isDynamic = true;
+							break;
+						}
+					}
+				}
+
+				if (!validPrev)
+				{
+					outColor = vec4(curr, currDist);
+					return;
+				}
+
+				// YCoCg 3x3 neighborhood variance bounds from current source frame.
+				vec3 m1 = vec3(0.0), m2 = vec3(0.0);
+				for (int dy = -1; dy <= 1; ++dy)
+				{
+					for (int dx = -1; dx <= 1; ++dx)
+					{
+						vec3 s = (dx == 0 && dy == 0) ? curr : texture(texSampler, clamp(unjitteredUV + vec2(dx, dy) * px, lo, hi)).rgb;
+						vec3 ycc = rgbToYCoCg(s);
+						m1 += ycc;
+						m2 += ycc * ycc;
+					}
+				}
+				vec3 mean = m1 * (1.0 / 9.0);
+				vec3 stddev = sqrt(max(m2 * (1.0 / 9.0) - mean * mean, vec3(0.0)));
+				float velPx = length((prevUV - texCoord) * vec2(textureSize(taaHistory, 0)));
+				float sigma = isDynamic ? 0.78 : mix(1.25, 0.85, smoothstep(1.0, 12.0, velPx));
+				vec3 minYcc = mean - stddev * sigma;
+				vec3 maxYcc = mean + stddev * sigma;
+
+				vec3 rawHist = sampleHistoryCatmullRom(prevUV);
+				vec3 histYcc = clamp(rgbToYCoCg(rawHist), minYcc, maxYcc);
+				vec3 hist = yCoCgToRgb(histYcc);
+
+				// Linearized depth disocclusion rejection (eliminates ghosting behind moving silhouettes).
+				float prevDist = texture(taaHistory, clamp(prevUV, vec2(0.001), vec2(0.999))).a;
+				float relDepthDiff = abs(currDist - prevDist) / max(currDist, 1.0);
+				float disocc = (prevDist > 0.5) ? (1.0 - smoothstep(0.06, 0.18, relDepthDiff)) : 0.0;
+				float velWeight = 1.0 - smoothstep(1.5, 20.0, velPx) * 0.50;
+				float maxAlpha = isDynamic ? 0.52 : 0.84;
+				float alpha = clamp(TaaBlend * disocc * velWeight, 0.0, maxAlpha);
+				outColor = vec4(mix(curr, hist, alpha), currDist);
 			}
 		)";
 	}

@@ -18,6 +18,7 @@
 #include "Engine.h"
 #include "VM/ScriptCall.h"
 #include "VM/Frame.h"
+#include "Render/VisibleRuneClash.h"
 #include "Packages/Engine/Resources/Mesh/USkelModel.h"
 
 UActor* UActor::Spawn(UClass* SpawnClass, std::optional<UActor*> SpawnOwner, std::optional<NameString> SpawnTag, std::optional<vec3> SpawnLocation, std::optional<Rotator> SpawnRotation)
@@ -62,6 +63,88 @@ UActor* UActor::Spawn(UClass* SpawnClass, std::optional<UActor*> SpawnOwner, std
 	actor->Brush() = nullptr;
 	actor->Location() = location;
 	actor->OldLocation() = location;
+	if (engine && engine->LaunchInfo.IsRune() && actor->RuneSpawnedDuringPlay)
+	{
+		static const NameString hitStoneName("HitStone"), hitMetalName("HitMetal"), hitWeaponName("HitWeapon"), sparkHitName("SparkSystemHit");
+		if (SpawnClass->Name == hitMetalName || SpawnClass->Name == hitWeaponName || SpawnClass->Name == sparkHitName ||
+			actor->IsA(hitMetalName) || actor->IsA(hitWeaponName) || actor->IsA(sparkHitName))
+		{
+			RuneClashPresentation::Record(location, 1, engine->TotalTime);
+		}
+		else if (SpawnClass->Name == hitStoneName || actor->IsA(hitStoneName))
+		{
+			bool shouldSpark = false;
+			if (XLevel() && XLevel()->Model)
+			{
+				auto classifyTexture = [](UTexture* tex) -> int {
+					if (!tex) return 0; // 0 = unknown, 1 = stone/metal, -1 = wood/soft
+					std::string soundInfo;
+					if (USound* hs = tex->HitSound()) soundInfo += hs->Name.ToString() + " ";
+					if (USound* fs = tex->FootstepSound()) soundInfo += fs->Name.ToString() + " ";
+					for (char& c : soundInfo) c = (char)std::tolower((unsigned char)c);
+					if (soundInfo.find("wood") != std::string::npos || soundInfo.find("dirt") != std::string::npos ||
+						soundInfo.find("snow") != std::string::npos || soundInfo.find("mud") != std::string::npos ||
+						soundInfo.find("water") != std::string::npos || soundInfo.find("flesh") != std::string::npos ||
+						soundInfo.find("grass") != std::string::npos)
+						return -1;
+					if (soundInfo.find("stone") != std::string::npos || soundInfo.find("rock") != std::string::npos ||
+						soundInfo.find("metal") != std::string::npos)
+						return 1;
+
+					std::string s = tex->Name.ToString();
+					if (tex->Outer()) s += " " + tex->Outer()->Name.ToString();
+					for (char& c : s) c = (char)std::tolower((unsigned char)c);
+					static const char* nonSpark[] = {
+						"wood", "oak", "pine", "plank", "beam", "timber", "log", "bark", "tree", "board",
+						"door", "crate", "barrel", "rafter", "dock", "ship", "boat", "dirt", "mud", "grass",
+						"snow", "ice", "sand", "cloth", "banner", "rug", "rope", "leaves", "foliage", "straw", "thatch"
+					};
+					for (const char* kw : nonSpark)
+						if (s.find(kw) != std::string::npos) return -1;
+
+					static const char* sparkKw[] = {
+						"stone", "rock", "brick", "brck", "cobble", "granite", "marble", "slate", "cliff", "cave",
+						"crypt", "tomb", "masonry", "wall", "floor", "flag", "tile", "slab", "pillar", "column",
+						"metal", "iron", "steel", "bronze", "copper", "gold", "brass", "grate", "chain", "gate", "anvil"
+					};
+					for (const char* kw : sparkKw)
+						if (s.find(kw) != std::string::npos) return 1;
+					return 0;
+				};
+
+				vec3 normal = Coords::Rotation(rotation).XAxis;
+				float nl = length(normal);
+				normal = nl > 0.01f ? (normal / nl) : vec3(0.0f, 0.0f, 1.0f);
+				CollisionHitList hits;
+				if (Instigator())
+				{
+					vec3 d = location - Instigator()->Location();
+					float dl = length(d);
+					if (dl > 1.0f)
+						hits = XLevel()->Collision.Trace(location - (d / dl) * 16.0f, location + (d / dl) * 28.0f, 0.0f, 0.0f, false, true, false);
+				}
+				if (hits.empty())
+					hits = XLevel()->Collision.Trace(location + normal * 10.0f, location - normal * 24.0f, 0.0f, 0.0f, false, true, false);
+				if (hits.empty())
+					hits = XLevel()->Collision.Trace(location - normal * 10.0f, location + normal * 24.0f, 0.0f, 0.0f, false, true, false);
+
+				for (const auto& hit : hits)
+				{
+					if (hit.Actor == Level() && hit.Node && hit.Node->Surf >= 0 && hit.Node->Surf < (int)XLevel()->Model->Surfaces.size())
+					{
+						const BspSurface& surface = XLevel()->Model->Surfaces[hit.Node->Surf];
+						int cls = classifyTexture(surface.Material);
+						shouldSpark = (cls == 1);
+						break;
+					}
+				}
+			}
+			if (shouldSpark)
+				RuneClashPresentation::Record(location, 1, engine->TotalTime);
+			else
+				actor->Tag() = NameString("HitNoSpark");
+		}
+	}
 	actor->Rotation() = rotation;
 	actor->Region().Zone = actor->Level();
 	actor->Index = (int)XLevel()->Actors.size();

@@ -102,6 +102,16 @@ ShaderManager::ShaderManager(VulkanRenderDevice* renderer) : renderer(renderer)
 		.AddSource("shaders/Ssao.frag", LoadShaderCode("shaders/Ssao.frag", "#define DEPTH_MULTISAMPLED\n"))
 		.Compile(renderer->Device.get());
 
+	Postprocess.FragmentSgsr2Shader[0] = GLSLCompiler()
+		.Type(ShaderType::Fragment)
+		.AddSource("shaders/Sgsr2Resolve.frag", LoadShaderCode("shaders/Sgsr2Resolve.frag"))
+		.Compile(renderer->Device.get());
+
+	Postprocess.FragmentSgsr2Shader[1] = GLSLCompiler()
+		.Type(ShaderType::Fragment)
+		.AddSource("shaders/Sgsr2Resolve.frag", LoadShaderCode("shaders/Sgsr2Resolve.frag", "#define DEPTH_MULTISAMPLED\n"))
+		.Compile(renderer->Device.get());
+
 	Bloom.Extract = GLSLCompiler()
 		.Type(ShaderType::Fragment)
 		.AddSource("shaders/BloomExtract.frag", LoadShaderCode("shaders/BloomExtract.frag"))

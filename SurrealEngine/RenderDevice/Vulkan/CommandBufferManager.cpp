@@ -1,6 +1,7 @@
 
 #include "Precomp.h"
 #include "CommandBufferManager.h"
+#include "HexagonNpuUpscaler.h"
 #include "VulkanRenderDevice.h"
 #include "Utils/CommandLine.h"
 #include "Utils/Logger.h"
@@ -86,6 +87,7 @@ void CommandBufferManager::SubmitCommands(bool present, int presentWidth, int pr
 	// frame in its alternate vertex/index/upload buffers. Shared scene images
 	// and descriptors therefore never have concurrent GPU users.
 	WaitForPending();
+	if (renderer->HexagonNpu) renderer->HexagonNpu->OnGpuIdleAfterWait();
 	renderer->DescriptorSets->UpdateBindlessSet();
 	auto profileStart = std::chrono::steady_clock::now();
 	renderer->Uploads->SubmitUploads();
@@ -190,6 +192,7 @@ void CommandBufferManager::SubmitCommands(bool present, int presentWidth, int pr
 		submit.AddWait(VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT, ImageAvailableSemaphore.get());
 		submit.AddSignal(RenderFinishedSemaphores[PresentImageIndex].get());
 	}
+	if (renderer->HexagonNpu) renderer->HexagonNpu->OnBeforeGpuSubmit();
 	submit.Execute(renderer->Device.get(), renderer->Device.get()->GraphicsQueue, RenderFinishedFence.get());
 	auto profileSubmit = std::chrono::steady_clock::now();
 

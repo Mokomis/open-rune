@@ -453,6 +453,8 @@ set(SURREALCOMMON_SOURCES
 	SurrealEngine/RenderDevice/Vulkan/FileResource.h
 	SurrealEngine/RenderDevice/Vulkan/FramebufferManager.cpp
 	SurrealEngine/RenderDevice/Vulkan/FramebufferManager.h
+	SurrealEngine/RenderDevice/Vulkan/HexagonNpuUpscaler.cpp
+	SurrealEngine/RenderDevice/Vulkan/HexagonNpuUpscaler.h
 	SurrealEngine/RenderDevice/Vulkan/RenderPassManager.cpp
 	SurrealEngine/RenderDevice/Vulkan/RenderPassManager.h
 	SurrealEngine/RenderDevice/Vulkan/SamplerManager.cpp

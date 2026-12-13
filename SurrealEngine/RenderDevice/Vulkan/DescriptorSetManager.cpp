@@ -264,12 +264,17 @@ void DescriptorSetManager::CreatePresentLayout()
 void DescriptorSetManager::CreatePresentSet()
 {
 	Present.Pool = DescriptorPoolBuilder()
-		.AddPoolSize(VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, 5)
-		.AddPoolSize(VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER, 1)
-		.MaxSets(1)
+		.AddPoolSize(VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, 25)
+		.AddPoolSize(VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER, 5)
+		.MaxSets(5)
 		.DebugName("PresentPool")
 		.Create(renderer->Device.get());
 	Present.Set = Present.Pool->allocate(Present.Layout.get());
+	for (int i = 0; i < 2; i++)
+	{
+		Present.Sgsr2ResolveSet[i] = Present.Pool->allocate(Present.Layout.get());
+		Present.Sgsr2PresentSet[i] = Present.Pool->allocate(Present.Layout.get());
+	}
 	Present.ReprojectBuffer = BufferBuilder()
 		.Usage(VK_BUFFER_USAGE_UNIFORM_BUFFER_BIT, VMA_MEMORY_USAGE_UNKNOWN, VMA_ALLOCATION_CREATE_DEDICATED_MEMORY_BIT | VMA_ALLOCATION_CREATE_MAPPED_BIT)
 		.MemoryType(VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT, VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT)
@@ -348,6 +353,26 @@ void DescriptorSetManager::UpdateFrameDescriptors()
 	write.AddCombinedImageSampler(Present.Set.get(), 4, textures->Scene->AoImageView.get(), samplers->PPLinearClamp.get(), VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL);
 	if (Present.ReprojectBuffer)
 		write.AddBuffer(Present.Set.get(), 5, VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER, Present.ReprojectBuffer.get());
+	for (int i = 0; i < 2; i++)
+	{
+		auto* rset = Present.Sgsr2ResolveSet[i].get();
+		write.AddCombinedImageSampler(rset, 0, textures->Scene->PPImageView[0].get(), samplers->PPLinearClamp.get(), VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL);
+		write.AddCombinedImageSampler(rset, 1, textures->DitherImageView.get(), samplers->PPNearestRepeat.get(), VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL);
+		write.AddCombinedImageSampler(rset, 2, textures->Scene->DepthBufferView.get(), samplers->PPLinearClamp.get(), VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL);
+		write.AddCombinedImageSampler(rset, 3, textures->Scene->SgsrHistoryView[i ^ 1].get(), samplers->PPLinearClamp.get(), VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL);
+		write.AddCombinedImageSampler(rset, 4, textures->Scene->AoImageView.get(), samplers->PPLinearClamp.get(), VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL);
+		if (Present.ReprojectBuffer)
+			write.AddBuffer(rset, 5, VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER, Present.ReprojectBuffer.get());
+
+		auto* pset = Present.Sgsr2PresentSet[i].get();
+		write.AddCombinedImageSampler(pset, 0, textures->Scene->SgsrHistoryView[i].get(), samplers->PPLinearClamp.get(), VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL);
+		write.AddCombinedImageSampler(pset, 1, textures->DitherImageView.get(), samplers->PPNearestRepeat.get(), VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL);
+		write.AddCombinedImageSampler(pset, 2, textures->Scene->DepthBufferView.get(), samplers->PPLinearClamp.get(), VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL);
+		write.AddCombinedImageSampler(pset, 3, textures->Scene->SgsrHistoryView[i].get(), samplers->PPLinearClamp.get(), VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL);
+		write.AddCombinedImageSampler(pset, 4, textures->Scene->AoImageView.get(), samplers->PPLinearClamp.get(), VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL);
+		if (Present.ReprojectBuffer)
+			write.AddBuffer(pset, 5, VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER, Present.ReprojectBuffer.get());
+	}
 	write.AddCombinedImageSampler(Ssao.Set.get(), 0, textures->Scene->DepthBufferView.get(), samplers->PPNearestRepeat.get(), VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL);
 	for (int level = 0; level < NumBloomLevels; level++)
 	{

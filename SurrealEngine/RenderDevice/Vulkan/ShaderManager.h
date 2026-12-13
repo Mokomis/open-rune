@@ -104,8 +104,11 @@ struct PresentEffectsUBO
 	vec4 LightPosRadius[8]; // xyz=world pos, w=invRadiusSq (0=unused)
 	vec4 LightColorStr[8];  // rgb=color, w=intensity
 	vec4 SunDirColor;       // xyz=sun dir, w=outdoor sun shaft strength
+	vec4 JitterAndMeta;     // xy=jitterUV, z=movingActorCount, w=historyValid
+	vec4 ActorBox[16];      // minU, minV, maxU, maxV
+	vec4 ActorVelDepth[16]; // velU (prevU-currU), velV (prevV-currV), linearDepthMin, linearDepthMax
 };
-static_assert(sizeof(PresentEffectsUBO) == 496, "PresentEffectsUBO std140 layout");
+static_assert(sizeof(PresentEffectsUBO) == 1024, "PresentEffectsUBO std140 layout");
 
 struct BloomPushConstants
 {
@@ -134,6 +137,7 @@ public:
 		std::vector<uint32_t> VertexShader;
 		std::vector<uint32_t> FragmentPresentShader[48];
 		std::vector<uint32_t> FragmentSsaoShader[2];
+		std::vector<uint32_t> FragmentSgsr2Shader[2];
 	} Postprocess;
 
 	struct

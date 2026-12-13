@@ -9,7 +9,11 @@
     <uses-feature android:name="android.hardware.gamepad" android:required="false" />
     <uses-feature android:glEsVersion="0x00030000" android:required="false" />
     <uses-feature android:name="android.hardware.vulkan.level" android:version="1" android:required="true" />
+    <queries>
+        <package android:name="org.runeclassic.port.npu" />
+    </queries>
     <application android:appCategory="game" android:label="Open Rune" android:icon="@mipmap/open_rune" android:roundIcon="@mipmap/open_rune" android:hasCode="true" android:debuggable="false" android:extractNativeLibs="true" android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen">
+        <uses-native-library android:name="libcdsprpc.so" android:required="false" />
         <service android:name=".RuneHostService" android:exported="false" android:process=":multiplayer_host" android:foregroundServiceType="specialUse">
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="User-started private multiplayer game server, kept running for connected players" />
         </service>

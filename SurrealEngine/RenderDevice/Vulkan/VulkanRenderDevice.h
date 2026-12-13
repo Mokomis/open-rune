@@ -19,6 +19,7 @@
 class CachedTexture;
 
 class CrestWater;
+class HexagonNpuUpscaler;
 
 class VulkanRenderDevice : public RenderDevice
 {
@@ -121,6 +122,8 @@ public:
 	std::unique_ptr<DescriptorSetManager> DescriptorSets;
 	std::unique_ptr<RenderPassManager> RenderPasses;
 	std::unique_ptr<FramebufferManager> Framebuffers;
+	std::unique_ptr<HexagonNpuUpscaler> HexagonNpu;
+	int NpuFrameIndex = 0;
 
 	int VkDeviceIndex = 0;
 	bool SupportsBindless = true;
@@ -138,12 +141,15 @@ public:
 
 	void DrawPresentTexture(int width, int height);
 	PresentPushConstants GetPresentPushConstants();
-	void SetTaaViewProj(const mat4& currVP) override;
+	void SetTaaViewProj(const mat4& currVP, const vec2& jitterUV = vec2(0.0f)) override;
 	void SetOutdoorSkyVisible(bool visible) override { OutdoorSkyVisible = visible; }
 	mat4 TaaPrevViewProj = mat4::identity();
 	mat4 TaaCurrViewProj = mat4::identity();
 	mat4 TaaInvViewProj = mat4::identity();
 	mat4 TaaReproject = mat4::identity();
+	vec2 TaaJitterUV = vec2(0.0f);
+	int SgsrPingPong = 0;
+	std::unordered_map<UActor*, vec3> PrevActorPos;
 	bool OutdoorSkyVisible = false;
 	bool RayQuerySupported = false;
 

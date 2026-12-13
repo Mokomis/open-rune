@@ -216,6 +216,11 @@ public class MainActivity extends SDLActivity implements RuneMenuView.Host, Rune
     private static native boolean nativePracticeArena();
     private static native int nativeSessionResult();
     static native void nativeMenuSetting(int id,int value);
+    static native void nativeSetNpuPaths(String libDir,String modelDir);
+    static native boolean nativeNpuActive();
+    static native float nativeNpuLastMs();
+    static native String nativeNpuStatus();
+    private boolean npuPathsResolved;
     private static native String nativeMenuMetadata();
     private static native int nativeMenuVolume(int kind);
     private static native boolean nativeMenuSession(int action,int slot);
@@ -390,6 +395,12 @@ public class MainActivity extends SDLActivity implements RuneMenuView.Host, Rune
         nativeMenuSetting(28,original?0:options.get("cinematicPost"));
         nativeMenuSetting(29,options.get("combatImpact"));
         nativeMenuSetting(30,original?0:options.get("taa"));
+        if(!npuPathsResolved&&options.get("scalingMethod")==2){
+            npuPathsResolved=true;
+            RuneNpuPlugin.Paths npu=RuneNpuPlugin.resolve(this);
+            nativeSetNpuPaths(npu.libDir,npu.modelDir);
+        }
+        nativeMenuSetting(39,(!original&&options.get("scalingMethod")==2)?1:0);
         nativeMenuSetting(31,options.get("perfectParry"));
         nativeMenuSetting(32,options.get("targetLock"));
         nativeMenuSetting(18,original?-2:options.get("snow")-1);
@@ -663,7 +674,7 @@ public class MainActivity extends SDLActivity implements RuneMenuView.Host, Rune
         return "Game target: "+options.frameTarget()+" FPS · Refresh: "+(request==0?"Automatic":request+" Hz")+"\nAndroid reports: "+report+(request!=0&&!refreshSupported(request)?"\nRequested rate unavailable; using Automatic":"");
     }
     private int renderPercent(){return new int[]{100,75,50,25}[options.get("resolution")];}
-    private int gsrMode(){return options.get("scalingMethod")==1?options.get("resolution"):0;}
+    private int gsrMode(){return options.get("scalingMethod")>=1?options.get("resolution"):0;}
     private int requestedSurfaceWidth,requestedSurfaceHeight;
     private void resizeGameSurface(){
         if(mSurface!=null)resizeGameSurface(mSurface);
@@ -687,14 +698,20 @@ public class MainActivity extends SDLActivity implements RuneMenuView.Host, Rune
         int ow=(int)((snapshot>>>30)&32767),oh=(int)((snapshot>>>45)&32767);
         int dw=mSurface.getWidth(),dh=mSurface.getHeight();
         boolean gsr=(snapshot&(1L<<60))!=0;
-        String method=gsr?"GSR":ow!=dw||oh!=dh?"Hardware Scaling":"Native";
+        boolean npuActive=nativeNpuActive()&&!options.comparing;
+        boolean sgsr2=options.get("taa")!=0&&!options.comparing;
+        String method=npuActive?String.format(Locale.US,"Hexagon NPU (%.1f ms)",nativeNpuLastMs()):(gsr?(sgsr2?"SGSR v2":"GSR"):ow!=dw||oh!=dh?"Hardware Scaling":"Native");
         String active=method+" · "+rw+"×"+rh;
-        if(!full)return (gsr?"Software":method.equals("Hardware Scaling")?"Hardware":"Native")+" "+(dw>0?Math.round(100f*rw/dw):renderPercent())+"%";
+        if(!full){
+            String label=npuActive?"Hexagon NPU":(gsr?(sgsr2?"SGSR v2":"Software"):method.equals("Hardware Scaling")?(sgsr2?"Hardware + SGSR v2":"Hardware"):(sgsr2?"Native + SGSR v2":"Native"));
+            return label+" "+(dw>0?Math.round(100f*rw/dw):renderPercent())+"%";
+        }
         int expectedW=Math.max(1,Math.round(dw*renderPercent()/100f));
         int expectedH=Math.max(1,Math.round(dh*renderPercent()/100f));
         boolean pending=rw!=expectedW||rh!=expectedH||gsr!=(gsrMode()!=0)||
             ow!=(options.get("scalingMethod")==0?expectedW:dw)||oh!=(options.get("scalingMethod")==0?expectedH:dh);
-        return (pending?"Applying selection…\n":"")+active+" → "+dw+"×"+dh+" display";
+        String npuLine = (options.get("scalingMethod") == 2 && !npuActive) ? ("\nNPU: " + nativeNpuStatus()) : "";
+        return (pending?"Applying selection…\n":"")+active+" → "+dw+"×"+dh+" display"+npuLine;
     }
     @Override protected org.libsdl.app.SDLSurface createSDLSurface(android.content.Context context) {
         org.libsdl.app.SDLSurface surface=new org.libsdl.app.SDLSurface(context) {

@@ -43,6 +43,12 @@ public:
 	int AoWidth = 0;
 	int AoHeight = 0;
 
+	// Full-resolution Tier 2 SGSR v2 ping-pong temporal history (RGB = HDR color, A = linear depth)
+	std::unique_ptr<VulkanImage> SgsrHistory[2];
+	std::unique_ptr<VulkanImageView> SgsrHistoryView[2];
+	int SgsrWidth = 0;
+	int SgsrHeight = 0;
+
 	// Size of the scene framebuffer
 	int Width = 0;
 	int Height = 0;

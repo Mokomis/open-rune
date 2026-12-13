@@ -22,6 +22,7 @@ public:
 	std::unique_ptr<VulkanFramebuffer> SceneFramebufferNoHit;
 	std::unique_ptr<VulkanFramebuffer> PPImageFB[2];
 	std::unique_ptr<VulkanFramebuffer> AoFB;
+	std::unique_ptr<VulkanFramebuffer> SgsrHistoryFB[2];
 
 	struct
 	{

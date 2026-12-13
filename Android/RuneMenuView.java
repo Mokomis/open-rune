@@ -825,7 +825,7 @@ final class RuneMenuView extends FrameLayout {
             button(p,"Licenses & notices",36,120,678,72,false,()->showNotices("licenses"));
             button(p,"Change game files (Steam / GOG)",36,210,678,72,false,()->confirm("Change game files","Select a different Rune Classic (Steam) or Rune Gold (GOG) folder? Your saves, settings, and texture packs will be kept.","Continue",host::changeGameFiles));
             button(p,"Developer tools",36,300,678,72,false,this::showDeveloper);
-            label(p,"Open Rune · SurrealEngine fork\nNative ARM64 · Vulkan\nRequires your original Rune game files (Steam or GOG).",36,410,678,170,24,MUTED,false);
+            label(p,"Open Rune · SurrealEngine fork\nNative ARM64 · Vulkan\nRequires your original Rune game files (Steam or GOG).\nUpscaling credits: Qualcomm SGSR v2 & QNN, AMD FidelityFX RCAS, Winlator-NeuralScale (Hexagon NPU AHB/QNN bridge).",36,410,678,240,22,MUTED,false);
         }
         footer(true);refresh();p.post(()->{if(rememberedFocus.getOrDefault(screen,"").isEmpty())focusFirstControl(p);});
         if(section.equals("campaign"))status.setText("Applies to a new campaign; saves retain their difficulty.");

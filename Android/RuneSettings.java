@@ -24,9 +24,9 @@ final class RuneSettings {
         prefs=p;
         add("graphicsPreset","Graphics preset","Quickly apply tuned video defaults for your device (Performance / Mali, Balanced / Mid-Range, High / Flagship, or Ultra). Changing individual video options switches this to Custom.",new String[]{"Custom","Performance (Mali)","Balanced (Mid-Range)","High (Flagship)","Ultra"},3);
         add("resolution","Rendering resolution","Percentage of display width and height. Lower values reduce GPU work.",new String[]{"Native (100%)","75%","50%","25%"},2);
-        add("scalingMethod","Scaling method","Hardware Scaling uses dedicated display hardware when available. Snapdragon GSR uses a software filter on the GPU. Android may fall back to GPU scaling. Native bypasses both.",new String[]{"Hardware Scaling","Snapdragon GSR"},0);
+        add("scalingMethod","Scaling method","Hardware Scaling uses dedicated display hardware. Snapdragon GSR runs Tier 2 SGSR v2 on the GPU. Hexagon NPU uses the optional QNN plugin (auto-falls back to SGSR v2 if unavailable).",new String[]{"Hardware Scaling","Snapdragon GSR","Hexagon NPU (Plugin)"},0);
         add("aa","Anti-aliasing","Smooths geometry edges. Higher MSAA levels require more GPU work.",new String[]{"Off","2× MSAA","4× MSAA"},2);
-        add("taa","Temporal anti-aliasing","Optional neighborhood-clamped temporal smoothing for static scenes. Off by default to avoid motion ghosting on fast melee swings.",SWITCH,0);
+        add("taa","Temporal upscaling (SGSR v2)","Full-resolution temporal super-resolution with 16-phase Halton jitter, per-actor motion vectors, Catmull-Rom history, depth disocclusion rejection, and RCAS sharpening.",SWITCH,1);
         add("fps","Frame rate target","Controls how many frames the game tries to produce each second. Separate from display refresh.",new String[]{"30 FPS","60 FPS","120 FPS","144 FPS","165 FPS","Custom…"},2);
         add("fpsManual","Custom FPS","",null,120);
         add("refresh","Refresh rate","Requests a supported display mode. Android may choose another rate.",new String[]{"Automatic","60 Hz","90 Hz","120 Hz","144 Hz","165 Hz","Custom…"},3);
@@ -197,6 +197,10 @@ final class RuneSettings {
         }
         if(key.equals("fireEffects")||key.equals("smoothAnimation")||key.equals("cinematicPost")||key.equals("snow")||key.equals("gore"))comparing=false;
         if(key.equals("bloom")||key.equals("sharp")||key.equals("filter")||key.equals("shadow")||key.equals("pixelLighting")||key.equals("detail")||key.equals("depth")||key.equals("environment")||key.equals("hrtf"))comparing=false;
+        if(key.equals("scalingMethod")&&item.value>=1){
+            Item taaItem=items.get("taa");
+            if(taaItem!=null&&taaItem.value!=1){taaItem.value=1;prefs.edit().putInt("menu.taa",1).apply();}
+        }
         if(key.equals("graphicsPreset")&&item.value>0&&!applyingPreset){
             applyGraphicsPreset(item.value);
             return;

@@ -60,6 +60,8 @@ public:
 
 	VulkanDescriptorSet* GetBindlessSet() { return Textures.BindlessSet.get(); }
 	VulkanDescriptorSet* GetPresentSet() { return Present.Set.get(); }
+	VulkanDescriptorSet* GetSgsr2ResolveSet(int idx) { return Present.Sgsr2ResolveSet[idx & 1].get(); }
+	VulkanDescriptorSet* GetSgsr2PresentSet(int idx) { return Present.Sgsr2PresentSet[idx & 1].get(); }
 	VulkanDescriptorSet* GetSsaoSet() { return Ssao.Set.get(); }
 	VulkanDescriptorSet* GetBloomPPImageSet() { return Bloom.PPImageSet.get(); }
 	VulkanDescriptorSet* GetBloomVTextureSet(int level) { return Bloom.VTextureSets[level].get(); }
@@ -74,6 +76,7 @@ public:
 	VulkanDescriptorSetLayout* GetTextureBindlessLayout() { return Textures.BindlessLayout.get(); }
 	VulkanDescriptorSetLayout* GetMeshLightLayout() { return MeshLightLayout.get(); }
 	VulkanDescriptorSetLayout* GetPresentLayout() { return Present.Layout.get(); }
+	VulkanBuffer* GetPresentReprojectBuffer() { return Present.ReprojectBuffer.get(); }
 	VulkanDescriptorSetLayout* GetSsaoLayout() { return Ssao.Layout.get(); }
 	VulkanDescriptorSetLayout* GetBloomLayout() { return Bloom.Layout.get(); }
 	PresentEffectsUBO* PresentEffectsData = nullptr;
@@ -134,6 +137,8 @@ private:
 		std::unique_ptr<VulkanDescriptorSetLayout> Layout;
 		std::unique_ptr<VulkanDescriptorPool> Pool;
 		std::unique_ptr<VulkanDescriptorSet> Set;
+		std::unique_ptr<VulkanDescriptorSet> Sgsr2ResolveSet[2];
+		std::unique_ptr<VulkanDescriptorSet> Sgsr2PresentSet[2];
 		std::unique_ptr<VulkanBuffer> ReprojectBuffer;
 	} Present;
 

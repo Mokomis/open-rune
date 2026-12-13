@@ -4,6 +4,7 @@
 #include "VulkanRenderDevice.h"
 #include "Utils/CommandLine.h"
 #include <surrealgpu/vulkanbuilders.h>
+#include <surrealgpu/vulkanswapchain.h>
 
 SceneTextures::SceneTextures(VulkanRenderDevice* renderer, int width, int height, int multisample) : Width(width), Height(height), Multisample(multisample)
 {
@@ -149,6 +150,30 @@ SceneTextures::SceneTextures(VulkanRenderDevice* renderer, int width, int height
 			.Create(renderer->Device.get());
 	}
 
+	// Full-resolution SGSR v2 temporal history ping-pong (RGB = HDR color, A = linear depth)
+	float invScale = (renderer->ResolutionScale > 0.05f && renderer->ResolutionScale < 1.0f) ? (1.0f / renderer->ResolutionScale) : 1.0f;
+	int swapW = (renderer->Commands && renderer->Commands->SwapChain && renderer->Commands->SwapChain->Width() > 0)
+		? renderer->Commands->SwapChain->Width() : (int)std::lround(width * invScale);
+	int swapH = (renderer->Commands && renderer->Commands->SwapChain && renderer->Commands->SwapChain->Height() > 0)
+		? renderer->Commands->SwapChain->Height() : (int)std::lround(height * invScale);
+	SgsrWidth = std::max(width, swapW);
+	SgsrHeight = std::max(height, swapH);
+	for (int i = 0; i < 2; i++)
+	{
+		SgsrHistory[i] = ImageBuilder()
+			.Size(SgsrWidth, SgsrHeight)
+			.Samples(VK_SAMPLE_COUNT_1_BIT)
+			.Format(renderer->SceneColorFormat)
+			.Usage(VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT)
+			.DebugName(i == 0 ? "SgsrHistory0" : "SgsrHistory1")
+			.Create(renderer->Device.get());
+
+		SgsrHistoryView[i] = ImageViewBuilder()
+			.Image(SgsrHistory[i].get(), renderer->SceneColorFormat, VK_IMAGE_ASPECT_COLOR_BIT)
+			.DebugName(i == 0 ? "SgsrHistoryView0" : "SgsrHistoryView1")
+			.Create(renderer->Device.get());
+	}
+
 	PipelineBarrier barrier;
 
 	barrier.AddImage(
@@ -208,6 +233,17 @@ SceneTextures::SceneTextures(VulkanRenderDevice* renderer, int width, int height
 		0,
 		VK_ACCESS_SHADER_READ_BIT,
 		VK_IMAGE_ASPECT_COLOR_BIT);
+
+	for (int i = 0; i < 2; i++)
+	{
+		barrier.AddImage(
+			SgsrHistory[i].get(),
+			VK_IMAGE_LAYOUT_UNDEFINED,
+			VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,
+			0,
+			VK_ACCESS_SHADER_READ_BIT,
+			VK_IMAGE_ASPECT_COLOR_BIT);
+	}
 
 	barrier.Execute(
 		renderer->Commands->GetDrawCommands(),
