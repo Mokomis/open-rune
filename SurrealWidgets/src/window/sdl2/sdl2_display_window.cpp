@@ -7,6 +7,23 @@
 #include <SDL2/SDL_syswm.h>
 #endif
 
+#ifdef OPENRUNE_APPLE_MOBILE
+void SDL2AttachWindowToScene(SDL_Window* window); // sdl2_uikit_scene.mm
+void SDL2SyncWindowSize(SDL_Window* window);      // sdl2_uikit_scene.mm
+#endif
+
+// Divisor from SDL window coordinates to logical units. Desktop SDL2 reports pixels here (hence the
+// DPI scale); UIKit reports points, which already are logical units.
+static double WindowCoordinateScale(const SDL2DisplayWindow* window)
+{
+#ifdef OPENRUNE_APPLE_MOBILE
+	(void)window;
+	return 1.0;
+#else
+	return window->GetDpiScale();
+#endif
+}
+
 Uint32 SDL2DisplayWindow::PaintEventNumber = 0xffffffff;
 bool SDL2DisplayWindow::ExitRunLoop;
 std::unordered_map<int, SDL2DisplayWindow*> SDL2DisplayWindow::WindowList;
@@ -14,6 +31,11 @@ std::unordered_map<int, SDL2DisplayWindow*> SDL2DisplayWindow::WindowList;
 SDL2DisplayWindow::SDL2DisplayWindow(DisplayWindowHost* windowHost, WidgetType type, SDL2DisplayWindow* owner, RenderAPI renderAPI, double uiscale) : WindowHost(windowHost), UIScale(uiscale)
 {
 	unsigned int flags = SDL_WINDOW_HIDDEN | SDL_WINDOW_RESIZABLE /*| SDL_WINDOW_ALLOW_HIGHDPI*/;
+#ifdef OPENRUNE_APPLE_MOBILE
+	// Render at the real panel resolution (4K on an Apple TV 4K, Retina on iPhone/iPad); the
+	// game's render-scale setting trades it for speed.
+	flags |= SDL_WINDOW_ALLOW_HIGHDPI;
+#endif
 	if (renderAPI == RenderAPI::Vulkan)
 		flags |= SDL_WINDOW_VULKAN;
 	else if (renderAPI == RenderAPI::OpenGL)
@@ -37,6 +59,9 @@ SDL2DisplayWindow::SDL2DisplayWindow(DisplayWindowHost* windowHost, WidgetType t
 		if (result != 0)
 			throw std::runtime_error(std::string("Unable to create SDL window:") + SDL_GetError());
 	}
+#ifdef OPENRUNE_APPLE_MOBILE
+	SDL2AttachWindowToScene(Handle.window);
+#endif
 
 	WindowList[SDL_GetWindowID(Handle.window)] = this;
 }
@@ -113,14 +138,15 @@ void SDL2DisplayWindow::SetWindowIcon(const std::vector<std::shared_ptr<Image>>&
 
 void SDL2DisplayWindow::SetClientFrame(const Rect& box)
 {
-#ifdef __ANDROID__
-	// Android owns the SurfaceView size. SDL_SetWindowSize would replace its
-	// cached dimensions without resizing the actual native surface.
+#if defined(__ANDROID__) || defined(OPENRUNE_APPLE_MOBILE)
+	// Android owns the SurfaceView size, and UIKit always sizes the window to its scene.
+	// SDL_SetWindowSize would replace SDL's cached dimensions without resizing the actual
+	// surface; on iOS touches are then mapped into that wrong size and miss their buttons.
 	return;
 #endif
 	// Is there a way to set both in one call?
 
-	double uiscale = GetDpiScale();
+	double uiscale = WindowCoordinateScale(this);
 	int x = (int)std::round(box.x * uiscale);
 	int y = (int)std::round(box.y * uiscale);
 	int w = (int)std::round(box.width * uiscale);
@@ -139,6 +165,9 @@ void SDL2DisplayWindow::ShowFullscreen()
 {
 	SDL_ShowWindow(Handle.window);
 	SDL_SetWindowFullscreen(Handle.window, SDL_WINDOW_FULLSCREEN_DESKTOP);
+#ifdef OPENRUNE_APPLE_MOBILE
+	SDL2SyncWindowSize(Handle.window);
+#endif
 	isFullscreen = true;
 }
 
@@ -158,6 +187,9 @@ void SDL2DisplayWindow::ShowNormal()
 {
 	SDL_ShowWindow(Handle.window);
 	SDL_SetWindowFullscreen(Handle.window, 0);
+#ifdef OPENRUNE_APPLE_MOBILE
+	SDL2SyncWindowSize(Handle.window);
+#endif
 	isFullscreen = false;
 }
 
@@ -260,7 +292,7 @@ Rect SDL2DisplayWindow::GetClientFrame() const
 	int y = 0;
 	int w = 0;
 	int h = 0;
-	double uiscale = GetDpiScale();
+	double uiscale = WindowCoordinateScale(this);
 	SDL_GetWindowPosition(Handle.window, &x, &y);
 	SDL_GetWindowSize(Handle.window, &w, &h);
 	return Rect::xywh(x / uiscale, y / uiscale, w / uiscale, h / uiscale);
@@ -270,7 +302,7 @@ Point SDL2DisplayWindow::MapFromGlobal(const Point& pos) const
 {
 	int x = 0;
 	int y = 0;
-	double uiscale = GetDpiScale();
+	double uiscale = WindowCoordinateScale(this);
 	SDL_GetWindowPosition(Handle.window, &x, &y);
 	return Point(pos.x - x / uiscale, pos.y - y / uiscale);
 }
@@ -279,7 +311,7 @@ Point SDL2DisplayWindow::MapToGlobal(const Point& pos) const
 {
 	int x = 0;
 	int y = 0;
-	double uiscale = GetDpiScale();
+	double uiscale = WindowCoordinateScale(this);
 	SDL_GetWindowPosition(Handle.window, &x, &y);
 	return Point(pos.x + x / uiscale, pos.y + y / uiscale);
 }
@@ -288,7 +320,7 @@ Size SDL2DisplayWindow::GetClientSize() const
 {
 	int w = 0;
 	int h = 0;
-	double uiscale = GetDpiScale();
+	double uiscale = WindowCoordinateScale(this);
 	SDL_GetWindowSize(Handle.window, &w, &h);
 	return Size(w / uiscale, h / uiscale);
 }
@@ -321,6 +353,14 @@ int SDL2DisplayWindow::GetPixelHeight() const
 
 double SDL2DisplayWindow::GetDpiScale() const
 {
+#ifdef OPENRUNE_APPLE_MOBILE
+	// Pixels per point (2 on Retina and on a 4K Apple TV): window sizes are in points.
+	int w = 0, h = 0, pw = 0, ph = 0;
+	SDL_GetWindowSize(Handle.window, &w, &h);
+	SDL_Vulkan_GetDrawableSize(Handle.window, &pw, &ph);
+	if (w > 0 && pw > 0)
+		return double(pw) / double(w);
+#endif
 	// SDL2 doesn't really support this properly. SDL_GetDisplayDPI returns the wrong information according to the docs.
 	// We currently cheat by asking X11 directly. See the SDL2DisplayBackend constructor.
 	return UIScale;
@@ -526,8 +566,11 @@ void SDL2DisplayWindow::DispatchEvent(const SDL_Event& event)
 	case SDL_MOUSEBUTTONDOWN:      window->OnMouseButtonDown(event.button);  break;
 	case SDL_MOUSEWHEEL:           window->OnMouseWheel     (event.wheel);   break;
 	case SDL_MOUSEMOTION:          window->OnMouseMotion    (event.motion);  break;
+#ifndef OPENRUNE_APPLE_MOBILE
+	// Open Rune on tvOS/iOS polls the controller in its in-game menu layer instead.
 	case SDL_CONTROLLERBUTTONUP:   window->OnJoyButtonUp    (event.cbutton); break;
 	case SDL_CONTROLLERBUTTONDOWN: window->OnJoyButtonDown  (event.cbutton); break;
+#endif
 	default:
 		if (event.type == PaintEventNumber) window->OnPaintEvent();
 	}
@@ -535,6 +578,12 @@ void SDL2DisplayWindow::DispatchEvent(const SDL_Event& event)
 
 void SDL2DisplayWindow::OnWindowEvent(const SDL_WindowEvent& event)
 {
+#ifdef OPENRUNE_APPLE_MOBILE
+	// Coming back from the background SDL restores the window and re-applies fullscreen, which
+	// resets its cached size to the screen's portrait desktop mode; resync it with the real window.
+	if (event.event == SDL_WINDOWEVENT_RESTORED || event.event == SDL_WINDOWEVENT_SHOWN || event.event == SDL_WINDOWEVENT_FOCUS_GAINED)
+		SDL2SyncWindowSize(Handle.window);
+#endif
 	switch (event.event)
 	{
 		case SDL_WINDOWEVENT_CLOSE:
@@ -633,7 +682,7 @@ void SDL2DisplayWindow::OnMouseWheel(const SDL_MouseWheelEvent& event)
 {
 	int x = 0, y = 0;
 	SDL_GetMouseState(&x, &y);
-	double uiscale = GetDpiScale();
+	double uiscale = WindowCoordinateScale(this);
 	Point mousepos(x / uiscale, y / uiscale);
 
 	if (event.y > 0)

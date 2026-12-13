@@ -34,6 +34,69 @@ if(ANDROID)
 	set(ALSOFT_UTILS OFF CACHE BOOL "" FORCE)
 endif()
 
+# tvOS / iOS personal builds: SDL2 (UIKit) + embedded MoltenVK framework, game files in the bundle.
+# MoltenVK must stay a separate image: volk's global vk* function pointers share their names with
+# MoltenVK's exported vk* functions, so a static link silently merges them.
+# Configure with -DCMAKE_SYSTEM_NAME=tvOS (or iOS); see Apple/README.md.
+set(OPENRUNE_APPLE_MOBILE OFF)
+if(CMAKE_SYSTEM_NAME STREQUAL "tvOS" OR CMAKE_SYSTEM_NAME STREQUAL "iOS")
+	set(OPENRUNE_APPLE_MOBILE ON)
+	add_compile_definitions(OPENRUNE_APPLE_MOBILE=1)
+	# Skip for cutscenes (touch button, Siri Remote Select, pad A): plays the cutscene fast to its
+	# end, including scenes the original marks uninterruptible. Off keeps the original behaviour.
+	option(OPENRUNE_CUTSCENE_SKIP "Offer a Skip (fast-forward) for cutscenes on Apple TV / iPhone / iPad" OFF)
+	if(OPENRUNE_CUTSCENE_SKIP)
+		add_compile_definitions(OPENRUNE_CUTSCENE_SKIP=1)
+	endif()
+	set(OPENRUNE_APPLE_SDL_SOURCE "" CACHE PATH "SDL2 source directory for tvOS/iOS")
+	set(OPENRUNE_MOLTENVK_XCFRAMEWORK "" CACHE PATH "MoltenVK/dynamic/MoltenVK.xcframework from the MoltenVK-all release")
+	# Default: Apple/GameData in this checkout (git-ignored). See Apple/README.md, "Game files".
+	set(OPENRUNE_GAME_DIR "${CMAKE_CURRENT_SOURCE_DIR}/Apple/GameData" CACHE PATH "Your Rune game files (System, Maps, Meshes, Music, Sounds, Textures); packaged inside the app")
+	set(OPENRUNE_BUNDLE_ID "local.openrune.game" CACHE STRING "Bundle identifier (must be unique for your signing team)")
+	if(NOT EXISTS "${OPENRUNE_APPLE_SDL_SOURCE}/CMakeLists.txt")
+		message(FATAL_ERROR "Set OPENRUNE_APPLE_SDL_SOURCE to an SDL2 source checkout")
+	endif()
+	if(NOT EXISTS "${OPENRUNE_MOLTENVK_XCFRAMEWORK}/Info.plist")
+		message(FATAL_ERROR "Set OPENRUNE_MOLTENVK_XCFRAMEWORK to MoltenVK/dynamic/MoltenVK.xcframework")
+	endif()
+	set(SDL_TEST OFF CACHE BOOL "" FORCE)
+	set(SDL_SHARED OFF CACHE BOOL "" FORCE)
+	set(SDL_STATIC ON CACHE BOOL "" FORCE)
+	add_subdirectory("${OPENRUNE_APPLE_SDL_SOURCE}" "${CMAKE_BINARY_DIR}/SDL2")
+	file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/apple-includes")
+	file(CREATE_LINK "${OPENRUNE_APPLE_SDL_SOURCE}/include" "${CMAKE_BINARY_DIR}/apple-includes/SDL2" SYMBOLIC COPY_ON_ERROR)
+	set(SDL2_INCLUDE_DIRS "${CMAKE_BINARY_DIR}/apple-includes")
+	set(SDL2_FOUND TRUE)
+	set(ENABLE_SDL2 ON CACHE BOOL "" FORCE)
+	set(ENABLE_SDL3 OFF CACHE BOOL "" FORCE)
+	set(ENABLE_OPENGL OFF CACHE BOOL "" FORCE)
+	set(ENABLE_METAL OFF CACHE BOOL "" FORCE)
+	set(LIBTYPE STATIC CACHE STRING "" FORCE)
+	set(ALSOFT_EXAMPLES OFF CACHE BOOL "" FORCE)
+	set(ALSOFT_UTILS OFF CACHE BOOL "" FORCE)
+	set(ALSOFT_INSTALL OFF CACHE BOOL "" FORCE)
+	if(CMAKE_OSX_SYSROOT MATCHES "[Ss]imulator")
+		set(OPENRUNE_APPLE_SIMULATOR ON)
+	else()
+		set(OPENRUNE_APPLE_SIMULATOR OFF)
+	endif()
+	if(CMAKE_SYSTEM_NAME STREQUAL "tvOS")
+		set(OPENRUNE_MOLTENVK_SLICE tvos-arm64_arm64e)
+		if(OPENRUNE_APPLE_SIMULATOR)
+			set(OPENRUNE_MOLTENVK_SLICE tvos-arm64_x86_64-simulator)
+		endif()
+	else()
+		set(OPENRUNE_MOLTENVK_SLICE ios-arm64)
+		if(OPENRUNE_APPLE_SIMULATOR)
+			set(OPENRUNE_MOLTENVK_SLICE ios-arm64_x86_64-simulator)
+		endif()
+	endif()
+	set(OPENRUNE_MOLTENVK_FRAMEWORK "${OPENRUNE_MOLTENVK_XCFRAMEWORK}/${OPENRUNE_MOLTENVK_SLICE}/MoltenVK.framework")
+	if(NOT EXISTS "${OPENRUNE_MOLTENVK_FRAMEWORK}/MoltenVK")
+		message(FATAL_ERROR "MoltenVK framework slice not found: ${OPENRUNE_MOLTENVK_FRAMEWORK}")
+	endif()
+endif()
+
 if(ANDROID)
 	include(Android/FramePacing.cmake)
 	include(Android/VulkanDriver.cmake)
@@ -63,7 +126,7 @@ if (WIN32 OR APPLE OR ANDROID)
 	add_subdirectory(Thirdparty/openal-soft)
 endif()
 
-if(APPLE)
+if(APPLE AND NOT OPENRUNE_APPLE_MOBILE)
 	include(FetchContent)
 	FetchContent_Declare(moltenvk
 		URL "https://github.com/KhronosGroup/MoltenVK/releases/download/v1.4.2/MoltenVK-macos.tar"
@@ -1187,7 +1250,7 @@ source_group("Thirdparty\\kissfft" REGULAR_EXPRESSION "${CMAKE_CURRENT_SOURCE_DI
 
 include_directories(SurrealEngine SurrealWidgets/include Thirdparty SurrealGPU/include Thirdparty/openmpt Thirdparty/openal-soft/include Thirdparty/miniz)
 
-if(NOT APPLE AND SDL2_FOUND)
+if((NOT APPLE OR OPENRUNE_APPLE_MOBILE) AND SDL2_FOUND)
 	include_directories(SurrealEngine ${SDL2_INCLUDE_DIRS})
 	if (NOT DEFINED USE_SDL2)
 		add_definitions(-DUSE_SDL2)
@@ -1202,6 +1265,14 @@ if(WIN32)
 	set(SURREALCOMMON_LIBS ${SURREALCOMMON_LIBS} ${SURREALCOMMON_WIN32_LIBS})
 	set(THIRDPARTY_SOURCES ${THIRDPARTY_SOURCES} ${THIRDPARTY_WIN32_SOURCES})
 	add_definitions(-DUNICODE -D_UNICODE -D_CRT_SECURE_NO_WARNINGS)
+elseif(OPENRUNE_APPLE_MOBILE)
+	set(SURREALCOMMON_SOURCES ${SURREALCOMMON_SOURCES} ${SURREALCOMMON_UNIX_SOURCES})
+	set(THIRDPARTY_SOURCES ${THIRDPARTY_SOURCES} ${THIRDPARTY_UNIX_SOURCES})
+	set(SURREALCOMMON_LIBS ${SURREALCOMMON_LIBS} ${CMAKE_DL_LIBS} OpenAL::OpenAL SDL2::SDL2
+		"-framework Metal" "-framework QuartzCore" "-framework IOSurface" "-framework CoreGraphics"
+		"-framework UIKit" "-framework Foundation" "-framework GameController" "-framework AudioToolbox"
+		"-framework CoreAudio" "-framework AVFoundation" "-framework CoreFoundation" "-framework CoreText")
+	add_definitions(-DUNIX -D_UNIX)
 elseif(APPLE)
 	set(SURREALCOMMON_SOURCES ${SURREALCOMMON_SOURCES} ${SURREALCOMMON_UNIX_SOURCES})
 	set(THIRDPARTY_SOURCES ${THIRDPARTY_SOURCES} ${THIRDPARTY_UNIX_SOURCES})
@@ -1234,7 +1305,11 @@ if(MSVC)
 	set_source_files_properties(${SURREALVIDEO_SOURCES} PROPERTIES COMPILE_FLAGS "/wd4244 /wd4267 /wd4005 /wd4018 /wd4101 /wd4146 /wd4334 -D_CRT_SECURE_NO_WARNINGS /experimental:c11atomics")
 endif()
 
-add_library(SurrealVideo SHARED ${SURREALVIDEO_SOURCES})
+if(OPENRUNE_APPLE_MOBILE)
+	add_library(SurrealVideo STATIC ${SURREALVIDEO_SOURCES})
+else()
+	add_library(SurrealVideo SHARED ${SURREALVIDEO_SOURCES})
+endif()
 target_include_directories(SurrealVideo PRIVATE SurrealVideo)
 set_target_properties(SurrealVideo PROPERTIES CXX_STANDARD 20)
 set_target_properties(SurrealVideo PROPERTIES C_STANDARD 17)
@@ -1259,15 +1334,23 @@ endif()
 set_target_properties(SurrealCommon PROPERTIES CXX_STANDARD 20)
 target_precompile_headers(SurrealCommon PRIVATE $<$<COMPILE_LANGUAGE:CXX>:${CMAKE_CURRENT_SOURCE_DIR}/SurrealEngine/Precomp.h>)
 
+if(OPENRUNE_APPLE_MOBILE)
+	set(SURREALENGINE_SOURCES Apple/MainAppleMobile.cpp Apple/AppleLoader.mm Apple/AppleTouchControls.mm)
+	set_source_files_properties(Apple/AppleLoader.mm Apple/AppleTouchControls.mm PROPERTIES COMPILE_FLAGS "-x objective-c++ -fobjc-arc" SKIP_PRECOMPILE_HEADERS ON)
+endif()
 add_executable(SurrealEngine WIN32 MACOSX_BUNDLE ${SURREALENGINE_SOURCES})
 target_link_libraries(SurrealEngine SurrealCommon ${SURREALCOMMON_LIBS})
 set_target_properties(SurrealEngine PROPERTIES CXX_STANDARD 20)
+if(OPENRUNE_APPLE_MOBILE)
+	target_link_libraries(SurrealEngine SDL2::SDL2main)
+endif()
 if(ANDROID)
 	add_library(runeclassic SHARED Android/MainAndroid.cpp)
 	target_link_libraries(runeclassic SurrealCommon ${SURREALCOMMON_LIBS})
 	set_target_properties(runeclassic PROPERTIES CXX_STANDARD 20)
 endif()
 
+if(NOT OPENRUNE_APPLE_MOBILE)
 add_executable(SurrealEditor WIN32 MACOSX_BUNDLE ${SURREALEDITOR_SOURCES})
 target_link_libraries(SurrealEditor SurrealCommon ${SURREALCOMMON_LIBS})
 set_target_properties(SurrealEditor PROPERTIES CXX_STANDARD 20)
@@ -1275,6 +1358,7 @@ set_target_properties(SurrealEditor PROPERTIES CXX_STANDARD 20)
 add_executable(SurrealDebugger ${SURREALDEBUGGER_SOURCES})
 target_link_libraries(SurrealDebugger SurrealCommon ${SURREALCOMMON_LIBS})
 set_target_properties(SurrealDebugger PROPERTIES CXX_STANDARD 20)
+endif()
 
 function( create_zip_source_groups FOLDER_NAME ZIP_DIR )
 	file(GLOB ZIP_SRCS ${ZIP_DIR}/*)
@@ -1290,6 +1374,16 @@ endfunction()
 
 function( add_zip ZIP_NAME ZIP_DIR )
 	file(GLOB_RECURSE ZIP_SRCS CONFIGURE_DEPENDS "${ZIP_DIR}/*")
+	if(OPENRUNE_APPLE_MOBILE)
+		file(GLOB ZIP_TOP RELATIVE "${ZIP_DIR}" CONFIGURE_DEPENDS "${ZIP_DIR}/*")
+		add_custom_command(OUTPUT ${CMAKE_BINARY_DIR}/${ZIP_NAME}
+			COMMAND ${CMAKE_COMMAND} -E rm -f ${CMAKE_BINARY_DIR}/${ZIP_NAME}
+			COMMAND ${CMAKE_COMMAND} -E tar cf ${CMAKE_BINARY_DIR}/${ZIP_NAME} --format=zip ${ZIP_TOP}
+			WORKING_DIRECTORY "${ZIP_DIR}"
+			DEPENDS ${ZIP_SRCS})
+		add_custom_target(Resources ALL DEPENDS ${CMAKE_BINARY_DIR}/${ZIP_NAME})
+		return()
+	endif()
 	if(ANDROID)
 		set(SURREAL_HOST_ZIPDIR "" CACHE FILEPATH "Host zipdir executable for cross compilation")
 		if(NOT EXISTS "${SURREAL_HOST_ZIPDIR}")
@@ -1341,6 +1435,7 @@ set(ZIPDIR_SOURCES
 	Thirdparty/miniz/miniz.h
 )
 
+if(NOT OPENRUNE_APPLE_MOBILE)
 add_executable(zipdir ${ZIPDIR_SOURCES})
 set_target_properties(zipdir PROPERTIES CXX_STANDARD 20)
 set_target_properties(zipdir PROPERTIES C_STANDARD 17)
@@ -1349,6 +1444,7 @@ if (APPLE)
 elseif(HAIKU)
 	target_link_libraries(zipdir "-lbe")
 endif()
+endif()
 
 add_zip(SurrealEngine.pk3 ${CMAKE_CURRENT_SOURCE_DIR}/Resources)
 
@@ -1356,16 +1452,114 @@ add_dependencies(SurrealEngine Resources)
 if(ANDROID)
 	add_dependencies(runeclassic Resources)
 endif()
-add_dependencies(SurrealEditor Resources)
+if(NOT OPENRUNE_APPLE_MOBILE)
+	add_dependencies(SurrealEditor Resources)
+endif()
 
 if(WIN32)
 	add_custom_command(TARGET SurrealEngine POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_if_different "$<TARGET_FILE:OpenAL::OpenAL>" $<TARGET_FILE_DIR:SurrealEngine>)
 endif()
 
-if(APPLE)
+if(OPENRUNE_APPLE_MOBILE)
+	if(CMAKE_SYSTEM_NAME STREQUAL "tvOS")
+		set(OPENRUNE_APPLE_DEVICE_FAMILY "<integer>3</integer>")
+		set(OPENRUNE_LAUNCH_IMAGE "<key>UIImageName</key><string>LaunchLogo</string>")
+		set(OPENRUNE_APPLE_PLATFORM "AppleTVOS")
+		set(OPENRUNE_ACTOOL_ARGS --platform appletvos --target-device tv --app-icon "App Icon & Top Shelf Image")
+		if(OPENRUNE_APPLE_SIMULATOR)
+			set(OPENRUNE_APPLE_PLATFORM "AppleTVSimulator")
+			set(OPENRUNE_ACTOOL_ARGS --platform appletvsimulator --target-device tv --app-icon "App Icon & Top Shelf Image")
+		endif()
+	else()
+		set(OPENRUNE_APPLE_DEVICE_FAMILY "<integer>1</integer><integer>2</integer>")
+		set(OPENRUNE_LAUNCH_IMAGE "")
+		set(OPENRUNE_APPLE_PLATFORM "iPhoneOS")
+		set(OPENRUNE_ACTOOL_ARGS --platform iphoneos --target-device iphone --target-device ipad --app-icon AppIcon)
+		if(OPENRUNE_APPLE_SIMULATOR)
+			set(OPENRUNE_APPLE_PLATFORM "iPhoneSimulator")
+			set(OPENRUNE_ACTOOL_ARGS --platform iphonesimulator --target-device iphone --target-device ipad --app-icon AppIcon)
+		endif()
+	endif()
+	set_target_properties(SurrealEngine PROPERTIES
+		OUTPUT_NAME "OpenRune"
+		MACOSX_BUNDLE_INFO_PLIST "${CMAKE_CURRENT_SOURCE_DIR}/Apple/Info.plist.in"
+		MACOSX_BUNDLE_GUI_IDENTIFIER "${OPENRUNE_BUNDLE_ID}"
+		MACOSX_BUNDLE_BUNDLE_NAME "Open Rune"
+		MACOSX_BUNDLE_SHORT_VERSION_STRING "1.2.17"
+		MACOSX_BUNDLE_BUNDLE_VERSION "1"
+	)
+	# MoltenVK is loaded at runtime by path (SDL_VULKAN_LIBRARY, see Apple/MainAppleMobile.cpp).
+	add_custom_command(TARGET SurrealEngine POST_BUILD
+		COMMAND ${CMAKE_COMMAND} -E copy_if_different
+			"${CMAKE_BINARY_DIR}/SurrealEngine.pk3" "$<TARGET_BUNDLE_DIR:SurrealEngine>/SurrealEngine.pk3"
+		COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_BUNDLE_DIR:SurrealEngine>/Frameworks"
+		COMMAND rsync -a --delete "${OPENRUNE_MOLTENVK_FRAMEWORK}/" "$<TARGET_BUNDLE_DIR:SurrealEngine>/Frameworks/MoltenVK.framework/")
+	# App icons (and the tvOS Top Shelf): generated from the brand art into the build folder,
+	# compiled with actool like Xcode does, and referenced from the bundle's Info.plist.
+	set(OPENRUNE_ICON_DIR "${CMAKE_BINARY_DIR}/AppleIcons")
+	add_custom_command(OUTPUT "${OPENRUNE_ICON_DIR}/Assets.xcassets/Contents.json"
+		COMMAND ${CMAKE_COMMAND} -E rm -rf "${OPENRUNE_ICON_DIR}/Assets.xcassets"
+		COMMAND xcrun --sdk macosx swift "${CMAKE_CURRENT_SOURCE_DIR}/Apple/make_icons.swift" "${OPENRUNE_ICON_DIR}/Assets.xcassets"
+		WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+		DEPENDS Apple/make_icons.swift Resources/open-rune-mark.png Resources/menu-background.png
+		COMMENT "Generating Open Rune app icons")
+	add_custom_target(OpenRuneAppleIcons DEPENDS "${OPENRUNE_ICON_DIR}/Assets.xcassets/Contents.json")
+	add_dependencies(SurrealEngine OpenRuneAppleIcons)
+	# Relink (and so re-run the actool post-build step below) whenever the icons are regenerated.
+	set_property(TARGET SurrealEngine APPEND PROPERTY LINK_DEPENDS "${OPENRUNE_ICON_DIR}/Assets.xcassets/Contents.json")
+	add_custom_command(TARGET SurrealEngine POST_BUILD
+		COMMAND xcrun actool --compile "$<TARGET_BUNDLE_DIR:SurrealEngine>" ${OPENRUNE_ACTOOL_ARGS}
+			--minimum-deployment-target ${CMAKE_OSX_DEPLOYMENT_TARGET}
+			--output-partial-info-plist "${OPENRUNE_ICON_DIR}/partial-Info.plist"
+			--output-format human-readable-text --errors --warnings
+			"${OPENRUNE_ICON_DIR}/Assets.xcassets"
+		COMMAND python3 "${CMAKE_CURRENT_SOURCE_DIR}/Apple/merge_info_plist.py"
+			"${OPENRUNE_ICON_DIR}/partial-Info.plist" "$<TARGET_BUNDLE_DIR:SurrealEngine>/Info.plist"
+		VERBATIM)
+	if(EXISTS "${OPENRUNE_GAME_DIR}/System")
+		# Only the folders the engine reads; rsync keeps rebuilds incremental.
+		foreach(game_folder System Maps Meshes Music Sounds Textures)
+			if(EXISTS "${OPENRUNE_GAME_DIR}/${game_folder}")
+				add_custom_command(TARGET SurrealEngine POST_BUILD
+					COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_BUNDLE_DIR:SurrealEngine>/game"
+					COMMAND rsync -a --delete "${OPENRUNE_GAME_DIR}/${game_folder}/" "$<TARGET_BUNDLE_DIR:SurrealEngine>/game/${game_folder}/")
+			endif()
+		endforeach()
+	else()
+		message(WARNING "No Rune game files in OPENRUNE_GAME_DIR (${OPENRUNE_GAME_DIR}): the app will start with an error. Copy your game folders there, see Apple/README.md")
+	endif()
+elseif(APPLE)
+	# App icon for Finder, Launchpad and the Dock: Apple/make_icons.swift draws the standard macOS
+	# rounded-square icon from the Open Rune art; sips and iconutil turn it into an .icns.
+	set(OPENRUNE_ICONSET "${CMAKE_BINARY_DIR}/OpenRune.iconset")
+	set(OPENRUNE_ICNS "${CMAKE_BINARY_DIR}/OpenRune.icns")
+	set(OPENRUNE_ICON_SOURCE "${CMAKE_BINARY_DIR}/OpenRune-icon.png")
+	set(OPENRUNE_ICONSET_COMMANDS)
+	foreach(icon_size 16 32 128 256 512)
+		math(EXPR icon_size2x "${icon_size} * 2")
+		list(APPEND OPENRUNE_ICONSET_COMMANDS
+			COMMAND sips -z ${icon_size} ${icon_size} "${OPENRUNE_ICON_SOURCE}" --out "${OPENRUNE_ICONSET}/icon_${icon_size}x${icon_size}.png" > /dev/null
+			COMMAND sips -z ${icon_size2x} ${icon_size2x} "${OPENRUNE_ICON_SOURCE}" --out "${OPENRUNE_ICONSET}/icon_${icon_size}x${icon_size}@2x.png" > /dev/null)
+	endforeach()
+	add_custom_command(OUTPUT "${OPENRUNE_ICNS}"
+		COMMAND xcrun --sdk macosx swift "${CMAKE_CURRENT_SOURCE_DIR}/Apple/make_icons.swift" --macos "${OPENRUNE_ICON_SOURCE}"
+		COMMAND ${CMAKE_COMMAND} -E rm -rf "${OPENRUNE_ICONSET}"
+		COMMAND ${CMAKE_COMMAND} -E make_directory "${OPENRUNE_ICONSET}"
+		${OPENRUNE_ICONSET_COMMANDS}
+		COMMAND iconutil -c icns "${OPENRUNE_ICONSET}" -o "${OPENRUNE_ICNS}"
+		DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/Apple/make_icons.swift"
+			"${CMAKE_CURRENT_SOURCE_DIR}/Resources/open-rune-mark.png"
+			"${CMAKE_CURRENT_SOURCE_DIR}/Resources/menu-background.png"
+		WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+		COMMENT "Creating the Open Rune app icon"
+		VERBATIM)
+	target_sources(SurrealEngine PRIVATE "${OPENRUNE_ICNS}")
+	set_source_files_properties("${OPENRUNE_ICNS}" PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
+
 	set_target_properties(SurrealEngine PROPERTIES
 		MACOSX_BUNDLE_GUI_IDENTIFIER "com.surrealengine.SurrealEngine"
 		MACOSX_BUNDLE_BUNDLE_NAME "Open Rune"
+		MACOSX_BUNDLE_ICON_FILE "OpenRune.icns"
 	)
 
 	foreach(bundle_target SurrealEngine SurrealEditor)
@@ -1404,8 +1598,10 @@ if(MSVC)
 endif()
 
 install(TARGETS SurrealEngine RUNTIME DESTINATION bin BUNDLE DESTINATION app)
+if(NOT OPENRUNE_APPLE_MOBILE)
 install(TARGETS SurrealEditor RUNTIME DESTINATION bin BUNDLE DESTINATION app)
 install(TARGETS SurrealDebugger RUNTIME DESTINATION bin)
+endif()
 
 if(NOT ANDROID AND OPENRUNE_ENABLE_NETWORK)
  target_sources(SurrealCommon PRIVATE SurrealEngine/RuneDesktopMenu.cpp SurrealEngine/RuneDesktopSession.cpp)

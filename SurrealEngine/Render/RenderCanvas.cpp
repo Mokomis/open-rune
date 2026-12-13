@@ -37,11 +37,18 @@
 #include "Packages/Engine/Actors/Info/UZoneInfo.h"
 #include "Packages/Core/UClass.h"
 
+#ifdef OPENRUNE_APPLE_MOBILE
+int OpenRuneAppleCanvasTargetHeight(int original); // Apple/AppleLoader.mm
+#endif
+
 void RenderSubsystem::ResetCanvas()
 {
 	// Scale the UI so it matches what you saw on a 1024x768 CRT monitor for Unreal and other older games.
 	// Assume 1280x960 for UT and newer.
 	int vertResolution = engine->LaunchInfo.ue1Version < 400 ? 768 : 960;
+#ifdef OPENRUNE_APPLE_MOBILE
+	vertResolution = OpenRuneAppleCanvasTargetHeight(vertResolution); // phones: readable HUD and subtitles
+#endif
 	Canvas.uiscale = std::max((engine->viewport->ViewportHeight() + vertResolution / 2) / vertResolution, 1);
 
 	SceneNode frame;

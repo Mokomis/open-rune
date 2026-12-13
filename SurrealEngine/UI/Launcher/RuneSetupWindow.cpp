@@ -26,6 +26,8 @@ static fs::path DataRoot(){return Directory::localAppData()/"OpenRune"/"game";}
 static bool Buy() {
 #ifdef WIN32
     return reinterpret_cast<intptr_t>(ShellExecuteW(nullptr,L"open",L"https://store.steampowered.com/app/210950/Rune_Classic/",nullptr,nullptr,SW_SHOWNORMAL))>32;
+#elif defined(OPENRUNE_APPLE_MOBILE)
+    return false;
 #else
     // A fixed executable/argument list, without invoking a shell.
 #ifdef __APPLE__

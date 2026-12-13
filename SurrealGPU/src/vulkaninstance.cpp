@@ -7,6 +7,9 @@
 #include <cstring>
 #ifdef __ANDROID__
 extern "C" void* OpenRuneVulkanSymbol(const char* name);
+#elif defined(OPENRUNE_APPLE_MOBILE)
+#include <dlfcn.h>
+#include <cstdlib>
 #endif
 
 VulkanInstance::VulkanInstance(std::vector<uint32_t> apiVersionsToTry, std::set<std::string> requiredExtensions, std::set<std::string> optionalExtensions, bool wantDebugLayer)
@@ -46,6 +49,14 @@ void VulkanInstance::InitVolk()
 #ifdef __ANDROID__
 	auto proc = reinterpret_cast<PFN_vkGetInstanceProcAddr>(OpenRuneVulkanSymbol("vkGetInstanceProcAddr"));
 	if (!proc) VulkanError("Unable to load selected Vulkan driver");
+	volkInitializeCustom(proc);
+#elif defined(OPENRUNE_APPLE_MOBILE)
+	// tvOS/iOS embed MoltenVK.framework; the launcher publishes its exact path. Look the entry
+	// point up in that image only: RTLD_DEFAULT would find volk's own vk* pointer variables.
+	const char* path = getenv("SDL_VULKAN_LIBRARY");
+	void* moltenVK = path ? dlopen(path, RTLD_NOW | RTLD_LOCAL) : nullptr;
+	auto proc = moltenVK ? reinterpret_cast<PFN_vkGetInstanceProcAddr>(dlsym(moltenVK, "vkGetInstanceProcAddr")) : nullptr;
+	if (!proc) VulkanError("Unable to load the embedded MoltenVK framework");
 	volkInitializeCustom(proc);
 #else
 	if (volkInitialize() != VK_SUCCESS)

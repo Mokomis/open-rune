@@ -106,6 +106,10 @@ struct Child {
         pid=-1;exited=false;
     }
     void launch(const fs::path& exe,const std::vector<std::string>& args,const fs::path& root){
+#ifdef OPENRUNE_APPLE_MOBILE
+        (void)exe;(void)args;(void)root;
+        throw std::runtime_error("This feature needs a separate process (server, bots or game discovery), which tvOS/iOS do not allow.");
+#else
         stop();check(fs::is_regular_file(exe),"Missing runtime: "+exe.string());fs::create_directories(root/"config/SurrealEngine");
         int log=open((root/"runtime.log").c_str(),O_WRONLY|O_CREAT|O_EXCL,0600);check(log>=0,"Cannot create session log");
         posix_spawn_file_actions_t actions;posix_spawn_file_actions_init(&actions);
@@ -122,6 +126,7 @@ struct Child {
         posix_spawn_file_actions_destroy(&actions);close(log);
         check(err==0&&child>0,"Could not start "+exe.filename().string());
         pid=child;exited=false;
+#endif
     }
 };
 fs::path sessionRoot(){

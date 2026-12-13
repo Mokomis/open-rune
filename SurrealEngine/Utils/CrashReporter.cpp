@@ -820,7 +820,7 @@ CrashDumpInfo CrashReporter::GetCrashDumpInfo(const std::string& dumpFilename)
 }
 
 #endif // _MSC_VER
-#elif defined(__APPLE__)
+#elif defined(__APPLE__) && !defined(OPENRUNE_APPLE_MOBILE)
 
 #include <cstring>
 #include <cstdio>

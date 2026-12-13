@@ -226,6 +226,15 @@ VkSampleCountFlagBits SceneTextures::GetBestSampleCount(VulkanDevice* device, in
 	int requestedSamples = clamp(multisample, 1, 64);
 	VkSampleCountFlags deviceSampleCounts = limits.sampledImageColorSampleCounts & limits.sampledImageDepthSampleCounts & limits.sampledImageStencilSampleCounts & limits.sampledImageIntegerSampleCounts;
 
+	// The device-wide integer limit can be optimistic: Metal on the tvOS/iOS simulator GPU has
+	// no multisampled R32Uint, which the scene pass uses for its hit buffer. Ask for that format.
+	VkImageFormatProperties hitFormat = {};
+	if (vkGetPhysicalDeviceImageFormatProperties(device->PhysicalDevice.Device, VK_FORMAT_R32_UINT, VK_IMAGE_TYPE_2D, VK_IMAGE_TILING_OPTIMAL,
+		VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT, 0, &hitFormat) == VK_SUCCESS)
+	{
+		deviceSampleCounts &= hitFormat.sampleCounts;
+	}
+
 	int samples = 1;
 	VkSampleCountFlags bit = VK_SAMPLE_COUNT_1_BIT;
 	VkSampleCountFlags best = bit;

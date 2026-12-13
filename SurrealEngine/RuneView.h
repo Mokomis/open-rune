@@ -7,6 +7,14 @@ namespace RuneView {
 inline std::atomic<int> FieldOfView{90};
 inline std::atomic<bool> AutomaticAspect{true};
 inline std::atomic<float> AppliedFov{90.0f};
+// True while a script owns the camera (cutscene: view target, camera actor, fixed camera,
+// Scripting state or a camera-takeover zone). Set by Engine each frame.
+inline std::atomic<bool> ScriptedCamera{false};
+// Apple Skip (touch button, Siri Remote Select, pad A): plays the current cutscene at
+// CutsceneSkipSpeed until the script releases the camera. Scripts still run every step, so
+// even cutscenes the original marks uninterruptible finish normally. Engine clears it.
+inline std::atomic<bool> CutsceneFastForward{false};
+inline constexpr float CutsceneSkipSpeed=8.0f;
 
 // Authored FOVs are horizontal at 4:3. Scale tangent space so zoom retains
 // its magnification, and widen horizontally without cropping vertical vision.

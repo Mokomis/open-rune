@@ -64,6 +64,7 @@ There are a great number of changes here, and it is impossible for one person to
 | **Linux x64 / Steam Deck** | [Latest Release (Client tar.gz)](https://github.com/Mokomis/open-rune/releases/latest) | Extract the archive and run `./open-rune.sh` (Ubuntu 22.04+ / glibc 2.35+, Vulkan, SDL2, OpenAL). |
 | **Android ARM64** | [Latest Release (APK)](https://github.com/Mokomis/open-rune/releases/latest) | Install the APK, copy your Rune Classic or Rune Gold folder to device storage, and open **Open Rune**. |
 | **macOS Apple Silicon (ARM64)** | [Releases / Build from Source](https://github.com/Mokomis/open-rune/releases) | Extract the ZIP, drag **Open Rune.app** to Applications, and right-click -> **Open** on first launch (ad-hoc signed). |
+| **Apple TV / iPhone / iPad** | [Build from Source](Apple/README.md) (personal builds only) | Build with your own game files inside the app and install it with Xcode tools. Campaign only: multiplayer is not available on tvOS/iOS yet. |
 | **Windows Dedicated Server** | [Latest Release (Server ZIP)](https://github.com/Mokomis/open-rune/releases/latest) | Extract and follow the included hosting README. |
 | **Linux Dedicated Server** | [Latest Release (Server tar.gz)](https://github.com/Mokomis/open-rune/releases/latest) | Extract and run `./start-server.sh /path/to/Rune --public --mode dm --players 12 --bots 4`. |
 
@@ -81,6 +82,7 @@ All platforms require your own *Rune Classic* game files (~1 GB storage; add ~5 
 | **macOS** | Apple Silicon (M1 or newer), macOS 13+, 8 GB unified memory | Apple Silicon M1 Pro / M2 or newer, macOS 14+ (MoltenVK, OpenAL, and HyperDHT are bundled) |
 | **Linux / Steam Deck** | 64-bit x86_64, Ubuntu 22.04+ / glibc 2.35+ (or SteamOS), Vulkan 1.1+ GPU, SDL2, OpenAL, 4 GB RAM | Steam Deck (auto-detected profile) or modern x86_64 GPU with 8 GB+ RAM |
 | **Android** | Android 9.0+ (API 28+, `arm64-v8a`), Vulkan 1.1+ GPU, 4 GB RAM | Snapdragon 8-series / flagship ARM64 device with Turnip or Adreno Vulkan driver, 6 GB+ RAM, 120 Hz display |
+| **tvOS / iOS** | Apple TV 4K (2nd gen, A12) or iPhone/iPad with A12+, tvOS/iOS 17+, a game controller recommended | Apple TV 4K (3rd gen) or a recent iPhone/iPad; see [Apple/README.md](Apple/README.md) |
 | **Dedicated Server** | 64-bit Windows or Linux (Ubuntu 22.04+), 2 CPU cores, 1 GB RAM, no GPU required | 2+ CPU cores, 2 GB RAM for 16-player bot/human matches |
 
 ---

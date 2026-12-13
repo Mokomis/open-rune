@@ -1,5 +1,9 @@
 // Names and feature groupings mirror Android/RuneSettings.java. Windows-specific support is explicit.
+#ifdef OPENRUNE_APPLE_MOBILE
+add("graphicsPreset","Graphics preset","Quickly apply tuned video defaults (Performance, Balanced, High or Ultra). Changing individual video options switches this to Custom.",{"Custom","Performance","Balanced","High","Ultra"},4,0,4);
+#else
 add("graphicsPreset","Graphics preset","Quickly apply tuned video defaults for your hardware (Performance, Balanced / Steam Deck, High, or Ultra / Desktop). Changing individual video options switches this to Custom.",{"Custom","Performance","Balanced (Steam Deck)","High","Ultra (Desktop)"},4,0,4);
+#endif
 add("resolution","Rendering resolution","Percentage of display width and height. Lower values reduce GPU work.",{"Native (100%)","75%","50%","25%"},0,0,3);
 add("scalingMethod","Scaling method","Reconstructs a lower-resolution scene using GSR on the GPU. Native (100%) bypasses upscaling. Menus remain full resolution.",{"Software upscaling (GSR)"},0,0,0);
 add("aa","Anti-aliasing","Smooths geometry edges.",{"Off","2× MSAA","4× MSAA"},2,0,2);
@@ -45,7 +49,7 @@ add("rumbleStrength","Rumble intensity","Scales both controller motors.",{},65,0
 add("combatImpact","Combat impact feel","Adds subtle camera kick and brief melee hitstop on confirmed hits and shield blocks. Multiplayer keeps hitstop off.",{"Off","Shake only","Full"},2,0,2);
 add("perfectParry","Perfect parry & riposte","Raising your shield just before a melee hit staggers the attacker and opens a brief riposte window (single-player).",{"Off","On"},1,0,1);
 add("hudStyle","Gameplay HUD","Choose the health, shield and power meters shown during play.",{"Original","Open Rune"},1,0,1);
-add("language","Game language","Selects the language for Rune's in-game text and localized audio packages (requires matching game files, e.g. GOG German). Auto uses Language= from System/Rune.ini.",{"Auto (Rune.ini)","English (int)","Deutsch (det)","Français (frt)","Italiano (itt)","Español (est)"},0,0,5);
+add("language","Game language","Selects the language for Rune's in-game text and localized audio packages (requires matching game files, e.g. GOG German). Auto uses Language= from System/Rune.ini.",{"Auto (Rune.ini)","English (int)","Deutsch (det)","Français (frt)","Italiano (itt)","Español (est)","Русский (rut)"},0,0,6);
 add("counter","Show FPS","Displays engine FPS; actual display timing is measured separately.",{"Off","On"},1,0,1);
 add("networkDiagnostics","Network diagnostics","Multiplayer frame times, acknowledged round-trip time, snapshot gaps and transport timeouts. Timeouts are not a packet-loss measurement.",{"Off","On"},0,0,1);
 add("playerNames","Player names","Show names above players and bots. Team markers stay visible when names are hidden. The scoreboard always shows names and bot labels.",{"Off","On"},1,0,1);
@@ -59,6 +63,9 @@ add("dualWield","Dual wield","Use two light weapons and a weaker crossed block. 
 add("tactics","Enemy tactics","Tactical humanoids use spacing, delayed defense, kicks and shield bashes. Bosses and scripted scenes keep their original behavior.",{"Original","Tactical"},1,0,1);
 add("difficulty","New campaign difficulty","Applies when you start a new campaign. Saves retain their difficulty.",{"Easy","Medium","Hard","Very hard"},1,0,3);
 add("fullscreen","Window mode","Switch between a normal window and fullscreen.",{"Windowed","Fullscreen"},0,0,1);
+#if defined(OPENRUNE_APPLE_MOBILE) && !TARGET_OS_TV
+add("screenArea","Screen area","iPhone with a notch or Dynamic Island: keep the game inside the safe area with black side bars, or stretch it under the cut-out to fill the whole screen.",{"Safe area","Full screen"},0,0,1);
+#endif
 
 add("normalBloodlust","Leap & rush availability","Normal combat is the default: neither move needs or spends bloodlust. The shared 4-second cooldown and shield requirement remain. Choose Bloodlust only to restore the old requirement. Multiplayer follows the host.",{"Bloodlust only","Normal combat"},1,0,1);
 

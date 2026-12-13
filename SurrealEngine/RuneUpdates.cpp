@@ -85,7 +85,7 @@ Result Fetch() {
         DWORD code=0,length=sizeof(code);if(!WinHttpQueryHeaders(request,WINHTTP_QUERY_STATUS_CODE|WINHTTP_QUERY_FLAG_NUMBER,WINHTTP_HEADER_NAME_BY_INDEX,&code,&length,WINHTTP_NO_HEADER_INDEX))throw std::runtime_error("status");status=int(code);
         const auto deadline=std::chrono::steady_clock::now()+std::chrono::seconds(12);
         for(;;){char bytes[4096];DWORD read=0;if(std::chrono::steady_clock::now()>deadline||!WinHttpReadData(request,bytes,sizeof(bytes),&read))throw std::runtime_error("read");if(!read)break;if(body.size()+read>Limit)throw std::runtime_error("size");body.append(bytes,read);}
-#elif !defined(__ANDROID__)
+#elif !defined(__ANDROID__) && !defined(OPENRUNE_APPLE_MOBILE)
         // Fixed executable and argv, never a shell. curl retains normal certificate validation.
         int pipes[2];if(pipe(pipes))throw std::runtime_error("pipe");
         posix_spawn_file_actions_t actions;posix_spawn_file_actions_init(&actions);
@@ -119,7 +119,7 @@ bool OpenPage(const std::string& url){
     if(!Allowed(url))return false;
 #ifdef _WIN32
     std::wstring wide(url.begin(),url.end());return reinterpret_cast<intptr_t>(ShellExecuteW(nullptr,L"open",wide.c_str(),nullptr,nullptr,SW_SHOWNORMAL))>32;
-#elif !defined(__ANDROID__)
+#elif !defined(__ANDROID__) && !defined(OPENRUNE_APPLE_MOBILE)
 #ifdef __APPLE__
     const char* program="/usr/bin/open";
 #else
