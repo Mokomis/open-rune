@@ -288,13 +288,7 @@ mat4 GetRuneActorToWorld(UActor* actor,int depth)
 		if(model && joint<(int)model->Joints.size())
 			return GetRuneMeshToWorld(parent,depth+1)*RuneDualWield::Attachment(*model,parent,actor,model->ActorJointMatrices(parent))*mat4::scale(actor->DrawScale());
 	}
-	vec3 pivot = actor->PrePivot();
-	if (engine->LaunchInfo.IsRune() && !actor->NetworkReplica && pivot.z > 0.0f &&
-		actor->HasProperty("bIsCrouching") && actor->GetBool("bIsCrouching"))
-	{
-		pivot.z = 0.0f;
-	}
-	return mat4::translate(actor->Location()+pivot+vec3(0,0,actor->NetworkReplica?actor->NetworkStairOffset:0))*Coords::Rotation(actor->Rotation()).ToMatrix()*mat4::scale(actor->DrawScale());
+	return mat4::translate(actor->Location()+actor->PrePivot()+vec3(0,0,actor->NetworkReplica?actor->NetworkStairOffset:0))*Coords::Rotation(actor->Rotation()).ToMatrix()*mat4::scale(actor->DrawScale());
 }
 
 mat4 GetRuneMeshToWorld(UActor* actor,int depth)

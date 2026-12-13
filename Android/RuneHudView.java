@@ -21,11 +21,11 @@ final class RuneHudView extends FrameLayout {
     final Button showPanels;
     final TextView selectedLabel,sizeLabel;
     final SeekBar sizeSlider;
-    final Button orientation;
+    final Button orientation,scaleMode;
     final float[] stats=new float[12];
     String messages="",score="",fpsText="",toast="";
     long toastUntil;
-    boolean editing,showFps=true,updating,modern=true;
+    boolean editing,showFps=true,updating,modern=true,scaleAll=false;
     boolean previewBackdrop;
     Bitmap previewBackground;
     int selected=0;
@@ -48,24 +48,25 @@ final class RuneHudView extends FrameLayout {
         button(toolbar,"Save layout",1300,4,210,50,()->finish(true));
         button(toolbar,"Hide panels",850,4,230,50,()->panels(false));
         showPanels=button(editor,"Show editor",1300,950,210,52,()->panels(true));showPanels.setVisibility(GONE);
-        inspector=panel(editor,1010,548,500,454);
+        inspector=panel(editor,1010,488,500,514);
         selectedLabel=text(inspector,"",24,15,450,40,27);
         button(inspector,"‹ Element",24,66,216,52,()->select((selected+RuneHudLayout.COUNT-1)%RuneHudLayout.COUNT));
         button(inspector,"Element ›",254,66,222,52,()->select((selected+1)%RuneHudLayout.COUNT));
         orientation=button(inspector,"",24,132,452,52,()->{if(selected<5){layout.items[selected].horizontal=!layout.items[selected].horizontal;refresh();}});
-        sizeLabel=text(inspector,"",24,198,240,40,22);
-        button(inspector,"−",320,192,72,52,()->size(layout.items[selected].size-.05f));
-        button(inspector,"+",404,192,72,52,()->size(layout.items[selected].size+.05f));
-        sizeSlider=new SeekBar(c);sizeSlider.setMax(150);sizeSlider.setProgressTintList(android.content.res.ColorStateList.valueOf(GOLD));sizeSlider.setThumbTintList(android.content.res.ColorStateList.valueOf(GOLD));place(inspector,sizeSlider,24,246,452,46);
-        sizeSlider.setContentDescription("Selected HUD size");
+        scaleMode=button(inspector,"",24,196,452,52,()->{scaleAll=!scaleAll;refresh();});
+        sizeLabel=text(inspector,"",24,262,286,40,22);
+        button(inspector,"−",320,256,72,52,()->size(layout.items[selected].size-.05f));
+        button(inspector,"+",404,256,72,52,()->size(layout.items[selected].size+.05f));
+        sizeSlider=new SeekBar(c);sizeSlider.setMax(150);sizeSlider.setProgressTintList(android.content.res.ColorStateList.valueOf(GOLD));sizeSlider.setThumbTintList(android.content.res.ColorStateList.valueOf(GOLD));place(inspector,sizeSlider,24,310,452,46);
+        sizeSlider.setContentDescription("HUD size");
         sizeSlider.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener(){
             public void onProgressChanged(SeekBar b,int p,boolean user){if(user&&!updating)size((p+50)/100f);}
             public void onStartTrackingTouch(SeekBar b){} public void onStopTrackingTouch(SeekBar b){}
         });
-        button(inspector,"Reset element",24,300,452,50,()->{layout.reset(selected);refresh();});
-        button(inspector,"Vertical preset",24,364,216,50,()->{layout.preset(false);refresh();});
-        button(inspector,"Horizontal preset",254,364,222,50,()->{layout.preset(true);refresh();});
-        text(inspector,"Stick: cursor · hold L3 / A: drag · B: cancel",24,417,460,28,16);
+        button(inspector,"Reset element",24,362,452,50,()->{layout.reset(selected);refresh();});
+        button(inspector,"Vertical preset",24,424,216,50,()->{layout.preset(false);refresh();});
+        button(inspector,"Horizontal preset",254,424,222,50,()->{layout.preset(true);refresh();});
+        text(inspector,"Stick: cursor · hold L3 / A: drag · B: cancel",24,479,460,28,16);
         editor.setVisibility(GONE);
         addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->{
             float s=unit();editor.setPivotX(0);editor.setPivotY(0);editor.setScaleX(s);editor.setScaleY(s);
@@ -82,8 +83,13 @@ final class RuneHudView extends FrameLayout {
     void panels(boolean show){toolbar.setVisibility(show?VISIBLE:GONE);inspector.setVisibility(show?VISIBLE:GONE);showPanels.setVisibility(show?GONE:VISIBLE);}
     void finish(boolean save){if(save){saved=layout.copy();saved.save(prefs);}layout=saved;editing=false;previewBackdrop=false;previewBackground=null;axisX=axisY=0;grabbing=false;canvas.removeCallbacks(cursorTick);editor.setVisibility(GONE);host.closeHudEditor();canvas.invalidate();}
     void select(int i){selected=i;refresh();}
-    void size(float n){layout.items[selected].size=RuneHudLayout.clamp(n,.5f,2f);refresh();}
-    void refresh(){updating=true;selectedLabel.setText(RuneHudLayout.NAMES[selected]);orientation.setEnabled(selected<5);orientation.setText(selected<5?(layout.items[selected].horizontal?"Orientation: Horizontal":"Orientation: Vertical"):"Independent size & position");sizeLabel.setText("Size  "+Math.round(layout.items[selected].size*100)+"%");sizeSlider.setProgress(Math.round(layout.items[selected].size*100)-50);updating=false;canvas.invalidate();}
+    void size(float n){
+        float clamped=RuneHudLayout.clamp(n,.5f,2f);
+        if(scaleAll){for(int i=0;i<RuneHudLayout.COUNT;i++)layout.items[i].size=clamped;}
+        else layout.items[selected].size=clamped;
+        refresh();
+    }
+    void refresh(){updating=true;selectedLabel.setText(RuneHudLayout.NAMES[selected]);orientation.setEnabled(selected<5);orientation.setText(selected<5?(layout.items[selected].horizontal?"Orientation: Horizontal":"Orientation: Vertical"):"Independent size & position");scaleMode.setText(scaleAll?"Scale mode: All elements":"Scale mode: Single element");sizeLabel.setText((scaleAll?"All HUD size  ":"Size  ")+Math.round(layout.items[selected].size*100)+"%");sizeSlider.setProgress(Math.round(layout.items[selected].size*100)-50);updating=false;canvas.invalidate();}
     void update(float[] values,String text,String fps,boolean counter){
         String[] texts=text.split("\u001f",-1);String newScore=texts.length>1?texts[1]:"";text=texts[0];
         boolean dirty=!score.equals(newScore)||!messages.equals(text)||!fpsText.equals(fps)||showFps!=counter;

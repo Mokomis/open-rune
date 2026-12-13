@@ -91,11 +91,19 @@ final class RuneController implements InputManager.InputDeviceListener {
     }
     private void publish(){
         HashSet<Integer> wanted=new HashSet<>();
-        for(int button:buttons){int k=mapping(button);if(k!=0)wanted.add(k);}
+        boolean camMod=leftTrigger||buttons.contains(KeyEvent.KEYCODE_BUTTON_L2);
+        for(int button:buttons){
+            if(camMod&&(button==KeyEvent.KEYCODE_DPAD_UP||button==KeyEvent.KEYCODE_DPAD_DOWN)){
+                wanted.add(button==KeyEvent.KEYCODE_DPAD_UP?KeyEvent.KEYCODE_RIGHT_BRACKET:KeyEvent.KEYCODE_LEFT_BRACKET);
+                continue;
+            }
+            int k=mapping(button);if(k!=0)wanted.add(k);
+        }
         if(leftTrigger)wanted.add(KeyEvent.KEYCODE_CTRL_RIGHT);
         if(rightTrigger)wanted.add(KeyEvent.KEYCODE_ENTER);
         if(hatX<-.5f)wanted.add(KeyEvent.KEYCODE_1);if(hatX>.5f)wanted.add(KeyEvent.KEYCODE_3);
-        if(hatY<-.5f)wanted.add(KeyEvent.KEYCODE_2);if(hatY>.5f)wanted.add(KeyEvent.KEYCODE_4);
+        if(hatY<-.5f)wanted.add(camMod?KeyEvent.KEYCODE_RIGHT_BRACKET:KeyEvent.KEYCODE_2);
+        if(hatY>.5f)wanted.add(camMod?KeyEvent.KEYCODE_LEFT_BRACKET:KeyEvent.KEYCODE_4);
         for(int k:new HashSet<>(sent))if(!wanted.contains(k)){host.controllerKey(k,false);sent.remove(k);}
         for(int k:wanted)if(sent.add(k))host.controllerKey(k,true);
     }

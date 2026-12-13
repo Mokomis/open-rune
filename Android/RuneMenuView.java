@@ -73,6 +73,7 @@ final class RuneMenuView extends FrameLayout {
     final Host host;
     final RuneSettings settings;
     final FrameLayout scene;
+    final Backdrop backdrop;
     final Bitmap art,settingsArt,logoMark;
     FrameLayout page,modal;
     String screen="pause",lastSettings="Video";
@@ -99,8 +100,10 @@ final class RuneMenuView extends FrameLayout {
         catch(IOException ignored){}
         settingsArt=bitmap;
         logoMark=BitmapFactory.decodeResource(getResources(),getResources().getIdentifier("open_rune_mark","drawable",context.getPackageName()));
-        setBackgroundColor(0xff080b0c);setClickable(true);
+        setBackgroundColor(0xff080b0c);setClickable(true);setClipChildren(false);
         setDefaultFocusHighlightEnabled(false);
+        backdrop=new Backdrop(context);
+        addView(backdrop,new FrameLayout.LayoutParams(-1,-1));
         scene=new FrameLayout(context);scene.setClipChildren(false);scene.setDefaultFocusHighlightEnabled(false);
         addView(scene,new FrameLayout.LayoutParams(1536,1024));
         addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)-> {
@@ -169,9 +172,13 @@ final class RuneMenuView extends FrameLayout {
     }
     // SDL can reclaim window focus on startup/resume. Route menu input within
     // the visible page instead of sending synthetic keys back to that surface.
+    private boolean isLeafControl(View v) {
+        return v!=null&&v.isEnabled()&&(!(v instanceof ViewGroup)||(v!=modal&&v.hasOnClickListeners()));
+    }
     private View focusFirstControl(View view) {
         if(!view.isShown()||!view.isEnabled())return null;
         if(view instanceof ViewGroup) {
+            if(view!=modal&&view.isFocusable()&&view.hasOnClickListeners()&&view.requestFocusFromTouch())return view;
             ViewGroup group=(ViewGroup)view;
             for(int i=0;i<group.getChildCount();i++) {
                 View first=focusFirstControl(group.getChildAt(i));
@@ -184,7 +191,7 @@ final class RuneMenuView extends FrameLayout {
         FrameLayout root=modal!=null?modal:page;
         if(root==null)return true;
         View focused=root.findFocus();
-        boolean hadFocus=focused!=null&&focused.isEnabled()&&!(focused instanceof android.view.ViewGroup);
+        boolean hadFocus=isLeafControl(focused);
         if(!hadFocus)focused=focusFirstControl(root);
         if(focused==null)return true;
         int key=event.getKeyCode(),direction=0;
@@ -198,7 +205,10 @@ final class RuneMenuView extends FrameLayout {
                 // Sliders own left/right; other widgets use spatial navigation.
                 if(focused instanceof SeekBar&&key!=KeyEvent.KEYCODE_TAB&&focused.dispatchKeyEvent(event))return true;
                 View next=FocusFinder.getInstance().findNextFocus(root,focused,direction);
-                if(next!=null)next.requestFocusFromTouch();
+                if(next!=null&&next!=focused) {
+                    next.requestFocusFromTouch();
+                    next.requestRectangleOnScreen(new Rect(0,0,next.getWidth(),next.getHeight()),false);
+                }
             }
             return true;
         }
@@ -208,7 +218,20 @@ final class RuneMenuView extends FrameLayout {
         }
         return true;
     }
+    private FrameLayout footerBar(int y,int h,int bgColor,int ruleColor) {
+        View bg=new View(getContext());bg.setBackgroundColor(bgColor);bg.setTranslationX(-2000);bg.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
+        place(page,bg,0,y,1536+4000,h+1000);
+        if(ruleColor!=0) {
+            View rule=new View(getContext());rule.setBackgroundColor(ruleColor);rule.setTranslationX(-2000);rule.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
+            place(page,rule,0,y,1536+4000,1);
+        }
+        return place(page,new FrameLayout(getContext()),0,y,1536,h);
+    }
     private <T extends View> T place(FrameLayout parent,T view,int x,int y,int w,int h) {
+        if(view instanceof ScrollView||view instanceof HorizontalScrollView) {
+            view.setFocusable(false);view.setFocusableInTouchMode(false);
+            ((ViewGroup)view).setDescendantFocusability(ViewGroup.FOCUS_AFTER_DESCENDANTS);
+        }
         FrameLayout.LayoutParams p=new FrameLayout.LayoutParams(w,h);p.leftMargin=x;p.topMargin=y;
         parent.addView(view,p);return view;
     }
@@ -253,11 +276,11 @@ final class RuneMenuView extends FrameLayout {
         renderedPage=screen;settingHelp=null;
         refreshers.clear();hiddenAccessibility.clear();status=null;modal=null;
         scene.removeAllViews();
-        page=new FrameLayout(getContext());place(scene,page,0,0,1536,1024);
-        place(page,new Backdrop(getContext()),0,0,1536,1024);
+        page=new FrameLayout(getContext());page.setClipChildren(false);place(scene,page,0,0,1536,1024);
+        backdrop.invalidate();
         place(page,new Logo(getContext(),logoMark),heading.isEmpty()?112:136,heading.isEmpty()?48:28,heading.isEmpty()?390:240,heading.isEmpty()?110:68);
         final String builtPage=screen;
-        page.post(()->{if(!screen.equals(builtPage))return;ArrayList<View> scrollers=new ArrayList<>();scrollViews(page,scrollers);int[] offsets=rememberedScroll.get(builtPage);if(offsets!=null)for(int i=0;i<scrollers.size()&&i*2+1<offsets.length;i++)scrollers.get(i).scrollTo(offsets[i*2],offsets[i*2+1]);restoreFocus(page,rememberedFocus.getOrDefault(builtPage,""));});
+        page.post(()->{if(!screen.equals(builtPage))return;ArrayList<View> scrollers=new ArrayList<>();scrollViews(page,scrollers);int[] offsets=rememberedScroll.get(builtPage);if(offsets!=null)for(int i=0;i<scrollers.size()&&i*2+1<offsets.length;i++)scrollers.get(i).scrollTo(offsets[i*2],offsets[i*2+1]);restoreFocus(page,rememberedFocus.getOrDefault(builtPage,""));View cur=page.findFocus();if(cur==null||!cur.isEnabled()||(cur instanceof ViewGroup&&!cur.isClickable()))focusFirstControl(page);});
         if(!heading.isEmpty()) {
             button(page,"‹",55,20,58,64,false,()->back()).setBackgroundColor(Color.TRANSPARENT);
             label(page,heading,86,104,1180,70,44,IVORY,true);
@@ -265,7 +288,7 @@ final class RuneMenuView extends FrameLayout {
         }
     }
     private void footer(boolean settingsPage) {
-        FrameLayout f=place(page,new FrameLayout(getContext()),0,906,1536,118);f.setBackgroundColor(0xee0b1011);
+        FrameLayout f=footerBar(906,118,0xee0b1011,0);
         status=label(f,notice,62,28,830,60,21,MUTED,false);
         String[] keys=keysFor(screen);
         if(settingsPage&&keys.length>0)button(f,"Reset this section",955,24,300,58,false,()->confirm("Reset this section?","Only the controls in this section will return to their defaults. Other sections and layouts are kept.","Reset",()->{for(String key:keys)if(!hostControlled(key))settings.set(key,settings.items.get(key).defaultValue);settings.comparing=false;host.settings().listener.changed("compare");restorePage(screen);}));
@@ -316,8 +339,7 @@ final class RuneMenuView extends FrameLayout {
         label(loadingCard,"Loading engine…",106,20,486,44,30,IVORY,true);
         label(loadingCard,"Preparing shaders and game world. Please wait…",106,66,486,38,20,MUTED,false);
         refreshers.add(()->loadingCard.setVisibility(host.ready()?View.GONE:View.VISIBLE));
-        FrameLayout f=place(page,new FrameLayout(getContext()),0,938,1536,86);f.setBackgroundColor(0xdc080d0e);
-        View rule=new View(getContext());rule.setBackgroundColor(0xff78674e);place(f,rule,0,0,1536,1);
+        FrameLayout f=footerBar(938,86,0xdc080d0e,0xff78674e);
         String[] quick={"Video","Audio","Controls"};int x=52;
         for(String tab:quick) {
             Button shortcut=button(f,tab,x,12,145,60,false,()->showSettings(tab));
@@ -633,7 +655,7 @@ final class RuneMenuView extends FrameLayout {
             toggle.setTag("law:"+index);toggle.setBackgroundColor(Color.TRANSPARENT);toggle.setContentDescription(RuneBattleLaws.NAMES[index]+", "+(checked?"On":"Off")+(constraint.isEmpty()?"":", "+constraint));
             toggle.setEnabled(!locked);
         }
-        FrameLayout f=place(page,new FrameLayout(getContext()),0,906,1536,118);f.setBackgroundColor(0xee0b1011);
+        FrameLayout f=footerBar(906,118,0xee0b1011,0);
         button(f,"Back",50,24,210,58,false,this::back);
         label(f,readOnly?"Rules are set by the host":"Applies to players and eligible enemies",300,24,600,58,22,MUTED,false);
         if(scope.equals("new"))button(f,"Begin campaign",1000,24,470,58,true,()->confirm("Start a new campaign?","Use these Laws of Battle. Unsaved progress will be replaced; existing save slots are kept.","Begin",()->runSession(1,9)));
@@ -906,8 +928,11 @@ final class RuneMenuView extends FrameLayout {
             View child=page.getChildAt(i);hiddenAccessibility.put(child,child.getImportantForAccessibility());
             child.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
         }
-        modal=place(page,new FrameLayout(getContext()),0,0,1536,1024);modal.setBackgroundColor(0xc9000000);modal.setClickable(true);modal.setDefaultFocusHighlightEnabled(false);
-        modal.setFocusableInTouchMode(true);modal.requestFocus();
+        modal=place(page,new FrameLayout(getContext()),0,0,1536,1024);modal.setClipChildren(false);modal.setClickable(true);modal.setFocusable(false);modal.setFocusableInTouchMode(false);modal.setDescendantFocusability(ViewGroup.FOCUS_AFTER_DESCENDANTS);modal.setDefaultFocusHighlightEnabled(false);
+        View dimmer=new View(getContext());dimmer.setBackgroundColor(0xc9000000);dimmer.setTranslationX(-2000);dimmer.setTranslationY(-1000);dimmer.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
+        place(modal,dimmer,0,0,1536+4000,1024+2000);
+        final FrameLayout activeModal=modal;
+        modal.post(()->{if(modal==activeModal&&!isLeafControl(activeModal.findFocus()))focusFirstControl(activeModal);});
         FrameLayout card=place(modal,new FrameLayout(getContext()),(1536-width)/2,(1024-height)/2,width,height);card.setBackground(new Iron(false,true));
         label(card,title,42,25,width-145,66,36,IVORY,true);
         label(card,explanation,42,105,730,100,24,MUTED,false);return card;
@@ -1069,8 +1094,15 @@ final class RuneMenuView extends FrameLayout {
         final Paint p=new Paint(Paint.ANTI_ALIAS_FLAG|Paint.FILTER_BITMAP_FLAG);
         Backdrop(Context c){super(c);setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);}
         protected void onDraw(Canvas c){
+            int vw=getWidth(),vh=getHeight();
+            if(vw<=0||vh<=0)return;
             boolean home=screen.equals("pause")||screen.equals("title");
             Bitmap background=home||settingsArt==null?art:settingsArt;
+            float cover=Math.max(vw/1536f,vh/1024f);
+            float fit=Math.min(vw/1536f,vh/1024f);
+            c.save();
+            c.translate((vw-1536f*cover)/2f,(vh-1024f*cover)/2f);
+            c.scale(cover,cover);
             if(background!=null)c.drawBitmap(background,null,new Rect(0,0,1536,1024),p);
             if(home){
                 double t=android.os.SystemClock.uptimeMillis()*0.001;
@@ -1127,14 +1159,20 @@ final class RuneMenuView extends FrameLayout {
                 p.setXfermode(null);
                 postInvalidateOnAnimation();
             }
-            if(!home){p.setColor(0x2505090a);c.drawRect(0,0,1536,1024,p);}
-            p.setShader(new LinearGradient(0,0,home?700:1100,0,new int[]{0xe5000405,0x50030708,0x00000000},new float[]{0,.65f,1},Shader.TileMode.CLAMP));c.drawRect(0,0,1536,1024,p);p.setShader(null);
+            c.restore();
+            if(!home){p.setColor(0x2505090a);c.drawRect(0,0,vw,vh,p);}
+            float scrimEnd=(vw-1536f*fit)/2f+(home?700f:1100f)*fit;
+            p.setShader(new LinearGradient(0,0,Math.max(1f,scrimEnd),0,new int[]{0xe5000405,0x50030708,0x00000000},new float[]{0,.65f,1},Shader.TileMode.CLAMP));c.drawRect(0,0,vw,vh,p);p.setShader(null);
+            c.save();
+            c.scale(fit,fit);
+            float knotH=vh/fit;
             p.setColor(0xff443a2b);p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(2);
-            c.drawLine(10,0,10,1024,p);c.drawLine(39,0,39,1024,p);
-            for(int y=-50;y<1024;y+=96){
+            c.drawLine(10,0,10,knotH,p);c.drawLine(39,0,39,knotH,p);
+            for(int y=-50;y<knotH;y+=96){
                 Path knot=new Path();knot.moveTo(15,y);knot.lineTo(32,y+18);knot.lineTo(15,y+37);knot.lineTo(32,y+56);knot.lineTo(15,y+75);knot.lineTo(32,y+94);c.drawPath(knot,p);
                 Path over=new Path();over.moveTo(31,y);over.lineTo(16,y+17);over.lineTo(31,y+34);over.lineTo(16,y+51);over.lineTo(31,y+68);over.lineTo(16,y+85);c.drawPath(over,p);
             }
+            c.restore();
             p.setStyle(Paint.Style.FILL);
         }
     }

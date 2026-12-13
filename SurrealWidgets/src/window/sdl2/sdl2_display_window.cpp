@@ -862,6 +862,8 @@ InputKey SDL2DisplayWindow::ScancodeToInputKey(SDL_Scancode keycode)
 		case SDL_SCANCODE_LCTRL:        return InputKey::LControl;
 		case SDL_SCANCODE_RCTRL:        return InputKey::RControl;
 		case SDL_SCANCODE_GRAVE:        return InputKey::Tilde;
+		case SDL_SCANCODE_LEFTBRACKET:  return InputKey::LeftBracket;
+		case SDL_SCANCODE_RIGHTBRACKET: return InputKey::RightBracket;
 		default:                        return InputKey::None;
 	}
 }
@@ -994,6 +996,8 @@ SDL_Scancode SDL2DisplayWindow::InputKeyToScancode(InputKey inputkey)
 		case InputKey::LControl:      return SDL_SCANCODE_LCTRL;
 		case InputKey::RControl:      return SDL_SCANCODE_RCTRL;
 		case InputKey::Tilde:         return SDL_SCANCODE_GRAVE;
+		case InputKey::LeftBracket:   return SDL_SCANCODE_LEFTBRACKET;
+		case InputKey::RightBracket:  return SDL_SCANCODE_RIGHTBRACKET;
 		default:                      return SDL_SCANCODE_UNKNOWN;
 	}
 }
