@@ -1,5 +1,6 @@
 
 #include "Precomp.h"
+#include "RuneView.h"
 #include "RunePhysics.h"
 #ifdef OPENRUNE_ENABLE_NETWORK
 #include "RuneNetwork.h"

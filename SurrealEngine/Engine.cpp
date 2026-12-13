@@ -726,7 +726,7 @@ void Engine::Run()
 				const uint32_t ver = RuneView::CameraDistanceVersion.load();
 				if (viewport->Actor() != lastCamPlayer || ver != lastCamVersion)
 				{
-					viewport->Actor()->GetFloat("CameraDist") = RuneView::CameraDistanceUnits(RuneView::CameraDistance.load());
+					viewport->Actor()->SetFloat("CameraDist", RuneView::CameraDistanceUnits(RuneView::CameraDistance.load()));
 					lastCamPlayer = viewport->Actor();
 					lastCamVersion = ver;
 				}
