@@ -165,7 +165,19 @@ UActor* UActor::Spawn(UClass* SpawnClass, std::optional<UActor*> SpawnOwner, std
 			return nullptr;
 		}
 
-		// To do: we need to call EventName::EncroachingOn events here?
+		// Original UE1/Rune ULevel::SpawnActor checks encroachment on newly spawned
+		// blocking actors and aborts the spawn if EncroachingOn returns true (e.g. an
+		// ActorGenerator re-triggered while its spawned ScriptPawn still occupies the spot).
+		if (engine->LaunchInfo.IsRune() && (actor->bCollideWorld() || actor->bCollideWhenPlacing()))
+		{
+			if (actor->RuneCheckEncroachment(actor->Location(), actor->Rotation()))
+			{
+				actor->Destroy();
+				return nullptr;
+			}
+			if (actor->bDeleteMe())
+				return nullptr;
+		}
 
 		actor->InitActorZone();
 
