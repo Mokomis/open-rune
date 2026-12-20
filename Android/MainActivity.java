@@ -955,7 +955,7 @@ public class MainActivity extends SDLActivity implements RuneMenuView.Host, Rune
         args.add("--sound-remaster="+getIntent().getIntExtra("soundRemaster",options==null?0:options.get("soundRemaster")));
         String langArg=getIntent().getStringExtra("language");
         if(langArg==null&&options!=null&&options.get("language")>0) {
-            String[] langCodes={"","int","det","frt","itt","est"};
+            String[] langCodes={"","int","det","frt","itt","est","rut","ptb"};
             int idx=options.get("language");
             if(idx>0&&idx<langCodes.length) langArg=langCodes[idx];
         }

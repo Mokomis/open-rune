@@ -257,10 +257,20 @@ void TraceTester::TraceActor(UActor* actor, const dvec3& origin, double tmin, co
 		float jointFraction;
 		vec3 jointNormal;
 		int joint = -1;
+		Array<std::pair<float, std::pair<vec3, int>>> allJointHits;
 		if (RuneJointCollision::Trace(actor, vec3(origin), vec3(origin + dirNormalized * tmax),
-			vec3((float)radius, (float)radius, (float)height), jointFraction, jointNormal, &joint))
+			vec3((float)radius, (float)radius, (float)height), jointFraction, jointNormal, &joint, &allJointHits))
 		{
-			if (jointFraction < 1)
+			if (!allJointHits.empty())
+			{
+				for (const auto& jh : allJointHits)
+				{
+					CollisionHit hit((float)(jh.first * tmax), jh.second.first, actor, nullptr, nullptr);
+					hit.Joint = jh.second.second;
+					hits.push_back(hit);
+				}
+			}
+			else if (jointFraction < 1)
 			{
 				CollisionHit hit((float)(jointFraction * tmax), jointNormal, actor, nullptr, nullptr);
 				hit.Joint = joint;

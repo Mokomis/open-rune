@@ -4,13 +4,13 @@
 #include "Packages/Engine/Actors/UActor.h"
 #include "Packages/Engine/Resources/Mesh/USkelModel.h"
 
-// Rune USkelModel::LineCheck uses collision joints when bJointsBlock is set,
+// Rune USkelModel::LineCheck uses collision joints when bJointsBlock or bJointsTouch is set,
 // falling back to the actor cylinder only when there are no collision joints.
 // See retained Engine.SkelLineCheck evidence. The hash still uses actor bounds.
 namespace RuneJointCollision
 {
 inline bool Clip(const vec4* planes, const vec3& start, const vec3& end,
-    const vec3& extent, float& fraction, vec3& normal)
+    const vec3& extent, float& fraction, vec3& normal, bool allowInsideTouch=false)
 {
     float enter=0, leave=1, closest=-std::numeric_limits<float>::infinity();
     vec3 closestNormal(0), entryNormal(0);
@@ -32,7 +32,9 @@ inline bool Clip(const vec4* planes, const vec3& start, const vec3& end,
     if(inside) {
         // Resting or overlapping contact must always allow moving out of or parallel to
         // the shallowest face (so flexing/stepped-on tarps never trap a player in place).
-        if(dot(closestNormal,end-start)>=0) return false;
+        // For non-blocking bJointsTouch foliage, report overlapping motion so branches keep swaying.
+        if(!allowInsideTouch && dot(closestNormal,end-start)>=0) return false;
+        if(allowInsideTouch && dot(end-start,end-start)<=1e-6f) return false;
         fraction=0;normal=closestNormal;return true;
     }
     if(enter>=1) return false;
@@ -41,9 +43,11 @@ inline bool Clip(const vec4* planes, const vec3& start, const vec3& end,
 
 // Returns whether joint collision handled this actor, independently of a hit.
 inline bool Trace(UActor* actor, const vec3& start, const vec3& end, const vec3& extent,
-    float& fraction, vec3& normal, int* hitJoint=nullptr)
+    float& fraction, vec3& normal, int* hitJoint=nullptr, Array<std::pair<float, std::pair<vec3, int>>>* allHits=nullptr)
 {
-    if(!engine->LaunchInfo.IsRune() || !actor->GetBool("bJointsBlock") || actor->DrawScale()==0) return false;
+    const bool jointsBlock = actor->GetBool("bJointsBlock");
+    const bool jointsTouch = actor->GetBool("bJointsTouch");
+    if(!engine->LaunchInfo.IsRune() || (!jointsBlock && !jointsTouch) || actor->DrawScale()==0) return false;
     auto* model=UObject::TryCast<USkelModel>(GetRuneDisplayMesh(actor));
     if(!model) return false;
     auto* flags=static_cast<uint8_t*>(actor->GetProperty("JointFlags"));
@@ -52,6 +56,7 @@ inline bool Trace(UActor* actor, const vec3& start, const vec3& end, const vec3&
     if(!handled) return false;
     auto bones=model->ActorJointMatrices(actor);
     auto world=GetRuneMeshToWorld(actor);
+    const bool touchOnly = jointsTouch && !jointsBlock;
     fraction=1;normal=vec3(0);if(hitJoint)*hitJoint=-1;
     for(size_t j=0;j<model->Joints.size() && j<50;j++) if(flags[j]&0x10) {
         mat4 transform=world*bones[j];
@@ -66,8 +71,11 @@ inline bool Trace(UActor* actor, const vec3& start, const vec3& end, const vec3&
             planes[p]=vec4(n/size,(plane.w+dot(n,origin))/size);
         }
         float candidate;vec3 candidateNormal;
-        if(Clip(planes,start,end,extent,candidate,candidateNormal) && candidate<fraction) {
-            fraction=candidate;normal=candidateNormal;if(hitJoint)*hitJoint=int(j);
+        if(Clip(planes,start,end,extent,candidate,candidateNormal,touchOnly)) {
+            if(allHits && touchOnly) allHits->push_back({candidate, {candidateNormal, int(j)}});
+            if(candidate<fraction) {
+                fraction=candidate;normal=candidateNormal;if(hitJoint)*hitJoint=int(j);
+            }
         }
     }
     return true;

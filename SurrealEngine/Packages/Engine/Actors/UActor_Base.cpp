@@ -34,7 +34,30 @@ void UActor::InitBase()
 	if (isDecorationInventoryOrPawn && !ActorBase() && bCollideWorld() && (Physics() == PHYS_None || Physics() == PHYS_Rotating))
 	{
 		CollisionHitList hits = XLevel()->Collision.OverlapTest(this);
-		if (!hits.empty())
+		if (engine->LaunchInfo.IsRune())
+		{
+			// Only base on a blocking brush or a blocking actor directly underneath,
+			// never on non-blocking Triggers or side-overlapping props (e.g. Alric1 on Keg66).
+			for (const auto& hit : hits)
+			{
+				UActor* candidate = hit.Actor;
+				if (!candidate || candidate == this || candidate == Level() || candidate->bDeleteMe() || !IsBlockedBy(candidate))
+					continue;
+				if (candidate->Brush())
+				{
+					SetBase(candidate, true);
+					break;
+				}
+				vec2 horiz = candidate->Location().xy() - Location().xy();
+				float rad = candidate->CollisionRadius();
+				if (dot(horiz, horiz) <= rad * rad && candidate->Location().z < Location().z)
+				{
+					SetBase(candidate, true);
+					break;
+				}
+			}
+		}
+		else if (!hits.empty())
 		{
 			SetBase(hits.front().Actor, true);
 		}

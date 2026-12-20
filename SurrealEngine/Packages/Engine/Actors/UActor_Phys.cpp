@@ -614,7 +614,11 @@ CollisionHit UActor::TryMove(const vec3& delta, bool dryRun, bool isOwnBaseBlock
 			else
 				isBlocking = hit.Actor->bBlockActors() && bBlockActors();
 			if (!isBlocking)
+			{
 				Touch(hit.Actor);
+				if (engine->LaunchInfo.IsRune() && hit.Joint >= 0 && hit.Actor->GetBool("bJointsTouch") && !hit.Actor->bDeleteMe())
+					CallEvent(hit.Actor, "JointTouchedBy", { ExpressionValue::ObjectValue(this), ExpressionValue::IntValue(hit.Joint) });
+			}
 		}
 	}
 

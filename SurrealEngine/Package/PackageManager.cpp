@@ -933,9 +933,9 @@ void PackageManager::LoadFileExtensions()
 				auto j = JsonValue::parse(File::read_all_text(cfg.string()));
 				if (j["language"].type() == JsonType::number)
 				{
-					static const char* const kLangCodes[] = { "", "int", "det", "frt", "itt", "est", "rut" };
+					static const char* const kLangCodes[] = { "", "int", "det", "frt", "itt", "est", "rut", "ptb" };
 					int idx = j["language"].to_int();
-					if (idx > 0 && idx <= 6)
+					if (idx > 0 && idx <= 7)
 						languageExtension = kLangCodes[idx];
 				}
 			}
@@ -968,7 +968,7 @@ void PackageManager::SetLanguage(const std::string& lang)
 
 Array<std::string> PackageManager::GetInstalledLanguages() const
 {
-	static const char* knownLangs[] = { "int", "det", "frt", "itt", "est", "rut", "plt", "ctt", "jpt", "kot" };
+	static const char* knownLangs[] = { "int", "det", "frt", "itt", "est", "rut", "ptb", "plt", "ctt", "jpt", "kot" };
 	Array<std::string> result;
 	if (!fs::exists(gameSystemFolderPath))
 		return { "int" };

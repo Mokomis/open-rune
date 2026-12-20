@@ -369,8 +369,8 @@ struct State {
   RuneHud::Enabled=v("hudStyle")!=0;
   RuneHud::ScalePercent=std::clamp(v("hudScale"),50,200);
   if(game&&game->packages&&!commandline->HasArg("","--language")){
-   static const char* const kLangCodes[]={"","int","det","frt","itt","est","rut"};
-   int langIdx=std::clamp(v("language"),0,6);
+   static const char* const kLangCodes[]={"","int","det","frt","itt","est","rut","ptb"};
+   int langIdx=std::clamp(v("language"),0,7);
    std::string targetLang=langIdx>0?std::string(kLangCodes[langIdx]):game->packages->GetIniValue("System","Engine.Engine","Language","int");
    if(targetLang.empty())targetLang="int";
    if(!StrTools::equals_ignore_case(game->packages->GetLanguage(),targetLang))
@@ -439,7 +439,7 @@ struct State {
  }
  // Game language: Auto and English always; other languages only when their text files (.det, .rut, ...) are in System/.
  bool languageInstalled(int index)const{
-  static const char* const codes[]={"","int","det","frt","itt","est","rut"};
+  static const char* const codes[]={"","int","det","frt","itt","est","rut","ptb"};
   if(index<=1||index>=int(std::size(codes)))return index<=1;
   if(!game||!game->packages)return true;
   for(const auto& lang:game->packages->GetInstalledLanguages())if(lang==codes[index])return true;
