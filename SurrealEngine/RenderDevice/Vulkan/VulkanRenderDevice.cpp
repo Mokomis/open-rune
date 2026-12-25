@@ -624,6 +624,8 @@ void VulkanRenderDevice::Unlock(bool Blit)
 			self->HitBuffer.clear();
 			self->HitData = nullptr;
 			self->HitSize = nullptr;
+			self->Batch.Pipeline = nullptr;
+			self->Batch.TextureSet = nullptr;
 			self->ScenePassActive = false;
 			self->ScenePassDeferred = false;
 			self->IsLocked = false;
@@ -662,10 +664,12 @@ void VulkanRenderDevice::Unlock(bool Blit)
     }
 
 	Batch.Pipeline = nullptr;
+	Batch.TextureSet = nullptr;
 
 	if (Samplers->LODBias != LODBias || Samplers->RequestedAnisotropy != TextureAnisotropy)
 	{
 		Commands->WaitForPending();
+		Batch.TextureSet = nullptr;
 		DescriptorSets->ClearCache();
 		Textures->ClearAllBindlessIndexes();
 		Samplers->CreateSceneSamplers();

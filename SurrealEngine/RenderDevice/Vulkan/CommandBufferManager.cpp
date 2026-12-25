@@ -138,15 +138,31 @@ void CommandBufferManager::SubmitCommands(bool present, int presentWidth, int pr
 			// existing default: requesting three did not improve this device's run.
 			imageCount = clamp(commandline->GetArgInt("", "--swapchain-images", 2), 2, 4);
 #endif
-			SwapChain->Create(presentWidth, presentHeight, imageCount, renderer->UseVSync, renderer->Hdr, renderer->PreferMailbox);
-			renderer->Framebuffers->CreateSwapChainFramebuffers();
-
-			RenderFinishedSemaphores.clear();
-			for (int i = 0; i < SwapChain->ImageCount(); i++)
+			try
 			{
-				RenderFinishedSemaphores.push_back(SemaphoreBuilder()
-					.DebugName("RenderFinishedSemaphore")
-					.Create(renderer->Device.get()));
+				SwapChain->Create(presentWidth, presentHeight, imageCount, renderer->UseVSync, renderer->Hdr, renderer->PreferMailbox);
+				renderer->Framebuffers->CreateSwapChainFramebuffers();
+
+				RenderFinishedSemaphores.clear();
+				for (int i = 0; i < SwapChain->ImageCount(); i++)
+				{
+					RenderFinishedSemaphores.push_back(SemaphoreBuilder()
+						.DebugName("RenderFinishedSemaphore")
+						.Create(renderer->Device.get()));
+				}
+			}
+			catch (const std::exception& e)
+			{
+				// Android/MIUI can transiently lose the native window surface during splash/resume
+				// (e.g. vkGetPhysicalDeviceSurfacePresentModesKHR failed). Drop the dead surface and
+				// skip presentation for this frame so the next frame recreates it cleanly.
+				LogMessage(std::string("RUNE_VULKAN_SURFACE recreate_retry reason=") + e.what());
+				renderer->Framebuffers->DestroySwapChainFramebuffers();
+				RenderFinishedSemaphores.clear();
+				SwapChain.reset();
+				renderer->Device->Surface.reset();
+				present = false;
+				PresentImageIndex = -1;
 			}
 			}
 		}
